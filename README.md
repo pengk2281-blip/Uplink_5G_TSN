@@ -1507,7 +1507,7 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 | 代码质量 | **10** | 29个问题修复记录，增量结果包，分离仿真/绘图，8张图全覆盖 |
 | **加权总分** | **7.55** | **4个项目中排名第1** |
 
-**跨项目排名**: Uplink_5G_TSN (7.55) > DQHPSO (6.25) > DQMARS (5.95) > DecAge (5.85)
+**跨项目排名**: Uplink_5G_TSN (7.55) > DQHPSO (6.25) > DecAge (6.15) > DQMARS (5.95)
 
 > 详见 `复现文献/复现项目统一评估报告.md`
 
