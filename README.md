@@ -1494,6 +1494,58 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 
 ---
 
+## Git 版本管理
+
+本项目使用 Git 进行版本管理。大型二进制文件（`.pkl`、`.pt`、`.png`、`.pdf`）已通过 `.gitignore` 排除。
+
+### 当前版本标记
+
+| 提交 | 版本 | 评分 | 说明 |
+|------|------|------|------|
+| `7222007` | V7.0 | 8.9/10 | Fig.8 AoS/CQF修复，路径损耗多模式，GB eligibility paper_algorithm |
+
+### 常用回滚命令
+
+```bash
+# 查看提交历史
+git log --oneline
+
+# 回滚单个文件到上一次提交
+git checkout -- <文件名>
+
+# 回滚整个项目到 V7.0 版本
+git reset --hard 7222007
+
+# 查看当前修改了哪些文件
+git status
+
+# 查看具体改了什么
+git diff
+
+# 创建新提交（修改后）
+git add <文件名>
+git commit -m "版本说明"
+```
+
+### 提交新版本的流程
+
+```bash
+# 1. 确认修改内容
+git status
+git diff
+
+# 2. 暂存修改的文件
+git add <修改的文件>
+
+# 3. 提交
+git commit -m "V7.1: 简要说明修改内容"
+
+# 4. 如果提交后发现问题，可以撤销（保留修改）
+git reset --soft HEAD~1
+```
+
+---
+
 ### 2026-06-06 (GPT update - Fig.8 AoS/CQF mechanism fix)
 
 本轮目标是解决 `figures/fig8_5g_tsn_comparison.png` 中 AoS+CQF 与 CQF 完全相同的问题，同时避免用固定偏移或目标值校准去“凑图”。
