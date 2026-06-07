@@ -1494,6 +1494,25 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 
 ---
 
+## 统一评分（跨项目可比）
+
+**评分标准**: 结果可复现性×0.35 + 系统模型×0.20 + 算法忠实度×0.20 + 参数明确度×0.15 + 代码质量×0.10
+
+| 维度 | 得分 | 依据 |
+|------|------|------|
+| 结果可复现性 | **6** | Poisson heavy近乎完美(+0.45%)，但Beta heavy -30%、Poisson light -8%、Beta light +23% |
+| 系统模型完整度 | **9** | 完整5G-TSN框架：MCG-GF-NOMA、GB重传、SIC、CMA-PPO、AoS+CQF、TSN无缓存，Fig.5-12 |
+| 算法忠实度 | **9** | 4个Algorithm全部实现，Fig.8 AoS/CQF修复，路径损耗3模式 |
+| 参数明确度 | **7** | Table III参数完整，但η值和T_sub值未明确 |
+| 代码质量 | **10** | 29个问题修复记录，增量结果包，分离仿真/绘图，8张图全覆盖 |
+| **加权总分** | **7.55** | **4个项目中排名第1** |
+
+**跨项目排名**: Uplink_5G_TSN (7.55) > DQHPSO (6.25) > DQMARS (5.95) > DecAge (5.85)
+
+> 详见 `复现文献/复现项目统一评估报告.md`
+
+---
+
 ## Git 版本管理
 
 本项目使用 Git 进行版本管理。大型二进制文件（`.pkl`、`.pt`、`.png`、`.pdf`）已通过 `.gitignore` 排除。
