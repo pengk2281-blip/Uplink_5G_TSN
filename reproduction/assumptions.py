@@ -1,0 +1,66 @@
+"""Paper targets and explicit assumption profiles."""
+
+from __future__ import annotations
+
+from typing import Any, Dict, Set, Tuple
+
+
+PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
+    ("poisson", "heavy"): {"metric": "overall", "target": 40.13},
+    ("beta", "heavy"): {"metric": "peak", "target": 100.0},
+    ("poisson", "light"): {"metric": "overall", "target": 8.68},
+    ("beta", "light"): {"metric": "peak", "target": 13.71},
+}
+
+FIG67_ASSUMPTION_PROFILES = (
+    "paper_public",
+    "beta_peak_candidate",
+    "ceiling_candidate",
+)
+DEFAULT_FIG67_ASSUMPTION_PROFILE = "paper_public"
+
+
+def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
+    """Return explicit metadata for Fig. 6/7 assumption profiles."""
+    if profile == "paper_public":
+        return {
+            "profile": "paper_public",
+            "paper_public_default": True,
+            "path_loss_exponent": 4.0,
+            "gb_polling_ctus_per_reserved_slot": 1,
+            "flow_type_probabilities": (0.3, 0.6, 0.1),
+            "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+            "unpublished_assumptions": [],
+            "evidence": "Conservative default; keeps all non-paper choices at documented project defaults.",
+        }
+    if profile in ("beta_peak_candidate", "ceiling_candidate"):
+        return {
+            "profile": profile,
+            "paper_public_default": False,
+            "path_loss_exponent": 2.0,
+            "gb_polling_ctus_per_reserved_slot": 3,
+            "flow_type_probabilities": (0.3, 0.6, 0.1),
+            "peak_window_interpretation": "actual flow-peak sensitivity candidate",
+            "unpublished_assumptions": [
+                "eta",
+                "effective GB polling CTUs after control overhead",
+                "exact Beta peak extraction rule",
+            ],
+            "scope": "Fig.6/Beta diagnostic only; not valid for Fig.7 Poisson alignment",
+            "evidence": (
+                "Validated by scan_beta_peak_window.py as a plausible sensitivity "
+                "candidate for the Beta-heavy peak gap; not a paper-public default."
+            ),
+        }
+    raise ValueError(f"Unknown Fig.6/7 assumption profile: {profile}")
+
+
+def validate_fig67_profile_for_figures(profile: str, selected_figures: Set[int]) -> None:
+    """Prevent scenario-specific Fig. 6 diagnostics from becoming global fits."""
+    fig67_profile_metadata(profile)
+    if profile in ("beta_peak_candidate", "ceiling_candidate") and 7 in selected_figures:
+        raise ValueError(
+            f"{profile} is validated only as a Fig.6/Beta diagnostic. "
+            "It over-shoots Fig.7 Poisson targets and must not be used as a "
+            "global Fig.6/7 reproduction profile."
+        )

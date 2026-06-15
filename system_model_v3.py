@@ -66,8 +66,8 @@ class SystemParameters:
 
     # 信道参数
     carrier_frequency_ghz: float = 3.5
-    path_loss_exponent: float = 4.0        # η = 4 (Table III)
-    path_loss_model: str = "paper_eta"     # paper_eta: (λ/4π)^2 d^-η
+    path_loss_exponent: float = 4.0        # η值论文未公开；用于敏感性扫描
+    path_loss_model: str = "paper_eta"     # paper_eta: FSPL参考增益 + 可配置距离指数
     sinr_threshold_db: float = -3.0        # γ_th = -3 dB
     shadowing_std_db: float = 0.0          # 论文未声明阴影衰落，默认关闭
     excess_loss_db: float = 0.0            # 论文未声明额外损耗，默认关闭
@@ -179,8 +179,8 @@ class ChannelModel:
     def calculate_path_loss(self, distance_km: float) -> float:
         """
         计算路径损耗 (公式7)
-        默认使用 Table III 的 η=4。Eq. (7) 已含 d² 的 FSPL 项，
-        因此 paper_eta 使用 η/2 作为有效距离指数，η=4 时回到 Eq. (7) 量级。
+        论文Eq.(7)给出FSPL，Eq.(8)引入η，但仿真参数表未公开η数值。
+        paper_eta保留历史复现约定：η=4时回到Eq.(7)的d^-2量级。
         阴影衰落和额外损耗是论文未说明的假设，默认关闭。
         返回线性值
         """
@@ -219,7 +219,7 @@ class ChannelModel:
         """
         计算接收功率 (公式8)
         P_m,n,i(k) = P × |h_m,n(k)|² × path_gain
-        path_gain由calculate_path_loss给出，默认使用 Table III 的 η=4。
+        path_gain由calculate_path_loss给出；η是显式复现假设而非Table III公开值。
         """
         channel_gain_sq = np.abs(channel_gain) ** 2
         # 正确公式: P * |h|^2 * L_m

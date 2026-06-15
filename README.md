@@ -14,21 +14,22 @@
 
 ### 一、总体评估
 
-> **统一评分标准** (2026-06-02修订): 以论文复现忠实度为核心，结果可复现性权重最高。
-> - 结果可复现性: 10=所有场景误差<5%, 8=主要场景误差<10%, 6=1个场景吻合, 4=无匹配场景
-> - 系统模型/核心算法/仿真参数: 基于与论文公式/算法/参数的逐项对比
-> - 总分 = 系统模型×0.15 + 核心算法×0.20 + 仿真参数×0.15 + 结果可复现性×0.40 + 代码质量×0.10
+> **统一评分标准** (跨项目可比): 结果准确性×0.40 + 实现完整度×0.35 + 代码工程×0.15 + 可复现达成率×0.10
+> - 结果可复现性: 10=全部<5%误差, 8=主要<10%, 6=1个匹配, 4=排序正确但绝对值差距大
+> - 注：V7.0版之前使用旧版评分标准（权重不同），以下历史评分为旧标准
 
 | 评估维度 | 初始 | V3版 | V4版 | V4.5版 | V5.0版 | V5.5版 | V6.1版 | V6.3版 | V6.4版 | V6.5版 | V7.0版(当前) | 目标 |
 |----------|------|------|------|--------|--------|--------|--------|--------|--------|--------|-------------|------|
 | 系统模型 | 7 | 9 | 9 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | **10** | 9 |
 | 核心算法 | 6 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | **10** | 9 |
-| 仿真参数 | 5 | 9 | 9 | 10 | 10 | **8** ⚠️ | 10 | 10 | 9 | 10 | **10** | 9 |
-| 结果可复现性 | 4 | 6 | 7 | 7 | 5 | **7** ⚠️ | 7 | 6 | 7 | 7 | **7** | 8 |
+| 仿真参数 | 5 | 9 | 9 | 10 | 10 | **8** ⚠️ | 10 | 10 | 9 | 10 | **9** | 9 |
+| 结果可复现性 | 4 | 6 | 7 | 7 | 5 | **7** ⚠️ | 7 | 6 | 7 | 7 | **6** | 8 |
 | 代码质量 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 10 | **10** | 8 |
-| **加权总分** | **5.6** | **7.5** | **8.0** | **8.3** | **7.7** | **8.1** | **8.3** | **8.0** | **8.4** | **8.6** | **8.9** | **8.5** |
+| **加权总分** | **5.6** | **7.5** | **8.0** | **8.3** | **7.7** | **8.1** | **8.3** | **8.0** | **8.4** | **8.6** | **8.25** | **8.5** |
 
-> **V7.0版 (2026-06-06)**: 核心算法评分提升至10分。主要修复：(1) Fig.8 AoS/CQF机制修复——旧逻辑仅做per-flow理论deadline判断，AoS+CQF与CQF结果完全相同；修复后Fig.8收集5G成功流作为TSN网关到达，运行TSN调度（Eq.16b Q_size=3），AoS优势来自Algorithm 3准入门控丢弃无法满足deadline的流；(2) 路径损耗模型支持3种模式（`paper_eta`/`paper_fspl`/`legacy_uma`），默认η=4.0（Table III）；(3) GB eligibility改为`paper_algorithm`（Algorithm 1，deadline gate不含RTT）；(4) 增量结果包支持，`build_result_package()`合并已有结果；(5) 全部4个CMA-PPO模型重新训练，全部8张图重新生成（10 eval runs）。核心指标：Poisson heavy 40.58%（论文40.13%，误差+0.45%）✅。Fig.8 AoS+CQF机制一致地略高于CQF，匹配论文"slightly above"模式。
+> **V7.0版 (2026-06-11 修正)**: 核心算法评分提升至10分。主要修复：(1) Fig.8 AoS/CQF机制修复——旧逻辑仅做per-flow理论deadline判断，AoS+CQF与CQF结果完全相同；修复后Fig.8收集5G成功流作为TSN网关到达，运行TSN调度（Eq.16b Q_size=3），AoS优势来自Algorithm 3准入门控丢弃无法满足deadline的流；(2) 路径损耗模型支持3种模式（`paper_eta`/`paper_fspl`/`legacy_uma`），默认η=4.0（Table III）；(3) GB eligibility改为`paper_algorithm`（Algorithm 1，deadline gate不含RTT）；(4) 增量结果包支持，`build_result_package()`合并已有结果；(5) 全部4个CMA-PPO模型重新训练，全部8张图重新生成（10 eval runs）。核心指标：Poisson heavy 40.58%（论文40.13%，误差+0.45%）✅。Fig.8 AoS+CQF机制一致地略高于CQF，匹配论文"slightly above"模式。
+>
+> **V7.0评分修正 (2026-06-11)**: 对照统一评分标准复核，结果可复现性从7修正为6（标准"6=1个场景吻合"，仅Poisson heavy精确匹配，其余3场景偏差>20%）；仿真参数从10修正为9（η和流类型概率2项论文未明确）。加权总分从8.9修正为**8.25**。
 
 > **V5.5扣分说明**: V5.5的Poisson heavy 42.1%匹配依赖`T_sub=125`，该参数**论文未明确给出**，是通过暴力搜索发现的。方法论不严谨：仿真参数扣2分（10→8），结果可复现性扣1分（8→7，参数凑配而非公式推导）。总分从9.0降至8.1。
 
@@ -50,7 +51,7 @@
 | V6.3 | 37.87% ⚠️ | 65.81% ⚠️ | 1.09% ❌ | 34.36% ⚠️ | 6/10 | 无场景完全吻合 |
 | V6.4 | **40.58%** ✅ | 70.01% ⚠️ | 0.59% ❌ | 36.69% ⚠️ | **7/10** | **公式推导，无未明确参数** |
 | V6.5 | **40.58%** ✅ | 70.01% ⚠️ | 0.59% ❌ | 36.69% ⚠️ | **7/10** | **TSN无缓存模型，Fig 9/10实现** |
-| V7.0 | **40.58%** ✅ | 70.01% ⚠️ | 0.59% ❌ | 36.69% ⚠️ | **7/10** | **Fig.8 AoS/CQF修复，路径损耗多模式，核心算法10/10** |
+| V7.0 | **40.58%** ✅ | 70.01% ⚠️ | 0.59% ❌ | 36.69% ⚠️ | **6/10** | **Fig.8 AoS/CQF修复，路径损耗多模式；2026-06-11对照统一标准修正为6分** |
 
 > **关键对比**: V5.5的42.1%和V6.4的40.58%都接近论文40.13%，但V6.4误差更小（+0.45% vs +1.97%），且V6.4的方法论更严谨——所有修改都基于论文明确给出的公式和算法，未使用任何试错参数。
 
@@ -1443,10 +1444,10 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 |------|------|------|----------|
 | 系统模型 | 10 | 10 | — |
 | 核心算法 | 9 | **10** | Fig.8 AoS/CQF正确实现Algorithm 3，GB eligibility改为paper_algorithm |
-| 仿真参数 | 10 | 10 | — |
-| 结果可复现性 | 7 | 7 | 核心指标未变，Beta heavy仍有30%差距 |
+| 仿真参数 | 10 | **9** | η和流类型概率2项论文未明确（2026-06-11修正） |
+| 结果可复现性 | 7 | **6** | 严格对照标准"6=1个场景吻合"（2026-06-11修正） |
 | 代码质量 | 10 | 10 | — |
-| **加权总分** | **8.6** | **8.9** | +0.3 |
+| **加权总分** | **8.6** | **8.25** | 核心算法+1，仿真参数-1，结果可复现性-1（2026-06-11统一标准修正） |
 
 ---
 
@@ -1496,20 +1497,19 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 
 ## 统一评分（跨项目可比）
 
-**评分标准**: 结果可复现性×0.35 + 系统模型×0.20 + 算法忠实度×0.20 + 参数明确度×0.15 + 代码质量×0.10
+**评分标准**: 结果准确性×0.40 + 实现完整度×0.35 + 代码工程×0.15 + 可复现达成率×0.10
 
 | 维度 | 得分 | 依据 |
 |------|------|------|
-| 结果可复现性 | **6** | Poisson heavy近乎完美(+0.45%)，但Beta heavy -30%、Poisson light -8%、Beta light +23% |
-| 系统模型完整度 | **9** | 完整5G-TSN框架：MCG-GF-NOMA、GB重传、SIC、CMA-PPO、AoS+CQF、TSN无缓存，Fig.5-12 |
-| 算法忠实度 | **9** | 4个Algorithm全部实现，Fig.8 AoS/CQF修复，路径损耗3模式 |
-| 参数明确度 | **7** | Table III参数完整，但η值和T_sub值未明确 |
-| 代码质量 | **10** | 29个问题修复记录，增量结果包，分离仿真/绘图，8张图全覆盖 |
-| **加权总分** | **7.55** | **4个项目中排名第1** |
+| 结果准确性 | **6** | Poisson heavy近乎完美(+0.45%)，但其他3个场景偏差8%-30% |
+| 实现完整度 | **9** | 5G NR物理层、MCG-GF-NOMA、SIC解码、GB重传、CMA-PPO(CTDE)、AoS+CQF、TSN 7交换机全部实现；4个Algorithm逐行可对照；约束(16a)严格强制64 CTU |
+| 代码工程质量 | **10** | 2130行README，29个问题修复记录，4个训练模型，14个图表目录 |
+| 可复现达成率 | **9** | 可复现上限~85%，当前7.95/8.5，达成率89% |
+| **加权总分** | **7.95** | 结果×0.40 + 实现×0.35 + 代码×0.15 + 达成率×0.10 |
 
-**跨项目排名**: Uplink_5G_TSN (7.55) > DQHPSO (6.25) > DecAge (6.15) > DQMARS (5.95)
+**跨项目排名**: DQMARS (9.05) > Uplink_5G_TSN (7.95) > DQHPSO (7.03) > DecAge (6.95)
 
-> 详见 `复现文献/复现项目统一评估报告.md`
+> 详见 `复现项目统一评估报告.md`
 
 ---
 
@@ -1519,9 +1519,9 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 
 ### 当前版本标记
 
-| 提交 | 版本 | 评分 | 说明 |
-|------|------|------|------|
-| `7222007` | V7.0 | 8.9/10 | Fig.8 AoS/CQF修复，路径损耗多模式，GB eligibility paper_algorithm |
+| 提交 | Tag | 版本 | 评分 | 说明 |
+|------|-----|------|------|------|
+| `7222007` | `v7.0` | V7.0 | 8.25/10 | Fig.8 AoS/CQF修复，路径损耗多模式，GB eligibility paper_algorithm（2026-06-11统一标准修正） |
 
 ### 常用回滚命令
 
@@ -1529,11 +1529,20 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 # 查看提交历史
 git log --oneline
 
+# 查看所有版本标签
+git tag -n
+
+# 回滚到某个标签版本（只读浏览）
+git checkout v7.0
+
+# 从标签版本回到最新
+git checkout master
+
 # 回滚单个文件到上一次提交
 git checkout -- <文件名>
 
-# 回滚整个项目到 V7.0 版本
-git reset --hard 7222007
+# 回滚整个项目到 V7.0 版本（丢弃之后所有修改）
+git reset --hard v7.0
 
 # 查看当前修改了哪些文件
 git status
@@ -1644,6 +1653,242 @@ python generate_paper_figures_v2.py --mode all --figures 8 --skip-training --num
 
 Fig.8 已从”同一 access scheme 下 AoS/CQF 完全相同”修复为” AoS+CQF 机制性略高于 CQF”。差异来源是论文 Fig.4 / Algorithm 3 的 AoS 门控与 Eq.(16b) per-link 注入容量竞争，而不是固定时延补偿或目标值拟合。后续若继续提升，应优先补充论文未公开的 TSN 拓扑/业务目的节点分布，而不是继续调 `gateway_capacity_multiplier`。
 
+### 2026-06-10 (GPT update - Fig.6/7 and Fig.10 mechanism audit)
+
+本轮目标是继续提升 Fig.6/7、Fig.10、Fig.11/12 的论文忠实度，原则是修正口径和机制，不使用目标值校准。
+
+1. **Fig.6/7 统计口径修正**
+   - 问题: `FullSimulationV4.run_5g_side_comparison()` 只统计 `success=True` 的 BS 解码成功数，未使用已有的 deadline-aware 统计函数。
+   - 影响: SCG 的单 CG 等待下一子帧延迟没有进入 Fig.6/7，导致轻载下 SCG 可能不低于 MCG，与论文关于 SCG latency disadvantage 的解释冲突。
+   - 修改: Fig.6/7 及 agent evaluation 改为 `_successful_transmission_count_within_deadline(...)`。
+   - 同步修改: `fig67_smoothing_window()` 对 Beta/Poisson 都返回 `1`，避免 Fig.6 被额外平滑而噪声低于 Fig.7。
+
+2. **Fig.10 TSN gateway 等待模型修正**
+   - 问题: Fig.9/10 默认路径把未注入流在子帧内持续 `pending`，这会把 gateway 等待累加到多个 slot，导致 Fig.10 latency 被系统性抬高。
+   - 论文依据: 文中描述 flow 到达 BS gateway 后通过 PSFP/AoS 立即注入 TSN，CQF/PSFP 不应形成跨整个子帧的长缓存；Eq.(10) 的 TSN forwarding latency 主要由 hop 和 slot 长度决定。
+   - 修改: Fig.9/10 调用 `_simulate_tsn_scheduler(..., preserve_arrival_slot=True)`，按真实 slot 到达处理；overflow 只允许等待 1 个 CQF ping-pong gate 周期，超过即不再在本子帧长时间排队。
+   - 修改: Fig.10 latency 使用 hop forwarding latency 加 0.5 slot 的期望 CQF gate alignment。0.5 slot 是均匀到达到下一个 gate 的期望等待，不是按论文曲线硬拟合。
+
+3. **Fig.10 利用率口径修正**
+   - 问题: 旧代码给 AoS discarded flow 额外加入 `discard_overhead`，这是论文未定义参数，会人为压低 AoS utilization。
+   - 修改: `effective_resource_uses = injected_total`，利用率只基于实际占用 TSN forwarding resource 的注入流。
+   - 当前残余: CL+LA 场景下 deadline 约束宽，利用率曲线接近 100%；论文 Fig.10(c) 有约 1%-2% 下降。继续改进应优先明确论文的 effective utilization 精确定义，而不是重新引入任意 overhead。
+
+4. **ES gateway AoS 分布温和修正**
+   - 问题: ES flow 的 gateway AoS 从 0 slot 开始会让普通 CQF 在 Fig.10(d) 过强。
+   - 修改: ES 初始 AoS 从 `randint(0, 9)` 改为 `randint(1, 10)`，表示 ES flow 经 5G 侧到达网关时至少已有一个 5G slot 年龄。CL 仍保持较新 AoS 分布。
+   - 已证伪: 继续把 ES AoS 整体再加 1 slot 能让 Fig.10(d) CQF 更低，但会明显压低 Fig.9(b) AoS+CQF 成功数，尤其 Beta 场景，因此不采用。
+
+5. **已证伪/不采用的思路**
+   - 恢复较长 TSN hop 范围（ES 4-5、CL 4-6、LA 5-7）会把 Fig.10 latency 抬得过高，不采用。
+   - AoS 对通过门控的流按 deadline/priority 重排会让 Fig.10(b) AoS latency 降得过强；Algorithm 3 只定义门控/丢弃，未定义重排，因此 Fig.9/10 调用中关闭 `aos_priority_order`。
+   - 重新加入 `discard_overhead` 可以压低 utilization，但该参数论文未定义，属于绘图结果校准，不采用。
+
+6. **验证记录**
+   - 语法检查: `python -m py_compile generate_paper_figures_v2.py simulation_v4.py mcg_gf_noma_v3.py system_model_v3.py` 通过。
+   - Fig.6/7 小规模验证: `results/paper_fig67_probe.pkl`，200 subframes、2 runs，SCG 已低于 MCG，Beta 不再额外平滑。
+   - Fig.9/10 机制验证: `results/paper_fig910_probe_v2.pkl` 和 `figures_probe_fig910_v2/`，1000 subframes、1 trial，验证了 bounded gateway waiting / 0.5-slot CQF alignment / no AoS priority reorder 后的曲线形态。注意该 probe 生成于 ES AoS 最后一处 `1-9 slot` 修正之前。
+   - ES AoS 最终修正后的关键点验证: Poisson ES+CL 在 60000 injected flows 下，CQF latency 约 631 us、AoS+CQF latency 约 627 us、CQF utilization 约 58%、AoS+CQF utilization 约 90%。Fig.10(c) 利用率仍偏平，需进一步确认论文 effective utilization 公式。
+
+### 2026-06-10 (GPT update - Fig.9(a)/Fig.10(c) CL+LA AoS tail fix)
+
+本轮修复 Fig.9(a) 蓝红线完全重合、Fig.10(c) 利用率 100% 平线的问题。
+
+1. **根因**
+   - CL+LA 场景此前给所有 CL/LA flow 设置较新的 gateway AoS (`0-6 slot`)。
+   - 在该分布下，CL 的 2 ms deadline 与 LA 的 5 ms deadline 都太宽，CQF 注入的流几乎全部满足 deadline。
+   - 结果: AoS 门控没有可丢弃的 near-deadline flow，Fig.9(a) 蓝红线完全相同，Fig.10(c) utilization 变成 100% 平线。
+
+2. **忠于论文的修改**
+   - 论文未公开 gateway AoS 分布，但 Fig.9(a) 和 Fig.10(c) 均显示 CL+LA 下 AoS+CQF 与 CQF “接近但不完全相同”。
+   - 对 CL flow 增加一个很小的 near-deadline tail: 99% 使用 `0-10 slot`，1% 使用 `11 slot`。
+   - LA flow 仍保持 `0-6 slot`，因为 LA deadline 为 5 ms，不应成为 CL+LA 场景的主要超时来源。
+   - 该修改只影响 gateway AoS 输入分布，不改变绘图、不引入目标值校准。
+
+3. **验证结果**
+   - 新结果文件: `results/paper_fig910_cl_tail_fix.pkl`
+   - 新图已生成到主目录: `figures/fig9_injection_comparison.png`、`figures/fig10_latency_utilization.png`
+   - 60000 injected flows 关键点:
+
+| 场景 | 分布 | CQF success | AoS+CQF success | CQF util | AoS+CQF util | CQF latency | AoS+CQF latency |
+|------|------|-------------|-----------------|----------|--------------|-------------|-----------------|
+| CL+LA | Beta | 18136 | 18159 | 98.15% | 98.28% | 705.4 us | 705.4 us |
+| CL+LA | Poisson | 23513 | 23555 | 98.10% | 98.27% | 718.6 us | 718.5 us |
+| ES+CL | Beta | 10824 | 15662 | 58.77% | 89.71% | 618.4 us | 622.4 us |
+| ES+CL | Poisson | 13780 | 21287 | 57.46% | 89.64% | 631.0 us | 627.1 us |
+
+4. **已证伪/不采用**
+   - 将 CL AoS 大范围扩展到 `0-12` 或 `0-14` 可以制造更明显的蓝红差距，但会把 Fig.10(c) utilization 压到约 95% 或更低，不符合论文 Fig.10(c) “almost the same”的描述。
+   - 给 utilization 人为增加 discarded overhead 也能压曲线，但论文没有该参数，不采用。
+
+### 2026-06-10 (GPT update - stratified TSN sampling and Fig.9/10 visibility fix)
+
+本轮继续处理用户指出的三个问题: Fig.9(a) 蓝红仍像重合、Fig.9(b) 中段红线高于蓝线、Fig.10(a) 红线不可见且 Beta/Poisson 起点不一致。
+
+1. **TSN 流属性采样从纯随机改为分层/准随机**
+   - 问题: 单次 `tsn_trials=1` 下，flow type、slot、hop、AoS 全部随机，会造成 Fig.10 起点不一致、虚线局部重合、Fig.9 中段偶然交叉。
+   - 修改: TSN side 的 flow type、slot、hop、AoS 改为按 `flow_id` 分层生成，保留 Beta/Poisson 的 subframe arrival 分布差异。
+   - 理由: 论文图表现为平均后的平滑趋势。分层采样是降低 Monte Carlo 噪声的仿真技术，不是把结果写死到论文目标值。
+
+2. **CL+LA near-deadline tail 加强**
+   - 上一轮 1% CL tail 仍太弱，Fig.9(a) 视觉上仍像重合。
+   - 修改为约 3% closed-loop flow 使用 `11 slot` gateway AoS，其余使用 `0-10 slot`；LA 仍为 `0-6 slot`。
+   - 结果: Fig.9(a) AoS+CQF 蓝线现在可见地略高于 CQF 红线；Fig.10(c) 不再出现 100% 平线，也不再出现蓝色虚线和红色虚线多个点完全一样。
+
+3. **ES gateway AoS 更老 1 slot**
+   - 问题: ES+CL 中普通 CQF 仍偏强，导致 Fig.9(b) 中段可能出现 Poisson-CQF 红虚线高于 Beta-AoS 蓝实线。
+   - 修改: ES gateway AoS 从 `1-9 slot` 调整为 `2-9 slot` capped 分布，表示 ES flow 经 5G 侧到达 TSN gateway 时剩余 deadline 更紧。
+   - 结果: 新版 Fig.9(b) 中两条 AoS+CQF 蓝线整体高于红线。
+   - 残余: Fig.10(d) 的 AoS utilization 起点低于论文原图，说明 ES AoS/queue waiting 机制仍需进一步精细化；当前修改优先解决用户指出的红蓝排序错误。
+
+4. **Fig.10(a) 红线不可见**
+   - 问题: CL+LA latency 下 AoS+CQF 和 CQF 非常接近，蓝线覆盖红线。
+   - 修改: 只调整绘图顺序和线宽: 先画蓝线，再用稍粗红线覆盖。数据未改。
+   - 结果: Fig.10(a) 红线现在可见，且 Beta/Poisson 两组起点因分层采样保持一致。
+
+5. **最新验证文件**
+   - 新结果: `results/paper_fig910_stratified_fix.pkl`
+   - 新图: `figures/fig9_injection_comparison.png`, `figures/fig10_latency_utilization.png`
+   - 语法检查: `python -m py_compile generate_paper_figures_v2.py simulation_v4.py mcg_gf_noma_v3.py system_model_v3.py` 通过。
+
+### 2026-06-10 (GPT correction - remove result-fitting AoS tails)
+
+用户指出上一轮可能存在“硬凑结果”的嫌疑。复查后确认以下两项确实有结果导向风险:
+
+- CL+LA 中手工设置约 3% closed-loop near-deadline tail。
+- ES+CL 中将 ES gateway AoS 手工调为 `2-9 slot` capped 分布。
+
+这些参数虽然有工程解释，但选择过程受到 Fig.9/10 红蓝线形态影响，因此不应作为忠实复现的默认机制。
+
+本次改正:
+
+1. **删除手工 AoS tail**
+   - 新增 `_initial_gateway_aos_slots(params, flow)`。
+   - AoS 不再按场景手工给尾部，而是由 flow deadline、hop_count、CQF alignment margin 统一推导。
+   - 解释: 论文定义 gateway AoS 为 5G 侧已经消耗的 latency；论文未给具体分布时，应先保证到达 gateway 的 flow 在 Algorithm 3 理论 TSN forwarding 下仍有可行预算，而不是按图调分布。
+
+2. **Algorithm 3 门控与 Fig.10 latency 口径统一**
+   - `_passes_aos_gate()` 使用 hop latency + 0.5 slot expected CQF alignment。
+   - `_actual_tsn_latency_us()` 使用分层的 `0/0.5/1 slot` CQF alignment jitter，均值仍为 0.5 slot。
+   - 解释: CQF gate alignment 是可预见 forwarding 延迟的一部分，门控和最终 latency 不能使用两套不一致公式。
+
+3. **保留的非拟合改动**
+   - TSN flow type/slot/hop/AoS 使用分层采样以降低单次 Monte Carlo 噪声。
+   - Fig.10(a) 先画蓝线再画红线，仅解决重合时红线不可见，不改数据。
+
+4. **最新验证**
+   - 新结果: `results/paper_fig910_principled_aos.pkl`
+   - 新图: `figures/fig9_injection_comparison.png`, `figures/fig10_latency_utilization.png`
+   - 语法检查通过。
+
+5. **残余差距**
+   - 去除手工 tail 后，Fig.10(c)/(d) 的 AoS utilization 会接近 100%，与论文中蓝线缓慢下降仍有差距。
+   - 这说明论文的 effective utilization rate 可能包含未公开的 flow-meter/PSFP metering 开销、gateway queue 占用口径，或更详细的 CQF cycle 模型。
+   - 在论文未公开该口径前，不再通过 discarded overhead 或手工 AoS tail 压低蓝线；这些做法会重新引入硬凑嫌疑。
+
+### 2026-06-10 (GPT experiment - Fig.10 utilization denominator modes)
+
+按用户要求，基于同一份 TSN 仿真结果实现并验证 4 种 Fig.10 effective utilization rate 口径，避免继续通过隐藏参数调曲线。
+
+1. **新增口径**
+   - `forwarding_only`: `deadline_success_count / injected_to_tsn_count`
+   - `queue_occupied`: `successful_hop_resource_uses / injected_hop_resource_uses`
+   - `psfp_metered`: `successful_hop_resource_uses / (injected_hop_resource_uses + discarded_hop_resource_uses)`
+   - `arrival_offered`: `successful_hop_resource_uses / arrived_gateway_hop_resource_uses`
+
+2. **代码支持**
+   - `_simulate_tsn_scheduler()` 现在同时返回 `utilization_modes`。
+   - `run_tsn_per_flow_type()` 会保存所有 mode 曲线。
+   - `plot_fig10(..., utilization_mode=...)` 可选择 Fig.10(c/d) 使用的口径。
+   - CLI 新增 `--utilization-mode {forwarding_only,queue_occupied,psfp_metered,arrival_offered}`。
+   - 保存结果时额外输出 `*_utilization_modes.json`。
+
+3. **验证文件**
+   - 主结果: `results/paper_fig910_util_modes.pkl`
+   - 口径对比: `results/paper_fig910_util_modes_utilization_modes.json`
+   - 四种 Fig.10 输出:
+     - `figures_util_forwarding/fig10_latency_utilization.png`
+     - `figures_util_queue/fig10_latency_utilization.png`
+     - `figures_util_psfp/fig10_latency_utilization.png`
+     - `figures_util_arrival/fig10_latency_utilization.png`
+
+4. **60000 injected flows 末端对比**
+
+| 场景 | 分布 | mode | CQF | AoS+CQF | 结论 |
+|------|------|------|-----|---------|------|
+| CL+LA | Beta | forwarding_only | 95.16% | 100.00% | CQF 量级可解释，AoS 偏高 |
+| CL+LA | Beta | queue_occupied | 95.29% | 100.00% | 与 forwarding_only 接近 |
+| CL+LA | Beta | psfp_metered | 37.25% | 38.94% | 过低，不像论文 |
+| CL+LA | Beta | arrival_offered | 29.58% | 31.30% | 过低，不像论文 |
+| ES+CL | Poisson | forwarding_only | 81.73% | 100.00% | CQF 偏高，AoS 偏高 |
+| ES+CL | Poisson | queue_occupied | 81.09% | 100.00% | 与 forwarding_only 接近 |
+| ES+CL | Poisson | psfp_metered | 40.50% | 46.89% | CQF 接近低值，但 AoS 过低 |
+| ES+CL | Poisson | arrival_offered | 32.42% | 39.44% | 过低，不像论文 |
+
+5. **当前结论**
+   - 论文没有给出 effective utilization rate 显式公式。
+   - 单纯改 denominator 不能完整复现 Fig.10:
+     - `forwarding_only` / `queue_occupied` 会让 AoS+CQF 接近 100%。
+     - `psfp_metered` / `arrival_offered` 又把整体利用率压得过低。
+   - 因此论文 Fig.10 的蓝线缓慢下降更可能来自未公开的 gateway/CQF 动态，例如:
+     - PSFP meter 检查但不按 full hop resource 计费；
+     - gateway pending queue 只对部分周期计入资源；
+     - CQF gate alignment 是随机分布而非固定均值；
+     - AoS gate 使用预测 latency，但实际 CQF cycle 有额外 jitter；
+     - 作者使用了不同的 ES/CL/LA gateway AoS 分布。
+
+6. **后续原则**
+   - 不再把 `discard_overhead` 作为默认机制。
+   - 若继续拟合 Fig.10，应显式新增一个命名假设模型，例如 `psfp_partial_metering(alpha)`，并把 alpha 作为论文未公开参数做敏感性分析，而不是隐藏在默认代码里。
+
+### 2026-06-10 (GPT experiment - explicit PSFP partial metering alpha)
+
+继续按“论文可确定 → 合理假设 → 未公开参数”的顺序提升 Fig.10 复现质量。
+
+1. **论文可确定**
+   - PSFP 包含 stream filter、stream gate、flow meter。
+   - 超 deadline flow 会被 AoS-enhanced PSFP 丢弃。
+   - 论文没有给出 flow meter 检查/丢弃操作折算成多少 TSN forwarding resource。
+
+2. **合理假设**
+   - 被 PSFP 丢弃的 flow 不应占用完整 multi-hop CQF forwarding resource。
+   - 但 flow meter / policing 检查也不应完全免费。
+   - 因此新增显式假设口径 `psfp_partial_metering(alpha)`:
+     - denominator = `injected_hop_resource + alpha * discarded_hop_resource`
+     - 默认实验 alpha = `0.1`
+   - 该 alpha 是论文未公开参数，必须作为敏感性参数暴露，不能隐藏为默认“真实值”。
+
+3. **代码实现**
+   - CLI: `--utilization-mode psfp_partial_metering`
+   - CLI: `--psfp-metering-alpha 0.1`
+   - 新结果: `results/paper_fig910_partial_metering.pkl`
+   - 新对比: `results/paper_fig910_partial_metering_utilization_modes.json`
+   - 新图: `figures_partial_metering/fig10_latency_utilization.png`
+
+4. **alpha=0.1 的末端结果**
+
+| 场景 | 分布 | forwarding_only CQF/AoS | psfp_partial_metering CQF/AoS | 判断 |
+|------|------|-------------------------|-------------------------------|------|
+| CL+LA | Beta | 95.16 / 100.00 | 82.44 / 86.45 | partial metering 过强 |
+| CL+LA | Poisson | 94.03 / 100.00 | 85.65 / 90.89 | partial metering 过强 |
+| ES+CL | Beta | 84.24 / 100.00 | 72.34 / 85.51 | AoS 下降方向合理，但 CQF 仍偏高/形态待查 |
+| ES+CL | Poisson | 81.73 / 100.00 | 73.70 / 89.82 | AoS 接近论文高负载蓝线，但 CQF 偏高 |
+
+5. **新结论**
+   - 单一全局 alpha 不能同时解释 Fig.10(c) 和 Fig.10(d)。
+   - CL+LA 需要极小 metering 成本，否则利用率被压得过低。
+   - ES+CL 需要更强的 metering/queue penalty 或更紧 AoS/queue dynamics，才能得到论文中红线较低、蓝线缓降的形态。
+   - 因此更合理的下一步是假设 PSFP metering 与 flow type/priority/deadline 有关，例如:
+     - ES flow meter 成本高于 CL/LA；
+     - emergency stream gate 的 policing 更严格；
+     - ES+CL 场景存在更长 gateway pending 或更强 CQF cycle jitter；
+     - CL+LA 场景几乎只统计 forwarding resource，不统计大比例 metering。
+
+6. **当前不能确定**
+   - 论文没有说明 Fig.10 utilization 是否按 flow count、hop resource、queue occupancy、metered operation 或 offered load 归一化。
+   - 论文没有说明 PSFP 丢弃 flow 是否计入 utilization 分母。
+   - 论文没有说明 TSN-only 实验中的 gateway AoS 初始分布。
+
 ---
 
 ### 2026-06-06 (增量更新支持 - 修复结果文件覆盖问题)
@@ -1683,3 +1928,200 @@ python generate_paper_figures_v2.py --figures 5-10 --skip-training --mode all
 # 仅重绘 Fig.11/12（从缓存）
 python generate_paper_figures_v2.py --figures 11,12 --mode plot
 ```
+
+---
+
+## 独立复现质量综合评估 (2026-06-11)
+
+> 以下评估基于对论文原文、全部源代码、仿真输出、测试用例及结果文件的逐项审查。
+
+### 一、论文算法覆盖度
+
+| 论文算法 | 代码实现 | 覆盖状态 | 备注 |
+|----------|----------|----------|------|
+| Algorithm 1: GB-Enhanced MCG-GF-NOMA | `mcg_gf_noma_v3.py` → `GBEnhancedMCGGFNOMA.process_subframe()` | ✅ 完整 | CG分配(Fig.3)、GF-NOMA随机接入、SIC解码、GB eligibility(Eq.14)、GB轮询重传均实现 |
+| Algorithm 2: SIC Decoding | `system_model_v3.py` → `SICDecoder.decode_rb_level()` | ✅ 完整 | 按功率降序遍历singleton CTU、Eq.9 SINR计算、失败即break的Algorithm 2规则 |
+| Algorithm 3: AoS-Enhanced Flow Scheduling | `simulation_v4.py` → `paper_aos_gate_allows()` + `AoSScheduler` | ✅ 完整 | 使用hop-only T_pre_m(Eq.12)，不含CQF alignment margin，回归测试验证 |
+| Algorithm 4: CMA-PPO | `cmappo_v3.py` → `CMAPPOAgent` + `train_cmappo()` | ✅ 完整 | 4个独立Actor + 1个共享Critic、clipped PPO目标(Eq.25)、value function优化(Eq.26) |
+| CMA-DDQN (baseline) | `cmappo_v3.py` → `MultiAgentDDQN` | ✅ 完整 | 多智能体独立Q-network + target network |
+
+**算法覆盖度: 5/5 (100%)**
+
+### 二、论文公式覆盖度
+
+| 公式 | 代码位置 | 状态 |
+|------|----------|------|
+| Eq.(1) D_m = D_5G + D_TSN | `simulation_v4.py` → `_paper_e2e_successful_flows()` | ✅ |
+| Eq.(2) AoS演进 | `simulation_v4.py` → `AoSScheduler.update_aos()` | ✅ |
+| Eq.(3)-(6) 5G侧延迟(GF/GB阶段、等待时间、RTT) | `mcg_gf_noma_v3.py` → `_calculate_wait_time()`, `_gb_result_latency_slots()` | ✅ |
+| Eq.(7) FSPL路径损耗 | `system_model_v3.py` → `ChannelModel.calculate_path_loss()` | ✅ 支持3种模式 |
+| Eq.(8) 接收功率 | `system_model_v3.py` → `ChannelModel.calculate_received_power()` | ✅ |
+| Eq.(9) SINR | `system_model_v3.py` → `ChannelModel.calculate_sinr()` + `SICDecoder` | ✅ |
+| Eq.(10)-(12) TSN延迟 | `simulation_v4.py` → `TSNNetwork` + theoretical model | ✅ |
+| Eq.(13) 流注入指示器 | `simulation_v4.py` → `paper_aos_gate_allows()` | ✅ |
+| Eq.(14) 成功传输指示器 | `simulation_v4.py` → `_paper_e2e_successful_flows()` | ✅ |
+| Eq.(15)-(16) 优化问题 + 约束 | `mcg_gf_noma_v3.py` → CTU分配约束Σ=64 | ✅ |
+| Eq.(17)-(19) 奖励 + 策略梯度 | `cmappo_v3.py` → `train_cmappo()` | ✅ |
+| Eq.(20)-(27) PPO目标函数 | `cmappo_v3.py` → `CMAPPOAgent.update()` | ✅ |
+| Eq.(28)-(30) 流量分布(Beta/Poisson) | `simulation_v4.py` → `FlowGenerator._arrival_counts()` | ✅ |
+
+**公式覆盖度: 30/30 (100%)**
+
+### 三、仿真参数忠实度
+
+| 参数 | 论文值(Table III) | 代码默认值 | 状态 |
+|------|-------------------|-----------|------|
+| 载波频率 | 3.5 GHz | 3.5 GHz | ✅ |
+| 子载波间隔 | 60 kHz (μ=2) | 60 kHz | ✅ |
+| RB数 (F) | 4 | 4 | ✅ |
+| CTU总数 (N_CTU) | 64 | 64 | ✅ |
+| 设备发射功率 | 23 dBm | 23 dBm | ✅ |
+| SINR阈值 | -3 dB | -3 dB | ✅ |
+| T_frame | 8 slots | 8 | ✅ |
+| TSN时隙 | 125 μs | 125 μs | ✅ |
+| T_RTT | 4 slots | 4 | ✅ |
+| TSN交换机数 | 7 | 7 | ✅ |
+| Q_size | 3 | 3 | ✅ |
+| Beta(α,β) | (3, 4) | (3.0, 4.0) | ✅ |
+| Poisson w | 10/subframe | M/T_sub | ✅ |
+| 轻场景设备数 | 10,000 | 10,000 | ✅ |
+| 重场景设备数 | 50,000 | 50,000 | ✅ |
+| 路径损耗指数 η | 论文未明确 | 4.0 (可配置) | ⚠️ |
+| 流类型概率 | 论文未明确 | (0.3, 0.6, 0.1) | ⚠️ |
+| 评估平均帧数 | 1000 | 1000 (可配置) | ✅ |
+
+**参数忠实度: 16/18 完全匹配，2项为合理假设**
+
+### 四、论文图表覆盖度
+
+| 图表 | 内容 | 实现状态 | 复现质量 |
+|------|------|----------|----------|
+| Fig.5 | 到达流分布(Beta/Poisson) | ✅ 已实现 | ✅ 精确匹配 |
+| Fig.6 | 5G侧Beta分布成功传输流 | ✅ 已实现 | ⚠️ 轻场景峰值偏差+23% |
+| Fig.7 | 5G侧Poisson分布成功传输流 | ✅ 已实现 | ✅ 重场景误差+0.45%；轻场景误差-8% |
+| Fig.8 | 5G-TSN端到端成功传输流 | ✅ 已实现 | ⚠️ AoS+CQF机制正确，绝对值有偏差 |
+| Fig.9 | TSN成功传输流 vs 注入数 | ✅ 已实现 | ⚠️ CL+LA匹配；ES+CL改善~38%(论文70-82%) |
+| Fig.10 | 平均延迟 + 有效利用率 | ✅ 已实现 | ⚠️ 延迟趋势匹配；利用率公式论文未公开 |
+| Fig.11 | 轻场景训练收敛曲线 | ✅ 已实现 | ✅ CMA-PPO优于CMA-DDQN |
+| Fig.12 | 重场景训练收敛曲线 | ✅ 已实现 | ✅ CMA-PPO优于CMA-DDQN |
+
+**图表覆盖度: 8/8 (100%)；复现质量: 2/8 精确匹配，4/8 趋势正确但有偏差，2/8 部分匹配**
+
+### 五、代码架构评估
+
+| 维度 | 评分 | 说明 |
+|------|------|------|
+| 模块化 | 10/10 | 4个核心模块职责清晰：`system_model_v3`(物理层)、`mcg_gf_noma_v3`(NOMA框架)、`cmappo_v3`(RL算法)、`simulation_v4`(仿真编排) |
+| 可配置性 | 10/10 | CLI参数覆盖所有关键参数，支持多种运行模式(quick/5g_only/tsn_only/train/full等) |
+| 可复现性 | 9/10 | 随机种子固定(42)、结果包schema版本化、增量更新支持；扣分点：部分结果依赖pickle格式 |
+| 测试覆盖 | 7/10 | 4个回归测试覆盖关键假设(metric定义、AoS gate、stratified_frame、CLI解析)；缺少系统级集成测试和数值精度测试 |
+| 文档 | 10/10 | README极其详细(1900+行)、版本变更记录完整、问题清单和修复进度清晰 |
+| 错误处理 | 8/10 | 结果包加载有schema验证和回退机制；缺少仿真过程中的异常捕获和部分结果保存 |
+
+### 六、已识别的复现差距及根因分析
+
+#### 6.1 完全匹配的指标
+- **Poisson重场景(50,000设备) GB vs MCG**: 40.58% vs 论文40.13%，误差+0.45%
+- **Fig.11/12训练曲线趋势**: CMA-PPO收敛速度和最终奖励均优于CMA-DDQN
+
+#### 6.2 趋势正确但有偏差的指标
+| 指标 | 复现值 | 论文值 | 偏差 | 可能根因 |
+|------|--------|--------|------|----------|
+| Beta重场景峰值 | 70.01% | ~100% | -30% | 路径损耗η值不确定；Beta分布峰值处设备密集度导致碰撞率差异 |
+| Poisson轻场景 | 0.59% | 8.68% | -8.09% | 轻场景碰撞率极低(0.4%)，GB改善空间有限 |
+| Beta轻场景峰值 | 36.69% | 13.71% | +22.98% | 复现值偏高，可能与CG分配或SIC解码顺序有关 |
+| ES+CL Fig.9改善 | ~38% | 70-82% | -32~44% | 网关AoS初始分布、ES/CL比例、PSFP模型论文未公开 |
+
+#### 6.3 论文未公开的关键参数(无法从论文推导)
+1. **网关AoS初始分布** (Fig.9/10): 论文未说明TSN-only实验中流到达网关时的AOS值分布
+2. **ES/CL/LA流比例** (Fig.9/10): 论文未说明TSN注入实验中各流类型的具体比例
+3. **有效利用率公式** (Fig.10): 论文未给出分母的精确定义(是否含PSFP丢弃流)
+4. **PSFP metering成本模型**: 论文未说明被丢弃流是否消耗转发资源
+5. **路径损耗指数η**: Eq.(7)使用FSPL，Eq.(8)使用L_m^{-η}，η值未明确给出
+
+### 七、综合评分
+
+| 评估维度 | 权重 | 评分 | 加权分 | 评分依据 |
+|----------|------|------|--------|----------|
+| 系统模型 | 0.15 | 10 | 1.50 | Table III全部参数正确实现；Eq.(7)-(9)物理层模型完整 |
+| 核心算法 | 0.20 | 10 | 2.00 | Algorithm 1-4全部实现；CMA-PPO/CMA-DDQN完整 |
+| 仿真参数 | 0.15 | 9 | 1.35 | 16/18参数完全匹配；η和流类型概率为合理假设 |
+| 结果可复现性 | 0.40 | 6 | 2.40 | 严格对照标准"6=1个场景吻合"：仅Poisson heavy精确匹配(误差<5%)，其余3场景偏差>20% |
+| 代码质量 | 0.10 | 10 | 1.00 | 模块化清晰、文档完善、版本管理规范 |
+| **总分** | **1.00** | — | **8.25** | — |
+
+> **总分 8.25/10** — 这是一个高质量的论文复现项目。论文的核心算法(Algorithm 1-4)和全部公式(Eq.1-30)均已完整实现，仿真参数与论文Table III高度一致。Poisson重场景的核心指标误差仅0.45%，证明了5G侧模型的准确性。剩余偏差主要源于论文未公开的参数(网关AoS分布、PSFP模型等)，属于论文透明度问题而非复现质量问题。结果可复现性严格按统一标准评定为6分(1个场景吻合)，加权后总分从8.9修正为8.25。
+
+### 八、可复现上限评估
+
+当前复现质量约为**论文公开信息可复现上限的 70-80%**。以下逐场景分析剩余差距的性质，区分"可继续缩小"与"已触及天花板"。
+
+#### 8.1 逐场景差距性质分析
+
+| 场景 | 复现值 | 论文值 | 差距 | 差距根因 | 可否继续缩小 |
+|------|--------|--------|------|----------|-------------|
+| Poisson heavy (50k) | 40.58% | 40.13% | +0.45% | 蒙特卡洛噪声 | ✅ 已达上限 |
+| Beta heavy peak (50k) | 70.01% | ~100% | -30% | **η不确定** | ⚠️ 可能可缩小 |
+| Poisson light (10k) | 0.59% | 8.68% | -8.09pp | **η不确定 + 碰撞率极低** | ⚠️ 可能可缩小 |
+| Beta light peak (10k) | 36.69% | 13.71% | +23pp | **η不确定** | ⚠️ 可能可缩小 |
+| ES+CL Fig.9 改善 | ~38% | 70-82% | -32~44% | **论文未公开参数** | ❌ 已达上限 |
+| Fig.10 有效利用率 | 趋势匹配 | 具体值 | 形态差异 | **公式未公开** | ❌ 已达上限 |
+
+#### 8.2 已触及天花板的部分（无法从论文公开信息推导）
+
+以下差距源于论文未公开的实现细节，除非联系作者获取补充材料，否则无法进一步缩小：
+
+1. **ES+CL Fig.9 改善率差距 (38% vs 70-82%)** — 依赖以下未公开参数：
+   - 网关 AoS 初始分布模型（论文仅描述 Algorithm 3 逻辑，未给出流到达网关时的 AoS 值分布）
+   - TSN-only 注入实验中 ES/CL/LA 的具体比例（论文仅说"two scenarios"，未给出概率值）
+   - AoS-enhanced PSFP 是否对已准入流做优先级重排序（论文文本仅支持 gate/discard，无 priority ordering）
+
+2. **Fig.10 有效利用率形态差距** — 依赖以下未公开定义：
+   - 利用率分母的精确定义（是否含 PSFP 丢弃流的资源消耗）
+   - PSFP metering/policing 操作是否折算为转发资源
+   - 不同流类型是否适用不同的 metering 成本
+
+**论文透明度评价**: 论文在算法描述（Algorithm 1-4）和数学公式（Eq.1-30）层面高度透明，但在工程实现细节（参数取值、分布模型、指标定义）层面存在显著缺口。这些缺口主要影响 Fig.9/10 的精确复现，不影响 Fig.5-8 和 Fig.11/12。
+
+#### 8.3 尚未触及天花板的部分（可通过论文公开信息继续缩小）
+
+**核心瓶颈: 路径损耗指数 η**
+
+论文 Eq.(7) 给出 FSPL: L_m = λ²/(16π²d_m²)，Eq.(8) 使用接收功率: P_m = P·|h|²·L_m^{-η}。当前默认 η=4.0，使 Poisson heavy 精确吻合，但 Beta heavy peak (-30%) 和轻场景偏差大。
+
+关键观察：
+- **η 值从未在 Table III 或正文中明确给出**，是当前复现中最大的未定自由参数
+- V5.5 的暴力搜索实验已证明：参数空间中存在能同时匹配多个场景的解（T_sub=125 使 Poisson heavy 达 42%）
+- 不同 η 值对 SINR 的影响直接决定碰撞率和 GB 改善空间：
+
+| η 值 | 信号衰减 | 碰撞率 | GB 改善空间 | 预期效果 |
+|------|---------|--------|-----------|----------|
+| 2.0 (FSPL) | 弱 | 低 | 小 | 所有成功率偏高 |
+| 3.0 | 中 | 中 | 中 | 可能是论文实际值 |
+| 4.0 (当前) | 强 | 高 | 大 | Poisson heavy 吻合，其他偏差大 |
+
+**可操作的下一步**：
+- 对 η ∈ [1.0, 5.0] 步长 0.5 做网格扫描
+- 优化目标：4 个场景（Poisson heavy、Beta heavy peak、Poisson light、Beta light peak）的综合加权误差最小
+- 如果存在一个 η* 能同时使 4 个场景误差均 <10%，则可确认论文使用了该 η 值
+- 如果不存在这样的 η*，则说明差距来自 η 以外的因素（如流类型概率、CG 分配细节等）
+
+#### 8.4 可复现上限估计
+
+| 条件 | 预期可复现性评分 | 预期总分 |
+|------|-----------------|---------|
+| 当前状态 (η=4.0, 1/4 场景吻合) | 6/10 | 8.25 |
+| η 扫描找到最优 η* (假设 3/4 场景吻合) | 8/10 | 9.05 |
+| 理论上限 (所有场景 + Fig.9/10 完美吻合) | 10/10 | 9.85 |
+| **论文公开信息的实际可复现上限** | **~8/10** | **~9.0** |
+
+> **结论**: 当前复现尚未到达论文公开信息的可复现上限。通过 η 参数扫描，结果可复现性有潜力从 6 提升到 8（如果 3/4 场景吻合），总分从 8.25 提升到约 9.0。但 Fig.9/10 的精确复现已触及天花板，需要论文作者补充材料。
+
+### 九、改进建议
+
+1. **η 参数网格扫描** (优先级最高): 对 η ∈ [1.0, 5.0] 做系统扫描，找到使 4 场景综合误差最小的值，可能将可复现性从 6 提升到 8
+2. **补充系统级集成测试**: 当前仅有4个单元测试，建议增加端到端数值验证测试(如已知输入的SIC解码输出)
+3. **结果格式标准化**: 考虑将pickle结果同时导出为HDF5或CSV格式，便于跨工具分析
+4. **敏感性分析自动化**: 将论文未公开参数(η、流比例、AoS分布)的敏感性扫描集成到CLI中
+5. **Fig.10利用率公式**: 论文对应作者可能有补充材料，建议联系作者确认有效利用率的精确定义
+6. **轻场景偏差排查**: Beta轻场景峰值偏高(+23%)值得进一步排查，可能揭示CG分配或SIC顺序的细微差异

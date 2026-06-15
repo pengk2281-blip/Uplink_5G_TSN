@@ -67,6 +67,34 @@ def _successful_transmission_count(results: List[TransmissionResult]) -> int:
     return len({result.flow_id for result in results if result.success})
 
 
+def fig67_success_count(flows: List[Flow],
+                        results: List[TransmissionResult],
+                        slot_duration_ms: float,
+                        metric: str = "bs_decoded") -> int:
+    """Count Fig. 6/7 successful transmissions with an explicit metric.
+
+    The paper labels Fig. 6/7 as "in 5G side", so the default is BS decoding.
+    Deadline-filtered counting is retained as a named diagnostic because the
+    optimization problem later uses deadline-constrained success.
+    """
+    if metric == "bs_decoded":
+        return _successful_transmission_count(results)
+    if metric == "deadline_satisfied":
+        return _successful_transmission_count_within_deadline(
+            flows, results, slot_duration_ms
+        )
+    raise ValueError("metric must be 'bs_decoded' or 'deadline_satisfied'")
+
+
+def paper_aos_gate_allows(params: SystemParameters, flow: Flow, slot: int) -> bool:
+    """Algorithm 3 AoS admission check using hop-only T_pre_m from Eq. (12)."""
+    generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
+    elapsed_ms = (flow.aos + slot - generation_slot) * params.slot_duration_ms
+    hop_slots = max(1, len(flow.path or []) - 1 or int(flow.hop_count or 1))
+    tsn_delay_ms = hop_slots * params.slot_duration_ms
+    return elapsed_ms + tsn_delay_ms <= flow.deadline
+
+
 def _successful_flow_results_within_deadline(flows: List[Flow],
                                              results: List[TransmissionResult],
                                              slot_duration_ms: float) -> List[Tuple[Flow, TransmissionResult]]:
@@ -744,7 +772,8 @@ class FullSimulationV4:
             num_devices, distribution, t_sub
         )
 
-    def run_5g_side_comparison(self, num_runs: int = 10) -> Dict:
+    def run_5g_side_comparison(self, num_runs: int = 10,
+                               success_metric: str = "bs_decoded") -> Dict:
         """运行5G侧性能对比 (Fig. 6/7)"""
         print(f"\n{'='*60}")
         print(f"运行5G侧仿真 - {self.scenario}场景, {self.num_devices}设备, {self.distribution}分布")
@@ -794,13 +823,16 @@ class FullSimulationV4:
                 devices = list(devices)
                 flows_list = list(flows)
 
-                # Fig. 6/7 are 5G-side figures: count flows decoded at the BS.
-                # Deadline filtering is applied later in E2E/Fig. 8.
+                # Fig. 6/7 are 5G-side figures.  Keep the default count as BS
+                # decoded flows; use success_metric="deadline_satisfied" only
+                # for sensitivity analysis against the optimization objective.
                 flows_gb = _clone_flows(flows_list)
                 results_gb, stats_gb = frameworks['gb_enhanced'].process_subframe(
                     devices, flows_gb, subframe
                 )
-                gb_ok = _successful_transmission_count(results_gb)
+                gb_ok = fig67_success_count(
+                    flows_gb, results_gb, self.params.slot_duration_ms, success_metric
+                )
                 gb_counts.append(gb_ok)
 
                 # MCG无GB
@@ -808,7 +840,9 @@ class FullSimulationV4:
                 results_mcg, stats_mcg = frameworks['mcg_no_gb'].process_subframe(
                     devices, flows_mcg, subframe
                 )
-                mcg_ok = _successful_transmission_count(results_mcg)
+                mcg_ok = fig67_success_count(
+                    flows_mcg, results_mcg, self.params.slot_duration_ms, success_metric
+                )
                 mcg_counts.append(mcg_ok)
 
                 # SCG (无GB)
@@ -816,7 +850,9 @@ class FullSimulationV4:
                 results_scg, stats_scg = frameworks['scg'].process_subframe(
                     devices, flows_scg, subframe
                 )
-                scg_ok = _successful_transmission_count(results_scg)
+                scg_ok = fig67_success_count(
+                    flows_scg, results_scg, self.params.slot_duration_ms, success_metric
+                )
                 scg_counts.append(scg_ok)
 
                 # SCG+GB diagnostic baseline
@@ -824,7 +860,9 @@ class FullSimulationV4:
                 results_scg_gb, stats_scg_gb = frameworks['scg_gb'].process_subframe(
                     devices, flows_scg_gb, subframe
                 )
-                scg_gb_ok = _successful_transmission_count(results_scg_gb)
+                scg_gb_ok = fig67_success_count(
+                    flows_scg_gb, results_scg_gb, self.params.slot_duration_ms, success_metric
+                )
                 scg_gb_counts.append(scg_gb_ok)
 
                 # 累积诊断统计 (使用GB增强框架的stats)
@@ -996,7 +1034,8 @@ class FullSimulationV4:
         return results
 
     def run_5g_side_comparison_with_agent(self, trained_agent,
-                                          num_runs: int = 10) -> Dict:
+                                          num_runs: int = 10,
+                                          success_metric: str = "bs_decoded") -> Dict:
         """
         使用训练好的CMA-PPO智能体运行5G侧对比
         GB增强框架使用智能体动态配置CG，MCG无GB和SCG使用静态配置
@@ -1067,7 +1106,9 @@ class FullSimulationV4:
                 results_gb, stats_gb = frameworks['gb_enhanced'].process_subframe(
                     devices, flows_gb, subframe, action_dicts
                 )
-                gb_ok = _successful_transmission_count(results_gb)
+                gb_ok = fig67_success_count(
+                    flows_gb, results_gb, self.params.slot_duration_ms, success_metric
+                )
                 gb_counts.append(gb_ok)
 
                 # 更新智能体观测（带历史序列）
@@ -1093,7 +1134,9 @@ class FullSimulationV4:
                 results_mcg, stats_mcg = frameworks['mcg_no_gb'].process_subframe(
                     devices, flows_mcg, subframe
                 )
-                mcg_ok = _successful_transmission_count(results_mcg)
+                mcg_ok = fig67_success_count(
+                    flows_mcg, results_mcg, self.params.slot_duration_ms, success_metric
+                )
                 mcg_counts.append(mcg_ok)
 
                 # SCG — 静态配置
@@ -1101,7 +1144,9 @@ class FullSimulationV4:
                 results_scg, stats_scg = frameworks['scg'].process_subframe(
                     devices, flows_scg, subframe
                 )
-                scg_ok = _successful_transmission_count(results_scg)
+                scg_ok = fig67_success_count(
+                    flows_scg, results_scg, self.params.slot_duration_ms, success_metric
+                )
                 scg_counts.append(scg_ok)
 
                 for key in diag_totals:

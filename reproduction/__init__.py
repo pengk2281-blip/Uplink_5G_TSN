@@ -1,0 +1,9 @@
+"""Shared reproduction helpers for experiment orchestration."""
+
+__all__ = [
+    "assumptions",
+    "grids",
+    "scoring",
+    "fig67",
+    "results",
+]
