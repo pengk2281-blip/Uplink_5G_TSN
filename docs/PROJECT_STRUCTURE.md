@@ -47,6 +47,9 @@ paper-backed implementation with fitted assumptions.
 
 ## Sensitivity And Audit Tools
 
+- `compare_fig67_profiles.py`
+  - Side-by-side Fig. 6/7 profile comparison for `paper_public` and
+    `ceiling_candidate`. Use this before interpreting isolated parameter scans.
 - `scan_path_loss_eta.py`
   - Scans the unpublished path-loss exponent assumption against Fig. 6/7
     targets.

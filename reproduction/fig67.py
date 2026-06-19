@@ -10,6 +10,7 @@ import numpy as np
 
 from reproduction.assumptions import (
     DEFAULT_FIG67_ASSUMPTION_PROFILE,
+    PAPER_SCG_TARGETS,
     PAPER_TARGETS,
     fig67_profile_metadata,
 )
@@ -64,6 +65,7 @@ def run_case(
     fig67_assumption_profile: str = DEFAULT_FIG67_ASSUMPTION_PROFILE,
     peak_window_mode: str = "default",
     peak_window_half_width: int = 5,
+    paired_framework_randomness: bool = False,
     quiet: bool = True,
 ) -> Dict[str, float]:
     """Run one Fig. 6/7 target case and return improvement metrics."""
@@ -78,9 +80,15 @@ def run_case(
     )
     if quiet:
         with contextlib.redirect_stdout(io.StringIO()):
-            results = sim.run_5g_side_comparison(num_runs=eval_runs)
+            results = sim.run_5g_side_comparison(
+                num_runs=eval_runs,
+                paired_framework_randomness=paired_framework_randomness,
+            )
     else:
-        results = sim.run_5g_side_comparison(num_runs=eval_runs)
+        results = sim.run_5g_side_comparison(
+            num_runs=eval_runs,
+            paired_framework_randomness=paired_framework_randomness,
+        )
     return improvement_metrics(results, peak_window_mode, peak_window_half_width)
 
 
@@ -91,6 +99,7 @@ def compare_targets(
     fig67_assumption_profile: str = DEFAULT_FIG67_ASSUMPTION_PROFILE,
     peak_window_mode: str = "default",
     peak_window_half_width: int = 5,
+    paired_framework_randomness: bool = False,
     quiet: bool = True,
 ) -> Dict:
     """Run the four public Fig. 6/7 targets for one assumption profile."""
@@ -105,6 +114,7 @@ def compare_targets(
             fig67_assumption_profile,
             peak_window_mode,
             peak_window_half_width,
+            paired_framework_randomness,
             quiet,
         )
         metric_name = str(spec["metric"])
@@ -122,6 +132,41 @@ def compare_targets(
                 else None
             ),
         }
+        scg_spec = PAPER_SCG_TARGETS.get((distribution, scenario))
+        if scg_spec:
+            scg_metric_name = str(scg_spec["metric"])
+            scg_target = float(scg_spec["target"])
+            scg_value = float(metrics[scg_metric_name])
+            baseline_value = (
+                (1.0 + scg_value / 100.0) / (1.0 + value / 100.0)
+                if (1.0 + value / 100.0) != 0.0
+                else None
+            )
+            baseline_expected = (
+                (1.0 + scg_target / 100.0) / (1.0 + target / 100.0)
+                if (1.0 + target / 100.0) != 0.0
+                else None
+            )
+            cases[f"{distribution}_{scenario}"].update({
+                "secondary_scg_metric": scg_metric_name,
+                "secondary_scg_value": scg_value,
+                "secondary_scg_target": scg_target,
+                "secondary_scg_abs_error": abs(scg_value - scg_target),
+                "secondary_scg_normalized_abs_error": (
+                    abs(scg_value - scg_target) / abs(scg_target)
+                    if scg_target
+                    else abs(scg_value)
+                ),
+                "secondary_scg_target_approximate": bool(
+                    scg_spec.get("approximate", False)
+                ),
+                "baseline_mcg_over_scg_value": baseline_value,
+                "baseline_mcg_over_scg_expected": baseline_expected,
+            })
+            if "evidence" in scg_spec:
+                cases[f"{distribution}_{scenario}"]["secondary_scg_evidence"] = str(
+                    scg_spec["evidence"]
+                )
 
     return {
         "profile": fig67_assumption_profile,

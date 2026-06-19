@@ -12,6 +12,30 @@ PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
     ("beta", "light"): {"metric": "peak", "target": 13.71},
 }
 
+PAPER_SCG_TARGETS: Dict[Tuple[str, str], Dict[str, float | str | bool]] = {
+    ("poisson", "heavy"): {
+        "metric": "overall_scg",
+        "target": 88.06,
+        "approximate": False,
+    },
+    ("poisson", "light"): {
+        "metric": "overall_scg",
+        "target": 12.97,
+        "approximate": False,
+    },
+    ("beta", "light"): {
+        "metric": "peak_scg",
+        "target": 18.29,
+        "approximate": False,
+    },
+    ("beta", "heavy"): {
+        "metric": "peak_scg",
+        "target": 600.0,
+        "approximate": True,
+        "evidence": "Paper text says more than about six times versus SCG-GF-NOMA.",
+    },
+}
+
 FIG67_ASSUMPTION_PROFILES = (
     "paper_public",
     "beta_peak_candidate",
@@ -46,13 +70,13 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "effective GB polling CTUs after control overhead",
                 "exact Beta peak extraction rule",
             ],
-            "scope": "Fig.6/Beta diagnostic only; not valid for Fig.7 Poisson alignment",
+            "scope": "Fig. 6/Beta diagnostic only; not valid for Fig. 7 Poisson alignment",
             "evidence": (
                 "Validated by scan_beta_peak_window.py as a plausible sensitivity "
                 "candidate for the Beta-heavy peak gap; not a paper-public default."
             ),
         }
-    raise ValueError(f"Unknown Fig.6/7 assumption profile: {profile}")
+    raise ValueError(f"Unknown Fig. 6/7 assumption profile: {profile}")
 
 
 def validate_fig67_profile_for_figures(profile: str, selected_figures: Set[int]) -> None:
@@ -60,7 +84,7 @@ def validate_fig67_profile_for_figures(profile: str, selected_figures: Set[int])
     fig67_profile_metadata(profile)
     if profile in ("beta_peak_candidate", "ceiling_candidate") and 7 in selected_figures:
         raise ValueError(
-            f"{profile} is validated only as a Fig.6/Beta diagnostic. "
-            "It over-shoots Fig.7 Poisson targets and must not be used as a "
-            "global Fig.6/7 reproduction profile."
+            f"{profile} is validated only as a Fig. 6/Beta diagnostic. "
+            "It over-shoots Fig. 7 Poisson targets and must not be used as a "
+            "global Fig. 6/7 reproduction profile."
         )

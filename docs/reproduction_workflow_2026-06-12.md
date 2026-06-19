@@ -37,6 +37,39 @@ the strongest Beta-heavy non-default candidate is available as an explicit
 profile. `ceiling_candidate` is the preferred name; `beta_peak_candidate`
 remains as a backward-compatible alias for historical commands:
 
+Before interpreting isolated scans, run the side-by-side profile comparison:
+
+```powershell
+python compare_fig67_profiles.py --profiles paper_public,ceiling_candidate --num-subframes 120 --eval-runs 2 --seed 42 --output results/fig67_profile_comparison.json
+```
+
+This report ranks profiles with the same unified Fig. 6/7 scoring path and
+keeps `paper_public` separate from the diagnostic `ceiling_candidate` track.
+It uses the same base seed for each profile, while the Fig. 6/7 runner applies
+the existing per-case seed offsets internally. Use it as the first-pass evidence
+for public-ceiling claims. The diagnostic track uses the documented
+`actual_peak` rule with peak-window half-width `6`; the paper-public track keeps
+the default theoretical peak-window setting.
+
+The report also includes secondary GB-vs-SCG diagnostics from the paper text.
+These values are not part of the primary ranking, but they help locate the
+remaining mismatch. Current evidence shows `paper_public` is already close to
+the paper's GB-vs-SCG heavy-load values, so the largest residual Fig. 6/7 gap is
+more likely tied to the MCG no-GB baseline than to a missing global GB boost.
+
+Optional paired-randomness diagnostic:
+
+```powershell
+python compare_fig67_profiles.py --profiles paper_public,ceiling_candidate --num-subframes 120 --eval-runs 2 --seed 42 --paired-framework-randomness --output results/fig67_profile_comparison_120sf_2runs_paired_rng.json
+```
+
+This starts each framework from the same access/channel RNG state within each
+subframe. It is useful for checking whether random CTU/channel samples are
+masking the GB-vs-MCG comparison, but it is not the default paper-public path.
+In the current 120-subframe, 2-run diagnostic, paired randomness worsens the
+paper-public normalized L1 score from `1.4189` to `2.1265`, so it should remain
+a diagnostic switch rather than a replacement for the default report.
+
 ```powershell
 python generate_paper_figures_v2.py --mode all --figures 6 --skip-training --num-subframes 200 --eval-runs 2 --fig67-assumption-profile ceiling_candidate --results-dir results --results-file paper_fig6_ceiling_candidate.pkl --output-dir figures_fig6_ceiling_candidate
 ```
@@ -123,6 +156,31 @@ python probe_agent_fig67.py --num-subframes 80 --eval-runs 1 --seed 42 --output 
 
 Current evidence: the existing `models/cmappo_*` checkpoints do not close the
 Beta-heavy gap and should not replace the static Fig. 6/7 entrypoint.
+
+## CMA-PPO Paper-Faithful Audit
+
+Before retraining CMA-PPO for Fig. 11/12 or using dynamic configuration as an
+explanation for Fig. 6/7, audit the paper action and reward interpretation:
+
+```powershell
+python diagnose_cmappo_dynamic_constraints.py --num-subframes 40 --eval-runs 1 --seed 42 --output results/cmappo_dynamic_constraint_diagnostic_smoke.json
+```
+
+This diagnostic evaluates legal fixed action sets through the CMA-PPO evaluation
+path with `paper_dynamic_repetition` projection. It does not change the
+paper-public Fig. 6/7 default and does not train a model.
+
+For paper-faithful Fig. 11/12 training experiments, make both non-default choices
+explicit:
+
+```powershell
+python generate_paper_figures_v2.py --mode all --figures 11-12 --cmappo-reward-mode paper_e2e_deadline --cmappo-action-projection-mode paper_dynamic_repetition
+```
+
+Interpretation rule: `paper_e2e_deadline` follows the paper's reward definition
+more closely, while `fiveg_deadline` preserves the historical engineering mode
+that removes TSN bottleneck noise from the training signal. Report the reward
+mode and action projection mode beside any Fig. 11/12 or dynamic Fig. 6/7 claim.
 
 ## Fig. 9/10 Under-Specified Areas
 

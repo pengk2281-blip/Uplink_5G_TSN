@@ -544,6 +544,10 @@ Uplink_5G_TSN/
 ├── paper_analysis.md                # 论文分析
 ├── paper_v6.md                      # 论文转换(v6)
 ├── uplink_paper_converted.md        # 论文转换(原始)
+├── docs/
+│   ├── reproduction_workflow_2026-06-12.md          # 复现工作流命令
+│   ├── reproducibility_ceiling_assessment_2026-06-12.md  # 复现天花板评估
+│   └── PROJECT_STRUCTURE.md                         # 项目结构说明
 │
 ├── # 训练模型
 ├── models/
@@ -551,6 +555,22 @@ Uplink_5G_TSN/
 │   ├── cmappo_light_poisson.pt      # CMA-PPO Light Poisson模型
 │   ├── cmappo_heavy_beta.pt         # CMA-PPO Heavy Beta模型
 │   └── cmappo_heavy_poisson.pt      # CMA-PPO Heavy Poisson模型
+│
+├── # 模块化复现包 (2026-06-14 新增)
+├── reproduction/
+│   ├── __init__.py                  # 包初始化
+│   ├── assumptions.py               # 论文假设配置 (PAPER_TARGETS, profiles)
+│   ├── grids.py                     # 参数网格解析工具
+│   ├── scoring.py                   # Fig.6/7 统一评分
+│   ├── fig67.py                     # Fig.6/7 专用逻辑
+│   └── results.py                   # 结果元数据处理
+│
+├── # 敏感性扫描脚本 (2026-06-14 新增)
+├── scan_path_loss_eta.py            # η 参数敏感性扫描
+├── scan_5g_sensitivity.py           # η + GB capacity + flow mix 联合扫描
+├── scan_beta_peak_window.py         # Beta 峰值窗口诊断
+├── compare_fig67_profiles.py        # paper_public vs ceiling_candidate 对比
+├── probe_agent_fig67.py             # 训练 agent Fig.6/7 诊断
 │
 └── figures/                         # 生成的图表 (Fig. 5-12)
 ```
@@ -645,6 +665,31 @@ run_training_curves()          # Fig.11/12: RL训练
 - 流混合比例: 论文未明确给出，代码使用合理假设 (cl_la: 60/40, es_cl: 80/20)
 - es_cl 分时策略: 闭环流在前半时隙(0-3)，紧急停止在后半时隙(4-7)
 - CQF 对齐延迟: `T_frame // 4 = 2` slots 的 ping-pong 门对齐等待
+
+### 模块化敏感性扫描 (2026-06-14 新增)
+
+```bash
+# η 参数敏感性扫描
+python scan_path_loss_eta.py --etas 1.0-5.0:0.5 --num-subframes 120 --eval-runs 2 --output results/path_loss_eta_scan.json
+
+# η + GB capacity + flow mix 联合扫描
+python scan_5g_sensitivity.py --etas 1.0,2.0,4.0 --gb-polling-ctus 1-3:1 --flow-mixes "0.3/0.6/0.1;0.2/0.7/0.1" --num-subframes 80 --eval-runs 1 --seed 42 --output results/5g_sensitivity_scan.json
+
+# Beta 峰值窗口诊断
+python scan_beta_peak_window.py --window-half-widths 0-10:1 --num-subframes 120 --eval-runs 2 --eta 4.0 --output results/beta_peak_window_scan.json
+
+# paper_public vs ceiling_candidate 对比
+python compare_fig67_profiles.py --profiles paper_public,ceiling_candidate --num-subframes 120 --eval-runs 2 --seed 42 --output results/fig67_profile_comparison.json
+
+# 训练 agent Fig.6/7 诊断
+python probe_agent_fig67.py --num-subframes 80 --eval-runs 1 --seed 42 --output results/agent_fig67_probe.json
+```
+
+**双轨策略说明:**
+- `paper_public`: 默认轨道，仅使用论文公开参数
+- `ceiling_candidate`: 诊断轨道，包含合理假设（η=2, GB polling=3）
+
+详见 `docs/reproduction_workflow_2026-06-12.md` 和 `docs/reproducibility_ceiling_assessment_2026-06-12.md`。
 
 ### 运行V3版仿真
 

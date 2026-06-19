@@ -178,6 +178,71 @@ def _reserved_ctu_capacity(params: SystemParameters,
     return reserved_slots * ctus_per_reserved_slot
 
 
+def _allocate_ctu_counts(total_ctus: int, weights: List[int]) -> List[int]:
+    """Allocate an integer CTU budget from positive action weights."""
+    if not weights:
+        return []
+    safe_weights = [max(1, int(weight)) for weight in weights]
+    weight_sum = sum(safe_weights)
+    counts = [
+        max(1, round(weight / weight_sum * total_ctus))
+        for weight in safe_weights
+    ]
+    drift = total_ctus - sum(counts)
+    counts[int(np.argmax(counts))] += drift
+    return counts
+
+
+def project_cg_action_configs(
+    params: SystemParameters,
+    frame_structure: FrameStructure,
+    action_dicts: List[Dict],
+    projection_mode: str = "static_mcg_slots",
+) -> List[Dict]:
+    """Project CMA-PPO actions into legal CG configs.
+
+    ``static_mcg_slots`` preserves the historical Fig. 3 MCG-slot layout and
+    only uses the action repetition as metadata for latency.  The diagnostic
+    ``paper_dynamic_repetition`` mode lets ``N_r_i`` control the active MCG
+    CTU window while clipping ``N_s_i + N_r_i`` to the four CTU slots in Fig. 3.
+    Both modes enforce Eq. (16a): ``sum_i N_CTU_i = N_CTU``.
+    """
+    if len(action_dicts) != params.num_cgs:
+        raise ValueError(f"Expected {params.num_cgs} CG actions")
+    if projection_mode not in ("static_mcg_slots", "paper_dynamic_repetition"):
+        raise ValueError(
+            "projection_mode must be 'static_mcg_slots' or 'paper_dynamic_repetition'"
+        )
+
+    base_configs = frame_structure.get_cg_configurations()
+    ctu_counts = _allocate_ctu_counts(
+        params.total_ctus,
+        [int(action.get("ctu", 1)) for action in action_dicts],
+    )
+
+    projected = []
+    for i, action in enumerate(action_dicts):
+        base = base_configs[i]
+        start_offset = max(0, min(int(action.get("offset", base["start_offset"])), params.T_CTU - 1))
+        requested_repetition = max(1, int(action.get("repetition", base["max_repetitions"])))
+        if projection_mode == "paper_dynamic_repetition":
+            mcg_slots = max(1, min(requested_repetition, params.T_CTU - start_offset))
+            max_repetitions = mcg_slots
+        else:
+            mcg_slots = base["mcg_ctu_slots"]
+            max_repetitions = requested_repetition
+        projected.append({
+            "cg_id": i,
+            "start_offset": start_offset,
+            "ctu_count": max(1, ctu_counts[i]),
+            "mcg_ctu_slots": mcg_slots,
+            "max_repetitions": max_repetitions,
+            "reserved_ctu_slots": max(0, int(action.get("gb", base["reserved_ctu_slots"]))),
+        })
+
+    return projected
+
+
 def _build_ctu_pool(params: SystemParameters,
                     total_ctus: int,
                     num_slots: int) -> Dict[int, CTUInfo]:
@@ -710,6 +775,19 @@ class GBEnhancedMCGGFNOMA:
         N_r_i（MCG slot 数 / max_repetitions）保持静态不变，不被 ctu 动作修改，
         避免错误地改变MCG时隙结构。
         """
+        projection_mode = getattr(
+            self.params,
+            "cmappo_action_projection_mode",
+            "static_mcg_slots",
+        )
+        self.cg_configs = project_cg_action_configs(
+            self.params,
+            self.frame_structure,
+            action_dicts,
+            projection_mode=projection_mode,
+        )
+        return
+
         raw_weights = [max(1, action['ctu'] + 1) for action in action_dicts]
         weight_sum = sum(raw_weights)
         base_configs = self.frame_structure.get_cg_configurations()

@@ -74,7 +74,20 @@ def improvement_metrics(
 
     lo, hi = select_peak_window(results, peak_window_mode, peak_window_half_width)
     peak = window_improvement(results, lo, hi)
-    return {"overall": overall, "peak": peak, "peak_window_lo": lo, "peak_window_hi": hi}
+    metrics = {"overall": overall, "peak": peak, "peak_window_lo": lo, "peak_window_hi": hi}
+
+    if "scg_avg" in results:
+        scg = np.asarray(results["scg_avg"], dtype=float)
+        metrics["overall_scg"] = (
+            float((gb.sum() - scg.sum()) / scg.sum() * 100.0) if scg.sum() > 0 else 0.0
+        )
+        gb_peak = gb[lo:hi].mean()
+        scg_peak = scg[lo:hi].mean()
+        metrics["peak_scg"] = (
+            float((gb_peak - scg_peak) / scg_peak * 100.0) if scg_peak > 0 else 0.0
+        )
+
+    return metrics
 
 
 def score_cases(cases: Dict[str, Dict[str, float | str]]) -> Dict[str, float]:

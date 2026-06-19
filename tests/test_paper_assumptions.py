@@ -14,7 +14,17 @@ from scan_5g_sensitivity import case_seed, parse_flow_mix_grid, parse_int_grid
 from scan_5g_sensitivity import select_peak_window
 from scan_path_loss_eta import normalized_abs_error, parse_float_grid
 from simulation_v4 import fig67_success_count, paper_aos_gate_allows
-from system_model_v3 import Flow, FlowType, SystemParameters
+from system_model_v3 import Flow, FlowType, SystemParameters, create_system
+
+
+def create_system_for_test(params=None):
+    if params is None:
+        return create_system()
+    system_model = __import__("system_model_v3")
+    channel_model = system_model.ChannelModel(params)
+    frame_structure = system_model.FrameStructure(params)
+    sic_decoder = system_model.SICDecoder(params, channel_model)
+    return params, channel_model, frame_structure, sic_decoder
 
 
 class PaperAssumptionTests(unittest.TestCase):
@@ -50,6 +60,31 @@ class PaperAssumptionTests(unittest.TestCase):
                 metric="deadline_satisfied",
             ),
             0,
+        )
+
+    def test_fig67_first_subframe_pairs_gb_and_mcg_gf_randomness(self):
+        import contextlib
+        import io
+        import numpy as np
+        from simulation_v4 import FullSimulationV4
+
+        np.random.seed(1)
+        sim = FullSimulationV4(
+            num_devices=50000,
+            num_subframes=1,
+            distribution="poisson",
+            t_sub=1000,
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            results = sim.run_5g_side_comparison(
+                num_runs=1,
+                paired_framework_randomness=True,
+            )
+
+        self.assertEqual(results["flow_counts_avg"][0], 46.0)
+        self.assertEqual(
+            results["gb_enhanced_avg"][0],
+            results["mcg_no_gb_avg"][0],
         )
 
     def test_paper_aos_gate_uses_hop_only_tpre_without_cqf_alignment_margin(self):
@@ -234,6 +269,70 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertAlmostEqual(scored["absolute_l1"], 30.0)
         self.assertAlmostEqual(scored["normalized_l1"], 0.7)
 
+    def test_reproduction_scoring_reports_scg_comparison_when_available(self):
+        from reproduction.scoring import improvement_metrics as shared_improvement_metrics
+
+        metrics = shared_improvement_metrics(
+            {
+                "gb_enhanced_avg": [2.0, 4.0],
+                "mcg_no_gb_avg": [1.0, 2.0],
+                "scg_avg": [1.0, 1.0],
+                "peak_window": (0, 2),
+            }
+        )
+
+        self.assertAlmostEqual(metrics["overall"], 100.0)
+        self.assertAlmostEqual(metrics["overall_scg"], 200.0)
+        self.assertAlmostEqual(metrics["peak"], 100.0)
+        self.assertAlmostEqual(metrics["peak_scg"], 200.0)
+
+    def test_fig67_comparison_includes_secondary_scg_targets(self):
+        import reproduction.fig67 as fig67
+        from reproduction.assumptions import PAPER_SCG_TARGETS
+
+        original_run_case = fig67.run_case
+
+        def fake_run_case(*args, **kwargs):
+            return {
+                "overall": 40.13,
+                "peak": 100.0,
+                "overall_scg": 88.06,
+                "peak_scg": 600.0,
+                "peak_window_lo": 1,
+                "peak_window_hi": 3,
+            }
+
+        fig67.run_case = fake_run_case
+        try:
+            summary = fig67.compare_targets(
+                num_subframes=4,
+                eval_runs=1,
+                seed=42,
+            )
+        finally:
+            fig67.run_case = original_run_case
+
+        self.assertEqual(PAPER_SCG_TARGETS[("poisson", "heavy")]["target"], 88.06)
+        self.assertEqual(
+            summary["cases"]["poisson_heavy"]["secondary_scg_target"],
+            88.06,
+        )
+        self.assertEqual(
+            summary["cases"]["poisson_heavy"]["secondary_scg_value"],
+            88.06,
+        )
+        self.assertTrue(
+            summary["cases"]["beta_heavy"]["secondary_scg_target_approximate"]
+        )
+        self.assertAlmostEqual(
+            summary["cases"]["poisson_heavy"]["baseline_mcg_over_scg_expected"],
+            (1.0 + 88.06 / 100.0) / (1.0 + 40.13 / 100.0),
+        )
+        self.assertAlmostEqual(
+            summary["cases"]["poisson_heavy"]["baseline_mcg_over_scg_value"],
+            (1.0 + 88.06 / 100.0) / (1.0 + 40.13 / 100.0),
+        )
+
     def test_reproduction_fig67_make_sim_from_profile_matches_existing_make_sim(self):
         from reproduction.fig67 import make_sim_from_profile
 
@@ -285,6 +384,222 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(result["metadata"]["profile"], "paper_public")
         self.assertTrue(result["metadata"]["paper_public_default"])
         self.assertEqual(len(result["rows"]), 1)
+
+    def test_profile_report_ranks_by_normalized_l1_and_marks_tracks(self):
+        from compare_fig67_profiles import build_profile_report
+
+        summaries = [
+            {
+                "profile": "paper_public",
+                "profile_metadata": {
+                    "paper_public_default": True,
+                    "unpublished_assumptions": [],
+                },
+                "score": {"normalized_l1": 1.25},
+                "cases": [],
+            },
+            {
+                "profile": "ceiling_candidate",
+                "profile_metadata": {
+                    "paper_public_default": False,
+                    "unpublished_assumptions": ["eta"],
+                },
+                "score": {"normalized_l1": 0.75},
+                "cases": [],
+            },
+        ]
+
+        report = build_profile_report(
+            summaries,
+            profiles=["paper_public", "ceiling_candidate"],
+            num_subframes=40,
+            eval_runs=1,
+            seed=42,
+        )
+
+        self.assertEqual(
+            [entry["profile"] for entry in report["ranking"]],
+            ["ceiling_candidate", "paper_public"],
+        )
+        self.assertFalse(report["profiles"]["ceiling_candidate"]["paper_public_default"])
+        self.assertEqual(report["profiles"]["paper_public"]["track"], "paper_public")
+        self.assertEqual(report["profiles"]["ceiling_candidate"]["track"], "diagnostic")
+        self.assertIn("eta", report["profiles"]["ceiling_candidate"]["unpublished_assumptions"])
+
+    def test_profile_runner_uses_same_seed_for_fair_profile_comparison(self):
+        import compare_fig67_profiles as comparer
+
+        seen = []
+        original_compare_targets = comparer.compare_targets
+
+        def fake_compare_targets(**kwargs):
+            seen.append(
+                (
+                    kwargs["fig67_assumption_profile"],
+                    kwargs["seed"],
+                    kwargs["peak_window_mode"],
+                    kwargs["peak_window_half_width"],
+                )
+            )
+            return {
+                "profile": kwargs["fig67_assumption_profile"],
+                "cases": {},
+                "score": {"normalized_l1": 0.0},
+            }
+
+        comparer.compare_targets = fake_compare_targets
+        try:
+            comparer.run_profiles(
+                ["paper_public", "ceiling_candidate"],
+                num_subframes=4,
+                eval_runs=1,
+                seed=99,
+            )
+        finally:
+            comparer.compare_targets = original_compare_targets
+
+        self.assertEqual(
+            seen,
+            [
+                ("paper_public", 99, "default", 5),
+                ("ceiling_candidate", 99, "actual_peak", 6),
+            ],
+        )
+
+    def test_static_matrix_parsers_and_seed_aggregation(self):
+        from sweep_fig67_static_matrix import (
+            aggregate_seed_runs,
+            parse_peak_configs,
+            parse_seed_values,
+        )
+
+        self.assertEqual(parse_seed_values("42-44"), [42, 43, 44])
+        self.assertEqual(parse_seed_values("44-42"), [44, 43, 42])
+        self.assertEqual(
+            parse_peak_configs("default:5,actual_peak:0"),
+            [("default", 5), ("actual_peak", 0)],
+        )
+
+        aggregate = aggregate_seed_runs(
+            [
+                {
+                    "score": {"normalized_l1": 1.0, "absolute_l1": 10.0},
+                    "cases": {
+                        "beta_heavy": {
+                            "metric": "peak",
+                            "target": 100.0,
+                            "value": 90.0,
+                            "abs_error": 10.0,
+                            "normalized_abs_error": 0.1,
+                        }
+                    },
+                },
+                {
+                    "score": {"normalized_l1": 2.0, "absolute_l1": 20.0},
+                    "cases": {
+                        "beta_heavy": {
+                            "metric": "peak",
+                            "target": 100.0,
+                            "value": 110.0,
+                            "abs_error": 10.0,
+                            "normalized_abs_error": 0.1,
+                        }
+                    },
+                },
+            ]
+        )
+
+        self.assertAlmostEqual(aggregate["score"]["mean_normalized_l1"], 1.5)
+        self.assertEqual(
+            aggregate["cases"]["beta_heavy"]["seed_values"],
+            [90.0, 110.0],
+        )
+
+    def test_cmappo_action_projection_can_use_paper_dynamic_repetition(self):
+        from mcg_gf_noma_v3 import project_cg_action_configs
+
+        params = SystemParameters()
+        _, _, frame_structure, _ = create_system_for_test(params)
+        actions = [
+            {"ctu": 16, "offset": 0, "repetition": 4, "gb": 0},
+            {"ctu": 8, "offset": 1, "repetition": 4, "gb": 1},
+            {"ctu": 4, "offset": 2, "repetition": 4, "gb": 2},
+            {"ctu": 1, "offset": 3, "repetition": 4, "gb": 3},
+        ]
+
+        projected = project_cg_action_configs(
+            params,
+            frame_structure,
+            actions,
+            projection_mode="paper_dynamic_repetition",
+        )
+
+        self.assertEqual(sum(c["ctu_count"] for c in projected), params.total_ctus)
+        self.assertEqual([c["mcg_ctu_slots"] for c in projected], [4, 3, 2, 1])
+        self.assertEqual([c["max_repetitions"] for c in projected], [4, 3, 2, 1])
+        self.assertEqual([c["reserved_ctu_slots"] for c in projected], [0, 1, 2, 3])
+
+    def test_cmappo_environment_paper_reward_counts_e2e_deadline_success(self):
+        from simulation_v4 import CMAEnvironment
+
+        params, channel_model, frame_structure, sic_decoder = create_system_for_test()
+        env = CMAEnvironment(
+            params,
+            channel_model,
+            frame_structure,
+            sic_decoder,
+            num_devices=1,
+            distribution="poisson",
+            total_subframes=1,
+            reward_mode="paper_e2e_deadline",
+        )
+
+        flow = Flow(
+            flow_id=1,
+            device_id=1,
+            flow_type=FlowType.EMERGENCY_STOP,
+            generation_time=0.0,
+            deadline=1.0,
+            deadline_slots=8,
+            hop_count=1,
+        )
+        result = TransmissionResult(
+            flow_id=1,
+            device_id=1,
+            success=True,
+            latency_slots=1,
+            stage="gf",
+            deadline_satisfied=False,
+        )
+
+        self.assertEqual(env._reward_from_results([flow], [result]), 1.0)
+        flow.deadline = 0.125
+        self.assertEqual(env._reward_from_results([flow], [result]), 0.0)
+
+    def test_constrained_dynamic_diagnostic_ranks_paper_legal_actions(self):
+        from diagnose_cmappo_dynamic_constraints import rank_action_candidates
+
+        cases = [
+            {
+                "name": "baseline",
+                "cases": {
+                    "poisson_heavy": {"value": 30.0, "target": 40.0},
+                    "beta_heavy": {"value": 50.0, "target": 100.0},
+                },
+            },
+            {
+                "name": "paper_dynamic",
+                "cases": {
+                    "poisson_heavy": {"value": 39.0, "target": 40.0},
+                    "beta_heavy": {"value": 70.0, "target": 100.0},
+                },
+            },
+        ]
+
+        ranked = rank_action_candidates(cases)
+
+        self.assertEqual(ranked[0]["name"], "paper_dynamic")
+        self.assertLess(ranked[0]["score"]["normalized_l1"], ranked[1]["score"]["normalized_l1"])
 
 
 if __name__ == "__main__":

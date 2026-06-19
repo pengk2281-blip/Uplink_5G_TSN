@@ -514,6 +514,8 @@ class FlowGenerator:
         # Fig. 6/7 evaluate the 5G access window. Within the four CTU slots,
         # slots 0-2 use CG2/CG3/CG4 in the current subframe, while slot 3 is
         # the Fig. 3 Case-1 boundary and waits for CG1 in the next subframe.
+        # Keep Fig. 6/7 on the conservative MCG-slot default; full-slot
+        # generation remains a diagnostic axis rather than a paper-public fix.
         slot_in_subframe = np.random.randint(0, self.params.mcg_ctu_slots)
         generation_time = (current_subframe * self.params.T_frame + slot_in_subframe) * self.params.slot_duration_ms
 
@@ -546,10 +548,14 @@ class CMAEnvironment:
                  distribution: str = "beta",
                  total_subframes: int = 1000,
                  t_sub: int = 1000,
-                 history_length: int = 4):
+                 history_length: int = 4,
+                 reward_mode: str = "fiveg_deadline"):
         self.params = params
         self.total_subframes = total_subframes
         self.history_length = history_length  # 历史观测长度
+        if reward_mode not in ("fiveg_deadline", "paper_e2e_deadline"):
+            raise ValueError("reward_mode must be 'fiveg_deadline' or 'paper_e2e_deadline'")
+        self.reward_mode = reward_mode
 
         # 创建组件
         self.mcg_framework = GBEnhancedMCGGFNOMA(
@@ -653,8 +659,7 @@ class CMAEnvironment:
         for flow in arrived:
             flow.is_received_at_dest = True
 
-        # 计算奖励（使用5G侧成功率，去除TSN瓶颈对reward信号的干扰）
-        reward = float(len(successful_flows))
+        reward = self._reward_from_results(flows, results_5g)
 
         # 计算每个Agent的局部观测（使用5G侧结果）
         cg_stats = stats_5g.get('cg_stats', {})
@@ -677,6 +682,25 @@ class CMAEnvironment:
         }
 
         return observations, reward, done, info
+
+    def _reward_from_results(
+        self,
+        flows: List[Flow],
+        results_5g: List[TransmissionResult],
+    ) -> float:
+        """Compute CMA-PPO reward under an explicit reward mode."""
+        if self.reward_mode == "fiveg_deadline":
+            return float(len(_successful_flows_within_deadline(
+                flows,
+                results_5g,
+                self.params.slot_duration_ms,
+            )))
+        return float(len(_paper_e2e_successful_flows(
+            flows,
+            results_5g,
+            self.tsn_network,
+            self.params.slot_duration_ms,
+        )))
 
     def _compute_observations(self, stats_5g: Dict,
                                success_count: int,
@@ -773,7 +797,8 @@ class FullSimulationV4:
         )
 
     def run_5g_side_comparison(self, num_runs: int = 10,
-                               success_metric: str = "bs_decoded") -> Dict:
+                               success_metric: str = "bs_decoded",
+                               paired_framework_randomness: bool = False) -> Dict:
         """运行5G侧性能对比 (Fig. 6/7)"""
         print(f"\n{'='*60}")
         print(f"运行5G侧仿真 - {self.scenario}场景, {self.num_devices}设备, {self.distribution}分布")
@@ -822,11 +847,16 @@ class FullSimulationV4:
                 devices, flows = zip(*flows_data)
                 devices = list(devices)
                 flows_list = list(flows)
+                access_rng_state = (
+                    np.random.get_state() if paired_framework_randomness else None
+                )
 
                 # Fig. 6/7 are 5G-side figures.  Keep the default count as BS
                 # decoded flows; use success_metric="deadline_satisfied" only
                 # for sensitivity analysis against the optimization objective.
                 flows_gb = _clone_flows(flows_list)
+                if paired_framework_randomness:
+                    np.random.set_state(access_rng_state)
                 results_gb, stats_gb = frameworks['gb_enhanced'].process_subframe(
                     devices, flows_gb, subframe
                 )
@@ -837,6 +867,8 @@ class FullSimulationV4:
 
                 # MCG无GB
                 flows_mcg = _clone_flows(flows_list)
+                if paired_framework_randomness:
+                    np.random.set_state(access_rng_state)
                 results_mcg, stats_mcg = frameworks['mcg_no_gb'].process_subframe(
                     devices, flows_mcg, subframe
                 )
@@ -847,6 +879,8 @@ class FullSimulationV4:
 
                 # SCG (无GB)
                 flows_scg = _clone_flows(flows_list)
+                if paired_framework_randomness:
+                    np.random.set_state(access_rng_state)
                 results_scg, stats_scg = frameworks['scg'].process_subframe(
                     devices, flows_scg, subframe
                 )
@@ -857,6 +891,8 @@ class FullSimulationV4:
 
                 # SCG+GB diagnostic baseline
                 flows_scg_gb = _clone_flows(flows_list)
+                if paired_framework_randomness:
+                    np.random.set_state(access_rng_state)
                 results_scg_gb, stats_scg_gb = frameworks['scg_gb'].process_subframe(
                     devices, flows_scg_gb, subframe
                 )
@@ -864,6 +900,11 @@ class FullSimulationV4:
                     flows_scg_gb, results_scg_gb, self.params.slot_duration_ms, success_metric
                 )
                 scg_gb_counts.append(scg_gb_ok)
+                if paired_framework_randomness:
+                    # Diagnostic mode: compare frameworks against the same
+                    # access/channel random sample and keep later traffic
+                    # generation independent of framework-specific draws.
+                    np.random.set_state(access_rng_state)
 
                 # 累积诊断统计 (使用GB增强框架的stats)
                 for key in diag_totals:
@@ -1191,6 +1232,18 @@ class FullSimulationV4:
             if gf_total > 0:
                 print(f"  GF成功率: {diag_totals['gf_success']/gf_total*100:.1f}%")
 
+        # 峰值窗口（与静态版本一致，供 improvement_metrics 使用）
+        flow_avg = results['flow_counts_avg']
+        if self.distribution == 'beta':
+            peak_idx = int(0.4 * self.num_subframes)
+        else:
+            peak_idx = int(np.argmax(flow_avg))
+        window = 5
+        lo = max(0, peak_idx - window)
+        hi = min(self.num_subframes, peak_idx + window + 1)
+        results['peak_subframe'] = peak_idx
+        results['peak_window'] = (lo, hi)
+
         results['diagnostics'] = diag_totals
         results['gb_total'] = gb_total
         results['mcg_total'] = mcg_total
@@ -1487,7 +1540,9 @@ class FullSimulationV4:
     def run_cma_ppo_training(self, num_episodes: int = 100,
                              total_subframes: int = 1000,
                              auto_evaluate: bool = True,
-                             num_eval_runs: int = 3) -> Dict:
+                             num_eval_runs: int = 3,
+                             reward_mode: str = "fiveg_deadline",
+                             action_projection_mode: str = "static_mcg_slots") -> Dict:
         """运行CMA-PPO训练 (Fig. 11/12)
 
         Args:
@@ -1499,15 +1554,18 @@ class FullSimulationV4:
         print(f"\n{'='*60}")
         print(f"运行CMA-PPO训练 - {self.scenario}场景")
         print(f"  训练轮次: {num_episodes}, 子帧数: {total_subframes}")
+        print(f"  reward_mode: {reward_mode}, action_projection_mode: {action_projection_mode}")
         print(f"{'='*60}")
 
         # 创建环境
+        self.params.cmappo_action_projection_mode = action_projection_mode
         env = CMAEnvironment(
             self.params, self.channel_model, self.frame_structure, self.sic_decoder,
             num_devices=self.num_devices,
             distribution=self.distribution,
             total_subframes=total_subframes,
-            t_sub=self.t_sub
+            t_sub=self.t_sub,
+            reward_mode=reward_mode
         )
 
         # 创建CMA-PPO智能体
@@ -1527,7 +1585,9 @@ class FullSimulationV4:
             'episodes': list(range(num_episodes)),
             'cmappo_rewards': cmappo_rewards,
             'ddqn_rewards': ddqn_rewards,
-            'training_stats': cmappo_agent.training_stats
+            'training_stats': cmappo_agent.training_stats,
+            'reward_mode': reward_mode,
+            'action_projection_mode': action_projection_mode,
         }
 
         # 统计

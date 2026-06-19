@@ -1096,6 +1096,8 @@ def run_training_curves(
     num_subframes: int,
     train_episodes: int,
     train_eval_runs: int,
+    reward_mode: str = "fiveg_deadline",
+    action_projection_mode: str = "static_mcg_slots",
 ) -> Dict[str, Dict]:
     num_devices = scenario_devices(scenario)
     curves = {}
@@ -1117,6 +1119,8 @@ def run_training_curves(
                 total_subframes=num_subframes,
                 auto_evaluate=False,
                 num_eval_runs=train_eval_runs,
+                reward_mode=reward_mode,
+                action_projection_mode=action_projection_mode,
             )
             curves[distribution]["num_subframes"] = num_subframes
         finally:
@@ -1215,6 +1219,7 @@ def build_result_package(
     injection_counts: List[int],
     selected_figures: Set[int],
     existing_package: Dict[str, Any] | None = None,
+    results_path: Path | None = None,
 ) -> Dict[str, Any]:
     """Run the simulation side and return reusable plotting inputs.
 
@@ -1252,8 +1257,16 @@ def build_result_package(
         "fig67_assumption_profile": fig67_profile_metadata(args.fig67_assumption_profile),
     }
 
+    def _checkpoint(msg):
+        if results_path is not None:
+            print(f"  [checkpoint] {msg}, saving...", flush=True)
+            save_result_package(package, results_path)
+        else:
+            print(f"  [checkpoint] {msg}", flush=True)
+
     if 5 in selected_figures:
         package["fig5"] = run_fig5_data(args.num_subframes)
+        _checkpoint("Fig.5 done")
 
     if 6 in selected_figures:
         package["fig6_7"]["beta"] = {
@@ -1272,6 +1285,7 @@ def build_result_package(
                 args.fig67_assumption_profile,
             ),
         }
+        _checkpoint("Fig.6 done")
 
     if 7 in selected_figures:
         package["fig6_7"]["poisson"] = {
@@ -1290,6 +1304,7 @@ def build_result_package(
                 args.fig67_assumption_profile,
             ),
         }
+        _checkpoint("Fig.7 done")
 
     if 8 in selected_figures:
         for scenario in ("light", "heavy"):
@@ -1301,6 +1316,7 @@ def build_result_package(
                     args.num_subframes,
                     args.eval_runs,
                 )
+        _checkpoint("Fig.8 done")
 
     if 9 in selected_figures or 10 in selected_figures:
         params, _, _, _ = create_system()
@@ -1312,6 +1328,7 @@ def build_result_package(
             args.psfp_metering_alpha,
             args.gateway_aos_model,
         )
+        _checkpoint("Fig.9/10 done")
 
     if not args.skip_training:
         for fig_num, scenario in ((11, "light"), (12, "heavy")):
@@ -1322,7 +1339,10 @@ def build_result_package(
                 num_subframes=args.num_subframes,
                 train_episodes=args.train_episodes,
                 train_eval_runs=args.train_eval_runs,
+                reward_mode=args.cmappo_reward_mode,
+                action_projection_mode=args.cmappo_action_projection_mode,
             )
+        _checkpoint("Fig.11/12 done")
 
     return package
 
@@ -1472,6 +1492,18 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--train-episodes", type=int, default=100)
     parser.add_argument("--train-eval-runs", type=int, default=10)
+    parser.add_argument(
+        "--cmappo-reward-mode",
+        choices=["fiveg_deadline", "paper_e2e_deadline"],
+        default="fiveg_deadline",
+        help="Reward mode for Fig. 11/12 CMA-PPO training.",
+    )
+    parser.add_argument(
+        "--cmappo-action-projection-mode",
+        choices=["static_mcg_slots", "paper_dynamic_repetition"],
+        default="static_mcg_slots",
+        help="Action projection mode for Fig. 11/12 CMA-PPO training.",
+    )
     parser.add_argument("--skip-training", action="store_true", help="Skip Fig. 11/12 training curves.")
     parser.add_argument("--smoke", action="store_true", help="Fast correctness run with tiny workloads.")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
@@ -1519,7 +1551,7 @@ def main() -> None:
                 print(f"Loaded existing results from {results_path.resolve()} (will merge)")
             except Exception:
                 existing_package = None
-        package = build_result_package(args, injection_counts, selected_figures, existing_package)
+        package = build_result_package(args, injection_counts, selected_figures, existing_package, results_path)
         save_result_package(package, results_path)
         print(f"Saved simulation results to {results_path.resolve()}")
     else:
