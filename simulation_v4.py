@@ -524,9 +524,14 @@ class FlowGenerator:
         else:
             hop_count = int(np.random.randint(5, self.params.tsn_num_switches + 1))
 
-        # Flows can arrive in any slot of the subframe (0 to T_frame-1),
-        # matching the paper's subframe-level arrival model (Eqs. 28-30).
-        slot_in_subframe = np.random.randint(0, self.params.T_frame)
+        # Paper Fig. 3 "arrive-and-go": flows arrive within the MCG CTU
+        # transmission window (slots 0-3). Slots 0-2 use CG2/CG3/CG4 in
+        # the current subframe; slot 3 uses CG1. Case 1 (slots 4-7) is a
+        # theoretical subframe-structure description handled by the deferred
+        # buffer in the MAC layer, but the Poisson/Beta traffic model
+        # (Eqs. 28-30) operates at subframe granularity and does not
+        # explicitly distribute flows across signaling/guard-band slots.
+        slot_in_subframe = np.random.randint(0, self.params.mcg_ctu_slots)
         generation_time = (current_subframe * self.params.T_frame + slot_in_subframe) * self.params.slot_duration_ms
 
         flow = Flow(
