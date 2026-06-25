@@ -80,5 +80,14 @@ class TestProfileDeviceOverride(unittest.TestCase):
             self.assertEqual(sim.num_devices, meta["num_devices_override"])
 
 
+from system_model_v3 import SystemParameters
+
+
+class TestKRepetition(unittest.TestCase):
+    def test_gf_repetitions_default_is_one(self):
+        params = SystemParameters()
+        self.assertEqual(params.gf_repetitions, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

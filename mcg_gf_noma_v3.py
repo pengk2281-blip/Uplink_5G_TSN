@@ -372,37 +372,52 @@ class GBEnhancedMCGGFNOMA:
             if not cg_device_flow_pairs:
                 continue
 
-            ctu_assignments = self._gf_noma_access(cg_id, cg_device_flow_pairs)
+            # K-repetition GF transmission
+            remaining_pairs = list(cg_device_flow_pairs)
+            for rep in range(self.params.gf_repetitions):
+                if not remaining_pairs:
+                    break
 
-            for ctu in ctu_assignments.values():
-                if ctu.status == "idle":
-                    stats['idle_ctus'] += 1
-                    cg_stats[cg_id]['idle_ctus'] += 1
-                elif ctu.status == "singleton":
-                    stats['singleton_ctus'] += 1
-                    cg_stats[cg_id]['singleton_ctus'] += 1
-                else:
-                    stats['collision_ctus'] += 1
-                    cg_stats[cg_id]['collision_ctus'] += 1
+                ctu_assignments = self._gf_noma_access(cg_id, remaining_pairs)
 
-            gf_results, gf_success_ids, gf_failed_pairs = self._process_gf_transmission(
-                cg_id, cg_device_flow_pairs, ctu_assignments, current_subframe
-            )
-            all_results.extend(gf_results)
-            stats['gf_success'] += len(gf_success_ids)
-            stats['gf_failed'] += len(gf_failed_pairs)
+                for ctu in ctu_assignments.values():
+                    if ctu.status == "idle":
+                        stats['idle_ctus'] += 1
+                        cg_stats[cg_id]['idle_ctus'] += 1
+                    elif ctu.status == "singleton":
+                        stats['singleton_ctus'] += 1
+                        cg_stats[cg_id]['singleton_ctus'] += 1
+                    else:
+                        stats['collision_ctus'] += 1
+                        cg_stats[cg_id]['collision_ctus'] += 1
+
+                gf_results, gf_success_ids, gf_failed_pairs = self._process_gf_transmission(
+                    cg_id, remaining_pairs, ctu_assignments, current_subframe
+                )
+
+                # Tag successful results with repetition number
+                for r in gf_results:
+                    r.repetition = rep + 1
+
+                all_results.extend(gf_results)
+                stats['gf_success'] += len(gf_success_ids)
+                cg_stats[cg_id]['success_flows'] += len(gf_success_ids)
+
+                # Only failed pairs go to next repetition
+                remaining_pairs = gf_failed_pairs
+
+            # Record failures after all repetitions exhausted
+            all_failed_pairs.extend(remaining_pairs)
+            stats['gf_failed'] += len(remaining_pairs)
             stats['gf_collision_failed'] += sum(
-                1 for _, f in gf_failed_pairs
+                1 for _, f in remaining_pairs
                 if getattr(f, 'gf_failure_reason', None) == 'collision'
             )
             stats['gf_sinr_failed'] += sum(
-                1 for _, f in gf_failed_pairs
+                1 for _, f in remaining_pairs
                 if getattr(f, 'gf_failure_reason', None) == 'sinr'
             )
-            cg_stats[cg_id]['success_flows'] += len(gf_success_ids)
-            cg_stats[cg_id]['failed_flows'] += len(gf_failed_pairs)
-
-            all_failed_pairs.extend(gf_failed_pairs)
+            cg_stats[cg_id]['failed_flows'] += len(remaining_pairs)
 
         # Step 5: per-CG GB retransmission. Algorithm 1 retransmits failures
         # from the previous subframe; current GF failures wait for next frame.
