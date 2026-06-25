@@ -38,8 +38,9 @@ def make_sim_from_profile(
 ) -> FullSimulationV4:
     """Build a Fig. 6/7 simulator using an explicit assumption profile."""
     profile = fig67_profile_metadata(fig67_assumption_profile)
+    effective_devices = profile.get("num_devices_override") or num_devices
     sim = FullSimulationV4(
-        num_devices=num_devices,
+        num_devices=effective_devices,
         num_subframes=num_subframes,
         distribution=distribution,
         scenario=scenario,

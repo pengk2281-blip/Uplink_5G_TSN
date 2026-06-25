@@ -5,6 +5,7 @@ import unittest
 from scan_ceiling import run_ceiling_case
 from reproduction.grids import parse_int_grid
 from reproduction.assumptions import fig67_profile_metadata, FIG67_ASSUMPTION_PROFILES
+from reproduction.fig67 import make_sim_from_profile
 
 
 class TestCeilingCase(unittest.TestCase):
@@ -63,6 +64,20 @@ class TestOptimizedCeilingProfile(unittest.TestCase):
         self.assertIn("path_loss_exponent", meta)
         self.assertIn("gb_polling_ctus_per_reserved_slot", meta)
         self.assertIn("flow_type_probabilities", meta)
+
+
+class TestProfileDeviceOverride(unittest.TestCase):
+    def test_make_sim_uses_default_devices_when_no_override(self):
+        """Without num_devices_override, use the passed num_devices."""
+        sim = make_sim_from_profile(20000, 10, "poisson", "light", 1000, "paper_public")
+        self.assertEqual(sim.num_devices, 20000)
+
+    def test_make_sim_uses_override_when_set(self):
+        """With num_devices_override in profile, use that instead."""
+        meta = fig67_profile_metadata("optimized_ceiling")
+        if meta.get("num_devices_override") is not None:
+            sim = make_sim_from_profile(10000, 10, "poisson", "light", 1000, "optimized_ceiling")
+            self.assertEqual(sim.num_devices, meta["num_devices_override"])
 
 
 if __name__ == "__main__":
