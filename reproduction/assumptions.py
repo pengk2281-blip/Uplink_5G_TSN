@@ -86,14 +86,19 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
             "profile": "optimized_ceiling",
             "paper_public_default": False,
             "path_loss_exponent": 4.0,
-            "gb_polling_ctus_per_reserved_slot": 2.0,  # placeholder, replaced by scan
-            "flow_type_probabilities": (0.3, 0.6, 0.1),  # placeholder
-            "num_devices_override": None,  # None = use scenario_devices()
+            "gb_polling_ctus_per_reserved_slot": 1.25,
+            "flow_type_probabilities": (0.3, 0.6, 0.1),
+            "num_devices_override": None,
             "unpublished_assumptions": [
-                "fractional polling",
-                "device count tuning (if applicable)",
+                "fractional polling (1.25 CTUs per reserved slot)",
             ],
-            "evidence": "Placeholder — to be filled by ceiling exploration scan.",
+            "evidence": (
+                "Ceiling exploration scan (2026-06-25): 144 combos, 100sf, 2 runs, seed=42. "
+                "Best: poll=1.25, mix=(0.3,0.6,0.1), devs=10000. "
+                "2/4 hit: BeL=-1.04pp, PoL=+0.28pp. "
+                "Heavy scenarios structurally unreachable (BeH=-83pp, PoH=-31pp). "
+                "Phase 2 mechanism fixes (collision SIC, full-slot flow) caused regressions."
+            ),
         }
     raise ValueError(f"Unknown Fig. 6/7 assumption profile: {profile}")
 
