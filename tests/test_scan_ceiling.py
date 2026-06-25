@@ -108,5 +108,27 @@ class TestKRepetition(unittest.TestCase):
         self.assertEqual(params.gf_repetitions, 1)
 
 
+class TestFullSlotFlowGeneration(unittest.TestCase):
+    def test_flows_can_use_all_slots(self):
+        """Flows should be generated in slots 0-7, not just 0-3."""
+        from simulation_v4 import FlowGenerator
+        import numpy as np
+        from system_model_v3 import SystemParameters, ChannelModel
+
+        np.random.seed(42)
+        params = SystemParameters()
+        channel_model = ChannelModel(params)
+        gen = FlowGenerator(params=params, channel_model=channel_model, num_devices=1000, distribution="poisson", t_sub=1000)
+        slots = set()
+        for _ in range(200):
+            flow = gen._create_flow(current_subframe=0, device_idx=0)
+            # Extract slot from generation_time: generation_time = (subframe * T_frame + slot) * slot_duration_ms
+            slot = int(flow.generation_time / params.slot_duration_ms) % params.T_frame
+            slots.add(slot)
+        # Should have flows in slots beyond 3
+        self.assertTrue(any(s > 3 for s in slots),
+                        f"Expected flows in slots > 3, got slots {sorted(slots)}")
+
+
 if __name__ == "__main__":
     unittest.main()
