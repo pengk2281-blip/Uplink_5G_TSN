@@ -20,22 +20,11 @@ from typing import Any, Dict, List
 import numpy as np
 
 from reproduction.assumptions import PAPER_TARGETS
-from reproduction.grids import FlowMix, parse_flow_mix_grid, parse_float_grid
+from reproduction.grids import FlowMix, parse_flow_mix_grid, parse_float_grid, parse_int_grid
 from reproduction.scoring import improvement_metrics, normalized_abs_error
 from simulation_v4 import FullSimulationV4
 
 TOL_PP = 5.0  # tolerance in percentage points
-
-
-def parse_device_grid(spec: str) -> List[int]:
-    """Parse device count grid: '10000,20000,50000' or '5000-20000:5000'."""
-    if "-" in spec and ":" in spec:
-        parts = spec.split("-")
-        start = int(parts[0])
-        rest = parts[1].split(":")
-        end, step = int(rest[0]), int(rest[1])
-        return list(range(start, end + 1, step))
-    return [int(x) for x in spec.split(",")]
 
 
 def run_ceiling_case(
@@ -168,7 +157,7 @@ def main() -> None:
     args = parse_args()
     polling_values = parse_float_grid(args.polling)
     flow_mixes = parse_flow_mix_grid(args.flow_mixes)
-    device_counts = parse_device_grid(args.device_counts)
+    device_counts = parse_int_grid(args.device_counts)
 
     total = len(polling_values) * len(flow_mixes) * len(device_counts)
     print(f"Ceiling scan: {len(polling_values)} polling x {len(flow_mixes)} flow_mix "

@@ -2,7 +2,8 @@
 
 import unittest
 
-from scan_ceiling import run_ceiling_case, parse_device_grid
+from scan_ceiling import run_ceiling_case
+from reproduction.grids import parse_int_grid
 
 
 class TestCeilingCase(unittest.TestCase):
@@ -44,8 +45,8 @@ class TestCeilingCase(unittest.TestCase):
         self.assertLessEqual(result["hit_count"], 4)
 
     def test_parse_device_grid(self):
-        self.assertEqual(parse_device_grid("10000,20000,50000"), [10000, 20000, 50000])
-        self.assertEqual(parse_device_grid("5000-20000:5000"), [5000, 10000, 15000, 20000])
+        self.assertEqual(parse_int_grid("10000,20000,50000"), [10000, 20000, 50000])
+        self.assertEqual(parse_int_grid("5000-20000:5000"), [5000, 10000, 15000, 20000])
 
 
 if __name__ == "__main__":
