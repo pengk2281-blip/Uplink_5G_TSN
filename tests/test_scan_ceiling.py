@@ -80,7 +80,26 @@ class TestProfileDeviceOverride(unittest.TestCase):
             self.assertEqual(sim.num_devices, meta["num_devices_override"])
 
 
-from system_model_v3 import SystemParameters
+from system_model_v3 import SystemParameters, ChannelModel, SICDecoder
+
+
+class TestCollisionSIC(unittest.TestCase):
+    def test_collision_with_one_strong_signal_can_decode(self):
+        """When two signals collide and one is much stronger, SIC decodes the strong one."""
+        params = SystemParameters()
+        channel_model = ChannelModel(params)
+        sic_decoder = SICDecoder(params, channel_model)
+
+        # Create a collision CTU with one strong and one weak signal
+        collision_ctus = [{
+            'ctu_id': 0,
+            'device_powers': [(1, 1000.0), (2, 0.1)]  # device 1 is 10000x stronger
+        }]
+        decoded, failed = sic_decoder.decode_rb_level(0, [], collision_ctus)
+
+        # The strong signal should be decoded
+        self.assertIn(1, decoded)
+        self.assertIn(2, failed)
 
 
 class TestKRepetition(unittest.TestCase):

@@ -382,10 +382,30 @@ class SICDecoder:
             if ctu['device_id'] not in decoded_set and ctu['device_id'] not in set(failed):
                 failed.append(ctu['device_id'])
 
-        # Collision CTUs are not decodable in the paper's singleton-CTU SIC path.
+        # Collision CTU SIC: attempt to decode strongest signal
         for ctu in collision_ctus:
-            for device_id, _ in ctu.get('device_powers', []):
-                failed.append(device_id)
+            powers = ctu.get('device_powers', [])
+            if not powers:
+                continue
+            # Sort by power descending
+            sorted_powers = sorted(powers, key=lambda x: x[1], reverse=True)
+            strongest_id, strongest_power = sorted_powers[0]
+            # Interference = sum of all other signals in this collision CTU
+            interference = sum(p for _, p in sorted_powers[1:])
+            sinr = self.channel_model.calculate_sinr(
+                signal_power=strongest_power,
+                interference_powers=[interference] if interference > 0 else [],
+                noise_power=self.params.noise_power_mw
+            )
+            if sinr >= self.params.sinr_threshold_linear:
+                decoded.append(strongest_id)
+                # Other devices in collision still fail
+                for device_id, _ in sorted_powers[1:]:
+                    failed.append(device_id)
+            else:
+                # All devices in collision fail
+                for device_id, _ in sorted_powers:
+                    failed.append(device_id)
 
         return decoded, failed
 
