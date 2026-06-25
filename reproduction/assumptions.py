@@ -40,6 +40,7 @@ FIG67_ASSUMPTION_PROFILES = (
     "paper_public",
     "beta_peak_candidate",
     "ceiling_candidate",
+    "optimized_ceiling",
 )
 DEFAULT_FIG67_ASSUMPTION_PROFILE = "paper_public"
 
@@ -79,6 +80,20 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "Validated by scan_beta_peak_window.py as a plausible sensitivity "
                 "candidate for the Beta-heavy peak gap; not a paper-public default."
             ),
+        }
+    if profile == "optimized_ceiling":
+        return {
+            "profile": "optimized_ceiling",
+            "paper_public_default": False,
+            "path_loss_exponent": 4.0,
+            "gb_polling_ctus_per_reserved_slot": 2.0,  # placeholder, replaced by scan
+            "flow_type_probabilities": (0.3, 0.6, 0.1),  # placeholder
+            "num_devices_override": None,  # None = use scenario_devices()
+            "unpublished_assumptions": [
+                "fractional polling",
+                "device count tuning (if applicable)",
+            ],
+            "evidence": "Placeholder — to be filled by ceiling exploration scan.",
         }
     raise ValueError(f"Unknown Fig. 6/7 assumption profile: {profile}")
 

@@ -4,6 +4,7 @@ import unittest
 
 from scan_ceiling import run_ceiling_case
 from reproduction.grids import parse_int_grid
+from reproduction.assumptions import fig67_profile_metadata, FIG67_ASSUMPTION_PROFILES
 
 
 class TestCeilingCase(unittest.TestCase):
@@ -47,6 +48,21 @@ class TestCeilingCase(unittest.TestCase):
     def test_parse_device_grid(self):
         self.assertEqual(parse_int_grid("10000,20000,50000"), [10000, 20000, 50000])
         self.assertEqual(parse_int_grid("5000-20000:5000"), [5000, 10000, 15000, 20000])
+
+
+class TestOptimizedCeilingProfile(unittest.TestCase):
+    def test_optimized_ceiling_profile_exists(self):
+        """The optimized_ceiling profile must be registered."""
+        self.assertIn("optimized_ceiling", FIG67_ASSUMPTION_PROFILES)
+
+    def test_optimized_ceiling_metadata_has_required_fields(self):
+        meta = fig67_profile_metadata("optimized_ceiling")
+        self.assertEqual(meta["profile"], "optimized_ceiling")
+        self.assertFalse(meta["paper_public_default"])
+        self.assertIn("unpublished_assumptions", meta)
+        self.assertIn("path_loss_exponent", meta)
+        self.assertIn("gb_polling_ctus_per_reserved_slot", meta)
+        self.assertIn("flow_type_probabilities", meta)
 
 
 if __name__ == "__main__":
