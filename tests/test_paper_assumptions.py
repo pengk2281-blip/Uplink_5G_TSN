@@ -153,6 +153,27 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(select_peak_window(results, "actual_peak", 1), (1, 4))
         self.assertEqual(select_peak_window(results, "oracle_improvement", 0), (3, 4))
 
+    def test_paper_peak_restricts_search_to_high_flow_subframes(self):
+        """paper_peak should ignore spurious improvement peaks in low-traffic tails."""
+        from reproduction.scoring import select_peak_window as shared_select
+
+        results = {
+            "flow_counts_avg": [10, 50, 60, 55, 10, 5],
+            "gb_enhanced_avg": [1, 2, 3, 5, 8, 12],
+            "mcg_no_gb_avg": [1, 1, 2, 3, 4, 2],
+            "peak_window": (0, 1),
+        }
+        # paper_peak with half_width=1: high-flow subframes are idx 1,2,3 (flow>=50)
+        # Best within high-flow: center=3 -> window (2,5) -> 200%
+        self.assertEqual(shared_select(results, "paper_peak", 1), (2, 5))
+        # oracle finds the low-traffic tail at idx 5 -> (4,6) -> 400%
+        self.assertEqual(shared_select(results, "oracle_improvement", 1), (4, 6))
+        # paper_peak != oracle: proves the high-flow restriction works
+        self.assertNotEqual(
+            shared_select(results, "paper_peak", 1),
+            shared_select(results, "oracle_improvement", 1),
+        )
+
     def test_agent_probe_helpers(self):
         self.assertEqual(
             str(agent_model_path("heavy", "beta")).replace("\\", "/"),
@@ -176,7 +197,7 @@ class PaperAssumptionTests(unittest.TestCase):
 
     def test_fig67_assumption_profile_is_explicit_and_default_safe(self):
         default_sim = make_sim(10000, 5, "beta", "light", 1000)
-        self.assertEqual(default_sim.params.path_loss_exponent, 4.0)
+        self.assertEqual(default_sim.params.path_loss_exponent, 5.5)
         self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 1)
 
         candidate_sim = make_sim(

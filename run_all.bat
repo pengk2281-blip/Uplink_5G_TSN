@@ -1,0 +1,93 @@
+@echo off
+setlocal enabledelayedexpansion
+
+REM ============================================================================
+REM  Uplink_5G_TSN - Full Paper Figure Generation (Fig.5-12)
+REM
+REM  Full configuration matching paper reproduction requirements:
+REM    - 1000 subframes, 10 eval runs, 10 TSN trials
+REM    - 12 injection counts (5000-60000, step 5000)
+REM    - 100 training episodes for Fig.11/12
+REM    - paper_public assumption profile
+REM ============================================================================
+
+echo ========================================================================
+echo  Uplink_5G_TSN: Full Paper Figure Generation
+echo  Figures: 5, 6, 7, 8, 9, 10, 11, 12
+echo  Mode: all (simulate + save + plot)
+echo ========================================================================
+echo.
+
+REM Check Python availability
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Python not found. Please install Python 3.10+ and add to PATH.
+    exit /b 1
+)
+
+REM Check required Python packages
+python -c "import numpy, matplotlib, torch" >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Missing Python packages. Install with: pip install numpy matplotlib torch
+    exit /b 1
+)
+
+REM Create output directories
+if not exist figures mkdir figures
+if not exist results mkdir results
+if not exist models mkdir models
+
+REM Record start time
+echo Start time: %date% %time%
+echo.
+
+REM Run with full configuration
+REM   --mode all             : simulate, save pickle, and plot PNG
+REM   --figures 5-12         : all 8 paper figures
+REM   --num-subframes 1000   : paper-specified simulation length
+REM   --eval-runs 10         : Monte Carlo runs for Fig.6/7
+REM   --tsn-trials 10        : TSN trials per injection count
+REM   --injection-counts     : 12 values from 5000 to 60000
+REM   --train-episodes 100   : CMA-PPO/DDQN training for Fig.11/12
+REM   --train-eval-runs 10   : evaluation runs during training
+REM   --fig67-assumption-profile paper_public : conservative defaults
+REM   --seed 42              : reproducibility
+
+python -u generate_paper_figures_v2.py ^
+    --mode all ^
+    --figures 5-12 ^
+    --num-subframes 1000 ^
+    --eval-runs 10 ^
+    --tsn-trials 10 ^
+    --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 ^
+    --utilization-mode forwarding_only ^
+    --gateway-aos-model stratified_frame ^
+    --fig67-assumption-profile paper_public ^
+    --train-episodes 100 ^
+    --train-eval-runs 10 ^
+    --seed 42
+
+if errorlevel 1 (
+    echo.
+    echo ========================================================================
+    echo  ERROR: Figure generation failed. Check output above for details.
+    echo ========================================================================
+    exit /b 1
+)
+
+echo.
+echo ========================================================================
+echo  All figures generated successfully.
+echo  PNG files: figures\fig5_flow_distributions.png ... fig12_convergence_heavy.png
+echo  Raw data:  results\paper_figures_results.pkl
+echo ========================================================================
+echo.
+
+REM Run verification
+echo Running result verification...
+echo.
+python verify_results.py
+
+echo.
+echo End time: %date% %time%
+echo Done.

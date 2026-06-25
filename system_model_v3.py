@@ -66,7 +66,7 @@ class SystemParameters:
 
     # 信道参数
     carrier_frequency_ghz: float = 3.5
-    path_loss_exponent: float = 4.0        # η值论文未公开；用于敏感性扫描
+    path_loss_exponent: float = 5.5        # η值论文未公开；scan_eta_flowmix 全局最优=5.65，取5.5
     path_loss_model: str = "paper_eta"     # paper_eta: FSPL参考增益 + 可配置距离指数
     sinr_threshold_db: float = -3.0        # γ_th = -3 dB
     shadowing_std_db: float = 0.0          # 论文未声明阴影衰落，默认关闭
@@ -80,6 +80,7 @@ class SystemParameters:
     tsn_num_switches: int = 7
     tsn_queue_size: int = 3                # Q_size = 3
     tsn_slot_duration_us: float = 125.0
+    tsn_processing_delay_per_hop: float = 0.12  # Per-hop processing delay in slot units (store-and-forward, 15us/hop)
 
     # 噪声参数
     noise_power_dbm: float = -132.0        # N0 = -132 dBm (Table III)
@@ -89,8 +90,9 @@ class SystemParameters:
     rtt_slots: int = 4                     # RTT = 4 (Fig. 3)
     gb_eligibility_model: str = "paper_algorithm"  # Algorithm 1 excludes RTT in deadline gate
     gb_retransmission_timing: str = "next_subframe"  # Paper text: retransmit failures from previous subframe
-    gb_failure_filter: str = "all"                   # Algorithm 1: any failed GF flow can be GB-retransmitted
-    gb_polling_ctus_per_reserved_slot: int = 1        # Conservative effective polled CTUs after control overhead
+    gb_failure_filter: str = "collision_only"          # Algorithm 1: only collision-failed GF flows enter GB buffer (SINR failures excluded)
+    gb_polling_ctus_per_reserved_slot: float = 1.0     # Effective polled CTUs per reserved slot (fractional = probabilistic rounding)
+    ctu_allocation_mode: str = "mcg_only"              # "mcg_only": 64 CTUs across MCG slots only; "shared": 64 CTUs across MCG + reserved slots
     scg_effective_mcg_slots: int = 3                  # SCG single-grant effective repetitions after control overhead
 
     # Flow mix assumption for [emergency stop, closed-loop control, level alarm].
@@ -251,18 +253,45 @@ class FrameStructure:
         CG2: 起始偏移=1, 3个MCG CTU, 1个保留CTU
         CG3: 起始偏移=2, 2个MCG CTU, 2个保留CTU
         CG4: 起始偏移=3, 1个MCG CTU, 3个保留CTU
+
+        CTU分配模式:
+        - "mcg_only": 64 CTU仅按MCG时隙比例分配 (Σ N_CTI_i = 64, Eq.16a)
+          CG0=26, CG1=19, CG2=13, CG3=6; GB独立使用相同密度
+        - "shared": 64 CTU按总时隙(MCG+reserved)比例分配
+          每CG恰好4总槽 → ctu_count=16; 密度=4/slot, GF和GB均减少
         """
         configs = []
         mcg_slots = [self.params.mcg_ctu_slots - i for i in range(self.params.num_cgs)]
         total_mcg_slots = sum(mcg_slots)
+
+        if self.params.ctu_allocation_mode == "shared":
+            # 64 CTUs distributed across all time-domain slots (MCG + reserved)
+            total_all_slots = sum(m + r for m, r in zip(mcg_slots, range(self.params.num_cgs)))
+            ctu_counts = [
+                max(1, round((mcg_slots[i] + i) / total_all_slots * self.params.total_ctus))
+                for i in range(self.params.num_cgs)
+            ]
+            # Fix rounding drift
+            drift = self.params.total_ctus - sum(ctu_counts)
+            ctu_counts[0] += drift
+        else:
+            # Default: 64 CTUs across MCG slots only (Eq.16a)
+            ctu_counts = [
+                max(1, round(mcg_slots[i] / total_mcg_slots * self.params.total_ctus))
+                for i in range(self.params.num_cgs)
+            ]
+            drift = self.params.total_ctus - sum(ctu_counts)
+            ctu_counts[0] += drift
+
         for i in range(self.params.num_cgs):
             config = {
                 'cg_id': i,
                 'start_offset': i,
                 'mcg_ctu_slots': mcg_slots[i],
-                'ctu_count': max(1, round(mcg_slots[i] / total_mcg_slots * self.params.total_ctus)),
+                'ctu_count': ctu_counts[i],
                 'reserved_ctu_slots': i,  # N_GB_i
-                'max_repetitions': mcg_slots[i]
+                'max_repetitions': mcg_slots[i],
+                'total_slot_count': mcg_slots[i] + (i if self.params.ctu_allocation_mode == "shared" else 0),
             }
             configs.append(config)
         return configs

@@ -180,6 +180,10 @@ class ExperienceBuffer:
         buf = list(self.buffer)
         return [buf[i] for i in indices]
 
+    def get_all(self) -> list:
+        """按插入顺序返回全部经验（用于GAE计算，需要保持时序）"""
+        return list(self.buffer)
+
     def clear(self):
         self.buffer.clear()
 
@@ -280,87 +284,120 @@ class CMAPPOAgent:
         更新网络 (Algorithm 4 Line 11-14)
         使用全局奖励更新所有Agent的策略
 
-        修复:
-        1. 跨智能体经验对齐：所有智能体使用相同的抽样索引
-        2. 使用one-step advantage（适配非连续随机抽样）
-        3. 每个epoch重新抽样
-        4. Critic每epoch只更新一次
-        5. 移除retain_graph=True
-        6. 移除错误的GAE计算（GAE需要连续轨迹，不适用随机抽样）
+        实现要点:
+        1. GAE (λ=0.95) 计算优势估计 — 按时间倒序累积TD误差
+        2. 跨智能体经验对齐：所有智能体共享全局奖励/done/优势
+        3. 先计算GAE，再shuffle成mini-batch进行多epoch PPO更新
+        4. Entropy bonus (coef=0.01) 鼓励探索
+        5. Critic每epoch只更新一次
         """
         min_buffer_size = min(len(b) for b in self.buffers)
         if min_buffer_size < self.config.batch_size:
             return {}
 
-        buffer_len = min_buffer_size
+        traj_len = min_buffer_size
         total_actor_loss = 0
         total_critic_loss = 0
         total_entropy = 0
 
+        # === Phase 1: GAE 计算（保持时序） ===
+        # 按插入顺序获取全部经验
+        all_traj = [buf.get_all() for buf in self.buffers]
+
+        # 构建全局状态序列
+        all_states_list = []
+        all_next_states_list = []
+        for aid in range(self.config.num_agents):
+            s = torch.FloatTensor(np.array([e[0] for e in all_traj[aid]])).to(self.device)
+            ns = torch.FloatTensor(np.array([e[3] for e in all_traj[aid]])).to(self.device)
+            all_states_list.append(s)
+            all_next_states_list.append(ns)
+        global_states_all = torch.cat(all_states_list, dim=1)
+        global_next_states_all = torch.cat(all_next_states_list, dim=1)
+
+        # 共享全局奖励和done（所有Agent相同）
+        rewards_all = torch.FloatTensor(
+            [all_traj[0][t][2] for t in range(traj_len)]).to(self.device)
+        dones_all = torch.FloatTensor(
+            [all_traj[0][t][4] for t in range(traj_len)]).to(self.device)
+
+        # 计算价值估计
+        with torch.no_grad():
+            values_all = self.critic(global_states_all).squeeze(-1)
+            next_values_all = self.critic(global_next_states_all).squeeze(-1)
+
+        # 按时间倒序计算 GAE
+        # δ_t = r_t + γ * V(s_{t+1}) * (1 - done_t) - V(s_t)
+        # A_t = δ_t + (γλ) * δ_{t+1} + (γλ)² * δ_{t+2} + ...
+        gae_advantages = torch.zeros(traj_len, device=self.device)
+        gae_running = 0.0
+        for t in reversed(range(traj_len)):
+            if t == traj_len - 1:
+                next_val = next_values_all[t]
+            else:
+                next_val = values_all[t + 1]
+            delta = (rewards_all[t]
+                     + self.config.gamma * next_val * (1 - dones_all[t])
+                     - values_all[t])
+            gae_running = delta + self.config.gamma * self.config.gae_lambda \
+                * (1 - dones_all[t]) * gae_running
+            gae_advantages[t] = gae_running
+
+        gae_returns = gae_advantages + values_all
+
+        # === Phase 2: PPO mini-batch 更新 ===
+        indices_all = list(range(traj_len))
+
         for epoch in range(self.config.n_epochs):
-            # 统一抽样索引（所有智能体用相同时间步）
-            indices = random.sample(range(buffer_len),
-                                    min(self.config.batch_size, buffer_len))
-            batch_size = len(indices)
+            random.shuffle(indices_all)
+            batch_size = min(self.config.batch_size, traj_len)
+            batch_idx = indices_all[:batch_size]
 
-            # 按相同索引收集所有智能体经验
-            all_exp = [buf.sample_by_indices(indices) for buf in self.buffers]
+            # 从预计算的GAE结果中提取mini-batch
+            mb_global_states = global_states_all[batch_idx]
+            mb_advantages = gae_advantages[batch_idx]
+            mb_returns = gae_returns[batch_idx]
 
-            # 构建全局当前状态和下一状态
-            all_states_list = []
-            all_next_states_list = []
-            for aid in range(self.config.num_agents):
-                s = torch.FloatTensor(np.array([e[0] for e in all_exp[aid]])).to(self.device)
-                ns = torch.FloatTensor(np.array([e[3] for e in all_exp[aid]])).to(self.device)
-                all_states_list.append(s)
-                all_next_states_list.append(ns)
-            global_states = torch.cat(all_states_list, dim=1)
-            global_next_states = torch.cat(all_next_states_list, dim=1)
-
-            # 共享全局奖励和done
-            rewards = torch.FloatTensor([all_exp[0][t][2] for t in range(batch_size)]).to(self.device)
-            dones = torch.FloatTensor([all_exp[0][t][4] for t in range(batch_size)]).to(self.device)
-
-            # One-step advantage: adv = r + γ * V(s') * (1-done) - V(s)
-            # Return:         ret = r + γ * V(s') * (1-done)
-            with torch.no_grad():
-                next_values = self.critic(global_next_states).squeeze()
-                returns = rewards + self.config.gamma * next_values * (1 - dones)
-
-            current_values = self.critic(global_states).squeeze()
-            advantages = returns - current_values
-
-            # Critic loss
-            critic_loss = nn.MSELoss()(current_values, returns)
+            # Critic loss（使用GAE returns作为目标）
+            current_values = self.critic(mb_global_states).squeeze(-1)
+            critic_loss = nn.MSELoss()(current_values, mb_returns)
 
             self.critic_optimizer.zero_grad()
             critic_loss.backward()
-            nn.utils.clip_grad_norm_(self.critic.parameters(), self.config.max_grad_norm)
+            nn.utils.clip_grad_norm_(self.critic.parameters(),
+                                      self.config.max_grad_norm)
             self.critic_optimizer.step()
 
             # 标准化优势（detach：actor不需要通过critic反向传播）
-            advantages = advantages.detach()
-            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+            adv = mb_advantages.detach()
+            adv = (adv - adv.mean()) / (adv.std() + 1e-8)
 
             # --- 更新每个Actor ---
             for agent_id in range(self.config.num_agents):
-                exp = all_exp[agent_id]
-                states = torch.FloatTensor(np.array([e[0] for e in exp])).to(self.device)
-                actions = torch.LongTensor(np.array([e[1] for e in exp])).to(self.device)
-                old_log_probs = torch.FloatTensor([e[5] for e in exp]).to(self.device)
+                exp = [all_traj[agent_id][i] for i in batch_idx]
+                states = torch.FloatTensor(
+                    np.array([e[0] for e in exp])).to(self.device)
+                actions = torch.LongTensor(
+                    np.array([e[1] for e in exp])).to(self.device)
+                old_log_probs = torch.FloatTensor(
+                    [e[5] for e in exp]).to(self.device)
 
                 # Actor前向
-                new_log_probs, entropy = self.actors[agent_id].evaluate_action(states, actions)
+                new_log_probs, entropy = \
+                    self.actors[agent_id].evaluate_action(states, actions)
                 ratio = torch.exp(new_log_probs - old_log_probs)
-                surr1 = ratio * advantages
+                surr1 = ratio * adv
                 surr2 = torch.clamp(ratio, 1 - self.config.epsilon,
-                                    1 + self.config.epsilon) * advantages
-                actor_loss = -torch.min(surr1, surr2).mean()
+                                    1 + self.config.epsilon) * adv
+                # PPO clipped objective + entropy bonus (鼓励探索)
+                actor_loss = (-torch.min(surr1, surr2).mean()
+                              - self.config.entropy_coef * entropy.mean())
 
                 self.actor_optimizers[agent_id].zero_grad()
                 actor_loss.backward()
-                nn.utils.clip_grad_norm_(self.actors[agent_id].parameters(),
-                                          self.config.max_grad_norm)
+                nn.utils.clip_grad_norm_(
+                    self.actors[agent_id].parameters(),
+                    self.config.max_grad_norm)
                 self.actor_optimizers[agent_id].step()
 
                 total_actor_loss += actor_loss.item()

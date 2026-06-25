@@ -107,13 +107,17 @@ def _gb_eligibility_delay_slots(params: SystemParameters,
       N^GB_i   = total_reserved_slots (GB 重传时隙数)
       T^pre_m  = flow.hop_count (TSN 理论传播延迟时隙数)
 
+    对缓冲区中的流，g_m(t) = 1（GB 在下一子帧执行，从"现在"到 GB 开始
+    的等待固定为 1 子帧）。累积等待时间不在这里计算——它由 process_subframe
+    的 re-enqueue 守卫独立检查，避免过期流被无限重新入队。
+
     注意: 论文 Eq.(5) 的 T^RTT 已经被 "g_m(t)" 项吸收
     (g_m(t) 本身就是从生成到 GF 失败再等到 reserved slot 的总等待)，
     不需要再单独加 rtt_slots，否则会使门控过严导致 GB 利用率骤降。
     """
     gen_subframe = flow.generation_time / params.subframe_duration_ms
     if gen_subframe < current_subframe - 0.5:
-        # 流已在缓冲区（跨子帧）：g_m(t) ≈ 1（到下一子帧 GB 的最小等待）
+        # 流已在缓冲区（跨子帧）：GB 在下一子帧执行，g_m(t) = 1
         wait_to_gb = 1
     else:
         # 当前子帧 GF 失败：g_m(t) = T_frame - pos（等到子帧末的保留时隙）
@@ -154,28 +158,49 @@ def _gb_result_latency_slots(params: SystemParameters,
 def _reserved_ctu_capacity(params: SystemParameters,
                            reserved_slots: int,
                            cg_ctu_count: int = 0,
-                           cg_mcg_slots: int = 1) -> int:
+                           cg_mcg_slots: int = 1,
+                           total_slot_count: int = 0) -> int:
     """根据论文 Algorithm 1 和约束 (16a) 计算 GB polling 容量。
 
     N^GB_i 是每个 CG 的保留时间槽数（repetition slots）。
-    论文约束 (16a) 规定 N_CTU_i 按各 CG 的 MCG slots 比例分配，
-    因此每个 reserved slot 内 CG i 拥有的 CTU 数 = N_CTU_i / N_MCG_slots_i。
-    BS 在这些 CTU 上通过 polling（逐一分配）服务失败流，
-    所以：GB capacity = N_GB_i × floor(N_CTU_i / N_MCG_slots_i)。
+    BS 在这些 CTU 上通过 polling（逐一分配）服务失败流。
+
+    CTU密度计算:
+    - mcg_only模式 (total_slot_count=0): density = ctu_count / mcg_slots
+      因为 ctu_count 仅覆盖 MCG 槽，reserved 槽复用相同密度
+    - shared模式 (total_slot_count>0): density = ctu_count / total_slot_count
+      因为 ctu_count 覆盖 MCG+reserved 全部槽，密度统一
+
+    当 gb_polling_ctus_per_reserved_slot 为浮点数时（如 2.4），
+    每个 reserved slot 独立以概率 frac 获得 ceil 个 CTU、以概率 1-frac 获得 floor 个 CTU，
+    使期望容量等于精确的浮点值。整数输入（如 2.0）行为不变。
     """
     if reserved_slots <= 0:
         return 0
-    if cg_ctu_count > 0 and cg_mcg_slots > 0:
-        ctu_density = max(1, cg_ctu_count // cg_mcg_slots)
+    if cg_ctu_count > 0:
+        denom = total_slot_count if total_slot_count > 0 else cg_mcg_slots
+        ctu_density = max(1, cg_ctu_count // max(1, denom))
     else:
         # 备用：使用全局平均 CTU 密度（当无 CG 信息时）
         total_mcg_slots = sum(
             params.mcg_ctu_slots - i for i in range(params.num_cgs)
         )
         ctu_density = max(1, params.total_ctus // total_mcg_slots)
-    effective_polling_ctus = max(1, int(params.gb_polling_ctus_per_reserved_slot))
-    ctus_per_reserved_slot = min(ctu_density, effective_polling_ctus)
-    return reserved_slots * ctus_per_reserved_slot
+
+    polling = float(params.gb_polling_ctus_per_reserved_slot)
+    floor_val = max(1, int(polling))
+    frac = polling - floor_val
+
+    # Deterministic path: integer polling or negligible fractional part
+    if frac < 1e-9:
+        return reserved_slots * min(ctu_density, floor_val)
+
+    # Probabilistic path: each reserved slot independently rounds up/down
+    total = 0
+    for _ in range(reserved_slots):
+        slot_ctus = floor_val + (1 if np.random.random() < frac else 0)
+        total += min(ctu_density, slot_ctus)
+    return total
 
 
 def _allocate_ctu_counts(total_ctus: int, weights: List[int]) -> List[int]:
@@ -431,12 +456,14 @@ class GBEnhancedMCGGFNOMA:
                     "gb_retransmission_timing must be 'same_subframe' or 'next_subframe'"
                 )
 
-            if not cg_buf_pairs or n_gb == 0:
+            if not cg_buf_pairs:
                 continue
 
             eligible_pairs = self._check_gb_eligibility_shared(
                 cg_buf_pairs, current_subframe, n_gb
-            )
+            ) if n_gb > 0 else []
+
+            gb_failed = []
             if eligible_pairs:
                 stats['gb_attempted'] += len(eligible_pairs)
                 gb_results, gb_success_ids, gb_failed = self._process_gb_retransmission_shared(
@@ -446,8 +473,15 @@ class GBEnhancedMCGGFNOMA:
                 stats['gb_success'] += len(gb_success_ids)
                 stats['gb_failed'] += len(gb_failed)
 
-            # Previous buffered flows get exactly one GB opportunity.
-            stats['gb_failed'] += len(cg_buf_pairs) - len(eligible_pairs)
+            # Multi-subframe retry: re-enqueue GB failures (capacity overflow
+            # or SINR failure) whose deadline allows service in a future subframe.
+            # Ineligible flows (failed deadline gate) are NOT re-enqueued — they
+            # would fail the same gate again since wait_to_gb stays at 1.
+            for d, f in gb_failed:
+                if self._can_retry_next_subframe(f, current_subframe, n_gb):
+                    new_buffer.append((d, f))
+                    stats.setdefault('gb_retry', 0)
+                    stats['gb_retry'] += 1
 
         self.retransmission_buffer = new_buffer
         stats['buffer_size'] = len(new_buffer)
@@ -466,6 +500,31 @@ class GBEnhancedMCGGFNOMA:
             self.params, flow, current_subframe, total_reserved_slots
         )
         return delay_slots * self.params.slot_duration_ms <= flow.deadline
+
+    def _can_retry_next_subframe(self, flow: Flow,
+                                 current_subframe: int,
+                                 total_reserved_slots: int) -> bool:
+        """Cross-subframe deadline check for re-enqueue.
+
+        Uses remaining-budget semantics: measures from the *next* subframe
+        start, not from flow generation.  This is correct for buffered flows
+        because they have already waited; the question is "can GB serve this
+        flow from now on?"
+
+        GB completion time from next subframe start:
+            T_sub + (N_GB_i + hop_count) * t_slot
+        Must fit within:
+            flow.deadline - (next_subframe_start - generation_time)
+        """
+        if total_reserved_slots <= 0:
+            return False
+        next_sf_time = (current_subframe + 1) * self.params.subframe_duration_ms
+        remaining = flow.deadline - (next_sf_time - flow.generation_time)
+        if remaining <= 0:
+            return False
+        gb_service_ms = ((total_reserved_slots + flow.hop_count)
+                         * self.params.slot_duration_ms)
+        return (self.params.subframe_duration_ms + gb_service_ms) <= remaining
 
     def _check_gb_eligibility_shared(self, failed_pairs: List[Tuple[Device, Flow]],
                                        current_subframe: int,
@@ -506,8 +565,10 @@ class GBEnhancedMCGGFNOMA:
         t_rtt = self.params.rtt_slots
         cg_ctu_count = (cg_config or {}).get('ctu_count', 0)
         cg_mcg_slots = (cg_config or {}).get('mcg_ctu_slots', 1)
+        total_slot_count = (cg_config or {}).get('total_slot_count', 0)
         gb_capacity = _reserved_ctu_capacity(
-            self.params, total_reserved_slots, cg_ctu_count, cg_mcg_slots
+            self.params, total_reserved_slots, cg_ctu_count, cg_mcg_slots,
+            total_slot_count
         )
 
         # 单次GB重传 (论文Algorithm 1: 只有一次GB机会)
@@ -786,36 +847,6 @@ class GBEnhancedMCGGFNOMA:
             action_dicts,
             projection_mode=projection_mode,
         )
-        return
-
-        raw_weights = [max(1, action['ctu'] + 1) for action in action_dicts]
-        weight_sum = sum(raw_weights)
-        base_configs = self.frame_structure.get_cg_configurations()
-
-        # 将智能体 ctu 权重归一化，分配 N_CTU_i；确保总和 = N_CTU = 64
-        ctu_counts = [
-            max(1, round(weight / weight_sum * self.params.total_ctus))
-            for weight in raw_weights
-        ]
-        # 修正舍入误差，保证总和精确等于 N_CTU
-        drift = self.params.total_ctus - sum(ctu_counts)
-        if ctu_counts:
-            ctu_counts[int(np.argmax(ctu_counts))] += drift
-
-        for i, action in enumerate(action_dicts):
-            if i < len(self.cg_configs):
-                base = base_configs[i]
-                self.cg_configs[i] = {
-                    'cg_id': i,
-                    'start_offset': min(action['offset'], self.params.T_frame - 1),
-                    # N_CTU_i：由智能体 ctu 动作控制（CTU资源分配）
-                    'ctu_count': max(1, ctu_counts[i]),
-                    # N_r_i：MCG slot 数保持静态，不受 ctu 动作影响
-                    'mcg_ctu_slots': base['mcg_ctu_slots'],
-                    'max_repetitions': action['repetition'],
-                    # N_GB_i：GB保留时隙数，由智能体 gb 动作控制
-                    'reserved_ctu_slots': action['gb'],
-                }
 
 
 class MCGGFNOMANoGB:
@@ -871,361 +902,6 @@ class MCGGFNOMANoGB:
         return all_results, stats
 
 
-class SCGGFNOMAWithGB:
-    """
-    SCG-GF-NOMA with GB retransmission (论文基准方案)
-
-    与MCG的区别: MCG将流分配到4个CG(每CG独立CTU池), SCG将所有流分配到1个CG
-    SCG使用4个MCG slot + 总GB预算(0+1+2+3=6 reserved slots = 384 CTUs)
-    - GF阶段: 4个slot, 每slot 64个CTU, 所有流竞争
-    - GB阶段: 使用全部CG的reserved slots总和
-    """
-
-    def __init__(self, params: SystemParameters,
-                 channel_model: ChannelModel,
-                 frame_structure: FrameStructure,
-                 sic_decoder: SICDecoder):
-        self.params = params
-        self.channel_model = channel_model
-        self.frame_structure = frame_structure
-        self.sic_decoder = sic_decoder
-        self.cg_configs = frame_structure.get_cg_configurations()
-        # SCG使用单一起始偏移的CG, 1个MCG slot = 64 CTUs
-        # 论文: SCG-GF-NOMA使用单一起始偏移, 所有流竞争同一CTU池
-        # 与MCG的区别: MCG将流分配到4个CG(每CG独立CTU池), SCG用1个CG
-        self.scg_n_mcg_slots = self.params.mcg_ctu_slots
-        # GB预算: 3 reserved slots (类似CG3配置)
-        self.total_reserved_slots = sum(c['reserved_ctu_slots'] for c in self.cg_configs)
-
-    def process_subframe(self, devices: List[Device],
-                          flows: List[Flow],
-                          current_subframe: int) -> Tuple[List[TransmissionResult], Dict]:
-        """
-        SCG+GB方案: 单一CG, 所有流竞争同一CTU池, 有GB重传
-
-        论文: SCG使用单一起始偏移, 所有流竞争同一CG的CTU资源
-        GB使用全部reserved slots (与MCG共享相同的GB预算)
-        """
-        results = []
-        stats = {
-            'total_flows': len(flows),
-            'gf_success': 0,
-            'gf_failed': 0,
-            'gb_success': 0,
-            'gb_failed': 0,
-            'gb_attempted': 0,
-            'singleton_ctus': 0,
-            'collision_ctus': 0,
-            'idle_ctus': 0
-        }
-
-        if not flows:
-            return results, stats
-
-        device_map = {}
-        if devices:
-            device_map = {d.device_id: d for d in devices}
-
-        # 所有流分配到单一CG
-        device_flow_pairs = []
-        for flow in flows:
-            if flow.device_id in device_map:
-                device = device_map[flow.device_id]
-            else:
-                angle = np.random.uniform(0, 2 * np.pi)
-                radius = np.sqrt(np.random.uniform(0, 1)) * self.params.coverage_radius_km
-                device = Device(
-                    device_id=flow.device_id,
-                    position=(radius * np.cos(angle), radius * np.sin(angle)),
-                    distance_to_bs=radius,
-                    path_loss_linear=self.channel_model.calculate_path_loss(radius)
-                )
-            device_flow_pairs.append((device, flow))
-
-        device_map_pairs = {d.device_id: (d, f) for d, f in device_flow_pairs}
-
-        # GF-NOMA: 4个MCG slot, 每slot 64个CTUs
-        slot_flows = {s: [] for s in range(self.scg_n_mcg_slots)}
-        for device, flow in device_flow_pairs:
-            slot_idx = np.random.randint(0, self.scg_n_mcg_slots)
-            slot_flows[slot_idx].append((device, flow))
-
-        gf_failed_pairs = []
-
-        for slot_idx in range(self.scg_n_mcg_slots):
-            slot_device_flow_pairs = slot_flows[slot_idx]
-            if not slot_device_flow_pairs:
-                stats['idle_ctus'] += self.params.total_ctus
-                continue
-
-            available_ctus = list(range(self.params.total_ctus))
-            ctu_assignments = {}
-            for ctu_id in available_ctus:
-                ctu_assignments[ctu_id] = CTUInfo(
-                    ctu_id=ctu_id,
-                    rb_id=ctu_id % self.params.num_rbs,
-                    ma_signature_id=ctu_id // self.params.num_rbs,
-                    slot_index=slot_idx
-                )
-
-            for device, flow in slot_device_flow_pairs:
-                ctu_id = np.random.choice(available_ctus)
-                ctu = ctu_assignments[ctu_id]
-                ctu.devices.append(device.device_id)
-                channel_gain = self.channel_model.generate_channel_gain(1)[0]
-                received_power = self.channel_model.calculate_received_power(
-                    self.params.transmit_power_mw,
-                    device.path_loss_linear,
-                    channel_gain
-                )
-                ctu.received_powers.append((device.device_id, received_power))
-
-            for ctu in ctu_assignments.values():
-                if ctu.status == "idle":
-                    stats['idle_ctus'] += 1
-                elif ctu.status == "singleton":
-                    stats['singleton_ctus'] += 1
-                else:
-                    stats['collision_ctus'] += 1
-
-            # SCG使用SIC解码: singleton CTU + collision CTU迭代SIC (论文Algorithm 2)
-            for ctu_id, ctu in ctu_assignments.items():
-                if ctu.status == "singleton":
-                    device_id = ctu.devices[0]
-                    device, flow = device_map_pairs[device_id]
-                    latency = self.scg_n_mcg_slots
-                    result = TransmissionResult(
-                        flow_id=flow.flow_id,
-                        device_id=device_id,
-                        success=True,
-                        latency_slots=latency,
-                        stage="gf",
-                        cg_id=0,
-                        repetition=self.scg_n_mcg_slots,
-                        flow_snapshot=flow
-                    )
-                    results.append(result)
-                    flow.is_received_at_bs = True
-                    stats['gf_success'] += 1
-                elif ctu.status == "collision":
-                    # SIC (Algorithm 2): 按接收功率降序迭代解码
-                    device_powers = ctu.received_powers
-                    sorted_devices = sorted(device_powers, key=lambda x: x[1], reverse=True)
-                    decoded_power_sum = 0.0
-                    total_power = sum(p for _, p in sorted_devices)
-                    for device_id, power in sorted_devices:
-                        interference = total_power - decoded_power_sum - power
-                        sinr = self.channel_model.calculate_sinr(
-                            signal_power=power,
-                            interference_powers=[interference] if interference > 0 else [],
-                            noise_power=self.params.noise_power_mw
-                        )
-                        if sinr >= self.params.sinr_threshold_linear:
-                            device, flow = device_map_pairs[device_id]
-                            latency = self.scg_n_mcg_slots
-                            result = TransmissionResult(
-                                flow_id=flow.flow_id,
-                                device_id=device_id,
-                                success=True,
-                                latency_slots=latency,
-                                stage="gf",
-                                cg_id=0,
-                                repetition=self.scg_n_mcg_slots,
-                                flow_snapshot=flow
-                            )
-                            results.append(result)
-                            flow.is_received_at_bs = True
-                            stats['gf_success'] += 1
-                            decoded_power_sum += power
-                        else:
-                            device, flow = device_map_pairs[device_id]
-                            gf_failed_pairs.append((device, flow))
-
-        stats['gf_failed'] = len(gf_failed_pairs)
-
-        # GB重传: 使用全部reserved slots (与MCG共享相同GB预算)
-        if gf_failed_pairs and self.total_reserved_slots > 0:
-            t_rtt = self.params.rtt_slots
-            eligible_pairs = []
-            for device, flow in gf_failed_pairs:
-                generation_slot = int(flow.generation_time / self.params.slot_duration_ms)
-                position_in_frame = generation_slot % self.params.T_frame
-                wait_to_reserved = self.params.T_frame - position_in_frame
-                tsn_pre_slots = flow.hop_count
-                total_delay_slots = wait_to_reserved + t_rtt + self.total_reserved_slots + tsn_pre_slots
-                total_delay_ms = total_delay_slots * self.params.slot_duration_ms
-                if total_delay_ms <= flow.deadline:
-                    eligible_pairs.append((device, flow))
-
-            if eligible_pairs:
-                stats['gb_attempted'] += len(eligible_pairs)
-                # 单次GB重传 (论文Algorithm 1): total_reserved_slots × 64 CTUs
-                gb_capacity = _reserved_ctu_capacity(self.params, self.total_reserved_slots)
-                batch = eligible_pairs[:gb_capacity]
-
-                for device, flow in batch:
-                    channel_gain = self.channel_model.generate_channel_gain(1)[0]
-                    received_power = self.channel_model.calculate_received_power(
-                        self.params.transmit_power_mw,
-                        device.path_loss_linear,
-                        channel_gain
-                    )
-                    sinr = self.channel_model.calculate_sinr(
-                        signal_power=received_power,
-                        interference_powers=[],
-                        noise_power=self.params.noise_power_mw
-                    )
-
-                    if sinr >= self.params.sinr_threshold_linear:
-                        generation_slot = int(flow.generation_time / self.params.slot_duration_ms)
-                        position_in_frame = generation_slot % self.params.T_frame
-                        wait_to_reserved = self.params.T_frame - position_in_frame
-                        latency = wait_to_reserved + t_rtt + self.total_reserved_slots
-
-                        result = TransmissionResult(
-                            flow_id=flow.flow_id,
-                            device_id=device.device_id,
-                            success=True,
-                            latency_slots=latency,
-                            stage="gb",
-                            sinr=sinr,
-                            cg_id=0,
-                            repetition=self.total_reserved_slots,
-                            flow_snapshot=flow
-                        )
-                        results.append(result)
-                        flow.is_received_at_bs = True
-                        stats['gb_success'] += 1
-                    else:
-                        stats['gb_failed'] += 1
-
-                # 超出容量的流
-                stats['gb_failed'] += len(eligible_pairs) - len(batch)
-
-        return results, stats
-
-
-class SCGGFNOMA:
-    """SCG-GF-NOMA框架 (无GB, 用于诊断对比)"""
-
-    def __init__(self, params: SystemParameters,
-                 channel_model: ChannelModel,
-                 frame_structure: FrameStructure,
-                 sic_decoder: SICDecoder):
-        self.params = params
-        self.channel_model = channel_model
-        self.frame_structure = frame_structure
-        self.sic_decoder = sic_decoder
-        self.cg_configs = frame_structure.get_cg_configurations()
-
-    def process_subframe(self, devices: List[Device],
-                          flows: List[Flow],
-                          current_subframe: int) -> Tuple[List[TransmissionResult], Dict]:
-        """
-        SCG方案: 单一CG配置 (1 MCG slot, 64 CTUs)
-
-        论文: SCG使用单一起始偏移，所有流竞争同一CG的CTU资源
-        SCG配置: 1 MCG slot + 3 GB reserved slots
-        GF阶段: 所有流在1个slot的64个CTUs上竞争, 碰撞率远高于MCG
-        """
-        results = []
-        stats = {
-            'total_flows': len(flows),
-            'gf_success': 0,
-            'gf_failed': 0,
-            'singleton_ctus': 0,
-            'collision_ctus': 0,
-            'idle_ctus': 0
-        }
-
-        if not flows:
-            return results, stats
-
-        # SCG使用单一CG, 1个MCG slot = 64 CTUs
-        scg_cg_id = 0
-        num_slots = 1  # SCG: 1 MCG slot, 64 CTUs
-
-        # 创建设备ID到设备的映射
-        device_map = {}
-        if devices:
-            device_map = {d.device_id: d for d in devices}
-
-        # 将所有流分配到SCG的单一CG
-        device_flow_pairs = []
-        for flow in flows:
-            if flow.device_id in device_map:
-                device = device_map[flow.device_id]
-            else:
-                angle = np.random.uniform(0, 2 * np.pi)
-                radius = np.sqrt(np.random.uniform(0, 1)) * self.params.coverage_radius_km
-                device = Device(
-                    device_id=flow.device_id,
-                    position=(radius * np.cos(angle), radius * np.sin(angle)),
-                    distance_to_bs=radius,
-                    path_loss_linear=self.channel_model.calculate_path_loss(radius)
-                )
-            device_flow_pairs.append((device, flow))
-
-        # GF-NOMA随机接入
-        # 论文: SCG使用单一起始偏移的CG(4个MCG CTU时隙=256个CTU)
-        # 所有流竞争同一CG的CTU池
-        # 与MCG的区别: MCG将流分配到4个CG(每CG独立CTU池), SCG将所有流分配到1个CG
-        # SCG的劣势: 所有流竞争同一CTU池, 每个CTU上设备数远多于MCG的任一CG
-        device_map_pairs = {d.device_id: (d, f) for d, f in device_flow_pairs}
-
-        available_ctus = list(range(self.params.total_ctus))
-        ctu_assignments = {}
-        for ctu_id in available_ctus:
-            ctu_assignments[ctu_id] = CTUInfo(
-                ctu_id=ctu_id,
-                rb_id=ctu_id % self.params.num_rbs,
-                ma_signature_id=ctu_id // self.params.num_rbs,
-                slot_index=ctu_id % num_slots
-            )
-
-        for device, flow in device_flow_pairs:
-            ctu_id = np.random.choice(available_ctus)
-            ctu = ctu_assignments[ctu_id]
-            ctu.devices.append(device.device_id)
-
-            channel_gain = self.channel_model.generate_channel_gain(1)[0]
-            received_power = self.channel_model.calculate_received_power(
-                self.params.transmit_power_mw,
-                device.path_loss_linear,
-                channel_gain
-            )
-            ctu.received_powers.append((device.device_id, received_power))
-
-        for ctu in ctu_assignments.values():
-            if ctu.status == "idle":
-                stats['idle_ctus'] += 1
-            elif ctu.status == "singleton":
-                stats['singleton_ctus'] += 1
-            else:
-                stats['collision_ctus'] += 1
-
-        for ctu_id, ctu in ctu_assignments.items():
-            if ctu.status == "singleton":
-                device_id = ctu.devices[0]
-                device, flow = device_map_pairs[device_id]
-                latency = num_slots
-                result = TransmissionResult(
-                    flow_id=flow.flow_id,
-                    device_id=device_id,
-                    success=True,
-                    latency_slots=latency,
-                    stage="gf",
-                    cg_id=scg_cg_id,
-                    repetition=num_slots,
-                    flow_snapshot=flow
-                )
-                results.append(result)
-                flow.is_received_at_bs = True
-                stats['gf_success'] += 1
-
-        stats['gf_failed'] = len(flows) - stats['gf_success']
-
-        return results, stats
 
 
 def _build_scg_device_flow_pairs(params: SystemParameters,
@@ -1336,7 +1012,7 @@ def _process_scg_gf_common(owner,
     return results, gf_failed_pairs
 
 
-class SCGGFNOMAWithGB(SCGGFNOMAWithGB):
+class SCGGFNOMAWithGB:
     """Paper-faithful SCG-GF-NOMA baseline with shared GB budget."""
 
     def __init__(self, params: SystemParameters,
@@ -1431,8 +1107,18 @@ class SCGGFNOMAWithGB(SCGGFNOMAWithGB):
         return results, stats
 
 
-class SCGGFNOMA(SCGGFNOMA):
+class SCGGFNOMA:
     """Paper-faithful SCG-GF-NOMA baseline without GB."""
+
+    def __init__(self, params: SystemParameters,
+                 channel_model: ChannelModel,
+                 frame_structure: FrameStructure,
+                 sic_decoder: SICDecoder):
+        self.params = params
+        self.channel_model = channel_model
+        self.frame_structure = frame_structure
+        self.sic_decoder = sic_decoder
+        self.cg_configs = frame_structure.get_cg_configurations()
 
     def process_subframe(self, devices: List[Device],
                           flows: List[Flow],

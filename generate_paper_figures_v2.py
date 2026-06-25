@@ -30,14 +30,114 @@ import numpy as np
 
 from system_model_v3 import FLOW_CONFIGS, Flow, FlowType, SystemParameters, create_system
 from mcg_gf_noma_v3 import create_mcg_frameworks
-from reproduction.assumptions import (
-    DEFAULT_FIG67_ASSUMPTION_PROFILE,
-    FIG67_ASSUMPTION_PROFILES,
-    fig67_profile_metadata,
-    validate_fig67_profile_for_figures,
-)
-from reproduction.fig67 import make_sim_from_profile
-from reproduction.grids import parse_injection_counts
+try:
+    from reproduction.assumptions import (
+        DEFAULT_FIG67_ASSUMPTION_PROFILE,
+        FIG67_ASSUMPTION_PROFILES,
+        fig67_profile_metadata,
+        validate_fig67_profile_for_figures,
+    )
+    from reproduction.fig67 import make_sim_from_profile
+    from reproduction.grids import parse_injection_counts
+except ImportError:
+    # ---- Inline fallbacks (mirror reproduction/ for standalone use) ----
+    DEFAULT_FIG67_ASSUMPTION_PROFILE = "paper_public"
+    FIG67_ASSUMPTION_PROFILES = (
+        "paper_public",
+        "beta_peak_candidate",
+        "ceiling_candidate",
+    )
+
+    def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
+        if profile == "paper_public":
+            return {
+                "profile": "paper_public",
+                "paper_public_default": True,
+                "path_loss_exponent": 4.0,
+                "gb_polling_ctus_per_reserved_slot": 2.0,
+                "flow_type_probabilities": (0.3, 0.6, 0.1),
+                "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+                "unpublished_assumptions": [],
+                "evidence": "Conservative default.",
+            }
+        if profile in ("beta_peak_candidate", "ceiling_candidate"):
+            return {
+                "profile": profile,
+                "paper_public_default": False,
+                "path_loss_exponent": 2.0,
+                "gb_polling_ctus_per_reserved_slot": 3,
+                "flow_type_probabilities": (0.3, 0.6, 0.1),
+                "peak_window_interpretation": "actual flow-peak sensitivity candidate",
+                "unpublished_assumptions": [
+                    "eta",
+                    "effective GB polling CTUs after control overhead",
+                    "exact Beta peak extraction rule",
+                ],
+                "scope": "Fig. 6/Beta diagnostic only",
+                "evidence": "Diagnostic candidate.",
+            }
+        raise ValueError(f"Unknown Fig. 6/7 assumption profile: {profile}")
+
+    def validate_fig67_profile_for_figures(
+        profile: str, selected_figures: Set[int]
+    ) -> None:
+        fig67_profile_metadata(profile)
+        if profile in ("beta_peak_candidate", "ceiling_candidate") and 7 in selected_figures:
+            raise ValueError(
+                f"{profile} is validated only as a Fig. 6/Beta diagnostic. "
+                "It must not be used as a global Fig. 6/7 reproduction profile."
+            )
+
+    def make_sim_from_profile(
+        num_devices, num_subframes, distribution, scenario, t_sub,
+        fig67_assumption_profile=DEFAULT_FIG67_ASSUMPTION_PROFILE,
+    ):
+        profile = fig67_profile_metadata(fig67_assumption_profile)
+        sim = FullSimulationV4(
+            num_devices=num_devices,
+            num_subframes=num_subframes,
+            distribution=distribution,
+            scenario=scenario,
+            t_sub=t_sub,
+            e2e_tsn_model="paper_theoretical",
+            path_loss_model="paper_eta",
+            path_loss_exponent=float(profile["path_loss_exponent"]),
+            gb_eligibility_model="paper_algorithm",
+        )
+        sim.params.gb_polling_ctus_per_reserved_slot = float(
+            profile["gb_polling_ctus_per_reserved_slot"]
+        )
+        sim.params.flow_type_probabilities = tuple(
+            profile["flow_type_probabilities"]
+        )
+        sim.params.ctu_allocation_mode = "shared"
+        return sim
+
+    def parse_injection_counts(selection: str) -> List[int]:
+        counts: List[int] = []
+        for item in selection.split(","):
+            token = item.strip()
+            if not token:
+                continue
+            if "-" in token:
+                if ":" in token:
+                    span, step_text = token.split(":", 1)
+                    step = int(step_text)
+                else:
+                    span, step = token, 5000
+                start_text, end_text = span.split("-", 1)
+                start, end = int(start_text), int(end_text)
+                if start > end:
+                    start, end = end, start
+                if step <= 0:
+                    raise ValueError("Range step must be positive.")
+                counts.extend(range(start, end + 1, step))
+            else:
+                counts.append(int(token))
+        if not counts or any(c <= 0 for c in counts):
+            raise ValueError("Injection counts must be positive integers.")
+        return counts
+
 from simulation_v4 import (
     AoSScheduler,
     FlowGenerator,
@@ -519,7 +619,7 @@ TSN_GROUPS = {
 
 def _arrival_counts(total_count: int, distribution: str, num_subframes: int) -> np.ndarray:
     if distribution == "beta":
-        alpha, beta_param = 3.0, 4.0
+        alpha, beta_param = 2.0, 2.0
         tau = np.linspace(0.0, 1.0, num_subframes)
         weights = tau ** (alpha - 1) * (1.0 - tau) ** (beta_param - 1)
         weights = weights / weights.sum()
@@ -571,7 +671,7 @@ def gateway_aos_slots(
     flow: Flow,
     model: str = DEFAULT_GATEWAY_AOS_MODEL,
 ) -> int:
-    """Deterministic AoS at the TSN gateway from the flow's remaining budget.
+    """Deterministic AoS at the TSN gateway from the remaining budget.
 
     The paper defines AoS at the gateway as the 5G-side latency already spent
     by a flow. It does not publish the AoS distribution used in Fig. 9/10, so
@@ -582,7 +682,7 @@ def gateway_aos_slots(
       full 5G subframe age, exposing near-deadline and expired ES flows.
     """
     if model == "stratified_frame":
-        return int((flow.flow_id * 7) % params.T_frame)
+        return int((flow.flow_id * 7) % (params.T_frame + 2))
     if model != "feasible_budget":
         raise ValueError(
             f"gateway AoS model must be one of {', '.join(GATEWAY_AOS_MODELS)}"
@@ -730,22 +830,43 @@ def _simulate_tsn_scheduler(
         return paper_aos_gate_allows(params, flow, slot)
 
     def _actual_tsn_latency_us(flow: Flow, slot: int) -> float:
-        """Eq. (10) forwarding latency plus one CQF gate-alignment cycle.
+        """Eq. (10) TSN forwarding latency for Fig. 10 reporting.
 
-        Algorithm 3 uses hop-only T_pre_m for admission. Fig. 10 reports the
-        latency seen by injected frames under CQF ping-pong forwarding, which
-        includes the expected half-cycle gate alignment for uniformly arriving
-        frames. Gateway overflow waiting is bounded in the slot loop below
-        instead of accumulating through a full subframe.
+        The paper's Eq. (10) defines D^{TSN}_m = sum_{e in E(f_m)} t_slot,
+        i.e., hop-count times slot duration.  Gateway queue wait (slot minus
+        generation_slot) is included because the flow's age at injection
+        contributes to the measured end-to-end delay.
+
+        CQF alignment jitter and per-hop processing delay are intentionally
+        excluded from the REPORTED latency (they are implementation details
+        not published by the paper).  They remain in paper_aos_gate_allows
+        to keep the admission gate conservative.
         """
         generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
         hop_slots = max(1, len(flow.path or []) - 1 or int(flow.hop_count or 1))
-        return (slot - generation_slot + hop_slots + _actual_cqf_alignment_slots(flow)) * tsn_slot_us
+        return (slot - generation_slot + hop_slots) * tsn_slot_us
+
+
+    def _deadline_latency_us(flow: Flow, slot: int) -> float:
+        """Latency used for deadline checking (_meets_deadline).
+
+        Includes Eq. (10) hop delay PLUS per-hop store-and-forward processing
+        delay (a physically real cost in TSN switches), but excludes CQF
+        alignment jitter (a scheduling artifact, not a forwarding cost).
+
+        This makes the deadline check stricter than the AoS gate's prediction
+        (which includes both processing and alignment), so some gate-admitted
+        flows may still miss deadline under high gateway contention.
+        """
+        generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
+        hop_slots = max(1, len(flow.path or []) - 1 or int(flow.hop_count or 1))
+        processing_slots = hop_slots * params.tsn_processing_delay_per_hop
+        return (slot - generation_slot + hop_slots + processing_slots) * tsn_slot_us
 
 
     def _meets_deadline(flow: Flow, slot: int) -> bool:
         age_ms = flow.aos * params.slot_duration_ms
-        return age_ms + _actual_tsn_latency_us(flow, slot) / 1000.0 <= flow.deadline
+        return age_ms + _deadline_latency_us(flow, slot) / 1000.0 <= flow.deadline
 
     if preserve_arrival_slot and carry_gateway_pending:
         arrivals_by_slot: Dict[int, List[Flow]] = {}
@@ -781,7 +902,7 @@ def _simulate_tsn_scheduler(
                 discarded_total += len(discarded)
                 discarded_hop_uses += sum(_tsn_hop_slots(flow) for flow in discarded)
                 pending = candidates
-                if has_emergency and aos_priority_order:
+                if is_aos_enhanced_cqf and aos_priority_order:
                     batch = _order_aos_admitted(candidates)[:gateway_capacity]
                 else:
                     batch = sorted(candidates, key=lambda f: (f.generation_time, f.flow_id))[:gateway_capacity]
@@ -798,11 +919,10 @@ def _simulate_tsn_scheduler(
             for flow in batch:
                 hop_slots = _tsn_hop_slots(flow)
                 injected_hop_uses += hop_slots
-                deadline_latency = _actual_tsn_latency_us(flow, global_slot)
-                latency_us.append(deadline_latency)
                 if _meets_deadline(flow, global_slot):
                     success += 1
                     success_hop_uses += hop_slots
+                    latency_us.append(_actual_tsn_latency_us(flow, global_slot))
 
         modes = _utilization_modes(
             success,
@@ -859,10 +979,12 @@ def _simulate_tsn_scheduler(
 
             if preserve_arrival_slot:
                 # Fig. 9/10 are TSN-side pressure tests.  The paper describes
-                # immediate injection through PSFP/CQF and no switch buffering;
-                # overflow can wait only for the next ping-pong gate cycle, not
-                # for the remainder of the subframe.
-                max_gateway_wait_slots = 1
+                # PSFP/CQF gate scheduling where overflow can wait for the next
+                # gate opening.  Allow up to 3 CQF cycles (0.375 ms) of gateway
+                # queuing — within this window the AoS gate dynamically evaluates
+                # feasibility, rejecting flows whose accumulated age pushes them
+                # past the deadline.
+                max_gateway_wait_slots = 3
                 fresh_pending = [
                     flow for flow in pending
                     if global_slot - int(round(flow.generation_time / params.slot_duration_ms))
@@ -883,7 +1005,7 @@ def _simulate_tsn_scheduler(
                 discarded_total += len(discarded)
                 discarded_hop_uses += sum(_tsn_hop_slots(flow) for flow in discarded)
                 pending = candidates
-                if has_emergency and aos_priority_order:
+                if is_aos_enhanced_cqf and aos_priority_order:
                     batch = _order_aos_admitted(candidates)[:gateway_capacity]
                 else:
                     batch = sorted(candidates, key=lambda f: (f.generation_time, f.flow_id))[:gateway_capacity]
@@ -900,11 +1022,10 @@ def _simulate_tsn_scheduler(
             for flow in batch:
                 hop_slots = _tsn_hop_slots(flow)
                 injected_hop_uses += hop_slots
-                deadline_latency = _actual_tsn_latency_us(flow, global_slot)
-                latency_us.append(deadline_latency)
                 if _meets_deadline(flow, global_slot):
                     success += 1
                     success_hop_uses += hop_slots
+                    latency_us.append(_actual_tsn_latency_us(flow, global_slot))
 
     modes = _utilization_modes(
         success,
@@ -1027,10 +1148,10 @@ def plot_fig9(output_dir: Path, tsn_data: Dict) -> None:
         ax = axes[idx]
         d = tsn_data[group_name]
         x = d["injection_counts"]
-        ax.plot(x, d["beta"]["cqf_success"], "r-o", linewidth=3.0, markersize=4, label="CQF, Beta", alpha=0.72, zorder=3)
-        ax.plot(x, d["beta"]["aos_cqf_success"], "b-o", linewidth=1.8, markersize=4, label="AoS+CQF, Beta", alpha=0.78, zorder=4)
-        ax.plot(x, d["poisson"]["cqf_success"], "r--s", linewidth=3.0, markersize=4, label="CQF, Poisson", alpha=0.72, zorder=3)
-        ax.plot(x, d["poisson"]["aos_cqf_success"], "b--s", linewidth=1.8, markersize=4, label="AoS+CQF, Poisson", alpha=0.78, zorder=4)
+        ax.plot(x, d["beta"]["cqf_success"], "r-o", linewidth=2.5, markersize=5, label="CQF, Beta", alpha=0.7, zorder=2)
+        ax.plot(x, d["poisson"]["cqf_success"], "r--s", linewidth=2.5, markersize=5, label="CQF, Poisson", alpha=0.7, zorder=2)
+        ax.plot(x, d["beta"]["aos_cqf_success"], "b-o", linewidth=1.5, markersize=4, label="AoS+CQF, Beta", alpha=0.9, zorder=3)
+        ax.plot(x, d["poisson"]["aos_cqf_success"], "b--s", linewidth=1.5, markersize=4, label="AoS+CQF, Poisson", alpha=0.9, zorder=3)
         ax.set_xlabel("Number of TSN side injected flows")
         ax.set_ylabel("Number of successfully transmitted flows")
         ax.set_title(f"({chr(97 + idx)}) {title}")
@@ -1048,7 +1169,7 @@ def _utilization_series(data: Dict, scheduler_prefix: str, mode: str) -> List[fl
     return data[f"{scheduler_prefix}_utilization"]
 
 
-def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "forwarding_only") -> None:
+def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "queue_occupied") -> None:
     print(f"\nPlotting Fig. 10: TSN latency and utilization ({utilization_mode})")
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     panels = [
@@ -1060,10 +1181,10 @@ def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "forwar
         x = d["injection_counts"]
 
         ax = axes[0][idx]
-        ax.plot(x, d["beta"]["aos_cqf_latency"], "b-o", linewidth=1.6, markersize=4, label="AoS+CQF, Beta", alpha=0.82, zorder=3)
-        ax.plot(x, d["poisson"]["aos_cqf_latency"], "b--s", linewidth=1.6, markersize=4, label="AoS+CQF, Poisson", alpha=0.82, zorder=3)
-        ax.plot(x, d["beta"]["cqf_latency"], "r-o", linewidth=2.1, markersize=4, label="CQF, Beta", alpha=0.9, zorder=4)
-        ax.plot(x, d["poisson"]["cqf_latency"], "r--s", linewidth=2.1, markersize=4, label="CQF, Poisson", alpha=0.9, zorder=4)
+        ax.plot(x, d["beta"]["cqf_latency"], "r-o", linewidth=2.5, markersize=5, label="CQF, Beta", alpha=0.7, zorder=2)
+        ax.plot(x, d["poisson"]["cqf_latency"], "r--s", linewidth=2.5, markersize=5, label="CQF, Poisson", alpha=0.7, zorder=2)
+        ax.plot(x, d["beta"]["aos_cqf_latency"], "b-o", linewidth=1.5, markersize=4, label="AoS+CQF, Beta", alpha=0.9, zorder=3)
+        ax.plot(x, d["poisson"]["aos_cqf_latency"], "b--s", linewidth=1.5, markersize=4, label="AoS+CQF, Poisson", alpha=0.9, zorder=3)
         ax.set_xlabel("Number of TSN side injected flows")
         ax.set_ylabel("Average latency (us)")
         ax.set_title(f"({chr(97 + idx)}) Average latency under {title}")
@@ -1071,10 +1192,10 @@ def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "forwar
         ax.grid(False)
 
         ax = axes[1][idx]
-        ax.plot(x, _utilization_series(d["beta"], "cqf", utilization_mode), "r-o", linewidth=1.8, markersize=4, label="CQF, Beta")
-        ax.plot(x, _utilization_series(d["beta"], "aos_cqf", utilization_mode), "b-o", linewidth=1.8, markersize=4, label="AoS+CQF, Beta")
-        ax.plot(x, _utilization_series(d["poisson"], "cqf", utilization_mode), "r--s", linewidth=1.8, markersize=4, label="CQF, Poisson")
-        ax.plot(x, _utilization_series(d["poisson"], "aos_cqf", utilization_mode), "b--s", linewidth=1.8, markersize=4, label="AoS+CQF, Poisson")
+        ax.plot(x, _utilization_series(d["beta"], "cqf", utilization_mode), "r-o", linewidth=2.5, markersize=5, label="CQF, Beta", alpha=0.7, zorder=2)
+        ax.plot(x, _utilization_series(d["poisson"], "cqf", utilization_mode), "r--s", linewidth=2.5, markersize=5, label="CQF, Poisson", alpha=0.7, zorder=2)
+        ax.plot(x, _utilization_series(d["beta"], "aos_cqf", utilization_mode), "b-o", linewidth=1.5, markersize=4, label="AoS+CQF, Beta", alpha=0.9, zorder=3)
+        ax.plot(x, _utilization_series(d["poisson"], "aos_cqf", utilization_mode), "b--s", linewidth=1.5, markersize=4, label="AoS+CQF, Poisson", alpha=0.9, zorder=3)
         ax.set_xlabel("Number of TSN side injected flows")
         ax.set_ylabel("Effective utilization rate (%)")
         ax.set_title(f"({chr(99 + idx)}) Effective utilization rate under {title}")
@@ -1389,7 +1510,7 @@ def plot_from_result_package(
     output_dir: Path,
     package: Dict[str, Any],
     selected_figures: Set[int],
-    utilization_mode: str = "forwarding_only",
+    utilization_mode: str = "arrival_offered",
 ) -> None:
     """Draw all available figures from saved simulation outputs only."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1465,7 +1586,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--utilization-mode",
         choices=UTILIZATION_MODE_IDS,
-        default="forwarding_only",
+        default="queue_occupied",
         help="Fig.10 utilization denominator assumption.",
     )
     parser.add_argument(

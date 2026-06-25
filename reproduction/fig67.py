@@ -49,10 +49,11 @@ def make_sim_from_profile(
         path_loss_exponent=float(profile["path_loss_exponent"]),
         gb_eligibility_model="paper_algorithm",
     )
-    sim.params.gb_polling_ctus_per_reserved_slot = int(
+    sim.params.gb_polling_ctus_per_reserved_slot = float(
         profile["gb_polling_ctus_per_reserved_slot"]
     )
     sim.params.flow_type_probabilities = tuple(profile["flow_type_probabilities"])
+    sim.params.ctu_allocation_mode = "shared"
     return sim
 
 

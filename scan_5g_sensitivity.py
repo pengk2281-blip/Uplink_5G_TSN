@@ -42,7 +42,7 @@ def case_seed(base_seed: int, case_index: int) -> int:
 
 def _run_case(
     eta: float,
-    gb_polling_ctus: int,
+    gb_polling_ctus: float,
     flow_mix: FlowMix,
     distribution: str,
     scenario: str,
@@ -52,6 +52,7 @@ def _run_case(
     seed: int,
     peak_window_mode: str,
     peak_window_half_width: int,
+    ctu_allocation_mode: str = "mcg_only",
 ) -> Dict[str, float]:
     np.random.seed(seed)
     num_devices = 10000 if scenario == "light" else 50000
@@ -66,6 +67,7 @@ def _run_case(
     )
     sim.params.gb_polling_ctus_per_reserved_slot = gb_polling_ctus
     sim.params.flow_type_probabilities = flow_mix
+    sim.params.ctu_allocation_mode = ctu_allocation_mode
 
     if quiet:
         with contextlib.redirect_stdout(io.StringIO()):
@@ -77,14 +79,15 @@ def _run_case(
 
 def scan_sensitivity(
     etas: Iterable[float],
-    gb_polling_ctus_values: Iterable[int],
+    gb_polling_ctus_values: Iterable[float],
     flow_mixes: Iterable[FlowMix],
     num_subframes: int,
     eval_runs: int,
     quiet: bool = True,
     base_seed: int = 42,
     peak_window_mode: str = "default",
-    peak_window_half_width: int = 5,
+    peak_window_half_width: int = 2,
+    ctu_allocation_mode: str = "mcg_only",
 ) -> Dict:
     rows = []
     for eta, gb_polling_ctus, flow_mix in itertools.product(
@@ -104,6 +107,7 @@ def scan_sensitivity(
                 case_seed(base_seed, case_index),
                 peak_window_mode,
                 peak_window_half_width,
+                ctu_allocation_mode,
             )
             metric_name = str(spec["metric"])
             target = float(spec["target"])
@@ -165,7 +169,7 @@ def scan_sensitivity(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Scan Fig. 6/7 5G sensitivity assumptions.")
     parser.add_argument("--etas", default="4.0")
-    parser.add_argument("--gb-polling-ctus", default="1-8:1")
+    parser.add_argument("--gb-polling-ctus", default="1.0-3.0:0.5")
     parser.add_argument(
         "--flow-mixes",
         default="0.3/0.6/0.1",
@@ -175,7 +179,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--eval-runs", type=int, default=1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--peak-window-mode", choices=PEAK_WINDOW_MODES, default="default")
-    parser.add_argument("--peak-window-half-width", type=int, default=5)
+    parser.add_argument("--peak-window-half-width", type=int, default=2)
+    parser.add_argument("--ctu-allocation-mode", choices=["mcg_only", "shared"], default="mcg_only",
+                        help="CTU allocation: mcg_only (64 CTU for MCG, GB separate) or shared (64 CTU across MCG+reserved)")
     parser.add_argument("--output", type=Path, default=Path("results/5g_sensitivity_scan.json"))
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
@@ -185,7 +191,7 @@ def main() -> None:
     args = parse_args()
     result = scan_sensitivity(
         parse_float_grid(args.etas),
-        parse_int_grid(args.gb_polling_ctus),
+        parse_float_grid(args.gb_polling_ctus),
         parse_flow_mix_grid(args.flow_mixes),
         args.num_subframes,
         args.eval_runs,
@@ -193,6 +199,7 @@ def main() -> None:
         base_seed=args.seed,
         peak_window_mode=args.peak_window_mode,
         peak_window_half_width=args.peak_window_half_width,
+        ctu_allocation_mode=args.ctu_allocation_mode,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as f:

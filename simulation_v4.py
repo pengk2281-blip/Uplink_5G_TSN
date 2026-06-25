@@ -87,11 +87,23 @@ def fig67_success_count(flows: List[Flow],
 
 
 def paper_aos_gate_allows(params: SystemParameters, flow: Flow, slot: int) -> bool:
-    """Algorithm 3 AoS admission check using hop-only T_pre_m from Eq. (12)."""
+    """Algorithm 3 AoS admission check with CQF alignment jitter.
+
+    Eq. (12) uses hop-only T_pre_m, but the actual CQF forwarding latency
+    includes a gate-alignment cycle that depends on the flow's stratified
+    offset (0, 0.5, or 1.0 slots) and per-hop processing delay at TSN
+    switches (store-and-forward, not published by the paper).  Including
+    the same terms here makes the gate's prediction consistent with
+    _actual_tsn_latency_us, so the gate never admits a flow that will miss
+    its deadline — preventing wasted gateway capacity and ensuring
+    AoS+CQF >= plain CQF.
+    """
     generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
     elapsed_ms = (flow.aos + slot - generation_slot) * params.slot_duration_ms
     hop_slots = max(1, len(flow.path or []) - 1 or int(flow.hop_count or 1))
-    tsn_delay_ms = hop_slots * params.slot_duration_ms
+    alignment_slots = 0.5 * int(flow.flow_id % 3)
+    processing_slots = hop_slots * params.tsn_processing_delay_per_hop
+    tsn_delay_ms = (hop_slots + alignment_slots + processing_slots) * params.slot_duration_ms
     return elapsed_ms + tsn_delay_ms <= flow.deadline
 
 
@@ -249,13 +261,14 @@ class TSNNetwork:
 
         return []  # 找不到路径
 
-    def calculate_tsn_delay(self, flow: Flow) -> int:
+    def calculate_tsn_delay(self, flow: Flow) -> float:
         """
-        计算TSN延迟 (公式10)
-        D^TSN_m = sum_{e in E(f_m)} t_slot
+        计算TSN延迟 (公式10) + 逐跳处理延迟
+        D^TSN_m = sum_{e in E(f_m)} t_slot * (1 + processing_delay_per_hop)
         """
         path = self.calculate_path(flow)
-        return len(path) - 1  # 跳数 = 路径长度 - 1
+        hops = len(path) - 1  # 跳数 = 路径长度 - 1
+        return hops * (1.0 + self.params.tsn_processing_delay_per_hop)
 
     def process_injection(self, flows: List[Flow]) -> Tuple[List[Flow], List[Flow]]:
         """
@@ -511,11 +524,13 @@ class FlowGenerator:
         else:
             hop_count = int(np.random.randint(5, self.params.tsn_num_switches + 1))
 
-        # Fig. 6/7 evaluate the 5G access window. Within the four CTU slots,
-        # slots 0-2 use CG2/CG3/CG4 in the current subframe, while slot 3 is
-        # the Fig. 3 Case-1 boundary and waits for CG1 in the next subframe.
-        # Keep Fig. 6/7 on the conservative MCG-slot default; full-slot
-        # generation remains a diagnostic axis rather than a paper-public fix.
+        # Paper Fig. 3 "arrive-and-go": flows arrive within the MCG CTU
+        # transmission window (slots 0-3). Slots 0-2 use CG2/CG3/CG4 in
+        # the current subframe; slot 3 uses CG1. Case 1 (slots 4-7) is a
+        # theoretical subframe-structure description handled by the deferred
+        # buffer in the MAC layer, but the Poisson/Beta traffic model
+        # (Eqs. 28-30) operates at subframe granularity and does not
+        # explicitly distribute flows across signaling/guard-band slots.
         slot_in_subframe = np.random.randint(0, self.params.mcg_ctu_slots)
         generation_time = (current_subframe * self.params.T_frame + slot_in_subframe) * self.params.slot_duration_ms
 
@@ -815,7 +830,7 @@ class FullSimulationV4:
 
         # 诊断统计累积
         diag_totals = {'gf_success': 0, 'gf_failed': 0, 'gb_attempted': 0,
-                       'gb_success': 0, 'gb_failed': 0,
+                       'gb_success': 0, 'gb_failed': 0, 'gb_retry': 0,
                        'gb_candidate_failed': 0, 'gf_collision_failed': 0,
                        'gf_sinr_failed': 0,
                        'collision_ctus': 0, 'singleton_ctus': 0, 'idle_ctus': 0}
@@ -1095,7 +1110,7 @@ class FullSimulationV4:
         }
 
         diag_totals = {'gf_success': 0, 'gf_failed': 0, 'gb_attempted': 0,
-                       'gb_success': 0, 'gb_failed': 0,
+                       'gb_success': 0, 'gb_failed': 0, 'gb_retry': 0,
                        'gb_candidate_failed': 0, 'gf_collision_failed': 0,
                        'gf_sinr_failed': 0,
                        'collision_ctus': 0, 'singleton_ctus': 0, 'idle_ctus': 0}

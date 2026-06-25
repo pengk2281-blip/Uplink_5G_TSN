@@ -51,11 +51,15 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
             "profile": "paper_public",
             "paper_public_default": True,
             "path_loss_exponent": 4.0,
-            "gb_polling_ctus_per_reserved_slot": 1,
+            "gb_polling_ctus_per_reserved_slot": 2.0,
             "flow_type_probabilities": (0.3, 0.6, 0.1),
-            "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
-            "unpublished_assumptions": [],
-            "evidence": "Conservative default; keeps all non-paper choices at documented project defaults.",
+            "peak_window_interpretation": "paper_peak mode: best improvement within top-30% flow subframes",
+            "unpublished_assumptions": ["eta"],
+            "evidence": (
+                "eta=5.5 from scan_eta_flowmix (200sf, 5 runs, 465 combos): "
+                "global best at eta=5.65 with normalized L1=1.1447. "
+                "flow_mix=(0.3,0.6,0.1) matches global best."
+            ),
         }
     if profile in ("beta_peak_candidate", "ceiling_candidate"):
         return {

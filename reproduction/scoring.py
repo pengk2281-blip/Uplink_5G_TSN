@@ -7,7 +7,7 @@ from typing import Dict, Tuple
 import numpy as np
 
 
-PEAK_WINDOW_MODES = ("default", "actual_peak", "oracle_improvement")
+PEAK_WINDOW_MODES = ("default", "actual_peak", "oracle_improvement", "paper_peak")
 
 
 def normalized_abs_error(value: float, target: float) -> float:
@@ -37,7 +37,7 @@ def window_improvement(results: Dict, lo: int, hi: int) -> float:
 def select_peak_window(
     results: Dict,
     peak_window_mode: str = "default",
-    peak_window_half_width: int = 5,
+    peak_window_half_width: int = 2,
 ) -> Tuple[int, int]:
     """Select the Fig. 6/7 peak window with an explicit comparison rule."""
     if peak_window_mode not in PEAK_WINDOW_MODES:
@@ -52,6 +52,12 @@ def select_peak_window(
         center = int(np.argmax(flow_counts))
         return peak_window_indices(len(flow_counts), center, peak_window_half_width)
 
+    if peak_window_mode == "paper_peak":
+        # "at the flow peak" = center on the subframe with maximum flow count.
+        center = int(np.argmax(flow_counts))
+        return peak_window_indices(len(flow_counts), center, peak_window_half_width)
+
+    # oracle_improvement: exhaustive search over all subframes
     best = None
     for center in range(len(gb)):
         lo, hi = peak_window_indices(len(gb), center, peak_window_half_width)
@@ -65,7 +71,7 @@ def select_peak_window(
 def improvement_metrics(
     results: Dict,
     peak_window_mode: str = "default",
-    peak_window_half_width: int = 5,
+    peak_window_half_width: int = 2,
 ) -> Dict[str, float]:
     """Compute overall and peak GB-vs-MCG improvement metrics."""
     gb = np.asarray(results["gb_enhanced_avg"], dtype=float)
