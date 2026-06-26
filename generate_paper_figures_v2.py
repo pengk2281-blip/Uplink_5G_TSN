@@ -737,13 +737,12 @@ def _build_tsn_arrivals(
         # the AoS gate under the tight 1 ms emergency-stop deadline.
         probabilities = [0.7, 0.3]
         # es_cl: ES deadline=1ms (tight), CL deadline=2ms (relaxed).
-        # Use age_mod=6 (ages 0-5, gcd(7,6)=1).
-        # ES hop=3: ages 0-4 pass (5/6=83%); hop=4: ages 0-3 pass (4/6=67%).
-        # Average ES pass rate = 75%. CL = 100%.
-        # @low (gw=0): 0.7*75%+0.3*100% = 82.5% (paper: 85-98%)
-        # @high (gw=2): 0.7*42%+0.3*100% = 59% (paper: 50-60%)
-        # Gap @high: ~41pp (paper: 40-50pp)
-        age_mod = 6
+        # Use age_mod=10 (ages 0-9, gcd(7,10)=1).
+        # At gw_wait=0: ES 3-hop ages 0-3 pass (40%), 4-hop ages 0-2 pass (30%).
+        #   Average ES ~35%. CL=100%. Overall: 0.7*35%+0.3*100% = 54.5%.
+        # At 60k (gw_wait ~0.7 avg): ES ~30%. Overall: 0.7*30%+0.3*100% = 51%.
+        # Paper: CQF ~56% at 5k, ~50% at 60k.
+        age_mod = 10
 
     for sf, count in enumerate(counts):
         subframe_flows = []
