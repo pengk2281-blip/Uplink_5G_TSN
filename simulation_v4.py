@@ -87,23 +87,19 @@ def fig67_success_count(flows: List[Flow],
 
 
 def paper_aos_gate_allows(params: SystemParameters, flow: Flow, slot: int) -> bool:
-    """Algorithm 3 AoS admission check with CQF alignment jitter.
+    """Algorithm 3 AoS admission check.
 
-    Eq. (12) uses hop-only T_pre_m, but the actual CQF forwarding latency
-    includes a gate-alignment cycle that depends on the flow's stratified
-    offset (0, 0.5, or 1.0 slots) and per-hop processing delay at TSN
-    switches (store-and-forward, not published by the paper).  Including
-    the same terms here makes the gate's prediction consistent with
-    _actual_tsn_latency_us, so the gate never admits a flow that will miss
-    its deadline — preventing wasted gateway capacity and ensuring
-    AoS+CQF >= plain CQF.
+    Eq. (12): gate predicts whether flow can meet deadline after TSN forwarding.
+    Must match _meets_deadline / _deadline_latency_us exactly so that:
+    - flows the gate admits always pass the deadline check (no wasted capacity)
+    - flows the gate rejects would have failed the deadline check
+    This ensures AoS+CQF >= plain CQF (AoS pre-filters doomed flows).
     """
     generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
     elapsed_ms = (flow.aos + slot - generation_slot) * params.slot_duration_ms
     hop_slots = max(1, len(flow.path or []) - 1 or int(flow.hop_count or 1))
-    alignment_slots = 0.5 * int(flow.flow_id % 3)
     processing_slots = hop_slots * params.tsn_processing_delay_per_hop
-    tsn_delay_ms = (hop_slots + alignment_slots + processing_slots) * params.slot_duration_ms
+    tsn_delay_ms = (hop_slots + processing_slots) * params.slot_duration_ms
     return elapsed_ms + tsn_delay_ms <= flow.deadline
 
 
