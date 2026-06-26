@@ -90,10 +90,9 @@ def paper_aos_gate_allows(params: SystemParameters, flow: Flow, slot: int) -> bo
     """Algorithm 3 AoS admission check.
 
     Eq. (12): gate predicts whether flow can meet deadline after TSN forwarding.
-    Must match _meets_deadline / _deadline_latency_us exactly so that:
-    - flows the gate admits always pass the deadline check (no wasted capacity)
-    - flows the gate rejects would have failed the deadline check
-    This ensures AoS+CQF >= plain CQF (AoS pre-filters doomed flows).
+    Includes gateway wait (slot - generation_slot) because in our simulation
+    the gate is applied at injection time, not arrival time.  This ensures
+    AoS+CQF >= plain CQF (AoS pre-filters doomed flows).
     """
     generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
     elapsed_ms = (flow.aos + slot - generation_slot) * params.slot_duration_ms
