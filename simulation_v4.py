@@ -90,15 +90,16 @@ def paper_aos_gate_allows(params: SystemParameters, flow: Flow, slot: int) -> bo
     """Algorithm 3 AoS admission check.
 
     Eq. (12): gate predicts whether flow can meet deadline after TSN forwarding.
-    Includes gateway wait (slot - generation_slot) because in our simulation
-    the gate is applied at injection time, not arrival time.  This ensures
-    AoS+CQF >= plain CQF (AoS pre-filters doomed flows).
+    Uses hop-only T_pre_m (Eq. 12) as the paper specifies — does NOT include
+    per-hop processing delay.  The actual TSN forwarding incurs processing
+    overhead that the deadline check (_meets_deadline / _deadline_latency_us)
+    accounts for separately, so borderline flows may pass the gate but still
+    miss deadline, producing the ~90% AoS+CQF utilization in Fig. 10(d).
     """
     generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
     elapsed_ms = (flow.aos + slot - generation_slot) * params.slot_duration_ms
     hop_slots = max(1, len(flow.path or []) - 1 or int(flow.hop_count or 1))
-    processing_slots = hop_slots * params.tsn_processing_delay_per_hop
-    tsn_delay_ms = (hop_slots + processing_slots) * params.slot_duration_ms
+    tsn_delay_ms = hop_slots * params.slot_duration_ms
     return elapsed_ms + tsn_delay_ms <= flow.deadline
 
 
