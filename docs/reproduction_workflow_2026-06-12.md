@@ -190,10 +190,20 @@ Fig. 9/10 depend on details not fully published:
 - Effective utilization denominator.
 - Whether PSFP-discarded flows consume partial metering resources.
 
+`stratified_frame` is the conservative default gateway-AoS assumption.  For
+Fig. 10(c) diagnostics, `stratified_with_tail` keeps the same stratified core
+but decouples AoS from the linear `flow_id` pattern and adds a tiny deterministic
+closed-loop high-AoS tail.  This is not a paper-published parameter; it is a
+reasonable sensitivity assumption for the paper's statement that 5G-side latency
+is uncertain and that CQF can inject flows later found to exceed the deadline.
+Use it only with explicit metadata when evaluating whether the CQF red curve
+should start slightly below the AoS-enhanced blue curve.
+
 Use explicit command-line options and record them in result metadata:
 
 ```powershell
 python generate_paper_figures_v2.py --mode all --figures 9-10 --skip-training --num-subframes 200 --tsn-trials 1 --seed 42 --injection-counts 60000 --gateway-aos-model stratified_frame --results-dir results --results-file paper_fig910_stratified_endpoint.pkl --output-dir figures_fig910_stratified_endpoint
+python generate_paper_figures_v2.py --mode simulate --figures 9-10 --skip-training --num-subframes 1000 --tsn-trials 2 --seed 42 --injection-counts 5000,60000 --gateway-aos-model stratified_with_tail --utilization-mode queue_occupied --results-dir results --results-file fig910_aos_tail_probe.pkl --output-dir figures_aos_tail_probe
 ```
 
 ## Updating The Ceiling Assessment

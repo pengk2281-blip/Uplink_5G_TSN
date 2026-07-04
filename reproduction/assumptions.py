@@ -54,12 +54,15 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
             "path_loss_exponent": 4.0,
             "gb_polling_ctus_per_reserved_slot": 2.0,
             "flow_type_probabilities": (0.3, 0.6, 0.1),
-            "peak_window_interpretation": "paper_peak mode: best improvement within top-30% flow subframes",
+            "peak_window_interpretation": (
+                "paper_peak mode: actual flow peak centered on max flow-count subframe"
+            ),
             "unpublished_assumptions": ["eta"],
             "evidence": (
-                "eta=5.5 from scan_eta_flowmix (200sf, 5 runs, 465 combos): "
-                "global best at eta=5.65 with normalized L1=1.1447. "
-                "flow_mix=(0.3,0.6,0.1) matches global best."
+                "The paper gives FSPL in Eq.(7) and uses L_m^{-eta} in Eq.(8), "
+                "but does not publish eta. The paper_public profile keeps a "
+                "conservative fixed eta=4.0 and records eta as unpublished; "
+                "eta scans remain diagnostic evidence, not the default profile."
             ),
         }
     if profile in ("beta_peak_candidate", "ceiling_candidate"):

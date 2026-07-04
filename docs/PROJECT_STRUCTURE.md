@@ -5,9 +5,10 @@ This project is a paper-reproduction workspace for:
 > A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in Industrial Internet
 > of Things Systems
 
-The repository currently contains both stable reproduction code and historical
-research probes. This map separates those roles so future changes do not mix
-paper-backed implementation with fitted assumptions.
+The repository currently contains stable reproduction code, shared orchestration
+helpers, and historical research probes. This map separates those roles so
+future changes do not mix paper-backed implementation with diagnostic
+assumptions.
 
 ## Core Reproduction Code
 
@@ -25,45 +26,65 @@ paper-backed implementation with fitted assumptions.
 - `cmappo_v3.py`
   - CMA-PPO and related multi-agent training code.
 - `generate_paper_figures_v2.py`
-  - Main simulation/plot entrypoint for paper figures.
+  - Main CLI entrypoint for paper figures, reusable result packages, plotting,
+    and compatibility exports for older diagnostic scripts.
+  - Fig. 9/10 scheduler mechanics now live in `reproduction/fig910.py`; keep
+    this file focused on entrypoint and plotting orchestration.
 
-## Shared Experiment Helpers
+## Shared Reproduction Helpers
 
 - `reproduction/`
   - Lightweight package for experiment-layer helpers shared by figure
     generation, scans, and tests.
   - `assumptions.py`: Fig. 6/7 paper targets and explicit assumption profiles,
-    including `paper_public` and non-public `ceiling_candidate`.
+    including `paper_public` and non-public diagnostic profiles.
   - `grids.py`: shared parsers for eta grids, GB capacity grids, flow mixes,
     injection counts, and peak-window half-widths.
   - `scoring.py`: normalized errors, GB-vs-MCG improvement metrics, peak-window
     selection, and unified Fig. 6/7 scoring.
   - `fig67.py`: profile-driven Fig. 6/7 simulator construction and target
     comparison orchestration.
+  - `fig910.py`: Fig. 9/10 TSN arrivals, gateway AoS assumptions, CQF/AoS-CQF
+    scheduler logic, and utilization denominator modes.
   - `results.py`: shared JSON metadata helpers that mark whether a profile is
     paper-public or a non-public sensitivity candidate.
   - This package should not duplicate core simulator mechanics; it orchestrates
-    `FullSimulationV4` and records assumptions.
+    core simulators and records assumptions.
 
 ## Sensitivity And Audit Tools
 
-- `compare_fig67_profiles.py`
-  - Side-by-side Fig. 6/7 profile comparison for `paper_public` and
-    `ceiling_candidate`. Use this before interpreting isolated parameter scans.
-- `scan_path_loss_eta.py`
-  - Scans the unpublished path-loss exponent assumption against Fig. 6/7
-    targets.
-- `scan_5g_sensitivity.py`
-  - Scans Fig. 6/7 sensitivity to eta, effective GB polling capacity, and
-    flow-type mix assumptions.
-- `extract_figures.py`
-  - Utility for extracting figures from the source paper PDF.
+- Fig. 6/7 parameter scans:
+  - `scan_path_loss_eta.py`, `scan_eta_flowmix.py`, `scan_5g_sensitivity.py`,
+    `scan_beta_peak_window.py`, `scan_ceiling.py`,
+    `sweep_fig67_static_matrix.py`, `compare_fig67_profiles.py`,
+    `plot_ceiling_response.py`.
+- Fig. 9/10 diagnostics:
+  - `analyze_fig10.py`, `analyze_queue.py`, `debug_cl_la.py`,
+    `debug_fig10_utilization.py`, `debug_gate.py`, `debug_utilization.py`,
+    `sweep_fig10_params.py`, `run_fig910_update.py`,
+    `run_fig910_update_500sf.py`.
+- Agent and RL diagnostics:
+  - `compare_fig67_agent.py`, `probe_agent_fig67.py`,
+    `diagnose_cmappo_dynamic_constraints.py`.
+- Runtime or temporary helpers:
+  - `monitor_claude_code.py`, `simple_monitor.py`, `quick_test_1000sf.py`,
+    `param_sweep_1000sf.py`.
+
+These tools may remain in the root as audit evidence, but they should not be
+treated as paper-public default entrypoints. New scans should reuse
+`reproduction/*` helpers rather than copying scoring, grid, or profile logic.
 
 ## Tests
 
 - `tests/test_paper_assumptions.py`
-  - Regression tests for explicit paper-assumption helpers and scan parser
-    behavior.
+  - Regression tests for explicit paper-assumption helpers, scan parser
+    behavior, metadata consistency, and compatibility aliases.
+- `tests/test_scan_ceiling.py`
+  - Ceiling and diagnostic-scan tests. Mechanism hypotheses not accepted into
+    the main reproduction track should remain marked as `expectedFailure`.
+- Root-level `test_*.py`
+  - Historical diagnostic scripts, not the default unittest suite. Do not
+    delete them without first checking README, docs, and import references.
 
 ## Documentation
 
@@ -77,6 +98,9 @@ paper-backed implementation with fitted assumptions.
 - `docs/reproduction_workflow_2026-06-12.md`
   - Current recommended workflow for reproducing, scanning, and updating the
     audit trail.
+- `docs/PROJECT_STRUCTURE.md`
+  - This source map. Update it when moving a script between mainline,
+    diagnostic, and scratch roles.
 
 ## Paper And Historical Notes
 
@@ -97,8 +121,9 @@ paper-backed implementation with fitted assumptions.
 ## Generated Outputs
 
 - `results/`
-  - Simulation packages, smoke outputs, and sensitivity-scan JSON files. See
-    `results/README.md` for the current index.
+  - Simulation packages, smoke outputs, and sensitivity-scan JSON/CSV files.
+  - Result metadata may contain both simulation config and plot config; when
+    they differ, the plot config records the actual figure-rendering choice.
 - `figures/`, `figures_*`
   - Generated plot directories from different probes. These are reproducible
     outputs, not source-of-truth implementation.
@@ -111,11 +136,15 @@ paper-backed implementation with fitted assumptions.
 
 For new reproduction work:
 
-1. Prefer code changes in the five core Python files only when a paper-backed
-   mechanism or clearly documented assumption needs implementation.
+1. Put paper-public parameters and unpublished assumption records in
+   `reproduction/assumptions.py`.
 2. Put shared scan, scoring, and assumption helpers in `reproduction/` rather
    than duplicating them across scripts.
-3. Put scans and one-off diagnostics in standalone `scan_*.py` scripts.
+3. Keep Fig. 9/10 scheduler behavior in `reproduction/fig910.py`; keep
+   `generate_paper_figures_v2.py` as the CLI, result-package, plotting, and
+   compatibility layer.
 4. Put new reasoning under `docs/`, not in the large historical `README.md`.
 5. Keep generated figures/results reproducible and indexed, but do not treat a
    fitted scan result as a paper parameter unless the paper text supports it.
+6. Before deleting or moving a root diagnostic script, confirm it is not still
+   imported by tests, docs, or another diagnostic tool.

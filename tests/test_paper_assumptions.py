@@ -1,6 +1,7 @@
 import unittest
 
 from generate_paper_figures_v2 import (
+    build_plot_metadata,
     fig67_profile_metadata,
     gateway_aos_slots,
     make_sim,
@@ -153,8 +154,8 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(select_peak_window(results, "actual_peak", 1), (1, 4))
         self.assertEqual(select_peak_window(results, "oracle_improvement", 0), (3, 4))
 
-    def test_paper_peak_restricts_search_to_high_flow_subframes(self):
-        """paper_peak should ignore spurious improvement peaks in low-traffic tails."""
+    def test_paper_peak_centers_the_actual_flow_peak(self):
+        """paper_peak follows the paper text literally instead of oracle fitting."""
         from reproduction.scoring import select_peak_window as shared_select
 
         results = {
@@ -163,12 +164,11 @@ class PaperAssumptionTests(unittest.TestCase):
             "mcg_no_gb_avg": [1, 1, 2, 3, 4, 2],
             "peak_window": (0, 1),
         }
-        # paper_peak with half_width=1: high-flow subframes are idx 1,2,3 (flow>=50)
-        # Best within high-flow: center=3 -> window (2,5) -> 200%
-        self.assertEqual(shared_select(results, "paper_peak", 1), (2, 5))
+        # paper_peak with half_width=1: center on idx 2, the maximum flow count.
+        self.assertEqual(shared_select(results, "paper_peak", 1), (1, 4))
         # oracle finds the low-traffic tail at idx 5 -> (4,6) -> 400%
         self.assertEqual(shared_select(results, "oracle_improvement", 1), (4, 6))
-        # paper_peak != oracle: proves the high-flow restriction works
+        # paper_peak != oracle: proves the paper-public mode is not tuned to improvement.
         self.assertNotEqual(
             shared_select(results, "paper_peak", 1),
             shared_select(results, "oracle_improvement", 1),
@@ -197,8 +197,14 @@ class PaperAssumptionTests(unittest.TestCase):
 
     def test_fig67_assumption_profile_is_explicit_and_default_safe(self):
         default_sim = make_sim(10000, 5, "beta", "light", 1000)
-        self.assertEqual(default_sim.params.path_loss_exponent, 5.5)
-        self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 1)
+        self.assertEqual(default_sim.params.path_loss_exponent, 4.0)
+        self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 2.0)
+
+        public_metadata = fig67_profile_metadata("paper_public")
+        self.assertEqual(public_metadata["path_loss_exponent"], 4.0)
+        self.assertIn("actual flow peak", public_metadata["peak_window_interpretation"])
+        self.assertNotIn("eta=5.5", public_metadata["evidence"])
+        self.assertIn("eta", public_metadata["unpublished_assumptions"])
 
         candidate_sim = make_sim(
             10000,
@@ -220,6 +226,22 @@ class PaperAssumptionTests(unittest.TestCase):
         validate_fig67_profile_for_figures("beta_peak_candidate", {6})
         with self.assertRaises(ValueError):
             validate_fig67_profile_for_figures("beta_peak_candidate", {7})
+
+    def test_plot_metadata_records_actual_fig10_plot_mode_separately(self):
+        metadata = build_plot_metadata(
+            selected_figures={10},
+            output_dir="figures",
+            results_path="results/paper_figures_results.pkl",
+            utilization_mode="queue_occupied",
+            gateway_aos_model="stratified_with_tail",
+        )
+
+        self.assertEqual(metadata["selected_figures"], [10])
+        self.assertEqual(metadata["fig10_utilization_mode"], "queue_occupied")
+        self.assertEqual(metadata["gateway_aos_model"], "stratified_with_tail")
+        self.assertEqual(metadata["source_results_file"], "results/paper_figures_results.pkl")
+        self.assertEqual(metadata["output_dir"], "figures")
+        self.assertIn("plotted_at", metadata)
 
     def test_reproduction_package_exposes_fig67_profiles_and_aliases(self):
         from reproduction.assumptions import (
@@ -306,6 +328,124 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertAlmostEqual(metrics["overall_scg"], 200.0)
         self.assertAlmostEqual(metrics["peak"], 100.0)
         self.assertAlmostEqual(metrics["peak_scg"], 200.0)
+
+    def test_fig910_helpers_live_in_reproduction_module_with_legacy_aliases(self):
+        import generate_paper_figures_v2 as generator
+        import reproduction.fig910 as fig910
+
+        self.assertIs(generator._build_tsn_arrivals, fig910.build_tsn_arrivals)
+        self.assertIs(generator._simulate_tsn_scheduler, fig910.simulate_tsn_scheduler)
+        self.assertIs(generator.gateway_aos_slots, fig910.gateway_aos_slots)
+        self.assertIs(generator.TSN_GROUPS, fig910.TSN_GROUPS)
+        self.assertIs(generator.UTILIZATION_MODE_IDS, fig910.UTILIZATION_MODE_IDS)
+
+    def test_fig910_module_scheduler_keeps_deterministic_small_case(self):
+        import numpy as np
+        import reproduction.fig910 as fig910
+
+        params = SystemParameters()
+        np.random.seed(7)
+        arrivals = fig910.build_tsn_arrivals(
+            params,
+            total_count=20,
+            distribution="poisson",
+            flow_types=fig910.TSN_GROUPS["cl_la"],
+            num_subframes=4,
+        )
+        result = fig910.simulate_tsn_scheduler(
+            params,
+            arrivals,
+            "aos_cqf",
+            preserve_arrival_slot=True,
+            aos_priority_order=False,
+        )
+
+        self.assertEqual(sum(len(batch) for batch in arrivals), 20)
+        self.assertEqual(sorted(result["utilization_modes"]), sorted(fig910.UTILIZATION_MODE_IDS))
+        self.assertGreaterEqual(result["success"], 0.0)
+        self.assertLessEqual(result["success"], result["injected"])
+
+    def test_fig910_beta_distribution_uses_paper_parameters(self):
+        import numpy as np
+        import reproduction.fig910 as fig910
+
+        self.assertEqual(fig910.TSN_BETA_PARAMETERS, (3.0, 4.0))
+
+        np.random.seed(123)
+        counts = fig910.arrival_counts(60000, "beta", 1000)
+        peak_fraction = int(np.argmax(counts)) / 999.0
+
+        self.assertGreater(peak_fraction, 0.30)
+        self.assertLess(peak_fraction, 0.50)
+
+    def test_fig910_aos_tail_model_is_exposed_as_unpublished_assumption(self):
+        import reproduction.fig910 as fig910
+
+        self.assertIn("stratified_with_tail", fig910.GATEWAY_AOS_MODELS)
+        self.assertIn(
+            "stratified_with_tail",
+            fig910.UNPUBLISHED_FIG910_ASSUMPTIONS,
+        )
+
+    def test_fig910_aos_tail_decouples_age_from_linear_flow_id_pattern(self):
+        import reproduction.fig910 as fig910
+
+        params = SystemParameters()
+        flows = [
+            fig910.make_tsn_flow(params, flow_id, FlowType.CLOSED_LOOP, 0, 0)
+            for flow_id in range(300)
+        ]
+        linear = [
+            fig910.gateway_aos_slots(params, flow, "stratified_frame", age_mod=10)
+            for flow in flows
+        ]
+        tailed = [
+            fig910.gateway_aos_slots(
+                params,
+                flow,
+                "stratified_with_tail",
+                age_mod=10,
+            )
+            for flow in flows
+        ]
+
+        self.assertNotEqual(linear, tailed)
+        self.assertTrue(any(age >= 11 for age in tailed))
+
+    def test_fig910_aos_tail_creates_small_cl_la_low_load_gap(self):
+        import numpy as np
+        import reproduction.fig910 as fig910
+
+        params = SystemParameters()
+        np.random.seed(42)
+        arrivals = fig910.build_tsn_arrivals(
+            params,
+            total_count=5000,
+            distribution="poisson",
+            flow_types=fig910.TSN_GROUPS["cl_la"],
+            num_subframes=1000,
+            gateway_aos_model="stratified_with_tail",
+        )
+        aos = fig910.simulate_tsn_scheduler(
+            params,
+            arrivals,
+            "aos_cqf",
+            preserve_arrival_slot=True,
+            aos_priority_order=False,
+        )
+        cqf = fig910.simulate_tsn_scheduler(
+            params,
+            arrivals,
+            "cqf",
+            preserve_arrival_slot=True,
+        )
+
+        gap = (
+            aos["utilization_modes"]["queue_occupied"]
+            - cqf["utilization_modes"]["queue_occupied"]
+        )
+        self.assertGreater(gap, 0.0)
+        self.assertLess(gap, 1.0)
 
     def test_fig67_comparison_includes_secondary_scg_targets(self):
         import reproduction.fig67 as fig67
