@@ -628,7 +628,7 @@ class PaperAssumptionTests(unittest.TestCase):
         )
 
     def test_static_matrix_parsers_and_seed_aggregation(self):
-        from sweep_fig67_static_matrix import (
+        from reproduction.diagnostics import (
             aggregate_seed_runs,
             parse_peak_configs,
             parse_seed_values,
@@ -738,7 +738,7 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(env._reward_from_results([flow], [result]), 0.0)
 
     def test_constrained_dynamic_diagnostic_ranks_paper_legal_actions(self):
-        from diagnose_cmappo_dynamic_constraints import rank_action_candidates
+        from reproduction.diagnostics import rank_action_candidates
 
         cases = [
             {

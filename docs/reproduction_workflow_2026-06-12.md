@@ -163,7 +163,7 @@ Before retraining CMA-PPO for Fig. 11/12 or using dynamic configuration as an
 explanation for Fig. 6/7, audit the paper action and reward interpretation:
 
 ```powershell
-python diagnose_cmappo_dynamic_constraints.py --num-subframes 40 --eval-runs 1 --seed 42 --output results/cmappo_dynamic_constraint_diagnostic_smoke.json
+python tools/diagnostics/diagnose_cmappo_dynamic_constraints.py --num-subframes 40 --eval-runs 1 --seed 42 --output results/cmappo_dynamic_constraint_diagnostic_smoke.json
 ```
 
 This diagnostic evaluates legal fixed action sets through the CMA-PPO evaluation

@@ -571,7 +571,7 @@ peak window, dynamic CG configuration) or author-side realization details.
 Script:
 
 ```bash
-python sweep_fig67_static_matrix.py --cg1-reserved 0,1,2 --gb-polling 1,2 --peak-configs default:5,actual_peak:0,actual_peak:5 --seeds 42-43 --num-subframes 120 --eval-runs 2 --output results/fig67_static_matrix_cg1_gb_peak_120sf_2runs_2seeds.json
+python tools/diagnostics/sweep_fig67_static_matrix.py --cg1-reserved 0,1,2 --gb-polling 1,2 --peak-configs default:5,actual_peak:0,actual_peak:5 --seeds 42-43 --num-subframes 120 --eval-runs 2 --output results/fig67_static_matrix_cg1_gb_peak_120sf_2runs_2seeds.json
 ```
 
 Top rows by mean normalized L1:
@@ -588,7 +588,7 @@ Because the apparent winner had high seed variance, the leading CG1 hypothesis
 was rerun with five seeds:
 
 ```bash
-python sweep_fig67_static_matrix.py --cg1-reserved 0,1,2 --gb-polling 1 --peak-configs default:5 --seeds 42-46 --num-subframes 120 --eval-runs 2 --output results/fig67_static_matrix_cg1_gb1_default_120sf_2runs_5seeds.json
+python tools/diagnostics/sweep_fig67_static_matrix.py --cg1-reserved 0,1,2 --gb-polling 1 --peak-configs default:5 --seeds 42-46 --num-subframes 120 --eval-runs 2 --output results/fig67_static_matrix_cg1_gb1_default_120sf_2runs_5seeds.json
 ```
 
 Five-seed default-window result:
@@ -626,7 +626,7 @@ explicitly:
 Smoke diagnostic:
 
 ```bash
-python diagnose_cmappo_dynamic_constraints.py --num-subframes 40 --eval-runs 1 --seed 42 --output results/cmappo_dynamic_constraint_diagnostic_smoke.json
+python tools/diagnostics/diagnose_cmappo_dynamic_constraints.py --num-subframes 40 --eval-runs 1 --seed 42 --output results/cmappo_dynamic_constraint_diagnostic_smoke.json
 ```
 
 Result:

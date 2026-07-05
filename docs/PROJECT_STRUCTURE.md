@@ -46,6 +46,9 @@ assumptions.
     comparison orchestration.
   - `fig910.py`: Fig. 9/10 TSN arrivals, gateway AoS assumptions, CQF/AoS-CQF
     scheduler logic, and utilization denominator modes.
+  - `diagnostics.py`: pure parser, aggregation, and ranking helpers shared by
+    diagnostic CLIs and tests. Keep long-running simulator calls out of this
+    module.
   - `results.py`: shared JSON metadata helpers that mark whether a profile is
     paper-public or a non-public sensitivity candidate.
   - This package should not duplicate core simulator mechanics; it orchestrates
@@ -54,18 +57,18 @@ assumptions.
 ## Sensitivity And Audit Tools
 
 - Fig. 6/7 parameter scans:
-  - `scan_path_loss_eta.py`, `scan_eta_flowmix.py`, `scan_5g_sensitivity.py`,
-    `scan_beta_peak_window.py`, `scan_ceiling.py`,
-    `sweep_fig67_static_matrix.py`, `compare_fig67_profiles.py`,
+  - Root entrypoints: `scan_path_loss_eta.py`, `scan_5g_sensitivity.py`,
+    `scan_beta_peak_window.py`, `scan_ceiling.py`, `compare_fig67_profiles.py`,
     `plot_ceiling_response.py`.
+  - Archived/diagnostic CLIs: `tools/diagnostics/scan_eta_flowmix.py`,
+    `tools/diagnostics/sweep_fig67_static_matrix.py`.
 - Fig. 9/10 diagnostics:
-  - `analyze_fig10.py`, `analyze_queue.py`, `debug_cl_la.py`,
-    `debug_fig10_utilization.py`, `debug_gate.py`, `debug_utilization.py`,
-    `sweep_fig10_params.py`, `run_fig910_update.py`,
-    `run_fig910_update_500sf.py`.
+  - Historical one-off probes are archived under
+    `scratch/2026-07-04-fig10-diagnostics/`. They are not default entrypoints.
 - Agent and RL diagnostics:
-  - `compare_fig67_agent.py`, `probe_agent_fig67.py`,
-    `diagnose_cmappo_dynamic_constraints.py`.
+  - Root entrypoints: `compare_fig67_agent.py`, `probe_agent_fig67.py`.
+  - Archived/diagnostic CLIs:
+    `tools/diagnostics/diagnose_cmappo_dynamic_constraints.py`.
 - Runtime or temporary helpers:
   - `monitor_claude_code.py`, `simple_monitor.py`, `quick_test_1000sf.py`,
     `param_sweep_1000sf.py`.
@@ -83,8 +86,9 @@ treated as paper-public default entrypoints. New scans should reuse
   - Ceiling and diagnostic-scan tests. Mechanism hypotheses not accepted into
     the main reproduction track should remain marked as `expectedFailure`.
 - Root-level `test_*.py`
-  - Historical diagnostic scripts, not the default unittest suite. Do not
-    delete them without first checking README, docs, and import references.
+  - Avoid adding new root-level diagnostic tests. Historical probes should live
+    under `scratch/<date>-<topic>/` unless they are part of the tracked
+    `tests/` suite.
 
 ## Documentation
 

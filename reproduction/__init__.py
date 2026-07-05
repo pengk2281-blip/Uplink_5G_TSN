@@ -6,5 +6,6 @@ __all__ = [
     "scoring",
     "fig67",
     "fig910",
+    "diagnostics",
     "results",
 ]
