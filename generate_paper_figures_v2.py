@@ -606,6 +606,8 @@ def plot_fig8(output_dir: Path, e2e_data: Dict[str, Dict[str, List[float]]]) -> 
 
 from reproduction.fig910 import (
     DEFAULT_GATEWAY_AOS_MODEL,
+    DEFAULT_FIG910_ASSUMPTION_PROFILE,
+    FIG910_ASSUMPTION_PROFILES,
     GATEWAY_AOS_MODELS,
     TSN_GROUPS,
     UTILIZATION_MODE_IDS,
@@ -617,6 +619,7 @@ from reproduction.fig910 import (
     simulate_tsn_scheduler as _simulate_tsn_scheduler,
     tsn_hop_slots as _tsn_hop_slots,
     utilization_modes as _utilization_modes,
+    resolve_fig910_assumption_profile,
     run_tsn_per_flow_type,
 )
 
@@ -852,6 +855,7 @@ def build_result_package(
         "utilization_mode": args.utilization_mode,
         "psfp_metering_alpha": args.psfp_metering_alpha,
         "gateway_aos_model": args.gateway_aos_model,
+        "fig910_assumption_profile": args.fig910_profile_metadata,
         "train_episodes": args.train_episodes,
         "train_eval_runs": args.train_eval_runs,
         "skip_training": args.skip_training,
@@ -996,6 +1000,7 @@ def build_plot_metadata(
     results_path: Path | str | None,
     utilization_mode: str,
     gateway_aos_model: str | None = None,
+    fig910_assumption_profile: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Record the plotting choices used to turn saved data into figure files."""
     return {
@@ -1005,6 +1010,7 @@ def build_plot_metadata(
         "source_results_file": str(results_path) if results_path is not None else None,
         "fig10_utilization_mode": utilization_mode if 10 in selected_figures else None,
         "gateway_aos_model": gateway_aos_model if 10 in selected_figures else None,
+        "fig910_assumption_profile": fig910_assumption_profile if 10 in selected_figures else None,
     }
 
 
@@ -1024,11 +1030,14 @@ def plot_from_result_package(
     utilization_mode: str = "queue_occupied",
     results_path: Path | None = None,
     gateway_aos_model: str | None = None,
+    fig910_assumption_profile: Dict[str, Any] | None = None,
 ) -> None:
     """Draw all available figures from saved simulation outputs only."""
     output_dir.mkdir(parents=True, exist_ok=True)
     if gateway_aos_model is None:
         gateway_aos_model = package.get("config", {}).get("gateway_aos_model")
+    if fig910_assumption_profile is None:
+        fig910_assumption_profile = package.get("config", {}).get("fig910_assumption_profile")
     if 5 in selected_figures:
         if package.get("fig5") is None:
             print("Skipping Fig. 5: saved package has no Fig. 5 data.")
@@ -1081,6 +1090,7 @@ def plot_from_result_package(
             results_path,
             utilization_mode,
             gateway_aos_model,
+            fig910_assumption_profile,
         ),
     )
     print(f"Wrote plot metadata to {metadata_path.resolve()}")
@@ -1111,10 +1121,20 @@ def parse_args() -> argparse.Namespace:
         help="Fig.9/10 injected flow counts, e.g. 60000 or 5000-60000:5000.",
     )
     parser.add_argument(
+        "--fig910-assumption-profile",
+        choices=FIG910_ASSUMPTION_PROFILES,
+        default=DEFAULT_FIG910_ASSUMPTION_PROFILE,
+        help=(
+            "Fig.9/10 assumption profile. fig910_public keeps the conservative "
+            "paper-public defaults; fig910_aos_tail_candidate is an explicit "
+            "unpublished AoS-tail sensitivity profile."
+        ),
+    )
+    parser.add_argument(
         "--utilization-mode",
         choices=UTILIZATION_MODE_IDS,
-        default="queue_occupied",
-        help="Fig.10 utilization denominator assumption.",
+        default=None,
+        help="Override the Fig.10 utilization denominator from the Fig.9/10 profile.",
     )
     parser.add_argument(
         "--psfp-metering-alpha",
@@ -1125,8 +1145,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--gateway-aos-model",
         choices=GATEWAY_AOS_MODELS,
-        default=DEFAULT_GATEWAY_AOS_MODEL,
-        help="Unpublished Fig.9/10 TSN gateway AoS distribution assumption.",
+        default=None,
+        help="Override the unpublished Fig.9/10 TSN gateway AoS distribution from the profile.",
     )
     parser.add_argument(
         "--fig67-assumption-profile",
@@ -1160,6 +1180,14 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    fig910_profile = resolve_fig910_assumption_profile(
+        args.fig910_assumption_profile,
+        args.utilization_mode,
+        args.gateway_aos_model,
+    )
+    args.utilization_mode = fig910_profile["utilization_mode"]
+    args.gateway_aos_model = fig910_profile["gateway_aos_model"]
+    args.fig910_profile_metadata = fig910_profile["metadata"]
     if args.psfp_metering_alpha < 0:
         raise ValueError("--psfp-metering-alpha must be non-negative")
     parsed_injection_counts = parse_injection_counts(args.injection_counts)
@@ -1186,6 +1214,7 @@ def main() -> None:
     print(f"utilization_mode={args.utilization_mode}")
     print(f"psfp_metering_alpha={args.psfp_metering_alpha}")
     print(f"gateway_aos_model={args.gateway_aos_model}")
+    print(f"fig910_assumption_profile={args.fig910_assumption_profile}")
     print(f"fig67_assumption_profile={args.fig67_assumption_profile}")
     if args.fig67_assumption_profile != DEFAULT_FIG67_ASSUMPTION_PROFILE:
         print("NOTE: Fig.6/7 profile uses unpublished sensitivity assumptions; see result metadata.")
@@ -1214,6 +1243,7 @@ def main() -> None:
             args.utilization_mode,
             results_path,
             args.gateway_aos_model,
+            args.fig910_profile_metadata,
         )
 
     print("=" * 72)

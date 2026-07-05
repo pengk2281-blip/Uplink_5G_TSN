@@ -29,6 +29,44 @@ UNPUBLISHED_FIG910_ASSUMPTIONS = (
     "effective_utilization_denominator",
     "stratified_with_tail",
 )
+FIG910_ASSUMPTION_PROFILES = (
+    "fig910_public",
+    "fig910_aos_tail_candidate",
+)
+DEFAULT_FIG910_ASSUMPTION_PROFILE = "fig910_public"
+FIG910_PROFILE_DEFAULTS = {
+    "fig910_public": {
+        "utilization_mode": "queue_occupied",
+        "gateway_aos_model": "stratified_frame",
+        "paper_public_default": True,
+        "unpublished_assumptions": (
+            "gateway_aos_distribution",
+            "effective_utilization_denominator",
+        ),
+        "evidence": (
+            "The paper states Fig.10 effective utilization is for TSN-side "
+            "forwarding resources, but does not publish the exact denominator "
+            "or gateway AoS distribution. This profile keeps the conservative "
+            "stratified_frame gateway AoS model and queue_occupied denominator."
+        ),
+    },
+    "fig910_aos_tail_candidate": {
+        "utilization_mode": "queue_occupied",
+        "gateway_aos_model": "stratified_with_tail",
+        "paper_public_default": False,
+        "unpublished_assumptions": (
+            "gateway_aos_distribution",
+            "effective_utilization_denominator",
+            "stratified_with_tail",
+        ),
+        "evidence": (
+            "Diagnostic candidate for Fig.10(c): keeps the queue_occupied "
+            "forwarding-resource denominator but adds a small deterministic "
+            "closed-loop high-AoS tail. The paper does not publish this "
+            "gateway AoS tail, so it is not the paper-public default."
+        ),
+    },
+}
 STRATIFIED_TAIL_DENOMINATOR = 100
 STRATIFIED_TAIL_AOS_SLOTS = 12
 
@@ -41,6 +79,56 @@ TSN_GROUPS = {
     "cl_la": (FlowType.CLOSED_LOOP, FlowType.LEVEL_ALARM),
     "es_cl": (FlowType.EMERGENCY_STOP, FlowType.CLOSED_LOOP),
 }
+
+
+def fig910_profile_metadata(profile: str) -> Dict:
+    """Return metadata for an explicit Fig.9/10 assumption profile."""
+    if profile not in FIG910_PROFILE_DEFAULTS:
+        raise ValueError(
+            f"Fig.9/10 assumption profile must be one of {', '.join(FIG910_ASSUMPTION_PROFILES)}"
+        )
+    defaults = FIG910_PROFILE_DEFAULTS[profile]
+    return {
+        "profile": profile,
+        "paper_public_default": defaults["paper_public_default"],
+        "utilization_mode": defaults["utilization_mode"],
+        "gateway_aos_model": defaults["gateway_aos_model"],
+        "unpublished_assumptions": list(defaults["unpublished_assumptions"]),
+        "evidence": defaults["evidence"],
+    }
+
+
+def resolve_fig910_assumption_profile(
+    profile: str,
+    utilization_mode: Optional[str] = None,
+    gateway_aos_model: Optional[str] = None,
+) -> Dict:
+    """Resolve Fig.9/10 profile defaults plus explicit CLI overrides."""
+    metadata = fig910_profile_metadata(profile)
+    resolved_utilization = utilization_mode or metadata["utilization_mode"]
+    resolved_aos_model = gateway_aos_model or metadata["gateway_aos_model"]
+    if resolved_utilization not in UTILIZATION_MODE_IDS:
+        raise ValueError(
+            f"Fig.10 utilization mode must be one of {', '.join(UTILIZATION_MODE_IDS)}"
+        )
+    if resolved_aos_model not in GATEWAY_AOS_MODELS:
+        raise ValueError(
+            f"gateway AoS model must be one of {', '.join(GATEWAY_AOS_MODELS)}"
+        )
+    overrides = {}
+    if utilization_mode is not None and utilization_mode != metadata["utilization_mode"]:
+        overrides["utilization_mode"] = utilization_mode
+    if gateway_aos_model is not None and gateway_aos_model != metadata["gateway_aos_model"]:
+        overrides["gateway_aos_model"] = gateway_aos_model
+    if overrides:
+        metadata = dict(metadata)
+        metadata["overrides"] = overrides
+    return {
+        "profile": profile,
+        "utilization_mode": resolved_utilization,
+        "gateway_aos_model": resolved_aos_model,
+        "metadata": metadata,
+    }
 
 
 def _arrival_counts(total_count: int, distribution: str, num_subframes: int) -> np.ndarray:

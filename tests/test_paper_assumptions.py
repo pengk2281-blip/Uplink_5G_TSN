@@ -234,11 +234,16 @@ class PaperAssumptionTests(unittest.TestCase):
             results_path="results/paper_figures_results.pkl",
             utilization_mode="queue_occupied",
             gateway_aos_model="stratified_with_tail",
+            fig910_assumption_profile={"profile": "fig910_aos_tail_candidate"},
         )
 
         self.assertEqual(metadata["selected_figures"], [10])
         self.assertEqual(metadata["fig10_utilization_mode"], "queue_occupied")
         self.assertEqual(metadata["gateway_aos_model"], "stratified_with_tail")
+        self.assertEqual(
+            metadata["fig910_assumption_profile"]["profile"],
+            "fig910_aos_tail_candidate",
+        )
         self.assertEqual(metadata["source_results_file"], "results/paper_figures_results.pkl")
         self.assertEqual(metadata["output_dir"], "figures")
         self.assertIn("plotted_at", metadata)
@@ -385,6 +390,40 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertIn(
             "stratified_with_tail",
             fig910.UNPUBLISHED_FIG910_ASSUMPTIONS,
+        )
+
+    def test_fig910_assumption_profiles_resolve_models_and_metadata(self):
+        import reproduction.fig910 as fig910
+
+        public = fig910.resolve_fig910_assumption_profile("fig910_public")
+        self.assertEqual(public["utilization_mode"], "queue_occupied")
+        self.assertEqual(public["gateway_aos_model"], "stratified_frame")
+        self.assertTrue(public["metadata"]["paper_public_default"])
+        self.assertIn("gateway_aos_distribution", public["metadata"]["unpublished_assumptions"])
+
+        tail = fig910.resolve_fig910_assumption_profile("fig910_aos_tail_candidate")
+        self.assertEqual(tail["utilization_mode"], "queue_occupied")
+        self.assertEqual(tail["gateway_aos_model"], "stratified_with_tail")
+        self.assertFalse(tail["metadata"]["paper_public_default"])
+        self.assertIn("stratified_with_tail", tail["metadata"]["unpublished_assumptions"])
+
+    def test_fig910_assumption_profile_allows_explicit_cli_overrides(self):
+        import reproduction.fig910 as fig910
+
+        resolved = fig910.resolve_fig910_assumption_profile(
+            "fig910_public",
+            utilization_mode="forwarding_only",
+            gateway_aos_model="feasible_budget",
+        )
+
+        self.assertEqual(resolved["utilization_mode"], "forwarding_only")
+        self.assertEqual(resolved["gateway_aos_model"], "feasible_budget")
+        self.assertEqual(
+            resolved["metadata"]["overrides"],
+            {
+                "utilization_mode": "forwarding_only",
+                "gateway_aos_model": "feasible_budget",
+            },
         )
 
     def test_fig910_aos_tail_decouples_age_from_linear_flow_id_pattern(self):

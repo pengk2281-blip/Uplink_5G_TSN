@@ -199,12 +199,16 @@ is uncertain and that CQF can inject flows later found to exceed the deadline.
 Use it only with explicit metadata when evaluating whether the CQF red curve
 should start slightly below the AoS-enhanced blue curve.
 
-Use explicit command-line options and record them in result metadata:
+Use explicit Fig. 9/10 assumption profiles and record them in result metadata:
 
 ```powershell
-python generate_paper_figures_v2.py --mode all --figures 9-10 --skip-training --num-subframes 200 --tsn-trials 1 --seed 42 --injection-counts 60000 --gateway-aos-model stratified_frame --results-dir results --results-file paper_fig910_stratified_endpoint.pkl --output-dir figures_fig910_stratified_endpoint
-python generate_paper_figures_v2.py --mode simulate --figures 9-10 --skip-training --num-subframes 1000 --tsn-trials 2 --seed 42 --injection-counts 5000,60000 --gateway-aos-model stratified_with_tail --utilization-mode queue_occupied --results-dir results --results-file fig910_aos_tail_probe.pkl --output-dir figures_aos_tail_probe
+python generate_paper_figures_v2.py --mode all --figures 9-10 --skip-training --num-subframes 200 --tsn-trials 1 --seed 42 --injection-counts 60000 --fig910-assumption-profile fig910_public --results-dir results --results-file paper_fig910_stratified_endpoint.pkl --output-dir figures_fig910_stratified_endpoint
+python generate_paper_figures_v2.py --mode simulate --figures 9-10 --skip-training --num-subframes 1000 --tsn-trials 2 --seed 42 --injection-counts 5000,60000 --fig910-assumption-profile fig910_aos_tail_candidate --results-dir results --results-file fig910_aos_tail_probe.pkl --output-dir figures_aos_tail_probe
 ```
+
+`--utilization-mode` and `--gateway-aos-model` remain available as explicit
+overrides for sensitivity audits, but profile defaults should be preferred for
+paper-facing packages.
 
 ## Updating The Ceiling Assessment
 

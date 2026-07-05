@@ -110,10 +110,10 @@ Residual gaps:
 - Fig. 10(c)'s low-load visual separation requires the unpublished AoS-tail
   assumption.
 
-## Recommended Next Step
+## Implemented Next Step
 
-Do not tune individual curves further.  The next paper-faithful improvement is
-to formalize Fig. 9/10 assumption profiles:
+Do not tune individual curves further.  The paper-faithful improvement is to
+use explicit Fig. 9/10 assumption profiles:
 
 - `fig910_public`: `stratified_frame`, `queue_occupied`, paper-published
   Beta(3,4), and explicit record that gateway AoS distribution is unpublished.
@@ -121,7 +121,7 @@ to formalize Fig. 9/10 assumption profiles:
   marked as a reasonable sensitivity assumption for the Fig. 10(c) low-load
   visual separation.
 
-Then update the CLI and metadata so Fig. 9/10 packages always record the
-selected profile.  This keeps the reproduction honest: the default remains
-paper-public, while the candidate documents the maximum fidelity reachable with
-a clearly stated unpublished assumption.
+The CLI now exposes `--fig910-assumption-profile`, and result/plot metadata
+record the selected profile.  This keeps the reproduction honest: the default
+remains paper-public, while the candidate documents the maximum fidelity
+reachable with a clearly stated unpublished assumption.
