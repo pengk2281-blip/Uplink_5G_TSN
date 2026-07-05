@@ -1003,14 +1003,15 @@ def build_plot_metadata(
     fig910_assumption_profile: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Record the plotting choices used to turn saved data into figure files."""
+    includes_fig910 = bool({9, 10} & selected_figures)
     return {
         "plotted_at": datetime.now().isoformat(timespec="seconds"),
         "selected_figures": sorted(int(fig) for fig in selected_figures),
         "output_dir": str(output_dir),
         "source_results_file": str(results_path) if results_path is not None else None,
         "fig10_utilization_mode": utilization_mode if 10 in selected_figures else None,
-        "gateway_aos_model": gateway_aos_model if 10 in selected_figures else None,
-        "fig910_assumption_profile": fig910_assumption_profile if 10 in selected_figures else None,
+        "gateway_aos_model": gateway_aos_model if includes_fig910 else None,
+        "fig910_assumption_profile": fig910_assumption_profile if includes_fig910 else None,
     }
 
 

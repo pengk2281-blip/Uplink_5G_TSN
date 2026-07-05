@@ -248,6 +248,23 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(metadata["output_dir"], "figures")
         self.assertIn("plotted_at", metadata)
 
+    def test_plot_metadata_records_fig910_profile_for_fig9_only_plots(self):
+        metadata = build_plot_metadata(
+            selected_figures={9},
+            output_dir="figures",
+            results_path="results/paper_figures_results.pkl",
+            utilization_mode="queue_occupied",
+            gateway_aos_model="stratified_frame",
+            fig910_assumption_profile={"profile": "fig910_public"},
+        )
+
+        self.assertIsNone(metadata["fig10_utilization_mode"])
+        self.assertEqual(metadata["gateway_aos_model"], "stratified_frame")
+        self.assertEqual(
+            metadata["fig910_assumption_profile"]["profile"],
+            "fig910_public",
+        )
+
     def test_reproduction_package_exposes_fig67_profiles_and_aliases(self):
         from reproduction.assumptions import (
             PAPER_TARGETS,
