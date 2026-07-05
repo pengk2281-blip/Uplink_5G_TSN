@@ -712,7 +712,7 @@ python probe_agent_fig67.py --num-subframes 80 --eval-runs 1 --seed 42 --output 
 ```
 
 **双轨策略说明:**
-- `paper_public`: 默认轨道，仅使用论文公开参数
+- `paper_public`: 默认轨道，使用论文公开参数，并显式记录论文未公开的 eta 固定假设
 - `ceiling_candidate`: 诊断轨道，包含合理假设（η=2, GB polling=3）
 
 详见 `docs/reproduction_workflow_2026-06-12.md` 和 `docs/reproducibility_ceiling_assessment_2026-06-12.md`。
@@ -751,18 +751,18 @@ python cmappo_v3.py
    - **影响**: BeH 从 ~70% 提升至 ~87-93%，更准确反映论文意图
    - **文件**: `reproduction/scoring.py` — `select_peak_window()` (第55-58行)
 
-2. ✅ **`peak_window_half_width` 默认值 5 → 2** (scoring.py, scan_5g_sensitivity.py, scan_eta_flowmix.py)
+2. ✅ **`peak_window_half_width` 默认值 5 → 2** (scoring.py, scan_5g_sensitivity.py, tools/diagnostics/scan_eta_flowmix.py)
    - **问题**: hw=5 窗口过宽（11帧），稀释峰值信号，BeH 从 ~97% 降至 ~75%
    - **诊断**: hw=0 噪声大（单帧，BeL 从 -12% 到 128%），hw=2 平衡最佳
    - **修复**: 三处默认值均从 5 改为 2
-   - **文件**: `reproduction/scoring.py` (第39-40行), `scan_5g_sensitivity.py` (第89行, 第182行), `scan_eta_flowmix.py` (第149行)
+   - **文件**: `reproduction/scoring.py` (第39-40行), `scan_5g_sensitivity.py` (第89行, 第182行), `tools/diagnostics/scan_eta_flowmix.py` (第149行)
 
-3. ✅ **`gb_failure_filter` 默认值 "all" → "collision_only"** (system_model_v3.py)
-   - **问题**: 旧值 "all" 让所有 GF 失败流（含 SINR 失败）进入 GB buffer
-   - **分析**: SINR 失败源于路径损耗，GB 重传路径损耗不变，无法救援；GB 重传无干扰仅对碰撞有效
-   - **修复**: 仅碰撞失败的流进入 GB buffer，SINR 失败流直接丢弃
-   - **影响**: 减少 GB buffer 中无效流，释放容量给可救援的碰撞流
-   - **文件**: `system_model_v3.py` — `SystemParameters.gb_failure_filter` (第92行)
+3. ✅ **`gb_failure_filter` 解释选择显式记录** (system_model_v3.py, reproduction/assumptions.py)
+   - **论文依据**: Algorithm 1 使用 "not successfully transmitted"，Fig.8 讨论强调 collision 是主要原因
+   - **当前主线**: 保留 `gb_failure_filter="all"` 作为 Algorithm 1 的 paper-public 解释
+   - **记录方式**: `fig67_profile_metadata()` 和结果 metadata 记录 `gb_failure_filter` 与解释证据
+   - **诊断用途**: `collision_only` 仅作为敏感性诊断，不作为默认主线
+   - **文件**: `system_model_v3.py`, `reproduction/assumptions.py`, `docs/core_model_assumption_audit_2026-07-05.md`
 
 **验证结果 (eta=4.0, poll=2.0, shared CTU, hw=2, paper_peak):**
 
