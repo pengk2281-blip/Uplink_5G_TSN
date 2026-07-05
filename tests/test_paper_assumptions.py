@@ -291,6 +291,15 @@ class PaperAssumptionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             shared_validate("ceiling_candidate", {7})
 
+    def test_generator_does_not_keep_inline_fig67_profile_fallback(self):
+        from pathlib import Path
+
+        source = Path("generate_paper_figures_v2.py").read_text(encoding="utf-8")
+
+        self.assertIn("from reproduction.assumptions import", source)
+        self.assertNotIn("Inline fallbacks", source)
+        self.assertNotIn("except ImportError:\n    # ---- Inline fallbacks", source)
+
     def test_reproduction_grid_helpers_match_existing_helpers(self):
         from reproduction.grids import (
             parse_float_grid as shared_float_grid,

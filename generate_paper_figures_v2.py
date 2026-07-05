@@ -29,119 +29,14 @@ import numpy as np
 
 from system_model_v3 import FLOW_CONFIGS, Flow, FlowType, SystemParameters, create_system
 from mcg_gf_noma_v3 import create_mcg_frameworks
-try:
-    from reproduction.assumptions import (
-        DEFAULT_FIG67_ASSUMPTION_PROFILE,
-        FIG67_ASSUMPTION_PROFILES,
-        fig67_profile_metadata,
-        validate_fig67_profile_for_figures,
-    )
-    from reproduction.fig67 import make_sim_from_profile
-    from reproduction.grids import parse_injection_counts
-except ImportError:
-    # ---- Inline fallbacks (mirror reproduction/ for standalone use) ----
-    DEFAULT_FIG67_ASSUMPTION_PROFILE = "paper_public"
-    FIG67_ASSUMPTION_PROFILES = (
-        "paper_public",
-        "beta_peak_candidate",
-        "ceiling_candidate",
-    )
-
-    def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
-        if profile == "paper_public":
-            return {
-                "profile": "paper_public",
-                "paper_public_default": True,
-                "path_loss_exponent": 4.0,
-                "gb_polling_ctus_per_reserved_slot": 2.0,
-                "flow_type_probabilities": (0.3, 0.6, 0.1),
-                "peak_window_interpretation": (
-                    "paper_peak mode: actual flow peak centered on max flow-count subframe"
-                ),
-                "unpublished_assumptions": ["eta"],
-                "evidence": (
-                    "The paper gives FSPL in Eq.(7) and uses L_m^{-eta} in Eq.(8), "
-                    "but does not publish eta. The paper_public profile keeps a "
-                    "conservative fixed eta=4.0 and records eta as unpublished."
-                ),
-            }
-        if profile in ("beta_peak_candidate", "ceiling_candidate"):
-            return {
-                "profile": profile,
-                "paper_public_default": False,
-                "path_loss_exponent": 2.0,
-                "gb_polling_ctus_per_reserved_slot": 3,
-                "flow_type_probabilities": (0.3, 0.6, 0.1),
-                "peak_window_interpretation": "actual flow-peak sensitivity candidate",
-                "unpublished_assumptions": [
-                    "eta",
-                    "effective GB polling CTUs after control overhead",
-                    "exact Beta peak extraction rule",
-                ],
-                "scope": "Fig. 6/Beta diagnostic only",
-                "evidence": "Diagnostic candidate.",
-            }
-        raise ValueError(f"Unknown Fig. 6/7 assumption profile: {profile}")
-
-    def validate_fig67_profile_for_figures(
-        profile: str, selected_figures: Set[int]
-    ) -> None:
-        fig67_profile_metadata(profile)
-        if profile in ("beta_peak_candidate", "ceiling_candidate") and 7 in selected_figures:
-            raise ValueError(
-                f"{profile} is validated only as a Fig. 6/Beta diagnostic. "
-                "It must not be used as a global Fig. 6/7 reproduction profile."
-            )
-
-    def make_sim_from_profile(
-        num_devices, num_subframes, distribution, scenario, t_sub,
-        fig67_assumption_profile=DEFAULT_FIG67_ASSUMPTION_PROFILE,
-    ):
-        profile = fig67_profile_metadata(fig67_assumption_profile)
-        sim = FullSimulationV4(
-            num_devices=num_devices,
-            num_subframes=num_subframes,
-            distribution=distribution,
-            scenario=scenario,
-            t_sub=t_sub,
-            e2e_tsn_model="paper_theoretical",
-            path_loss_model="paper_eta",
-            path_loss_exponent=float(profile["path_loss_exponent"]),
-            gb_eligibility_model="paper_algorithm",
-        )
-        sim.params.gb_polling_ctus_per_reserved_slot = float(
-            profile["gb_polling_ctus_per_reserved_slot"]
-        )
-        sim.params.flow_type_probabilities = tuple(
-            profile["flow_type_probabilities"]
-        )
-        sim.params.ctu_allocation_mode = "shared"
-        return sim
-
-    def parse_injection_counts(selection: str) -> List[int]:
-        counts: List[int] = []
-        for item in selection.split(","):
-            token = item.strip()
-            if not token:
-                continue
-            if "-" in token:
-                if ":" in token:
-                    span, step_text = token.split(":", 1)
-                    step = int(step_text)
-                else:
-                    span, step = token, 5000
-                start_text, end_text = span.split("-", 1)
-                start, end = int(start_text), int(end_text)
-                if start > end:
-                    start, end = end, start
-                if step <= 0:
-                    raise ValueError("Range step must be positive.")
-                counts.extend(range(start, end + 1, step))
-            else:
-                counts.append(int(token))
-        if not counts or any(c <= 0 for c in counts):
-            raise ValueError("Injection counts must be positive integers.")
-        return counts
+from reproduction.assumptions import (
+    DEFAULT_FIG67_ASSUMPTION_PROFILE,
+    FIG67_ASSUMPTION_PROFILES,
+    fig67_profile_metadata,
+    validate_fig67_profile_for_figures,
+)
+from reproduction.fig67 import make_sim_from_profile
+from reproduction.grids import parse_injection_counts
 
 from simulation_v4 import (
     AoSScheduler,
