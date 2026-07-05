@@ -577,6 +577,27 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertFalse(metadata["paper_public_default"])
         self.assertIn("eta", metadata["unpublished_assumptions"])
 
+    def test_fig67_result_metadata_records_core_model_interpretations(self):
+        from reproduction.results import build_result_metadata
+
+        metadata = build_result_metadata(
+            profile="paper_public",
+            num_subframes=120,
+            eval_runs=2,
+            seed=42,
+        )
+
+        self.assertEqual(metadata["gb_failure_filter"], "all")
+        self.assertEqual(metadata["noise_power_dbm"], -132.0)
+        self.assertIn(
+            "gb_failure_scope_interpretation",
+            metadata["interpretation_choices"],
+        )
+        self.assertIn(
+            "noise_power_interpretation",
+            metadata["interpretation_choices"],
+        )
+
     def test_5g_sensitivity_scan_uses_shared_error_helpers_and_metadata(self):
         import scan_5g_sensitivity as scanner
 

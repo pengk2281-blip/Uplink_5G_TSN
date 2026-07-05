@@ -143,15 +143,17 @@ def _gb_result_latency_slots(params: SystemParameters,
                              total_reserved_slots: int) -> int:
     """Eq.(5): D^5G_m = (T^wait_m + T^RTT_m + T^retrans_m) * t_slot.
 
-    T^wait_m  = 从生成到 GF 发送的等待 = T_frame - pos_in_frame
-                （论文 Eq.(4) 对 GF 在子帧末期生成情况的近似）
-    T^RTT_m   = rtt_slots = 4（论文 Fig.3 明确标注）
-    T^retrans = total_reserved_slots = N_GB_i
+    T^wait_m  = Eq.(4): 1 if pos < T_CTU, else T_frame - pos
+    T^RTT_m   = 4 (paper text: "set as 4 in Fig. 3")
+    T^retrans = total_reserved_slots = N^GB_i
     """
     generation_slot = int(flow.generation_time / params.slot_duration_ms)
     position_in_frame = generation_slot % params.T_frame
-    # T^wait_m: 流等到 GF 开始的时间 = T_frame - pos_in_frame
-    T_wait = params.T_frame - position_in_frame
+    # Eq.(4)
+    if position_in_frame < params.T_CTU:
+        T_wait = 1
+    else:
+        T_wait = params.T_frame - position_in_frame
     return T_wait + params.rtt_slots + total_reserved_slots
 
 
@@ -814,7 +816,7 @@ class GBEnhancedMCGGFNOMA:
         计算等待时间 (公式4)
 
         MCG: 流在CG的起始偏移时隙开始传输
-        - 如果生成时隙在CG的MCG CTU窗口内: wait = 0 (可以立即传输)
+        - If generated inside the CG MCG CTU window: Eq.(4) reports wait = 1.
         - 否则: wait = 到下一个CG起始偏移的时隙数
         """
         generation_slot = int(flow.generation_time / self.params.slot_duration_ms)
@@ -824,8 +826,8 @@ class GBEnhancedMCGGFNOMA:
         cg_id = getattr(flow, 'assigned_cg', position_in_frame % self.params.num_cgs)
         start_offset = self.cg_configs[cg_id]['start_offset']
 
-        # 如果生成时隙在CG的MCG CTU窗口内, wait=0
-        # CG窗口: start_offset 到 start_offset + mcg_ctu_slots - 1 (mod 8)
+        # CG window: start_offset to start_offset + mcg_ctu_slots - 1 (mod 8).
+        # Eq.(4) uses a one-slot minimum wait inside the CTU window.
         if cg_id == 0 and position_in_frame >= self.params.mcg_ctu_slots - 1:
             return self.params.T_frame - position_in_frame
 
@@ -837,7 +839,7 @@ class GBEnhancedMCGGFNOMA:
                 break
 
         if in_window:
-            return 0  # 在CG窗口内, 可以立即传输
+            return 1  # Eq.(4): T_wait=1 if t^g mod T_frame < T_CTU
         else:
             # 等到下一个CG起始偏移
             wait = (start_offset - position_in_frame) % self.params.T_frame

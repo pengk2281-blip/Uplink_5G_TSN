@@ -83,14 +83,20 @@ class SystemParameters:
     tsn_processing_delay_per_hop: float = 0.12  # Per-hop processing delay in slot units (store-and-forward, 15us/hop)
 
     # 噪声参数
-    noise_power_dbm: float = -132.0        # N0 = -132 dBm (Table III)
+    # N0: Eq.(9)明确说是"unilateral power spectral density",公式中为 B_RB×N0
+    # Table III给 N0=-132dBm,但-174+10log10(720kHz)=-115.4dBm,与-132dBm不一致
+    # 复现假设: Table III的-132dBm已是 B_RB×N0 的结果(总噪声功率),代码直接使用此值
+    noise_power_dbm: float = -132.0        # N0 = -132 dBm (Table III, 论文Eq.9)
     noise_psd_dbm_hz: float = -174.0       # legacy PSD value, not used by default
 
     # ACK/NACK
     rtt_slots: int = 4                     # RTT = 4 (Fig. 3)
     gb_eligibility_model: str = "paper_algorithm"  # Algorithm 1 excludes RTT in deadline gate
     gb_retransmission_timing: str = "next_subframe"  # Paper text: retransmit failures from previous subframe
-    gb_failure_filter: str = "collision_only"          # Algorithm 1: only collision-failed GF flows enter GB buffer (SINR failures excluded)
+    # Algorithm 1 says "not successfully transmitted"; Fig.8 discussion
+    # emphasizes collisions. Keep "all" as the paper-public interpretation and
+    # record the wording tension in Fig.6/7 result metadata.
+    gb_failure_filter: str = "all"
     gb_polling_ctus_per_reserved_slot: float = 1.0     # Effective polled CTUs per reserved slot (fractional = probabilistic rounding)
     ctu_allocation_mode: str = "mcg_only"              # "mcg_only": 64 CTUs across MCG slots only; "shared": 64 CTUs across MCG + reserved slots
     scg_effective_mcg_slots: int = 3                  # SCG single-grant effective repetitions after control overhead

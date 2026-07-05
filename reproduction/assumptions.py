@@ -43,12 +43,39 @@ FIG67_ASSUMPTION_PROFILES = (
     "optimized_ceiling",
 )
 DEFAULT_FIG67_ASSUMPTION_PROFILE = "paper_public"
+FIG67_CORE_MODEL_INTERPRETATIONS = {
+    "gb_failure_filter": "all",
+    "noise_power_dbm": -132.0,
+    "interpretation_choices": [
+        "gb_failure_scope_interpretation",
+        "noise_power_interpretation",
+    ],
+    "core_model_evidence": {
+        "gb_failure_scope_interpretation": (
+            "Algorithm 1 and the subframe description say GB may retransmit "
+            "flows that are not successfully transmitted; Fig.8 discussion "
+            "emphasizes collisions as the dominant source, so this is recorded "
+            "as an explicit interpretation choice."
+        ),
+        "noise_power_interpretation": (
+            "Eq.(9) writes B_RB*N0 and calls N0 a PSD, while Table III reports "
+            "-132 dBm. The simulator uses -132 dBm directly as the effective "
+            "RB noise power for reproducibility."
+        ),
+    },
+}
+
+
+def _with_core_model_interpretations(metadata: Dict[str, Any]) -> Dict[str, Any]:
+    merged = dict(metadata)
+    merged.update(FIG67_CORE_MODEL_INTERPRETATIONS)
+    return merged
 
 
 def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
     """Return explicit metadata for Fig. 6/7 assumption profiles."""
     if profile == "paper_public":
-        return {
+        return _with_core_model_interpretations({
             "profile": "paper_public",
             "paper_public_default": True,
             "path_loss_exponent": 4.0,
@@ -64,9 +91,9 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "conservative fixed eta=4.0 and records eta as unpublished; "
                 "eta scans remain diagnostic evidence, not the default profile."
             ),
-        }
+        })
     if profile in ("beta_peak_candidate", "ceiling_candidate"):
-        return {
+        return _with_core_model_interpretations({
             "profile": profile,
             "paper_public_default": False,
             "path_loss_exponent": 2.0,
@@ -83,9 +110,9 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "Validated by scan_beta_peak_window.py as a plausible sensitivity "
                 "candidate for the Beta-heavy peak gap; not a paper-public default."
             ),
-        }
+        })
     if profile == "optimized_ceiling":
-        return {
+        return _with_core_model_interpretations({
             "profile": "optimized_ceiling",
             "paper_public_default": False,
             "path_loss_exponent": 4.0,
@@ -102,7 +129,7 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "Heavy scenarios structurally unreachable (BeH=-83pp, PoH=-31pp). "
                 "Phase 2 mechanism fixes (collision SIC, full-slot flow) caused regressions."
             ),
-        }
+        })
     raise ValueError(f"Unknown Fig. 6/7 assumption profile: {profile}")
 
 
