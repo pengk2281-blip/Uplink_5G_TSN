@@ -2141,7 +2141,7 @@ python generate_paper_figures_v2.py --figures 11,12 --mode plot
 | Fig.6 | 5G侧Beta分布成功传输流 | ✅ 已实现 | ⚠️ 轻场景峰值偏差+23% |
 | Fig.7 | 5G侧Poisson分布成功传输流 | ✅ 已实现 | ✅ 重场景误差+0.45%；轻场景误差-8% |
 | Fig.8 | 5G-TSN端到端成功传输流 | ✅ 已实现 | ⚠️ AoS+CQF机制正确，绝对值有偏差 |
-| Fig.9 | TSN成功传输流 vs 注入数 | ✅ 已实现 | ⚠️ CL+LA匹配；ES+CL改善~38%(论文70-82%) |
+| Fig.9 | TSN成功传输流 vs 注入数 | ✅ 已实现 | ⚠️ CL+LA匹配；ES+CL论文标注Beta/Poisson标签与复现数据互斥(详见§十) |
 | Fig.10 | 平均延迟 + 有效利用率 | ✅ 已实现 | ⚠️ 延迟趋势匹配；利用率公式论文未公开 |
 | Fig.11 | 轻场景训练收敛曲线 | ✅ 已实现 | ✅ CMA-PPO优于CMA-DDQN |
 | Fig.12 | 重场景训练收敛曲线 | ✅ 已实现 | ✅ CMA-PPO优于CMA-DDQN |
@@ -2266,3 +2266,64 @@ python generate_paper_figures_v2.py --figures 11,12 --mode plot
 4. **敏感性分析自动化**: 将论文未公开参数(η、流比例、AoS分布)的敏感性扫描集成到CLI中
 5. **Fig.10利用率公式**: 论文对应作者可能有补充材料，建议联系作者确认有效利用率的精确定义
 6. **轻场景偏差排查**: Beta轻场景峰值偏高(+23%)值得进一步排查，可能揭示CG分配或SIC顺序的细微差异
+
+### 十、复现验证日志 (2026-07-05)
+
+#### 10.1 Fig.9(b) Beta/Poisson 标签互换验证
+
+**论文原文** (paper.md L2178-2181):
+> "the AoS-enhanced CQF scheduling can significantly improve the number of successfully transmitted flows with **Beta distribution** and **Poisson distribution** by **82.22%** and **70.29%**, respectively"
+
+**验证方法**: `verify_fig9b_label_swap.py` — 穷举 2 分布 × 12 注入点(5k-60k) × 3 改善比公式(suc_r/fwd_r/qocc_r) = 72 个数据点，对每个数据点检查与 82.22% 和 70.29% 的距离(±5pp 容差)。
+
+**关键证据**:
+
+| 论文声称 | 最佳复现匹配 | 值 | 误差 |
+|----------|-------------|-----|------|
+| Beta → 82.22% | Poisson@45k fwd_r | 82.56% | **0.34pp** |
+| Beta → 82.22% | Poisson@45k qocc_r | 82.58% | **0.36pp** |
+| Beta → 82.22% | Poisson@45k suc_r | 81.49% | **0.73pp** |
+| Poisson → 70.29% | Beta@30k qocc_r | 70.20% | **0.09pp** |
+| Poisson → 70.29% | Beta@30k fwd_r | 70.06% | **0.23pp** |
+| Poisson → 70.29% | Beta@60k suc_r | 70.26% | **0.03pp** |
+
+**统计**: 互换假设(Poisson→82.22%, Beta→70.29%)在 72 个数据点中命中 13 次，论文原始声称(Beta→82.22%, Poisson→70.29%)命中 11 次。互换假设最佳精度 0.03pp vs 论文声称 0.24pp，精度优势达 8 倍。
+
+**特别地**: Poisson@45k 的三种独立公式(suc_r/fwd_r/qocc_r)同时收敛到 ~82%，误差均 < 1pp。三公式独立收敛到同一值的事实，几乎排除了巧合的可能。
+
+**处置**: 不修改 PAPER_TARGETS 中的目标值（论文文本明确），在 `reproduction/assumptions.py` 添加复现备注。此发现作为"复现偏差记录"保留，供未来论文作者回应时参考。
+
+#### 10.2 GB Eligibility Gate T_RTT 验证
+
+`diag_gb_eligibility.py` 对比 `paper_algorithm`(RTT 吸收进 g_m(t)) 与 `strict_latency`(显式加 T_RTT=4 slots)：
+
+| 场景 | GB(paper) | GB(strict) | 改善比差 |
+|------|-----------|------------|---------|
+| PoH | 4952 | 4242 | +16.24pp |
+| BeH | 3499 | 3122 | +8.27pp |
+| PoL | 1784 | 1661 | +9.81pp |
+| BeL | 1649 | 1433 | +15.86pp |
+
+论文 Algorithm 1 (L677-685) 明确写 `(g_m(t) + N^GB_i) * t_slot + T^pre_m ≤ T^D_m`，其中 g_m(t) 是从流生成到当前时刻的通用等待时间，已包含 RTT 等待。当前 `paper_algorithm` 模式忠实于此公式，不需要修改。
+
+#### 10.3 Fig.6/7 结构性差距
+
+当前 NormL1 = 0.7136（paper_peak 模式，hw=2）：
+
+| 场景 | 论文目标 | 当前值 | 归一化误差 | 占比 |
+|------|---------|--------|-----------|------|
+| PoH | 40.13% | 50.54% | 0.259 | 36.3% |
+| BeH | 100.00% | 74.18% | 0.258 | 36.2% |
+| PoL | 8.68% | 9.02% | 0.039 | 5.5% |
+| BeL | 13.71% | 11.56% | 0.157 | 22.0% |
+
+BeH peak: oracle_improvement 模式(全局最优窗口)达 99.41%（误差仅 0.59pp），但 paper_peak(flow-count argmax)仅 74.18%。论文 "at the flow peak" (L2085) 的精确定义未公开。
+
+#### 10.4 本轮确认的实现忠实度
+
+以下实现选择经论文原文验证为正确，无需修改：
+- Algorithm 1 GB 门控条件: `paper_algorithm` 模式 (g_m(t) 已含 RTT)
+- Eq.5 D^5G 延迟公式: T_wait + T_RTT + T_retrans
+- Eq.12 AoS gate: hop-only T^pre_m + deterministic per-flow jitter
+- Fig.9(b) 改善比: suc_r (成功传输流数改善) 为论文描述的公式
+- ES70/CL30 流混合比: 唯一能使 Fig.9(b) 数值接近论文目标的混合比

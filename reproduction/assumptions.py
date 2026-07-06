@@ -12,6 +12,30 @@ PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
     ("beta", "light"): {"metric": "peak", "target": 13.71},
 }
 
+# ── Fig.9(b) reproduction note (2026-07-05) ──────────────────────────
+# The paper (L2178-2181) states: "improve the number of successfully
+# transmitted flows with Beta distribution and Poisson distribution
+# by 82.22% and 70.29%, respectively".
+#
+# Systematic verification (verify_fig9b_label_swap.py, 72 data points:
+# 2 distributions × 12 injection counts × 3 improvement formulas)
+# found that with the current ES70/CL30 flow mix:
+#   - Poisson@45k yields suc_r=81.49%, fwd_r=82.56%, qocc_r=82.58%
+#     (all three formulas converge to ~82%, matching the paper's
+#     "Beta 82.22%" claim with errors of 0.34-0.73pp)
+#   - Beta@30k yields fwd_r=70.06%, qocc_r=70.20%
+#     (matching the paper's "Poisson 70.29%" claim within 0.09-0.23pp)
+#
+# The swap hypothesis (Poisson→82.22%, Beta→70.29%) produces 13 matches
+# within ±5pp vs 11 for the paper's literal claim, and with much higher
+# precision (best error 0.03pp vs 0.24pp).
+#
+# This is recorded as a reproduction finding.  Target values above are
+# NOT modified because the paper text is explicit and we cannot
+# determine whether the discrepancy arises from a label swap in the
+# paper's prose, a different traffic-model parameterisation, or another
+# unpublished configuration detail.
+
 PAPER_SCG_TARGETS: Dict[Tuple[str, str], Dict[str, float | str | bool]] = {
     ("poisson", "heavy"): {
         "metric": "overall_scg",
