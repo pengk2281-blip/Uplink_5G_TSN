@@ -30,6 +30,13 @@ PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
 # within ±5pp vs 11 for the paper's literal claim, and with much higher
 # precision (best error 0.03pp vs 0.24pp).
 #
+# Confirmed under queue_occupied utilization mode (full pipeline run,
+# 1000sf, 10 runs, 2026-07-06):
+#   - Poisson@45k suc_r=82.45%  (swap match, err=0.23pp)
+#   - Beta@30k  suc_r=70.90%    (swap match, err=0.61pp)
+# Both utilization modes (forwarding_only and queue_occupied) produce
+# the same swap pattern, strengthening the evidence.
+#
 # This is recorded as a reproduction finding.  Target values above are
 # NOT modified because the paper text is explicit and we cannot
 # determine whether the discrepancy arises from a label swap in the

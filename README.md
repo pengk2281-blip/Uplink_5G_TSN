@@ -2291,6 +2291,15 @@ python generate_paper_figures_v2.py --figures 11,12 --mode plot
 
 **特别地**: Poisson@45k 的三种独立公式(suc_r/fwd_r/qocc_r)同时收敛到 ~82%，误差均 < 1pp。三公式独立收敛到同一值的事实，几乎排除了巧合的可能。
 
+**queue_occupied 模式复验** (全流水线 1000sf/10runs, 2026-07-06): 流水线从 `forwarding_only` 切换到 `queue_occupied` 利用率模式后，标签互换证据依然成立：
+
+| 分布 | 注入点 | suc_r (queue_occupied) | 互换目标 | 误差 |
+|------|--------|----------------------|---------|------|
+| Poisson | 45k | 82.45% | 82.22% | **0.23pp** |
+| Beta | 30k | 70.90% | 70.29% | **0.61pp** |
+
+两种利用率模式(forwarding_only + queue_occupied)独立产生相同的互换模式，进一步增强了证据的可信度。
+
 **处置**: 不修改 PAPER_TARGETS 中的目标值（论文文本明确），在 `reproduction/assumptions.py` 添加复现备注。此发现作为"复现偏差记录"保留，供未来论文作者回应时参考。
 
 #### 10.2 GB Eligibility Gate T_RTT 验证
