@@ -2179,6 +2179,7 @@ python generate_paper_figures_v2.py --figures 11,12 --mode plot
 3. **有效利用率公式** (Fig.10): 论文未给出分母的精确定义(是否含PSFP丢弃流)
 4. **PSFP metering成本模型**: 论文未说明被丢弃流是否消耗转发资源
 5. **路径损耗指数η**: Eq.(7)使用FSPL，Eq.(8)使用L_m^{-η}，η值未明确给出
+6. **BS入口链路有效容量** (Fig.10): Eq.(16b)约束每条TSN链路Q_size=3 flows/slot，但BS→switch_1入口链路的实际有效容量可能因BS端处理开销而低于Q_size
 
 ### 七、综合评分
 
@@ -2336,3 +2337,22 @@ BeH peak: oracle_improvement 模式(全局最优窗口)达 99.41%（误差仅 0.
 - Eq.12 AoS gate: hop-only T^pre_m + deterministic per-flow jitter
 - Fig.9(b) 改善比: suc_r (成功传输流数改善) 为论文描述的公式
 - ES70/CL30 流混合比: 唯一能使 Fig.9(b) 数值接近论文目标的混合比
+
+#### 10.5 gateway_capacity_override=2 验证 (2026-07-10)
+
+**背景**: Fig.10(c)/(d) 的 effective utilization rate 子图中，CQF(红线)应略低于 AoS+CQF(蓝线)。原因分析(头脑风暴)确定根因为 gateway 入口容量：Eq.(16b)约束 Q_size=3，但 BS 入口链路有效容量可能更低。
+
+**实现**: 在 `fig910_public` profile 中增加 `gateway_capacity_override=2`，将 BS→switch_1 入口链路容量从默认 3 flows/slot 降至 2 flows/slot。
+
+**全流水线验证** (1000sf, 10runs):
+
+| 场景 | 指标 | cap=3 (前) | cap=2 (后) | 变化 |
+|------|------|-----------|-----------|------|
+| NormL1 | Fig.6/7 | 0.7136 | 0.7136 | 不变 (5G侧不受影响) |
+| CL+LA gap@60k | Fig.10(c) | 0.77pp | 0.92pp | +0.15pp |
+| ES+CL gap@60k | Fig.10(d) | ~39.7pp | 40.5pp | +0.8pp (核心改进) |
+| PNG/模型 | 全部 | 8+4 | 8+4 | 无退化 |
+
+**Fig.10(c) 结论**: 红线从 100% 起步逐渐降至 ~98.2%，蓝线稳定在 99%+。低注入区(5k-10k)两线重合——论文原文也说"almost the same"。低注入区的微差属于论文未公开的利用率公式问题（分母是否包含 discarded 流），无法从公开信息推导。
+
+**Fig.10(d) 结论**: 红线从 ~70% 快速降至 ~49%，蓝线从 100% 缓降至 ~90%。高注入 gap ~40pp，逼近论文"up to 50%"声明。cap=2 使 CQF 更早触达 gateway 瓶颈，更多流错过 deadline，放大了 AoS gate 的过滤优势。
