@@ -831,6 +831,7 @@ def build_result_package(
             args.tsn_trials,
             args.psfp_metering_alpha,
             args.gateway_aos_model,
+            gateway_capacity_override=args.gateway_capacity_override,
         )
         _checkpoint("Fig.9/10 done")
 
@@ -1084,6 +1085,9 @@ def main() -> None:
     args.utilization_mode = fig910_profile["utilization_mode"]
     args.gateway_aos_model = fig910_profile["gateway_aos_model"]
     args.fig910_profile_metadata = fig910_profile["metadata"]
+    args.gateway_capacity_override = fig910_profile["metadata"].get(
+        "gateway_capacity_override"
+    )
     if args.psfp_metering_alpha < 0:
         raise ValueError("--psfp-metering-alpha must be non-negative")
     parsed_injection_counts = parse_injection_counts(args.injection_counts)
