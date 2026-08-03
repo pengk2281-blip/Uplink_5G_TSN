@@ -84,6 +84,28 @@ class PPOConfig:
     # 消除无效动作, 避免 softmax 概率质量浪费.
     gb_range: Tuple[int, int] = (0, 3)
 
+    # ------------------------------------------------------------------
+    # Fidelity switches (2026-08-03 fidelity audit)
+    # 默认值 = 当前生产配置 (含已记录的偏离); "paper_*"/"per_agent" 选项为
+    # 论文字面实现, 用于忠实轨对照. 两套配置产出必须在报告中分别标注.
+    # ------------------------------------------------------------------
+    # Critic 架构:
+    #   "global" (默认, 偏离): 单个全局 Critic, 输入所有 agent 观测拼接.
+    #   "per_agent" (论文忠实): 每 CG 一个 V^i_φ, 输入局部观测.
+    #     依据: Algorithm 4 Line 10-11 "for CG i do ... current value
+    #     function V^i_φ" (paper.md L1890-1906), Eq.26 per-agent 价值拟合.
+    critic_mode: str = "global"
+    # 优势估计:
+    #   "gae" (默认, 偏离): GAE-λ (D2 audit 记录).
+    #   "paper_eq20" (论文忠实): Eq.20 字面 A^θ(s,a) = π̃_θ(a|s) − V_φ(s)
+    #     (paper.md L1574). Critic 目标改用折扣回报 r̂ (Eq.18/26, D4 audit).
+    advantage_mode: str = "gae"
+    # 更新窗口 (配合 train_cmappo 的 update_interval):
+    #   0 (默认): 每次更新使用整个 buffer (当前 50-子帧批量行为).
+    #   >0: 仅用最近 N 条经验. Algorithm 4 Line 5 "for each step τ" 的字面
+    #   per-step 更新 = update_interval=1 + update_window=1 + batch_size=1.
+    update_window: int = 0
+
 
 class ActorNetwork(nn.Module):
     """Actor网络（策略网络）- 每个Agent一个
@@ -238,6 +260,37 @@ class CriticNetwork(nn.Module):
         return self.value_head(features)
 
 
+class LocalCriticNetwork(nn.Module):
+    """Per-agent Critic V^i_φ — 忠实轨开关 critic_mode="per_agent" 使用.
+
+    论文依据: Algorithm 4 Line 10-11 "for CG i do ... Estimate advantage
+    function A^i_θ based on the current value function V^i_φ"
+    (paper.md L1890-1906). 每个 CG i 有独立价值函数, 输入为该 agent 的
+    局部观测 (state_dim 维), 而非全局拼接.
+    """
+
+    def __init__(self, config: PPOConfig):
+        super().__init__()
+        input_dim = config.state_dim
+
+        layers = []
+        for _ in range(config.num_layers):
+            layers.extend([
+                nn.Linear(input_dim, config.hidden_dim),
+                nn.ReLU(),
+                nn.LayerNorm(config.hidden_dim)
+            ])
+            input_dim = config.hidden_dim
+
+        self.feature_net = nn.Sequential(*layers)
+        self.value_head = nn.Linear(config.hidden_dim, 1)
+
+    def forward(self, states: torch.Tensor) -> torch.Tensor:
+        """输入: 局部观测 [batch_size, state_dim]; 输出: V^i [batch_size, 1]."""
+        features = self.feature_net(states)
+        return self.value_head(features)
+
+
 class ExperienceBuffer:
     """经验回放缓冲区（支持索引访问）"""
 
@@ -277,17 +330,37 @@ class CMAPPOAgent:
         self.config = config
         self.device = torch.device(device)
 
+        # Fidelity switch 校验 (2026-08-03)
+        if config.critic_mode not in ("global", "per_agent"):
+            raise ValueError(
+                f"critic_mode must be 'global' or 'per_agent', got {config.critic_mode!r}")
+        if config.advantage_mode not in ("gae", "paper_eq20"):
+            raise ValueError(
+                f"advantage_mode must be 'gae' or 'paper_eq20', got {config.advantage_mode!r}")
+        if config.update_window < 0:
+            raise ValueError("update_window must be >= 0")
+
         # 创建多个Actor网络（每个Agent一个）
         self.actors = [ActorNetwork(config).to(self.device)
                        for _ in range(config.num_agents)]
 
-        # 创建一个全局Critic网络
-        self.critic = CriticNetwork(config).to(self.device)
-
-        # 优化器
-        self.actor_optimizers = [optim.Adam(actor.parameters(), lr=config.learning_rate)
-                                  for actor in self.actors]
-        self.critic_optimizer = optim.Adam(self.critic.parameters(), lr=config.learning_rate)
+        # Critic 结构按 fidelity 开关分支
+        if config.critic_mode == "per_agent":
+            # 论文忠实: 每 CG 一个 V^i_φ (Algorithm 4 Line 10-11)
+            self.critic = None
+            self.critics = [LocalCriticNetwork(config).to(self.device)
+                            for _ in range(config.num_agents)]
+            self.actor_optimizers = [optim.Adam(actor.parameters(), lr=config.learning_rate)
+                                      for actor in self.actors]
+            self.critic_optimizers = [optim.Adam(c.parameters(), lr=config.learning_rate)
+                                       for c in self.critics]
+        else:
+            # 当前生产配置: 单个全局 Critic
+            self.critic = CriticNetwork(config).to(self.device)
+            self.critics = None
+            self.actor_optimizers = [optim.Adam(actor.parameters(), lr=config.learning_rate)
+                                      for actor in self.actors]
+            self.critic_optimizer = optim.Adam(self.critic.parameters(), lr=config.learning_rate)
 
         # 经验缓冲区（每个Agent一个）
         self.buffers = [ExperienceBuffer() for _ in range(config.num_agents)]
@@ -331,12 +404,22 @@ class CMAPPOAgent:
             actions.append(action.cpu().numpy().flatten())
             log_probs.append(log_prob.cpu().item())
 
-        # 全局Critic评估价值
-        global_state = np.concatenate(observations)
-        global_state_tensor = torch.FloatTensor(global_state).unsqueeze(0).to(self.device)
+        # Critic 评估价值 (按 fidelity 开关分支)
+        if self.config.critic_mode == "per_agent":
+            # 每 CG 的 V^i(s_i); 接口仍返回单一 float (均值), update() 内部
+            # 直接使用 per-agent critics, 不依赖此聚合值.
+            vals = []
+            for i, obs in enumerate(observations):
+                state_tensor = torch.FloatTensor(obs).unsqueeze(0).to(self.device)
+                with torch.no_grad():
+                    vals.append(self.critics[i](state_tensor).cpu().item())
+            value = float(np.mean(vals))
+        else:
+            global_state = np.concatenate(observations)
+            global_state_tensor = torch.FloatTensor(global_state).unsqueeze(0).to(self.device)
 
-        with torch.no_grad():
-            value = self.critic(global_state_tensor).cpu().item()
+            with torch.no_grad():
+                value = self.critic(global_state_tensor).cpu().item()
 
         return actions, log_probs, value
 
@@ -359,41 +442,80 @@ class CMAPPOAgent:
                 value
             )
 
+    def _compute_gae(self, rewards: torch.Tensor, dones: torch.Tensor,
+                     values: torch.Tensor, next_values: torch.Tensor) -> torch.Tensor:
+        """GAE-λ 按时间倒序累积 TD 误差 (与改造前 Phase 1 数值完全一致)."""
+        traj_len = rewards.shape[0]
+        advantages = torch.zeros(traj_len, device=self.device)
+        running = 0.0
+        for t in reversed(range(traj_len)):
+            if t == traj_len - 1:
+                next_val = next_values[t]
+            else:
+                next_val = values[t + 1]
+            delta = (rewards[t]
+                     + self.config.gamma * next_val * (1 - dones[t])
+                     - values[t])
+            running = delta + self.config.gamma * self.config.gae_lambda \
+                * (1 - dones[t]) * running
+            advantages[t] = running
+        return advantages
+
     def update(self) -> Dict[str, float]:
         """
         更新网络 (Algorithm 4 Line 11-14)
         使用全局奖励更新所有Agent的策略
 
         实现要点:
-        1. GAE (λ=0.95) 计算优势估计 — 按时间倒序累积TD误差
-        2. 跨智能体经验对齐：所有智能体共享全局奖励/done/优势
-        3. 先计算GAE，再shuffle成mini-batch进行多epoch PPO更新
-        4. Entropy bonus (coef=0.01) 鼓励探索
-        5. Critic每epoch只更新一次
+        1. 优势估计按 fidelity 开关分支:
+           - advantage_mode="gae" (默认): GAE (λ=0.95) 按时间倒序累积TD误差
+           - advantage_mode="paper_eq20": 论文 Eq.20 字面 A = π̃(a|s) − V(s),
+             critic 目标改用折扣回报 r̂ (Eq.18/26, D4 audit)
+        2. Critic 按 fidelity 开关分支:
+           - critic_mode="global" (默认): 单全局 Critic, 所有 agent 共享优势
+           - critic_mode="per_agent": 每 agent 独立 V^i, 优势逐 agent 计算
+             (Algorithm 4 Line 10-11 "for CG i do ... V^i_φ")
+        3. update_window>0: 仅用最近 N 条经验 (Alg.4 per-step 字面模式
+           = update_interval=1 + update_window=1 + batch_size=1)
+        4. shuffle 成 mini-batch 多 epoch PPO 更新; entropy bonus (coef=0.01)
         """
         min_buffer_size = min(len(b) for b in self.buffers)
         if min_buffer_size < self.config.batch_size:
             return {}
 
-        traj_len = min_buffer_size
+        num_agents = self.config.num_agents
+        per_agent_critic = self.config.critic_mode == "per_agent"
+        use_eq20 = self.config.advantage_mode == "paper_eq20"
+
         total_actor_loss = 0
         total_critic_loss = 0
         total_entropy = 0
 
-        # === Phase 1: GAE 计算（保持时序） ===
-        # 按插入顺序获取全部经验
+        # === Phase 1: 轨迹收集 + 优势计算 ===
         all_traj = [buf.get_all() for buf in self.buffers]
+        if self.config.update_window > 0:
+            # Fidelity switch: 仅用最近 update_window 条经验
+            all_traj = [t[-self.config.update_window:] for t in all_traj]
+        traj_len = min(len(t) for t in all_traj)
 
-        # 构建全局状态序列
-        all_states_list = []
-        all_next_states_list = []
-        for aid in range(self.config.num_agents):
-            s = torch.FloatTensor(np.array([e[0] for e in all_traj[aid]])).to(self.device)
-            ns = torch.FloatTensor(np.array([e[3] for e in all_traj[aid]])).to(self.device)
-            all_states_list.append(s)
-            all_next_states_list.append(ns)
-        global_states_all = torch.cat(all_states_list, dim=1)
-        global_next_states_all = torch.cat(all_next_states_list, dim=1)
+        # Per-agent 局部张量 (预构建, Phase 2 复用)
+        agent_states = []
+        agent_actions = []
+        agent_old_log_probs = []
+        agent_next_states = []
+        for aid in range(num_agents):
+            traj = all_traj[aid][:traj_len]
+            agent_states.append(
+                torch.FloatTensor(np.array([e[0] for e in traj])).to(self.device))
+            agent_actions.append(
+                torch.LongTensor(np.array([e[1] for e in traj])).to(self.device))
+            agent_old_log_probs.append(
+                torch.FloatTensor([e[5] for e in traj]).to(self.device))
+            agent_next_states.append(
+                torch.FloatTensor(np.array([e[3] for e in traj])).to(self.device))
+
+        global_states_all = torch.cat(agent_states, dim=1)
+        global_next_states_all = torch.cat(agent_next_states, dim=1)
 
         # 共享全局奖励和done（所有Agent相同）
         rewards_all = torch.FloatTensor(
@@ -403,27 +525,51 @@ class CMAPPOAgent:
 
         # 计算价值估计
         with torch.no_grad():
-            values_all = self.critic(global_states_all).squeeze(-1)
-            next_values_all = self.critic(global_next_states_all).squeeze(-1)
-
-        # 按时间倒序计算 GAE
-        # δ_t = r_t + γ * V(s_{t+1}) * (1 - done_t) - V(s_t)
-        # A_t = δ_t + (γλ) * δ_{t+1} + (γλ)² * δ_{t+2} + ...
-        gae_advantages = torch.zeros(traj_len, device=self.device)
-        gae_running = 0.0
-        for t in reversed(range(traj_len)):
-            if t == traj_len - 1:
-                next_val = next_values_all[t]
+            if per_agent_critic:
+                values_list = [self.critics[i](agent_states[i]).squeeze(-1)
+                               for i in range(num_agents)]
+                next_values_list = [self.critics[i](agent_next_states[i]).squeeze(-1)
+                                    for i in range(num_agents)]
             else:
-                next_val = values_all[t + 1]
-            delta = (rewards_all[t]
-                     + self.config.gamma * next_val * (1 - dones_all[t])
-                     - values_all[t])
-            gae_running = delta + self.config.gamma * self.config.gae_lambda \
-                * (1 - dones_all[t]) * gae_running
-            gae_advantages[t] = gae_running
+                values_all = self.critic(global_states_all).squeeze(-1)
+                next_values_all = self.critic(global_next_states_all).squeeze(-1)
 
-        gae_returns = gae_advantages + values_all
+        if use_eq20:
+            # 论文 Eq.20 字面: A^i = π̃_θi(a|s) − V(s) (paper.md L1574)
+            with torch.no_grad():
+                probs_list = []
+                for i in range(num_agents):
+                    lp, _ = self.actors[i].evaluate_action(
+                        agent_states[i], agent_actions[i])
+                    probs_list.append(torch.exp(lp))
+            advantages_list = []
+            for i in range(num_agents):
+                v_i = values_list[i] if per_agent_critic else values_all
+                advantages_list.append(probs_list[i] - v_i)
+            # Critic 目标: 折扣回报 r̂ (Eq.18/26, D4 audit)
+            returns = torch.zeros(traj_len, device=self.device)
+            running = 0.0
+            for t in reversed(range(traj_len)):
+                running = rewards_all[t] \
+                    + self.config.gamma * (1 - dones_all[t]) * running
+                returns[t] = running
+            returns_list = [returns] * num_agents
+        elif per_agent_critic:
+            # GAE per-agent (V^i 独立 → 优势逐 agent)
+            advantages_list = []
+            returns_list = []
+            for i in range(num_agents):
+                adv_i = self._compute_gae(
+                    rewards_all, dones_all, values_list[i], next_values_list[i])
+                advantages_list.append(adv_i)
+                returns_list.append(adv_i + values_list[i])
+        else:
+            # 默认: 全局 GAE (数值与改造前行为完全一致)
+            gae_advantages = self._compute_gae(
+                rewards_all, dones_all, values_all, next_values_all)
+            gae_returns = gae_advantages + values_all
+            advantages_list = [gae_advantages] * num_agents
+            returns_list = [gae_returns] * num_agents
 
         # === Phase 2: PPO mini-batch 更新 (P1.2 fix: 完整遍历所有 mini-batches) ===
         # P1.2 问题: 原实现每 epoch 只采样一个 batch_size 的 mini-batch，
@@ -441,38 +587,53 @@ class CMAPPOAgent:
                 end = min(start + batch_size, traj_len)
                 batch_idx = indices_all[start:end]
 
-                # 从预计算的GAE结果中提取mini-batch
-                mb_global_states = global_states_all[batch_idx]
-                mb_advantages = gae_advantages[batch_idx]
-                mb_returns = gae_returns[batch_idx]
-
-                # Critic loss（使用GAE returns作为目标）
+                # --- Critic 更新 (按 fidelity 开关分支) ---
                 # D4 audit (2026-07-17): Paper Eq.(26) targets r̂_τ (discounted
-                # return per Eq.18). Code uses GAE returns = GAE_advantages + V_old
-                # (a bootstrapped target), which is the standard PPO critic target
-                # and typically more stable. Documented deviation; kept for quality.
-                current_values = self.critic(mb_global_states).squeeze(-1)
-                critic_loss = nn.MSELoss()(current_values, mb_returns)
+                # return per Eq.18). Default track uses GAE returns (bootstrapped,
+                # standard PPO, more stable); paper_eq20 track uses discounted
+                # returns per Eq.18/26 (see Phase 1).
+                if per_agent_critic:
+                    # Algorithm 4 Line 13-14: 每 CG 独立拟合 V^i_φ
+                    mb_critic_loss_sum = 0.0
+                    for i in range(num_agents):
+                        mb_states_i = agent_states[i][batch_idx]
+                        mb_returns_i = returns_list[i][batch_idx]
+                        current_values_i = self.critics[i](mb_states_i).squeeze(-1)
+                        critic_loss_i = nn.MSELoss()(current_values_i, mb_returns_i)
+                        self.critic_optimizers[i].zero_grad()
+                        critic_loss_i.backward()
+                        nn.utils.clip_grad_norm_(self.critics[i].parameters(),
+                                                  self.config.max_grad_norm)
+                        self.critic_optimizers[i].step()
+                        mb_critic_loss_sum += critic_loss_i.item()
+                    critic_loss_item = mb_critic_loss_sum / num_agents
+                else:
+                    mb_global_states = global_states_all[batch_idx]
+                    mb_returns = returns_list[0][batch_idx]
+                    current_values = self.critic(mb_global_states).squeeze(-1)
+                    critic_loss = nn.MSELoss()(current_values, mb_returns)
 
-                self.critic_optimizer.zero_grad()
-                critic_loss.backward()
-                nn.utils.clip_grad_norm_(self.critic.parameters(),
-                                          self.config.max_grad_norm)
-                self.critic_optimizer.step()
+                    self.critic_optimizer.zero_grad()
+                    critic_loss.backward()
+                    nn.utils.clip_grad_norm_(self.critic.parameters(),
+                                              self.config.max_grad_norm)
+                    self.critic_optimizer.step()
+                    critic_loss_item = critic_loss.item()
 
-                # 标准化优势（detach：actor不需要通过critic反向传播）
-                adv = mb_advantages.detach()
-                adv = (adv - adv.mean()) / (adv.std() + 1e-8)
+                # --- 更新每个Actor (per-agent 优势) ---
+                for agent_id in range(num_agents):
+                    # 标准化优势（detach：actor不需要通过critic反向传播）
+                    mb_adv = advantages_list[agent_id][batch_idx].detach()
+                    if mb_adv.numel() >= 2:
+                        adv = (mb_adv - mb_adv.mean()) / (mb_adv.std() + 1e-8)
+                    else:
+                        # 单样本 batch (per-step 忠实模式 batch_size=1, 或末尾
+                        # mini-batch 只剩 1 样本): std 自由度<=0 为 NaN, 跳过标准化
+                        adv = mb_adv
 
-                # --- 更新每个Actor ---
-                for agent_id in range(self.config.num_agents):
-                    exp = [all_traj[agent_id][i] for i in batch_idx]
-                    states = torch.FloatTensor(
-                        np.array([e[0] for e in exp])).to(self.device)
-                    actions = torch.LongTensor(
-                        np.array([e[1] for e in exp])).to(self.device)
-                    old_log_probs = torch.FloatTensor(
-                        [e[5] for e in exp]).to(self.device)
+                    states = agent_states[agent_id][batch_idx]
+                    actions = agent_actions[agent_id][batch_idx]
+                    old_log_probs = agent_old_log_probs[agent_id][batch_idx]
 
                     # Actor前向
                     new_log_probs, entropy = \
@@ -495,7 +656,7 @@ class CMAPPOAgent:
                     total_actor_loss += actor_loss.item()
                     total_entropy += entropy.mean().item()
 
-                total_critic_loss += critic_loss.item()
+                total_critic_loss += critic_loss_item
 
         # 清空缓冲区
         for buffer in self.buffers:
@@ -513,7 +674,8 @@ class CMAPPOAgent:
         self.training_stats['entropy'].append(stats['entropy'])
 
         # P1 自适应学习率调度 (2026-07-16): 论文 L2332 + L2334-2338
-        self._apply_adaptive_lr(gae_advantages)
+        # (默认共享 GAE 模式下 |mean| 与改造前完全一致)
+        self._apply_adaptive_lr(torch.cat([a.detach() for a in advantages_list]))
 
         return stats
 
@@ -560,12 +722,15 @@ class CMAPPOAgent:
 
         self._lr_history.append(self._current_lr)
 
-        # 应用到所有优化器
+        # 应用到所有优化器 (按 critic 结构分支: per_agent 无 critic_optimizer)
         for opt in self.actor_optimizers:
             for pg in opt.param_groups:
                 pg['lr'] = self._current_lr
-        for pg in self.critic_optimizer.param_groups:
-            pg['lr'] = self._current_lr
+        critic_opts = self.critic_optimizers if self.critics is not None \
+            else [self.critic_optimizer]
+        for opt in critic_opts:
+            for pg in opt.param_groups:
+                pg['lr'] = self._current_lr
 
     def decode_action(self, action: np.ndarray) -> Dict[str, int]:
         """解码动作到CG配置参数 (Fix P5-1: 3D action, 无 offset)"""
@@ -581,23 +746,54 @@ class CMAPPOAgent:
 
     def save(self, path: str):
         """保存模型权重"""
-        torch.save({
+        payload = {
             'actors': [actor.state_dict() for actor in self.actors],
-            'critic': self.critic.state_dict(),
-            'config': self.config
-        }, path)
+            'config': self.config,
+        }
+        if self.config.critic_mode == "per_agent":
+            payload['critics'] = [c.state_dict() for c in self.critics]
+        else:
+            payload['critic'] = self.critic.state_dict()
+        torch.save(payload, path)
 
     def load(self, path: str):
-        """加载模型权重"""
+        """加载模型权重 (自动对齐 checkpoint 的 critic 结构)"""
         try:
             from torch.serialization import safe_globals
             with safe_globals([PPOConfig]):
                 checkpoint = torch.load(path, map_location=self.device)
         except (ImportError, TypeError):
             checkpoint = torch.load(path, map_location=self.device, weights_only=False)
+
+        ckpt_config = checkpoint.get('config', None)
+        ckpt_critic_mode = getattr(ckpt_config, 'critic_mode', None) \
+            if ckpt_config is not None else None
+        if ckpt_critic_mode is None:
+            ckpt_critic_mode = 'per_agent' if 'critics' in checkpoint else 'global'
+
+        if ckpt_critic_mode == 'per_agent':
+            if self.critics is None:
+                # 评估侧以默认 PPOConfig 构造, 需按 checkpoint 重建 per-agent 结构
+                self.config.critic_mode = 'per_agent'
+                self.critic = None
+                self.critics = [LocalCriticNetwork(self.config).to(self.device)
+                                for _ in range(self.config.num_agents)]
+                self.critic_optimizers = [
+                    optim.Adam(c.parameters(), lr=self.config.learning_rate)
+                    for c in self.critics]
+            for i, c in enumerate(self.critics):
+                c.load_state_dict(checkpoint['critics'][i])
+        else:
+            if self.critic is None:
+                self.config.critic_mode = 'global'
+                self.critics = None
+                self.critic = CriticNetwork(self.config).to(self.device)
+                self.critic_optimizer = optim.Adam(
+                    self.critic.parameters(), lr=self.config.learning_rate)
+            self.critic.load_state_dict(checkpoint['critic'])
+
         for i, actor in enumerate(self.actors):
             actor.load_state_dict(checkpoint['actors'][i])
-        self.critic.load_state_dict(checkpoint['critic'])
 
 
 class DDQNNetwork(nn.Module):
@@ -927,6 +1123,9 @@ def train_cmappo(agent: CMAPPOAgent,
             # this environment). This is a documented deviation from Algorithm 4's
             # literal per-step structure. The per-step ordering (advantage →
             # policy → value) is preserved as a batch inside agent.update().
+            # Fidelity track (2026-08-03): 论文字面 per-step 模式可通过
+            # update_interval=1 + config.update_window=1 + config.batch_size=1
+            # 启用 (见 PPOConfig fidelity switches).
             if step_count % update_interval == 0 and len(agent.buffers[0]) >= agent.config.batch_size:
                 agent.update()
 

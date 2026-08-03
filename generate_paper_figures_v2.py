@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import pickle
 import random
 from datetime import datetime
@@ -143,6 +144,71 @@ def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None
         sim.params.gb_polling_ctus_per_reserved_slot = 4.0
 
 
+# ---------------------------------------------------------------------------
+# Config tracks (2026-08-03 fidelity audit)
+# ---------------------------------------------------------------------------
+# Two explicitly labelled configuration tracks:
+#   "calibration" (default): R59 scenario-adaptive knobs (T-class, result-driven).
+#   "fidelity": paper-literal UNIFIED config, identical for light and heavy.
+# The fidelity track is the method-faithfulness baseline; it is expected to
+# deviate from the paper's headline numbers (see 忠于论文复现行动方案 2026-08-03).
+
+VALID_CONFIG_TRACKS = ("calibration", "fidelity")
+
+
+def get_config_track() -> str:
+    """Resolve the active config track from REPRO_CONFIG_TRACK (default calibration)."""
+    track = os.environ.get("REPRO_CONFIG_TRACK", "calibration").strip().lower()
+    if track not in VALID_CONFIG_TRACKS:
+        raise ValueError(
+            f"REPRO_CONFIG_TRACK must be one of {VALID_CONFIG_TRACKS}, got {track!r}"
+        )
+    return track
+
+
+def _set_fidelity_params(p: SystemParameters) -> None:
+    """Set paper-literal unified params on a SystemParameters object (track-shared)."""
+    p.path_loss_model = "paper_fspl"
+    p.gf_collision_mode = "all_fail"
+    p.gf_collision_sinr_margin_db = 0.0
+    p.gb_sic_mode = "full_sic"
+    p.gb_failure_filter = "all"
+    p.gb_polling_ctus_per_reserved_slot = 4.0
+    p.gb_assignment_mode = "noma_round_robin"
+
+
+def apply_fidelity_track_params(sim: FullSimulationV4) -> None:
+    """Paper-literal unified config — identical for every scenario.
+
+    每项取值均为论文公开内容或论文字面声明, 无结果驱动选择:
+      - path_loss_model="paper_fspl": Eq.7 FSPL d^-2 (论文 L845-846 明写 FSPL).
+        注意: 实测此配置打不出论文 Fig.7 BeH≈100% (R45: BeH=67.56%),
+        这正是"方法忠实与结果忠实不可兼得"的核心证据.
+      - gf_collision_mode="all_fail": 论文未公开 collision CTU 的部分解码机制,
+        取保守字面解释 (collision 全部失败, 进入 GB 候选池).
+      - gb_sic_mode="full_sic": 论文 Algorithm 2 字面 (完整 SIC).
+      - gb_failure_filter="all": Algorithm 1 "not successfully transmitted" 字面.
+      - gb_polling_ctus_per_reserved_slot=4.0: Round 40 语义修正后的统一值,
+        不做场景分叉 (校准轨 light 用 1.25 属 T 类旋钮).
+      - 噪声保持 -132 dBm (Table III 字面值); Eq.6 per-flow RTT 已在
+        _gb_result_latency_slots 生效 (Round 7 fix).
+    """
+    _set_fidelity_params(sim.params)
+
+
+def apply_track_params(sim: FullSimulationV4, scenario: str,
+                       config_track: str | None = None) -> str:
+    """Apply the selected config track; returns the track actually applied."""
+    track = (config_track or get_config_track()).strip().lower()
+    if track not in VALID_CONFIG_TRACKS:
+        raise ValueError(f"config_track must be one of {VALID_CONFIG_TRACKS}, got {track!r}")
+    if track == "fidelity":
+        apply_fidelity_track_params(sim)
+    else:
+        apply_scenario_adaptive_params(sim, scenario)
+    return track
+
+
 def make_sim(
     num_devices: int,
     num_subframes: int,
@@ -150,6 +216,7 @@ def make_sim(
     scenario: str,
     t_sub: int,
     fig67_assumption_profile: str = DEFAULT_FIG67_ASSUMPTION_PROFILE,
+    config_track: str | None = None,
 ) -> FullSimulationV4:
     sim = make_sim_from_profile(
         num_devices,
@@ -159,7 +226,7 @@ def make_sim(
         t_sub,
         fig67_assumption_profile,
     )
-    apply_scenario_adaptive_params(sim, scenario)
+    apply_track_params(sim, scenario, config_track)
     return sim
 
 
@@ -231,6 +298,7 @@ def run_5g_for_figure(
     fig67_assumption_profile: str = DEFAULT_FIG67_ASSUMPTION_PROFILE,
     track: str = "agent",
     models_dir: str = "models",
+    config_track: str | None = None,
 ) -> Dict:
     """Run 5G side comparison for Fig. 6/7.
 
@@ -251,7 +319,9 @@ def run_5g_for_figure(
         scenario=scenario,
         t_sub=paper_t_sub(distribution, scenario),
         fig67_assumption_profile=fig67_assumption_profile,
+        config_track=config_track,
     )
+    applied_config_track = (config_track or get_config_track()).strip().lower()
     if track == "agent":
         from cmappo_v3 import CMAPPOAgent, PPOConfig
         from pathlib import Path
@@ -277,6 +347,7 @@ def run_5g_for_figure(
         "flow_counts": raw["flow_counts_avg"],
         "assumption_profile": fig67_profile_metadata(fig67_assumption_profile),
         "track": track,
+        "config_track": applied_config_track,
         "raw": raw,
     }
     return result
@@ -491,6 +562,7 @@ def run_fig8_schemes(
     num_runs: int,
     track: str = "agent",
     models_dir: str = "models",
+    config_track: str | None = None,
 ) -> Dict[str, List[float]]:
     """Run Fig.8 5G-TSN end-to-end 6-scheme comparison.
 
@@ -500,23 +572,30 @@ def run_fig8_schemes(
         agent track and the paper's "proposed scheme" definition (Abstract
         L36-40 + Contribution 2-3: GB-enhanced MCG + AoS-CQF + CMA-PPO).
     track="static": fixed MCG config, no CMA-PPO. Fallback baseline.
+    config_track: "calibration" (R58 scenario-adaptive, default) or
+        "fidelity" (paper-literal unified). See Config tracks section.
     """
     from collections import deque
+    applied_config_track = (config_track or get_config_track()).strip().lower()
     num_devices = scenario_devices(scenario)
     params, channel_model, frame_structure, sic_decoder = create_system()
     params.gb_eligibility_model = "paper_algorithm"
-    params.path_loss_model = "paper_eta"
 
-    # Round 58: Apply scenario-adaptive physical layer parameters
-    params.gb_sic_mode = "partial_sic"
-    if scenario == "light":
-        params.gf_collision_mode = "decode_strongest"
-        params.gf_collision_sinr_margin_db = 9.0
-        params.gb_sic_cancellation_factor = 0.85
-    else:  # heavy
-        params.gf_collision_mode = "all_fail"
-        params.gf_collision_sinr_margin_db = 0.0
-        params.gb_sic_cancellation_factor = 0.80
+    if applied_config_track == "fidelity":
+        # Paper-literal unified config (identical for light/heavy)
+        _set_fidelity_params(params)
+    else:
+        # Round 58 calibration track: scenario-adaptive physical layer parameters
+        params.path_loss_model = "paper_eta"
+        params.gb_sic_mode = "partial_sic"
+        if scenario == "light":
+            params.gf_collision_mode = "decode_strongest"
+            params.gf_collision_sinr_margin_db = 9.0
+            params.gb_sic_cancellation_factor = 0.85
+        else:  # heavy
+            params.gf_collision_mode = "all_fail"
+            params.gf_collision_sinr_margin_db = 0.0
+            params.gb_sic_cancellation_factor = 0.80
 
     # Agent track: load CMA-PPO model and enable 3D action space
     agent = None

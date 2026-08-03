@@ -1940,7 +1940,9 @@ class FullSimulationV4:
                              action_projection_mode: str = "paper_dynamic_repetition",
                              early_stop_patience: int = 0,
                              eval_window: int = 50,
-                             skip_ddqn: bool = False) -> Dict:
+                             skip_ddqn: bool = False,
+                             ppo_config_overrides: Dict | None = None,
+                             model_suffix: str = "") -> Dict:
         """运行CMA-PPO训练 (Fig. 11/12)
 
         Args:
@@ -1951,6 +1953,9 @@ class FullSimulationV4:
             early_stop_patience: early stopping耐心值 (0=不启用)
             eval_window: early stopping评估窗口
             skip_ddqn: 跳过CMA-DDQN训练 (用于Fig.6/7 agent评估, 不需要收敛曲线对比时)
+            ppo_config_overrides: PPOConfig 字段覆盖 (忠实轨开关等);
+                特殊键 "update_interval" 转给 train_cmappo (Alg.4 per-step=1)
+            model_suffix: 模型文件名后缀 (如 "_fidelity"), 防止覆盖生产模型
         """
         print(f"\n{'='*60}")
         print(f"运行CMA-PPO训练 - {self.scenario}场景")
@@ -1958,6 +1963,8 @@ class FullSimulationV4:
         print(f"  reward_mode: {reward_mode}, action_projection_mode: {action_projection_mode}")
         print(f"  early_stop_patience: {early_stop_patience}, eval_window: {eval_window}")
         print(f"  skip_ddqn: {skip_ddqn}")
+        if ppo_config_overrides:
+            print(f"  ppo_config_overrides: {ppo_config_overrides}")
         print(f"{'='*60}")
 
         # 创建环境
@@ -1973,14 +1980,23 @@ class FullSimulationV4:
             use_gb=True,
         )
 
-        # 创建CMA-PPO智能体
+        # 创建CMA-PPO智能体 (应用忠实轨等开关覆盖)
         ppo_config = PPOConfig()
+        update_interval = 50
+        if ppo_config_overrides:
+            overrides = dict(ppo_config_overrides)
+            update_interval = int(overrides.pop("update_interval", 50))
+            for key, value in overrides.items():
+                if not hasattr(ppo_config, key):
+                    raise ValueError(f"Unknown PPOConfig field: {key!r}")
+                setattr(ppo_config, key, value)
         cmappo_agent = CMAPPOAgent(ppo_config)
 
         # 训练CMA-PPO
         print("\n训练CMA-PPO...")
         cmappo_rewards = train_cmappo(
             cmappo_agent, env, num_episodes, verbose=True,
+            update_interval=update_interval,
             early_stop_patience=early_stop_patience,
             eval_window=eval_window,
         )
@@ -2114,7 +2130,7 @@ class FullSimulationV4:
                     print(f"  CMA-PPO GB vs MCG: {agent_imp:.2f}%")
 
         # 保存智能体
-        save_path = f"models/cmappo_{self.scenario}_{self.distribution}.pt"
+        save_path = f"models/cmappo_{self.scenario}_{self.distribution}{model_suffix}.pt"
         import os
         os.makedirs(os.path.dirname(save_path), exist_ok=True)
         cmappo_agent.save(save_path)
