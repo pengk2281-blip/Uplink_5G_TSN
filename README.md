@@ -1,5 +1,14 @@
 # 5G-TSN上行链路联合流调度方案复现项目
 
+> **⚠️ 文档注意 (2026-07-22)**: 本 README 部分内容已过时 (止于 V7.1/V7.3, Round 23 前后).
+> 当前复现已推进至 Round 38, 主要变更包括:
+> - GB polling 从 2.0 回退到 1.0 (Round 23 fix, NON-SIC + polling=1.0 匹配论文 Fig.8 +24.02%)
+> - 动作空间从 4D {N_CTU, N_s, N_r, N_GB} 改为 3D {N_CTU, N_r, N_GB} (P5-1 fix, offset_head 移除)
+> - Fig.6/7 默认 track='agent' (Round 30 revert, NormL1: agent 0.2785 vs static 0.3968)
+> - Fig.10 utilization_mode='psfp_metered' (Round 34 fix, 趋势方向修正)
+> - 评估 metric 默认 'deadline_satisfied' (匹配 Eq.17 N_suc)
+> 最新状态请参考 HANDOFF_ROUND38.md. 下方 poll=2.0 引用为历史记录, 当前值为 1.0.
+
 ## 论文信息
 
 **标题**: A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in Industrial Internet of Things Systems
@@ -18,7 +27,7 @@
 > - 结果可复现性: 10=全部<5%误差, 8=主要<10%, 6=1个匹配, 4=排序正确但绝对值差距大
 > - 注：V7.0版之前使用旧版评分标准（权重不同），以下历史评分为旧标准
 
-| 评估维度 | 初始 | V3版 | V4版 | V4.5版 | V5.0版 | V5.5版 | V6.1版 | V6.3版 | V6.4版 | V6.5版 | V7.0版 | V7.1版(当前) | 目标 |
+| 评估维度 | 初始 | V3版 | V4版 | V4.5版 | V5.0版 | V5.5版 | V6.1版 | V6.3版 | V6.4版 | V6.5版 | V7.0版 | V7.1版 | 目标 |
 |----------|------|------|------|--------|--------|--------|--------|--------|--------|--------|--------|-------------|------|
 | 系统模型 | 7 | 9 | 9 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | **10** | 9 |
 | 核心算法 | 6 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 10 | **10** | 9 |
@@ -439,10 +448,10 @@
 
 #### 验证可能性5: CMA-PPO动态CTU分配
 
-**方法**: 实现论文核心算法CMA-PPO（Cooperative Multi-Agent PPO），训练智能体动态优化CG配置（CTU分配、起始偏移、重传次数、GB时隙），然后与静态配置对比。
+**方法**: 实现论文核心算法CMA-PPO（Cooperative Multi-Agent PPO），训练智能体动态优化CG配置（CTU分配、重传次数、GB时隙；P5-1 fix: 起始偏移固定为CG index i，不由agent选择），然后与静态配置对比。
 
 **训练参数:**
-- 训练轮次: 100 episodes
+- 训练轮次: 300 episodes (project_memory hard constraint)
 - 每轮子帧数: 200
 - 设备数: 10000 (M=10000, w=50)
 - 场景: heavy, Poisson分布
@@ -553,52 +562,58 @@ CMA-PPO略微提升了性能（1.35% vs 1.06%），但改善幅度极小（+0.29
 ```
 Uplink_5G_TSN/
 ├── README.md                        # 本文件
+├── ARCHIVE.md                       # 归档目录说明
+├── HANDOFF_ROUND38.md               # 最新交接文档 (Round 38)
+├── HANDOFF_ROUND34.md               # 历史交接文档
 ├── requirements.txt                 # Python 依赖
-├── .gitignore                       # Git 忽略规则
-├── *.pdf                            # 原始论文
+├── run_all.bat / run_all.sh         # 一键运行脚本 (Fig.5-12)
+├── .gitignore
 │
 ├── # 核心代码
-├── system_model_v3.py               # 系统模型
-├── mcg_gf_noma_v3.py                # GB增强框架
-├── cmappo_v3.py                     # CMA-PPO多智能体训练
-├── simulation_v4.py                 # 完整仿真系统
+├── system_model_v3.py               # 系统模型 (SystemParameters, ChannelModel, Flow, SICDecoder)
+├── mcg_gf_noma_v3.py                # GB增强MCG-GF-NOMA框架
+├── cmappo_v3.py                     # CMA-PPO / CMA-DDQN 多智能体算法
+├── simulation_v4.py                 # 主仿真系统 (TSNNetwork, AoS gate, CMAEnvironment)
+├── train_cmappo_aligned.py          # CMA-PPO 对齐训练脚本
+├── generate_paper_figures_v2.py     # 论文图表生成 (Fig.5-12)
+├── verify_results.py                # 结果验证脚本 (检查 pkl 和 PNG)
 │
-├── # 图表生成
-├── generate_paper_figures_v2.py     # 论文图表生成 (Fig.5-12, 与论文布局一致)
-│
-├── # 文档
-├── paper_analysis.md                # 论文分析
-├── paper_v6.md                      # 论文转换(v6)
-├── uplink_paper_converted.md        # 论文转换(原始)
-├── docs/
-│   ├── reproduction_workflow_2026-06-12.md          # 复现工作流命令
-│   ├── reproducibility_ceiling_assessment_2026-06-12.md  # 复现天花板评估
-│   └── PROJECT_STRUCTURE.md                         # 项目结构说明
-│
-├── # 训练模型
-├── models/
-│   ├── cmappo_light_beta.pt         # CMA-PPO Light Beta模型
-│   ├── cmappo_light_poisson.pt      # CMA-PPO Light Poisson模型
-│   ├── cmappo_heavy_beta.pt         # CMA-PPO Heavy Beta模型
-│   └── cmappo_heavy_poisson.pt      # CMA-PPO Heavy Poisson模型
-│
-├── # 模块化复现包 (2026-06-14 新增)
+├── # 复现模块
 ├── reproduction/
-│   ├── __init__.py                  # 包初始化
-│   ├── assumptions.py               # 论文假设配置 (PAPER_TARGETS, profiles)
-│   ├── grids.py                     # 参数网格解析工具
-│   ├── scoring.py                   # Fig.6/7 统一评分
-│   ├── fig67.py                     # Fig.6/7 专用逻辑
-│   └── results.py                   # 结果元数据处理
+│   ├── __init__.py
+│   ├── assumptions.py               # 论文假设和 PAPER_TARGETS
+│   ├── grids.py                     # 参数网格解析
+│   ├── scoring.py                   # Fig.6/7 评分
+│   ├── diagnostics.py               # 诊断聚合工具
+│   ├── results.py                   # 结果元数据
+│   ├── fig67.py                     # Fig.6/7 static 路径
+│   ├── fig67_agent.py               # Fig.6/7 agent 路径 (CMA-PPO)
+│   └── fig910.py                    # Fig.9/10 TSN 侧模拟
 │
-├── # 敏感性扫描脚本 (2026-06-14 新增)
-├── scan_path_loss_eta.py            # η 参数敏感性扫描
-├── scan_5g_sensitivity.py           # η + GB capacity + flow mix 联合扫描
-├── scan_beta_peak_window.py         # Beta 峰值窗口诊断
-├── compare_fig67_profiles.py        # paper_public vs ceiling_candidate 对比
-├── probe_agent_fig67.py             # 训练 agent Fig.6/7 诊断
+├── # 测试和工具
+├── tests/
+│   ├── test_paper_assumptions.py    # 论文假设测试
+│   └── test_scan_ceiling.py         # 容量扫描测试
+├── tools/
+│   └── diagnostics/
+│       ├── diagnose_cmappo_dynamic_constraints.py
+│       ├── scan_eta_flowmix.py
+│       └── sweep_fig67_static_matrix.py
 │
-└── figures/                         # 生成的图表 (Fig. 5-12)
+├── # 产物目录 (gitignored)
+├── models/                          # 训练好的 .pt 模型文件
+├── results/                         # 仿真结果 (.pkl)
+├── figures/                         # 生成的图表 (.png)
+│
+├── # 论文原文
+├── paper.md                         # 论文 Markdown 版本
+│
+└── archive/                         # 历史文件归档 (诊断脚本、日志、文档)
+    ├── diagnostics/                 # 历史诊断脚本 (_diag_*.py)
+    ├── scripts/                     # 历史扫描和验证脚本
+    ├── logs/                        # 训练和绘图日志
+    ├── docs/                        # 历史分析文档
+    └── paper_versions/              # 论文历史版本
 ```
 
 ---
@@ -607,7 +622,7 @@ Uplink_5G_TSN/
 
 ### 环境要求
 
-- Python >= 3.8
+- Python >= 3.10 (代码使用 PEP 604 `X | None` 类型语法)
 
 安装依赖：
 
@@ -654,8 +669,8 @@ python generate_paper_figures_v2.py
 | Fig.8 | 5G-TSN E2E 柱状图 | 1×1 柱状图 | 6方案×4场景, 理论TSN延迟 | 基本可复现 |
 | Fig.9 | TSN注入成功数 | 1×2子图 (cl_la + es_cl) | `_simulate_tsn_scheduler`, 10组注入量 | 有假设风险 |
 | Fig.10 | 平均延迟和利用率 | 2×2子图 | 同Fig.9数据 | 有假设风险 |
-| Fig.11 | RL收敛曲线 - Light | 单图4曲线 | `run_cma_ppo_training`, 100 episodes | 可复现 |
-| Fig.12 | RL收敛曲线 - Heavy | 单图4曲线 | `run_cma_ppo_training`, 100 episodes | 可复现 |
+| Fig.11 | RL收敛曲线 - Light | 单图4曲线 | `run_cma_ppo_training`, 300 episodes | 可复现 |
+| Fig.12 | RL收敛曲线 - Heavy | 单图4曲线 | `run_cma_ppo_training`, 300 episodes | 可复现 |
 
 **绘图代码结构逻辑 (generate_paper_figures_v2.py):**
 
@@ -666,7 +681,7 @@ plot_fig5()                    # Fig.5: Beta/Poisson到达流分布
 
 run_5g_for_figure()            # Fig.6/7: 5G侧性能
 ├── make_sim(distribution, scenario, t_sub)
-│   └── paper_t_sub(): poisson heavy=125, 其他=1000
+│   └── paper_t_sub(): 恒返回 1000 (所有场景统一 T_sub=1000)
 └── FullSimulationV4.run_5g_side_comparison(num_runs)
 
 run_fig8_schemes()             # Fig.8: E2E柱状图
@@ -684,7 +699,7 @@ run_tsn_per_flow_type()        # Fig.9/10: TSN调度
 run_training_curves()          # Fig.11/12: RL训练
 ├── CMA-DDQN vs CMA-PPO
 ├── Beta + Poisson
-└── 100 episodes × num_eval_runs
+└── 300 episodes × num_eval_runs
 ```
 
 **Fig.9/10 假设说明:**
@@ -764,7 +779,7 @@ python cmappo_v3.py
    - **诊断用途**: `collision_only` 仅作为敏感性诊断，不作为默认主线
    - **文件**: `system_model_v3.py`, `reproduction/assumptions.py`, `docs/core_model_assumption_audit_2026-07-05.md`
 
-**验证结果 (eta=4.0, poll=2.0, shared CTU, hw=2, paper_peak):**
+**验证结果 (eta=4.0, poll=2.0, shared CTU, hw=2, paper_peak) [历史记录 — poll 已于 Round 23 回退至 1.0]:**
 
 | 运行配置 | NormL1 | BeH | BeL | PoH | PoL |
 |---------|--------|-----|-----|-----|-----|
@@ -777,18 +792,18 @@ python cmappo_v3.py
 **验证命令:**
 
 ```bash
-# 快速验证（1 run, 200 subframes）
-python scan_5g_sensitivity.py --etas 4.0 --gb-polling-ctus 2.0 --ctu-allocation-mode shared --peak-window-mode paper_peak --num-subframes 200 --eval-runs 1
+# 快速验证（1 run, 200 subframes）— 注意: poll 已于 Round 23 回退至 1.0
+python scan_5g_sensitivity.py --etas 4.0 --gb-polling-ctus 1.0 --ctu-allocation-mode shared --peak-window-mode paper_peak --num-subframes 200 --eval-runs 1
 
 # 完整验证（3 runs）
-python scan_5g_sensitivity.py --etas 4.0 --gb-polling-ctus 2.0 --ctu-allocation-mode shared --peak-window-mode paper_peak --num-subframes 200 --eval-runs 3
+python scan_5g_sensitivity.py --etas 4.0 --gb-polling-ctus 1.0 --ctu-allocation-mode shared --peak-window-mode paper_peak --num-subframes 200 --eval-runs 3
 
 # polling 扫描（查看 poll=1.0~3.0 全貌）
 python scan_5g_sensitivity.py --etas 4.0 --gb-polling-ctus 1.0-3.0:0.25 --ctu-allocation-mode shared --peak-window-mode paper_peak --num-subframes 200 --eval-runs 1
 ```
 
 **已知剩余瓶颈:**
-- GB 容量瓶颈: poll=2.0 时每子帧 12 个 GB 时隙（CG0:0, CG1:2, CG2:4, CG3:6），CG0 无 reserved slots（25% 流无法使用 GB）
+- GB 容量瓶颈: poll=1.0 时每子帧 6 个 GB 时隙（CG0:0, CG1:1, CG2:2, CG3:3），CG0 无 reserved slots（25% 流无法使用 GB）[Round 23 fix: poll 已从 2.0 回退至 1.0]
 - 单 polling 参数矛盾: 提高 polling 同时拉高 4 场景，无法单独满足 BeH≈100% 而不超调 PoH
 - Beta Heavy 碰撞率 67% 但 GB 救援率仅 31%（容量瓶颈），Poisson Heavy 救援率 55%
 
@@ -1753,7 +1768,7 @@ git reset --soft HEAD~1
 4. **Fig.8 的 AoS 只做 Algorithm 3 门控，不做额外 priority/deadline 重排**
    - 位置: `_simulate_tsn_scheduler(..., aos_priority_order=False)`
    - 原因: Algorithm 3 描述的是 PSFP stream gate / flow meter 基于 AoS 判定能否注入，未明确要求把通过门控的流重新排序。
-   - Fig.9/10 的 TSN 高压实验仍保留默认优先级排序假设，用于体现 emergency-stop 场景下 AoS 的筛选优势。
+   - Fig.9/10 的 TSN 高压实验同样关闭 `aos_priority_order`，与 Fig.8 保持一致（见 L1840）。Algorithm 3 只定义门控/丢弃，未定义重排。
 
 5. **Fig.8 使用保守的多 gateway 出链路等效容量假设**
    - 位置: `_fig8_tsn_success_count(... gateway_capacity_multiplier=2)`
