@@ -209,6 +209,18 @@ def apply_track_params(sim: FullSimulationV4, scenario: str,
     return track
 
 
+def agent_model_path(models_dir: str, scenario: str, distribution: str,
+                     config_track: str = "calibration") -> Path:
+    """config track 对应的 CMA-PPO 模型路径.
+
+    fidelity 轨使用 _fidelity 后缀模型 (train_cmappo_aligned.py --fidelity-rl
+    训练); calibration 轨使用生产模型 (无后缀). 防止忠实轨评估误加载校准模型
+    造成训练-评估配置失配.
+    """
+    suffix = "_fidelity" if config_track == "fidelity" else ""
+    return Path(models_dir) / f"cmappo_{scenario}_{distribution}{suffix}.pt"
+
+
 def make_sim(
     num_devices: int,
     num_subframes: int,
@@ -324,12 +336,15 @@ def run_5g_for_figure(
     applied_config_track = (config_track or get_config_track()).strip().lower()
     if track == "agent":
         from cmappo_v3 import CMAPPOAgent, PPOConfig
-        from pathlib import Path
-        model_path = Path(models_dir) / f"cmappo_{scenario}_{distribution}.pt"
+        model_path = agent_model_path(models_dir, scenario, distribution,
+                                      applied_config_track)
         if not model_path.exists():
+            hint = ("Run train_cmappo_aligned.py --fidelity-rl first"
+                    if applied_config_track == "fidelity"
+                    else "Run train_cmappo_aligned.py first")
             raise FileNotFoundError(
-                f"track='agent' requires trained model at {model_path}. "
-                f"Run train_cmappo_aligned.py first, or use track='static'."
+                f"track='agent' + config_track='{applied_config_track}' requires "
+                f"trained model at {model_path}. {hint}, or use track='static'."
             )
         sim.params.cmappo_action_projection_mode = "paper_dynamic_repetition"
         config = PPOConfig()
@@ -601,12 +616,15 @@ def run_fig8_schemes(
     agent = None
     if track == "agent":
         from cmappo_v3 import CMAPPOAgent, PPOConfig
-        from pathlib import Path
-        model_path = Path(models_dir) / f"cmappo_{scenario}_{distribution}.pt"
+        model_path = agent_model_path(models_dir, scenario, distribution,
+                                      applied_config_track)
         if not model_path.exists():
+            hint = ("Run train_cmappo_aligned.py --fidelity-rl first"
+                    if applied_config_track == "fidelity"
+                    else "Run train_cmappo_aligned.py first")
             raise FileNotFoundError(
-                f"track='agent' requires trained model at {model_path}. "
-                f"Run train_cmappo_aligned.py first, or use track='static'."
+                f"track='agent' + config_track='{applied_config_track}' requires "
+                f"trained model at {model_path}. {hint}, or use track='static'."
             )
         params.cmappo_action_projection_mode = "paper_dynamic_repetition"
         config = PPOConfig()
