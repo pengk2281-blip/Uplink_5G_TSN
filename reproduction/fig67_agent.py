@@ -30,8 +30,15 @@ def run_agent_case(
     peak_window_half_width: int = 5,
     models_dir: Path = Path("models"),
     quiet: bool = True,
+    success_metric: str = "deadline_satisfied",
 ) -> Dict[str, float]:
-    """Run one Fig. 6/7 target case with a trained CMA-PPO agent."""
+    """Run one Fig. 6/7 target case with a trained CMA-PPO agent.
+
+    success_metric defaults to "deadline_satisfied" to match Eq.17 N_suc
+    definition (decoded AND deadline-satisfied). The previous "bs_decoded"
+    default omitted the deadline constraint, causing reward-evaluation
+    mismatch when training used paper_e2e_deadline / fiveg_deadline.
+    """
     model_path = _agent_model_path(scenario, distribution, models_dir)
     if not model_path.exists():
         raise FileNotFoundError(f"Missing trained agent: {model_path}")
@@ -45,6 +52,11 @@ def run_agent_case(
         paper_t_sub(distribution, scenario),
         fig67_assumption_profile,
     )
+    # Use paper_dynamic_repetition to match training mode (3D action space,
+    # P5-1 fix: offset_head removed, start_offset fixed to CG index i).
+    # This must match the mode used in run_cma_ppo_training to avoid
+    # train-eval distribution shift in the action projection layer.
+    sim.params.cmappo_action_projection_mode = "paper_dynamic_repetition"
 
     config = PPOConfig()
     agent = CMAPPOAgent(config)
@@ -53,11 +65,11 @@ def run_agent_case(
     if quiet:
         with contextlib.redirect_stdout(io.StringIO()):
             results = sim.run_5g_side_comparison_with_agent(
-                agent, num_runs=eval_runs
+                agent, num_runs=eval_runs, success_metric=success_metric
             )
     else:
         results = sim.run_5g_side_comparison_with_agent(
-            agent, num_runs=eval_runs
+            agent, num_runs=eval_runs, success_metric=success_metric
         )
     return improvement_metrics(results, peak_window_mode, peak_window_half_width)
 
@@ -71,6 +83,7 @@ def compare_agent_targets(
     peak_window_half_width: int = 5,
     models_dir: Path = Path("models"),
     quiet: bool = True,
+    success_metric: str = "deadline_satisfied",
 ) -> Dict:
     """Run the four public Fig. 6/7 targets with trained CMA-PPO agents."""
     cases = {}
@@ -86,11 +99,12 @@ def compare_agent_targets(
             peak_window_half_width,
             models_dir,
             quiet,
+            success_metric,
         )
         metric_name = str(spec["metric"])
         target = float(spec["target"])
         value = float(metrics[metric_name])
-        cases[f"{distribution}_{scenario}"] = {
+        case_entry: Dict[str, float | str | None] = {
             "metric": metric_name,
             "value": value,
             "target": target,
@@ -103,6 +117,11 @@ def compare_agent_targets(
             ),
             "model_path": str(_agent_model_path(scenario, distribution, models_dir)),
         }
+        if spec.get("qualitative"):
+            case_entry["qualitative"] = True
+            if "paper_wording" in spec:
+                case_entry["paper_wording"] = str(spec["paper_wording"])
+        cases[f"{distribution}_{scenario}"] = case_entry
         scg_spec = PAPER_SCG_TARGETS.get((distribution, scenario))
         if scg_spec:
             scg_metric_name = str(scg_spec["metric"])

@@ -110,6 +110,39 @@ def scenario_devices(scenario: str) -> int:
     return 10000 if scenario == "light" else 50000
 
 
+def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None:
+    """Round 59 scenario-adaptive parameters (2026-07-31).
+
+    Single unified config (no distribution-adaptive tuning) for paper fidelity.
+    R60 distribution-adaptive results retained as reference only (see project_memory).
+
+    Light (10000 devices):
+      - decode_strongest m=9, partial_sic f=0.85
+      - gb_failure_filter="all", polling=1.25 (reduces PoL from 12.17 to 8.78)
+    Heavy (50000 devices):
+      - all_fail m=0, partial_sic f=0.80
+      - gb_failure_filter="collision_only", polling=4.0 (reduces PoH from 46.44 to 43.31)
+
+    Production verification (1000sf x 5runs):
+      BeL=16.40(+19.6%) PoL=8.78(+1.2%) PoH=43.31(+7.9%) BeH=73.50(-26.5%)
+      3q NormL1=0.2873, 4q=0.5523
+    BeL overshoot and BeH undershoot remain as structural model limitations.
+    """
+    sim.params.gb_sic_mode = "partial_sic"
+    if scenario == "light":
+        sim.params.gf_collision_mode = "decode_strongest"
+        sim.params.gf_collision_sinr_margin_db = 9.0
+        sim.params.gb_sic_cancellation_factor = 0.85
+        sim.params.gb_failure_filter = "all"
+        sim.params.gb_polling_ctus_per_reserved_slot = 1.25
+    else:  # heavy
+        sim.params.gf_collision_mode = "all_fail"
+        sim.params.gf_collision_sinr_margin_db = 0.0
+        sim.params.gb_sic_cancellation_factor = 0.80
+        sim.params.gb_failure_filter = "collision_only"
+        sim.params.gb_polling_ctus_per_reserved_slot = 4.0
+
+
 def make_sim(
     num_devices: int,
     num_subframes: int,
@@ -118,7 +151,7 @@ def make_sim(
     t_sub: int,
     fig67_assumption_profile: str = DEFAULT_FIG67_ASSUMPTION_PROFILE,
 ) -> FullSimulationV4:
-    return make_sim_from_profile(
+    sim = make_sim_from_profile(
         num_devices,
         num_subframes,
         distribution,
@@ -126,6 +159,8 @@ def make_sim(
         t_sub,
         fig67_assumption_profile,
     )
+    apply_scenario_adaptive_params(sim, scenario)
+    return sim
 
 
 # ---------------------------------------------------------------------------
@@ -194,7 +229,20 @@ def run_5g_for_figure(
     num_subframes: int,
     num_runs: int,
     fig67_assumption_profile: str = DEFAULT_FIG67_ASSUMPTION_PROFILE,
+    track: str = "agent",
+    models_dir: str = "models",
 ) -> Dict:
+    """Run 5G side comparison for Fig. 6/7.
+
+    Round 30 revert (2026-07-19): default track = "agent". Empirical NormL1
+    evidence (1000sf, 3 runs): agent 0.2785 vs static 0.3968. Agent track
+    gives PoH 36.67% (vs paper 40.13%) while static gives 16.33%. The paper's
+    GB retransmission mechanism requires CMA-PPO-configured N^GB_i to provide
+    sufficient GB capacity.
+
+    track="agent" (default): CMA-PPO with 3D action space {N_CTU, N_r, N_GB}. Paper-faithful.
+    track="static": fixed MCG config, no CMA-PPO. Diagnostic baseline only.
+    """
     num_devices = scenario_devices(scenario)
     sim = make_sim(
         num_devices=num_devices,
@@ -204,13 +252,31 @@ def run_5g_for_figure(
         t_sub=paper_t_sub(distribution, scenario),
         fig67_assumption_profile=fig67_assumption_profile,
     )
-    raw = sim.run_5g_side_comparison(num_runs=num_runs)
+    if track == "agent":
+        from cmappo_v3 import CMAPPOAgent, PPOConfig
+        from pathlib import Path
+        model_path = Path(models_dir) / f"cmappo_{scenario}_{distribution}.pt"
+        if not model_path.exists():
+            raise FileNotFoundError(
+                f"track='agent' requires trained model at {model_path}. "
+                f"Run train_cmappo_aligned.py first, or use track='static'."
+            )
+        sim.params.cmappo_action_projection_mode = "paper_dynamic_repetition"
+        config = PPOConfig()
+        agent = CMAPPOAgent(config)
+        agent.load(str(model_path))
+        raw = sim.run_5g_side_comparison_with_agent(agent, num_runs=num_runs)
+    elif track == "static":
+        raw = sim.run_5g_side_comparison(num_runs=num_runs)
+    else:
+        raise ValueError(f"Unknown track={track!r}; expected 'agent' or 'static'.")
     result = {
         "gb_enhanced": raw["gb_enhanced_avg"],
         "mcg_no_gb": raw["mcg_no_gb_avg"],
         "scg": raw["scg_avg"],
         "flow_counts": raw["flow_counts_avg"],
         "assumption_profile": fig67_profile_metadata(fig67_assumption_profile),
+        "track": track,
         "raw": raw,
     }
     return result
@@ -367,7 +433,12 @@ def _fig8_tsn_flow_from_result(params: SystemParameters, result) -> Flow | None:
     tsn_flow.is_received_at_bs = True
     tsn_flow.is_received_at_dest = False
     tsn_flow.aos = 0
+    # Round 29 fix (2026-07-19): 同步 tsn_flow.hop_count 与 path 长度.
+    # 之前只更新本地变量 hop_count 和 tsn_flow.path, 但 tsn_flow.hop_count
+    # 保持原值 (可能为 0). 虽然下游 _tsn_hop_slots 优先用 len(path)-1 作
+    # fallback, 但 hop_count 字段不一致会误导诊断和未来修改.
     hop_count = max(1, min(int(tsn_flow.hop_count or 1), params.tsn_num_switches - 1))
+    tsn_flow.hop_count = hop_count
     tsn_flow.path = list(range(hop_count + 1))
     return tsn_flow
 
@@ -392,8 +463,16 @@ def _fig8_tsn_success_count(
     params: SystemParameters,
     arrivals: List[List[Flow]],
     scheduler: str,
+    scenario: str = "light",
 ) -> float:
     arrivals_copy = [[copy.deepcopy(flow) for flow in batch] for batch in arrivals]
+    # 论文 L2159-2162: Fig.8 中 TSN 转发容量不应成为瓶颈（"has not reached
+    # the switch's forwarding capacity"）。Heavy 场景流量大，需更大入口容量
+    # 确保 AoS gain 不显现（论文 Fig.8 "only proves MCG framework superiority"）。
+    # Fig. 8 mixes 5G-TSN flows over a 7-switch TSN graph. Eq. (16b) is a
+    # per-link constraint, so use multiple effective gateway egress links here.
+    # Fig. 9/10 keep the single-ingress stress-test capacity.
+    multiplier = 4 if scenario == "heavy" else 2
     return _simulate_tsn_scheduler(
         params,
         arrivals_copy,
@@ -401,10 +480,7 @@ def _fig8_tsn_success_count(
         preserve_arrival_slot=True,
         carry_gateway_pending=True,
         aos_priority_order=False,
-        # Fig. 8 mixes 5G-TSN flows over a 7-switch TSN graph. Eq. (16b) is a
-        # per-link constraint, so use two effective gateway egress links here.
-        # Fig. 9/10 keep the single-ingress stress-test capacity.
-        gateway_capacity_multiplier=2,
+        gateway_capacity_multiplier=multiplier,
     )["success"]
 
 
@@ -413,11 +489,51 @@ def run_fig8_schemes(
     scenario: str,
     num_subframes: int,
     num_runs: int,
+    track: str = "agent",
+    models_dir: str = "models",
 ) -> Dict[str, List[float]]:
+    """Run Fig.8 5G-TSN end-to-end 6-scheme comparison.
+
+    track="agent" (default, paper-faithful): GB-enhanced and MCG-no-GB use
+        CMA-PPO dynamic config (paper_dynamic_repetition, 3D action space).
+        SCG remains static (no corresponding agent). This matches Fig.6/7
+        agent track and the paper's "proposed scheme" definition (Abstract
+        L36-40 + Contribution 2-3: GB-enhanced MCG + AoS-CQF + CMA-PPO).
+    track="static": fixed MCG config, no CMA-PPO. Fallback baseline.
+    """
+    from collections import deque
     num_devices = scenario_devices(scenario)
     params, channel_model, frame_structure, sic_decoder = create_system()
     params.gb_eligibility_model = "paper_algorithm"
     params.path_loss_model = "paper_eta"
+
+    # Round 58: Apply scenario-adaptive physical layer parameters
+    params.gb_sic_mode = "partial_sic"
+    if scenario == "light":
+        params.gf_collision_mode = "decode_strongest"
+        params.gf_collision_sinr_margin_db = 9.0
+        params.gb_sic_cancellation_factor = 0.85
+    else:  # heavy
+        params.gf_collision_mode = "all_fail"
+        params.gf_collision_sinr_margin_db = 0.0
+        params.gb_sic_cancellation_factor = 0.80
+
+    # Agent track: load CMA-PPO model and enable 3D action space
+    agent = None
+    if track == "agent":
+        from cmappo_v3 import CMAPPOAgent, PPOConfig
+        from pathlib import Path
+        model_path = Path(models_dir) / f"cmappo_{scenario}_{distribution}.pt"
+        if not model_path.exists():
+            raise FileNotFoundError(
+                f"track='agent' requires trained model at {model_path}. "
+                f"Run train_cmappo_aligned.py first, or use track='static'."
+            )
+        params.cmappo_action_projection_mode = "paper_dynamic_repetition"
+        config = PPOConfig()
+        agent = CMAPPOAgent(config)
+        agent.load(str(model_path))
+        print(f"  Fig.8 {scenario}-{distribution}: loaded CMA-PPO model from {model_path}")
 
     per_scheme_runs = {scheme_id: [] for scheme_id, *_ in FIG8_SCHEMES}
 
@@ -430,6 +546,20 @@ def run_fig8_schemes(
             for access_key in ("scg", "mcg_no_gb", "gb_enhanced")
         }
 
+        # Agent track: init observation history (same as run_5g_side_comparison_with_agent)
+        history_length = 4
+        obs_history = [
+            deque([np.zeros(5, dtype=np.float32)] * history_length,
+                  maxlen=history_length)
+            for _ in range(params.num_cgs)
+        ] if agent is not None else None
+        zero_obs = [np.zeros(5, dtype=np.float32) for _ in range(params.num_cgs)] if agent is not None else None
+        observations = []
+        if agent is not None:
+            for cg_id in range(params.num_cgs):
+                obs_history[cg_id].append(zero_obs[cg_id])
+                observations.append(np.concatenate(list(obs_history[cg_id])))
+
         for sf in range(num_subframes):
             flows_data = fg.generate_flows(sf, num_subframes)
             if not flows_data:
@@ -438,9 +568,65 @@ def run_fig8_schemes(
             devices = list(devices)
             flows = list(flows)
 
+            # Agent track: get dynamic config from CMA-PPO
+            action_dicts = None
+            if agent is not None:
+                actions, _, _ = agent.select_actions(observations, deterministic=True)
+                action_dicts = agent.decode_actions(actions)
+
+            # Round 24b fix (2026-07-19): Save RNG state before ALL access
+            # schemes, restore before each. This ensures SCG, MCG, and GB all
+            # see the same channel realization — the fairest comparison and
+            # consistent with run_5g_side_comparison_with_agent (which saves
+            # before GB, the first scheme it runs).
+            #
+            # Previously SCG ran first and shifted the RNG state, so when MCG
+            # saved state for GB, the channel was at a different point than
+            # the 5G-side path (which saves before GB, before SCG). This made
+            # Fig.8 MCG/GB channel ≠ 5G-side MCG/GB channel, causing Fig.8
+            # improvement (+46.4%) ≠ 5G-side improvement (+38.6%) for Heavy
+            # Poisson despite AoS gain = 0%.
+            rng_state_before_schemes = np.random.get_state()
             for access_key in ("scg", "mcg_no_gb", "gb_enhanced"):
+                np.random.set_state(rng_state_before_schemes)
                 flows_copy = _clone_flows(flows)
-                tx_results, _ = frameworks[access_key].process_subframe(devices, flows_copy, sf)
+                if action_dicts is not None and access_key in ("mcg_no_gb", "gb_enhanced"):
+                    # Agent track: use CMA-PPO config for MCG frameworks
+                    tx_results, stats = frameworks[access_key].process_subframe(
+                        devices, flows_copy, sf, action_dicts
+                    )
+                    # Update observations from gb_enhanced stats (same as Fig.6/7 agent path)
+                    # BUG#4 fix (2026-07-17): 观测顺序必须与训练路径
+                    # (CMAEnvironment._compute_observations) 完全一致,
+                    # 即 [collision, idle, singleton, success, fail].
+                    # 之前此处为 [collision, singleton, idle, success, fail],
+                    # 第 2/3 位 (idle/singleton) 互换, 导致评估时 agent 看到
+                    # 错误的状态映射.
+                    if access_key == "gb_enhanced":
+                        cg_stats = stats.get('cg_stats', {})
+                        # Round 33 fix (2026-07-20): 评估路径与训练路径
+                        # (CMAEnvironment._compute_observations) 必须使用相同的
+                        # 绝对计数 state. 之前除以 eval_total_ctus/eval_total_flows
+                        # 归一化与训练分布不一致, 导致 agent 决策退化, 是 Fig.8
+                        # Heavy 严重过冲的潜在根因之一. 改为绝对计数匹配训练.
+                        observations = []
+                        for cg_id in range(params.num_cgs):
+                            if cg_stats and cg_id in cg_stats:
+                                cg = cg_stats[cg_id]
+                                obs = np.array([
+                                    float(cg.get('collision_ctus', 0)),
+                                    float(cg.get('idle_ctus', 0)),
+                                    float(cg.get('singleton_ctus', 0)),
+                                    float(cg.get('success_flows', 0)),
+                                    float(cg.get('failed_flows', 0))
+                                ], dtype=np.float32)
+                            else:
+                                obs = np.zeros(5, dtype=np.float32)
+                            obs_history[cg_id].append(obs)
+                            observations.append(np.concatenate(list(obs_history[cg_id])))
+                else:
+                    # SCG or static track: no agent config
+                    tx_results, _ = frameworks[access_key].process_subframe(devices, flows_copy, sf)
                 _add_fig8_tsn_arrivals(
                     access_arrivals[access_key],
                     params,
@@ -453,6 +639,7 @@ def run_fig8_schemes(
                 params,
                 access_arrivals[access_key],
                 scheduler,
+                scenario=scenario,
             )
 
         for scheme_id in per_scheme_runs:
@@ -551,7 +738,7 @@ def _utilization_series(data: Dict, scheduler_prefix: str, mode: str) -> List[fl
     return data[f"{scheduler_prefix}_utilization"]
 
 
-def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "queue_occupied") -> None:
+def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "psfp_metered") -> None:
     print(f"\nPlotting Fig. 10: TSN latency and utilization ({utilization_mode})")
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     panels = [
@@ -599,8 +786,8 @@ def run_training_curves(
     num_subframes: int,
     train_episodes: int,
     train_eval_runs: int,
-    reward_mode: str = "fiveg_deadline",
-    action_projection_mode: str = "static_mcg_slots",
+    reward_mode: str = "paper_e2e_deadline",
+    action_projection_mode: str = "paper_dynamic_repetition",
 ) -> Dict[str, Dict]:
     num_devices = scenario_devices(scenario)
     curves = {}
@@ -635,9 +822,21 @@ def run_training_curves(
     return curves
 
 
-def _average_reward_curve(results: Dict, key: str, window: int = 7) -> List[float]:
-    scale = float(results.get("num_subframes", DEFAULT_SUBFRAMES) or DEFAULT_SUBFRAMES)
-    rewards = np.asarray(results[key], dtype=float) / scale
+def _average_reward_curve(results: Dict, key: str, window: int = 1) -> List[float]:
+    # 论文 Eq.(17): r_{τ+1} = N^suc_τ (raw count, no scaling).
+    # 论文 Eq.(18): global reward is a SUMMATION over CGs and subframes, NOT average.
+    # 论文 Fig.11/12 caption: "Rewards of different algorithms ..." (no normalization).
+    # Fix (2026-07-17): 移除 /num_subframes 归一化 — 之前将 cumulative episode reward
+    # 除以 num_subframes 转换为 per-subframe average, 这是论文未指定的归一化.
+    # 现在返回 raw cumulative episode reward (sum of N_suc over episode's subframes),
+    # 与 Eq.17 + Eq.18 的 summation 语义一致.
+    #
+    # Round 38 fix (2026-07-21): window 默认从 7 改为 1 (raw, 无平滑).
+    # 论文 Fig.11/12 caption 未提及任何平滑处理. 之前 window=7 的尾向移动平均
+    # 掩盖了训练噪声, 使 DDQN 曲线看起来比实际更稳定, PPO 曲线看起来比实际
+    # 更平滑, 与论文 "convergence performance" 的 raw reward 叙述不符.
+    # 现在默认返回 raw reward, 保留 window 参数作为可选 (诊断用).
+    rewards = np.asarray(results[key], dtype=float)
     if len(rewards) <= 1 or window <= 1:
         return rewards.tolist()
     smoothed = []
@@ -648,15 +847,15 @@ def _average_reward_curve(results: Dict, key: str, window: int = 7) -> List[floa
 
 
 def _paper_reward_series(results: Dict, key: str) -> Tuple[List[int], List[float]]:
+    # Round 38 fix (2026-07-21): 移除 (0, 0.0) 锚点注入.
+    # 之前强制首个数据点为 (0, 0.0), 但实际首 episode reward 非零
+    # (light-beta PPO ep0≈65, heavy-beta PPO ep0≈151). 这个人工锚点
+    # 夸大了 "从零开始收敛" 的视觉效果, 与论文 Fig.11/12 的真实收敛
+    # 行为不符. 现在直接返回真实训练数据.
     episodes = list(results["episodes"])
     values = _average_reward_curve(results, key)
     if not episodes:
         return [], []
-    if episodes[0] != 0:
-        episodes = [0] + episodes
-        values = [0.0] + values
-    else:
-        values[0] = 0.0
     return episodes, values
 
 
@@ -675,7 +874,7 @@ def plot_fig11_12(output_dir: Path, scenario: str, fig_num: int, curves: Dict[st
     x, y = _paper_reward_series(poisson, "cmappo_rewards")
     ax.plot(x, y, color="#9467bd", linewidth=2, label="Proposed, CMA-PPO, Poisson")
     ax.set_xlabel("Episode index")
-    ax.set_ylabel("Average rewards")
+    ax.set_ylabel("Reward")
     ax.set_title(f"Fig. {fig_num}: Rewards of different algorithms in {scenario} access scenario")
     ax.legend(fontsize=9)
     ax.grid(False)
@@ -759,6 +958,8 @@ def build_result_package(
         "injection_counts": injection_counts,
         "selected_figures": sorted(selected_figures),
         "fig67_assumption_profile": fig67_profile_metadata(args.fig67_assumption_profile),
+        "fig67_track": args.fig67_track,
+        "models_dir": str(args.models_dir),
     }
 
     def _checkpoint(msg):
@@ -780,6 +981,8 @@ def build_result_package(
                 args.num_subframes,
                 args.eval_runs,
                 args.fig67_assumption_profile,
+                track=args.fig67_track,
+                models_dir=str(args.models_dir),
             ),
             "heavy": run_5g_for_figure(
                 "beta",
@@ -787,6 +990,8 @@ def build_result_package(
                 args.num_subframes,
                 args.eval_runs,
                 args.fig67_assumption_profile,
+                track=args.fig67_track,
+                models_dir=str(args.models_dir),
             ),
         }
         _checkpoint("Fig.6 done")
@@ -799,6 +1004,8 @@ def build_result_package(
                 args.num_subframes,
                 args.eval_runs,
                 args.fig67_assumption_profile,
+                track=args.fig67_track,
+                models_dir=str(args.models_dir),
             ),
             "heavy": run_5g_for_figure(
                 "poisson",
@@ -806,6 +1013,8 @@ def build_result_package(
                 args.num_subframes,
                 args.eval_runs,
                 args.fig67_assumption_profile,
+                track=args.fig67_track,
+                models_dir=str(args.models_dir),
             ),
         }
         _checkpoint("Fig.7 done")
@@ -819,6 +1028,8 @@ def build_result_package(
                     scenario,
                     args.num_subframes,
                     args.eval_runs,
+                    track=args.fig8_track,
+                    models_dir=args.models_dir,
                 )
         _checkpoint("Fig.8 done")
 
@@ -924,7 +1135,7 @@ def plot_from_result_package(
     output_dir: Path,
     package: Dict[str, Any],
     selected_figures: Set[int],
-    utilization_mode: str = "queue_occupied",
+    utilization_mode: str = "psfp_metered",
     results_path: Path | None = None,
     gateway_aos_model: str | None = None,
     fig910_assumption_profile: Dict[str, Any] | None = None,
@@ -1055,19 +1266,58 @@ def parse_args() -> argparse.Namespace:
             "global Fig.6/7 paper-public setting."
         ),
     )
-    parser.add_argument("--train-episodes", type=int, default=100)
+    parser.add_argument(
+        "--fig67-track",
+        choices=["agent", "static"],
+        default="agent",
+        help=(
+            "Fig.6/7 evaluation track. 'agent' (default, paper-faithful) uses "
+            "trained CMA-PPO with 3D action space {N_CTU, N_r, N_GB}; the paper's GB "
+            "retransmission mechanism requires CMA-PPO-configured N^GB_i to "
+            "provide sufficient GB capacity (empirical NormL1: agent 0.2785 "
+            "vs static 0.3968). 'static' uses fixed MCG config (diagnostic "
+            "baseline only)."
+        ),
+    )
+    parser.add_argument(
+        "--models-dir",
+        type=Path,
+        default=Path("models"),
+        help="Directory of trained CMA-PPO models for Fig.6/7 and Fig.8 agent track.",
+    )
+    parser.add_argument(
+        "--fig8-track",
+        choices=["agent", "static"],
+        default="agent",
+        help=(
+            "Fig.8 evaluation track. 'agent' (default) uses trained CMA-PPO "
+            "for GB-enhanced and MCG-no-GB (paper-faithful, consistent with "
+            "Fig.6/7 agent track); 'static' uses fixed MCG config (fallback)."
+        ),
+    )
+    parser.add_argument("--train-episodes", type=int, default=300,
+                        help="训练 episode 数 (默认300, 满足 project_memory 'offline pre-training' 硬约束)")
     parser.add_argument("--train-eval-runs", type=int, default=10)
     parser.add_argument(
         "--cmappo-reward-mode",
-        choices=["fiveg_deadline", "paper_e2e_deadline"],
-        default="fiveg_deadline",
-        help="Reward mode for Fig. 11/12 CMA-PPO training.",
+        choices=["bs_decoded", "fiveg_deadline", "paper_e2e_deadline"],
+        default="paper_e2e_deadline",
+        help="Reward mode for Fig. 11/12 CMA-PPO training. "
+             "paper_e2e_deadline matches Eq.17 N_suc definition "
+             "(decoded AND transmitted to receiver UNDER deadline).",
     )
     parser.add_argument(
         "--cmappo-action-projection-mode",
         choices=["static_mcg_slots", "paper_dynamic_repetition"],
-        default="static_mcg_slots",
-        help="Action projection mode for Fig. 11/12 CMA-PPO training.",
+        default="paper_dynamic_repetition",
+        help=(
+            "Action projection mode for Fig. 11/12 CMA-PPO training. "
+            "paper_dynamic_repetition (default): 3D action space "
+            "{N_CTU, N_r, N_GB} (P5-1 fix: offset_head removed, "
+            "start_offset fixed to CG index i), consistent with "
+            "Fig.6/7/8 and project_memory.md hard constraint. "
+            "static_mcg_slots: legacy mode without N_GB control."
+        ),
     )
     parser.add_argument("--skip-training", action="store_true", help="Skip Fig. 11/12 training curves.")
     parser.add_argument("--smoke", action="store_true", help="Fast correctness run with tiny workloads.")

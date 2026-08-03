@@ -37,7 +37,7 @@ def window_improvement(results: Dict, lo: int, hi: int) -> float:
 def select_peak_window(
     results: Dict,
     peak_window_mode: str = "default",
-    peak_window_half_width: int = 2,
+    peak_window_half_width: int = 5,
 ) -> Tuple[int, int]:
     """Select the Fig. 6/7 peak window with an explicit comparison rule."""
     if peak_window_mode not in PEAK_WINDOW_MODES:
@@ -71,7 +71,7 @@ def select_peak_window(
 def improvement_metrics(
     results: Dict,
     peak_window_mode: str = "default",
-    peak_window_half_width: int = 2,
+    peak_window_half_width: int = 5,
 ) -> Dict[str, float]:
     """Compute overall and peak GB-vs-MCG improvement metrics."""
     gb = np.asarray(results["gb_enhanced_avg"], dtype=float)
@@ -97,10 +97,18 @@ def improvement_metrics(
 
 
 def score_cases(cases: Dict[str, Dict[str, float | str]]) -> Dict[str, float]:
-    """Score Fig. 6/7 cases with absolute and normalized L1 error."""
+    """Score Fig. 6/7 cases with absolute and normalized L1 error.
+
+    Cases marked ``"qualitative": True`` are excluded from the L1 sum because
+    their targets are prose descriptions (e.g. "more than about one time")
+    rather than precise numeric values; including them would distort the
+    quantitative alignment metric.
+    """
     absolute_l1 = 0.0
     normalized_l1 = 0.0
     for case in cases.values():
+        if case.get("qualitative"):
+            continue
         value = float(case["value"])
         target = float(case["target"])
         absolute_l1 += abs(value - target)

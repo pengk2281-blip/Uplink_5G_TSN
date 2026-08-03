@@ -7,7 +7,7 @@ REM
 REM  Full configuration matching paper reproduction requirements:
 REM    - 1000 subframes, 10 eval runs, 10 TSN trials
 REM    - 12 injection counts (5000-60000, step 5000)
-REM    - 100 training episodes for Fig.11/12
+REM    - 300 training episodes for Fig.11/12 (project_memory hard constraint)
 REM    - paper_public assumption profile
 REM ============================================================================
 
@@ -37,6 +37,35 @@ if not exist figures mkdir figures
 if not exist results mkdir results
 if not exist models mkdir models
 
+REM Check if trained CMA-PPO models exist
+REM Fig.6/7/8 use track="agent" by default, which requires pre-trained models.
+REM If models are missing, train them first with train_cmappo_aligned.py.
+set MODELS_MISSING=0
+for %%m in (light_beta light_poisson heavy_beta heavy_poisson) do (
+    if not exist "models\cmappo_%%m.pt" (
+        echo   Missing: models\cmappo_%%m.pt
+        set MODELS_MISSING=1
+    )
+)
+if !MODELS_MISSING! equ 1 (
+    echo.
+    echo ========================================================================
+    echo  Trained CMA-PPO models missing. Training first...
+    echo  Required for Fig.6/7/8 agent track ^(default^).
+    echo ========================================================================
+    python -u train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42
+    if errorlevel 1 (
+        echo.
+        echo ========================================================================
+        echo  ERROR: CMA-PPO training failed. Check output above for details.
+        echo ========================================================================
+        exit /b 1
+    )
+) else (
+    echo All trained CMA-PPO models found.
+)
+echo.
+
 REM Record start time
 echo Start time: %date% %time%
 echo.
@@ -48,7 +77,7 @@ REM   --num-subframes 1000   : paper-specified simulation length
 REM   --eval-runs 10         : Monte Carlo runs for Fig.6/7
 REM   --tsn-trials 10        : TSN trials per injection count
 REM   --injection-counts     : 12 values from 5000 to 60000
-REM   --train-episodes 100   : CMA-PPO/DDQN training for Fig.11/12
+REM   --train-episodes 300   : CMA-PPO/DDQN training for Fig.11/12 (project_memory hard constraint)
 REM   --train-eval-runs 10   : evaluation runs during training
 REM   --fig67-assumption-profile paper_public : conservative defaults
 REM   --seed 42              : reproducibility
@@ -60,11 +89,11 @@ python -u generate_paper_figures_v2.py ^
     --eval-runs 10 ^
     --tsn-trials 10 ^
     --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 ^
-    --utilization-mode queue_occupied ^
+    --utilization-mode psfp_metered ^
     --gateway-aos-model stratified_frame ^
     --fig910-assumption-profile fig910_public ^
     --fig67-assumption-profile paper_public ^
-    --train-episodes 100 ^
+    --train-episodes 300 ^
     --train-eval-runs 10 ^
     --seed 42
 

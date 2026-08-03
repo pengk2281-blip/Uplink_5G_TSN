@@ -5,7 +5,7 @@
 #  Full configuration matching paper reproduction requirements:
 #    - 1000 subframes, 10 eval runs, 10 TSN trials
 #    - 12 injection counts (5000-60000, step 5000)
-#    - 100 training episodes for Fig.11/12
+#    - 300 training episodes for Fig.11/12 (project_memory hard constraint)
 #    - paper_public assumption profile
 # ============================================================================
 
@@ -39,6 +39,28 @@ START_EPOCH=$(date +%s)
 # Create output directories
 mkdir -p figures results models
 
+# Check if trained CMA-PPO models exist
+# Fig.6/7/8 use track="agent" by default, which requires pre-trained models.
+# If models are missing, train them first with train_cmappo_aligned.py.
+MODELS_MISSING=0
+for model in light_beta light_poisson heavy_beta heavy_poisson; do
+    if [ ! -f "models/cmappo_${model}.pt" ]; then
+        echo "  Missing: models/cmappo_${model}.pt"
+        MODELS_MISSING=1
+    fi
+done
+if [ $MODELS_MISSING -eq 1 ]; then
+    echo
+    echo "========================================================================"
+    echo " Trained CMA-PPO models missing. Training first..."
+    echo " Required for Fig.6/7/8 agent track (default)."
+    echo "========================================================================"
+    $PYTHON -u train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42
+else
+    echo "All trained CMA-PPO models found."
+fi
+echo
+
 # Record start time
 echo "Start time: $(date)"
 echo
@@ -51,11 +73,11 @@ $PYTHON -u generate_paper_figures_v2.py \
     --eval-runs 10 \
     --tsn-trials 10 \
     --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 \
-    --utilization-mode queue_occupied \
+    --utilization-mode psfp_metered \
     --gateway-aos-model stratified_frame \
     --fig910-assumption-profile fig910_public \
     --fig67-assumption-profile paper_public \
-    --train-episodes 100 \
+    --train-episodes 300 \
     --train-eval-runs 10 \
     --seed 42
 

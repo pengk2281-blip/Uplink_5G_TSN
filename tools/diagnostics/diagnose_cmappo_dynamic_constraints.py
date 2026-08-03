@@ -36,32 +36,39 @@ class FixedActionAgent:
         self.action_set = action_set
 
     def select_actions(self, observations, deterministic: bool = True):
-        return [np.zeros(4, dtype=int) for _ in self.action_set], [], 0.0
+        # P5-1 fix: 3D action space {N_CTU, N_r, N_GB} (offset_head removed,
+        # start_offset fixed to CG index i per Fig.3).
+        return [np.zeros(3, dtype=int) for _ in self.action_set], [], 0.0
 
     def decode_actions(self, actions):
         return [dict(action) for action in self.action_set]
 
 
 def candidate_action_sets() -> Dict[str, ActionSet]:
-    """Small paper-action candidates; none replaces the paper-public default."""
+    """Small paper-action candidates; none replaces the paper-public default.
+
+    P5-1 fix: action dicts use 3D space {N_CTU, N_r, N_GB}. The ``offset``
+    key is omitted because start_offset is fixed to CG index i per Fig.3
+    (project_cg_action_configs ignores any ``offset`` key).
+    """
     return {
         "fig3_static_shape": [
-            {"ctu": 4, "offset": 0, "repetition": 4, "gb": 0},
-            {"ctu": 3, "offset": 1, "repetition": 3, "gb": 1},
-            {"ctu": 2, "offset": 2, "repetition": 2, "gb": 2},
-            {"ctu": 1, "offset": 3, "repetition": 1, "gb": 3},
+            {"ctu": 4, "repetition": 4, "gb": 0},
+            {"ctu": 3, "repetition": 3, "gb": 1},
+            {"ctu": 2, "repetition": 2, "gb": 2},
+            {"ctu": 1, "repetition": 1, "gb": 3},
         ],
         "balanced_ctu_fig3_gb": [
-            {"ctu": 1, "offset": 0, "repetition": 4, "gb": 0},
-            {"ctu": 1, "offset": 1, "repetition": 3, "gb": 1},
-            {"ctu": 1, "offset": 2, "repetition": 2, "gb": 2},
-            {"ctu": 1, "offset": 3, "repetition": 1, "gb": 3},
+            {"ctu": 1, "repetition": 4, "gb": 0},
+            {"ctu": 1, "repetition": 3, "gb": 1},
+            {"ctu": 1, "repetition": 2, "gb": 2},
+            {"ctu": 1, "repetition": 1, "gb": 3},
         ],
         "gb_shift_to_late_cgs": [
-            {"ctu": 4, "offset": 0, "repetition": 4, "gb": 0},
-            {"ctu": 3, "offset": 1, "repetition": 3, "gb": 2},
-            {"ctu": 2, "offset": 2, "repetition": 2, "gb": 3},
-            {"ctu": 1, "offset": 3, "repetition": 1, "gb": 4},
+            {"ctu": 4, "repetition": 4, "gb": 0},
+            {"ctu": 3, "repetition": 3, "gb": 2},
+            {"ctu": 2, "repetition": 2, "gb": 3},
+            {"ctu": 1, "repetition": 1, "gb": 4},
         ],
     }
 
@@ -140,6 +147,7 @@ def run_diagnostic(
         peak_window_mode=peak_window_mode,
         peak_window_half_width=peak_window_half_width,
         quiet=quiet,
+        track="static",
     )
     candidates = [
         {

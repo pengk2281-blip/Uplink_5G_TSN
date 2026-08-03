@@ -176,8 +176,8 @@ def check_config(package: Dict[str, Any]) -> Dict[str, Any]:
     }
     checks["train_episodes"] = {
         "value": config.get("train_episodes"),
-        "expected": 100,
-        "ok": config.get("train_episodes") == 100,
+        "expected": 300,
+        "ok": config.get("train_episodes") == 300,
     }
     checks["seed"] = {
         "value": config.get("seed"),
