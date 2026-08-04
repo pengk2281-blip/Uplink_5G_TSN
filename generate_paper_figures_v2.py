@@ -111,6 +111,30 @@ def scenario_devices(scenario: str) -> int:
     return 10000 if scenario == "light" else 50000
 
 
+def _set_calibration_params(p: SystemParameters, scenario: str) -> None:
+    """R59 scenario-adaptive calibration params on a SystemParameters object.
+
+    Single source of truth shared by apply_scenario_adaptive_params (Fig.6/7,
+    make_sim) and run_fig8_schemes (Fig.8). GAP-5 fix (2026-08-04): the Fig.8
+    calibration branch previously duplicated this logic incompletely (missed
+    gb_polling and gb_failure_filter), making Fig.8 physics inconsistent with
+    the R59-verified Fig.6/7 config.
+    """
+    p.gb_sic_mode = "partial_sic"
+    if scenario == "light":
+        p.gf_collision_mode = "decode_strongest"
+        p.gf_collision_sinr_margin_db = 9.0
+        p.gb_sic_cancellation_factor = 0.85
+        p.gb_failure_filter = "all"
+        p.gb_polling_ctus_per_reserved_slot = 1.25
+    else:  # heavy
+        p.gf_collision_mode = "all_fail"
+        p.gf_collision_sinr_margin_db = 0.0
+        p.gb_sic_cancellation_factor = 0.80
+        p.gb_failure_filter = "collision_only"
+        p.gb_polling_ctus_per_reserved_slot = 4.0
+
+
 def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None:
     """Round 59 scenario-adaptive parameters (2026-07-31).
 
@@ -129,19 +153,7 @@ def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None
       3q NormL1=0.2873, 4q=0.5523
     BeL overshoot and BeH undershoot remain as structural model limitations.
     """
-    sim.params.gb_sic_mode = "partial_sic"
-    if scenario == "light":
-        sim.params.gf_collision_mode = "decode_strongest"
-        sim.params.gf_collision_sinr_margin_db = 9.0
-        sim.params.gb_sic_cancellation_factor = 0.85
-        sim.params.gb_failure_filter = "all"
-        sim.params.gb_polling_ctus_per_reserved_slot = 1.25
-    else:  # heavy
-        sim.params.gf_collision_mode = "all_fail"
-        sim.params.gf_collision_sinr_margin_db = 0.0
-        sim.params.gb_sic_cancellation_factor = 0.80
-        sim.params.gb_failure_filter = "collision_only"
-        sim.params.gb_polling_ctus_per_reserved_slot = 4.0
+    _set_calibration_params(sim.params, scenario)
 
 
 # ---------------------------------------------------------------------------
@@ -600,17 +612,11 @@ def run_fig8_schemes(
         # Paper-literal unified config (identical for light/heavy)
         _set_fidelity_params(params)
     else:
-        # Round 58 calibration track: scenario-adaptive physical layer parameters
+        # Calibration track: R59 scenario-adaptive params, single source of
+        # truth shared with Fig.6/7 (GAP-5 fix 2026-08-04: previous inline
+        # copy missed gb_polling and gb_failure_filter).
         params.path_loss_model = "paper_eta"
-        params.gb_sic_mode = "partial_sic"
-        if scenario == "light":
-            params.gf_collision_mode = "decode_strongest"
-            params.gf_collision_sinr_margin_db = 9.0
-            params.gb_sic_cancellation_factor = 0.85
-        else:  # heavy
-            params.gf_collision_mode = "all_fail"
-            params.gf_collision_sinr_margin_db = 0.0
-            params.gb_sic_cancellation_factor = 0.80
+        _set_calibration_params(params, scenario)
 
     # Agent track: load CMA-PPO model and enable 3D action space
     agent = None
@@ -885,12 +891,39 @@ def run_training_curves(
     train_eval_runs: int,
     reward_mode: str = "paper_e2e_deadline",
     action_projection_mode: str = "paper_dynamic_repetition",
+    config_track: str | None = None,
 ) -> Dict[str, Dict]:
+    """Train Fig.11/12 curves.
+
+    GAP-2 fix (2026-08-04): config_track 接线. fidelity 轨 = 论文字面统一物理层
+    + Algorithm 4 字面 RL 开关 (与 train_cmappo_aligned.py --fidelity-rl 同构),
+    模型存 _fidelity 后缀, try/finally 保护的是该后缀文件 (不触碰生产模型).
+    calibration 轨 (默认) 行为不变.
+    """
+    applied_config_track = (config_track or get_config_track()).strip().lower()
+    if applied_config_track not in VALID_CONFIG_TRACKS:
+        raise ValueError(
+            f"config_track must be one of {VALID_CONFIG_TRACKS}, got {applied_config_track!r}")
     num_devices = scenario_devices(scenario)
     curves = {}
+    if applied_config_track == "fidelity":
+        ppo_config_overrides = {
+            "critic_mode": "per_agent",
+            "advantage_mode": "paper_eq20",
+            "update_window": 1,
+            "batch_size": 1,
+            "n_epochs": 1,
+            "update_interval": 1,
+        }
+        model_suffix = "_fidelity"
+    else:
+        ppo_config_overrides = None
+        model_suffix = ""
     for distribution in ("beta", "poisson"):
-        print(f"\nTraining Fig. 11/12 curve: {scenario}-{distribution}")
-        model_path = Path("models") / f"cmappo_{scenario}_{distribution}.pt"
+        print(f"\nTraining Fig. 11/12 curve: {scenario}-{distribution} "
+              f"(config_track={applied_config_track})")
+        model_path = agent_model_path("models", scenario, distribution,
+                                      applied_config_track)
         had_existing_model = model_path.exists()
         existing_model_bytes = model_path.read_bytes() if had_existing_model else None
         sim = make_sim(
@@ -899,6 +932,7 @@ def run_training_curves(
             distribution=distribution,
             scenario=scenario,
             t_sub=paper_t_sub(distribution, scenario),
+            config_track=applied_config_track,
         )
         try:
             curves[distribution] = sim.run_cma_ppo_training(
@@ -908,8 +942,11 @@ def run_training_curves(
                 num_eval_runs=train_eval_runs,
                 reward_mode=reward_mode,
                 action_projection_mode=action_projection_mode,
+                ppo_config_overrides=ppo_config_overrides,
+                model_suffix=model_suffix,
             )
             curves[distribution]["num_subframes"] = num_subframes
+            curves[distribution]["config_track"] = applied_config_track
         finally:
             if had_existing_model:
                 model_path.parent.mkdir(exist_ok=True)
@@ -1057,6 +1094,7 @@ def build_result_package(
         "fig67_assumption_profile": fig67_profile_metadata(args.fig67_assumption_profile),
         "fig67_track": args.fig67_track,
         "models_dir": str(args.models_dir),
+        "config_track": (args.config_track or get_config_track()),
     }
 
     def _checkpoint(msg):
@@ -1080,6 +1118,7 @@ def build_result_package(
                 args.fig67_assumption_profile,
                 track=args.fig67_track,
                 models_dir=str(args.models_dir),
+                config_track=args.config_track,
             ),
             "heavy": run_5g_for_figure(
                 "beta",
@@ -1089,6 +1128,7 @@ def build_result_package(
                 args.fig67_assumption_profile,
                 track=args.fig67_track,
                 models_dir=str(args.models_dir),
+                config_track=args.config_track,
             ),
         }
         _checkpoint("Fig.6 done")
@@ -1103,6 +1143,7 @@ def build_result_package(
                 args.fig67_assumption_profile,
                 track=args.fig67_track,
                 models_dir=str(args.models_dir),
+                config_track=args.config_track,
             ),
             "heavy": run_5g_for_figure(
                 "poisson",
@@ -1112,6 +1153,7 @@ def build_result_package(
                 args.fig67_assumption_profile,
                 track=args.fig67_track,
                 models_dir=str(args.models_dir),
+                config_track=args.config_track,
             ),
         }
         _checkpoint("Fig.7 done")
@@ -1127,6 +1169,7 @@ def build_result_package(
                     args.eval_runs,
                     track=args.fig8_track,
                     models_dir=args.models_dir,
+                    config_track=args.config_track,
                 )
         _checkpoint("Fig.8 done")
 
@@ -1154,6 +1197,7 @@ def build_result_package(
                 train_eval_runs=args.train_eval_runs,
                 reward_mode=args.cmappo_reward_mode,
                 action_projection_mode=args.cmappo_action_projection_mode,
+                config_track=args.config_track,
             )
         _checkpoint("Fig.11/12 done")
 
@@ -1390,6 +1434,17 @@ def parse_args() -> argparse.Namespace:
             "Fig.8 evaluation track. 'agent' (default) uses trained CMA-PPO "
             "for GB-enhanced and MCG-no-GB (paper-faithful, consistent with "
             "Fig.6/7 agent track); 'static' uses fixed MCG config (fallback)."
+        ),
+    )
+    parser.add_argument(
+        "--config-track",
+        choices=list(VALID_CONFIG_TRACKS),
+        default=None,
+        help=(
+            "Configuration track (GAP-1 fix). 'calibration' = R59 scenario-adaptive "
+            "knobs (default); 'fidelity' = paper-literal unified config + Algorithm-4 "
+            "literal RL for Fig.11/12. When omitted, falls back to the "
+            "REPRO_CONFIG_TRACK environment variable (default calibration)."
         ),
     )
     parser.add_argument("--train-episodes", type=int, default=300,

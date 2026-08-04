@@ -73,6 +73,17 @@ def deviation_pp(actual: float, target: float) -> float:
     return actual - target
 
 
+def detect_config_track(package: Dict[str, Any]) -> str:
+    """Detect which config track produced the results package.
+
+    Packages generated before the GAP-3 fix lack the "config_track" key;
+    those are treated as calibration (the only track that existed then).
+    """
+    track = str(package.get("config", {}).get("config_track", "calibration"))
+    track = track.strip().lower()
+    return track if track in ("calibration", "fidelity") else "calibration"
+
+
 def status_icon(deviation_abs: float, tol_pass: float = DEFAULT_TOL_PASS, tol_warn: float = DEFAULT_TOL_WARN) -> str:
     if deviation_abs <= tol_pass:
         return "PASS"
@@ -139,10 +150,17 @@ def check_png_files(figures_dir: Path) -> Dict[int, Dict[str, Any]]:
     return status
 
 
-def check_model_files() -> Dict[str, Dict[str, Any]]:
-    """Check which expected trained model files exist."""
+def check_model_files(config_track: str = "calibration") -> Dict[str, Dict[str, Any]]:
+    """Check which expected trained model files exist.
+
+    fidelity track expects the _fidelity suffixed checkpoints produced by
+    ``train_cmappo_aligned.py --fidelity-rl``; calibration track expects the
+    unsuffixed production models.
+    """
     status = {}
     for name, rel_path in EXPECTED_MODELS.items():
+        if config_track == "fidelity":
+            rel_path = rel_path.replace(".pt", "_fidelity.pt")
         model_path = Path(rel_path)
         exists = model_path.exists()
         size_kb = model_path.stat().st_size / 1024 if exists else 0
@@ -257,6 +275,7 @@ def format_report(
     tol_pass: float = DEFAULT_TOL_PASS,
     tol_warn: float = DEFAULT_TOL_WARN,
     model_status: Dict[str, Dict[str, Any]] | None = None,
+    config_track: str = "calibration",
 ) -> str:
     """Format the full verification report."""
     lines: List[str] = []
@@ -269,6 +288,14 @@ def format_report(
 
     # --- Generated timestamp ---
     lines.append(f"  Generated: {package.get('generated_at', 'unknown')}")
+    lines.append(f"  Config track: {config_track}")
+    if config_track == "fidelity":
+        lines.append("")
+        lines.append("  NOTE: This package was produced by the FIDELITY track")
+        lines.append("  (paper-literal unified config + Algorithm-4 literal RL).")
+        lines.append("  The numerical targets below belong to the CALIBRATION track;")
+        lines.append("  deviation statuses are REFERENCE ONLY and must not be read")
+        lines.append("  as pass/fail for the fidelity track.")
     lines.append("")
 
     # --- Configuration checks ---
@@ -438,7 +465,13 @@ def format_report(
             k for k, m in fig67_metrics.items()
             if abs(deviation_pp(m["value"], m["target"])) > tol_pass
         ]
-        issues.append(f"Fig.6/7 out of tolerance: {', '.join(failed)}")
+        if config_track == "fidelity":
+            issues.append(
+                "Fig.6/7 deviations vs calibration targets (expected for fidelity "
+                f"track, reference only): {', '.join(failed)}"
+            )
+        else:
+            issues.append(f"Fig.6/7 out of tolerance: {', '.join(failed)}")
     if not all_png_ok:
         issues.append("Missing PNG files")
     if model_status is not None:
@@ -511,10 +544,11 @@ def main() -> None:
         sys.exit(1)
 
     # Run checks
+    config_track = detect_config_track(package)
     config_checks = check_config(package)
     fig67_metrics = compute_fig67_metrics(package)
     png_status = check_png_files(args.figures_dir)
-    model_status = check_model_files()
+    model_status = check_model_files(config_track)
     training = check_training_curves(package)
 
     if args.json:
@@ -522,6 +556,7 @@ def main() -> None:
 
         output = {
             "generated_at": package.get("generated_at"),
+            "config_track": config_track,
             "config": config_checks,
             "fig67": fig67_metrics,
             "pngs": {
@@ -536,6 +571,7 @@ def main() -> None:
             config_checks, fig67_metrics, png_status, training, package,
             tol_pass=args.tol_pass, tol_warn=args.tol_warn,
             model_status=model_status,
+            config_track=config_track,
         )
         print(report)
 
