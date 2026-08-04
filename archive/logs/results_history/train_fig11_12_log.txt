@@ -1,0 +1,347 @@
+﻿========================================================================
+Generating paper figures with faithful simulation logic
+mode=all, results_file=results\paper_figures_results.pkl
+figures=11,12
+subframes=1000, eval_runs=10, tsn_trials=10
+injection_counts=[5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000]
+utilization_mode=forwarding_only
+psfp_metering_alpha=0.1
+gateway_aos_model=stratified_frame
+fig910_assumption_profile=fig910_public
+fig67_assumption_profile=paper_public
+========================================================================
+Loaded existing results from C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl (will merge)
+
+Training Fig. 11/12 curve: light-beta
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 65.82
+Episode 20/300, Avg Reward (last 10): 65.83
+Episode 30/300, Avg Reward (last 10): 62.18
+Episode 40/300, Avg Reward (last 10): 64.87
+Episode 50/300, Avg Reward (last 10): 67.79
+Episode 60/300, Avg Reward (last 10): 66.15
+Episode 70/300, Avg Reward (last 10): 68.56
+Episode 80/300, Avg Reward (last 10): 71.11
+Episode 90/300, Avg Reward (last 10): 70.01
+Episode 100/300, Avg Reward (last 10): 68.97
+Episode 110/300, Avg Reward (last 10): 70.60
+Episode 120/300, Avg Reward (last 10): 69.74
+Episode 130/300, Avg Reward (last 10): 69.91
+Episode 140/300, Avg Reward (last 10): 67.70
+Episode 150/300, Avg Reward (last 10): 68.30
+Episode 160/300, Avg Reward (last 10): 70.38
+Episode 170/300, Avg Reward (last 10): 72.20
+Episode 180/300, Avg Reward (last 10): 70.05
+Episode 190/300, Avg Reward (last 10): 70.71
+Episode 200/300, Avg Reward (last 10): 71.63
+Episode 210/300, Avg Reward (last 10): 70.59
+Episode 220/300, Avg Reward (last 10): 69.05
+Episode 230/300, Avg Reward (last 10): 70.07
+Episode 240/300, Avg Reward (last 10): 70.50
+Episode 250/300, Avg Reward (last 10): 71.20
+Episode 260/300, Avg Reward (last 10): 70.17
+Episode 270/300, Avg Reward (last 10): 71.76
+Episode 280/300, Avg Reward (last 10): 70.95
+Episode 290/300, Avg Reward (last 10): 70.57
+Episode 300/300, Avg Reward (last 10): 71.73
+
+训练CMA-DDQN...
+DDQN Episode 10/300, Avg Reward (last 10): 65.51
+DDQN Episode 20/300, Avg Reward (last 10): 65.03
+DDQN Episode 30/300, Avg Reward (last 10): 66.25
+DDQN Episode 40/300, Avg Reward (last 10): 64.49
+DDQN Episode 50/300, Avg Reward (last 10): 66.67
+DDQN Episode 60/300, Avg Reward (last 10): 65.81
+DDQN Episode 70/300, Avg Reward (last 10): 66.42
+DDQN Episode 80/300, Avg Reward (last 10): 65.20
+DDQN Episode 90/300, Avg Reward (last 10): 66.16
+DDQN Episode 100/300, Avg Reward (last 10): 65.59
+DDQN Episode 110/300, Avg Reward (last 10): 65.82
+DDQN Episode 120/300, Avg Reward (last 10): 67.06
+DDQN Episode 130/300, Avg Reward (last 10): 66.90
+DDQN Episode 140/300, Avg Reward (last 10): 66.60
+DDQN Episode 150/300, Avg Reward (last 10): 66.51
+DDQN Episode 160/300, Avg Reward (last 10): 66.64
+DDQN Episode 170/300, Avg Reward (last 10): 65.48
+DDQN Episode 180/300, Avg Reward (last 10): 66.78
+DDQN Episode 190/300, Avg Reward (last 10): 65.06
+DDQN Episode 200/300, Avg Reward (last 10): 67.64
+DDQN Episode 210/300, Avg Reward (last 10): 65.48
+DDQN Episode 220/300, Avg Reward (last 10): 65.31
+DDQN Episode 230/300, Avg Reward (last 10): 65.36
+DDQN Episode 240/300, Avg Reward (last 10): 66.25
+DDQN Episode 250/300, Avg Reward (last 10): 66.92
+DDQN Episode 260/300, Avg Reward (last 10): 66.20
+DDQN Episode 270/300, Avg Reward (last 10): 65.40
+DDQN Episode 280/300, Avg Reward (last 10): 65.92
+DDQN Episode 290/300, Avg Reward (last 10): 66.49
+DDQN Episode 300/300, Avg Reward (last 10): 65.66
+
+训练统计:
+  CMA-PPO最终奖励均值: 71.73 (std=0.99)
+  CMA-PPO后10轮-前10轮: 5.91
+  DDQN最终奖励均值: 65.61 (std=0.00)
+
+智能体已保存: models/cmappo_light_beta.pt
+
+Training Fig. 11/12 curve: light-poisson
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 76.56
+Episode 20/300, Avg Reward (last 10): 79.32
+Episode 30/300, Avg Reward (last 10): 78.60
+Episode 40/300, Avg Reward (last 10): 78.81
+Episode 50/300, Avg Reward (last 10): 79.77
+Episode 60/300, Avg Reward (last 10): 80.52
+Episode 70/300, Avg Reward (last 10): 78.83
+Episode 80/300, Avg Reward (last 10): 80.49
+Episode 90/300, Avg Reward (last 10): 80.96
+Episode 100/300, Avg Reward (last 10): 80.12
+Episode 110/300, Avg Reward (last 10): 80.94
+Episode 120/300, Avg Reward (last 10): 80.88
+Episode 130/300, Avg Reward (last 10): 80.05
+Episode 140/300, Avg Reward (last 10): 79.40
+Episode 150/300, Avg Reward (last 10): 80.72
+Episode 160/300, Avg Reward (last 10): 80.66
+Episode 170/300, Avg Reward (last 10): 81.17
+Episode 180/300, Avg Reward (last 10): 80.37
+Episode 190/300, Avg Reward (last 10): 80.31
+Episode 200/300, Avg Reward (last 10): 80.52
+Episode 210/300, Avg Reward (last 10): 79.99
+Episode 220/300, Avg Reward (last 10): 80.37
+Episode 230/300, Avg Reward (last 10): 80.64
+Episode 240/300, Avg Reward (last 10): 80.26
+Episode 250/300, Avg Reward (last 10): 79.86
+Episode 260/300, Avg Reward (last 10): 78.77
+Episode 270/300, Avg Reward (last 10): 79.53
+Episode 280/300, Avg Reward (last 10): 79.92
+Episode 290/300, Avg Reward (last 10): 79.71
+Episode 300/300, Avg Reward (last 10): 79.91
+
+训练CMA-DDQN...
+DDQN Episode 10/300, Avg Reward (last 10): 72.39
+DDQN Episode 20/300, Avg Reward (last 10): 74.14
+DDQN Episode 30/300, Avg Reward (last 10): 74.10
+DDQN Episode 40/300, Avg Reward (last 10): 73.40
+DDQN Episode 50/300, Avg Reward (last 10): 74.68
+DDQN Episode 60/300, Avg Reward (last 10): 73.09
+DDQN Episode 70/300, Avg Reward (last 10): 73.37
+DDQN Episode 80/300, Avg Reward (last 10): 72.60
+DDQN Episode 90/300, Avg Reward (last 10): 74.14
+DDQN Episode 100/300, Avg Reward (last 10): 74.36
+DDQN Episode 110/300, Avg Reward (last 10): 75.23
+DDQN Episode 120/300, Avg Reward (last 10): 74.47
+DDQN Episode 130/300, Avg Reward (last 10): 74.37
+DDQN Episode 140/300, Avg Reward (last 10): 74.85
+DDQN Episode 150/300, Avg Reward (last 10): 74.23
+DDQN Episode 160/300, Avg Reward (last 10): 73.61
+DDQN Episode 170/300, Avg Reward (last 10): 75.33
+DDQN Episode 180/300, Avg Reward (last 10): 75.13
+DDQN Episode 190/300, Avg Reward (last 10): 74.15
+DDQN Episode 200/300, Avg Reward (last 10): 75.28
+DDQN Episode 210/300, Avg Reward (last 10): 74.71
+DDQN Episode 220/300, Avg Reward (last 10): 74.04
+DDQN Episode 230/300, Avg Reward (last 10): 73.48
+DDQN Episode 240/300, Avg Reward (last 10): 75.26
+DDQN Episode 250/300, Avg Reward (last 10): 74.31
+DDQN Episode 260/300, Avg Reward (last 10): 74.75
+DDQN Episode 270/300, Avg Reward (last 10): 75.04
+DDQN Episode 280/300, Avg Reward (last 10): 74.93
+DDQN Episode 290/300, Avg Reward (last 10): 75.48
+DDQN Episode 300/300, Avg Reward (last 10): 74.13
+
+训练统计:
+  CMA-PPO最终奖励均值: 79.91 (std=0.96)
+  CMA-PPO后10轮-前10轮: 3.35
+  DDQN最终奖励均值: 76.90 (std=0.00)
+
+智能体已保存: models/cmappo_light_poisson.pt
+
+Training Fig. 11/12 curve: heavy-beta
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 151.43
+Episode 20/300, Avg Reward (last 10): 169.10
+Episode 30/300, Avg Reward (last 10): 174.87
+Episode 40/300, Avg Reward (last 10): 181.85
+Episode 50/300, Avg Reward (last 10): 182.06
+Episode 60/300, Avg Reward (last 10): 185.83
+Episode 70/300, Avg Reward (last 10): 185.53
+Episode 80/300, Avg Reward (last 10): 185.32
+Episode 90/300, Avg Reward (last 10): 187.08
+Episode 100/300, Avg Reward (last 10): 186.63
+Episode 110/300, Avg Reward (last 10): 183.75
+Episode 120/300, Avg Reward (last 10): 182.43
+Episode 130/300, Avg Reward (last 10): 180.93
+Episode 140/300, Avg Reward (last 10): 180.97
+Episode 150/300, Avg Reward (last 10): 184.42
+Episode 160/300, Avg Reward (last 10): 183.59
+Episode 170/300, Avg Reward (last 10): 189.44
+Episode 180/300, Avg Reward (last 10): 190.74
+Episode 190/300, Avg Reward (last 10): 188.98
+Episode 200/300, Avg Reward (last 10): 190.95
+Episode 210/300, Avg Reward (last 10): 190.90
+Episode 220/300, Avg Reward (last 10): 189.84
+Episode 230/300, Avg Reward (last 10): 192.05
+Episode 240/300, Avg Reward (last 10): 191.67
+Episode 250/300, Avg Reward (last 10): 190.81
+Episode 260/300, Avg Reward (last 10): 189.65
+Episode 270/300, Avg Reward (last 10): 190.88
+Episode 280/300, Avg Reward (last 10): 189.17
+Episode 290/300, Avg Reward (last 10): 190.88
+Episode 300/300, Avg Reward (last 10): 188.73
+
+训练CMA-DDQN...
+DDQN Episode 10/300, Avg Reward (last 10): 136.07
+DDQN Episode 20/300, Avg Reward (last 10): 133.99
+DDQN Episode 30/300, Avg Reward (last 10): 137.33
+DDQN Episode 40/300, Avg Reward (last 10): 136.20
+DDQN Episode 50/300, Avg Reward (last 10): 139.48
+DDQN Episode 60/300, Avg Reward (last 10): 138.76
+DDQN Episode 70/300, Avg Reward (last 10): 137.47
+DDQN Episode 80/300, Avg Reward (last 10): 138.18
+DDQN Episode 90/300, Avg Reward (last 10): 137.12
+DDQN Episode 100/300, Avg Reward (last 10): 138.80
+DDQN Episode 110/300, Avg Reward (last 10): 139.87
+DDQN Episode 120/300, Avg Reward (last 10): 138.54
+DDQN Episode 130/300, Avg Reward (last 10): 138.46
+DDQN Episode 140/300, Avg Reward (last 10): 138.24
+DDQN Episode 150/300, Avg Reward (last 10): 135.48
+DDQN Episode 160/300, Avg Reward (last 10): 137.50
+DDQN Episode 170/300, Avg Reward (last 10): 139.23
+DDQN Episode 180/300, Avg Reward (last 10): 140.52
+DDQN Episode 190/300, Avg Reward (last 10): 137.64
+DDQN Episode 200/300, Avg Reward (last 10): 139.21
+DDQN Episode 210/300, Avg Reward (last 10): 137.49
+DDQN Episode 220/300, Avg Reward (last 10): 137.72
+DDQN Episode 230/300, Avg Reward (last 10): 139.10
+DDQN Episode 240/300, Avg Reward (last 10): 137.80
+DDQN Episode 250/300, Avg Reward (last 10): 139.89
+DDQN Episode 260/300, Avg Reward (last 10): 139.18
+DDQN Episode 270/300, Avg Reward (last 10): 139.67
+DDQN Episode 280/300, Avg Reward (last 10): 141.44
+DDQN Episode 290/300, Avg Reward (last 10): 139.69
+DDQN Episode 300/300, Avg Reward (last 10): 139.28
+
+训练统计:
+  CMA-PPO最终奖励均值: 188.73 (std=1.28)
+  CMA-PPO后10轮-前10轮: 37.31
+  DDQN最终奖励均值: 138.26 (std=0.00)
+
+智能体已保存: models/cmappo_heavy_beta.pt
+
+Training Fig. 11/12 curve: heavy-poisson
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 230.96
+Episode 20/300, Avg Reward (last 10): 250.75
+Episode 30/300, Avg Reward (last 10): 260.27
+Episode 40/300, Avg Reward (last 10): 262.89
+Episode 50/300, Avg Reward (last 10): 264.20
+Episode 60/300, Avg Reward (last 10): 262.32
+Episode 70/300, Avg Reward (last 10): 263.46
+Episode 80/300, Avg Reward (last 10): 261.23
+Episode 90/300, Avg Reward (last 10): 258.44
+Episode 100/300, Avg Reward (last 10): 265.46
+Episode 110/300, Avg Reward (last 10): 263.91
+Episode 120/300, Avg Reward (last 10): 265.48
+Episode 130/300, Avg Reward (last 10): 265.01
+Episode 140/300, Avg Reward (last 10): 268.09
+Episode 150/300, Avg Reward (last 10): 266.71
+Episode 160/300, Avg Reward (last 10): 266.48
+Episode 170/300, Avg Reward (last 10): 265.46
+Episode 180/300, Avg Reward (last 10): 269.90
+Episode 190/300, Avg Reward (last 10): 269.47
+Episode 200/300, Avg Reward (last 10): 271.63
+Episode 210/300, Avg Reward (last 10): 271.42
+Episode 220/300, Avg Reward (last 10): 270.76
+Episode 230/300, Avg Reward (last 10): 269.71
+Episode 240/300, Avg Reward (last 10): 269.91
+Episode 250/300, Avg Reward (last 10): 269.06
+Episode 260/300, Avg Reward (last 10): 267.28
+Episode 270/300, Avg Reward (last 10): 266.02
+Episode 280/300, Avg Reward (last 10): 267.32
+Episode 290/300, Avg Reward (last 10): 267.12
+Episode 300/300, Avg Reward (last 10): 268.63
+
+训练CMA-DDQN...
+DDQN Episode 10/300, Avg Reward (last 10): 197.58
+DDQN Episode 20/300, Avg Reward (last 10): 198.79
+DDQN Episode 30/300, Avg Reward (last 10): 198.79
+DDQN Episode 40/300, Avg Reward (last 10): 200.56
+DDQN Episode 50/300, Avg Reward (last 10): 200.05
+DDQN Episode 60/300, Avg Reward (last 10): 196.29
+DDQN Episode 70/300, Avg Reward (last 10): 201.09
+DDQN Episode 80/300, Avg Reward (last 10): 200.37
+DDQN Episode 90/300, Avg Reward (last 10): 201.17
+DDQN Episode 100/300, Avg Reward (last 10): 196.69
+DDQN Episode 110/300, Avg Reward (last 10): 200.83
+DDQN Episode 120/300, Avg Reward (last 10): 199.25
+DDQN Episode 130/300, Avg Reward (last 10): 203.46
+DDQN Episode 140/300, Avg Reward (last 10): 202.34
+DDQN Episode 150/300, Avg Reward (last 10): 198.68
+DDQN Episode 160/300, Avg Reward (last 10): 201.71
+DDQN Episode 170/300, Avg Reward (last 10): 199.78
+DDQN Episode 180/300, Avg Reward (last 10): 199.68
+DDQN Episode 190/300, Avg Reward (last 10): 201.60
+DDQN Episode 200/300, Avg Reward (last 10): 202.26
+DDQN Episode 210/300, Avg Reward (last 10): 200.92
+DDQN Episode 220/300, Avg Reward (last 10): 202.83
+DDQN Episode 230/300, Avg Reward (last 10): 201.77
+DDQN Episode 240/300, Avg Reward (last 10): 201.35
+DDQN Episode 250/300, Avg Reward (last 10): 202.85
+DDQN Episode 260/300, Avg Reward (last 10): 203.66
+DDQN Episode 270/300, Avg Reward (last 10): 203.05
+DDQN Episode 280/300, Avg Reward (last 10): 202.39
+DDQN Episode 290/300, Avg Reward (last 10): 202.84
+DDQN Episode 300/300, Avg Reward (last 10): 204.42
+
+训练统计:
+  CMA-PPO最终奖励均值: 268.63 (std=1.04)
+  CMA-PPO后10轮-前10轮: 37.67
+  DDQN最终奖励均值: 202.17 (std=0.00)
+
+智能体已保存: models/cmappo_heavy_poisson.pt
+  [checkpoint] Fig.11/12 done, saving...
+Saved simulation results to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl
+
+Plotting Fig. 11: CMA-PPO convergence, light
+
+Plotting Fig. 12: CMA-PPO convergence, heavy
+Wrote plot metadata to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures\plot_metadata.json
+========================================================================
+All requested figures saved to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures
+========================================================================

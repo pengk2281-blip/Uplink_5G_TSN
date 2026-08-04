@@ -1,0 +1,104 @@
+{
+  "CURRENT: d^-4 + total(-132) + SIC + polling=4.0": {
+    "score": {
+      "absolute_l1": 20.49228935493238,
+      "normalized_l1": 1.1981677501823773
+    },
+    "cases": {
+      "poisson_heavy": {
+        "metric": "overall",
+        "value": 48.14225053078556,
+        "target": 40.13
+      },
+      "beta_heavy": {
+        "metric": "peak",
+        "value": 101.72413793103449,
+        "target": 100.0
+      },
+      "poisson_light": {
+        "metric": "overall",
+        "value": 13.334580138395363,
+        "target": 8.68
+      },
+      "beta_light": {
+        "metric": "peak",
+        "value": 19.81132075471697,
+        "target": 13.71
+      }
+    },
+    "config": {
+      "label": "CURRENT: d^-4 + total(-132) + SIC + polling=4.0",
+      "path_loss_exp": 4.0,
+      "noise_dbm": -132.0,
+      "polling": 4.0
+    }
+  },
+  "PAPER-FAITHFUL NOISE: d^-4 + PSD(-73.43) + SIC + polling=4.0": {
+    "score": {
+      "absolute_l1": 139.64747474747475,
+      "normalized_l1": 2.8658373111481152
+    },
+    "cases": {
+      "poisson_heavy": {
+        "metric": "overall",
+        "value": 63.63636363636363,
+        "target": 40.13
+      },
+      "beta_heavy": {
+        "metric": "peak",
+        "value": 0.0,
+        "target": 100.0
+      },
+      "poisson_light": {
+        "metric": "overall",
+        "value": 11.11111111111111,
+        "target": 8.68
+      },
+      "beta_light": {
+        "metric": "peak",
+        "value": 0.0,
+        "target": 13.71
+      }
+    },
+    "config": {
+      "label": "PAPER-FAITHFUL NOISE: d^-4 + PSD(-73.43) + SIC + polling=4.0",
+      "path_loss_exp": 4.0,
+      "noise_dbm": -73.43,
+      "polling": 4.0
+    }
+  },
+  "PAPER-FAITHFUL + HIGH GB CAP: d^-4 + PSD(-73.43) + SIC + polling=16.0": {
+    "score": {
+      "absolute_l1": 139.64747474747475,
+      "normalized_l1": 2.8658373111481152
+    },
+    "cases": {
+      "poisson_heavy": {
+        "metric": "overall",
+        "value": 63.63636363636363,
+        "target": 40.13
+      },
+      "beta_heavy": {
+        "metric": "peak",
+        "value": 0.0,
+        "target": 100.0
+      },
+      "poisson_light": {
+        "metric": "overall",
+        "value": 11.11111111111111,
+        "target": 8.68
+      },
+      "beta_light": {
+        "metric": "peak",
+        "value": 0.0,
+        "target": 13.71
+      }
+    },
+    "config": {
+      "label": "PAPER-FAITHFUL + HIGH GB CAP: d^-4 + PSD(-73.43) + SIC + polling=16.0",
+      "path_loss_exp": 4.0,
+      "noise_dbm": -73.43,
+      "polling": 16.0
+    }
+  }
+}

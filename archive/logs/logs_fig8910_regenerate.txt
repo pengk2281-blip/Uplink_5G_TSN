@@ -1,0 +1,77 @@
+﻿========================================================================
+Generating paper figures with faithful simulation logic
+mode=all, results_file=results\paper_figures_results.pkl
+figures=8,9,10
+subframes=1000, eval_runs=5, tsn_trials=10
+injection_counts=[5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000]
+utilization_mode=forwarding_only
+psfp_metering_alpha=0.1
+gateway_aos_model=stratified_frame
+fig910_assumption_profile=fig910_public
+fig67_assumption_profile=paper_public
+========================================================================
+Loaded existing results from C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl (will merge)
+  Fig.8 light-beta: loaded CMA-PPO model from models\cmappo_light_beta.pt
+  Fig.8 light-beta: run 1/5
+  Fig.8 light-beta: run 2/5
+  Fig.8 light-beta: run 3/5
+  Fig.8 light-beta: run 4/5
+  Fig.8 light-beta: run 5/5
+  Fig.8 light-poisson: loaded CMA-PPO model from models\cmappo_light_poisson.pt
+  Fig.8 light-poisson: run 1/5
+  Fig.8 light-poisson: run 2/5
+  Fig.8 light-poisson: run 3/5
+  Fig.8 light-poisson: run 4/5
+  Fig.8 light-poisson: run 5/5
+  Fig.8 heavy-beta: loaded CMA-PPO model from models\cmappo_heavy_beta.pt
+  Fig.8 heavy-beta: run 1/5
+  Fig.8 heavy-beta: run 2/5
+  Fig.8 heavy-beta: run 3/5
+  Fig.8 heavy-beta: run 4/5
+  Fig.8 heavy-beta: run 5/5
+  Fig.8 heavy-poisson: loaded CMA-PPO model from models\cmappo_heavy_poisson.pt
+  Fig.8 heavy-poisson: run 1/5
+  Fig.8 heavy-poisson: run 2/5
+  Fig.8 heavy-poisson: run 3/5
+  Fig.8 heavy-poisson: run 4/5
+  Fig.8 heavy-poisson: run 5/5
+  [checkpoint] Fig.8 done, saving...
+
+Running TSN side simulations for Fig. 9/10
+  cl_la: injected flows=5000
+  cl_la: injected flows=10000
+  cl_la: injected flows=15000
+  cl_la: injected flows=20000
+  cl_la: injected flows=25000
+  cl_la: injected flows=30000
+  cl_la: injected flows=35000
+  cl_la: injected flows=40000
+  cl_la: injected flows=45000
+  cl_la: injected flows=50000
+  cl_la: injected flows=55000
+  cl_la: injected flows=60000
+  es_cl: injected flows=5000
+  es_cl: injected flows=10000
+  es_cl: injected flows=15000
+  es_cl: injected flows=20000
+  es_cl: injected flows=25000
+  es_cl: injected flows=30000
+  es_cl: injected flows=35000
+  es_cl: injected flows=40000
+  es_cl: injected flows=45000
+  es_cl: injected flows=50000
+  es_cl: injected flows=55000
+  es_cl: injected flows=60000
+  [checkpoint] Fig.9/10 done, saving...
+  [checkpoint] Fig.11/12 done, saving...
+Saved simulation results to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl
+
+Plotting Fig. 8: 5G-TSN E2E comparison
+
+Plotting Fig. 9: TSN success count
+
+Plotting Fig. 10: TSN latency and utilization (forwarding_only)
+Wrote plot metadata to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures\plot_metadata.json
+========================================================================
+All requested figures saved to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures
+========================================================================

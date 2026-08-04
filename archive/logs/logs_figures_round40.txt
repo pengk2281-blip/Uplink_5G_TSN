@@ -1,0 +1,970 @@
+﻿========================================================================
+Generating paper figures with faithful simulation logic
+mode=all, results_file=results\paper_figures_results.pkl
+figures=5,6,7,8,9,10,11,12
+subframes=1000, eval_runs=10, tsn_trials=10
+injection_counts=[5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000]
+utilization_mode=psfp_metered
+psfp_metering_alpha=0.1
+gateway_aos_model=stratified_frame
+fig910_assumption_profile=fig910_public
+fig67_assumption_profile=paper_public
+========================================================================
+Loaded existing results from C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl (will merge)
+
+Simulating Fig. 5 data: arrival flow distributions
+  [checkpoint] Fig.5 done, saving...
+
+============================================================
+CMA-PPO动态配置 vs 静态配置 - light场景, 10000设备, beta分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+============================================================
+CMA-PPO动态配置结果 (所有子帧求和)
+============================================================
+总成功流数:
+  CMA-PPO GB增强: 8468
+  MCG无GB: 7254
+  SCG: 5949
+  GB vs MCG: 16.75%
+  GB vs SCG: 42.35%
+
+诊断统计:
+  碰撞率: 2.8%
+  GF成功率: 76.1%
+
+============================================================
+CMA-PPO动态配置 vs 静态配置 - heavy场景, 50000设备, beta分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+============================================================
+CMA-PPO动态配置结果 (所有子帧求和)
+============================================================
+总成功流数:
+  CMA-PPO GB增强: 26570
+  MCG无GB: 13506
+  SCG: 7621
+  GB vs MCG: 96.72%
+  GB vs SCG: 248.63%
+
+诊断统计:
+  碰撞率: 25.6%
+  GF成功率: 27.3%
+  [checkpoint] Fig.6 done, saving...
+
+============================================================
+CMA-PPO动态配置 vs 静态配置 - light场景, 10000设备, poisson分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+============================================================
+CMA-PPO动态配置结果 (所有子帧求和)
+============================================================
+总成功流数:
+  CMA-PPO GB增强: 9253
+  MCG无GB: 8258
+  SCG: 6838
+  GB vs MCG: 12.05%
+  GB vs SCG: 35.33%
+
+诊断统计:
+  碰撞率: 2.4%
+  GF成功率: 82.5%
+
+============================================================
+CMA-PPO动态配置 vs 静态配置 - heavy场景, 50000设备, poisson分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+============================================================
+CMA-PPO动态配置结果 (所有子帧求和)
+============================================================
+总成功流数:
+  CMA-PPO GB增强: 34767
+  MCG无GB: 19818
+  SCG: 12736
+  GB vs MCG: 75.43%
+  GB vs SCG: 172.98%
+
+诊断统计:
+  碰撞率: 17.2%
+  GF成功率: 39.7%
+  [checkpoint] Fig.7 done, saving...
+  Fig.8 light-beta: loaded CMA-PPO model from models\cmappo_light_beta.pt
+  Fig.8 light-beta: run 1/10
+  Fig.8 light-beta: run 2/10
+  Fig.8 light-beta: run 3/10
+  Fig.8 light-beta: run 4/10
+  Fig.8 light-beta: run 5/10
+  Fig.8 light-beta: run 6/10
+  Fig.8 light-beta: run 7/10
+  Fig.8 light-beta: run 8/10
+  Fig.8 light-beta: run 9/10
+  Fig.8 light-beta: run 10/10
+  Fig.8 light-poisson: loaded CMA-PPO model from models\cmappo_light_poisson.pt
+  Fig.8 light-poisson: run 1/10
+  Fig.8 light-poisson: run 2/10
+  Fig.8 light-poisson: run 3/10
+  Fig.8 light-poisson: run 4/10
+  Fig.8 light-poisson: run 5/10
+  Fig.8 light-poisson: run 6/10
+  Fig.8 light-poisson: run 7/10
+  Fig.8 light-poisson: run 8/10
+  Fig.8 light-poisson: run 9/10
+  Fig.8 light-poisson: run 10/10
+  Fig.8 heavy-beta: loaded CMA-PPO model from models\cmappo_heavy_beta.pt
+  Fig.8 heavy-beta: run 1/10
+  Fig.8 heavy-beta: run 2/10
+  Fig.8 heavy-beta: run 3/10
+  Fig.8 heavy-beta: run 4/10
+  Fig.8 heavy-beta: run 5/10
+  Fig.8 heavy-beta: run 6/10
+  Fig.8 heavy-beta: run 7/10
+  Fig.8 heavy-beta: run 8/10
+  Fig.8 heavy-beta: run 9/10
+  Fig.8 heavy-beta: run 10/10
+  Fig.8 heavy-poisson: loaded CMA-PPO model from models\cmappo_heavy_poisson.pt
+  Fig.8 heavy-poisson: run 1/10
+  Fig.8 heavy-poisson: run 2/10
+  Fig.8 heavy-poisson: run 3/10
+  Fig.8 heavy-poisson: run 4/10
+  Fig.8 heavy-poisson: run 5/10
+  Fig.8 heavy-poisson: run 6/10
+  Fig.8 heavy-poisson: run 7/10
+  Fig.8 heavy-poisson: run 8/10
+  Fig.8 heavy-poisson: run 9/10
+  Fig.8 heavy-poisson: run 10/10
+  [checkpoint] Fig.8 done, saving...
+
+Running TSN side simulations for Fig. 9/10
+  cl_la: injected flows=5000
+  cl_la: injected flows=10000
+  cl_la: injected flows=15000
+  cl_la: injected flows=20000
+  cl_la: injected flows=25000
+  cl_la: injected flows=30000
+  cl_la: injected flows=35000
+  cl_la: injected flows=40000
+  cl_la: injected flows=45000
+  cl_la: injected flows=50000
+  cl_la: injected flows=55000
+  cl_la: injected flows=60000
+  es_cl: injected flows=5000
+  es_cl: injected flows=10000
+  es_cl: injected flows=15000
+  es_cl: injected flows=20000
+  es_cl: injected flows=25000
+  es_cl: injected flows=30000
+  es_cl: injected flows=35000
+  es_cl: injected flows=40000
+  es_cl: injected flows=45000
+  es_cl: injected flows=50000
+  es_cl: injected flows=55000
+  es_cl: injected flows=60000
+  [checkpoint] Fig.9/10 done, saving...
+
+Training Fig. 11/12 curve: light-beta
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 7648.60
+Episode 20/300, Avg Reward (last 10): 7685.60
+Episode 30/300, Avg Reward (last 10): 7710.60
+Episode 40/300, Avg Reward (last 10): 7671.90
+Episode 50/300, Avg Reward (last 10): 7677.00
+Episode 60/300, Avg Reward (last 10): 7678.10
+Episode 70/300, Avg Reward (last 10): 7696.70
+Episode 80/300, Avg Reward (last 10): 7734.40
+Episode 90/300, Avg Reward (last 10): 7733.90
+Episode 100/300, Avg Reward (last 10): 7730.40
+Episode 110/300, Avg Reward (last 10): 7757.00
+Episode 120/300, Avg Reward (last 10): 7796.20
+Episode 130/300, Avg Reward (last 10): 7797.70
+Episode 140/300, Avg Reward (last 10): 7783.50
+Episode 150/300, Avg Reward (last 10): 7796.40
+Episode 160/300, Avg Reward (last 10): 7798.10
+Episode 170/300, Avg Reward (last 10): 7857.40
+Episode 180/300, Avg Reward (last 10): 7857.80
+Episode 190/300, Avg Reward (last 10): 7869.20
+Episode 200/300, Avg Reward (last 10): 7856.30
+Episode 210/300, Avg Reward (last 10): 7908.90
+Episode 220/300, Avg Reward (last 10): 7872.80
+Episode 230/300, Avg Reward (last 10): 7867.80
+Episode 240/300, Avg Reward (last 10): 7878.40
+Episode 250/300, Avg Reward (last 10): 7917.90
+Episode 260/300, Avg Reward (last 10): 7909.20
+Episode 270/300, Avg Reward (last 10): 7923.90
+Episode 280/300, Avg Reward (last 10): 7955.20
+Episode 290/300, Avg Reward (last 10): 7937.40
+Episode 300/300, Avg Reward (last 10): 7989.40
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 6928.90, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 6939.60, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 6914.50, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 6915.80, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 6929.60, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 6912.50, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 6919.20, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 6908.70, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 6965.60, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 6896.20, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 6955.40, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 6962.70, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 6964.90, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 6930.20, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 6888.60, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 6908.10, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 6932.60, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 6970.90, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 6996.40, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 6946.20, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 6970.30, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 6970.80, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 6960.30, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 6993.50, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 6955.00, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 6945.10, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 6960.40, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 6991.00, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 6974.10, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 6970.40, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 7989.40 (std=57.70)
+  CMA-PPO后10轮-前10轮: 340.80
+  DDQN最终奖励均值: 6970.40 (std=100.6481)
+  DDQN最后5轮reward: [6979.0, 6922.0, 6864.0, 7011.0, 6828.0]
+
+智能体已保存: models/cmappo_light_beta.pt
+
+Training Fig. 11/12 curve: light-poisson
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 8570.60
+Episode 20/300, Avg Reward (last 10): 8614.20
+Episode 30/300, Avg Reward (last 10): 8670.70
+Episode 40/300, Avg Reward (last 10): 8762.90
+Episode 50/300, Avg Reward (last 10): 8845.40
+Episode 60/300, Avg Reward (last 10): 8841.60
+Episode 70/300, Avg Reward (last 10): 8924.60
+Episode 80/300, Avg Reward (last 10): 8902.50
+Episode 90/300, Avg Reward (last 10): 8905.90
+Episode 100/300, Avg Reward (last 10): 8864.60
+Episode 110/300, Avg Reward (last 10): 8927.60
+Episode 120/300, Avg Reward (last 10): 8946.40
+Episode 130/300, Avg Reward (last 10): 8945.20
+Episode 140/300, Avg Reward (last 10): 8900.70
+Episode 150/300, Avg Reward (last 10): 8956.10
+Episode 160/300, Avg Reward (last 10): 8973.50
+Episode 170/300, Avg Reward (last 10): 8920.60
+Episode 180/300, Avg Reward (last 10): 8963.60
+Episode 190/300, Avg Reward (last 10): 8983.50
+Episode 200/300, Avg Reward (last 10): 8911.70
+Episode 210/300, Avg Reward (last 10): 8947.00
+Episode 220/300, Avg Reward (last 10): 9019.80
+Episode 230/300, Avg Reward (last 10): 8979.10
+Episode 240/300, Avg Reward (last 10): 9021.40
+Episode 250/300, Avg Reward (last 10): 8974.70
+Episode 260/300, Avg Reward (last 10): 8967.50
+Episode 270/300, Avg Reward (last 10): 9006.30
+Episode 280/300, Avg Reward (last 10): 9014.70
+Episode 290/300, Avg Reward (last 10): 8974.60
+Episode 300/300, Avg Reward (last 10): 8961.40
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 7986.60, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 7987.50, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 7949.70, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 7959.50, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 7999.30, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 7986.10, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 7942.70, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 8050.80, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 7983.00, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 7952.50, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 7942.70, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 7948.90, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 8024.40, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 8005.50, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 7963.60, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 7997.00, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 8024.30, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 7982.30, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 8023.20, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 7989.60, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 7994.60, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 8052.10, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 8007.40, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 8046.40, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 8027.50, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 7986.80, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 8059.60, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 7965.90, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 7979.00, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 8023.90, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 8961.40 (std=111.49)
+  CMA-PPO后10轮-前10轮: 390.80
+  DDQN最终奖励均值: 8023.90 (std=83.8087)
+  DDQN最后5轮reward: [7965.0, 8102.0, 7998.0, 8079.0, 7844.0]
+
+智能体已保存: models/cmappo_light_poisson.pt
+
+Training Fig. 11/12 curve: heavy-beta
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 18589.50
+Episode 20/300, Avg Reward (last 10): 20332.00
+Episode 30/300, Avg Reward (last 10): 20782.00
+Episode 40/300, Avg Reward (last 10): 21139.50
+Episode 50/300, Avg Reward (last 10): 21032.90
+Episode 60/300, Avg Reward (last 10): 21913.50
+Episode 70/300, Avg Reward (last 10): 22115.50
+Episode 80/300, Avg Reward (last 10): 22113.70
+Episode 90/300, Avg Reward (last 10): 22305.10
+Episode 100/300, Avg Reward (last 10): 23341.10
+Episode 110/300, Avg Reward (last 10): 23619.10
+Episode 120/300, Avg Reward (last 10): 23301.80
+Episode 130/300, Avg Reward (last 10): 23140.30
+Episode 140/300, Avg Reward (last 10): 23507.60
+Episode 150/300, Avg Reward (last 10): 23418.70
+Episode 160/300, Avg Reward (last 10): 23853.20
+Episode 170/300, Avg Reward (last 10): 23479.50
+Episode 180/300, Avg Reward (last 10): 23713.80
+Episode 190/300, Avg Reward (last 10): 23748.80
+Episode 200/300, Avg Reward (last 10): 23350.70
+Episode 210/300, Avg Reward (last 10): 24189.30
+Episode 220/300, Avg Reward (last 10): 24374.40
+Episode 230/300, Avg Reward (last 10): 25164.20
+Episode 240/300, Avg Reward (last 10): 25577.20
+Episode 250/300, Avg Reward (last 10): 25656.80
+Episode 260/300, Avg Reward (last 10): 25874.30
+Episode 270/300, Avg Reward (last 10): 25934.50
+Episode 280/300, Avg Reward (last 10): 25990.40
+Episode 290/300, Avg Reward (last 10): 25984.80
+Episode 300/300, Avg Reward (last 10): 26042.90
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 12575.50, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 12609.60, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 12571.00, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 12642.30, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 12632.90, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 12622.30, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 12695.30, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 12621.10, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 12798.00, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 12713.20, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 12698.10, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 12770.70, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 12818.30, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 12709.70, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 12857.20, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 12809.40, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 12836.10, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 12766.30, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 12896.40, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 12761.70, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 12781.70, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 12873.80, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 12896.70, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 12786.90, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 12981.40, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 12754.00, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 12850.50, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 12914.50, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 12795.00, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 12865.90, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 26042.90 (std=121.15)
+  CMA-PPO后10轮-前10轮: 7453.40
+  DDQN最终奖励均值: 12865.90 (std=183.0849)
+  DDQN最后5轮reward: [13163.0, 12868.0, 13096.0, 12536.0, 12870.0]
+
+智能体已保存: models/cmappo_heavy_beta.pt
+
+Training Fig. 11/12 curve: heavy-poisson
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 24843.70
+Episode 20/300, Avg Reward (last 10): 28598.80
+Episode 30/300, Avg Reward (last 10): 30679.40
+Episode 40/300, Avg Reward (last 10): 31028.60
+Episode 50/300, Avg Reward (last 10): 31946.90
+Episode 60/300, Avg Reward (last 10): 32979.20
+Episode 70/300, Avg Reward (last 10): 32984.50
+Episode 80/300, Avg Reward (last 10): 33359.20
+Episode 90/300, Avg Reward (last 10): 33903.00
+Episode 100/300, Avg Reward (last 10): 34461.20
+Episode 110/300, Avg Reward (last 10): 34651.40
+Episode 120/300, Avg Reward (last 10): 34663.20
+Episode 130/300, Avg Reward (last 10): 34558.50
+Episode 140/300, Avg Reward (last 10): 34582.70
+Episode 150/300, Avg Reward (last 10): 34653.80
+Episode 160/300, Avg Reward (last 10): 34641.30
+Episode 170/300, Avg Reward (last 10): 34678.40
+Episode 180/300, Avg Reward (last 10): 34734.00
+Episode 190/300, Avg Reward (last 10): 34596.40
+Episode 200/300, Avg Reward (last 10): 34578.90
+Episode 210/300, Avg Reward (last 10): 34641.90
+Episode 220/300, Avg Reward (last 10): 34648.70
+Episode 230/300, Avg Reward (last 10): 34671.30
+Episode 240/300, Avg Reward (last 10): 34662.80
+Episode 250/300, Avg Reward (last 10): 34619.40
+Episode 260/300, Avg Reward (last 10): 34675.70
+Episode 270/300, Avg Reward (last 10): 34556.60
+Episode 280/300, Avg Reward (last 10): 34598.30
+Episode 290/300, Avg Reward (last 10): 34593.80
+Episode 300/300, Avg Reward (last 10): 34588.80
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 18088.50, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 18093.60, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 18152.50, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 18240.90, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 18231.90, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 18354.10, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 18327.30, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 18282.50, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 18202.70, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 18279.20, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 18306.50, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 18301.60, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 18333.20, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 18307.60, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 18285.60, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 18321.90, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 18458.40, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 18410.40, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 18364.60, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 18359.70, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 18249.50, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 18440.90, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 18346.10, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 18512.00, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 18526.50, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 18366.20, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 18544.70, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 18461.70, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 18327.10, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 18466.00, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 34588.80 (std=137.54)
+  CMA-PPO后10轮-前10轮: 9745.10
+  DDQN最终奖励均值: 18466.00 (std=168.6825)
+  DDQN最后5轮reward: [18352.0, 18503.0, 18547.0, 18570.0, 18305.0]
+
+智能体已保存: models/cmappo_heavy_poisson.pt
+  [checkpoint] Fig.11/12 done, saving...
+Saved simulation results to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl
+
+Plotting Fig. 5: arrival flow distributions
+
+Plotting Fig. 6: 5G side, beta
+
+Plotting Fig. 7: 5G side, poisson
+
+Plotting Fig. 8: 5G-TSN E2E comparison
+
+Plotting Fig. 9: TSN success count
+
+Plotting Fig. 10: TSN latency and utilization (psfp_metered)
+
+Plotting Fig. 11: CMA-PPO convergence, light
+
+Plotting Fig. 12: CMA-PPO convergence, heavy
+Wrote plot metadata to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures\plot_metadata.json
+========================================================================
+All requested figures saved to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures
+========================================================================

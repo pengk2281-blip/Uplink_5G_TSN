@@ -1,0 +1,261 @@
+﻿
+============================================================
+Training CMA-PPO: beta/light, profile=paper_public
+  episodes=300, subframes=1000
+  early_stop_patience=3, eval_window=50
+  gb_polling=4.0, ctu_allocation=shared, eta=4.0
+  action_projection_mode=paper_dynamic_repetition (3D action space)
+============================================================
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 3, eval_window: 50
+  skip_ddqn: True
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 7673.20
+Episode 20/300, Avg Reward (last 10): 7687.40
+Episode 30/300, Avg Reward (last 10): 7637.80
+Episode 40/300, Avg Reward (last 10): 7729.50
+Episode 50/300, Avg Reward (last 10): 7781.60
+  [EarlyStop] New best avg reward: 7701.9000
+Episode 60/300, Avg Reward (last 10): 7785.10
+Episode 70/300, Avg Reward (last 10): 7804.20
+Episode 80/300, Avg Reward (last 10): 7825.70
+Episode 90/300, Avg Reward (last 10): 7856.10
+Episode 100/300, Avg Reward (last 10): 7840.30
+  [EarlyStop] New best avg reward: 7822.2800
+Episode 110/300, Avg Reward (last 10): 7816.70
+Episode 120/300, Avg Reward (last 10): 7880.60
+Episode 130/300, Avg Reward (last 10): 7853.50
+Episode 140/300, Avg Reward (last 10): 7877.10
+Episode 150/300, Avg Reward (last 10): 7873.30
+  [EarlyStop] New best avg reward: 7860.2400
+Episode 160/300, Avg Reward (last 10): 7892.30
+Episode 170/300, Avg Reward (last 10): 7920.10
+Episode 180/300, Avg Reward (last 10): 7933.80
+Episode 190/300, Avg Reward (last 10): 7923.40
+Episode 200/300, Avg Reward (last 10): 7938.70
+  [EarlyStop] New best avg reward: 7921.6600
+Episode 210/300, Avg Reward (last 10): 7943.60
+Episode 220/300, Avg Reward (last 10): 7955.60
+Episode 230/300, Avg Reward (last 10): 7967.00
+Episode 240/300, Avg Reward (last 10): 8008.40
+Episode 250/300, Avg Reward (last 10): 7953.70
+  [EarlyStop] New best avg reward: 7965.6600
+Episode 260/300, Avg Reward (last 10): 7953.00
+Episode 270/300, Avg Reward (last 10): 7979.90
+Episode 280/300, Avg Reward (last 10): 7993.50
+Episode 290/300, Avg Reward (last 10): 7968.30
+Episode 300/300, Avg Reward (last 10): 8006.90
+  [EarlyStop] New best avg reward: 7980.3200
+
+跳过CMA-DDQN训练 (skip_ddqn=True)
+
+训练统计:
+  CMA-PPO最终奖励均值: 8006.90 (std=50.39)
+  CMA-PPO后10轮-前10轮: 333.70
+
+智能体已保存: models/cmappo_light_beta.pt
+
+Model saved: models/cmappo_light_beta.pt
+
+============================================================
+Training CMA-PPO: beta/heavy, profile=paper_public
+  episodes=300, subframes=1000
+  early_stop_patience=3, eval_window=50
+  gb_polling=4.0, ctu_allocation=shared, eta=4.0
+  action_projection_mode=paper_dynamic_repetition (3D action space)
+============================================================
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 3, eval_window: 50
+  skip_ddqn: True
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 17403.20
+Episode 20/300, Avg Reward (last 10): 17681.50
+Episode 30/300, Avg Reward (last 10): 18332.70
+Episode 40/300, Avg Reward (last 10): 19492.50
+Episode 50/300, Avg Reward (last 10): 18999.20
+  [EarlyStop] New best avg reward: 18381.8200
+Episode 60/300, Avg Reward (last 10): 19260.10
+Episode 70/300, Avg Reward (last 10): 19410.50
+Episode 80/300, Avg Reward (last 10): 20139.90
+Episode 90/300, Avg Reward (last 10): 20473.10
+Episode 100/300, Avg Reward (last 10): 20938.90
+  [EarlyStop] New best avg reward: 20044.5000
+Episode 110/300, Avg Reward (last 10): 21446.00
+Episode 120/300, Avg Reward (last 10): 21649.90
+Episode 130/300, Avg Reward (last 10): 21685.60
+Episode 140/300, Avg Reward (last 10): 21691.20
+Episode 150/300, Avg Reward (last 10): 21654.50
+  [EarlyStop] New best avg reward: 21625.4400
+Episode 160/300, Avg Reward (last 10): 21740.30
+Episode 170/300, Avg Reward (last 10): 21773.10
+Episode 180/300, Avg Reward (last 10): 21796.30
+Episode 190/300, Avg Reward (last 10): 21714.90
+Episode 200/300, Avg Reward (last 10): 21751.80
+  [EarlyStop] New best avg reward: 21755.2800
+Episode 210/300, Avg Reward (last 10): 21702.00
+Episode 220/300, Avg Reward (last 10): 21642.10
+Episode 230/300, Avg Reward (last 10): 21642.20
+Episode 240/300, Avg Reward (last 10): 21666.30
+Episode 250/300, Avg Reward (last 10): 21656.70
+  [EarlyStop] No improvement (1/3), best=21755.2800, current=21661.8600
+Episode 260/300, Avg Reward (last 10): 21677.90
+Episode 270/300, Avg Reward (last 10): 21608.20
+Episode 280/300, Avg Reward (last 10): 21708.40
+Episode 290/300, Avg Reward (last 10): 21727.50
+Episode 300/300, Avg Reward (last 10): 21700.10
+  [EarlyStop] No improvement (2/3), best=21755.2800, current=21684.4200
+
+跳过CMA-DDQN训练 (skip_ddqn=True)
+
+训练统计:
+  CMA-PPO最终奖励均值: 21700.10 (std=92.82)
+  CMA-PPO后10轮-前10轮: 4296.90
+
+智能体已保存: models/cmappo_heavy_beta.pt
+
+Model saved: models/cmappo_heavy_beta.pt
+
+============================================================
+Training CMA-PPO: poisson/light, profile=paper_public
+  episodes=300, subframes=1000
+  early_stop_patience=3, eval_window=50
+  gb_polling=4.0, ctu_allocation=shared, eta=4.0
+  action_projection_mode=paper_dynamic_repetition (3D action space)
+============================================================
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 3, eval_window: 50
+  skip_ddqn: True
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 8375.20
+Episode 20/300, Avg Reward (last 10): 8671.10
+Episode 30/300, Avg Reward (last 10): 8746.20
+Episode 40/300, Avg Reward (last 10): 8797.00
+Episode 50/300, Avg Reward (last 10): 8792.60
+  [EarlyStop] New best avg reward: 8676.4200
+Episode 60/300, Avg Reward (last 10): 8855.10
+Episode 70/300, Avg Reward (last 10): 8819.40
+Episode 80/300, Avg Reward (last 10): 8848.80
+Episode 90/300, Avg Reward (last 10): 8900.80
+Episode 100/300, Avg Reward (last 10): 8839.90
+  [EarlyStop] New best avg reward: 8852.8000
+Episode 110/300, Avg Reward (last 10): 8858.40
+Episode 120/300, Avg Reward (last 10): 8866.30
+Episode 130/300, Avg Reward (last 10): 8871.60
+Episode 140/300, Avg Reward (last 10): 8896.30
+Episode 150/300, Avg Reward (last 10): 8931.20
+  [EarlyStop] New best avg reward: 8884.7600
+Episode 160/300, Avg Reward (last 10): 8862.40
+Episode 170/300, Avg Reward (last 10): 8898.10
+Episode 180/300, Avg Reward (last 10): 8923.30
+Episode 190/300, Avg Reward (last 10): 8913.30
+Episode 200/300, Avg Reward (last 10): 8965.70
+  [EarlyStop] New best avg reward: 8912.5600
+Episode 210/300, Avg Reward (last 10): 8916.40
+Episode 220/300, Avg Reward (last 10): 8957.10
+Episode 230/300, Avg Reward (last 10): 8940.40
+Episode 240/300, Avg Reward (last 10): 9000.50
+Episode 250/300, Avg Reward (last 10): 8947.10
+  [EarlyStop] New best avg reward: 8952.3000
+Episode 260/300, Avg Reward (last 10): 9002.90
+Episode 270/300, Avg Reward (last 10): 8968.10
+Episode 280/300, Avg Reward (last 10): 8995.80
+Episode 290/300, Avg Reward (last 10): 8990.10
+Episode 300/300, Avg Reward (last 10): 9039.90
+  [EarlyStop] New best avg reward: 8999.3600
+
+跳过CMA-DDQN训练 (skip_ddqn=True)
+
+训练统计:
+  CMA-PPO最终奖励均值: 9039.90 (std=89.23)
+  CMA-PPO后10轮-前10轮: 664.70
+
+智能体已保存: models/cmappo_light_poisson.pt
+
+Model saved: models/cmappo_light_poisson.pt
+
+============================================================
+Training CMA-PPO: poisson/heavy, profile=paper_public
+  episodes=300, subframes=1000
+  early_stop_patience=3, eval_window=50
+  gb_polling=4.0, ctu_allocation=shared, eta=4.0
+  action_projection_mode=paper_dynamic_repetition (3D action space)
+============================================================
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 3, eval_window: 50
+  skip_ddqn: True
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 24918.30
+Episode 20/300, Avg Reward (last 10): 26008.80
+Episode 30/300, Avg Reward (last 10): 28309.90
+Episode 40/300, Avg Reward (last 10): 28946.40
+Episode 50/300, Avg Reward (last 10): 29240.50
+  [EarlyStop] New best avg reward: 27484.7800
+Episode 60/300, Avg Reward (last 10): 29915.20
+Episode 70/300, Avg Reward (last 10): 30673.00
+Episode 80/300, Avg Reward (last 10): 30482.10
+Episode 90/300, Avg Reward (last 10): 30601.20
+Episode 100/300, Avg Reward (last 10): 30709.00
+  [EarlyStop] New best avg reward: 30476.1000
+Episode 110/300, Avg Reward (last 10): 30681.50
+Episode 120/300, Avg Reward (last 10): 30647.50
+Episode 130/300, Avg Reward (last 10): 30726.30
+Episode 140/300, Avg Reward (last 10): 30723.70
+Episode 150/300, Avg Reward (last 10): 30693.40
+  [EarlyStop] New best avg reward: 30694.4800
+Episode 160/300, Avg Reward (last 10): 30734.80
+Episode 170/300, Avg Reward (last 10): 30735.40
+Episode 180/300, Avg Reward (last 10): 30644.40
+Episode 190/300, Avg Reward (last 10): 30673.60
+Episode 200/300, Avg Reward (last 10): 30733.40
+  [EarlyStop] New best avg reward: 30704.3200
+Episode 210/300, Avg Reward (last 10): 30685.10
+Episode 220/300, Avg Reward (last 10): 30717.40
+Episode 230/300, Avg Reward (last 10): 30686.60
+Episode 240/300, Avg Reward (last 10): 30729.80
+Episode 250/300, Avg Reward (last 10): 30613.80
+  [EarlyStop] No improvement (1/3), best=30704.3200, current=30686.5400
+Episode 260/300, Avg Reward (last 10): 30647.60
+Episode 270/300, Avg Reward (last 10): 30651.00
+Episode 280/300, Avg Reward (last 10): 30660.20
+Episode 290/300, Avg Reward (last 10): 30671.00
+Episode 300/300, Avg Reward (last 10): 30683.40
+  [EarlyStop] No improvement (2/3), best=30704.3200, current=30662.6400
+
+跳过CMA-DDQN训练 (skip_ddqn=True)
+
+训练统计:
+  CMA-PPO最终奖励均值: 30683.40 (std=151.02)
+  CMA-PPO后10轮-前10轮: 5765.10
+
+智能体已保存: models/cmappo_heavy_poisson.pt
+
+Model saved: models/cmappo_heavy_poisson.pt
+
+============================================================
+All models trained. Run evaluation:
+  python generate_paper_figures_v2.py --mode all --figures 5-12
+============================================================

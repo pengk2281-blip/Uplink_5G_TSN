@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "generated_at": "2026-06-16T11:49:04",
+    "script": "compare_fig67_profiles.py",
+    "purpose": "side_by_side_fig67_profile_comparison"
+  },
+  "config": {
+    "profiles": [
+      "paper_public",
+      "eta1_gb1.4"
+    ],
+    "num_subframes": 120,
+    "eval_runs": 2,
+    "seed": 42,
+    "paired_framework_randomness": false,
+    "seed_policy": "Profiles use the same base seed; compare_targets applies per-case seed offsets internally."
+  },
+  "interpretation": {
+    "paper_public": "Clean default track using paper-public assumptions. This remains the default for figure generation.",
+    "diagnostic": "Non-default track for plausible under-specified assumptions. Better numerical alignment here is evidence about the public reproduction ceiling, not a claimed paper parameter set."
+  },
+  "ranking": [
+    {
+      "profile": "paper_public",
+      "track": "paper_public",
+      "normalized_l1": 1.4188729665192399
+    },
+    {
+      "profile": "eta1_gb1.4",
+      "track": "diagnostic",
+      "normalized_l1": 1.9237998042528879
+    }
+  ],
+  "profiles": {
+    "paper_public": {
+      "track": "paper_public",
+      "paper_public_default": true,
+      "unpublished_assumptions": [],
+      "metadata": {
+        "profile": "paper_public",
+        "paper_public_default": true,
+        "path_loss_exponent": 4.0,
+        "gb_polling_ctus_per_reserved_slot": 1,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+        "unpublished_assumptions": [],
+        "evidence": "Conservative default; keeps all non-paper choices at documented project defaults."
+      },
+      "run_config": {
+        "seed": 42,
+        "num_subframes": 120,
+        "eval_runs": 2,
+        "paired_framework_randomness": false,
+        "peak_window_mode": "default",
+        "peak_window_half_width": 5
+      },
+      "score": {
+        "absolute_l1": 68.10358902165252,
+        "normalized_l1": 1.4188729665192399
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 30.74699866607381,
+          "target": 40.13,
+          "abs_error": 9.383001333926192,
+          "normalized_abs_error": 0.23381513416212787,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 89.2822658513035,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 1.2222658513035043,
+          "secondary_scg_normalized_abs_error": 0.01387992109134118,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.4476987447698744,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 48.33333333333334,
+          "target": 100.0,
+          "abs_error": 51.66666666666666,
+          "normalized_abs_error": 0.5166666666666666,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 593.5064935064935,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 6.493506493506516,
+          "secondary_scg_normalized_abs_error": 0.01082251082251086,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 4.675324675324675,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 12.320633349826817,
+          "target": 8.68,
+          "abs_error": 3.6406333498268175,
+          "normalized_abs_error": 0.4194278052795873,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 9.344894026974952,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 3.6251059730250486,
+          "secondary_scg_normalized_abs_error": 0.2794993040111834,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 0.9735067437379576,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 17.123287671232866,
+          "target": 13.71,
+          "abs_error": 3.4132876712328653,
+          "normalized_abs_error": 0.24896336041085815,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 19.16376306620209,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 0.8737630662020912,
+          "secondary_scg_normalized_abs_error": 0.04777272095145387,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.0174216027874563,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    },
+    "eta1_gb1.4": {
+      "track": "diagnostic",
+      "paper_public_default": false,
+      "unpublished_assumptions": [
+        "eta",
+        "effective GB polling CTUs after control overhead"
+      ],
+      "metadata": {
+        "profile": "eta1_gb1.4",
+        "paper_public_default": false,
+        "path_loss_exponent": 1.0,
+        "gb_polling_ctus_per_reserved_slot": 1.4,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+        "unpublished_assumptions": [
+          "eta",
+          "effective GB polling CTUs after control overhead"
+        ],
+        "scope": "Diagnostic: η=1.0 with fractional GB capacity to test Poisson-heavy alignment",
+        "evidence": "Interpolated from sensitivity scan: η=1.0, GB=1→28.6%, GB=2→56.5%; GB=1.4 should give ~40% for Poisson heavy."
+      },
+      "run_config": {
+        "seed": 42,
+        "num_subframes": 120,
+        "eval_runs": 2,
+        "paired_framework_randomness": false,
+        "peak_window_mode": "actual_peak",
+        "peak_window_half_width": 6
+      },
+      "score": {
+        "absolute_l1": 89.70686329735265,
+        "normalized_l1": 1.9237998042528879
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 29.819144243493607,
+          "target": 40.13,
+          "abs_error": 10.310855756506395,
+          "normalized_abs_error": 0.25693635077264876,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 98.582995951417,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 10.522995951417002,
+          "secondary_scg_normalized_abs_error": 0.11949802352279129,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.5296896086369771,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 31.168831168831158,
+          "target": 100.0,
+          "abs_error": 68.83116883116884,
+          "normalized_abs_error": 0.6883116883116884,
+          "peak_window": [
+            39,
+            52
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 818.1818181818181,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 218.18181818181813,
+          "secondary_scg_normalized_abs_error": 0.36363636363636354,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 7.000000000000001,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 13.600000000000001,
+          "target": 8.68,
+          "abs_error": 4.920000000000002,
+          "normalized_abs_error": 0.5668202764976961,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 8.760172331258975,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 4.209827668741026,
+          "secondary_scg_normalized_abs_error": 0.3245819328250598,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 0.9573958831977021,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 19.35483870967742,
+          "target": 13.71,
+          "abs_error": 5.644838709677419,
+          "normalized_abs_error": 0.41173148867085474,
+          "peak_window": [
+            35,
+            48
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 5.440414507772013,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 12.849585492227986,
+          "secondary_scg_normalized_abs_error": 0.7025470471420441,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 0.8834196891191709,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    }
+  }
+}

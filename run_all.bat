@@ -4,6 +4,15 @@ setlocal enabledelayedexpansion
 REM ============================================================================
 REM  Uplink_5G_TSN - Full Paper Figure Generation (Fig.5-12)
 REM
+REM  Usage:
+REM    run_all.bat               calibration track (default, R59 adaptive)
+REM    run_all.bat calibration   same as above
+REM    run_all.bat fidelity      paper-literal unified track (GAP-7 fix):
+REM                              trains _fidelity models if missing, writes
+REM                              results\paper_figures_results_fidelity.pkl
+REM                              and figures_fidelity\ (never overwrites the
+REM                              calibration-track products)
+REM
 REM  Full configuration matching paper reproduction requirements:
 REM    - 1000 subframes, 10 eval runs, 10 TSN trials
 REM    - 12 injection counts (5000-60000, step 5000)
@@ -11,10 +20,32 @@ REM    - 300 training episodes for Fig.11/12 (project_memory hard constraint)
 REM    - paper_public assumption profile
 REM ============================================================================
 
+set TRACK=%~1
+if "%TRACK%"=="" set TRACK=calibration
+if /I not "%TRACK%"=="calibration" if /I not "%TRACK%"=="fidelity" (
+    echo ERROR: unknown track "%TRACK%". Use: run_all.bat [calibration^|fidelity]
+    exit /b 2
+)
+
+if /I "%TRACK%"=="fidelity" (
+    set MODELSUFFIX=_fidelity
+    set RESULTNAME=paper_figures_results_fidelity.pkl
+    set OUTDIR=figures_fidelity
+    set TRAINFLAG=--fidelity-rl
+) else (
+    set MODELSUFFIX=
+    set RESULTNAME=paper_figures_results.pkl
+    set OUTDIR=figures
+    set TRAINFLAG=
+)
+
 echo ========================================================================
 echo  Uplink_5G_TSN: Full Paper Figure Generation
 echo  Figures: 5, 6, 7, 8, 9, 10, 11, 12
 echo  Mode: all (simulate + save + plot)
+echo  Config track: %TRACK%
+echo  Results file: results\%RESULTNAME%
+echo  Output dir:   %OUTDIR%
 echo ========================================================================
 echo.
 
@@ -33,27 +64,27 @@ if errorlevel 1 (
 )
 
 REM Create output directories
-if not exist figures mkdir figures
+if not exist "%OUTDIR%" mkdir "%OUTDIR%"
 if not exist results mkdir results
 if not exist models mkdir models
 
-REM Check if trained CMA-PPO models exist
-REM Fig.6/7/8 use track="agent" by default, which requires pre-trained models.
-REM If models are missing, train them first with train_cmappo_aligned.py.
+REM Check if trained CMA-PPO models exist for THIS track.
+REM Fig.6/7/8 use track="agent" by default, which requires pre-trained models:
+REM   calibration -> models\cmappo_*.pt            (train_cmappo_aligned.py)
+REM   fidelity    -> models\cmappo_*_fidelity.pt   (add --fidelity-rl)
 set MODELS_MISSING=0
 for %%m in (light_beta light_poisson heavy_beta heavy_poisson) do (
-    if not exist "models\cmappo_%%m.pt" (
-        echo   Missing: models\cmappo_%%m.pt
+    if not exist "models\cmappo_%%m!MODELSUFFIX!.pt" (
+        echo   Missing: models\cmappo_%%m!MODELSUFFIX!.pt
         set MODELS_MISSING=1
     )
 )
 if !MODELS_MISSING! equ 1 (
     echo.
     echo ========================================================================
-    echo  Trained CMA-PPO models missing. Training first...
-    echo  Required for Fig.6/7/8 agent track ^(default^).
+    echo  Trained CMA-PPO models missing for track '%TRACK%'. Training first...
     echo ========================================================================
-    python -u train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42
+    python -u train_cmappo_aligned.py !TRAINFLAG! --episodes 300 --subframes 1000 --profile paper_public --seed 42
     if errorlevel 1 (
         echo.
         echo ========================================================================
@@ -62,7 +93,7 @@ if !MODELS_MISSING! equ 1 (
         exit /b 1
     )
 ) else (
-    echo All trained CMA-PPO models found.
+    echo All trained CMA-PPO models found for track '%TRACK%'.
 )
 echo.
 
@@ -77,9 +108,10 @@ REM   --num-subframes 1000   : paper-specified simulation length
 REM   --eval-runs 10         : Monte Carlo runs for Fig.6/7
 REM   --tsn-trials 10        : TSN trials per injection count
 REM   --injection-counts     : 12 values from 5000 to 60000
-REM   --train-episodes 300   : CMA-PPO/DDQN training for Fig.11/12 (project_memory hard constraint)
+REM   --train-episodes 300   : CMA-PPO/DDQN training for Fig.11/12
 REM   --train-eval-runs 10   : evaluation runs during training
 REM   --fig67-assumption-profile paper_public : conservative defaults
+REM   --config-track         : GAP-1 flag, explicit track selection
 REM   --seed 42              : reproducibility
 
 python -u generate_paper_figures_v2.py ^
@@ -93,6 +125,9 @@ python -u generate_paper_figures_v2.py ^
     --gateway-aos-model stratified_frame ^
     --fig910-assumption-profile fig910_public ^
     --fig67-assumption-profile paper_public ^
+    --config-track %TRACK% ^
+    --results-file %RESULTNAME% ^
+    --output-dir %OUTDIR% ^
     --train-episodes 300 ^
     --train-eval-runs 10 ^
     --seed 42
@@ -107,16 +142,16 @@ if errorlevel 1 (
 
 echo.
 echo ========================================================================
-echo  All figures generated successfully.
-echo  PNG files: figures\fig5_flow_distributions.png ... fig12_convergence_heavy.png
-echo  Raw data:  results\paper_figures_results.pkl
+echo  All figures generated successfully (track: %TRACK%).
+echo  PNG files: %OUTDIR%\fig5_flow_distributions.png ... fig12_convergence_heavy.png
+echo  Raw data:  results\%RESULTNAME%
 echo ========================================================================
 echo.
 
-REM Run verification
+REM Run verification (track-aware since GAP-4)
 echo Running result verification...
 echo.
-python verify_results.py
+python verify_results.py --results-file results\%RESULTNAME% --figures-dir %OUTDIR%
 
 echo.
 echo End time: %date% %time%

@@ -1,0 +1,179 @@
+"""Desktop full reproduction orchestrator (R66, 2026-08-04).
+
+独立长时任务编排器: 按影响排序串联四个阶段, 每阶段独立日志 + 断点续跑。
+沙箱无法承载多小时任务, 本程序设计为在桌面双击 run_full_repro_r66.bat
+(或经计划任务) 独立运行。
+
+阶段:
+  stage0_env        环境快照 (python/torch 版本)
+  stage1_calibration 校准轨全流水线 Fig.5-12 (1000sf x 10runs, ~12h)
+                     与 run_all.bat 同命令, 显式 --config-track calibration
+  stage2_fidelity_rl 忠实轨 RL 训练 4 模型 (--fidelity-rl, per-step 字面更新,
+                     显著慢于批量训练; episodes 可用环境变量 FIDELITY_EPISODES
+                     覆盖, 默认 100 + early-stop)
+  stage3_control     双轨全量对照 tools/fidelity_track_control.py
+                     (1000sf x 3runs; 若 4 个 _fidelity 模型齐全用 agent 轨,
+                      否则退回 static)
+  stage4_verify      verify_results.py 验证新结果包
+
+状态: logs/full_repro_r66/state.json 记录已完成阶段, 重跑自动跳过。
+日志: logs/full_repro_r66/stage<N>_<name>.log + orchestrator.log
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LOG_DIR = ROOT / "logs" / "full_repro_r66"
+STATE_FILE = LOG_DIR / "state.json"
+
+FIDELITY_EPISODES = int(os.environ.get("FIDELITY_EPISODES", "100"))
+
+FIDELITY_MODELS = [
+    ROOT / "models" / f"cmappo_{sc}_{dist}_fidelity.pt"
+    for sc in ("light", "heavy") for dist in ("beta", "poisson")
+]
+
+
+def log(msg: str) -> None:
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    line = f"[{stamp}] {msg}"
+    print(line, flush=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    with (LOG_DIR / "orchestrator.log").open("a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    return {"completed": []}
+
+
+def save_state(state: dict) -> None:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+def run_stage(name: str, cmd: list[str], state: dict, dry_run: bool) -> bool:
+    """Run one stage; returns True if completed (now or previously)."""
+    if name in state["completed"]:
+        log(f"[{name}] 已完成, 跳过 (断点续跑)")
+        return True
+    log(f"[{name}] 启动: {' '.join(str(c) for c in cmd)}")
+    if dry_run:
+        log(f"[{name}] dry-run, 不执行")
+        return True
+    stage_log = LOG_DIR / f"{name}.log"
+    t0 = datetime.now()
+    with stage_log.open("w", encoding="utf-8") as lf:
+        lf.write(f"# {name}\n# cmd: {' '.join(str(c) for c in cmd)}\n")
+        lf.write(f"# start: {t0.isoformat(timespec='seconds')}\n")
+        lf.flush()
+        proc = subprocess.run(
+            [str(c) for c in cmd], cwd=str(ROOT),
+            stdout=lf, stderr=subprocess.STDOUT,
+        )
+    dt = datetime.now() - t0
+    if proc.returncode == 0:
+        state["completed"].append(name)
+        save_state(state)
+        log(f"[{name}] 成功, 耗时 {dt}")
+        return True
+    log(f"[{name}] 失败 (exit={proc.returncode}), 耗时 {dt}; 详见 {stage_log}")
+    return False
+
+
+def stage0_cmd() -> list[str]:
+    return [sys.executable, "-c",
+            "import sys; print(sys.version); "
+            "import numpy, torch; print('numpy', numpy.__version__); "
+            "print('torch', torch.__version__); "
+            "print('cuda', torch.cuda.is_available())"]
+
+
+def stage1_cmd() -> list[str]:
+    # 与 run_all.bat 完全一致的全量配置, 显式标注 calibration 轨 (GAP-1)
+    return [
+        sys.executable, "-u", "generate_paper_figures_v2.py",
+        "--mode", "all",
+        "--figures", "5-12",
+        "--num-subframes", "1000",
+        "--eval-runs", "10",
+        "--tsn-trials", "10",
+        "--injection-counts",
+        "5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000",
+        "--utilization-mode", "psfp_metered",
+        "--gateway-aos-model", "stratified_frame",
+        "--fig910-assumption-profile", "fig910_public",
+        "--fig67-assumption-profile", "paper_public",
+        "--config-track", "calibration",
+        "--train-episodes", "300",
+        "--train-eval-runs", "10",
+        "--seed", "42",
+    ]
+
+
+def stage2_cmd() -> list[str]:
+    return [
+        sys.executable, "-u", "train_cmappo_aligned.py",
+        "--fidelity-rl",
+        "--episodes", str(FIDELITY_EPISODES),
+        "--subframes", "1000",
+        "--profile", "paper_public",
+        "--seed", "42",
+    ]
+
+
+def stage3_cmd() -> list[str]:
+    track = "agent" if all(p.exists() for p in FIDELITY_MODELS) else "static"
+    log(f"[stage3_control] _fidelity 模型齐全={track == 'agent'}, 使用 track={track}")
+    return [
+        sys.executable, "-u", "tools/fidelity_track_control.py",
+        "--subframes", "1000",
+        "--runs", "3",
+        "--track", track,
+        "--out", str(LOG_DIR / "fidelity_track_control_full.json"),
+    ]
+
+
+def stage4_cmd() -> list[str]:
+    return [sys.executable, "-u", "verify_results.py"]
+
+
+def main() -> int:
+    dry_run = "--dry-run" in sys.argv
+    log("=" * 68)
+    log("Uplink_5G_TSN 桌面全量复现编排器 (R66) " + ("[DRY-RUN]" if dry_run else ""))
+    log(f"  项目根: {ROOT}")
+    log(f"  日志目录: {LOG_DIR}")
+    log(f"  FIDELITY_EPISODES={FIDELITY_EPISODES}")
+    state = load_state()
+
+    stages = [
+        ("stage0_env", stage0_cmd),
+        ("stage1_calibration", stage1_cmd),
+        ("stage2_fidelity_rl", stage2_cmd),
+        ("stage3_control", stage3_cmd),
+        ("stage4_verify", stage4_cmd),
+    ]
+    for name, cmd_fn in stages:
+        try:
+            ok = run_stage(name, cmd_fn(), state, dry_run)
+        except Exception as e:  # noqa: BLE001
+            log(f"[{name}] 异常: {e!r}")
+            return 1
+        if not ok:
+            log(f"中止于 {name}。修复后重跑本脚本即可从断点续跑。")
+            return 1
+    log("全部阶段完成。")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

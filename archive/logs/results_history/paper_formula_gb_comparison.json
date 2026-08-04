@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "generated_at": "2026-06-16T12:50:24",
+    "script": "test_paper_formula_gb.py",
+    "purpose": "test_paper_gb_capacity_formula"
+  },
+  "config": {
+    "num_subframes": 120,
+    "eval_runs": 2,
+    "seed": 42
+  },
+  "ranking": [
+    {
+      "profile": "paper_public",
+      "normalized_l1": 1.4188729665192399
+    },
+    {
+      "profile": "paper_formula_gb",
+      "normalized_l1": 3.3007147854246637
+    }
+  ],
+  "profiles": {
+    "paper_public": {
+      "metadata": {
+        "profile": "paper_public",
+        "paper_public_default": true,
+        "path_loss_exponent": 4.0,
+        "gb_polling_ctus_per_reserved_slot": 1,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+        "unpublished_assumptions": [],
+        "evidence": "Conservative default; keeps all non-paper choices at documented project defaults."
+      },
+      "score": {
+        "absolute_l1": 68.10358902165252,
+        "normalized_l1": 1.4188729665192399
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 30.74699866607381,
+          "target": 40.13,
+          "abs_error": 9.383001333926192,
+          "normalized_abs_error": 0.23381513416212787,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 89.2822658513035,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 1.2222658513035043,
+          "secondary_scg_normalized_abs_error": 0.01387992109134118,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.4476987447698744,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 48.33333333333334,
+          "target": 100.0,
+          "abs_error": 51.66666666666666,
+          "normalized_abs_error": 0.5166666666666666,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 593.5064935064935,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 6.493506493506516,
+          "secondary_scg_normalized_abs_error": 0.01082251082251086,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 4.675324675324675,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 12.320633349826817,
+          "target": 8.68,
+          "abs_error": 3.6406333498268175,
+          "normalized_abs_error": 0.4194278052795873,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 9.344894026974952,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 3.6251059730250486,
+          "secondary_scg_normalized_abs_error": 0.2794993040111834,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 0.9735067437379576,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 17.123287671232866,
+          "target": 13.71,
+          "abs_error": 3.4132876712328653,
+          "normalized_abs_error": 0.24896336041085815,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 19.16376306620209,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 0.8737630662020912,
+          "secondary_scg_normalized_abs_error": 0.04777272095145387,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.0174216027874563,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    },
+    "paper_formula_gb": {
+      "metadata": {
+        "profile": "paper_formula_gb",
+        "paper_public_default": false,
+        "path_loss_exponent": 4.0,
+        "gb_polling_ctus_per_reserved_slot": 100,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+        "unpublished_assumptions": [
+          "GB capacity uses paper formula: N_GB_i × ⌊N_CTU_i / N_MCG_slots_i⌋"
+        ],
+        "scope": "Diagnostic: test paper's GB capacity formula without conservative limiting",
+        "evidence": "Paper Eq.(16a) implies GB capacity = reserved_slots × ctu_density. Current implementation limits this with effective_polling_ctus=1. This profile removes that limit to test the paper's formula."
+      },
+      "score": {
+        "absolute_l1": 161.8950488204843,
+        "normalized_l1": 3.3007147854246637
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 92.18543046357615,
+          "target": 40.13,
+          "abs_error": 52.05543046357615,
+          "normalized_abs_error": 1.2971699592219323,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 180.5671930389945,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 92.5071930389945,
+          "secondary_scg_normalized_abs_error": 1.0505018514534918,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.4598775378665805,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 197.27520435967298,
+          "target": 100.0,
+          "abs_error": 97.27520435967298,
+          "normalized_abs_error": 0.9727520435967298,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 1024.7422680412371,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 424.74226804123714,
+          "secondary_scg_normalized_abs_error": 0.7079037800687286,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 3.7835051546391765,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 11.385390428211586,
+          "target": 8.68,
+          "abs_error": 2.7053904282115866,
+          "normalized_abs_error": 0.311680924909169,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 13.326499231163504,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 0.3564992311635038,
+          "secondary_scg_normalized_abs_error": 0.027486448046530745,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.0174269605330601,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 23.56902356902358,
+          "target": 13.71,
+          "abs_error": 9.85902356902358,
+          "normalized_abs_error": 0.719111857696833,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 20.32786885245903,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 2.037868852459031,
+          "secondary_scg_normalized_abs_error": 0.11141983884412417,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 0.9737704918032788,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    }
+  }
+}

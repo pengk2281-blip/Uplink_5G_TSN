@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-14T18:36:56",
+    "script": "compare_fig67_agent.py",
+    "purpose": "static_vs_agent_fig67_comparison",
+    "success_metric": "deadline_satisfied"
+  },
+  "config": {
+    "profile": "paper_public",
+    "num_subframes": 1000,
+    "eval_runs": 5,
+    "seed": 42,
+    "models_dir": "models",
+    "success_metric": "deadline_satisfied"
+  },
+  "ranking": [
+    {
+      "track": "static",
+      "normalized_l1": 1.249455780642763
+    },
+    {
+      "track": "agent",
+      "normalized_l1": 1.5660339008824369
+    }
+  ],
+  "tracks": {
+    "static": {
+      "score": {
+        "absolute_l1": 26.74998480887805,
+        "normalized_l1": 1.249455780642763
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 55.5581032242567,
+          "target": 40.13,
+          "abs_error": 15.428103224256695,
+          "normalized_abs_error": 0.3844531080053998,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 182.210205213533,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 94.15020521353298,
+          "secondary_scg_normalized_abs_error": 1.0691597230698726,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.8141787497028763,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 78.30065359477123,
+          "target": 100.0,
+          "abs_error": 21.699346405228766,
+          "normalized_abs_error": 0.21699346405228767,
+          "peak_window": [
+            395,
+            406
+          ],
+          "qualitative": true,
+          "paper_wording": "more than about one and six times",
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 666.2921348314607,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 66.29213483146066,
+          "secondary_scg_normalized_abs_error": 0.11048689138576777,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 4.297752808988764,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 9.607198389029074,
+          "target": 8.68,
+          "abs_error": 0.9271983890290745,
+          "normalized_abs_error": 0.1068200909019671,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 33.420211610661205,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 20.450211610661206,
+          "secondary_scg_normalized_abs_error": 1.576731812695544,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.217257749232058,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 24.104683195592283,
+          "target": 13.71,
+          "abs_error": 10.394683195592282,
+          "normalized_abs_error": 0.7581825817353962,
+          "peak_window": [
+            395,
+            406
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 50.92127303182582,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 32.63127303182582,
+          "secondary_scg_normalized_abs_error": 1.7841045944136589,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.2160804020100504,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    },
+    "agent": {
+      "score": {
+        "absolute_l1": 44.56723877168437,
+        "normalized_l1": 1.5660339008824369
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 77.24915687077221,
+          "target": 40.13,
+          "abs_error": 37.11915687077221,
+          "normalized_abs_error": 0.9249727602983355,
+          "peak_window": null,
+          "model_path": "models\\cmappo_heavy_poisson.pt",
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 259.74401076183517,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 171.68401076183517,
+          "secondary_scg_normalized_abs_error": 1.9496253777178647,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 2.0295950463906314,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 136.35437881873727,
+          "target": 100.0,
+          "abs_error": 36.354378818737274,
+          "normalized_abs_error": 0.36354378818737276,
+          "peak_window": [
+            395,
+            406
+          ],
+          "model_path": "models\\cmappo_heavy_beta.pt",
+          "qualitative": true,
+          "paper_wording": "more than about one and six times",
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 1332.7160493827162,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 732.7160493827162,
+          "secondary_scg_normalized_abs_error": 1.2211934156378603,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 6.061728395061729,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 10.993860795384517,
+          "target": 8.68,
+          "abs_error": 2.3138607953845174,
+          "normalized_abs_error": 0.266573824353055,
+          "peak_window": null,
+          "model_path": "models\\cmappo_light_poisson.pt",
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 39.72067039106146,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 26.750670391061462,
+          "secondary_scg_normalized_abs_error": 2.0625034996963345,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.2588144009931719,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 18.844221105527645,
+          "target": 13.71,
+          "abs_error": 5.134221105527644,
+          "normalized_abs_error": 0.3744873162310462,
+          "peak_window": [
+            395,
+            406
+          ],
+          "model_path": "models\\cmappo_light_beta.pt",
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 78.15442561205276,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 59.86442561205276,
+          "secondary_scg_normalized_abs_error": 3.2730686501942463,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.499058380414313,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    }
+  }
+}

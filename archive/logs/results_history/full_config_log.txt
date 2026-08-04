@@ -1,0 +1,941 @@
+========================================================================
+Generating paper figures with faithful simulation logic
+mode=all, results_file=results\paper_figures_results.pkl
+figures=5,6,7,8,9,10,11,12
+subframes=1000, eval_runs=10, tsn_trials=10
+injection_counts=[5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000]
+utilization_mode=queue_occupied
+psfp_metering_alpha=0.1
+gateway_aos_model=stratified_frame
+fig67_assumption_profile=optimized_ceiling
+NOTE: Fig.6/7 profile uses unpublished sensitivity assumptions; see result metadata.
+========================================================================
+Loaded existing results from C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl (will merge)
+
+Simulating Fig. 5 data: arrival flow distributions
+  [checkpoint] Fig.5 done, saving...
+
+============================================================
+运行5G侧仿真 - light场景, 10000设备, beta分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+
+============================================================
+整体比较 (所有子帧求和)
+============================================================
+总成功流数:
+  GB增强(MCG+GB): 8367
+  MCG无GB: 7532
+  SCG(无GB): 7176
+  SCG+GB: 7903
+  GB vs MCG提升: 11.08%
+  GB vs SCG提升(GB对SCG的改善): 16.60%
+  MCG+GB vs SCG: 16.60%
+
+============================================================
+峰值处比较 (子帧395-406, 中心#400)
+============================================================
+峰值子帧平均到达流数: 20.0
+峰值子帧平均成功流数:
+  GB增强(MCG+GB): 16.4
+  MCG无GB: 14.7
+  SCG(无GB): 13.7
+  SCG+GB: 14.9
+  GB vs MCG提升: 11.91%
+  GB vs SCG提升(GB对SCG的改善): 19.31%
+
+============================================================
+诊断统计 (GB增强框架, 10次运行累积)
+============================================================
+  GF成功率: 79.0% (75296/95290)
+  CTU分布: singleton=76426 (17.1%), collision=9059 (2.0%), idle=361603 (80.9%)
+  GF失败原因: collision=18864 (94.3%), SINR=1130 (5.7%)
+  GB资格检查: attempted=10126 (占GF失败的50.6%)
+  GB传输成功率: 82.7% (8373/10126)
+
+============================================================
+逐次运行分析 (峰值子帧395-406)
+============================================================
+  运行1: MCG+GB=16.0, MCG=14.5, SCG=13.4, SCG+GB=15.6, GB vs MCG=10.69%, GB vs SCG=19.73%
+  运行2: MCG+GB=16.7, MCG=15.0, SCG=14.4, SCG+GB=15.7, GB vs MCG=11.52%, GB vs SCG=16.46%
+  运行3: MCG+GB=16.7, MCG=14.1, SCG=14.5, SCG+GB=15.8, GB vs MCG=18.71%, GB vs SCG=15.72%
+  运行4: MCG+GB=15.7, MCG=13.7, SCG=14.6, SCG+GB=14.5, GB vs MCG=14.57%, GB vs SCG=7.45%
+  运行5: MCG+GB=16.1, MCG=15.2, SCG=14.8, SCG+GB=15.0, GB vs MCG=5.99%, GB vs SCG=8.59%
+  运行6: MCG+GB=16.6, MCG=15.5, SCG=12.4, SCG+GB=13.5, GB vs MCG=7.65%, GB vs SCG=34.56%
+  运行7: MCG+GB=17.5, MCG=13.6, SCG=14.0, SCG+GB=16.1, GB vs MCG=28.00%, GB vs SCG=24.68%
+  运行8: MCG+GB=16.1, MCG=15.5, SCG=13.0, SCG+GB=13.5, GB vs MCG=4.12%, GB vs SCG=23.78%
+  运行9: MCG+GB=16.5, MCG=14.9, SCG=13.4, SCG+GB=16.1, GB vs MCG=10.37%, GB vs SCG=23.13%
+  运行10: MCG+GB=16.1, MCG=14.6, SCG=13.1, SCG+GB=13.5, GB vs MCG=9.94%, GB vs SCG=22.92%
+
+  峰值处GB vs MCG: 平均=12.15%, 最佳=28.00%, 最差=4.12%
+  峰值处GB vs MCG置信区间: std=6.94%, SE=2.19%, 95%CI≈[7.85%, 16.46%]
+  峰值处GB vs SCG: 平均=19.70%, 最佳=34.56%, 最差=7.45%
+  整体GB vs MCG: 平均=11.09%, 最佳=12.79%, 最差=9.35%
+  整体GB vs MCG置信区间: std=1.06%, SE=0.33%, 95%CI≈[10.43%, 11.74%]
+
+============================================================
+运行5G侧仿真 - heavy场景, 50000设备, beta分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+
+============================================================
+整体比较 (所有子帧求和)
+============================================================
+总成功流数:
+  GB增强(MCG+GB): 18103
+  MCG无GB: 13422
+  SCG(无GB): 7540
+  SCG+GB: 13957
+  GB vs MCG提升: 34.88%
+  GB vs SCG提升(GB对SCG的改善): 140.10%
+  MCG+GB vs SCG: 140.10%
+
+============================================================
+峰值处比较 (子帧395-406, 中心#400)
+============================================================
+峰值子帧平均到达流数: 103.0
+峰值子帧平均成功流数:
+  GB增强(MCG+GB): 22.5
+  MCG无GB: 14.8
+  SCG(无GB): 3.9
+  SCG+GB: 14.0
+  GB vs MCG提升: 51.50%
+  GB vs SCG提升(GB对SCG的改善): 478.69%
+
+============================================================
+诊断统计 (GB增强框架, 10次运行累积)
+============================================================
+  GF成功率: 27.1% (134283/494730)
+  CTU分布: singleton=162170 (29.8%), collision=131777 (24.2%), idle=250741 (46.0%)
+  GF失败原因: collision=332560 (92.3%), SINR=27887 (7.7%)
+  GB资格检查: attempted=210418 (占GF失败的58.4%)
+  GB传输成功率: 22.2% (46748/210418)
+
+============================================================
+逐次运行分析 (峰值子帧395-406)
+============================================================
+  运行1: MCG+GB=21.3, MCG=14.5, SCG=3.5, SCG+GB=14.6, GB vs MCG=46.25%, GB vs SCG=515.79%
+  运行2: MCG+GB=21.4, MCG=14.9, SCG=3.7, SCG+GB=15.7, GB vs MCG=43.29%, GB vs SCG=473.17%
+  运行3: MCG+GB=22.8, MCG=13.3, SCG=4.3, SCG+GB=12.5, GB vs MCG=71.92%, GB vs SCG=434.04%
+  运行4: MCG+GB=23.0, MCG=16.4, SCG=4.1, SCG+GB=13.6, GB vs MCG=40.56%, GB vs SCG=462.22%
+  运行5: MCG+GB=23.1, MCG=16.7, SCG=3.3, SCG+GB=15.6, GB vs MCG=38.04%, GB vs SCG=605.56%
+  运行6: MCG+GB=22.2, MCG=14.8, SCG=4.7, SCG+GB=14.2, GB vs MCG=49.69%, GB vs SCG=369.23%
+  运行7: MCG+GB=23.0, MCG=14.6, SCG=3.4, SCG+GB=12.5, GB vs MCG=57.14%, GB vs SCG=583.78%
+  运行8: MCG+GB=21.7, MCG=13.8, SCG=3.9, SCG+GB=15.1, GB vs MCG=57.24%, GB vs SCG=455.81%
+  运行9: MCG+GB=21.1, MCG=14.9, SCG=3.8, SCG+GB=12.5, GB vs MCG=41.46%, GB vs SCG=452.38%
+  运行10: MCG+GB=25.1, MCG=14.3, SCG=4.2, SCG+GB=13.1, GB vs MCG=75.80%, GB vs SCG=500.00%
+
+  峰值处GB vs MCG: 平均=52.14%, 最佳=75.80%, 最差=38.04%
+  峰值处GB vs MCG置信区间: std=13.20%, SE=4.17%, 95%CI≈[43.96%, 60.32%]
+  峰值处GB vs SCG: 平均=485.20%, 最佳=605.56%, 最差=369.23%
+  整体GB vs MCG: 平均=34.89%, 最佳=37.00%, 最差=32.37%
+  整体GB vs MCG置信区间: std=1.56%, SE=0.49%, 95%CI≈[33.92%, 35.86%]
+  [checkpoint] Fig.6 done, saving...
+
+============================================================
+运行5G侧仿真 - light场景, 10000设备, poisson分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+============================================================
+整体比较 (所有子帧求和)
+============================================================
+总成功流数:
+  GB增强(MCG+GB): 9168
+  MCG无GB: 8489
+  SCG(无GB): 8296
+  SCG+GB: 8801
+  GB vs MCG提升: 7.99%
+  GB vs SCG提升(GB对SCG的改善): 10.51%
+  MCG+GB vs SCG: 10.51%
+
+============================================================
+峰值处比较 (子帧725-736, 中心#730)
+============================================================
+峰值子帧平均到达流数: 10.2
+峰值子帧平均成功流数:
+  GB增强(MCG+GB): 9.4
+  MCG无GB: 8.7
+  SCG(无GB): 8.3
+  SCG+GB: 8.9
+  GB vs MCG提升: 7.90%
+  GB vs SCG提升(GB对SCG的改善): 14.07%
+
+============================================================
+诊断统计 (GB增强框架, 10次运行累积)
+============================================================
+  GF成功率: 84.8% (84838/100053)
+  CTU分布: singleton=85483 (14.6%), collision=7116 (1.2%), idle=493977 (84.2%)
+  GF失败原因: collision=14570 (95.8%), SINR=645 (4.2%)
+  GB资格检查: attempted=7804 (占GF失败的51.3%)
+  GB传输成功率: 87.6% (6839/7804)
+
+============================================================
+逐次运行分析 (峰值子帧725-736)
+============================================================
+  运行1: MCG+GB=9.9, MCG=8.6, SCG=8.4, SCG+GB=9.5, GB vs MCG=14.74%, GB vs SCG=18.48%
+  运行2: MCG+GB=9.1, MCG=8.1, SCG=8.2, SCG+GB=9.0, GB vs MCG=12.36%, GB vs SCG=11.11%
+  运行3: MCG+GB=9.3, MCG=8.5, SCG=7.9, SCG+GB=7.7, GB vs MCG=9.68%, GB vs SCG=17.24%
+  运行4: MCG+GB=9.6, MCG=8.5, SCG=8.4, SCG+GB=9.2, GB vs MCG=13.98%, GB vs SCG=15.22%
+  运行5: MCG+GB=8.9, MCG=7.6, SCG=8.1, SCG+GB=7.6, GB vs MCG=16.67%, GB vs SCG=10.11%
+  运行6: MCG+GB=9.8, MCG=9.9, SCG=8.3, SCG+GB=9.2, GB vs MCG=-0.92%, GB vs SCG=18.68%
+  运行7: MCG+GB=8.6, MCG=8.3, SCG=7.5, SCG+GB=7.6, GB vs MCG=4.40%, GB vs SCG=15.85%
+  运行8: MCG+GB=9.1, MCG=8.8, SCG=8.5, SCG+GB=8.5, GB vs MCG=3.09%, GB vs SCG=6.38%
+  运行9: MCG+GB=10.4, MCG=10.0, SCG=9.0, SCG+GB=9.7, GB vs MCG=3.64%, GB vs SCG=15.15%
+  运行10: MCG+GB=9.6, MCG=9.2, SCG=8.5, SCG+GB=10.5, GB vs MCG=4.95%, GB vs SCG=12.77%
+
+  峰值处GB vs MCG: 平均=8.26%, 最佳=16.67%, 最差=-0.92%
+  峰值处GB vs MCG置信区间: std=5.98%, SE=1.89%, 95%CI≈[4.55%, 11.97%]
+  峰值处GB vs SCG: 平均=14.10%, 最佳=18.68%, 最差=6.38%
+  整体GB vs MCG: 平均=7.99%, 最佳=8.81%, 最差=7.09%
+  整体GB vs MCG置信区间: std=0.61%, SE=0.19%, 95%CI≈[7.61%, 8.37%]
+
+============================================================
+运行5G侧仿真 - heavy场景, 50000设备, poisson分布
+============================================================
+
+运行 1/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 2/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 3/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 4/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 5/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 6/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 7/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 8/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 9/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+运行 10/10
+  子帧 100/1000
+  子帧 200/1000
+  子帧 300/1000
+  子帧 400/1000
+  子帧 500/1000
+  子帧 600/1000
+  子帧 700/1000
+  子帧 800/1000
+  子帧 900/1000
+  子帧 1000/1000
+
+============================================================
+整体比较 (所有子帧求和)
+============================================================
+总成功流数:
+  GB增强(MCG+GB): 26820
+  MCG无GB: 20086
+  SCG(无GB): 12999
+  SCG+GB: 22336
+  GB vs MCG提升: 33.53%
+  GB vs SCG提升(GB对SCG的改善): 106.33%
+  MCG+GB vs SCG: 106.33%
+
+============================================================
+峰值处比较 (子帧118-129, 中心#123)
+============================================================
+峰值子帧平均到达流数: 50.7
+峰值子帧平均成功流数:
+  GB增强(MCG+GB): 26.5
+  MCG无GB: 19.9
+  SCG(无GB): 12.8
+  SCG+GB: 22.7
+  GB vs MCG提升: 33.52%
+  GB vs SCG提升(GB对SCG的改善): 106.80%
+
+============================================================
+诊断统计 (GB增强框架, 10次运行累积)
+============================================================
+  GF成功率: 40.3% (201417/500057)
+  CTU分布: singleton=228759 (35.7%), collision=118124 (18.5%), idle=293117 (45.8%)
+  GF失败原因: collision=271298 (90.8%), SINR=27342 (9.2%)
+  GB资格检查: attempted=161730 (占GF失败的54.2%)
+  GB传输成功率: 41.3% (66786/161730)
+
+============================================================
+逐次运行分析 (峰值子帧118-129)
+============================================================
+  运行1: MCG+GB=26.5, MCG=18.1, SCG=13.5, SCG+GB=23.1, GB vs MCG=46.73%, GB vs SCG=95.97%
+  运行2: MCG+GB=25.2, MCG=19.5, SCG=13.8, SCG+GB=22.6, GB vs MCG=28.84%, GB vs SCG=82.24%
+  运行3: MCG+GB=27.4, MCG=21.5, SCG=9.7, SCG+GB=22.5, GB vs MCG=27.54%, GB vs SCG=181.31%
+  运行4: MCG+GB=27.2, MCG=18.6, SCG=13.4, SCG+GB=22.5, GB vs MCG=45.85%, GB vs SCG=103.40%
+  运行5: MCG+GB=26.1, MCG=20.9, SCG=13.7, SCG+GB=22.9, GB vs MCG=24.78%, GB vs SCG=90.07%
+  运行6: MCG+GB=27.8, MCG=21.5, SCG=11.8, SCG+GB=21.5, GB vs MCG=29.66%, GB vs SCG=135.38%
+  运行7: MCG+GB=26.9, MCG=18.0, SCG=13.6, SCG+GB=22.9, GB vs MCG=49.49%, GB vs SCG=97.33%
+  运行8: MCG+GB=26.5, MCG=20.0, SCG=12.1, SCG+GB=22.8, GB vs MCG=32.73%, GB vs SCG=119.55%
+  运行9: MCG+GB=26.8, MCG=20.5, SCG=12.9, SCG+GB=23.5, GB vs MCG=31.11%, GB vs SCG=107.75%
+  运行10: MCG+GB=25.0, MCG=20.3, SCG=13.7, SCG+GB=23.2, GB vs MCG=23.32%, GB vs SCG=82.12%
+
+  峰值处GB vs MCG: 平均=34.01%, 最佳=49.49%, 最差=23.32%
+  峰值处GB vs MCG置信区间: std=9.65%, SE=3.05%, 95%CI≈[28.02%, 39.99%]
+  峰值处GB vs SCG: 平均=109.51%, 最佳=181.31%, 最差=82.12%
+  整体GB vs MCG: 平均=33.53%, 最佳=35.32%, 最差=32.08%
+  整体GB vs MCG置信区间: std=0.97%, SE=0.31%, 95%CI≈[32.93%, 34.13%]
+  [checkpoint] Fig.7 done, saving...
+  Fig.8 light-beta: run 1/10
+  Fig.8 light-beta: run 2/10
+  Fig.8 light-beta: run 3/10
+  Fig.8 light-beta: run 4/10
+  Fig.8 light-beta: run 5/10
+  Fig.8 light-beta: run 6/10
+  Fig.8 light-beta: run 7/10
+  Fig.8 light-beta: run 8/10
+  Fig.8 light-beta: run 9/10
+  Fig.8 light-beta: run 10/10
+  Fig.8 light-poisson: run 1/10
+  Fig.8 light-poisson: run 2/10
+  Fig.8 light-poisson: run 3/10
+  Fig.8 light-poisson: run 4/10
+  Fig.8 light-poisson: run 5/10
+  Fig.8 light-poisson: run 6/10
+  Fig.8 light-poisson: run 7/10
+  Fig.8 light-poisson: run 8/10
+  Fig.8 light-poisson: run 9/10
+  Fig.8 light-poisson: run 10/10
+  Fig.8 heavy-beta: run 1/10
+  Fig.8 heavy-beta: run 2/10
+  Fig.8 heavy-beta: run 3/10
+  Fig.8 heavy-beta: run 4/10
+  Fig.8 heavy-beta: run 5/10
+  Fig.8 heavy-beta: run 6/10
+  Fig.8 heavy-beta: run 7/10
+  Fig.8 heavy-beta: run 8/10
+  Fig.8 heavy-beta: run 9/10
+  Fig.8 heavy-beta: run 10/10
+  Fig.8 heavy-poisson: run 1/10
+  Fig.8 heavy-poisson: run 2/10
+  Fig.8 heavy-poisson: run 3/10
+  Fig.8 heavy-poisson: run 4/10
+  Fig.8 heavy-poisson: run 5/10
+  Fig.8 heavy-poisson: run 6/10
+  Fig.8 heavy-poisson: run 7/10
+  Fig.8 heavy-poisson: run 8/10
+  Fig.8 heavy-poisson: run 9/10
+  Fig.8 heavy-poisson: run 10/10
+  [checkpoint] Fig.8 done, saving...
+
+Running TSN side simulations for Fig. 9/10
+  cl_la: injected flows=5000
+  cl_la: injected flows=10000
+  cl_la: injected flows=15000
+  cl_la: injected flows=20000
+  cl_la: injected flows=25000
+  cl_la: injected flows=30000
+  cl_la: injected flows=35000
+  cl_la: injected flows=40000
+  cl_la: injected flows=45000
+  cl_la: injected flows=50000
+  cl_la: injected flows=55000
+  cl_la: injected flows=60000
+  es_cl: injected flows=5000
+  es_cl: injected flows=10000
+  es_cl: injected flows=15000
+  es_cl: injected flows=20000
+  es_cl: injected flows=25000
+  es_cl: injected flows=30000
+  es_cl: injected flows=35000
+  es_cl: injected flows=40000
+  es_cl: injected flows=45000
+  es_cl: injected flows=50000
+  es_cl: injected flows=55000
+  es_cl: injected flows=60000
+  [checkpoint] Fig.9/10 done, saving...
+
+Training Fig. 11/12 curve: light-beta
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 100, 子帧数: 1000
+  reward_mode: fiveg_deadline, action_projection_mode: static_mcg_slots
+============================================================
+
+训练CMA-PPO...
+Episode 10/100, Avg Reward (last 10): 6760.90
+Episode 20/100, Avg Reward (last 10): 6828.90
+Episode 30/100, Avg Reward (last 10): 6754.50
+Episode 40/100, Avg Reward (last 10): 6772.10
+Episode 50/100, Avg Reward (last 10): 7061.20
+Episode 60/100, Avg Reward (last 10): 7077.40
+Episode 70/100, Avg Reward (last 10): 7128.80
+Episode 80/100, Avg Reward (last 10): 7101.70
+Episode 90/100, Avg Reward (last 10): 7219.30
+Episode 100/100, Avg Reward (last 10): 7047.20
+
+训练CMA-DDQN...
+DDQN Episode 10/100, Avg Reward (last 10): 6586.20
+DDQN Episode 20/100, Avg Reward (last 10): 6670.70
+DDQN Episode 30/100, Avg Reward (last 10): 6578.70
+DDQN Episode 40/100, Avg Reward (last 10): 6674.10
+DDQN Episode 50/100, Avg Reward (last 10): 6571.20
+DDQN Episode 60/100, Avg Reward (last 10): 6490.50
+DDQN Episode 70/100, Avg Reward (last 10): 6618.10
+DDQN Episode 80/100, Avg Reward (last 10): 6523.90
+DDQN Episode 90/100, Avg Reward (last 10): 6532.80
+DDQN Episode 100/100, Avg Reward (last 10): 6594.40
+
+训练统计:
+  CMA-PPO最终奖励均值: 7047.20 (std=60.54)
+  CMA-PPO后10轮-前10轮: 286.30
+  DDQN最终奖励均值: 6594.40 (std=148.48)
+
+智能体已保存: models/cmappo_light_beta.pt
+
+Training Fig. 11/12 curve: light-poisson
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 100, 子帧数: 1000
+  reward_mode: fiveg_deadline, action_projection_mode: static_mcg_slots
+============================================================
+
+训练CMA-PPO...
+Episode 10/100, Avg Reward (last 10): 7611.50
+Episode 20/100, Avg Reward (last 10): 7745.60
+Episode 30/100, Avg Reward (last 10): 7902.70
+Episode 40/100, Avg Reward (last 10): 7927.80
+Episode 50/100, Avg Reward (last 10): 8145.30
+Episode 60/100, Avg Reward (last 10): 8263.00
+Episode 70/100, Avg Reward (last 10): 8217.40
+Episode 80/100, Avg Reward (last 10): 8290.90
+Episode 90/100, Avg Reward (last 10): 8299.70
+Episode 100/100, Avg Reward (last 10): 8275.90
+
+训练CMA-DDQN...
+DDQN Episode 10/100, Avg Reward (last 10): 7369.40
+DDQN Episode 20/100, Avg Reward (last 10): 7578.40
+DDQN Episode 30/100, Avg Reward (last 10): 7557.30
+DDQN Episode 40/100, Avg Reward (last 10): 7502.80
+DDQN Episode 50/100, Avg Reward (last 10): 7506.50
+DDQN Episode 60/100, Avg Reward (last 10): 7590.30
+DDQN Episode 70/100, Avg Reward (last 10): 7607.20
+DDQN Episode 80/100, Avg Reward (last 10): 7463.10
+DDQN Episode 90/100, Avg Reward (last 10): 7485.90
+DDQN Episode 100/100, Avg Reward (last 10): 7496.40
+
+训练统计:
+  CMA-PPO最终奖励均值: 8275.90 (std=91.27)
+  CMA-PPO后10轮-前10轮: 664.40
+  DDQN最终奖励均值: 7496.40 (std=163.20)
+
+智能体已保存: models/cmappo_light_poisson.pt
+
+Training Fig. 11/12 curve: heavy-beta
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 100, 子帧数: 1000
+  reward_mode: fiveg_deadline, action_projection_mode: static_mcg_slots
+============================================================
+
+训练CMA-PPO...
+Episode 10/100, Avg Reward (last 10): 12224.40
+Episode 20/100, Avg Reward (last 10): 12346.20
+Episode 30/100, Avg Reward (last 10): 12504.90
+Episode 40/100, Avg Reward (last 10): 12460.20
+Episode 50/100, Avg Reward (last 10): 12731.70
+Episode 60/100, Avg Reward (last 10): 13007.20
+Episode 70/100, Avg Reward (last 10): 12975.40
+Episode 80/100, Avg Reward (last 10): 13348.70
+Episode 90/100, Avg Reward (last 10): 13442.40
+Episode 100/100, Avg Reward (last 10): 13533.00
+
+训练CMA-DDQN...
+DDQN Episode 10/100, Avg Reward (last 10): 11930.10
+DDQN Episode 20/100, Avg Reward (last 10): 11974.80
+DDQN Episode 30/100, Avg Reward (last 10): 11984.10
+DDQN Episode 40/100, Avg Reward (last 10): 12058.30
+DDQN Episode 50/100, Avg Reward (last 10): 11814.70
+DDQN Episode 60/100, Avg Reward (last 10): 11717.80
+DDQN Episode 70/100, Avg Reward (last 10): 11856.40
+DDQN Episode 80/100, Avg Reward (last 10): 11875.60
+DDQN Episode 90/100, Avg Reward (last 10): 11742.40
+DDQN Episode 100/100, Avg Reward (last 10): 11998.50
+
+训练统计:
+  CMA-PPO最终奖励均值: 13533.00 (std=70.54)
+  CMA-PPO后10轮-前10轮: 1308.60
+  DDQN最终奖励均值: 11998.50 (std=310.49)
+
+智能体已保存: models/cmappo_heavy_beta.pt
+
+Training Fig. 11/12 curve: heavy-poisson
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 100, 子帧数: 1000
+  reward_mode: fiveg_deadline, action_projection_mode: static_mcg_slots
+============================================================
+
+训练CMA-PPO...
+Episode 10/100, Avg Reward (last 10): 17346.20
+Episode 20/100, Avg Reward (last 10): 17518.60
+Episode 30/100, Avg Reward (last 10): 17965.70
+Episode 40/100, Avg Reward (last 10): 17896.80
+Episode 50/100, Avg Reward (last 10): 18187.60
+Episode 60/100, Avg Reward (last 10): 18681.90
+Episode 70/100, Avg Reward (last 10): 18832.30
+Episode 80/100, Avg Reward (last 10): 18735.00
+Episode 90/100, Avg Reward (last 10): 19148.00
+Episode 100/100, Avg Reward (last 10): 19392.40
+
+训练CMA-DDQN...
+DDQN Episode 10/100, Avg Reward (last 10): 17261.10
+DDQN Episode 20/100, Avg Reward (last 10): 17086.50
+DDQN Episode 30/100, Avg Reward (last 10): 17069.60
+DDQN Episode 40/100, Avg Reward (last 10): 16973.80
+DDQN Episode 50/100, Avg Reward (last 10): 17117.40
+DDQN Episode 60/100, Avg Reward (last 10): 17053.10
+DDQN Episode 70/100, Avg Reward (last 10): 17104.30
+DDQN Episode 80/100, Avg Reward (last 10): 17018.40
+DDQN Episode 90/100, Avg Reward (last 10): 17263.50
+DDQN Episode 100/100, Avg Reward (last 10): 17032.80
+
+训练统计:
+  CMA-PPO最终奖励均值: 19392.40 (std=98.27)
+  CMA-PPO后10轮-前10轮: 2046.20
+  DDQN最终奖励均值: 17032.80 (std=333.15)
+
+智能体已保存: models/cmappo_heavy_poisson.pt
+  [checkpoint] Fig.11/12 done, saving...
+Saved simulation results to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl
+
+Plotting Fig. 5: arrival flow distributions
+
+Plotting Fig. 6: 5G side, beta
+
+Plotting Fig. 7: 5G side, poisson
+
+Plotting Fig. 8: 5G-TSN E2E comparison
+
+Plotting Fig. 9: TSN success count
+
+Plotting Fig. 10: TSN latency and utilization (queue_occupied)
+
+Plotting Fig. 11: CMA-PPO convergence, light
+
+Plotting Fig. 12: CMA-PPO convergence, heavy
+========================================================================
+All requested figures saved to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\figures
+========================================================================

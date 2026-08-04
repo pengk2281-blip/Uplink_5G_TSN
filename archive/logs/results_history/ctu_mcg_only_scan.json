@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-06-20T13:52:56",
+  "num_subframes": 200,
+  "eval_runs": 3,
+  "base_seed": 42,
+  "peak_window_mode": "paper_peak",
+  "peak_window_half_width": 5,
+  "targets": {
+    "poisson_heavy": {
+      "metric": "overall",
+      "target": 40.13
+    },
+    "beta_heavy": {
+      "metric": "peak",
+      "target": 100.0
+    },
+    "poisson_light": {
+      "metric": "overall",
+      "target": 8.68
+    },
+    "beta_light": {
+      "metric": "peak",
+      "target": 13.71
+    }
+  },
+  "assumption_status": {
+    "eta": "not published by paper",
+    "gb_polling_ctus_per_reserved_slot": "effective control-overhead assumption",
+    "flow_type_probabilities": "paper states CL is main aperiodic flow but gives no proportions"
+  },
+  "metadata": {
+    "generated_at": "2026-06-20T13:52:56",
+    "profile": "paper_public",
+    "paper_public_default": true,
+    "num_subframes": 200,
+    "eval_runs": 3,
+    "seed": 42,
+    "peak_window_mode": "paper_peak",
+    "peak_window_half_width": 5,
+    "path_loss_exponent": 5.5,
+    "gb_polling_ctus_per_reserved_slot": 1,
+    "flow_type_probabilities": [
+      0.3,
+      0.6,
+      0.1
+    ],
+    "unpublished_assumptions": [
+      "eta"
+    ],
+    "evidence": "eta=5.5 from scan_eta_flowmix (200sf, 5 runs, 465 combos): global best at eta=5.65 with normalized L1=1.1447. flow_mix=(0.3,0.6,0.1) matches global best."
+  },
+  "rows": [
+    {
+      "eta": 4.0,
+      "gb_polling_ctus_per_reserved_slot": 1.0,
+      "flow_type_probabilities": {
+        "emergency_stop": 0.3,
+        "closed_loop": 0.6,
+        "level_alarm": 0.1
+      },
+      "absolute_l1": 85.6917084334394,
+      "normalized_l1": 2.6183635293115035,
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 30.95028208744713,
+          "target": 40.13,
+          "abs_error": 9.179717912552874,
+          "normalized_abs_error": 0.22874951190014636,
+          "peak_window": null
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 46.448087431693985,
+          "target": 100.0,
+          "abs_error": 53.551912568306015,
+          "normalized_abs_error": 0.5355191256830601,
+          "peak_window": [
+            98,
+            109
+          ]
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 12.924335378323098,
+          "target": 8.68,
+          "abs_error": 4.244335378323099,
+          "normalized_abs_error": 0.48897873022155514,
+          "peak_window": null
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 32.42574257425743,
+          "target": 13.71,
+          "abs_error": 18.715742574257426,
+          "normalized_abs_error": 1.3651161615067415,
+          "peak_window": [
+            62,
+            73
+          ]
+        }
+      }
+    },
+    {
+      "eta": 4.0,
+      "gb_polling_ctus_per_reserved_slot": 2.0,
+      "flow_type_probabilities": {
+        "emergency_stop": 0.3,
+        "closed_loop": 0.6,
+        "level_alarm": 0.1
+      },
+      "absolute_l1": 65.5163281057456,
+      "normalized_l1": 2.996045762858048,
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 59.882268997502706,
+          "target": 40.13,
+          "abs_error": 19.752268997502703,
+          "normalized_abs_error": 0.4922070520185074,
+          "peak_window": null
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 82.81249999999997,
+          "target": 100.0,
+          "abs_error": 17.18750000000003,
+          "normalized_abs_error": 0.17187500000000028,
+          "peak_window": [
+            65,
+            76
+          ]
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 14.53798767967147,
+          "target": 8.68,
+          "abs_error": 5.857987679671471,
+          "normalized_abs_error": 0.6748833732340405,
+          "peak_window": null
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 36.4285714285714,
+          "target": 13.71,
+          "abs_error": 22.7185714285714,
+          "normalized_abs_error": 1.6570803376054997,
+          "peak_window": [
+            75,
+            86
+          ]
+        }
+      }
+    },
+    {
+      "eta": 4.0,
+      "gb_polling_ctus_per_reserved_slot": 2.6,
+      "flow_type_probabilities": {
+        "emergency_stop": 0.3,
+        "closed_loop": 0.6,
+        "level_alarm": 0.1
+      },
+      "absolute_l1": 66.38681553433634,
+      "normalized_l1": 3.242888786730778,
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 69.84506418769368,
+          "target": 40.13,
+          "abs_error": 29.715064187693677,
+          "normalized_abs_error": 0.7404700769422795,
+          "peak_window": null
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 106.45792563600781,
+          "target": 100.0,
+          "abs_error": 6.457925636007815,
+          "normalized_abs_error": 0.06457925636007815,
+          "peak_window": [
+            85,
+            96
+          ]
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 14.217517642175187,
+          "target": 8.68,
+          "abs_error": 5.537517642175187,
+          "normalized_abs_error": 0.6379628620017497,
+          "peak_window": null
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 38.386308068459655,
+          "target": 13.71,
+          "abs_error": 24.676308068459655,
+          "normalized_abs_error": 1.7998765914266706,
+          "peak_window": [
+            67,
+            78
+          ]
+        }
+      }
+    }
+  ],
+  "best": {
+    "eta": 4.0,
+    "gb_polling_ctus_per_reserved_slot": 1.0,
+    "flow_type_probabilities": {
+      "emergency_stop": 0.3,
+      "closed_loop": 0.6,
+      "level_alarm": 0.1
+    },
+    "absolute_l1": 85.6917084334394,
+    "normalized_l1": 2.6183635293115035,
+    "cases": {
+      "poisson_heavy": {
+        "metric": "overall",
+        "value": 30.95028208744713,
+        "target": 40.13,
+        "abs_error": 9.179717912552874,
+        "normalized_abs_error": 0.22874951190014636,
+        "peak_window": null
+      },
+      "beta_heavy": {
+        "metric": "peak",
+        "value": 46.448087431693985,
+        "target": 100.0,
+        "abs_error": 53.551912568306015,
+        "normalized_abs_error": 0.5355191256830601,
+        "peak_window": [
+          98,
+          109
+        ]
+      },
+      "poisson_light": {
+        "metric": "overall",
+        "value": 12.924335378323098,
+        "target": 8.68,
+        "abs_error": 4.244335378323099,
+        "normalized_abs_error": 0.48897873022155514,
+        "peak_window": null
+      },
+      "beta_light": {
+        "metric": "peak",
+        "value": 32.42574257425743,
+        "target": 13.71,
+        "abs_error": 18.715742574257426,
+        "normalized_abs_error": 1.3651161615067415,
+        "peak_window": [
+          62,
+          73
+        ]
+      }
+    }
+  }
+}

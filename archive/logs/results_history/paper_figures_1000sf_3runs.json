@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-20T16:04:49",
+  "config": {
+    "num_subframes": 1000,
+    "eval_runs": 3,
+    "tsn_trials": 10,
+    "utilization_mode": "forwarding_only",
+    "psfp_metering_alpha": 0.1,
+    "gateway_aos_model": "stratified_frame",
+    "train_episodes": 100,
+    "train_eval_runs": 10,
+    "skip_training": false,
+    "seed": 42,
+    "smoke": false,
+    "injection_counts": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000
+    ],
+    "selected_figures": [
+      11,
+      12
+    ],
+    "fig67_assumption_profile": {
+      "profile": "paper_public",
+      "paper_public_default": true,
+      "path_loss_exponent": 5.5,
+      "gb_polling_ctus_per_reserved_slot": 1,
+      "flow_type_probabilities": [
+        0.3,
+        0.6,
+        0.1
+      ],
+      "peak_window_interpretation": "paper_peak mode: best improvement within top-30% flow subframes",
+      "unpublished_assumptions": [
+        "eta"
+      ],
+      "evidence": "eta=5.5 from scan_eta_flowmix (200sf, 5 runs, 465 combos): global best at eta=5.65 with normalized L1=1.1447. flow_mix=(0.3,0.6,0.1) matches global best."
+    }
+  },
+  "results_file": "C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN\\results\\paper_figures_1000sf_3runs.pkl"
+}

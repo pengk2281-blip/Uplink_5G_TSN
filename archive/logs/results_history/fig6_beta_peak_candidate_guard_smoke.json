@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-12T14:32:31",
+  "config": {
+    "num_subframes": 20,
+    "eval_runs": 1,
+    "tsn_trials": 1,
+    "utilization_mode": "forwarding_only",
+    "psfp_metering_alpha": 0.1,
+    "gateway_aos_model": "stratified_frame",
+    "train_episodes": 2,
+    "train_eval_runs": 10,
+    "skip_training": true,
+    "seed": 42,
+    "smoke": true,
+    "injection_counts": [
+      50,
+      100
+    ],
+    "selected_figures": [
+      6
+    ],
+    "fig67_assumption_profile": {
+      "profile": "beta_peak_candidate",
+      "paper_public_default": false,
+      "path_loss_exponent": 2.0,
+      "gb_polling_ctus_per_reserved_slot": 3,
+      "flow_type_probabilities": [
+        0.3,
+        0.6,
+        0.1
+      ],
+      "peak_window_interpretation": "actual flow-peak sensitivity candidate",
+      "unpublished_assumptions": [
+        "eta",
+        "effective GB polling CTUs after control overhead",
+        "exact Beta peak extraction rule"
+      ],
+      "scope": "Fig.6/Beta diagnostic only; not valid for Fig.7 Poisson alignment",
+      "evidence": "Validated by scan_beta_peak_window.py as a plausible sensitivity candidate for the Beta-heavy peak gap; not a paper-public default."
+    }
+  },
+  "results_file": "C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN\\results\\fig6_beta_peak_candidate_guard_smoke.pkl"
+}

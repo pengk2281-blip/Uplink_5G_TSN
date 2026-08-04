@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-10T17:21:15",
+  "config": {
+    "num_subframes": 1000,
+    "eval_runs": 10,
+    "tsn_trials": 10,
+    "utilization_mode": "forwarding_only",
+    "psfp_metering_alpha": 0.1,
+    "gateway_aos_model": "stratified_frame",
+    "fig910_assumption_profile": {
+      "profile": "fig910_public",
+      "paper_public_default": true,
+      "utilization_mode": "forwarding_only",
+      "gateway_aos_model": "stratified_frame",
+      "gateway_capacity_override": 2,
+      "unpublished_assumptions": [
+        "gateway_aos_distribution",
+        "effective_utilization_denominator",
+        "gateway_entry_capacity"
+      ],
+      "evidence": "The paper states Fig.10 effective utilization is for TSN-side forwarding resources (paper.md L2200), but does not publish the exact denominator, gateway AoS distribution, or gateway entry link capacity. forwarding_only mode (success_count / injected_count) matches 'forwarding resources' more faithfully than queue_occupied. Eq.(16b) constrains each TSN link to Q_size=3 flows/slot, but the BS entry link may have lower effective capacity due to BS-side processing overhead. gateway_capacity_override=2 produces a ~1.5pp CQF/AoS gap in Fig.10(c) at low injection, matching the paper's visual appearance where CQF starts slightly below AoS+CQF. [2026-07-10] Switched default from queue_occupied to forwarding_only for closer alignment with paper's 'forwarding resources' wording. Impact: max gap 44.71pp -> 44.73pp (negligible, <0.02pp difference)."
+    },
+    "train_episodes": 100,
+    "train_eval_runs": 10,
+    "skip_training": true,
+    "seed": 42,
+    "smoke": false,
+    "injection_counts": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      30000,
+      35000,
+      40000,
+      45000,
+      50000,
+      55000,
+      60000
+    ],
+    "selected_figures": [
+      6,
+      7
+    ],
+    "fig67_assumption_profile": {
+      "profile": "paper_public",
+      "paper_public_default": true,
+      "path_loss_exponent": 4.0,
+      "gb_polling_ctus_per_reserved_slot": 2.0,
+      "flow_type_probabilities": [
+        0.3,
+        0.6,
+        0.1
+      ],
+      "peak_window_interpretation": "paper_peak mode: actual flow peak centered on max flow-count subframe",
+      "unpublished_assumptions": [
+        "eta"
+      ],
+      "paper_faithful_mechanisms": [
+        "mcg_ctu_window_flow_generation (slots 0-3, subframe-granular traffic model)",
+        "multi_subframe_gb_retry (Algorithm 1, paper.md L677-685)",
+        "k_repetition_gf (Eq.3, paper.md L745-748, gf_repetitions=1 default)",
+        "sic_singleton_only (Algorithm 2, paper.md L939-972, collision as interference)"
+      ],
+      "evidence": "The paper gives FSPL in Eq.(7) and uses L_m^{-eta} in Eq.(8), but does not publish eta. The paper_public profile keeps a conservative fixed eta=4.0 and records eta as unpublished; eta scans remain diagnostic evidence, not the default profile. [2026-07-10 diagnosis] Tested enabling Case 1 (slots 0-7) as a paper-faithful fix; NormL1 regressed 0.7136->1.8361, confirming the original subframe-granular interpretation (slots 0-3) is correct. Case 1 handling remains in mcg_gf_noma_v3.py:690 but is not the typical traffic path. See docs/mechanism_gap_diagnosis_2026-07-10.md.",
+      "gb_failure_filter": "all",
+      "noise_power_dbm": -132.0,
+      "interpretation_choices": [
+        "gb_failure_scope_interpretation",
+        "noise_power_interpretation"
+      ],
+      "core_model_evidence": {
+        "gb_failure_scope_interpretation": "Algorithm 1 and the subframe description say GB may retransmit flows that are not successfully transmitted; Fig.8 discussion emphasizes collisions as the dominant source, so this is recorded as an explicit interpretation choice.",
+        "noise_power_interpretation": "Eq.(9) writes B_RB*N0 and calls N0 a PSD, while Table III reports -132 dBm. The simulator uses -132 dBm directly as the effective RB noise power for reproducibility."
+      }
+    }
+  },
+  "results_file": "C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN\\results\\paper_fig67_deadline_fix_2026-07-10.pkl"
+}

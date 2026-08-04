@@ -1,0 +1,253 @@
+{
+  "metadata": {
+    "generated_at": "2026-06-15T19:50:33",
+    "script": "compare_fig67_profiles.py",
+    "purpose": "side_by_side_fig67_profile_comparison"
+  },
+  "config": {
+    "profiles": [
+      "paper_public",
+      "ceiling_candidate"
+    ],
+    "num_subframes": 120,
+    "eval_runs": 2,
+    "seed": 42,
+    "paired_framework_randomness": false,
+    "seed_policy": "Profiles use the same base seed; compare_targets applies per-case seed offsets internally."
+  },
+  "interpretation": {
+    "paper_public": "Clean default track using paper-public assumptions. This remains the default for figure generation.",
+    "diagnostic": "Non-default track for plausible under-specified assumptions. Better numerical alignment here is evidence about the public reproduction ceiling, not a claimed paper parameter set."
+  },
+  "ranking": [
+    {
+      "profile": "paper_public",
+      "track": "paper_public",
+      "normalized_l1": 1.4188729665192399
+    },
+    {
+      "profile": "ceiling_candidate",
+      "track": "diagnostic",
+      "normalized_l1": 2.098155598101333
+    }
+  ],
+  "profiles": {
+    "paper_public": {
+      "track": "paper_public",
+      "paper_public_default": true,
+      "unpublished_assumptions": [],
+      "metadata": {
+        "profile": "paper_public",
+        "paper_public_default": true,
+        "path_loss_exponent": 4.0,
+        "gb_polling_ctus_per_reserved_slot": 1,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+        "unpublished_assumptions": [],
+        "evidence": "Conservative default; keeps all non-paper choices at documented project defaults."
+      },
+      "run_config": {
+        "seed": 42,
+        "num_subframes": 120,
+        "eval_runs": 2,
+        "paired_framework_randomness": false,
+        "peak_window_mode": "default",
+        "peak_window_half_width": 5
+      },
+      "score": {
+        "absolute_l1": 68.10358902165252,
+        "normalized_l1": 1.4188729665192399
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 30.74699866607381,
+          "target": 40.13,
+          "abs_error": 9.383001333926192,
+          "normalized_abs_error": 0.23381513416212787,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 89.2822658513035,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 1.2222658513035043,
+          "secondary_scg_normalized_abs_error": 0.01387992109134118,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.4476987447698744,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 48.33333333333334,
+          "target": 100.0,
+          "abs_error": 51.66666666666666,
+          "normalized_abs_error": 0.5166666666666666,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 593.5064935064935,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 6.493506493506516,
+          "secondary_scg_normalized_abs_error": 0.01082251082251086,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 4.675324675324675,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 12.320633349826817,
+          "target": 8.68,
+          "abs_error": 3.6406333498268175,
+          "normalized_abs_error": 0.4194278052795873,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 9.344894026974952,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 3.6251059730250486,
+          "secondary_scg_normalized_abs_error": 0.2794993040111834,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 0.9735067437379576,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 17.123287671232866,
+          "target": 13.71,
+          "abs_error": 3.4132876712328653,
+          "normalized_abs_error": 0.24896336041085815,
+          "peak_window": [
+            43,
+            54
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 19.16376306620209,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 0.8737630662020912,
+          "secondary_scg_normalized_abs_error": 0.04777272095145387,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.0174216027874563,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    },
+    "ceiling_candidate": {
+      "track": "diagnostic",
+      "paper_public_default": false,
+      "unpublished_assumptions": [
+        "eta",
+        "effective GB polling CTUs after control overhead",
+        "exact Beta peak extraction rule"
+      ],
+      "metadata": {
+        "profile": "ceiling_candidate",
+        "paper_public_default": false,
+        "path_loss_exponent": 2.0,
+        "gb_polling_ctus_per_reserved_slot": 3,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "actual flow-peak sensitivity candidate",
+        "unpublished_assumptions": [
+          "eta",
+          "effective GB polling CTUs after control overhead",
+          "exact Beta peak extraction rule"
+        ],
+        "scope": "Fig.6/Beta diagnostic only; not valid for Fig.7 Poisson alignment",
+        "evidence": "Validated by scan_beta_peak_window.py as a plausible sensitivity candidate for the Beta-heavy peak gap; not a paper-public default."
+      },
+      "run_config": {
+        "seed": 42,
+        "num_subframes": 120,
+        "eval_runs": 2,
+        "paired_framework_randomness": false,
+        "peak_window_mode": "actual_peak",
+        "peak_window_half_width": 6
+      },
+      "score": {
+        "absolute_l1": 66.17311224326107,
+        "normalized_l1": 2.098155598101333
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 72.72528433945756,
+          "target": 40.13,
+          "abs_error": 32.59528433945756,
+          "normalized_abs_error": 0.8122423209433729,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 161.66335321404904,
+          "secondary_scg_target": 88.06,
+          "secondary_scg_abs_error": 73.60335321404904,
+          "secondary_scg_normalized_abs_error": 0.8358318557125713,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.514910536779324,
+          "baseline_mcg_over_scg_expected": 1.342039534717762
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 121.95121951219512,
+          "target": 100.0,
+          "abs_error": 21.951219512195124,
+          "normalized_abs_error": 0.21951219512195125,
+          "peak_window": [
+            39,
+            52
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 800.9900990099011,
+          "secondary_scg_target": 600.0,
+          "secondary_scg_abs_error": 200.9900990099011,
+          "secondary_scg_normalized_abs_error": 0.33498349834983515,
+          "secondary_scg_target_approximate": true,
+          "baseline_mcg_over_scg_value": 4.0594059405940595,
+          "baseline_mcg_over_scg_expected": 3.5,
+          "secondary_scg_evidence": "Paper text says more than about six times versus SCG-GF-NOMA."
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 13.846153846153847,
+          "target": 8.68,
+          "abs_error": 5.166153846153847,
+          "normalized_abs_error": 0.5951790145338534,
+          "peak_window": null,
+          "secondary_scg_metric": "overall_scg",
+          "secondary_scg_value": 14.374034003091191,
+          "secondary_scg_target": 12.97,
+          "secondary_scg_abs_error": 1.4040340030911906,
+          "secondary_scg_normalized_abs_error": 0.10825242891990675,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.0046367851622875,
+          "baseline_mcg_over_scg_expected": 1.0394736842105263
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 20.170454545454554,
+          "target": 13.71,
+          "abs_error": 6.460454545454553,
+          "normalized_abs_error": 0.47122206750215556,
+          "peak_window": [
+            35,
+            48
+          ],
+          "secondary_scg_metric": "peak_scg",
+          "secondary_scg_value": 21.551724137931036,
+          "secondary_scg_target": 18.29,
+          "secondary_scg_abs_error": 3.2617241379310364,
+          "secondary_scg_normalized_abs_error": 0.17833374182236394,
+          "secondary_scg_target_approximate": false,
+          "baseline_mcg_over_scg_value": 1.011494252873563,
+          "baseline_mcg_over_scg_expected": 1.0402778999208513
+        }
+      }
+    }
+  }
+}

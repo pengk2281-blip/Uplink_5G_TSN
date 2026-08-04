@@ -1,0 +1,354 @@
+﻿========================================================================
+Generating paper figures with faithful simulation logic
+mode=simulate, results_file=results\paper_figures_results.pkl
+figures=11,12
+subframes=1000, eval_runs=10, tsn_trials=10
+injection_counts=[5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000]
+utilization_mode=psfp_metered
+psfp_metering_alpha=0.1
+gateway_aos_model=stratified_frame
+fig910_assumption_profile=fig910_public
+fig67_assumption_profile=paper_public
+========================================================================
+Loaded existing results from C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl (will merge)
+
+Training Fig. 11/12 curve: light-beta
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 7721.90
+Episode 20/300, Avg Reward (last 10): 7703.60
+Episode 30/300, Avg Reward (last 10): 7764.20
+Episode 40/300, Avg Reward (last 10): 7804.20
+Episode 50/300, Avg Reward (last 10): 7820.30
+Episode 60/300, Avg Reward (last 10): 7849.00
+Episode 70/300, Avg Reward (last 10): 7903.00
+Episode 80/300, Avg Reward (last 10): 7878.20
+Episode 90/300, Avg Reward (last 10): 7951.00
+Episode 100/300, Avg Reward (last 10): 7912.20
+Episode 110/300, Avg Reward (last 10): 7970.50
+Episode 120/300, Avg Reward (last 10): 7965.40
+Episode 130/300, Avg Reward (last 10): 7930.50
+Episode 140/300, Avg Reward (last 10): 7980.00
+Episode 150/300, Avg Reward (last 10): 8000.80
+Episode 160/300, Avg Reward (last 10): 8025.60
+Episode 170/300, Avg Reward (last 10): 8017.20
+Episode 180/300, Avg Reward (last 10): 8019.60
+Episode 190/300, Avg Reward (last 10): 8050.40
+Episode 200/300, Avg Reward (last 10): 8033.10
+Episode 210/300, Avg Reward (last 10): 8052.30
+Episode 220/300, Avg Reward (last 10): 8032.20
+Episode 230/300, Avg Reward (last 10): 8082.50
+Episode 240/300, Avg Reward (last 10): 8095.10
+Episode 250/300, Avg Reward (last 10): 8070.40
+Episode 260/300, Avg Reward (last 10): 8080.90
+Episode 270/300, Avg Reward (last 10): 8112.80
+Episode 280/300, Avg Reward (last 10): 8103.60
+Episode 290/300, Avg Reward (last 10): 8127.30
+Episode 300/300, Avg Reward (last 10): 8131.50
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 6974.30, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 6931.60, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 6911.40, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 6933.20, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 6942.60, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 6934.70, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 6901.10, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 6926.70, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 6934.20, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 6919.10, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 6927.10, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 6929.70, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 6966.50, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 6963.80, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 6955.30, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 6910.10, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 6888.00, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 6988.70, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 6967.40, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 6960.10, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 6921.50, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 6931.70, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 6932.70, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 6927.90, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 6937.00, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 6988.50, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 6953.20, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 6993.40, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 6998.60, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 6925.50, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 8131.50 (std=49.52)
+  CMA-PPO后10轮-前10轮: 409.60
+  DDQN最终奖励均值: 6925.50 (std=80.4752)
+  DDQN最后5轮reward: [7078.0, 6927.0, 6803.0, 6842.0, 6999.0]
+
+智能体已保存: models/cmappo_light_beta.pt
+
+Training Fig. 11/12 curve: light-poisson
+
+============================================================
+运行CMA-PPO训练 - light场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 8662.50
+Episode 20/300, Avg Reward (last 10): 8693.80
+Episode 30/300, Avg Reward (last 10): 8785.10
+Episode 40/300, Avg Reward (last 10): 8769.20
+Episode 50/300, Avg Reward (last 10): 8788.80
+Episode 60/300, Avg Reward (last 10): 8855.20
+Episode 70/300, Avg Reward (last 10): 8850.90
+Episode 80/300, Avg Reward (last 10): 8842.70
+Episode 90/300, Avg Reward (last 10): 8817.00
+Episode 100/300, Avg Reward (last 10): 8836.80
+Episode 110/300, Avg Reward (last 10): 8992.60
+Episode 120/300, Avg Reward (last 10): 8868.80
+Episode 130/300, Avg Reward (last 10): 8850.80
+Episode 140/300, Avg Reward (last 10): 8918.30
+Episode 150/300, Avg Reward (last 10): 8912.20
+Episode 160/300, Avg Reward (last 10): 8908.70
+Episode 170/300, Avg Reward (last 10): 8956.40
+Episode 180/300, Avg Reward (last 10): 8925.20
+Episode 190/300, Avg Reward (last 10): 8921.30
+Episode 200/300, Avg Reward (last 10): 8905.60
+Episode 210/300, Avg Reward (last 10): 8974.80
+Episode 220/300, Avg Reward (last 10): 8940.70
+Episode 230/300, Avg Reward (last 10): 8937.40
+Episode 240/300, Avg Reward (last 10): 8926.40
+Episode 250/300, Avg Reward (last 10): 8968.10
+Episode 260/300, Avg Reward (last 10): 8967.10
+Episode 270/300, Avg Reward (last 10): 8975.20
+Episode 280/300, Avg Reward (last 10): 8956.80
+Episode 290/300, Avg Reward (last 10): 8928.40
+Episode 300/300, Avg Reward (last 10): 9027.30
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 7930.40, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 7933.80, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 7953.20, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 7970.30, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 7962.90, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 7951.20, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 7973.50, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 8023.90, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 8020.50, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 7968.10, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 7964.70, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 8009.40, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 7967.80, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 7973.00, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 7976.60, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 7989.00, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 7980.20, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 7988.20, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 8031.60, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 7968.00, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 8054.60, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 8019.80, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 7991.70, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 7967.90, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 7994.10, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 7992.30, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 7989.40, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 8012.50, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 7976.20, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 7970.00, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 9027.30 (std=76.46)
+  CMA-PPO后10轮-前10轮: 364.80
+  DDQN最终奖励均值: 7970.00 (std=94.2263)
+  DDQN最后5轮reward: [7900.0, 7979.0, 8173.0, 7903.0, 7923.0]
+
+智能体已保存: models/cmappo_light_poisson.pt
+
+Training Fig. 11/12 curve: heavy-beta
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 18253.90
+Episode 20/300, Avg Reward (last 10): 19847.80
+Episode 30/300, Avg Reward (last 10): 21016.80
+Episode 40/300, Avg Reward (last 10): 21097.10
+Episode 50/300, Avg Reward (last 10): 21833.50
+Episode 60/300, Avg Reward (last 10): 22320.20
+Episode 70/300, Avg Reward (last 10): 22333.00
+Episode 80/300, Avg Reward (last 10): 22563.00
+Episode 90/300, Avg Reward (last 10): 22581.90
+Episode 100/300, Avg Reward (last 10): 23308.40
+Episode 110/300, Avg Reward (last 10): 23479.50
+Episode 120/300, Avg Reward (last 10): 22704.60
+Episode 130/300, Avg Reward (last 10): 23024.10
+Episode 140/300, Avg Reward (last 10): 23220.30
+Episode 150/300, Avg Reward (last 10): 23916.20
+Episode 160/300, Avg Reward (last 10): 23160.90
+Episode 170/300, Avg Reward (last 10): 23182.80
+Episode 180/300, Avg Reward (last 10): 24174.80
+Episode 190/300, Avg Reward (last 10): 24701.20
+Episode 200/300, Avg Reward (last 10): 24721.20
+Episode 210/300, Avg Reward (last 10): 25149.80
+Episode 220/300, Avg Reward (last 10): 25587.20
+Episode 230/300, Avg Reward (last 10): 25925.60
+Episode 240/300, Avg Reward (last 10): 26065.60
+Episode 250/300, Avg Reward (last 10): 26117.40
+Episode 260/300, Avg Reward (last 10): 26187.70
+Episode 270/300, Avg Reward (last 10): 26136.20
+Episode 280/300, Avg Reward (last 10): 26184.70
+Episode 290/300, Avg Reward (last 10): 26260.50
+Episode 300/300, Avg Reward (last 10): 26256.80
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 12491.20, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 12564.10, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 12573.10, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 12667.50, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 12601.20, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 12637.00, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 12671.40, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 12703.30, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 12736.10, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 12698.10, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 12735.80, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 12782.30, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 12763.20, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 12822.40, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 12761.60, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 12779.90, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 12808.10, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 12905.90, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 12789.60, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 12846.40, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 12991.90, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 12783.80, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 12883.40, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 12886.60, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 12850.50, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 12765.20, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 12849.00, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 12878.10, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 12995.90, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 12771.20, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 26256.80 (std=97.40)
+  CMA-PPO后10轮-前10轮: 8002.90
+  DDQN最终奖励均值: 12771.20 (std=172.9322)
+  DDQN最后5轮reward: [12694.0, 12579.0, 12752.0, 13033.0, 12467.0]
+
+智能体已保存: models/cmappo_heavy_beta.pt
+
+Training Fig. 11/12 curve: heavy-poisson
+
+============================================================
+运行CMA-PPO训练 - heavy场景
+  训练轮次: 300, 子帧数: 1000
+  reward_mode: paper_e2e_deadline, action_projection_mode: paper_dynamic_repetition
+  early_stop_patience: 0, eval_window: 50
+  skip_ddqn: False
+============================================================
+
+训练CMA-PPO...
+Episode 10/300, Avg Reward (last 10): 25953.50
+Episode 20/300, Avg Reward (last 10): 27340.90
+Episode 30/300, Avg Reward (last 10): 29603.40
+Episode 40/300, Avg Reward (last 10): 31550.60
+Episode 50/300, Avg Reward (last 10): 31869.10
+Episode 60/300, Avg Reward (last 10): 32491.10
+Episode 70/300, Avg Reward (last 10): 33143.90
+Episode 80/300, Avg Reward (last 10): 32894.60
+Episode 90/300, Avg Reward (last 10): 33880.70
+Episode 100/300, Avg Reward (last 10): 34012.60
+Episode 110/300, Avg Reward (last 10): 34079.30
+Episode 120/300, Avg Reward (last 10): 34163.10
+Episode 130/300, Avg Reward (last 10): 34264.90
+Episode 140/300, Avg Reward (last 10): 34249.20
+Episode 150/300, Avg Reward (last 10): 34356.70
+Episode 160/300, Avg Reward (last 10): 34431.30
+Episode 170/300, Avg Reward (last 10): 34426.40
+Episode 180/300, Avg Reward (last 10): 34351.20
+Episode 190/300, Avg Reward (last 10): 34439.90
+Episode 200/300, Avg Reward (last 10): 34456.10
+Episode 210/300, Avg Reward (last 10): 34370.10
+Episode 220/300, Avg Reward (last 10): 34557.10
+Episode 230/300, Avg Reward (last 10): 34611.00
+Episode 240/300, Avg Reward (last 10): 34655.00
+Episode 250/300, Avg Reward (last 10): 34692.00
+Episode 260/300, Avg Reward (last 10): 34676.90
+Episode 270/300, Avg Reward (last 10): 34735.00
+Episode 280/300, Avg Reward (last 10): 34711.50
+Episode 290/300, Avg Reward (last 10): 34613.00
+Episode 300/300, Avg Reward (last 10): 34658.50
+
+训练CMA-DDQN...
+  DDQN reward_mode: paper_e2e_deadline (论文 L2216-2217 + L2322-2326 'over the 5G-TSN network')
+  DDQN framework: MCG-GF-NOMA (no GB) (论文 L2319-2320 'CMA-DDQN algorithm aided MCG-GF-NOMA framework')
+DDQN Episode 10/300, Avg Reward (last 10): 18092.50, epsilon: 0.9595
+DDQN Episode 20/300, Avg Reward (last 10): 18113.60, epsilon: 0.9145
+DDQN Episode 30/300, Avg Reward (last 10): 18095.90, epsilon: 0.8695
+DDQN Episode 40/300, Avg Reward (last 10): 18224.40, epsilon: 0.8245
+DDQN Episode 50/300, Avg Reward (last 10): 18162.90, epsilon: 0.7795
+DDQN Episode 60/300, Avg Reward (last 10): 18258.30, epsilon: 0.7345
+DDQN Episode 70/300, Avg Reward (last 10): 18253.00, epsilon: 0.6895
+DDQN Episode 80/300, Avg Reward (last 10): 18317.00, epsilon: 0.6445
+DDQN Episode 90/300, Avg Reward (last 10): 18229.60, epsilon: 0.5995
+DDQN Episode 100/300, Avg Reward (last 10): 18335.00, epsilon: 0.5545
+DDQN Episode 110/300, Avg Reward (last 10): 18291.80, epsilon: 0.5095
+DDQN Episode 120/300, Avg Reward (last 10): 18312.00, epsilon: 0.4645
+DDQN Episode 130/300, Avg Reward (last 10): 18352.30, epsilon: 0.4195
+DDQN Episode 140/300, Avg Reward (last 10): 18200.00, epsilon: 0.3745
+DDQN Episode 150/300, Avg Reward (last 10): 18373.70, epsilon: 0.3295
+DDQN Episode 160/300, Avg Reward (last 10): 18365.70, epsilon: 0.2845
+DDQN Episode 170/300, Avg Reward (last 10): 18380.40, epsilon: 0.2395
+DDQN Episode 180/300, Avg Reward (last 10): 18406.90, epsilon: 0.1945
+DDQN Episode 190/300, Avg Reward (last 10): 18421.20, epsilon: 0.1495
+DDQN Episode 200/300, Avg Reward (last 10): 18400.90, epsilon: 0.1045
+DDQN Episode 210/300, Avg Reward (last 10): 18296.80, epsilon: 0.1000
+DDQN Episode 220/300, Avg Reward (last 10): 18255.60, epsilon: 0.1000
+DDQN Episode 230/300, Avg Reward (last 10): 18449.80, epsilon: 0.1000
+DDQN Episode 240/300, Avg Reward (last 10): 18420.80, epsilon: 0.1000
+DDQN Episode 250/300, Avg Reward (last 10): 18486.50, epsilon: 0.1000
+DDQN Episode 260/300, Avg Reward (last 10): 18444.40, epsilon: 0.1000
+DDQN Episode 270/300, Avg Reward (last 10): 18479.40, epsilon: 0.1000
+DDQN Episode 280/300, Avg Reward (last 10): 18387.70, epsilon: 0.1000
+DDQN Episode 290/300, Avg Reward (last 10): 18388.10, epsilon: 0.1000
+DDQN Episode 300/300, Avg Reward (last 10): 18442.00, epsilon: 0.1000
+
+训练统计:
+  CMA-PPO最终奖励均值: 34658.50 (std=122.96)
+  CMA-PPO后10轮-前10轮: 8705.00
+  DDQN最终奖励均值: 18442.00 (std=139.9050)
+  DDQN最后5轮reward: [18535.0, 18401.0, 18550.0, 18457.0, 18538.0]
+
+智能体已保存: models/cmappo_heavy_poisson.pt
+  [checkpoint] Fig.11/12 done, saving...
+Saved simulation results to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl
+========================================================================
+Simulation results saved to C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\results\paper_figures_results.pkl
+========================================================================

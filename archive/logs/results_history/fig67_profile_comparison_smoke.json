@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "generated_at": "2026-06-15T19:15:30",
+    "script": "compare_fig67_profiles.py",
+    "purpose": "side_by_side_fig67_profile_comparison"
+  },
+  "config": {
+    "profiles": [
+      "paper_public",
+      "ceiling_candidate"
+    ],
+    "num_subframes": 20,
+    "eval_runs": 1,
+    "seed": 42,
+    "seed_policy": "Profiles use the same base seed; compare_targets applies per-case seed offsets internally."
+  },
+  "interpretation": {
+    "paper_public": "Clean default track using paper-public assumptions. This remains the default for figure generation.",
+    "diagnostic": "Non-default track for plausible under-specified assumptions. Better numerical alignment here is evidence about the public reproduction ceiling, not a claimed paper parameter set."
+  },
+  "ranking": [
+    {
+      "profile": "paper_public",
+      "track": "paper_public",
+      "normalized_l1": 1.5946682513168087
+    },
+    {
+      "profile": "ceiling_candidate",
+      "track": "diagnostic",
+      "normalized_l1": 2.472666529366545
+    }
+  ],
+  "profiles": {
+    "paper_public": {
+      "track": "paper_public",
+      "paper_public_default": true,
+      "unpublished_assumptions": [],
+      "metadata": {
+        "profile": "paper_public",
+        "paper_public_default": true,
+        "path_loss_exponent": 4.0,
+        "gb_polling_ctus_per_reserved_slot": 1,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "simulation_v4 default theoretical Beta mode window",
+        "unpublished_assumptions": [],
+        "evidence": "Conservative default; keeps all non-paper choices at documented project defaults."
+      },
+      "score": {
+        "absolute_l1": 85.78559932135715,
+        "normalized_l1": 1.5946682513168087
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 32.51366120218579,
+          "target": 40.13,
+          "abs_error": 7.616338797814215,
+          "normalized_abs_error": 0.1897916470923054,
+          "peak_window": null
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 30.808080808080817,
+          "target": 100.0,
+          "abs_error": 69.19191919191918,
+          "normalized_abs_error": 0.6919191919191918,
+          "peak_window": [
+            3,
+            14
+          ]
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 10.05586592178771,
+          "target": 8.68,
+          "abs_error": 1.3758659217877103,
+          "normalized_abs_error": 0.15850989882346894,
+          "peak_window": null
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 21.31147540983606,
+          "target": 13.71,
+          "abs_error": 7.601475409836059,
+          "normalized_abs_error": 0.5544475134818424,
+          "peak_window": [
+            3,
+            14
+          ]
+        }
+      }
+    },
+    "ceiling_candidate": {
+      "track": "diagnostic",
+      "paper_public_default": false,
+      "unpublished_assumptions": [
+        "eta",
+        "effective GB polling CTUs after control overhead",
+        "exact Beta peak extraction rule"
+      ],
+      "metadata": {
+        "profile": "ceiling_candidate",
+        "paper_public_default": false,
+        "path_loss_exponent": 2.0,
+        "gb_polling_ctus_per_reserved_slot": 3,
+        "flow_type_probabilities": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "peak_window_interpretation": "actual flow-peak sensitivity candidate",
+        "unpublished_assumptions": [
+          "eta",
+          "effective GB polling CTUs after control overhead",
+          "exact Beta peak extraction rule"
+        ],
+        "scope": "Fig.6/Beta diagnostic only; not valid for Fig.7 Poisson alignment",
+        "evidence": "Validated by scan_beta_peak_window.py as a plausible sensitivity candidate for the Beta-heavy peak gap; not a paper-public default."
+      },
+      "score": {
+        "absolute_l1": 79.12574475583426,
+        "normalized_l1": 2.472666529366545
+      },
+      "cases": {
+        "poisson_heavy": {
+          "metric": "overall",
+          "value": 80.86253369272237,
+          "target": 40.13,
+          "abs_error": 40.73253369272236,
+          "normalized_abs_error": 1.0150145450466574,
+          "peak_window": null
+        },
+        "beta_heavy": {
+          "metric": "peak",
+          "value": 77.93427230046947,
+          "target": 100.0,
+          "abs_error": 22.065727699530527,
+          "normalized_abs_error": 0.22065727699530527,
+          "peak_window": [
+            3,
+            14
+          ]
+        },
+        "poisson_light": {
+          "metric": "overall",
+          "value": 9.770114942528735,
+          "target": 8.68,
+          "abs_error": 1.0901149425287358,
+          "normalized_abs_error": 0.12558927909317233,
+          "peak_window": null
+        },
+        "beta_light": {
+          "metric": "peak",
+          "value": 28.947368421052634,
+          "target": 13.71,
+          "abs_error": 15.237368421052633,
+          "normalized_abs_error": 1.11140542823141,
+          "peak_window": [
+            2,
+            13
+          ]
+        }
+      }
+    }
+  }
+}

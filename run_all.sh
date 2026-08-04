@@ -2,6 +2,15 @@
 # ============================================================================
 #  Uplink_5G_TSN - Full Paper Figure Generation (Fig.5-12)
 #
+#  Usage:
+#    ./run_all.sh               calibration track (default, R59 adaptive)
+#    ./run_all.sh calibration   same as above
+#    ./run_all.sh fidelity      paper-literal unified track (GAP-7 fix):
+#                               trains _fidelity models if missing, writes
+#                               results/paper_figures_results_fidelity.pkl
+#                               and figures_fidelity/ (never overwrites the
+#                               calibration-track products)
+#
 #  Full configuration matching paper reproduction requirements:
 #    - 1000 subframes, 10 eval runs, 10 TSN trials
 #    - 12 injection counts (5000-60000, step 5000)
@@ -11,10 +20,33 @@
 
 set -euo pipefail
 
+TRACK="${1:-calibration}"
+case "$TRACK" in
+    calibration)
+        MODEL_SUFFIX=""
+        RESULT_NAME="paper_figures_results.pkl"
+        OUT_DIR="figures"
+        TRAIN_FLAG=""
+        ;;
+    fidelity)
+        MODEL_SUFFIX="_fidelity"
+        RESULT_NAME="paper_figures_results_fidelity.pkl"
+        OUT_DIR="figures_fidelity"
+        TRAIN_FLAG="--fidelity-rl"
+        ;;
+    *)
+        echo "ERROR: unknown track '$TRACK'. Use: ./run_all.sh [calibration|fidelity]"
+        exit 2
+        ;;
+esac
+
 echo "========================================================================"
 echo " Uplink_5G_TSN: Full Paper Figure Generation"
 echo " Figures: 5, 6, 7, 8, 9, 10, 11, 12"
 echo " Mode: all (simulate + save + plot)"
+echo " Config track: $TRACK"
+echo " Results file: results/$RESULT_NAME"
+echo " Output dir:   $OUT_DIR"
 echo "========================================================================"
 echo
 
@@ -37,35 +69,35 @@ $PYTHON -c "import numpy, matplotlib, torch" 2>/dev/null || {
 START_EPOCH=$(date +%s)
 
 # Create output directories
-mkdir -p figures results models
+mkdir -p "$OUT_DIR" results models
 
-# Check if trained CMA-PPO models exist
-# Fig.6/7/8 use track="agent" by default, which requires pre-trained models.
-# If models are missing, train them first with train_cmappo_aligned.py.
+# Check if trained CMA-PPO models exist for THIS track.
+# Fig.6/7/8 use track="agent" by default, which requires pre-trained models:
+#   calibration -> models/cmappo_*.pt            (train_cmappo_aligned.py)
+#   fidelity    -> models/cmappo_*_fidelity.pt   (add --fidelity-rl)
 MODELS_MISSING=0
 for model in light_beta light_poisson heavy_beta heavy_poisson; do
-    if [ ! -f "models/cmappo_${model}.pt" ]; then
-        echo "  Missing: models/cmappo_${model}.pt"
+    if [ ! -f "models/cmappo_${model}${MODEL_SUFFIX}.pt" ]; then
+        echo "  Missing: models/cmappo_${model}${MODEL_SUFFIX}.pt"
         MODELS_MISSING=1
     fi
 done
 if [ $MODELS_MISSING -eq 1 ]; then
     echo
     echo "========================================================================"
-    echo " Trained CMA-PPO models missing. Training first..."
-    echo " Required for Fig.6/7/8 agent track (default)."
+    echo " Trained CMA-PPO models missing for track '$TRACK'. Training first..."
     echo "========================================================================"
-    $PYTHON -u train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42
+    # shellcheck disable=SC2086
+    $PYTHON -u train_cmappo_aligned.py $TRAIN_FLAG --episodes 300 --subframes 1000 --profile paper_public --seed 42
 else
-    echo "All trained CMA-PPO models found."
+    echo "All trained CMA-PPO models found for track '$TRACK'."
 fi
 echo
 
-# Record start time
 echo "Start time: $(date)"
 echo
 
-# Run with full configuration
+# Run with full configuration (--config-track: GAP-1 explicit track selection)
 $PYTHON -u generate_paper_figures_v2.py \
     --mode all \
     --figures 5-12 \
@@ -77,22 +109,25 @@ $PYTHON -u generate_paper_figures_v2.py \
     --gateway-aos-model stratified_frame \
     --fig910-assumption-profile fig910_public \
     --fig67-assumption-profile paper_public \
+    --config-track "$TRACK" \
+    --results-file "$RESULT_NAME" \
+    --output-dir "$OUT_DIR" \
     --train-episodes 300 \
     --train-eval-runs 10 \
     --seed 42
 
 echo
 echo "========================================================================"
-echo " All figures generated successfully."
-echo " PNG files: figures/fig5_flow_distributions.png ... fig12_convergence_heavy.png"
-echo " Raw data:  results/paper_figures_results.pkl"
+echo " All figures generated successfully (track: $TRACK)."
+echo " PNG files: $OUT_DIR/fig5_flow_distributions.png ... fig12_convergence_heavy.png"
+echo " Raw data:  results/$RESULT_NAME"
 echo "========================================================================"
 echo
 
-# Run verification
+# Run verification (track-aware since GAP-4)
 echo "Running result verification..."
 echo
-$PYTHON verify_results.py
+$PYTHON verify_results.py --results-file "results/$RESULT_NAME" --figures-dir "$OUT_DIR"
 
 echo
 END_EPOCH=$(date +%s)
