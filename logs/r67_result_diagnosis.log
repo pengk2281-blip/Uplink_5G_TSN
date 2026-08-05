@@ -1,0 +1,130 @@
+config_track=calibration  generated_at=2026-08-05T23:15:29
+
+========================================================================
+Fig.8: successfully transmitted flows (mean over 10 runs)
+========================================================================
+
+[light_beta]
+  scg_cqf                2609.3
+  scg_aos_cqf            2609.3
+  mcg_cqf                4557.2
+  mcg_aos_cqf            4557.2
+  proposed_cqf           5166.6
+  proposed_aos_cqf       5166.6
+  proposed vs MCG (CQF):    +13.37%
+  proposed vs MCG (AoS):    +13.37%
+  proposed vs SCG (CQF):    +98.01%
+
+[light_poisson]
+  scg_cqf                2930.8
+  scg_aos_cqf            2930.8
+  mcg_cqf                5507.6
+  mcg_aos_cqf            5507.6
+  proposed_cqf           5995.8
+  proposed_aos_cqf       5995.8
+  proposed vs MCG (CQF):    +8.86%
+  proposed vs MCG (AoS):    +8.86%
+  proposed vs SCG (CQF):    +104.58%
+
+[heavy_beta]
+  scg_cqf                3516.3
+  scg_aos_cqf            3516.3
+  mcg_cqf                8277.9
+  mcg_aos_cqf            8277.9
+  proposed_cqf          10162.7
+  proposed_aos_cqf      10162.7
+  proposed vs MCG (CQF):    +22.77%
+  proposed vs MCG (AoS):    +22.77%
+  proposed vs SCG (CQF):    +189.02%
+
+[heavy_poisson]
+  scg_cqf                5627.3
+  scg_aos_cqf            5627.3
+  mcg_cqf               12512.2
+  mcg_aos_cqf           12512.2
+  proposed_cqf          14639.9
+  proposed_aos_cqf      14639.9
+  proposed vs MCG (CQF):    +17.01%
+  proposed vs MCG (AoS):    +17.01%
+  proposed vs SCG (CQF):    +160.16%
+
+paper: 'up to 24.02%, especially Poisson'; SCG lowest in all 4
+
+========================================================================
+Fig.9: AoS-CQF vs CQF success-count improvement by injection count
+========================================================================
+
+[Fig.9a closed-loop+level-alarm / beta]
+   injected       cqf   aos_cqf     imp%
+       5000    4996.2    4996.2    +0.00
+      10000    9578.4    9578.4    +0.00
+      15000   12901.7   12901.7    +0.00
+      20000   14698.2   14698.2    +0.00
+      25000   15730.4   15730.4    +0.00
+      30000   16440.4   16440.4    +0.00
+      35000   16991.1   16991.1    +0.00
+      40000   17415.5   17415.5    +0.00
+      45000   17766.1   17766.1    +0.00
+      50000   18062.9   18062.9    +0.00
+      55000   18310.9   18310.9    +0.00
+      60000   18507.2   18507.2    +0.00
+  improvement @60k = +0.00% | max over curve = +0.00%
+
+[Fig.9a closed-loop+level-alarm / poisson]
+   injected       cqf   aos_cqf     imp%
+       5000    5000.1    5000.1    +0.00
+      10000    9985.8    9985.8    +0.00
+      15000   14665.3   14665.3    +0.00
+      20000   18514.5   18514.5    +0.00
+      25000   21491.2   21491.2    +0.00
+      30000   23301.9   23301.9    +0.00
+      35000   23910.3   23910.3    +0.00
+      40000   24004.4   24004.4    +0.00
+      45000   24013.4   24013.4    +0.00
+      50000   24015.2   24015.2    +0.00
+      55000   24015.8   24015.8    +0.00
+      60000   24017.8   24017.8    +0.00
+  improvement @60k = +0.00% | max over curve = +0.00%
+
+[Fig.9b emergency-stop+closed-loop / beta]
+   injected       cqf   aos_cqf     imp%
+       5000    2637.0    2637.0    +0.00
+      10000    5202.4    5270.4    +1.31
+      15000    6943.0    7797.1   +12.30
+      20000    7711.5    9843.0   +27.64
+      25000    8100.3   11280.0   +39.25
+      30000    8344.2   12215.1   +46.39
+      35000    8589.9   12900.5   +50.18
+      40000    8747.2   13404.2   +53.24
+      45000    8778.0   13826.6   +57.51
+      50000    8673.8   14132.5   +62.93
+      55000    8564.7   14364.2   +67.71
+      60000    8479.6   14572.3   +71.85
+  improvement @60k = +71.85% | max over curve = +71.85%
+
+[Fig.9b emergency-stop+closed-loop / poisson]
+   injected       cqf   aos_cqf     imp%
+       5000    2637.0    2637.0    +0.00
+      10000    5272.8    5273.0    +0.00
+      15000    7893.4    7909.7    +0.21
+      20000   10243.2   10533.8    +2.84
+      25000   11779.6   13079.8   +11.04
+      30000   12353.6   15393.4   +24.61
+      35000   12360.4   17212.7   +39.26
+      40000   12145.4   18533.0   +52.59
+      45000   11907.2   19388.2   +62.83
+      50000   11774.6   19891.7   +68.94
+      55000   11738.6   20059.8   +70.89
+      60000   11702.5   20313.6   +73.58
+  improvement @60k = +73.58% | max over curve = +73.58%
+
+paper Fig.9b target: Beta 82.22% / Poisson 70.29% (as injection increases)
+paper Fig.9a: AoS-CQF ~= CQF (improvement near 0)
+
+========================================================================
+Fig.10: latency & psfp_metered utilization @60k injection
+========================================================================
+[cl_la/beta] latency cqf=1162.246 aos=1162.246 | util(psfp_metered) cqf=30.87% aos=30.87%
+[cl_la/poisson] latency cqf=1209.220 aos=1209.220 | util(psfp_metered) cqf=40.06% aos=40.06%
+[es_cl/beta] latency cqf=1161.192 aos=887.207 | util(psfp_metered) cqf=14.43% aos=24.62%
+[es_cl/poisson] latency cqf=1126.982 aos=881.706 | util(psfp_metered) cqf=19.86% aos=34.39%

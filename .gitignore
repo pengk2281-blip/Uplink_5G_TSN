@@ -20,6 +20,15 @@ results/*.csv
 results/*.txt
 results/*.pid
 
+# Rollback snapshots under results/ (large pkl/json snapshots kept on disk
+# only; the *.pkl rule above already covers the pkl files)
+results/backup_*/
+
+# NOTE: logs/ is intentionally NOT ignored — the diagnosis JSON/TXT evidence
+# files there are referenced by docs/dual_track_statement.md §7 (data
+# provenance) and are tracked in version control.  Bulky *.log run logs are
+# still ignored by the *.log rule above.
+
 # Local monitor/status helpers
 .claude/*.lock
 monitor_claude_code.py

@@ -1,0 +1,34 @@
+[2026-08-04 23:12:52] ====================================================================
+[2026-08-04 23:12:52] Uplink_5G_TSN 桌面全量复现编排器 (R66) [DRY-RUN]
+[2026-08-04 23:12:52]   项目根: C:\Users\Administrator\Desktop\test\Uplink_5G_TSN
+[2026-08-04 23:12:52]   日志目录: C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\logs\full_repro_r66
+[2026-08-04 23:12:52]   FIDELITY_EPISODES=100
+[2026-08-04 23:12:52] [stage0_env] 启动: E:\miniconda\python.exe -c import sys; print(sys.version); import numpy, torch; print('numpy', numpy.__version__); print('torch', torch.__version__); print('cuda', torch.cuda.is_available())
+[2026-08-04 23:12:52] [stage0_env] dry-run, 不执行
+[2026-08-04 23:12:52] [stage1_calibration] 启动: E:\miniconda\python.exe -u generate_paper_figures_v2.py --mode all --figures 5-12 --num-subframes 1000 --eval-runs 10 --tsn-trials 10 --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 --utilization-mode psfp_metered --gateway-aos-model stratified_frame --fig910-assumption-profile fig910_public --fig67-assumption-profile paper_public --config-track calibration --train-episodes 300 --train-eval-runs 10 --seed 42
+[2026-08-04 23:12:52] [stage1_calibration] dry-run, 不执行
+[2026-08-04 23:12:52] [stage2_fidelity_rl] 启动: E:\miniconda\python.exe -u train_cmappo_aligned.py --fidelity-rl --episodes 100 --subframes 1000 --profile paper_public --seed 42
+[2026-08-04 23:12:52] [stage2_fidelity_rl] dry-run, 不执行
+[2026-08-04 23:12:52] [stage3_control] _fidelity 模型齐全=False, 使用 track=static
+[2026-08-04 23:12:52] [stage3_control] 启动: E:\miniconda\python.exe -u tools/fidelity_track_control.py --subframes 1000 --runs 3 --track static --out C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\logs\full_repro_r66\fidelity_track_control_full.json
+[2026-08-04 23:12:52] [stage3_control] dry-run, 不执行
+[2026-08-04 23:12:52] [stage4_verify] 启动: E:\miniconda\python.exe -u verify_results.py
+[2026-08-04 23:12:52] [stage4_verify] dry-run, 不执行
+[2026-08-04 23:12:52] 全部阶段完成。
+[2026-08-04 23:13:51] ====================================================================
+[2026-08-04 23:13:51] Uplink_5G_TSN 桌面全量复现编排器 (R66) 
+[2026-08-04 23:13:51]   项目根: C:\Users\Administrator\Desktop\test\Uplink_5G_TSN
+[2026-08-04 23:13:51]   日志目录: C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\logs\full_repro_r66
+[2026-08-04 23:13:51]   FIDELITY_EPISODES=100
+[2026-08-04 23:13:51] [stage0_env] 启动: E:\miniconda\python.exe -c import sys; print(sys.version); import numpy, torch; print('numpy', numpy.__version__); print('torch', torch.__version__); print('cuda', torch.cuda.is_available())
+[2026-08-04 23:13:58] [stage0_env] 成功, 耗时 0:00:06.976112
+[2026-08-04 23:13:58] [stage1_calibration] 启动: E:\miniconda\python.exe -u generate_paper_figures_v2.py --mode all --figures 5-12 --num-subframes 1000 --eval-runs 10 --tsn-trials 10 --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 --utilization-mode psfp_metered --gateway-aos-model stratified_frame --fig910-assumption-profile fig910_public --fig67-assumption-profile paper_public --config-track calibration --train-episodes 300 --train-eval-runs 10 --seed 42
+[2026-08-05 10:18:39] [stage1_calibration] 成功, 耗时 11:04:40.816612
+[2026-08-05 10:18:39] [stage2_fidelity_rl] 启动: E:\miniconda\python.exe -u train_cmappo_aligned.py --fidelity-rl --episodes 100 --subframes 1000 --profile paper_public --seed 42
+[2026-08-05 14:57:18] [stage2_fidelity_rl] 成功, 耗时 4:38:38.920549
+[2026-08-05 14:57:18] [stage3_control] _fidelity 模型齐全=True, 使用 track=agent
+[2026-08-05 14:57:18] [stage3_control] 启动: E:\miniconda\python.exe -u tools/fidelity_track_control.py --subframes 1000 --runs 3 --track agent --out C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\logs\full_repro_r66\fidelity_track_control_full.json
+[2026-08-05 15:02:53] [stage3_control] 成功, 耗时 0:05:35.141936
+[2026-08-05 15:02:53] [stage4_verify] 启动: E:\miniconda\python.exe -u verify_results.py
+[2026-08-05 15:02:57] [stage4_verify] 成功, 耗时 0:00:04.251732
+[2026-08-05 15:02:57] 全部阶段完成。

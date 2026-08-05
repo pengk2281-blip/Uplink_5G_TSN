@@ -1,0 +1,83 @@
+========================================================================
+  Paper Figure Verification Report
+========================================================================
+
+  Generated: 2026-08-05T23:15:29
+  Config track: calibration
+
+------------------------------------------------------------------------
+  1. Configuration Check
+------------------------------------------------------------------------
+    num_subframes...................... 1000  [OK]
+    eval_runs.......................... 10  [OK]
+    tsn_trials......................... 10  [OK]
+    train_episodes..................... 300  [OK]
+    seed............................... 42  [OK]
+    injection_counts................... 12  [OK]
+
+  Config: ALL CHECKS PASSED
+
+------------------------------------------------------------------------
+  2. Fig.6/7 Result Alignment (GB vs MCG improvement)
+------------------------------------------------------------------------
+
+    Scenario               Metric       Actual   Target    Delta Status
+    ©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤
+    beta_light             peak         15.25%   13.71% +   1.54  [PASS]
+    beta_heavy             peak         76.60%  100.00%  -23.40  [FAIL]
+    poisson_light          overall       8.65%    8.68%   -0.03  [PASS]
+    poisson_heavy          overall      43.08%   40.13% +   2.95  [PASS]
+
+    Scenario               Metric         Actual   Target       Note
+    ©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤ ©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+    beta_light SCG         overall_scg    77.49%   18.29%
+    beta_heavy SCG         overall_scg   500.27% ~ 600.00%
+    poisson_light SCG      overall_scg    80.76%   12.97%
+    poisson_heavy SCG      overall_scg   197.36%   88.06%
+
+    Absolute L1 error:  27.91 pp
+    Normalized L1:      0.4229
+
+  Fig.6/7: SOME SCENARIOS OUTSIDE TOLERANCE (PASS<=5pp, WARN<=15pp)
+
+------------------------------------------------------------------------
+  3. Generated PNG Files
+------------------------------------------------------------------------
+
+    fig5_flow_distributions.png  (  295.9 KB)  Traffic arrival models (Beta / Poisson)
+    fig6_5g_side_beta.png  (  552.9 KB)  GB-vs-MCG improvement (Beta distribution)
+    fig7_5g_side_poisson.png  (  712.2 KB)  GB-vs-MCG improvement (Poisson distribution)
+    fig8_5g_tsn_comparison.png  (  256.1 KB)  Six-scheme comparison (AoS + CQF)
+    fig9_injection_comparison.png  (  295.5 KB)  TSN success count vs injected flows
+    fig10_latency_utilization.png  (  614.8 KB)  TSN latency and utilization
+    fig11_convergence_light.png  (  409.9 KB)  CMA-PPO convergence (light scenario)
+    fig12_convergence_heavy.png  (  282.4 KB)  CMA-PPO convergence (heavy scenario)
+
+  PNGs: ALL 8 FIGURES PRESENT
+
+------------------------------------------------------------------------
+  4. Trained Model Files
+------------------------------------------------------------------------
+
+    models\cmappo_light_beta.pt  (  949.0 KB)
+    models\cmappo_light_poisson.pt  (  949.2 KB)
+    models\cmappo_heavy_beta.pt  (  949.0 KB)
+    models\cmappo_heavy_poisson.pt  (  949.2 KB)
+
+  Models: ALL 4 CHECKPOINTS PRESENT
+
+------------------------------------------------------------------------
+  5. Training Curves (Fig.11/12)
+------------------------------------------------------------------------
+
+    light/beta: CMA-PPO=4933.00 (300 ep), DDQN=4472.00 (300 ep)
+    light/poisson: CMA-PPO=5782.00 (300 ep), DDQN=4989.00 (300 ep)
+    heavy/beta: CMA-PPO=12744.00 (300 ep), DDQN=7310.00 (300 ep)
+    heavy/poisson: CMA-PPO=18562.00 (300 ep), DDQN=10681.00 (300 ep)
+
+========================================================================
+  Summary
+========================================================================
+
+  - Fig.6/7 out of tolerance: beta_heavy
+

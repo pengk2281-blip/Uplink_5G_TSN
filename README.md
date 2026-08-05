@@ -8,6 +8,7 @@
 > - Fig.10 utilization_mode='psfp_metered' (Round 34 fix, 趋势方向修正)
 > - 评估 metric 默认 'deadline_satisfied' (匹配 Eq.17 N_suc)
 > 最新状态请参考 HANDOFF_ROUND38.md. 下方 poll=2.0 引用为历史记录, 当前值为 1.0.
+> **更新 (2026-08-06, R67 后)**: 当前权威状态见 `docs/dual_track_statement.md`（双轨复现声明：校准轨 NormL1(3q)=0.0559；Fig.8 网关容量乘数已按论文 L1959-1961 修复为 1，四场景端到端改进落入论文 ≤24.02% 区间）。HANDOFF_ROUND38.md 及本 README 正文为历史快照。
 
 ## 论文信息
 

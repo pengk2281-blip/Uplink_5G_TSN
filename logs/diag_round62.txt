@@ -1,0 +1,23 @@
+﻿============================================================================================================================================
+Round 62: Diagnostic - GF/GB Statistics (500sf x 3runs, R59 config)
+Goal: Identify why BeH and PoH are coupled
+R59: BeL=14.58 PoL=8.89 PoH=42.60 BeH=74.50 (500sf)
+============================================================================================================================================
+
+Label    Dist     Scenario    Flows   GF_Suc  GF_Fail   GF_Col  GF_SINR  GB_Cand GB_Attempt   GB_Suc  GB_Fail  GB_Rate    Col%   Cand%  CapUtil
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BeL      beta     light        4760     2236     2524      780     1744     2524       1381      324     1056    23.5%   16.4%   53.0%    54.7%
+PoL      poisson  light        4978     2787     2191      574     1618     2191       1244      248      996    19.9%   11.5%   44.0%    56.8%
+BeH      beta     heavy       24711     4193    20518    17242     3276    17242       9430     2450     6980    26.0%   69.8%   69.8%    54.7%
+PoH      poisson  heavy       25079     6606    18473    13756     4717    13756       7373     2814     4559    38.2%   54.9%   54.9%    53.6%
+
+Column definitions:
+  GF_Suc/GF_Fail    : GF transmission success/failure count
+  GF_Col/GF_SINR    : GF failures by reason (collision vs SINR)
+  GB_Cand           : GF failures that became GB candidates (after filter)
+  GB_Attempt        : GB candidates that were actually polled (within capacity)
+  GB_Suc/GB_Fail    : GB retransmission success/failure
+  GB_Rate           : GB success rate = GB_Suc / GB_Attempt
+  Col%              : Collision failure rate = GF_Col / (GF_Suc + GF_Fail)
+  Cand%             : GB candidate rate = GB_Cand / (GF_Suc + GF_Fail)
+  CapUtil           : Capacity utilization = GB_Attempt / GB_Cand (how many candidates were served)
