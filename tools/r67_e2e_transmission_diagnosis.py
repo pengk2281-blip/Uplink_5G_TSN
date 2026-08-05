@@ -168,7 +168,8 @@ def pct(a: float, b: float) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--subframes", type=int, default=1000)
-    ap.add_argument("--combos", default="poisson_heavy,beta_heavy,poisson_light")
+    ap.add_argument("--combos",
+                    default="poisson_heavy,beta_heavy,poisson_light,beta_light")
     ap.add_argument("--config-track", default="calibration")
     ap.add_argument("--models-dir", default=str(ROOT / "models"))
     ap.add_argument("--out", default=str(ROOT / "logs" / "r67_e2e_diagnosis.json"))
@@ -200,27 +201,26 @@ def main() -> int:
             for key in ACCESS_KEYS:
                 row[key] = e2e_replay(params, stage["arrivals"][key],
                                       "cqf", mult)
+                row[f"{key}_aos"] = e2e_replay(params, stage["arrivals"][key],
+                                               "aos_cqf", mult)
             row["imp_e2e_pct"] = pct(row["gb_enhanced"], row["mcg_no_gb"])
             row["t_gb"] = row["gb_enhanced"] / max(1, stage["n5g"]["gb_enhanced"])
             row["t_mcg"] = row["mcg_no_gb"] / max(1, stage["n5g"]["mcg_no_gb"])
+            row["aos_equals_cqf"] = all(
+                row[f"{k}_aos"] == row[k] for k in ACCESS_KEYS)
+            row["aos_imp_e2e_pct"] = pct(row["gb_enhanced_aos"],
+                                         row["mcg_no_gb_aos"])
             entry["e2e_cqf"][f"mult{mult}"] = row
             print(f"  mult={mult}: MCG={row['mcg_no_gb']:.0f} "
                   f"GB={row['gb_enhanced']:.0f} imp={row['imp_e2e_pct']:.2f}% "
-                  f"(t_gb={row['t_gb']:.3f}, t_mcg={row['t_mcg']:.3f})",
+                  f"(t_gb={row['t_gb']:.3f}, t_mcg={row['t_mcg']:.3f}) "
+                  f"AoS==CQF: {row['aos_equals_cqf']} "
+                  f"[AoS imp={row['aos_imp_e2e_pct']:.2f}%]",
                   flush=True)
-
-        # AoS vs CQF 等价性检查 (生产乘数)
-        aos = {k: e2e_replay(params, stage["arrivals"][k], "aos_cqf", prod_mult)
-               for k in ACCESS_KEYS}
-        entry["aos_cqf_production"] = aos
-        entry["aos_equals_cqf"] = all(
-            aos[k] == entry["e2e_cqf"][f"mult{prod_mult}"][k]
-            for k in ACCESS_KEYS)
 
         print(f"  5G: MCG={entry['n5g']['mcg_no_gb']} "
               f"GB={entry['n5g']['gb_enhanced']} imp={entry['imp_5g_pct']:.2f}%"
-              f" | zero_margin={entry['zero_margin']}"
-              f" | AoS==CQF@mult{prod_mult}: {entry['aos_equals_cqf']}",
+              f" | zero_margin={entry['zero_margin']}",
               flush=True)
         results[combo] = entry
 

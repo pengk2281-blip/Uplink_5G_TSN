@@ -580,3 +580,80 @@ P7_5_DIAGNOSIS: Dict[str, Any] = {
     ),
     "resolution": "accepted_as_paper_faithful",
 }
+
+
+# ── R67 (2026-08-05): Fig.8 gateway-capacity multiplier fix ──────────
+R67_FIG8_FIX: Dict[str, Any] = {
+    "issue": (
+        "R67: Fig.8 E2E proposed-vs-MCG overshoot (+58.5% BeH / +43.5% PoH "
+        "at R66) vs paper 'up to 24.02%' (L2148-2151)"
+    ),
+    "root_cause": (
+        "_fig8_tsn_success_count in generate_paper_figures_v2.py multiplied "
+        "the BS-gateway egress capacity by an unpublished knob "
+        "(heavy=4, light=2), originating from a misreading of paper "
+        "L2158-2162 ('TSN has not reached the switch's forwarding "
+        "capacity'). With mult>=2 the gateway never queues, so both GB and "
+        "MCG flows transmit with zero TSN-side loss (t_gb=t_mcg=1.0), "
+        "making E2E improvement equal to the 5G-side improvement — "
+        "structurally contradicting the paper's own numbers "
+        "(E2E <=24.02% vs 5G-side PoH 40.13%, L2120)."
+    ),
+    "paper_evidence": (
+        "L1959-1961: 'The forwarding queue length of each switch is set as "
+        "3, and we assume there is no cache in each switch.' Eq.(11) "
+        "(L1006-1019) and Eq.(16b) (L1157-1159) bound per-link forwarding "
+        "capacity by Q_size. The BS gateway egress is a single link, so its "
+        "capacity is Q_size=3, i.e. multiplier=1 (the paper-literal value, "
+        "NOT a value chosen to fit 24.02%)."
+    ),
+    "fix": "multiplier = 1 for all scenarios (commit 6bcb3a4)",
+    "validation_rounds": (
+        "Two independent 1000sf diagnosis rounds "
+        "(tools/r67_e2e_transmission_diagnosis.py, logs/r67_e2e_diagnosis*.json): "
+        "mult=1 gives PoH +16.81->+16.88%, BeH +23.35->+23.84% across rounds; "
+        "t_gb=0.76-0.78 vs t_mcg=0.96-0.98 (GB flows arrive later after "
+        "retransmissions, suffer finite-capacity queueing); light scenarios "
+        "nearly unchanged; AoS==CQF holds in all 12 combos (4 scenarios x 3 "
+        "multipliers), consistent with paper L2159-2161."
+    ),
+    "production_rerun": {
+        "config": "calibration track, 1000 subframes x 10 runs, --figures 8",
+        "before_fix_mult_4_2": {
+            "light_beta": 13.76, "light_poisson": 8.93,
+            "heavy_beta": 58.54, "heavy_poisson": 43.49,
+        },
+        "after_fix_mult_1": {
+            "light_beta": 13.37, "light_poisson": 8.86,
+            "heavy_beta": 22.77, "heavy_poisson": 17.01,
+        },
+        "paper_claim": "up to 24.02%, especially with the Poisson distribution",
+        "status": (
+            "All four scenarios now inside the paper's <=24.02% envelope "
+            "(max = 22.77% BeH, 1.25pp below the paper max 24.02%). This is "
+            "reported as 'within envelope', not as 'aligned to 24.02'."
+        ),
+    },
+    "superseded_hypothesis": (
+        "R66 'same-origin hypothesis' (Fig.8 overshoot and BeH 5G-side "
+        "undershoot share one cause) is DISCARDED: BeH is a 5G-side metric "
+        "computed before the TSN stage and is unaffected by gateway "
+        "capacity. The BeH peak gap (76.6% vs ~100%) remains an independent "
+        "open problem (B4 track)."
+    ),
+    "residual_observations": [
+        (
+            "Direction mismatch: paper says 'especially Poisson', but after "
+            "the fix BeH +22.77% > PoH +17.01%. Both values satisfy the "
+            "paper's stated envelope; the ordering mismatch is recorded, "
+            "not chased (no paper-faithful knob may be tuned to reverse it)."
+        ),
+        (
+            "Fig.9b Beta-vs-Poisson gap remains independent of this fix "
+            "(Fig.9 data carried forward unchanged): Beta +71.85% vs paper "
+            "82.22% (-10.4pp), direction still inverted vs paper."
+        ),
+    ],
+    "diagnosis_date": "2026-08-05",
+    "resolution": "fixed_paper_literal",
+}
