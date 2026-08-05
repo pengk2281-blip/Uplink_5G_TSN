@@ -564,13 +564,33 @@ def _fig8_tsn_success_count(
     scenario: str = "light",
 ) -> float:
     arrivals_copy = [[copy.deepcopy(flow) for flow in batch] for batch in arrivals]
-    # 论文 L2159-2162: Fig.8 中 TSN 转发容量不应成为瓶颈（"has not reached
-    # the switch's forwarding capacity"）。Heavy 场景流量大，需更大入口容量
-    # 确保 AoS gain 不显现（论文 Fig.8 "only proves MCG framework superiority"）。
-    # Fig. 8 mixes 5G-TSN flows over a 7-switch TSN graph. Eq. (16b) is a
-    # per-link constraint, so use multiple effective gateway egress links here.
-    # Fig. 9/10 keep the single-ingress stress-test capacity.
-    multiplier = 4 if scenario == "heavy" else 2
+    # R67 fix (2026-08-05): gateway egress capacity = paper-literal Q_size.
+    # Paper L1959-1961: "The forwarding queue length of each switch is set
+    # as 3, and we assume there is no cache in each switch." Eq. (11)/(16b)
+    # constrain each TSN link to <= Q_size flows per slot. The BS gateway
+    # egress (BS -> switch_1) is a single TSN link, so its injection
+    # capacity is Q_size = params.tsn_queue_size, i.e. multiplier = 1.
+    #
+    # The previous multiplier (heavy=4, light=2) was an unpublished
+    # calibration knob introduced from a misreading of paper L2158-2162
+    # ("the number of flows injected into the TSN has not reached the
+    # switch's forwarding capacity"). That passage only states the
+    # AoS-enhanced CQF shows NO advantage in Fig. 8 (AoS == CQF); it does
+    # not imply undamped GB-vs-MCG E2E pass-through. The paper's own
+    # numbers require damping: E2E improvement "up to 24.02%" (L2148-2151)
+    # vs 5G-side 40.13% (L2120).
+    #
+    # R67 diagnosis (logs/r67_e2e_diagnosis.json, 1000sf, agent track,
+    # two independent rounds):
+    #   mult=1: heavy E2E imp +16.9% (poisson) / +23.8% (beta) -- inside
+    #           the paper's "up to 24.02%" band; t_gb=0.76-0.78 vs
+    #           t_mcg=0.96-0.98 (GB flows arrive later at the gateway with
+    #           less deadline margin, losing more under finite-capacity
+    #           queuing). Light combos essentially unchanged. AoS == CQF
+    #           preserved in all 12 (combo x multiplier) cases.
+    #   mult=2/4: t_gb = t_mcg = 1.0, E2E imp +43%/+58% -- contradicts the
+    #           paper's E2E < 5G-side structure.
+    multiplier = 1
     return _simulate_tsn_scheduler(
         params,
         arrivals_copy,
