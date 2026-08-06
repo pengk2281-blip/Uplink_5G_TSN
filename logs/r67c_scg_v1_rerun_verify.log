@@ -1,0 +1,93 @@
+new generated_at=2026-08-06T14:02:28  old generated_at=2026-08-06T12:10:13
+
+==============================================================================
+1) fig6_7: vs-MCG main target preservation (new vs old, totals criterion)
+==============================================================================
+
+[beta_light]
+  totals(new)  gb=5218.2 mcg=4577.2 scg=4126.6
+  totals(old)  gb=5201.3 mcg=4557.8 scg=2969.3
+  vs-MCG(new)=+14.00%  vs-MCG(old)=+14.12%  d=-0.11pp
+  vs-SCG(new)=+26.45%  vs-SCG(old)=+75.17%  V1-expect=+23.71%  paper=+18.29%
+
+[beta_heavy]
+  totals(new)  gb=13375.8 mcg=8461.7 scg=5503.7
+  totals(old)  gb=13322.1 mcg=8464.3 scg=3967.4
+  vs-MCG(new)=+58.07%  vs-MCG(old)=+57.39%  d=+0.68pp
+  vs-SCG(new)=+143.03%  vs-SCG(old)=+235.79%  V1-expect=+109.74%  paper=+600.00%
+
+[poisson_light]
+  totals(new)  gb=6040.2 mcg=5546.6 scg=4589.2
+  totals(old)  gb=6050.1 mcg=5568.2 scg=3347.0
+  vs-MCG(new)=+8.90%  vs-MCG(old)=+8.65%  d=+0.24pp
+  vs-SCG(new)=+31.62%  vs-SCG(old)=+80.76%  V1-expect=+33.18%  paper=+12.97%
+
+[poisson_heavy]
+  totals(new)  gb=18745.3 mcg=13065.2 scg=8712.8
+  totals(old)  gb=18704.5 mcg=13073.2 scg=6290.2
+  vs-MCG(new)=+43.48%  vs-MCG(old)=+43.08%  d=+0.40pp
+  vs-SCG(new)=+115.15%  vs-SCG(old)=+197.36%  V1-expect=+91.65%  paper=+88.06%
+
+per-run SCG totals (variance check):
+  beta_light new: mean=4126.6 std=51.8 min=4030.0 max=4239.0
+  beta_light old: mean=2969.3 std=43.8 min=2920.0 max=3040.0
+  beta_heavy new: mean=5503.7 std=59.2 min=5418.0 max=5586.0
+  beta_heavy old: mean=3967.4 std=83.8 min=3768.0 max=4092.0
+  poisson_light new: mean=4589.2 std=104.2 min=4431.0 max=4811.0
+  poisson_light old: mean=3347.0 std=54.2 min=3277.0 max=3418.0
+  poisson_heavy new: mean=8712.8 std=101.7 min=8586.0 max=8856.0
+  poisson_heavy old: mean=6290.2 std=97.1 min=6190.0 max=6480.0
+
+==============================================================================
+2) fig8: six-scheme means, proposed vs MCG, AoS==CQF, SCG baseline
+==============================================================================
+
+[light_beta]
+  scg_cqf            new=  3592.3  old=  2609.3  d=  +983.0
+  scg_aos_cqf        new=  3592.3  old=  2609.3  d=  +983.0
+  mcg_cqf            new=  4563.0  old=  4557.2  d=    +5.8
+  mcg_aos_cqf        new=  4563.0  old=  4557.2  d=    +5.8
+  proposed_cqf       new=  5173.4  old=  5166.6  d=    +6.8
+  proposed_aos_cqf   new=  5173.4  old=  5166.6  d=    +6.8
+  proposed vs MCG: new=+13.38%  old=+13.37%  (paper 'up to 24.02%')
+  AoS-CQF==CQF elementwise: True   SCG lowest of 6: True
+
+[light_poisson]
+  scg_cqf            new=  3972.1  old=  2930.8  d= +1041.3
+  scg_aos_cqf        new=  3972.1  old=  2930.8  d= +1041.3
+  mcg_cqf            new=  5540.9  old=  5507.6  d=   +33.3
+  mcg_aos_cqf        new=  5540.9  old=  5507.6  d=   +33.3
+  proposed_cqf       new=  6021.5  old=  5995.8  d=   +25.7
+  proposed_aos_cqf   new=  6021.5  old=  5995.8  d=   +25.7
+  proposed vs MCG: new=+8.67%  old=+8.86%  (paper 'up to 24.02%')
+  AoS-CQF==CQF elementwise: True   SCG lowest of 6: True
+
+[heavy_beta]
+  scg_cqf            new=  4799.4  old=  3516.3  d= +1283.1
+  scg_aos_cqf        new=  4799.4  old=  3516.3  d= +1283.1
+  mcg_cqf            new=  8261.5  old=  8277.9  d=   -16.4
+  mcg_aos_cqf        new=  8261.5  old=  8277.9  d=   -16.4
+  proposed_cqf       new= 10169.6  old= 10162.7  d=    +6.9
+  proposed_aos_cqf   new= 10169.6  old= 10162.7  d=    +6.9
+  proposed vs MCG: new=+23.10%  old=+22.77%  (paper 'up to 24.02%')
+  AoS-CQF==CQF elementwise: True   SCG lowest of 6: True
+
+[heavy_poisson]
+  scg_cqf            new=  7498.8  old=  5627.3  d= +1871.5
+  scg_aos_cqf        new=  7498.8  old=  5627.3  d= +1871.5
+  mcg_cqf            new= 12513.3  old= 12512.2  d=    +1.1
+  mcg_aos_cqf        new= 12513.3  old= 12512.2  d=    +1.1
+  proposed_cqf       new= 14625.1  old= 14639.9  d=   -14.8
+  proposed_aos_cqf   new= 14625.1  old= 14639.9  d=   -14.8
+  proposed vs MCG: new=+16.88%  old=+17.01%  (paper 'up to 24.02%')
+  AoS-CQF==CQF elementwise: True   SCG lowest of 6: True
+
+==============================================================================
+3) carry-forward: fig5 / fig9_10 / fig11_12 new vs backup
+==============================================================================
+  fig5       value_diffs=0  object_ref_diffs=0
+  fig9_10    value_diffs=0  object_ref_diffs=0
+  fig11_12   value_diffs=0  object_ref_diffs=4
+
+schema_version new/old: 1 1
+config new: {'num_subframes': 1000, 'eval_runs': 10, 'seed': 42, 'config_track': 'calibration'}

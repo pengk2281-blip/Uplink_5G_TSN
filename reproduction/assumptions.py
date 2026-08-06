@@ -859,14 +859,42 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "workflow with ../scg_krep_r67c.patch)."
     ),
     "production_rerun": (
-        "In progress (2026-08-06, schtasks R67C_F678): generate_paper_"
-        "figures_v2 --figures 6-8 --skip-training --config-track "
-        "calibration --num-subframes 1000 --eval-runs 10 --seed 42, "
-        "merging into results/paper_figures_results.pkl; pre-rerun pkl "
-        "(with verified cap_first fig9_10) backed up to "
-        "results/backup_pre_r67c_scg_v1/. Log: logs/r67c_fig678_rerun.log."
+        "DONE & VERIFIED (2026-08-06, schtasks R67C_F678, EXITCODE=0): "
+        "generate_paper_figures_v2 --figures 6-8 --skip-training "
+        "--config-track calibration --num-subframes 1000 --eval-runs 10 "
+        "--seed 42; pre-rerun pkl backed up to "
+        "results/backup_pre_r67c_scg_v1/. Verification "
+        "(tools/r67c_scg_v1_rerun_verify.py, verify_results.py): "
+        "(1) vs-MCG main targets preserved within run noise (official "
+        "metric: BeL 15.25->14.36 PASS, PoL 8.65->8.90 PASS, PoH "
+        "43.08->43.48 PASS, BeH 76.60->76.73 pre-existing FAIL; totals "
+        "criterion deltas <=0.9pp). Not bit-identical to the pre-adoption "
+        "pkl by design: isolation changed the RNG stream relative to the "
+        "old no-isolation production runs. "
+        "(2) vs-SCG converges in all 4 cases (old->new): beta_light "
+        "peak_scg 77.49->30.55 (paper 18.29), poisson_light overall_scg "
+        "80.76->31.62 (paper 12.97), poisson_heavy overall_scg "
+        "197.36->115.15 (paper 88.06), beta_heavy peak_scg "
+        "500.27->314.42 (~600 rough, moves away as registered). "
+        "Production SCG gain is a stable x1.37-1.39 across cases; light "
+        "lands near the V1 diagnostic expectation (26.45 vs 23.71 / "
+        "31.62 vs 33.18 overall), heavy stays above V1's single-run "
+        "kappa-rescaling point estimates (143.03 vs 109.74 / 115.15 vs "
+        "91.65) — kappa rescaling was a one-run approximation, true "
+        "K-rep on fresh streams is measured here. Remaining structural "
+        "gap: light SCG/MCG ratio 0.83-0.90 vs paper-implied 0.96; "
+        "registered, not chased (no paper-faithful lever left except "
+        "SCG latency-accounting semantics). "
+        "(3) fig8: proposed vs MCG 13.38/8.67/23.10/16.88 all within the "
+        "paper '<=24.02%' interval; AoS==CQF elementwise in all 4 "
+        "scenarios; SCG strengthened (+983..+1871 flows) yet still the "
+        "lowest of 6 schemes in all 4 scenarios; MCG/proposed move "
+        "<=33 flows. "
+        "(4) carry-forward: fig5 diff=0, fig9_10 diff=0 (cap_first "
+        "intact), fig11_12 0 value diffs (4 agent object refs). "
+        "Log: logs/r67c_fig678_rerun.log."
     ),
-    "status": "v1_adopted_production_rerun_in_progress",
+    "status": "v1_adopted_production_verified",
     "diagnosis_date": "2026-08-06",
-    "resolution": "adopted_verification_passed_rerun_pending",
+    "resolution": "adopted_and_verified_structural_gap_registered",
 }
