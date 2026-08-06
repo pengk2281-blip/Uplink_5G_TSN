@@ -1197,9 +1197,14 @@ class FullSimulationV4:
                 devices, flows = zip(*flows_data)
                 devices = list(devices)
                 flows_list = list(flows)
-                access_rng_state = (
-                    np.random.get_state() if paired_framework_randomness else None
-                )
+                # R67c isolation (2026-08-06): always snapshot the pre-access
+                # RNG state and restore it after the last framework (scg_gb),
+                # so framework-side draws (notably SCG's K-repetition channel
+                # re-draws after the V1 decode-parity adoption) never leak
+                # into later traffic generation. paired_framework_randomness
+                # additionally controls the per-framework restore below
+                # (same-channel comparison semantics).
+                access_rng_state = np.random.get_state()
 
                 # Fig. 6/7 are 5G-side figures. Default success_metric=
                 # "deadline_satisfied" matches Eq.17 N_suc definition (decoded
@@ -1251,11 +1256,11 @@ class FullSimulationV4:
                     flows_scg_gb, results_scg_gb, self.params.slot_duration_ms, success_metric
                 )
                 scg_gb_counts.append(scg_gb_ok)
-                if paired_framework_randomness:
-                    # Diagnostic mode: compare frameworks against the same
-                    # access/channel random sample and keep later traffic
-                    # generation independent of framework-specific draws.
-                    np.random.set_state(access_rng_state)
+                # R67c isolation: unconditionally restore the pre-access state
+                # after the last framework so later traffic generation is
+                # independent of framework-specific draws (previously only in
+                # paired_framework_randomness diagnostic mode).
+                np.random.set_state(access_rng_state)
 
                 # 累积诊断统计 (使用GB增强框架的stats)
                 for key in diag_totals:
@@ -1576,6 +1581,14 @@ class FullSimulationV4:
                 mcg_counts.append(mcg_ok)
 
                 # SCG — 静态配置
+                # R67c isolation (2026-08-06): SCG is the last framework in this
+                # path; its internal RNG draws (increased by the V1 K-repetition
+                # decode parity adoption) must NOT leak into the next subframe's
+                # traffic generation, otherwise gb/mcg reproducibility depends on
+                # SCG implementation details. Same semantics as the static path's
+                # paired_framework_randomness tail restore ("keep later traffic
+                # generation independent of framework-specific draws").
+                rng_state_before_scg = np.random.get_state()
                 flows_scg = _clone_flows(flows_list)
                 results_scg, stats_scg = frameworks['scg'].process_subframe(
                     devices, flows_scg, subframe
@@ -1584,6 +1597,7 @@ class FullSimulationV4:
                     flows_scg, results_scg, self.params.slot_duration_ms, success_metric
                 )
                 scg_counts.append(scg_ok)
+                np.random.set_state(rng_state_before_scg)
 
                 for key in diag_totals:
                     if key in stats_gb:
@@ -1808,6 +1822,13 @@ class FullSimulationV4:
 
                 slot_duration_ms = self.params.slot_duration_ms
 
+                # R67c isolation (2026-08-06): snapshot before the first
+                # framework and restore after the last (SCG), so framework
+                # draws (notably SCG's K-repetition re-draws after the V1
+                # decode-parity adoption) never leak into the next subframe's
+                # traffic generation. Consistent with the Fig.6/7 paths.
+                rng_state_before_access = np.random.get_state()
+
                 # --- GB增强 (5G + TSN) ---
                 flows_copy = _clone_flows(flows_list)
                 results_gb, stats_gb = frameworks['gb_enhanced'].process_subframe(
@@ -1858,6 +1879,10 @@ class FullSimulationV4:
                         flows_copy3, results_scg, tsn_scg, slot_duration_ms
                     )))
                 scg_5g_run.append(scg_5g_count)
+
+                # R67c isolation: restore pre-access state (closes the
+                # snapshot taken before the GB framework above).
+                np.random.set_state(rng_state_before_access)
 
             results['gb_e2e'].append(gb_e2e_run)
             results['mcg_e2e'].append(mcg_e2e_run)

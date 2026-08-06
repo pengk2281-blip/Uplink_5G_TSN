@@ -1367,8 +1367,12 @@ def _scg_latency_slots(params: SystemParameters,
     - T^wait_m = wait_slots (from generation to next subframe start)
     - T^trans_m = slot_index + 1 (from subframe start to transmission completion)
 
-    SCG does NOT implement K-repetition (only 1 decoding attempt), so T_trans
-    is the actual slot position within the subframe, NOT the MCG window size.
+    R67c V1 adoption (2026-08-06): SCG now implements K-repetition decode
+    parity with MCG (see _process_scg_gf_common), but the latency accounting
+    deliberately stays `wait_slots + slot_index + 1` and does NOT move with
+    the repetition index at which decoding succeeds: the paper (L2143-2147)
+    attributes the SCG disadvantage solely to waiting for the next subframe,
+    so only that latency mechanism is kept.
 
     Round 15 fix (2026-07-22): Previously used `wait_slots + num_slots` where
     num_slots was the MCG window size (4). This overestimated latency by up to
@@ -1439,7 +1443,7 @@ def _process_scg_gf_common(owner,
             ),
             stage="gf",
             cg_id=0,
-            repetition=1,  # SCG does 1 decoding attempt (no K-repetition)
+            repetition=1,
             flow_snapshot=flow
         ))
         flow.is_received_at_bs = True
@@ -1448,6 +1452,81 @@ def _process_scg_gf_common(owner,
     for device_id in failed:
         if device_id not in success_ids:
             failed_ids.add(device_id)
+
+    # R67c V1 adoption (2026-08-06): SCG decode parity with MCG
+    # K-repetition. 逐位镜像 tools/scg_v1_decode_parity.py::process_scg_krep
+    # (对照工具 scg_v1_adoption_control.py::equivalence_check 依赖 RNG 消耗
+    # 顺序完全一致):
+    #   - K(slot s) = num_slots - s, 对应 MCG 静态 max_repetitions = 4/3/2/1
+    #     (system_model_v3.get_cg_configurations, 起始偏移 = slot index);
+    #   - Round 7 语义: CTU 固定 (rb/signature/slot 不变), 每次重试只重抽
+    #     channel gain; collision CTU 的流在所有重试中持续 collision
+    #     (K-repetition 只救 SINR 失败, 不救碰撞);
+    #   - 重试成功的时延仍记 _scg_latency_slots (wait + slot_index + 1),
+    #     不随成功位次变化 —— 论文 L2143-2147 只把 SCG 劣势归因于"等下一
+    #     子帧"的时延, 时延模型保持不动;
+    #   - 论文依据: L2129-2146 SCG/MCG 对比只提时延差异, 未提解码次数差异,
+    #     故早期 repetition=1 是无论文依据的简化, 现恢复对等。
+    device_to_ctu = {dev: ctu_id
+                     for ctu_id, ctu in ctu_assignments.items()
+                     for dev in ctu.devices}
+    remaining_pairs = [(d, f) for d, f in device_flow_pairs
+                       if d.device_id in failed_ids]
+
+    for rep in range(2, num_slots + 1):
+        eligible = []
+        for device, flow in remaining_pairs:
+            s = device_to_slot_index[device.device_id]
+            if rep <= num_slots - s:  # K(s) = num_slots - s
+                eligible.append((device, flow))
+        if not eligible:
+            break
+
+        new_assignments = {}
+        for ctu_id, ctu in ctu_assignments.items():
+            new_assignments[ctu_id] = CTUInfo(
+                ctu_id=ctu.ctu_id,
+                rb_id=ctu.rb_id,
+                ma_signature_id=ctu.ma_signature_id,
+                slot_index=ctu.slot_index,
+                devices=[],
+                received_powers=[]
+            )
+        for device, _flow in eligible:
+            ctu = new_assignments[device_to_ctu[device.device_id]]
+            ctu.devices.append(device.device_id)
+            channel_gain = owner.channel_model.generate_channel_gain(1)[0]
+            received_power = owner.channel_model.calculate_received_power(
+                owner.params.transmit_power_mw,
+                device.path_loss_linear,
+                channel_gain
+            )
+            ctu.received_powers.append((device.device_id, received_power))
+
+        decoded, failed = _decode_ctu_assignments(
+            owner.sic_decoder, new_assignments)
+        for device_id in decoded:
+            if device_id in success_ids:
+                continue
+            device, flow = device_map_pairs[device_id]
+            results.append(TransmissionResult(
+                flow_id=flow.flow_id,
+                device_id=device_id,
+                success=True,
+                latency_slots=_scg_latency_slots(
+                    owner.params, flow, device_to_slot_index[device_id]
+                ),
+                stage="gf",
+                cg_id=0,
+                repetition=rep,
+                flow_snapshot=flow
+            ))
+            flow.is_received_at_bs = True
+            success_ids.add(device_id)
+            failed_ids.discard(device_id)
+        ctu_assignments = new_assignments
+        remaining_pairs = [(d, f) for d, f in eligible
+                           if d.device_id not in success_ids]
 
     gf_failed_pairs = [device_map_pairs[device_id] for device_id in failed_ids]
     stats['gf_success'] = len(success_ids)

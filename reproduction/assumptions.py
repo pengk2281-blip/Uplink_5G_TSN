@@ -815,7 +815,58 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "under review: SCG latency accounting (single-offset semantics "
         "vs the Round 15 slot_index formula)."
     ),
-    "status": "v1_done_v2_rejected_pending_user_decision",
+    "adoption": (
+        "User decision 2026-08-06: adopt V1 into PRODUCTION. (a) "
+        "mcg_gf_noma_v3._process_scg_gf_common now runs the K-repetition "
+        "loop after the first decode pass: K(slot s) = num_slots - s "
+        "(slot0->4, slot1->3, slot2->2, slot3->1, matching MCG static "
+        "max_repetitions=4/3/2/1), CTU fixed, channel-gain redraw only "
+        "(Round 7 semantics, collisions not rescued), latency accounting "
+        "deliberately unchanged (_scg_latency_slots = wait + slot_index "
+        "+ 1) since paper L2143-2147 attributes the SCG disadvantage ONLY "
+        "to latency. Success at rep r records repetition=r. "
+        "(b) simulation_v4.py: SCG framework RNG isolation added at 3 "
+        "sites (agent path save/restore around the SCG block; static path "
+        "unconditional save before access / restore after scg_gb; "
+        "run_end_to_end_comparison save before GB / restore after SCG) so "
+        "SCG's extra RNG draws cannot leak into downstream traffic "
+        "generation."
+    ),
+    "adoption_verification": (
+        "Control test (tools/scg_v1_adoption_control.py, seed=42, 80sf "
+        "full cases + 200sf equivalence) FINAL VERDICT PASS: (1) "
+        "poisson_light and beta_heavy gb/mcg/flow_counts bit-identical to "
+        "the isolation-aware old-SCG baseline (main target preserved, "
+        "isolation effective); (2) scg improved +110/+102 successes "
+        "(K-rep active); (3) new production SCG bit-equivalent to the V1 "
+        "diagnostic logic: 200sf x 2 cases, 0 mismatches over 1961/9850 "
+        "flows. Leak probe (tools/scg_leak_probe.py): A_plain vs "
+        "B_poisoned_scg vs C_plain_again all identical totals and state "
+        "hashes (gb=479/mcg=444/scg=362, first_diff=None everywhere) — "
+        "pipeline deterministic under correct seeding, isolation semantics "
+        "correct."
+    ),
+    "seed_bug_lesson": (
+        "First control-test attempt failed bit-wise assertions; root cause "
+        "was NOT leakage but the tool seeding np.random AFTER make_sim: "
+        "FlowGenerator.__init__ -> _generate_devices() consumes np.random "
+        "for device positions/path loss inside make_sim, so device layout "
+        "depended on unseeded history. Fix: seed before make_sim (matches "
+        "production, where seed_all runs before any make_sim at "
+        "generate_paper_figures_v2 L1086). Also: the isolation itself "
+        "changes the RNG stream, so the baseline must be measured in the "
+        "isolation-present + old-SCG state (git patch revert/reapply "
+        "workflow with ../scg_krep_r67c.patch)."
+    ),
+    "production_rerun": (
+        "In progress (2026-08-06, schtasks R67C_F678): generate_paper_"
+        "figures_v2 --figures 6-8 --skip-training --config-track "
+        "calibration --num-subframes 1000 --eval-runs 10 --seed 42, "
+        "merging into results/paper_figures_results.pkl; pre-rerun pkl "
+        "(with verified cap_first fig9_10) backed up to "
+        "results/backup_pre_r67c_scg_v1/. Log: logs/r67c_fig678_rerun.log."
+    ),
+    "status": "v1_adopted_production_rerun_in_progress",
     "diagnosis_date": "2026-08-06",
-    "resolution": "in_progress",
+    "resolution": "adopted_verification_passed_rerun_pending",
 }

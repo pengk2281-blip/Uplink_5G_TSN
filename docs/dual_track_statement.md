@@ -1,7 +1,7 @@
 # 双轨复现声明：校准轨（Calibration）与忠实轨（Fidelity）
 
 - 项目：Uplink_5G_TSN 复现（IEEE TCCN 2026, "A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in IIoT"）
-- 日期：2026-08-05 初版（R66 全流水线完成后）；2026-08-06 R67 修订（Fig.8 网关容量乘数修复后全量重跑复核）；2026-08-06 R67c 修订（Fig.9b cap_first 顺序决策 + SCG 基线根因定位）
+- 日期：2026-08-05 初版（R66 全流水线完成后）；2026-08-06 R67 修订（Fig.8 网关容量乘数修复后全量重跑复核）；2026-08-06 R67c 修订（Fig.9b cap_first 顺序决策 + SCG 基线根因定位；SCG V1 解码对等采纳进生产）
 - 代码基线：branch `codex/public-ceiling-dual-track`，R67 提交链 `dc84745 → c5ef5a3 → 61849a5 → 6bcb3a4 → 284bec4`
 - 数据来源：`logs/full_repro_r66/`（state.json、stage1~4 日志、fidelity_track_control_full.json）；R67 复核：`logs/r67_fig8_rerun.log`、`logs/r67_verify_results.log`、`logs/r67_result_diagnosis.log`、`logs/r67_e2e_diagnosis*.json`
 
@@ -14,7 +14,7 @@
 3. 忠实轨的失败模式（per-step 字面 RL 训练曲线自 episode 10 起平坦、无学习趋势）表明：论文字面的 RL 训练配置在该环境复杂度下无法收敛出可用策略。论文能发表收敛曲线，意味着其实际训练过程必然存在未公开的工程增强。
 4. 因此：**校准轨数值 = 论文结果面；忠实轨数值 = "仅用论文公开信息"的下界；两者之差 = 论文未公开参数/工程细节的影响度**。后续对剩余差距（BeH、Fig.9b Beta）的归因，均以该校准轨为基准、以论文机制为唯一修改依据，禁止为拟合结果而引入无论文依据的旋钮。
 5. **R67 修订（2026-08-06）**：Fig.8 heavy 过冲的根因已定位并修复——BS 网关出口容量乘数（heavy=4/light=2，无论文依据的校准旋钮，源于对 L2158-2162 的误读）恢复为论文明文字面值 mult=1（L1959-1961：队列长度=3；Eq.11/16b：每链路容量 ≤ Q_size）。修复后校准轨全量重跑（1000sf × 10 runs）：heavy +22.77%(Beta)/+17.01%(Poisson)，四场景全部落入论文 "≤24.02%" 区间（最大值 22.77%，低于论文峰值 24.02% 约 1.25pp）。这是删除无依据旋钮后的自然结果，不是对 24.02% 的拟合。遗留方向性问题（论文 "especially Poisson" 而我方 BeH>PoH）与 Fig.9b 缺口独立登记，见 §5。
-6. **R67c 修订（2026-08-06）**：两项独立工作。(a) **Fig.9b cap_first 顺序决策**：方向反转的引入点被定位为 P2.3（2026-07-20，先 stale 丢弃后 cap 截断）；恢复 Round 18 顺序（cap 截断先行）后，全管线变体（1000sf × 2 trials × 12 注入点）在全部注入点恢复 Beta>Poisson，Beta@60k=81.61% 距论文 82.22% 仅 −0.61pp，cl_la AoS≡CQF 逐位保持 0.00。论文明文依据为 L1960-1961 "no cache in each switch"（队列满丢新到达者）。已知代价：Fig.10(d) psfp_metered 利用率过冲扩大（79.6/74.9% vs 论文 "up to 50%"，本已过冲）、Poisson@60k 残留 +5.14pp，均登记不追赶。生产 fig9_10（1000sf × 10 trials）重跑进行中。(b) **SCG 基线根因**：Stage 1 损失分解推翻"时延主导"假设——解码差距（SCG repetition=1 vs MCG K-repetition）为主导损失（beta_light 267 vs 145 流）；论文 L2143-2147 把 SCG 劣势只归因于时延，强烈暗示 repetition=1 是早期无论文依据的简化。V1 解码对等变体（不动生产代码，单独重算 vs-SCG）全量完成：light 比值 0.58-0.59→0.80-0.82（确证解码差距主导），primary vs-SCG beta_light 75.17%→23.71%（论文 18.29%）、poisson_heavy 197.36%→91.65%（论文 88.06%）——必要但非充分；light 达论文 0.96 的候选第二因子"到达铺展"已被 2026-07-10 全局测试否决（NormL1 0.7136→1.8361），SCG 单边铺展无论文依据，下一步待决策。见 §3.6 与 §5。
+6. **R67c 修订（2026-08-06）**：两项独立工作。(a) **Fig.9b cap_first 顺序决策**：方向反转的引入点被定位为 P2.3（2026-07-20，先 stale 丢弃后 cap 截断）；恢复 Round 18 顺序（cap 截断先行）后，全管线变体（1000sf × 2 trials × 12 注入点）在全部注入点恢复 Beta>Poisson，Beta@60k=81.61% 距论文 82.22% 仅 −0.61pp，cl_la AoS≡CQF 逐位保持 0.00。论文明文依据为 L1960-1961 "no cache in each switch"（队列满丢新到达者）。已知代价：Fig.10(d) psfp_metered 利用率过冲扩大（79.6/74.9% vs 论文 "up to 50%"，本已过冲）、Poisson@60k 残留 +5.14pp，均登记不追赶。生产 fig9_10（1000sf × 10 trials）重跑进行中。(b) **SCG 基线根因**：Stage 1 损失分解推翻"时延主导"假设——解码差距（SCG repetition=1 vs MCG K-repetition）为主导损失（beta_light 267 vs 145 流）；论文 L2143-2147 把 SCG 劣势只归因于时延，强烈暗示 repetition=1 是早期无论文依据的简化。V1 解码对等变体（不动生产代码，单独重算 vs-SCG）全量完成：light 比值 0.58-0.59→0.80-0.82（确证解码差距主导），primary vs-SCG beta_light 75.17%→23.71%（论文 18.29%）、poisson_heavy 197.36%→91.65%（论文 88.06%）——必要但非充分；light 达论文 0.96 的候选第二因子"到达铺展"已被 2026-07-10 全局测试否决（NormL1 0.7136→1.8361），SCG 单边铺展无论文依据。**用户决策（2026-08-06）：采纳 V1 进生产**——生产 SCG 现获 K(slot s)=4−s 的 K-repetition（CTU 固定、只重抽信道），时延记账刻意不动（论文只归因时延）；对照测试 FINAL VERDICT PASS（GB/MCG 主目标逐位不变、等价性 0 mismatch），fig6_7+fig8 生产重跑进行中。见 §3.6 与 §5。
 
 ## 2. 两轨定义与配置差异
 
@@ -114,6 +114,16 @@ V1 变体（用户决策，先跑）：SCG 获 MCG 对等 K-repetition 解码（
 
 判定：**解码对等是必要条件但非充分**。(1) 四案例比值全面大幅抬升（light 0.58-0.59→0.80-0.82，与跑前预测 ~0.82 吻合），确证解码差距为主导损失；(2) light 仍够不到论文隐含 0.96。解析上到达铺展（slots 0-3→0-7 把截止期因子封顶从 0.8125 抬到 ~0.9625）看似是第二因子，但**不构成合法下一步**：Case 1（slots 0-7）到达模型 2026-07-10 已全局测试并被拒绝（NormL1 0.7136→1.8361，四场景全部恶化，见 `simulation_v4._create_flow` 注释）；仅对 SCG 单边铺展则无论文依据（同一流量模型喂所有基线）。(3) poisson_heavy 已贴近论文（91.65 vs 88.06）；(4) beta_heavy 反向远离（论文隐含比值 0.37 低于我方生产值 0.40，即论文 heavy-Beta 下 SCG 崩塌得更狠），因 ~600% 为粗略读图值，仅登记不追赶。剩余可查的论文忠实杠杆：SCG 时延记账（单偏移语义 vs Round 15 的 slot_index 公式），待用户决策。
 
+**（c）V1 采纳进生产（用户决策 2026-08-06）**
+
+实现：`mcg_gf_noma_v3._process_scg_gf_common` 在首解通过后新增 K-repetition 循环——K(slot s) = num_slots − s（slot0→4 / slot1→3 / slot2→2 / slot3→1，与 MCG 静态 max_repetitions=4/3/2/1 逐位对应），CTU 固定、每轮只重抽信道增益（Round 7 语义，碰撞不救），成功记 repetition=rep；**时延记账刻意不变**（`_scg_latency_slots` = wait + slot_index + 1），因论文 L2143-2147 只把 SCG 劣势归因于时延，SCG 相对 MCG 的劣势必须保留在时延侧。`simulation_v4.py` 三处加 SCG 框架 RNG 隔离（agent 路径、静态路径、end-to-end 对照路径：SCG 块前保存 np.random 状态、块后恢复），使 SCG 额外 RNG 抽取不泄漏进后续流量生成。
+
+对照验证（`tools/scg_v1_adoption_control.py`，seed=42；`logs/scg_v1_adoption_compare.json`）FINAL VERDICT PASS：(1) poisson_light、beta_heavy 两案例 GB/MCG/flow_counts 与"隔离已加+旧 SCG"基线逐位一致（主目标无损、隔离生效）；(2) SCG 成功数 +110/+102（K-rep 生效）；(3) 新生产 SCG 与 V1 诊断逻辑逐位等价（200sf × 2 案例、1961/9850 流、0 mismatch）。泄漏探针（`tools/scg_leak_probe.py`）：plain / poisoned-SCG / plain-again 三通道总量与状态哈希全同（gb=479/mcg=444/scg=362，first_diff 全 None）——正确播种下管线完全确定，隔离语义正确。
+
+调试教训（登记）：首轮对照失败的根因不是泄漏，而是对照工具在 `make_sim` 之后才播种——`FlowGenerator._generate_devices` 在 make_sim 内消耗 np.random 采样设备位置/路径损耗，设备布局依赖未播种历史；修复为 seed 先于 make_sim（与生产 `seed_all` 位置一致）。另外隔离本身改变 RNG 流，基线必须在"隔离已加+旧 SCG"状态重测（git patch revert/reapply 工作流，补丁备份 `../scg_krep_r67c.patch`）。
+
+生产重跑：`run_r67c_fig678_rerun.bat`（--figures 6-8 --skip-training --config-track calibration --num-subframes 1000 --eval-runs 10 --seed 42，经 schtasks R67C_F678 启动），重跑前 pkl（含已核验 cap_first fig9_10）备份于 `results/backup_pre_r67c_scg_v1/`。预期：vs-SCG 四组合向 V1 诊断值收敛（beta_light ~23.7%、poisson_light ~33.2%、poisson_heavy ~91.7%、beta_heavy ~109.7%，其中 beta_heavy 会更远离粗略读图的 ~600%，已登记不追赶）；vs-MCG 主目标不受影响（隔离保证）。
+
 ## 4. GAP-5 教训（配置漂移事故复盘）
 
 R65 之前，Fig.8 路径内联复制了一份校准参数，漏掉 `gb_polling` 与 `gb_failure_filter` 两个键，导致 Fig.8 实际运行在"混合配置"（light polling 落回默认 4.0≠1.25，heavy filter 落回默认 all≠collision_only）而长期未被发现。R65 修复为单一事实源 `_set_calibration_params(params, scenario)`，R66 生产数据证实修复有效：Fig.8 heavy 过冲由 +64.5/+49.0 收窄至 +58.5/+43.5。教训：**任何场景自适应参数必须在唯一函数中定义，所有图共用；新增参数键时必须检查全部调用点**。
@@ -123,8 +133,8 @@ R65 之前，Fig.8 路径内联复制了一份校准参数，漏掉 `gb_polling`
 按影响加权排序：
 
 1. **~~Fig.8 heavy 过冲 + BeH 欠冲（同源假设）~~ → 已解决（R67），遗留方向性观察**：过冲根因 = 无论文依据的网关容量乘数（heavy=4/light=2），已恢复论文明文字面值 mult=1（见 §3.5），四场景落入论文 ≤24.02% 区间。R66 "同源假设"废弃——BeH 是 5G 侧指标，与 TSN 网关容量无关，两者是独立问题。遗留观察：论文 "especially Poisson" 而我方 heavy 为 BeH 22.77 > PoH 17.01，排序与论文措辞相反；因两者均在论文声明区间内，且不存在可调的论文依据旋钮，仅登记不追赶。
-2. **~~Fig.9(b) Beta 缺口~~ → cap_first 已决策（R67c），生产重跑复核中**：方向反转引入点 = P2.3 顺序（stale→cap），恢复 Round 18 顺序（cap→stale）后全管线变体在 12/12 注入点恢复 Beta>Poisson，Beta@60k 81.61% 距论文 82.22% 仅 −0.61pp（见 §3.6a）。待生产重跑（1000sf × 10 trials）回填 pkl 后关闭。残留：Poisson@60k +5.14pp、Fig.10(d) 过冲扩大，均登记不追赶。
-3. **SCG 基线（R67c 根因已定位，V1 完成，下一步待决策）**：vs-SCG light 75-81%（论文隐含 13-18%）的根因 = SCG 单次解码（repetition=1）vs MCG K-repetition 的解码差距（主导，267 vs 145 流），推翻原"时延主导"假设；论文 L2143-2147 只把 SCG 劣势归因于时延。V1 解码对等全量完成（见 §3.6b 表）：light 比值抬至 0.80-0.82 但仍低于论文隐含 0.96，poisson_heavy 已达标（91.65 vs 88.06），beta_light 接近（23.71 vs 18.29）。原"V2 到达铺展"候选作废：Case 1（slots 0-7）2026-07-10 已全局测试被拒（NormL1 0.7136→1.8361），SCG 单边铺展无论文依据。剩余候选：SCG 时延记账语义复核，或接受 V1 重建并将残留登记为结构性缺口。
+2. **~~Fig.9(b) Beta 缺口~~ → 已关闭（R67c cap_first 生产重跑核验 PASS）**：方向反转引入点 = P2.3 顺序（stale→cap），恢复 Round 18 顺序（cap→stale）后全管线变体在 12/12 注入点恢复 Beta>Poisson（见 §3.6a）。生产重跑（1000sf × 10 trials，`logs/r67c_fig910_rerun.log`）核验 PASS：es_cl Beta>Poisson 保持全 12/12 注入点，@60k Beta +82.92%（论文 82.22%）、Poisson +75.32%（论文 70.29%）；cl_la AoS≡CQF 逐位保持（maxdiff=0.0000）；carry-forward 核验 fig5/fig6_7/fig8 diff=0、fig11_12 仅 agent 对象引用差异（real_diff=0）。残留：Poisson@60k +5.03pp、Fig.10(d) 过冲，均登记不追赶。
+3. **SCG 基线（R67c：V1 已采纳进生产，重跑核验待回填）**：vs-SCG light 75-81%（论文隐含 13-18%）的根因 = SCG 单次解码（repetition=1）vs MCG K-repetition 的解码差距（主导，267 vs 145 流），推翻原"时延主导"假设；论文 L2143-2147 只把 SCG 劣势归因于时延。V1 解码对等全量完成（见 §3.6b 表）：light 比值抬至 0.80-0.82 但仍低于论文隐含 0.96，poisson_heavy 已达标（91.65 vs 88.06），beta_light 接近（23.71 vs 18.29）。**用户决策：采纳 V1 进生产**（§3.6c），对照测试 FINAL VERDICT PASS；fig6_7+fig8 生产重跑进行中，待回填后核验 vs-SCG 收敛情况。原"V2 到达铺展"候选作废：Case 1（slots 0-7）2026-07-10 已全局测试被拒（NormL1 0.7136→1.8361），SCG 单边铺展无论文依据。已知代价：beta_heavy 采纳后将更远离粗略读图的 ~600%（诊断值 109.74%，隐含比值 0.37 低于采纳前 0.40），登记不追赶。采纳后 light 与论文隐含 0.96 的残留差距为结构性缺口；如需继续收敛，剩余可查的论文忠实杠杆仅有 SCG 时延记账语义复核。
 4. **BeH 5G 侧专项（B4，诊断已完成）**：R62 发现的 GB 成功率倒置（BeH 26% < PoH 38.2%）经 B4 诊断定位（`logs/b4_beh_diagnosis.json`），约束：PoH 仅 +2.95pp 余量，不许回退已达标的 3q。
 5. **Fig.10(d) psfp_metered 利用率过冲（独立登记）**：论文 "up to 50%"，我方 P2.3 时 70.6/73.1%，cap_first 后扩大至 79.6/74.9%（变体值，待生产重跑确认）。分母口径（psfp_metered）与 AoS 丢弃记账的交互待查；因 Fig.9b 方向修复优先级更高，此代价已被用户决策接受并登记。
 
@@ -151,5 +161,7 @@ E:/miniconda/python.exe tools/fidelity_track_control.py --subframes 80 --runs 1
 - R67 修复前 pkl 备份：`results/backup_pre_r67/paper_figures_results_pre_r67fix.pkl`
 - R67c 诊断与决策：`tools/r67c_fig9b_decomposition.py`、`tools/r67c2_pipeline_variant.py`、`logs/r67c_capfirst.json`、`logs/r67c_quick.json`、`logs/r67c2_pipeline_variant.json`、`run_r67c2_pipeline.bat`
 - R67c SCG 根因与 V1：`tools/scg_loss_decomposition.py`、`logs/scg_loss_decomposition.json`、`tools/scg_v1_decode_parity.py`、`logs/scg_v1_decode_parity.json`（全量）、`run_scg_v1_decode_parity.bat`
+- R67c SCG V1 采纳进生产：`tools/scg_v1_adoption_control.py`（对照工具）、`tools/scg_leak_probe.py`（泄漏探针）、`logs/scg_v1_adoption_baseline.json`、`logs/scg_v1_adoption_compare.json`（FINAL VERDICT PASS）、`logs/scg_leak_probe.json`、K-rep 补丁备份 `../scg_krep_r67c.patch`
 - R67c cap_first 生产重跑：`run_r67c_fig910_rerun.bat`、`logs/r67c_fig910_rerun.log`；重跑前 pkl 备份 `results/backup_pre_r67c_capfirst/paper_figures_results.pkl`
+- R67c fig6_7+fig8 生产重跑（SCG V1 采纳后）：`run_r67c_fig678_rerun.bat`、`logs/r67c_fig678_rerun.log`（schtasks R67C_F678）；重跑前 pkl 备份 `results/backup_pre_r67c_scg_v1/paper_figures_results.pkl`（含已核验 cap_first fig9_10）
 - 假设登记册：`reproduction/assumptions.py`（`R67_FIG8_FIX`、`R67C_CAPFIRST_FIG9B`、`R67C_SCG_ROOT_CAUSE`）
