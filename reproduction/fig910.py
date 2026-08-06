@@ -775,11 +775,35 @@ def _simulate_tsn_scheduler(
             # gw_wait > 2 allows 2-slot wait, creating load-dependent
             # differentiation between Beta (bursty) and Poisson (uniform).
             #
-            # P2.3 fix (2026-07-20): 标准 CQF 语义要求先 stale discard 再 cap.
-            # 之前顺序 (cap → stale) 导致 stale flow 占用 cap 槽位, fresh flow
-            # 被 cap 丢弃. 修复后顺序 (stale → cap) 先释放 stale 占用的槽位,
-            # 再处理物理溢出, 符合论文 L980-983 "first slot → second slot"
-            # 的 per-slot CQF cycle boundary 语义.
+            # R67c decision (2026-08-06, REVERT of P2.3): order is cap FIRST,
+            # stale SECOND (the Round 18 order). Evidence chain:
+            #   1. Paper L1960-1961 "no cache" literal semantics = a full
+            #      queue drops NEW arrivals (cap at arrival), flows already
+            #      queued are retained and only dropped when they go stale.
+            #   2. r67c2 full-pipeline validation (1000sf x 2 trials):
+            #      cap-first restores Fig.9b direction (Beta 81.61 >
+            #      Poisson 75.43 at 60k, Beta>Poisson at ALL injection
+            #      points) vs paper 82.22 > 70.29; Beta@60k err -0.61pp.
+            #      P2.3 order (stale first) inverted the direction
+            #      (production: Beta 71.85 < Poisson 73.58 from 45k up).
+            #      cl_la AoS==CQF preserved bit-exactly in both orders.
+            #   3. Round 18 originally validated this order (Beta 78.7 /
+            #      Poisson 74.9, direction correct).
+            # Known costs (registered, not blocking): Fig.10(d) psfp_metered
+            # utilization improvement overshoot widens (cap-first 79.6/74.9%
+            # vs paper "up to 50%"; production already overshot at
+            # 70.6/73.1%), and Poisson@60k retains +5.14pp residual
+            # (75.43 vs 70.29) as an independent open gap.
+            cqf_send_cap = gateway_capacity * params.T_frame
+            if len(pending) > cqf_send_cap:
+                excess = pending[cqf_send_cap:]
+                discarded_total += len(excess)
+                discarded_hop_uses += sum(_tsn_hop_slots(flow) for flow in excess)
+                pending = pending[:cqf_send_cap]
+
+            if not pending:
+                continue
+
             fresh_pending = [
                 flow for flow in pending
                 if not _is_stale_by_deadline(flow, global_slot, params)
@@ -790,28 +814,6 @@ def _simulate_tsn_scheduler(
                 discarded_total += len(stale)
                 discarded_hop_uses += sum(_tsn_hop_slots(flow) for flow in stale)
                 pending = fresh_pending
-
-            if not pending:
-                continue
-
-            # Round 16b fix (2026-07-18): CQF send queue cap.
-            # Paper L1960-1961: "no cache in each switch". Standard CQF
-            # uses ping-pong queues where the send queue is bounded by
-            # Q_size × T_frame (Eq.16b capacity × 1 cycle). At high load,
-            # excess flows are dropped at cycle boundary (newest first).
-            # Without this cap, the pending list grows unboundedly and CQF
-            # always injects the OLDEST flows (all max-age, all doomed),
-            # causing catastrophic success crash (11% vs paper's ~55%).
-            # The cap ensures injected flows have VARIED ages (0-8 slots),
-            # matching real CQF behavior and producing paper-faithful gain.
-            #
-            # P2.3 fix (2026-07-20): 移到 stale discard 之后 (标准 CQF 语义).
-            cqf_send_cap = gateway_capacity * params.T_frame
-            if len(pending) > cqf_send_cap:
-                excess = pending[cqf_send_cap:]
-                discarded_total += len(excess)
-                discarded_hop_uses += sum(_tsn_hop_slots(flow) for flow in excess)
-                pending = pending[:cqf_send_cap]
 
             if not pending:
                 continue

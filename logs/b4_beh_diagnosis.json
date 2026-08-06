@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-08-06T10:02:31",
+  "subframes": 1000,
+  "runs": 3,
+  "config_track": "calibration",
+  "track": "agent",
+  "variants": {
+    "baseline": {
+      "overrides": {},
+      "paper_basis": "当前校准轨 heavy 配置 (partial_sic f=0.80 / collision_only / noma_round_robin / polling 4.0)"
+    },
+    "full_sic": {
+      "overrides": {
+        "gb_sic_mode": "full_sic"
+      },
+      "paper_basis": "论文 Algorithm 2 字面: SIC 解码成功后从接收信号中减去该流全部功率"
+    },
+    "filter_all": {
+      "overrides": {
+        "gb_failure_filter": "all"
+      },
+      "paper_basis": "论文 Algorithm 1 字面: 'if not successfully transmitted' 含全部失败原因"
+    },
+    "orthogonal": {
+      "overrides": {
+        "gb_assignment_mode": "orthogonal"
+      },
+      "paper_basis": "解释候选: 'GB-NOMA can avoid collisions' 强读 —— polled 流独占 (slot,RB)"
+    }
+  },
+  "part_a_mechanism": {
+    "beta_heavy": {
+      "peak_improvement_pct": 74.37185929648243,
+      "overall_improvement_pct": 57.658116310945765,
+      "gb_rate_pct": 38.459328143775146,
+      "eligible": 56704,
+      "polled": 38282,
+      "success": 14723,
+      "capacity_util_pct": 67.5119920993228,
+      "per_sf_eligible_mean": 71.41561712846348,
+      "per_sf_eligible_p95": 136.0,
+      "per_sf_eligible_max": 153.0,
+      "burstiness_max_over_mean": 2.1423885440180586,
+      "density_bins": {
+        "1-4": {
+          "n_calls": 2610,
+          "polled": 8443,
+          "success": 4091,
+          "gb_rate_pct": 48.454340874096886
+        },
+        "5-8": {
+          "n_calls": 1879,
+          "polled": 13790,
+          "success": 5437,
+          "gb_rate_pct": 39.42712110224801
+        },
+        "9-16": {
+          "n_calls": 1410,
+          "polled": 16049,
+          "success": 5195,
+          "gb_rate_pct": 32.36961804473799
+        },
+        "17-24": null,
+        "25-inf": null
+      }
+    },
+    "poisson_heavy": {
+      "peak_improvement_pct": 37.25055432372504,
+      "overall_improvement_pct": 43.96052294283515,
+      "gb_rate_pct": 42.93475539532322,
+      "eligible": 44326,
+      "polled": 39942,
+      "success": 17149,
+      "capacity_util_pct": 90.10964219645355,
+      "per_sf_eligible_mean": 44.370370370370374,
+      "per_sf_eligible_p95": 59.0,
+      "per_sf_eligible_max": 71.0,
+      "burstiness_max_over_mean": 1.6001669449081801,
+      "density_bins": {
+        "1-4": {
+          "n_calls": 5164,
+          "polled": 15910,
+          "success": 7604,
+          "gb_rate_pct": 47.79384035197989
+        },
+        "5-8": {
+          "n_calls": 2892,
+          "polled": 18839,
+          "success": 7769,
+          "gb_rate_pct": 41.238919263230535
+        },
+        "9-16": {
+          "n_calls": 505,
+          "polled": 5193,
+          "success": 1776,
+          "gb_rate_pct": 34.1998844598498
+        },
+        "17-24": null,
+        "25-inf": null
+      }
+    }
+  },
+  "part_b_controls": {
+    "baseline": {
+      "norm_l1_3q": 0.14525740428767167,
+      "combos": {
+        "beta_heavy": {
+          "peak": 74.37185929648243,
+          "overall": 57.658116310945765,
+          "peak_scg": 503.4782608695653
+        },
+        "poisson_heavy": {
+          "peak": 50.84337349397592,
+          "overall": 43.93884892086331,
+          "peak_scg": 232.97872340425533
+        },
+        "beta_light": {
+          "peak": 11.567164179104454,
+          "overall": 14.03367496339676,
+          "peak_scg": 62.500000000000014
+        },
+        "poisson_light": {
+          "peak": 8.571428571428562,
+          "overall": 8.648809523809534,
+          "peak_scg": 68.14159292035397
+        }
+      }
+    },
+    "full_sic": {
+      "norm_l1_3q": 0.16527267593994224,
+      "combos": {
+        "beta_heavy": {
+          "peak": 88.19095477386936,
+          "overall": 65.99569218719402,
+          "peak_scg": 551.3043478260871
+        },
+        "poisson_heavy": {
+          "peak": 53.25301204819277,
+          "overall": 47.09660842754369,
+          "peak_scg": 238.29787234042553
+        },
+        "beta_light": {
+          "peak": 11.567164179104454,
+          "overall": 14.04099560761346,
+          "peak_scg": 62.500000000000014
+        },
+        "poisson_light": {
+          "peak": 8.571428571428562,
+          "overall": 8.648809523809534,
+          "peak_scg": 68.14159292035397
+        }
+      }
+    },
+    "filter_all": {
+      "norm_l1_3q": 0.18728947475743993,
+      "combos": {
+        "beta_heavy": {
+          "peak": 69.84924623115577,
+          "overall": 57.69336205208536,
+          "peak_scg": 487.82608695652175
+        },
+        "poisson_heavy": {
+          "peak": 55.90361445783132,
+          "overall": 46.662384378211705,
+          "peak_scg": 244.14893617021275
+        },
+        "beta_light": {
+          "peak": 11.567164179104454,
+          "overall": 14.03367496339676,
+          "peak_scg": 62.500000000000014
+        },
+        "poisson_light": {
+          "peak": 8.571428571428562,
+          "overall": 8.648809523809534,
+          "peak_scg": 68.14159292035397
+        }
+      }
+    },
+    "orthogonal": {
+      "norm_l1_3q": 0.1792833660965317,
+      "combos": {
+        "beta_heavy": {
+          "peak": 97.48743718592964,
+          "overall": 70.94967691403954,
+          "peak_scg": 583.4782608695651
+        },
+        "poisson_heavy": {
+          "peak": 54.93975903614457,
+          "overall": 48.854059609455305,
+          "peak_scg": 242.02127659574467
+        },
+        "beta_light": {
+          "peak": 11.567164179104454,
+          "overall": 14.055636896046831,
+          "peak_scg": 62.500000000000014
+        },
+        "poisson_light": {
+          "peak": 8.571428571428562,
+          "overall": 8.648809523809534,
+          "peak_scg": 68.14159292035397
+        }
+      }
+    }
+  }
+}

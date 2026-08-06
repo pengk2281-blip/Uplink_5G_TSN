@@ -657,3 +657,159 @@ R67_FIG8_FIX: Dict[str, Any] = {
     "diagnosis_date": "2026-08-05",
     "resolution": "fixed_paper_literal",
 }
+
+# ── R67c (2026-08-06): Fig.9b drop-order decision (cap FIRST, REVERT of P2.3) ──
+R67C_CAPFIRST_FIG9B: Dict[str, Any] = {
+    "issue": (
+        "R67b: Fig.9b es_cl gain direction inverted vs paper — production "
+        "(P2.3 order stale->cap) gave Beta +71.85% < Poisson +73.58% @60k "
+        "while the paper states 82.22% > 70.29% (L2178-2183); Beta also "
+        "short by 10.4pp."
+    ),
+    "root_cause": (
+        "The P2.3 reorder (2026-07-20, stale discard BEFORE send-queue cap "
+        "truncation) is the single point that introduced the direction "
+        "inversion. Restoring the Round 18 order (cap truncation FIRST, "
+        "then stale discard) restores Beta > Poisson at every injection "
+        "point."
+    ),
+    "paper_evidence": (
+        "L1960-1961: 'no cache in each switch' — a full send queue drops "
+        "the newest arrival at the cycle boundary (cap first), which is "
+        "the literal reading adopted here. The P2.3 rationale (stale flows "
+        "should release slots before physical overflow is handled) is an "
+        "interpretation, not paper text. Decision made on the paper-literal "
+        "reading PLUS the full-pipeline control evidence below; NOT by "
+        "fitting 82.22%."
+    ),
+    "evidence_chain": [
+        (
+            "1. tools/r67c_fig9b_decomposition.py: counter-instrumented "
+            "scheduler copy verified bit-identical to production on the "
+            "same arrivals (success/injected/arrived/discarded), then "
+            "drop-path decomposition (gate/stale/cap) per distribution."
+        ),
+        (
+            "2. tools/r67c2_pipeline_variant.py (full production path, "
+            "1000sf x 2 trials x 12 injection counts x 2 groups x 2 "
+            "distributions, logs/r67c2_pipeline_variant.json): cap_first "
+            "gives es_cl Beta 81.61% > Poisson 75.43% @60k (direction "
+            "correct at ALL 12 injection points), Beta within 0.61pp of "
+            "the paper's 82.22%; cl_la AoS==CQF remains bit-identical 0.00 "
+            "across all points."
+        ),
+        (
+            "3. Verified equivalence: production _simulate_tsn_scheduler "
+            "after the revert is bit-identical to the counter-instrumented "
+            "CAP_FIRST=True variant (EQUIVALENT verdict on aos_cqf and cqf)."
+        ),
+    ],
+    "fix": (
+        "reproduction/fig910.py carry_gateway_pending branch: cap "
+        "truncation moved BEFORE stale discard (REVERT of P2.3), with the "
+        "decision and evidence chain documented inline."
+    ),
+    "known_costs": [
+        (
+            "Fig.10(d) psfp_metered utilization improvement widens further "
+            "above the paper's 'up to 50%': variant run 79.63% (Beta) / "
+            "74.86% (Poisson) @60k vs production P2.3 values 70.6/73.1%. "
+            "Fig.10(d) was already overshooting before this decision; the "
+            "cost is registered, not chased."
+        ),
+        (
+            "Poisson @60k residual: 75.43% vs paper 70.29% (+5.14pp). "
+            "Direction and Beta magnitude are the paper's headline claims; "
+            "the Poisson residual is recorded."
+        ),
+    ],
+    "status": (
+        "Decision adopted (user, 2026-08-06). Production fig9_10 rerun "
+        "(1000sf x 10 tsn_trials, --figures 9-10) in progress; pkl "
+        "pre-rerun backup at results/backup_pre_r67c_capfirst/."
+    ),
+    "diagnosis_date": "2026-08-06",
+    "resolution": "fixed_paper_literal",
+}
+
+# ── R67c (2026-08-06): SCG baseline root cause (decode gap dominates) ──
+R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
+    "issue": (
+        "vs-SCG improvements systematically too high: light 75-81% "
+        "(paper implied 13-18%), i.e. the SCG baseline is structurally "
+        "too weak (SCG/MCG success ratio ~0.57-0.59 vs paper-implied "
+        "0.96 in light load)."
+    ),
+    "root_cause": (
+        "Stage 1 decomposition (tools/scg_loss_decomposition.py, 200sf, "
+        "logs/scg_loss_decomposition.json) OVERTURNED the prior "
+        "'latency-dominated' hypothesis. Loss split (beta_light): decode "
+        "gap 267 flows (SCG decoded 738 vs MCG 1005) >> deadline gap 145 "
+        "flows (all ES). Mechanism: SCG does a SINGLE decoding attempt "
+        "(repetition=1, mcg_gf_noma_v3.py L1442) while MCG uses "
+        "K-repetition with independent channel redraws "
+        "(K=4/3/2/1 per CG). Even at light load with near-zero collisions "
+        "the gap persists, proving repetition (not collision) is the "
+        "driver. With repetition=1 the SCG/MCG ratio is structurally "
+        "capped near 0.73 even before the deadline factor, so no "
+        "parameter tuning can reach the paper-implied 0.96."
+    ),
+    "paper_evidence": (
+        "Paper L2143-2147 attributes the SCG disadvantage ONLY to latency "
+        "('single CG offset... cannot catch the MCG offsets'), strongly "
+        "implying the SCG single-decode simplification (repetition=1) is "
+        "an early no-paper-basis assumption, analogous to the gateway "
+        "multiplier removed in R67. Deadline-side analysis: with arrivals "
+        "in slots 0-3 only, the deadline factor alone caps SCG/MCG at "
+        "0.8125 (<0.96); only arrivals spread over slots 0-7 plus the "
+        "single-offset penalty reach an analytic ceiling of ~0.9625 "
+        "(matching the paper-implied 0.96)."
+    ),
+    "stage1_numbers": {
+        "beta_light": {"mcg_ok": 1005, "scg_ok": 593, "ratio": 0.59,
+                       "decode_gap": 267, "deadline_gap_es": 145},
+        "poisson_light": {"mcg_ok": 1072, "scg_ok": 616, "ratio": 0.5746,
+                          "decode_gap": 315, "deadline_gap_es": 141},
+    },
+    "v1_variant": (
+        "User-decided first step (2026-08-06): give SCG MCG-parity "
+        "K-repetition decoding (K(slot s)=4-s, CTU fixed, channel "
+        "redraw only — Round 7 semantics), KEEP the SCG latency model "
+        "unchanged, no production code touched; vs-SCG recalculated "
+        "separately (tools/scg_v1_decode_parity.py, full 1000sf x 4 "
+        "cases completed, logs/scg_v1_decode_parity.json)."
+    ),
+    "v1_full_results": {
+        "beta_light": {"ratio_prod": 0.5802, "ratio_krep": 0.8216,
+                       "kappa": 1.416, "vs_scg_prod_pct": 75.17,
+                       "vs_scg_v1_primary_pct": 23.71, "paper_pct": 18.29},
+        "poisson_light": {"ratio_prod": 0.5913, "ratio_krep": 0.8026,
+                          "kappa": 1.357, "vs_scg_prod_pct": 80.76,
+                          "vs_scg_v1_primary_pct": 33.18, "paper_pct": 12.97},
+        "poisson_heavy": {"ratio_prod": 0.4505, "ratio_krep": 0.6990,
+                          "kappa": 1.552, "vs_scg_prod_pct": 197.36,
+                          "vs_scg_v1_primary_pct": 91.65, "paper_pct": 88.06},
+        "beta_heavy": {"ratio_prod": 0.4002, "ratio_krep": 0.6407,
+                       "kappa": 1.601, "vs_scg_prod_pct": 235.79,
+                       "vs_scg_v1_primary_pct": 109.74, "paper_pct": 600.0},
+    },
+    "v1_verdict": (
+        "Decode parity is NECESSARY but NOT sufficient. (1) All four "
+        "ratios rise substantially (light 0.58-0.59 -> 0.80-0.82, "
+        "matching the pre-run ~0.82 prediction), confirming the decode "
+        "gap as the dominant loss. (2) Light cases still fall short of "
+        "the paper-implied 0.96 (krep/MCG 0.80-0.82): a second factor "
+        "is required — the analytic work points at arrival spreading "
+        "(slots 0-3 -> 0-7 lifts the deadline-factor ceiling from "
+        "0.8125 to ~0.9625). V2 candidate = decode parity + arrival "
+        "spreading. (3) poisson_heavy lands near the paper (91.65 vs "
+        "88.06). (4) beta_heavy moves AWAY from the paper's rough "
+        "~600% (implicit ratio 0.37 < our prod ratio 0.40): the "
+        "paper's heavy-Beta SCG collapses far more than any decode-"
+        "parity model reproduces; treated as a graph-reading-rough "
+        "target, recorded not chased."
+    ),
+    "status": "v1_done_v2_pending_decision",
+    "diagnosis_date": "2026-08-06",
+    "resolution": "in_progress",
+}

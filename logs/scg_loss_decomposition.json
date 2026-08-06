@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-08-06T11:27:08",
+  "config": {
+    "subframes": 200,
+    "seed": 42
+  },
+  "paper_scg_over_mcg_implied": {
+    "beta_light": 0.9613,
+    "poisson_light": 0.962,
+    "poisson_heavy": 0.7451,
+    "beta_heavy": 0.3714
+  },
+  "analytic_ceiling_current_model": {
+    "es_deadline_pass_rate": 0.375,
+    "scg_over_mcg_ceiling_no_collision": 0.8125,
+    "note": "arrivals slots 0-3, wait=8-s, slot_index 0-3 均匀"
+  },
+  "cases": {
+    "beta_light": {
+      "distribution": "beta",
+      "scenario": "light",
+      "num_subframes": 200,
+      "seed": 42,
+      "slot_ms": 0.125,
+      "frameworks": {
+        "mcg_no_gb": {
+          "total_flows": 1899,
+          "decoded": 1005,
+          "deadline_ok": 1005,
+          "ok_by_type": {
+            "ES": 285,
+            "CL": 622,
+            "LA": 98
+          },
+          "deadline_fail_by_type": {},
+          "decode_fail_by_type": {
+            "CL": 519,
+            "ES": 290,
+            "LA": 85
+          },
+          "decode_rate": 0.5292259083728278,
+          "success_rate": 0.5292259083728278
+        },
+        "scg": {
+          "total_flows": 1899,
+          "decoded": 738,
+          "deadline_ok": 593,
+          "ok_by_type": {
+            "CL": 439,
+            "ES": 81,
+            "LA": 73
+          },
+          "deadline_fail_by_type": {
+            "ES": 145
+          },
+          "decode_fail_by_type": {
+            "CL": 702,
+            "LA": 110,
+            "ES": 349
+          },
+          "decode_rate": 0.3886255924170616,
+          "success_rate": 0.3122696155871511
+        }
+      },
+      "scg_es_latency_by_generation_slot": {
+        "0": {
+          "ok": 0,
+          "fail": 58
+        },
+        "1": {
+          "ok": 15,
+          "fail": 44
+        },
+        "2": {
+          "ok": 27,
+          "fail": 30
+        },
+        "3": {
+          "ok": 39,
+          "fail": 13
+        }
+      },
+      "scg_latency_histogram": {
+        "6": 41,
+        "7": 92,
+        "8": 136,
+        "9": 174,
+        "10": 145,
+        "11": 101,
+        "12": 49
+      },
+      "scg_over_mcg": 0.5900497512437811
+    },
+    "poisson_light": {
+      "distribution": "poisson",
+      "scenario": "light",
+      "num_subframes": 200,
+      "seed": 42,
+      "slot_ms": 0.125,
+      "frameworks": {
+        "mcg_no_gb": {
+          "total_flows": 1937,
+          "decoded": 1072,
+          "deadline_ok": 1072,
+          "ok_by_type": {
+            "ES": 330,
+            "CL": 636,
+            "LA": 106
+          },
+          "deadline_fail_by_type": {},
+          "decode_fail_by_type": {
+            "ES": 260,
+            "LA": 91,
+            "CL": 514
+          },
+          "decode_rate": 0.5534331440371709,
+          "success_rate": 0.5534331440371709
+        },
+        "scg": {
+          "total_flows": 1937,
+          "decoded": 757,
+          "deadline_ok": 616,
+          "ok_by_type": {
+            "CL": 442,
+            "ES": 83,
+            "LA": 91
+          },
+          "deadline_fail_by_type": {
+            "ES": 141
+          },
+          "decode_fail_by_type": {
+            "ES": 366,
+            "LA": 106,
+            "CL": 708
+          },
+          "decode_rate": 0.3908105317501291,
+          "success_rate": 0.3180175529168818
+        }
+      },
+      "scg_es_latency_by_generation_slot": {
+        "0": {
+          "ok": 0,
+          "fail": 60
+        },
+        "1": {
+          "ok": 11,
+          "fail": 40
+        },
+        "2": {
+          "ok": 34,
+          "fail": 25
+        },
+        "3": {
+          "ok": 38,
+          "fail": 16
+        }
+      },
+      "scg_latency_histogram": {
+        "6": 48,
+        "7": 89,
+        "8": 140,
+        "9": 193,
+        "10": 152,
+        "11": 85,
+        "12": 50
+      },
+      "scg_over_mcg": 0.5746268656716418
+    }
+  }
+}

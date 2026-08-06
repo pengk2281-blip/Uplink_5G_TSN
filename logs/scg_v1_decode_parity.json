@@ -1,0 +1,478 @@
+{
+  "generated_at": "2026-08-06T12:19:06",
+  "variant": "V1_decode_parity",
+  "config": {
+    "subframes": 1000,
+    "seed": 42,
+    "pkl_anchor": "C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN\\results\\backup_pre_r67c_capfirst\\paper_figures_results.pkl"
+  },
+  "design": {
+    "k_mapping": "K(slot s) = num_slots - s (MCG 静态 max_repetitions=4/3/2/1)",
+    "latency_model": "unchanged (_scg_latency_slots)",
+    "collision_semantics": "Round 7: K-repetition 不救碰撞"
+  },
+  "paper_scg_over_mcg_implied": {
+    "beta_light": 0.9613,
+    "poisson_light": 0.962,
+    "poisson_heavy": 0.7451,
+    "beta_heavy": 0.3714
+  },
+  "paper_vs_scg_improvement_pct": {
+    "beta_light": 18.29,
+    "poisson_light": 12.97,
+    "poisson_heavy": 88.06,
+    "beta_heavy": 600.0
+  },
+  "prod_pkl_totals": {
+    "beta_light": {
+      "gb_total": 5201.299999999999,
+      "mcg_total": 4557.8,
+      "scg_total": 2969.3
+    },
+    "beta_heavy": {
+      "gb_total": 13322.1,
+      "mcg_total": 8464.3,
+      "scg_total": 3967.4
+    },
+    "poisson_light": {
+      "gb_total": 6050.099999999999,
+      "mcg_total": 5568.200000000001,
+      "scg_total": 3347.0
+    },
+    "poisson_heavy": {
+      "gb_total": 18704.5,
+      "mcg_total": 13073.2,
+      "scg_total": 6290.2
+    }
+  },
+  "cases": {
+    "beta_light": {
+      "distribution": "beta",
+      "scenario": "light",
+      "num_subframes": 1000,
+      "seed": 42,
+      "slot_ms": 0.125,
+      "num_slots": 4,
+      "frameworks": {
+        "mcg_no_gb": {
+          "total_flows": 9529,
+          "decoded": 5100,
+          "deadline_ok": 5100,
+          "ok_by_type": {
+            "ES": 1553,
+            "LA": 515,
+            "CL": 3032
+          },
+          "deadline_fail_by_type": {},
+          "decode_fail_by_type": {
+            "ES": 1354,
+            "CL": 2627,
+            "LA": 448
+          },
+          "decode_rate": 0.5352083114702487,
+          "success_rate": 0.5352083114702487
+        },
+        "scg": {
+          "total_flows": 9529,
+          "decoded": 3668,
+          "deadline_ok": 2959,
+          "ok_by_type": {
+            "CL": 2132,
+            "LA": 372,
+            "ES": 455
+          },
+          "deadline_fail_by_type": {
+            "ES": 709
+          },
+          "decode_fail_by_type": {
+            "ES": 1743,
+            "LA": 591,
+            "CL": 3527
+          },
+          "decode_rate": 0.3849302130338965,
+          "success_rate": 0.3105257634589149
+        },
+        "scg_krep": {
+          "total_flows": 9529,
+          "decoded": 5069,
+          "deadline_ok": 4190,
+          "ok_by_type": {
+            "ES": 687,
+            "LA": 514,
+            "CL": 2989
+          },
+          "deadline_fail_by_type": {
+            "ES": 879
+          },
+          "decode_fail_by_type": {
+            "ES": 1341,
+            "CL": 2670,
+            "LA": 449
+          },
+          "decode_rate": 0.531955084478959,
+          "success_rate": 0.43971035785496904
+        }
+      },
+      "krep_success_by_repetition": {
+        "1": 3690,
+        "2": 906,
+        "3": 360,
+        "4": 113
+      },
+      "krep_slot_decode": {
+        "0": {
+          "total": 2367,
+          "decoded": 1518,
+          "collision_devices": 465
+        },
+        "1": {
+          "total": 2434,
+          "decoded": 1437,
+          "collision_devices": 471
+        },
+        "2": {
+          "total": 2379,
+          "decoded": 1198,
+          "collision_devices": 476
+        },
+        "3": {
+          "total": 2349,
+          "decoded": 916,
+          "collision_devices": 437
+        }
+      },
+      "scg_over_mcg": 0.5801960784313726,
+      "krep_over_mcg": 0.8215686274509804,
+      "kappa_krep_over_scg": 1.4160189253126056,
+      "vs_scg_recalc": {
+        "prod_vs_mcg_pct": 14.12,
+        "prod_vs_scg_pct": 75.17,
+        "new_vs_scg_primary_pct": 23.71,
+        "new_vs_scg_secondary_pct": 38.9,
+        "paper_vs_scg_pct": 18.29,
+        "note": "primary=生产scg_total*kappa; secondary=(1+vs_mcg)/ratio_v1-1 (ratio_v1 为诊断静态MCG下测得)"
+      }
+    },
+    "poisson_light": {
+      "distribution": "poisson",
+      "scenario": "light",
+      "num_subframes": 1000,
+      "seed": 42,
+      "slot_ms": 0.125,
+      "num_slots": 4,
+      "frameworks": {
+        "mcg_no_gb": {
+          "total_flows": 9936,
+          "decoded": 5628,
+          "deadline_ok": 5628,
+          "ok_by_type": {
+            "ES": 1737,
+            "CL": 3325,
+            "LA": 566
+          },
+          "deadline_fail_by_type": {},
+          "decode_fail_by_type": {
+            "ES": 1285,
+            "LA": 421,
+            "CL": 2602
+          },
+          "decode_rate": 0.5664251207729468,
+          "success_rate": 0.5664251207729468
+        },
+        "scg": {
+          "total_flows": 9936,
+          "decoded": 4063,
+          "deadline_ok": 3328,
+          "ok_by_type": {
+            "CL": 2426,
+            "ES": 499,
+            "LA": 403
+          },
+          "deadline_fail_by_type": {
+            "ES": 735
+          },
+          "decode_fail_by_type": {
+            "ES": 1788,
+            "LA": 584,
+            "CL": 3501
+          },
+          "decode_rate": 0.4089170692431562,
+          "success_rate": 0.33494363929146537
+        },
+        "scg_krep": {
+          "total_flows": 9936,
+          "decoded": 5450,
+          "deadline_ok": 4517,
+          "ok_by_type": {
+            "ES": 740,
+            "CL": 3253,
+            "LA": 524
+          },
+          "deadline_fail_by_type": {
+            "ES": 933
+          },
+          "decode_fail_by_type": {
+            "ES": 1349,
+            "LA": 463,
+            "CL": 2674
+          },
+          "decode_rate": 0.5485104669887279,
+          "success_rate": 0.454609500805153
+        }
+      },
+      "krep_success_by_repetition": {
+        "1": 4032,
+        "2": 961,
+        "3": 329,
+        "4": 128
+      },
+      "krep_slot_decode": {
+        "0": {
+          "total": 2539,
+          "decoded": 1651,
+          "collision_devices": 360
+        },
+        "1": {
+          "total": 2457,
+          "decoded": 1496,
+          "collision_devices": 359
+        },
+        "2": {
+          "total": 2424,
+          "decoded": 1309,
+          "collision_devices": 366
+        },
+        "3": {
+          "total": 2516,
+          "decoded": 994,
+          "collision_devices": 380
+        }
+      },
+      "scg_over_mcg": 0.5913290689410092,
+      "krep_over_mcg": 0.8025941719971571,
+      "kappa_krep_over_scg": 1.3572716346153846,
+      "vs_scg_recalc": {
+        "prod_vs_mcg_pct": 8.65,
+        "prod_vs_scg_pct": 80.76,
+        "new_vs_scg_primary_pct": 33.18,
+        "new_vs_scg_secondary_pct": 35.38,
+        "paper_vs_scg_pct": 12.97,
+        "note": "primary=生产scg_total*kappa; secondary=(1+vs_mcg)/ratio_v1-1 (ratio_v1 为诊断静态MCG下测得)"
+      }
+    },
+    "poisson_heavy": {
+      "distribution": "poisson",
+      "scenario": "heavy",
+      "num_subframes": 1000,
+      "seed": 42,
+      "slot_ms": 0.125,
+      "num_slots": 4,
+      "frameworks": {
+        "mcg_no_gb": {
+          "total_flows": 49902,
+          "decoded": 18389,
+          "deadline_ok": 18389,
+          "ok_by_type": {
+            "CL": 10997,
+            "ES": 5476,
+            "LA": 1916
+          },
+          "deadline_fail_by_type": {},
+          "decode_fail_by_type": {
+            "LA": 3134,
+            "ES": 9489,
+            "CL": 18890
+          },
+          "decode_rate": 0.3685022644382991,
+          "success_rate": 0.3685022644382991
+        },
+        "scg": {
+          "total_flows": 49902,
+          "decoded": 10236,
+          "deadline_ok": 8284,
+          "ok_by_type": {
+            "CL": 6153,
+            "LA": 1014,
+            "ES": 1117
+          },
+          "deadline_fail_by_type": {
+            "ES": 1952
+          },
+          "decode_fail_by_type": {
+            "CL": 23734,
+            "LA": 4036,
+            "ES": 11896
+          },
+          "decode_rate": 0.20512203919682578,
+          "success_rate": 0.1660053705262314
+        },
+        "scg_krep": {
+          "total_flows": 49902,
+          "decoded": 15531,
+          "deadline_ok": 12853,
+          "ok_by_type": {
+            "LA": 1594,
+            "CL": 9222,
+            "ES": 2037
+          },
+          "deadline_fail_by_type": {
+            "ES": 2678
+          },
+          "decode_fail_by_type": {
+            "CL": 20665,
+            "ES": 10250,
+            "LA": 3456
+          },
+          "decode_rate": 0.31123001082120955,
+          "success_rate": 0.2575648270610396
+        }
+      },
+      "krep_success_by_repetition": {
+        "1": 10220,
+        "2": 3394,
+        "3": 1380,
+        "4": 537
+      },
+      "krep_slot_decode": {
+        "0": {
+          "total": 12369,
+          "decoded": 4881,
+          "collision_devices": 6633
+        },
+        "1": {
+          "total": 12492,
+          "decoded": 4379,
+          "collision_devices": 6847
+        },
+        "2": {
+          "total": 12493,
+          "decoded": 3684,
+          "collision_devices": 6750
+        },
+        "3": {
+          "total": 12548,
+          "decoded": 2587,
+          "collision_devices": 6843
+        }
+      },
+      "scg_over_mcg": 0.45048670400783075,
+      "krep_over_mcg": 0.6989504595138398,
+      "kappa_krep_over_scg": 1.5515451472718493,
+      "vs_scg_recalc": {
+        "prod_vs_mcg_pct": 43.08,
+        "prod_vs_scg_pct": 197.36,
+        "new_vs_scg_primary_pct": 91.65,
+        "new_vs_scg_secondary_pct": 104.7,
+        "paper_vs_scg_pct": 88.06,
+        "note": "primary=生产scg_total*kappa; secondary=(1+vs_mcg)/ratio_v1-1 (ratio_v1 为诊断静态MCG下测得)"
+      }
+    },
+    "beta_heavy": {
+      "distribution": "beta",
+      "scenario": "heavy",
+      "num_subframes": 1000,
+      "seed": 42,
+      "slot_ms": 0.125,
+      "num_slots": 4,
+      "frameworks": {
+        "mcg_no_gb": {
+          "total_flows": 49473,
+          "decoded": 14346,
+          "deadline_ok": 14346,
+          "ok_by_type": {
+            "CL": 8652,
+            "LA": 1433,
+            "ES": 4261
+          },
+          "deadline_fail_by_type": {},
+          "decode_fail_by_type": {
+            "ES": 10442,
+            "LA": 3510,
+            "CL": 21175
+          },
+          "decode_rate": 0.28997635073676553,
+          "success_rate": 0.28997635073676553
+        },
+        "scg": {
+          "total_flows": 49473,
+          "decoded": 7059,
+          "deadline_ok": 5741,
+          "ok_by_type": {
+            "CL": 4271,
+            "LA": 717,
+            "ES": 753
+          },
+          "deadline_fail_by_type": {
+            "ES": 1318
+          },
+          "decode_fail_by_type": {
+            "CL": 25556,
+            "ES": 12632,
+            "LA": 4226
+          },
+          "decode_rate": 0.1426838881814323,
+          "success_rate": 0.11604309421300507
+        },
+        "scg_krep": {
+          "total_flows": 49473,
+          "decoded": 11082,
+          "deadline_ok": 9191,
+          "ok_by_type": {
+            "CL": 6630,
+            "LA": 1145,
+            "ES": 1416
+          },
+          "deadline_fail_by_type": {
+            "ES": 1891
+          },
+          "decode_fail_by_type": {
+            "CL": 23197,
+            "ES": 11396,
+            "LA": 3798
+          },
+          "decode_rate": 0.22400097022618398,
+          "success_rate": 0.18577810118650578
+        }
+      },
+      "krep_success_by_repetition": {
+        "1": 7120,
+        "2": 2545,
+        "3": 1021,
+        "4": 396
+      },
+      "krep_slot_decode": {
+        "0": {
+          "total": 12333,
+          "decoded": 3591,
+          "collision_devices": 8169
+        },
+        "1": {
+          "total": 12522,
+          "decoded": 3057,
+          "collision_devices": 8520
+        },
+        "2": {
+          "total": 12299,
+          "decoded": 2621,
+          "collision_devices": 8216
+        },
+        "3": {
+          "total": 12319,
+          "decoded": 1813,
+          "collision_devices": 8312
+        }
+      },
+      "scg_over_mcg": 0.4001812351875087,
+      "krep_over_mcg": 0.6406663878433013,
+      "kappa_krep_over_scg": 1.6009406026824595,
+      "vs_scg_recalc": {
+        "prod_vs_mcg_pct": 57.39,
+        "prod_vs_scg_pct": 235.79,
+        "new_vs_scg_primary_pct": 109.74,
+        "new_vs_scg_secondary_pct": 145.67,
+        "paper_vs_scg_pct": 600.0,
+        "note": "primary=生产scg_total*kappa; secondary=(1+vs_mcg)/ratio_v1-1 (ratio_v1 为诊断静态MCG下测得)"
+      }
+    }
+  }
+}
