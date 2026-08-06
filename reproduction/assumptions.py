@@ -798,18 +798,24 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "ratios rise substantially (light 0.58-0.59 -> 0.80-0.82, "
         "matching the pre-run ~0.82 prediction), confirming the decode "
         "gap as the dominant loss. (2) Light cases still fall short of "
-        "the paper-implied 0.96 (krep/MCG 0.80-0.82): a second factor "
-        "is required — the analytic work points at arrival spreading "
-        "(slots 0-3 -> 0-7 lifts the deadline-factor ceiling from "
-        "0.8125 to ~0.9625). V2 candidate = decode parity + arrival "
-        "spreading. (3) poisson_heavy lands near the paper (91.65 vs "
+        "the paper-implied 0.96 (krep/MCG 0.80-0.82). The analytic "
+        "ceiling argument (arrival spreading slots 0-3 -> 0-7 lifts the "
+        "deadline-factor ceiling from 0.8125 to ~0.9625) does NOT make "
+        "spreading a valid next step: the Case 1 (slots 0-7) arrival "
+        "model was already tested globally on 2026-07-10 and REJECTED "
+        "(NormL1 regressed 0.7136 -> 1.8361, all 4 scenarios worse; see "
+        "simulation_v4._create_flow comment), and an SCG-only asymmetric "
+        "spreading has no paper basis (the same traffic model feeds all "
+        "baselines). (3) poisson_heavy lands near the paper (91.65 vs "
         "88.06). (4) beta_heavy moves AWAY from the paper's rough "
         "~600% (implicit ratio 0.37 < our prod ratio 0.40): the "
         "paper's heavy-Beta SCG collapses far more than any decode-"
         "parity model reproduces; treated as a graph-reading-rough "
-        "target, recorded not chased."
+        "target, recorded not chased. Remaining paper-faithful lever "
+        "under review: SCG latency accounting (single-offset semantics "
+        "vs the Round 15 slot_index formula)."
     ),
-    "status": "v1_done_v2_pending_decision",
+    "status": "v1_done_v2_rejected_pending_user_decision",
     "diagnosis_date": "2026-08-06",
     "resolution": "in_progress",
 }
