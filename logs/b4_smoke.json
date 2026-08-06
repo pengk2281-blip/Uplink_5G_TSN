@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-08-06T09:57:42",
+  "subframes": 200,
+  "runs": 1,
+  "config_track": "calibration",
+  "track": "agent",
+  "variants": {
+    "baseline": {
+      "overrides": {},
+      "paper_basis": "当前校准轨 heavy 配置 (partial_sic f=0.80 / collision_only / noma_round_robin / polling 4.0)"
+    },
+    "full_sic": {
+      "overrides": {
+        "gb_sic_mode": "full_sic"
+      },
+      "paper_basis": "论文 Algorithm 2 字面: SIC 解码成功后从接收信号中减去该流全部功率"
+    },
+    "filter_all": {
+      "overrides": {
+        "gb_failure_filter": "all"
+      },
+      "paper_basis": "论文 Algorithm 1 字面: 'if not successfully transmitted' 含全部失败原因"
+    },
+    "orthogonal": {
+      "overrides": {
+        "gb_assignment_mode": "orthogonal"
+      },
+      "paper_basis": "解释候选: 'GB-NOMA can avoid collisions' 强读 —— polled 流独占 (slot,RB)"
+    }
+  },
+  "part_a_mechanism": {
+    "beta_heavy": {
+      "peak_improvement_pct": 69.34306569343065,
+      "overall_improvement_pct": 57.42280285035629,
+      "gb_rate_pct": 38.23645709766706,
+      "eligible": 3728,
+      "polled": 2529,
+      "success": 967,
+      "capacity_util_pct": 67.83798283261802,
+      "per_sf_eligible_mean": 25.360544217687075,
+      "per_sf_eligible_p95": 48.0,
+      "per_sf_eligible_max": 52.0,
+      "burstiness_max_over_mean": 2.050429184549356,
+      "density_bins": {
+        "1-4": {
+          "n_calls": 185,
+          "polled": 580,
+          "success": 286,
+          "gb_rate_pct": 49.310344827586206
+        },
+        "5-8": {
+          "n_calls": 112,
+          "polled": 835,
+          "success": 309,
+          "gb_rate_pct": 37.0059880239521
+        },
+        "9-16": {
+          "n_calls": 98,
+          "polled": 1114,
+          "success": 372,
+          "gb_rate_pct": 33.39317773788151
+        },
+        "17-24": null,
+        "25-inf": null
+      }
+    },
+    "poisson_heavy": {
+      "peak_improvement_pct": 51.200000000000024,
+      "overall_improvement_pct": 44.623655913978496,
+      "gb_rate_pct": 43.164933135215456,
+      "eligible": 2998,
+      "polled": 2692,
+      "success": 1162,
+      "capacity_util_pct": 89.79319546364243,
+      "per_sf_eligible_mean": 15.06532663316583,
+      "per_sf_eligible_p95": 25.099999999999994,
+      "per_sf_eligible_max": 29.0,
+      "burstiness_max_over_mean": 1.9249499666444296,
+      "density_bins": {
+        "1-4": {
+          "n_calls": 333,
+          "polled": 1033,
+          "success": 513,
+          "gb_rate_pct": 49.66118102613746
+        },
+        "5-8": {
+          "n_calls": 200,
+          "polled": 1293,
+          "success": 518,
+          "gb_rate_pct": 40.061871616395976
+        },
+        "9-16": {
+          "n_calls": 35,
+          "polled": 366,
+          "success": 131,
+          "gb_rate_pct": 35.79234972677595
+        },
+        "17-24": null,
+        "25-inf": null
+      }
+    }
+  }
+}
