@@ -8,8 +8,10 @@ mismatch that previously destabilised agent performance.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import random
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +34,7 @@ def train_one_model(
 ) -> str:
     """Train and save a CMA-PPO agent for one (distribution, scenario) pair.
 
-    fidelity_rl=False (默认, 校准轨): R59 场景自适应物理层 + 当前 PPO 配置
+    fidelity_rl=False (默认, 校准轨): 场景自适应物理层 (Full SIC) + 当前 PPO 配置
         (GAE/全局critic/50步批量), 模型存至 models/cmappo_{scenario}_{dist}.pt.
     fidelity_rl=True (忠实轨): 论文字面统一物理层 (paper_fspl/all_fail/full_sic/
         filter=all/polling=4.0, 不分场景) + Algorithm 4 字面 RL
@@ -41,12 +43,6 @@ def train_one_model(
     """
     random.seed(seed)
     np.random.seed(seed)
-    try:
-        import torch
-        torch.manual_seed(seed)
-    except ImportError:
-        pass
-
     # Build sim with the SAME profile as evaluation (fixes train-eval mismatch)
     sim = make_sim_from_profile(
         scenario_devices(scenario),
@@ -59,11 +55,8 @@ def train_one_model(
     ppo_config_overrides = None
     model_suffix = ""
     if fidelity_rl:
-        # 忠实轨: 论文字面统一配置 (与评估侧 fidelity track 一致, 训练-评估对齐)
         from generate_paper_figures_v2 import _set_fidelity_params
         _set_fidelity_params(sim.params)
-        # Algorithm 4 字面 RL 开关 (见 PPOConfig fidelity switches):
-        #   per-agent V^i (Alg.4 L10-11) + Eq.20 优势 + per-step 更新
         ppo_config_overrides = {
             "critic_mode": "per_agent",
             "advantage_mode": "paper_eq20",
@@ -74,26 +67,9 @@ def train_one_model(
         }
         model_suffix = "_fidelity"
     else:
-        # Round 59: Apply scenario-adaptive parameters (same as eval)
-        # Single unified config for paper fidelity. R60 distribution-adaptive
-        # results retained as reference only (see project_memory).
-        sim.params.gb_sic_mode = "partial_sic"
-        if scenario == "light":
-            sim.params.gf_collision_mode = "decode_strongest"
-            sim.params.gf_collision_sinr_margin_db = 9.0
-            sim.params.gb_sic_cancellation_factor = 0.85
-            sim.params.gb_failure_filter = "all"
-            sim.params.gb_polling_ctus_per_reserved_slot = 1.25
-        else:  # heavy
-            sim.params.gf_collision_mode = "all_fail"
-            sim.params.gf_collision_sinr_margin_db = 0.0
-            sim.params.gb_sic_cancellation_factor = 0.80
-            sim.params.gb_failure_filter = "collision_only"
-            sim.params.gb_polling_ctus_per_reserved_slot = 4.0
-    # Use paper_dynamic_repetition to enable 3D action space {N_CTU, N_r, N_GB}
-    # (P5-1 fix: offset_head removed, start_offset fixed to CG index i per Fig.3).
-    # static_mcg_slots locks N_r to base config, degrading repetition_head to metadata.
-    # paper_dynamic_repetition lets N_r control the MCG CTU window per paper L1170-1186.
+        from generate_paper_figures_v2 import _set_calibration_params
+        _set_calibration_params(sim.params, scenario)
+
     sim.params.cmappo_action_projection_mode = "paper_dynamic_repetition"
 
     print(f"\n{'='*60}")
@@ -123,6 +99,28 @@ def train_one_model(
     )
     save_path = f"models/cmappo_{scenario}_{distribution}{model_suffix}.pt"
     print(f"\nModel saved: {save_path}")
+    metadata_path = Path(f"{save_path}.metadata.json")
+    metadata_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "model_path": save_path,
+                "distribution": distribution,
+                "scenario": scenario,
+                "config_track": "fidelity" if fidelity_rl else "calibration",
+                "fidelity_rl": fidelity_rl,
+                "training_episodes": num_episodes,
+                "subframes": total_subframes,
+                "seed": seed,
+                "reward_mode": "paper_e2e_deadline",
+                "action_projection_mode": "paper_dynamic_repetition",
+                "generated_at": datetime.now().isoformat(timespec="seconds"),
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"Training metadata saved: {metadata_path}")
     return save_path
 
 

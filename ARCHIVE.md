@@ -2,8 +2,8 @@
 
 本目录存放项目历史开发过程中产生的诊断脚本、历史文档、日志文件和备份。
 
-归档日期：2026-07-20
-归档文件总数：470
+归档日期：2026-08-07
+归档文件总数：历史文件，数量随诊断备份变化
 
 ## 目录结构
 
@@ -66,8 +66,9 @@
 ├── train_cmappo_aligned.py      # CMA-PPO 训练脚本
 ├── reproduction/           # 复现模块 (assumptions, fig67, fig910, etc.)
 ├── models/                 # 训练好的模型 (.pt 文件)
-├── results/                # 当前仿真结果 (paper_figures_results.pkl)
-├── figures/                # 当前生成的图表
+├── results/                # calibration/fidelity 当前仿真结果
+├── figures/                # calibration 当前生成的图表
+├── figures_fidelity/       # fidelity 当前生成的图表
 ├── tests/                  # 单元测试
 ├── tools/                  # 诊断工具
 └── archive/                # 历史文件归档 (本目录)

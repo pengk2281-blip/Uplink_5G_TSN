@@ -7,8 +7,8 @@
 > - Fig.6/7 默认 track='agent' (Round 30 revert, NormL1: agent 0.2785 vs static 0.3968)
 > - Fig.10 utilization_mode='psfp_metered' (Round 34 fix, 趋势方向修正)
 > - 评估 metric 默认 'deadline_satisfied' (匹配 Eq.17 N_suc)
-> 最新状态请参考 HANDOFF_ROUND38.md. 下方 poll=2.0 引用为历史记录, 当前值为 1.0.
-> **更新 (2026-08-06, R67 后)**: 当前权威状态见 `docs/dual_track_statement.md`（双轨复现声明：校准轨 NormL1(3q)=0.0559；Fig.8 网关容量乘数已按论文 L1959-1961 修复为 1，四场景端到端改进落入论文 ≤24.02% 区间）。HANDOFF_ROUND38.md 及本 README 正文为历史快照。
+> 当前权威状态见 `Uplink_5G_TSN_复现评估报告_第2次修订_2026-08-06.md` 和 `docs/dual_track_statement.md`。
+> Round 34/38 Handoff 已移入 `archive/docs/`，本 README 的历史版本说明仅作背景参考。
 
 ## 论文信息
 
@@ -564,8 +564,7 @@ CMA-PPO略微提升了性能（1.35% vs 1.06%），但改善幅度极小（+0.29
 Uplink_5G_TSN/
 ├── README.md                        # 本文件
 ├── ARCHIVE.md                       # 归档目录说明
-├── HANDOFF_ROUND38.md               # 最新交接文档 (Round 38)
-├── HANDOFF_ROUND34.md               # 历史交接文档
+├── Uplink_5G_TSN_复现评估报告...md    # 当前复现评估
 ├── requirements.txt                 # Python 依赖
 ├── run_all.bat / run_all.sh         # 一键运行脚本 (Fig.5-12)
 ├── .gitignore
@@ -604,7 +603,8 @@ Uplink_5G_TSN/
 ├── # 产物目录 (gitignored)
 ├── models/                          # 训练好的 .pt 模型文件
 ├── results/                         # 仿真结果 (.pkl)
-├── figures/                         # 生成的图表 (.png)
+├── figures/                         # calibration 最终图表 (.png)
+├── figures_fidelity/                # fidelity 最终图表 (.png)
 │
 ├── # 论文原文
 ├── paper.md                         # 论文 Markdown 版本

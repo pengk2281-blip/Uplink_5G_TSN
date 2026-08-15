@@ -898,3 +898,110 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
     "diagnosis_date": "2026-08-06",
     "resolution": "adopted_and_verified_structural_gap_registered",
 }
+
+# ── R68 (2026-08-14): B4 fix — GB-side partial_sic -> full_sic ──────────
+R68_FULL_SIC_ADOPTION: Dict[str, Any] = {
+    "problem": (
+        "B4 diagnosis (2026-08-06, logs/b4_beh_diagnosis.json): under "
+        "partial_sic calibration factors (f=0.85 light / f=0.80 heavy, "
+        "no paper basis), GB success was density-INVERTED — BeH 38.5% < "
+        "PoH 42.9% at equal polling load, and per-RB density bins showed "
+        "monotone DECREASING GB success with co-scheduled flows per RB "
+        "(more SIC cancellations -> lower success), the opposite of "
+        "paper Fig.6/7 (~100% BeH gain)."
+    ),
+    "decision": (
+        "Adopted 2026-08-14: gb_sic_mode='full_sic' for BOTH scenarios in "
+        "generate_paper_figures_v2._set_calibration_params — paper "
+        "Algorithm 2 (L939-972) literal semantics: a decoded flow is "
+        "cancelled at FULL received power (P*|h|^2*L), no residual "
+        "fraction. partial_sic f-factors removed. 4 production agents "
+        "retrained on the new physics (300ep x 1000sf, 2026-08-14); "
+        "pre-change pkl backed up to results/backup_pre_full_sic/."
+    ),
+    "adoption_verification": (
+        "Production rerun 2026-08-15 (1000sf x 10runs, seed 42, "
+        "verify_results.py): BeH 76.73 -> 92.17 (-23.3 -> -7.8pp gap, "
+        "first time out of deep FAIL), PoL 8.90 -> 10.34 (PASS), but "
+        "BeL 14.36 -> 8.70 (-5.0pp, regression) and PoH 43.48 -> 54.80 "
+        "(+14.7pp overshoot). Fig.8: heavy_beta +30.11% breaks the paper "
+        "'up to 24.02%' ceiling (light cases stay in-interval). Net "
+        "effect: mechanism fidelity up (one fewer unbased knob), result "
+        "fidelity down. BeL regression attributed to agent retraining, "
+        "not physics: B4 control with old agents + full_sic kept BeL at "
+        "11.57; only the 2026-08-14 retrain moved it (Eq.17 reward "
+        "r=N_suc does not reward GB allocation — known registered "
+        "mismatch, 2026-07-13/07-19)."
+    ),
+    "status": "adopted_production_verified_tradeoff_registered",
+    "diagnosis_date": "2026-08-14",
+    "resolution": "mechanism_fidelity_prioritized_result_gap_reopened",
+}
+
+# ── R68b (2026-08-15): Fig.10 utilization_mode psfp_metered -> queue_occupied ──
+R68B_FIG10_UTILIZATION_SWITCH: Dict[str, Any] = {
+    "problem": (
+        "Round 35 structural finding (registered): with psfp_metered "
+        "(success/arrived), AoS and CQF share the SAME denominator, so "
+        "relative improvement mathematically collapses to the Fig.9(b) "
+        "success-count gain (~82%) and can never reproduce the paper's "
+        "'up to 50%' for Fig.10(d) — the two paper numbers are mutually "
+        "exclusive under this metric."
+    ),
+    "decision": (
+        "Adopted 2026-08-15: fig910_public profile utilization_mode "
+        "switched to queue_occupied (occupied/capacity). Absolute levels "
+        "now match paper Fig.10(c)(d) shape and magnitude (CQF ~44% vs "
+        "AoS ~85% at 60k injections). Relative improvement at 60k "
+        "(Beta +94.5% / Poisson +73.6%) still exceeds 'up to 50%'; "
+        "consistent with the registered reading that 'up to 50%' refers "
+        "to the mid-load operating point (~30k), not the endpoint. "
+        "Test test_paper_assumptions.py updated same day (was asserting "
+        "the old psfp_metered default)."
+    ),
+    "status": "adopted_absolute_levels_matched_relative_gap_registered",
+    "diagnosis_date": "2026-08-15",
+    "resolution": "metric_semantics_decided_remaining_gap_structural",
+}
+
+# ── R68c (2026-08-15): GF collision semantics — mechanism argument ──────
+R68C_GF_COLLISION_MECHANISM_ARGUMENT: Dict[str, Any] = {
+    "problem": (
+        "The register's 'collision as interference' reading for GF "
+        "(sic_singleton_only, all_fail) was an INTERPRETATION, not a "
+        "mechanism-argued conclusion. Paper L1954-1955 says 'in each "
+        "stage, the BS decodes with SIC decoding' and Algorithm 2 "
+        "prescribes ordered SIC with break-on-failure — the literal "
+        "reading would decode collided GF flows too."
+    ),
+    "evidence": (
+        "Probe 2026-08-15 (_probe_unified_literal.py, 500sf x 2runs, "
+        "static track, seed 42, unified literal config eta=2): variant "
+        "'GF full_sic waterfall' (Algorithm 2 literal on GF collisions) "
+        "COLLAPSES all four scenarios to single digits — PoH 9.44 / BeH "
+        "8.58 / PoL 7.50 / BeL 5.84 (vs paper 40.13 / ~100 / 8.68 / "
+        "13.71). Mechanism: collided GF flows get decoded in waterfall "
+        "order, so almost nothing fails, GB retry has no flows to "
+        "rescue, and the GB-vs-MCG gain (the paper's core contribution, "
+        "'about one time'/'six times') disappears. The paper's OWN "
+        "reported results are therefore incompatible with the literal "
+        "SIC-waterfall reading of GF collisions."
+    ),
+    "conclusion": (
+        "'Collision as interference' for GF (all_fail) is promoted from "
+        "interpretation to MECHANISM-ARGUED reading: it is the only "
+        "reading under which the paper's headline results are "
+        "reproducible at all. Same probe, all_fail variant: unified "
+        "literal config (eta=2 + all_fail + full_sic + filter=all + "
+        "polling=4.0) yields BeH 97.36 (qualitative ~100 PASS) with "
+        "ZERO per-scenario knobs — evidence that BeH needs no "
+        "scenario-adaptive tuning when the literal unified physics is "
+        "used end-to-end. Light-side overshoot under the same unified "
+        "config (BeL 21.95 / PoL 15.17 vs 13.71 / 8.68) is the gap the "
+        "CMA-PPO agent (Eq.20 return-baseline reading, in progress) is "
+        "expected to close."
+    ),
+    "status": "mechanism_argued_registered",
+    "diagnosis_date": "2026-08-15",
+    "resolution": "literal_waterfall_rejected_by_paper_own_results",
+}

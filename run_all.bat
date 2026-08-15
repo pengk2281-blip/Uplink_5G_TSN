@@ -68,7 +68,8 @@ if not exist "%OUTDIR%" mkdir "%OUTDIR%"
 if not exist results mkdir results
 if not exist models mkdir models
 
-REM Check if trained CMA-PPO models exist for THIS track.
+REM Check if trained CMA-PPO models exist for THIS track. Fidelity also
+REM requires sidecar metadata proving the full 300-episode training contract.
 REM Fig.6/7/8 use track="agent" by default, which requires pre-trained models:
 REM   calibration -> models\cmappo_*.pt            (train_cmappo_aligned.py)
 REM   fidelity    -> models\cmappo_*_fidelity.pt   (add --fidelity-rl)
@@ -78,6 +79,10 @@ for %%m in (light_beta light_poisson heavy_beta heavy_poisson) do (
         echo   Missing: models\cmappo_%%m!MODELSUFFIX!.pt
         set MODELS_MISSING=1
     )
+)
+if /I "%TRACK%"=="fidelity" if !MODELS_MISSING! equ 0 (
+    python -c "import json,pathlib,sys; names=['light_beta','light_poisson','heavy_beta','heavy_poisson']; bad=[]; [bad.append(str(p)) for n in names for p in [pathlib.Path('models')/('cmappo_'+n+'_fidelity.pt.metadata.json')] if (not p.exists()) or (not json.loads(p.read_text(encoding='utf-8')).get('config_track') == 'fidelity') or (not json.loads(p.read_text(encoding='utf-8')).get('training_episodes') == 300)]; print('Invalid fidelity metadata:', ', '.join(bad) if bad else 'none'); sys.exit(1 if bad else 0)"
+    if errorlevel 1 set MODELS_MISSING=1
 )
 if !MODELS_MISSING! equ 1 (
     echo.

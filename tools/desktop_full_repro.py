@@ -1,6 +1,6 @@
 """Desktop full reproduction orchestrator (R66, 2026-08-04).
 
-独立长时任务编排器: 按影响排序串联四个阶段, 每阶段独立日志 + 断点续跑。
+独立长时任务编排器: 按影响排序串联五个阶段, 每阶段独立日志 + 断点续跑。
 沙箱无法承载多小时任务, 本程序设计为在桌面双击 run_full_repro_r66.bat
 (或经计划任务) 独立运行。
 
@@ -9,12 +9,13 @@
   stage1_calibration 校准轨全流水线 Fig.5-12 (1000sf x 10runs, ~12h)
                      与 run_all.bat 同命令, 显式 --config-track calibration
   stage2_fidelity_rl 忠实轨 RL 训练 4 模型 (--fidelity-rl, per-step 字面更新,
-                     显著慢于批量训练; episodes 可用环境变量 FIDELITY_EPISODES
-                     覆盖, 默认 100 + early-stop)
+                      显著慢于批量训练; episodes 可用环境变量 FIDELITY_EPISODES
+                      覆盖, 默认 300)
   stage3_control     双轨全量对照 tools/fidelity_track_control.py
                      (1000sf x 3runs; 若 4 个 _fidelity 模型齐全用 agent 轨,
                       否则退回 static)
-  stage4_verify      verify_results.py 验证新结果包
+  stage4_fidelity_full 忠实轨全图 Fig.5-12 (生成 fidelity 结果包和图表)
+  stage5_verify_fidelity verify_results.py 验证 fidelity 结果包和图表
 
 状态: logs/full_repro_r66/state.json 记录已完成阶段, 重跑自动跳过。
 日志: logs/full_repro_r66/stage<N>_<name>.log + orchestrator.log
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG_DIR = ROOT / "logs" / "full_repro_r66"
 STATE_FILE = LOG_DIR / "state.json"
 
-FIDELITY_EPISODES = int(os.environ.get("FIDELITY_EPISODES", "100"))
+FIDELITY_EPISODES = int(os.environ.get("FIDELITY_EPISODES", "300"))
 
 FIDELITY_MODELS = [
     ROOT / "models" / f"cmappo_{sc}_{dist}_fidelity.pt"
@@ -58,6 +59,23 @@ def load_state() -> dict:
 def save_state(state: dict) -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+def fidelity_models_ready() -> bool:
+    """Require fidelity checkpoints plus the declared training contract."""
+    for model_path in FIDELITY_MODELS:
+        metadata_path = Path(f"{model_path}.metadata.json")
+        if not model_path.exists() or not metadata_path.exists():
+            return False
+        try:
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return False
+        if metadata.get("config_track") != "fidelity":
+            return False
+        if metadata.get("training_episodes") != FIDELITY_EPISODES:
+            return False
+    return True
 
 
 def run_stage(name: str, cmd: list[str], state: dict, dry_run: bool) -> bool:
@@ -131,7 +149,7 @@ def stage2_cmd() -> list[str]:
 
 
 def stage3_cmd() -> list[str]:
-    track = "agent" if all(p.exists() for p in FIDELITY_MODELS) else "static"
+    track = "agent" if fidelity_models_ready() else "static"
     log(f"[stage3_control] _fidelity 模型齐全={track == 'agent'}, 使用 track={track}")
     return [
         sys.executable, "-u", "tools/fidelity_track_control.py",
@@ -143,7 +161,34 @@ def stage3_cmd() -> list[str]:
 
 
 def stage4_cmd() -> list[str]:
-    return [sys.executable, "-u", "verify_results.py"]
+    return [
+        sys.executable, "-u", "generate_paper_figures_v2.py",
+        "--mode", "all",
+        "--figures", "5-12",
+        "--num-subframes", "1000",
+        "--eval-runs", "10",
+        "--tsn-trials", "10",
+        "--injection-counts",
+        "5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000",
+        "--utilization-mode", "psfp_metered",
+        "--gateway-aos-model", "stratified_frame",
+        "--fig910-assumption-profile", "fig910_public",
+        "--fig67-assumption-profile", "paper_public",
+        "--config-track", "fidelity",
+        "--results-file", "paper_figures_results_fidelity.pkl",
+        "--output-dir", "figures_fidelity",
+        "--train-episodes", "300",
+        "--train-eval-runs", "10",
+        "--seed", "42",
+    ]
+
+
+def stage5_cmd() -> list[str]:
+    return [
+        sys.executable, "-u", "verify_results.py",
+        "--results-file", "results/paper_figures_results_fidelity.pkl",
+        "--figures-dir", "figures_fidelity",
+    ]
 
 
 def main() -> int:
@@ -155,12 +200,28 @@ def main() -> int:
     log(f"  FIDELITY_EPISODES={FIDELITY_EPISODES}")
     state = load_state()
 
+    if "stage2_fidelity_rl" in state["completed"] and not fidelity_models_ready():
+        log("[fidelity] 旧 checkpoint 或训练元数据不完整, 重置 stage2-stage4")
+        state["completed"] = [
+            name for name in state["completed"]
+            if name not in {
+                "stage2_fidelity_rl",
+                "stage3_control",
+                "stage4_fidelity_full",
+                "stage5_verify_fidelity",
+                "stage4_verify",
+            }
+        ]
+        if not dry_run:
+            save_state(state)
+
     stages = [
         ("stage0_env", stage0_cmd),
         ("stage1_calibration", stage1_cmd),
         ("stage2_fidelity_rl", stage2_cmd),
         ("stage3_control", stage3_cmd),
-        ("stage4_verify", stage4_cmd),
+        ("stage4_fidelity_full", stage4_cmd),
+        ("stage5_verify_fidelity", stage5_cmd),
     ]
     for name, cmd_fn in stages:
         try:

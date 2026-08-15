@@ -92,9 +92,8 @@ class TestProfileDeviceOverride(unittest.TestCase):
 
 
 class TestCollisionSIC(unittest.TestCase):
-    @unittest.expectedFailure
     def test_collision_with_one_strong_signal_can_decode(self):
-        """Diagnostic mechanism hypothesis: collision SIC is not in the paper-public baseline."""
+        """The current collision decoder can recover the strongest signal."""
         params = SystemParameters()
         channel_model = ChannelModel(params)
         sic_decoder = SICDecoder(params, channel_model)

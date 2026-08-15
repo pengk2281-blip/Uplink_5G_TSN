@@ -1,7 +1,7 @@
 # 双轨复现声明：校准轨（Calibration）与忠实轨（Fidelity）
 
 - 项目：Uplink_5G_TSN 复现（IEEE TCCN 2026, "A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in IIoT"）
-- 日期：2026-08-05 初版（R66 全流水线完成后）；2026-08-06 R67 修订（Fig.8 网关容量乘数修复后全量重跑复核）；2026-08-06 R67c 修订（Fig.9b cap_first 顺序决策 + SCG 基线根因定位；SCG V1 解码对等采纳进生产）
+- 日期：2026-08-05 初版（R66 全流水线完成后）；2026-08-06 R67 修订（Fig.8 网关容量乘数修复后全量重跑复核）；2026-08-06 R67c 修订（Fig.9b cap_first 顺序决策 + SCG 基线根因定位；SCG V1 解码对等采纳进生产）；2026-08-15 R68 修订（B4 修复：校准轨 GB 侧 partial_sic→full_sic；Fig.10 利用率口径 psfp_metered→queue_occupied；GF 碰撞语义由"解释"升级为"机制论证"；统一字面探针落地）
 - 代码基线：branch `codex/public-ceiling-dual-track`，R67 提交链 `dc84745 → c5ef5a3 → 61849a5 → 6bcb3a4 → 284bec4`
 - 数据来源：`logs/full_repro_r66/`（state.json、stage1~4 日志、fidelity_track_control_full.json）；R67 复核：`logs/r67_fig8_rerun.log`、`logs/r67_verify_results.log`、`logs/r67_result_diagnosis.log`、`logs/r67_e2e_diagnosis*.json`
 
@@ -15,13 +15,14 @@
 4. 因此：**校准轨数值 = 论文结果面；忠实轨数值 = "仅用论文公开信息"的下界；两者之差 = 论文未公开参数/工程细节的影响度**。后续对剩余差距（BeH、Fig.9b Beta）的归因，均以该校准轨为基准、以论文机制为唯一修改依据，禁止为拟合结果而引入无论文依据的旋钮。
 5. **R67 修订（2026-08-06）**：Fig.8 heavy 过冲的根因已定位并修复——BS 网关出口容量乘数（heavy=4/light=2，无论文依据的校准旋钮，源于对 L2158-2162 的误读）恢复为论文明文字面值 mult=1（L1959-1961：队列长度=3；Eq.11/16b：每链路容量 ≤ Q_size）。修复后校准轨全量重跑（1000sf × 10 runs）：heavy +22.77%(Beta)/+17.01%(Poisson)，四场景全部落入论文 "≤24.02%" 区间（最大值 22.77%，低于论文峰值 24.02% 约 1.25pp）。这是删除无依据旋钮后的自然结果，不是对 24.02% 的拟合。遗留方向性问题（论文 "especially Poisson" 而我方 BeH>PoH）与 Fig.9b 缺口独立登记，见 §5。
 6. **R67c 修订（2026-08-06）**：两项独立工作。(a) **Fig.9b cap_first 顺序决策**：方向反转的引入点被定位为 P2.3（2026-07-20，先 stale 丢弃后 cap 截断）；恢复 Round 18 顺序（cap 截断先行）后，全管线变体（1000sf × 2 trials × 12 注入点）在全部注入点恢复 Beta>Poisson，Beta@60k=81.61% 距论文 82.22% 仅 −0.61pp，cl_la AoS≡CQF 逐位保持 0.00。论文明文依据为 L1960-1961 "no cache in each switch"（队列满丢新到达者）。变体阶段的已知代价（Fig.10(d) 利用率过冲 79.6/74.9%）未在生产重跑（1000sf × 10 trials，已核验）复现——es_cl@60k 实测 24.54%(Beta)/34.40%(Poisson)，回到论文 "up to 50%" 区间内；Poisson@60k 生产值 +5.03pp 残留，登记不追赶。(b) **SCG 基线根因**：Stage 1 损失分解推翻"时延主导"假设——解码差距（SCG repetition=1 vs MCG K-repetition）为主导损失（beta_light 267 vs 145 流）；论文 L2143-2147 把 SCG 劣势只归因于时延，强烈暗示 repetition=1 是早期无论文依据的简化。V1 解码对等变体（不动生产代码，单独重算 vs-SCG）全量完成：light 比值 0.58-0.59→0.80-0.82（确证解码差距主导），primary vs-SCG beta_light 75.17%→23.71%（论文 18.29%）、poisson_heavy 197.36%→91.65%（论文 88.06%）——必要但非充分；light 达论文 0.96 的候选第二因子"到达铺展"已被 2026-07-10 全局测试否决（NormL1 0.7136→1.8361），SCG 单边铺展无论文依据。**用户决策（2026-08-06）：采纳 V1 进生产**——生产 SCG 现获 K(slot s)=4−s 的 K-repetition（CTU 固定、只重抽信道），时延记账刻意不动（论文只归因时延）；对照测试 FINAL VERDICT PASS（GB/MCG 主目标逐位不变、等价性 0 mismatch）；fig6_7+fig8 生产重跑完成并核验：vs-MCG 主目标保持（3q PASS），vs-SCG 全面收敛（beta_light peak_scg 77.49→30.55、poisson_light 80.76→31.62、poisson_heavy 197.36→115.15、beta_heavy 500.27→314.42）。见 §3.6 与 §5。
+7. **R68 修订（2026-08-14/15）**：三项工作。(a) **B4 修复**：校准轨 GB 侧 partial_sic（0.85/0.80，无论文依据且造成 GB 成功率密度倒置，见 `logs/b4_beh_diagnosis.json`）替换为论文 Algorithm 2 字面 full_sic；4 个生产智能体重训 + 全量重跑（1000sf × 10runs）：BeH 76.73→**92.17**（−23.3→−7.8pp，首次脱离深 FAIL），但 BeL 14.36→8.70、PoH 43.48→54.80（回归归因于重训智能体而非物理层）、Fig.8 heavy_beta +30.11% 突破 24.02% 上限——机制忠实度与结果忠实度的显式权衡，登记为 R68。(b) **Fig.10 口径**：psfp_metered 与 Fig.9(b) 数学上不可兼得（同分母），切回 queue_occupied 以匹配论文绝对量级（CQF ~44% vs AoS ~85%@60k），登记为 R68b。(c) **GF 碰撞语义机制论证**：统一字面探针（500sf×2runs）证明若按 Algorithm 2 字面对 GF 碰撞做 SIC 瀑布解码，四场景全部崩塌到个位数（GB 无流可救，论文核心贡献消失）——论文自身结果面否定字面瀑布读法，"碰撞即干扰"（all_fail）由解释升级为机制论证，登记为 R68c；同一探针的 all_fail 变体证明统一字面配置（eta=2 + all_fail + full_sic + all + polling=4.0，零场景旋钮）静态轨即达 BeH 97.36——BeH 无需任何场景自适应调参。
 
 ## 2. 两轨定义与配置差异
 
 | 维度 | 校准轨 calibration（默认） | 忠实轨 fidelity |
 | --- | --- | --- |
 | 路径损耗 | `paper_eta`（d^-eta 分段） | `paper_fspl`（自由空间 d^-2） |
-| SIC | partial_sic（light 0.85 / heavy 0.80） | full_sic |
+| SIC | full_sic（2026-08-14 R68 起，两场景统一；此前 partial_sic 0.85/0.80） | full_sic |
 | 解码顺序 | light: decode_strongest / heavy: all_fail | all_fail |
 | GB 失败过滤 | light: all / heavy: collision_only | filter=all |
 | GB polling | light: 1.25 / heavy: 4.0 | 4.0（统一） |
@@ -140,8 +141,8 @@ R65 之前，Fig.8 路径内联复制了一份校准参数，漏掉 `gb_polling`
 1. **~~Fig.8 heavy 过冲 + BeH 欠冲（同源假设）~~ → 已解决（R67），遗留方向性观察**：过冲根因 = 无论文依据的网关容量乘数（heavy=4/light=2），已恢复论文明文字面值 mult=1（见 §3.5），四场景落入论文 ≤24.02% 区间。R66 "同源假设"废弃——BeH 是 5G 侧指标，与 TSN 网关容量无关，两者是独立问题。遗留观察：论文 "especially Poisson" 而我方 heavy 为 BeH 22.77 > PoH 17.01，排序与论文措辞相反；因两者均在论文声明区间内，且不存在可调的论文依据旋钮，仅登记不追赶。
 2. **~~Fig.9(b) Beta 缺口~~ → 已关闭（R67c cap_first 生产重跑核验 PASS）**：方向反转引入点 = P2.3 顺序（stale→cap），恢复 Round 18 顺序（cap→stale）后全管线变体在 12/12 注入点恢复 Beta>Poisson（见 §3.6a）。生产重跑（1000sf × 10 trials，`logs/r67c_fig910_rerun.log`）核验 PASS：es_cl Beta>Poisson 保持全 12/12 注入点，@60k Beta +82.92%（论文 82.22%）、Poisson +75.32%（论文 70.29%）；cl_la AoS≡CQF 逐位保持（maxdiff=0.0000）；carry-forward 核验 fig5/fig6_7/fig8 diff=0、fig11_12 仅 agent 对象引用差异（real_diff=0）。残留：Poisson@60k +5.03pp，登记不追赶（Fig.10(d) 利用率过冲未在生产重跑复现，见 §5-5）。
 3. **~~SCG 基线~~ → V1 已采纳进生产并核验（R67c），残留登记为结构性缺口**：vs-SCG light 75-81%（论文隐含 13-18%）的根因 = SCG 单次解码（repetition=1）vs MCG K-repetition 的解码差距（主导，267 vs 145 流），推翻原"时延主导"假设；论文 L2143-2147 只把 SCG 劣势归因于时延。采纳后生产核验（§3.6c）：vs-SCG 全面收敛——beta_light peak_scg 77.49→30.55（论文 18.29）、poisson_light overall_scg 80.76→31.62（论文 12.97）、poisson_heavy overall_scg 197.36→115.15（论文 88.06）、beta_heavy peak_scg 500.27→314.42（~600 粗略读图，按登记反向远离）；vs-MCG 主目标保持（3q PASS 不变）；fig8 四场景保持 ≤24.02% 区间、SCG 仍为 6 方案最低。残留：light SCG/MCG 0.83-0.90 vs 论文隐含 0.96，以及 heavy vs-SCG 高于 V1 点估计的部分，均登记为结构性缺口不追赶——原"V2 到达铺展"候选已作废（Case 1 slots 0-7 被 2026-07-10 全局测试否决，SCG 单边铺展无论文依据），除 SCG 时延记账语义复核外已无论文忠实杠杆。
-4. **BeH 5G 侧专项（B4，诊断已完成）**：R62 发现的 GB 成功率倒置（BeH 26% < PoH 38.2%）经 B4 诊断定位（`logs/b4_beh_diagnosis.json`），约束：PoH 仅 +2.95pp 余量，不许回退已达标的 3q。
-5. **~~Fig.10(d) psfp_metered 利用率过冲~~ → 生产重跑后回到区间内（登记为方差敏感项）**：论文 "up to 50%"，我方 P2.3 时 70.6/73.1%，cap_first 变体（1000sf × 2 trials）扩大至 79.6/74.9%；但 cap_first 生产重跑（1000sf × 10 trials）后 es_cl@60k 实测 Beta 24.54% / Poisson 34.40%（cl_la 30.86/40.03），全部落入论文 "up to 50%" 区间。变体过冲未在 10 trials 复现，判断为小样本（2 trials）方差所致；利用率指标对 trial 数敏感，此点登记为方差敏感项，不继续追查分母口径交互。
+4. **BeH 5G 侧专项（B4）→ 已按 R68 修复（2026-08-14），权衡登记**：GB 成功率密度倒置的根因 = partial_sic 残差系数（无论文依据）。替换为 Algorithm 2 字面 full_sic 后 BeH 92.17（−7.8pp，脱离深 FAIL），代价是 BeL 8.70 / PoH 54.80 过冲与 Fig.8 heavy_beta +30.11% 破上限。R68c 探针进一步证明：统一字面配置（零场景旋钮）静态轨即达 BeH 97.36——BeH 缺口本质上是校准轨 light 侧拟合旋钮与 heavy 目标冲突的产物，方向性出路是统一字面物理 + 能学习的字面 CMA-PPO（进行中），而非继续调校准旋钮。
+5. **Fig.10(d) 仍开放（口径已定，R68b）**：psfp_metered 相对改进在数学上坍缩为 Fig.9(b) 成功数增益（~82%），与论文 "up to 50%" 不可兼得；2026-08-15 起生产口径切为 queue_occupied（绝对量级匹配论文：CQF ~44% vs AoS ~85%@60k），@60k 相对改进 +94.5%(Beta)/+73.6%(Poisson) 仍超 "up to 50%"——按登记读法 "up to 50%" 指 ~30k 中段工作点而非 60k 端点。该差距保留为结构性口径问题，不追赶。
 
 ## 6. 复现命令
 
@@ -169,4 +170,6 @@ E:/miniconda/python.exe tools/fidelity_track_control.py --subframes 80 --runs 1
 - R67c SCG V1 采纳进生产：`tools/scg_v1_adoption_control.py`（对照工具）、`tools/scg_leak_probe.py`（泄漏探针）、`logs/scg_v1_adoption_baseline.json`、`logs/scg_v1_adoption_compare.json`（FINAL VERDICT PASS）、`logs/scg_leak_probe.json`、K-rep 补丁备份 `../scg_krep_r67c.patch`
 - R67c cap_first 生产重跑：`run_r67c_fig910_rerun.bat`、`logs/r67c_fig910_rerun.log`；重跑前 pkl 备份 `results/backup_pre_r67c_capfirst/paper_figures_results.pkl`
 - R67c fig6_7+fig8 生产重跑（SCG V1 采纳后）：`run_r67c_fig678_rerun.bat`、`logs/r67c_fig678_rerun.log`（schtasks R67C_F678，EXITCODE=0）；重跑前 pkl 备份 `results/backup_pre_r67c_scg_v1/paper_figures_results.pkl`（含已核验 cap_first fig9_10）；核验 `tools/r67c_scg_v1_rerun_verify.py`、`logs/r67c_scg_v1_rerun_verify.log`、`logs/r67c_verify_new.log`、`logs/r67c_verify_backup.log`（verify_results.py 新旧对照）
-- 假设登记册：`reproduction/assumptions.py`（`R67_FIG8_FIX`、`R67C_CAPFIRST_FIG9B`、`R67C_SCG_ROOT_CAUSE`）
+- 假设登记册：`reproduction/assumptions.py`（`R67_FIG8_FIX`、`R67C_CAPFIRST_FIG9B`、`R67C_SCG_ROOT_CAUSE`、`R68_FULL_SIC_ADOPTION`、`R68B_FIG10_UTILIZATION_SWITCH`、`R68C_GF_COLLISION_MECHANISM_ARGUMENT`）
+- R68 修复前 pkl 备份：`results/backup_pre_full_sic/paper_figures_results.pkl`（partial_sic 时代，2026-08-14）
+- R68c 统一字面探针：`_probe_unified_literal.py`（eta=2 + all_fail + full_sic 统一配置 vs GF 字面瀑布对照，2026-08-15）

@@ -120,38 +120,45 @@ def _set_calibration_params(p: SystemParameters, scenario: str) -> None:
     gb_polling and gb_failure_filter), making Fig.8 physics inconsistent with
     the R59-verified Fig.6/7 config.
     """
-    p.gb_sic_mode = "partial_sic"
+    p.gb_sic_mode = "full_sic"
     if scenario == "light":
         p.gf_collision_mode = "decode_strongest"
         p.gf_collision_sinr_margin_db = 9.0
-        p.gb_sic_cancellation_factor = 0.85
         p.gb_failure_filter = "all"
         p.gb_polling_ctus_per_reserved_slot = 1.25
     else:  # heavy
         p.gf_collision_mode = "all_fail"
         p.gf_collision_sinr_margin_db = 0.0
-        p.gb_sic_cancellation_factor = 0.80
         p.gb_failure_filter = "collision_only"
         p.gb_polling_ctus_per_reserved_slot = 4.0
 
 
 def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None:
-    """Round 59 scenario-adaptive parameters (2026-07-31).
+    """Round 59 scenario-adaptive parameters (2026-07-31), updated 2026-08-14.
 
     Single unified config (no distribution-adaptive tuning) for paper fidelity.
     R60 distribution-adaptive results retained as reference only (see project_memory).
 
+    2026-08-14 (B4 fix): gb_sic_mode unified to "full_sic" for BOTH scenarios
+    (paper Algorithm 2 literal: decode success -> subtract full power). The
+    previous partial_sic calibration factors (f=0.85 light / f=0.80 heavy)
+    had no paper basis and produced a density-inverted GB success anomaly
+    (BeH 38.5% < PoH 42.9% at same load, see logs/b4_beh_diagnosis.json).
+
     Light (10000 devices):
-      - decode_strongest m=9, partial_sic f=0.85
+      - decode_strongest m=9, full_sic
       - gb_failure_filter="all", polling=1.25 (reduces PoL from 12.17 to 8.78)
     Heavy (50000 devices):
-      - all_fail m=0, partial_sic f=0.80
+      - all_fail m=0, full_sic
       - gb_failure_filter="collision_only", polling=4.0 (reduces PoH from 46.44 to 43.31)
 
-    Production verification (1000sf x 5runs):
-      BeL=16.40(+19.6%) PoL=8.78(+1.2%) PoH=43.31(+7.9%) BeH=73.50(-26.5%)
-      3q NormL1=0.2873, 4q=0.5523
-    BeL overshoot and BeH undershoot remain as structural model limitations.
+    Production verification BEFORE full_sic (1000sf, partial_sic, 2026-08-06):
+      BeL=14.36 PoL=8.90 PoH=43.48 BeH=76.73 (3/4 targets pass)
+    Production verification AFTER full_sic (1000sf x 10runs, 2026-08-15):
+      BeL=8.70 PoL=10.34 PoH=54.80 BeH=92.17 (BeH gap -23.3 -> -7.8pp,
+      but BeL/PoH overshoot). Net: mechanism fidelity up, result fidelity
+      down. Motivates the unified literal track (see assumptions.py
+      2026-08-15 probe evidence).
     """
     _set_calibration_params(sim.params, scenario)
 
@@ -861,7 +868,7 @@ def _utilization_series(data: Dict, scheduler_prefix: str, mode: str) -> List[fl
     return data[f"{scheduler_prefix}_utilization"]
 
 
-def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "psfp_metered") -> None:
+def plot_fig10(output_dir: Path, tsn_data: Dict, utilization_mode: str = "queue_occupied") -> None:
     print(f"\nPlotting Fig. 10: TSN latency and utilization ({utilization_mode})")
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     panels = [
@@ -1233,13 +1240,23 @@ def save_result_package(package: Dict[str, Any], results_path: Path) -> None:
         "schema_version": package.get("schema_version"),
         "generated_at": package.get("generated_at"),
         "config": package.get("config", {}),
-        "results_file": str(results_path.resolve()),
+        # Keep result metadata portable across workspaces and machines.
+        "results_file": str(results_path),
     }
     with results_path.with_suffix(".json").open("w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2, ensure_ascii=False)
 
     if package.get("fig9_10") is not None:
-        summary = {"modes": list(UTILIZATION_MODE_IDS), "groups": {}}
+        summary = {
+            "modes": list(UTILIZATION_MODE_IDS),
+            "groups": {},
+            "comparison": {
+                "metric": "relative_improvement_pct",
+                "formula": "(AoS-CQF)/CQF*100",
+                "paper_claim": "up to 50%",
+                "note": "Absolute utilization and relative improvement are reported separately.",
+            },
+        }
         for group_name, group in package["fig9_10"].items():
             summary["groups"][group_name] = {"injection_counts": group["injection_counts"]}
             for distribution in ("beta", "poisson"):
@@ -1248,6 +1265,14 @@ def save_result_package(package: Dict[str, Any], results_path: Path) -> None:
                     "cqf": d.get("cqf_utilization_modes", {}),
                     "aos_cqf": d.get("aos_cqf_utilization_modes", {}),
                 }
+                cqf = d.get("cqf_utilization_modes", {}).get("psfp_metered", [])
+                aos = d.get("aos_cqf_utilization_modes", {}).get("psfp_metered", [])
+                summary["groups"][group_name][distribution][
+                    "relative_improvement_pct"
+                ] = [
+                    (a - c) / c * 100.0 if c else None
+                    for a, c in zip(aos, cqf)
+                ]
         with results_path.with_name(results_path.stem + "_utilization_modes.json").open(
             "w", encoding="utf-8"
         ) as f:

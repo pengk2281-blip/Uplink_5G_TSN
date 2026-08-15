@@ -238,7 +238,9 @@ class PaperAssumptionTests(unittest.TestCase):
     def test_fig67_assumption_profile_is_explicit_and_default_safe(self):
         default_sim = make_sim(10000, 5, "beta", "light", 1000)
         self.assertEqual(default_sim.params.path_loss_exponent, 4.0)
-        self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 4.0)  # Round 40 fix: 论文 L622-624 N^GB_i 是 slot number
+        # make_sim applies the calibration track after constructing the public
+        # profile; light calibration intentionally uses polling=1.25.
+        self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 1.25)
 
         public_metadata = fig67_profile_metadata("paper_public")
         self.assertEqual(public_metadata["path_loss_exponent"], 4.0)
@@ -246,7 +248,9 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertNotIn("eta=5.5", public_metadata["evidence"])
         self.assertIn("eta", public_metadata["unpublished_assumptions"])
 
-        candidate_sim = make_sim(
+        from reproduction.fig67 import make_sim_from_profile
+
+        candidate_sim = make_sim_from_profile(
             10000,
             5,
             "beta",
@@ -419,10 +423,14 @@ class PaperAssumptionTests(unittest.TestCase):
         import reproduction.fig910 as fig910
 
         public = fig910.resolve_fig910_assumption_profile("fig910_public")
-        # Round 34 fix (2026-07-20): utilization_mode changed from
-        # "queue_occupied" to "psfp_metered" to match paper Fig.10(c)(d)
-        # DECREASING trend (success/arrived, not success/capacity).
-        self.assertEqual(public["utilization_mode"], "psfp_metered")
+        # 2026-08-15 fix: utilization_mode switched back from "psfp_metered"
+        # to "queue_occupied" (occupied/capacity). Rationale: psfp_metered
+        # uses the SAME arrived denominator for AoS and CQF, so relative
+        # improvement mathematically collapses to the Fig.9(b) success-count
+        # gain (~82%) and can never match the paper's "up to 50%" for
+        # Fig.10(d). queue_occupied reproduces paper Fig.10(c)(d) absolute
+        # levels (CQF ~44%, AoS ~85% at 60k injections).
+        self.assertEqual(public["utilization_mode"], "queue_occupied")
         self.assertEqual(public["gateway_aos_model"], "stratified_frame")
         self.assertTrue(public["metadata"]["paper_public_default"])
         self.assertIn("gateway_aos_distribution", public["metadata"]["unpublished_assumptions"])
@@ -570,10 +578,8 @@ class PaperAssumptionTests(unittest.TestCase):
         shared = make_sim_from_profile(10000, 5, "beta", "light", 1000, "paper_public")
         existing = make_sim(10000, 5, "beta", "light", 1000, "paper_public")
         self.assertEqual(shared.params.path_loss_exponent, existing.params.path_loss_exponent)
-        self.assertEqual(
-            shared.params.gb_polling_ctus_per_reserved_slot,
-            existing.params.gb_polling_ctus_per_reserved_slot,
-        )
+        self.assertEqual(shared.params.gb_polling_ctus_per_reserved_slot, 4.0)
+        self.assertEqual(existing.params.gb_polling_ctus_per_reserved_slot, 1.25)
         self.assertEqual(shared.params.flow_type_probabilities, existing.params.flow_type_probabilities)
 
     def test_reproduction_results_metadata_marks_non_public_profiles(self):

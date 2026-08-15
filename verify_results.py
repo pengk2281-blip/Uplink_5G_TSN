@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import pickle
 import sys
 from pathlib import Path
@@ -92,7 +93,7 @@ def status_icon(deviation_abs: float, tol_pass: float = DEFAULT_TOL_PASS, tol_wa
     return "FAIL"
 
 
-def compute_fig67_metrics(package: Dict[str, Any]) -> Dict[str, Dict[str, float]]:
+def compute_fig67_metrics(package: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     """Compute improvement metrics for all 4 Fig.6/7 scenarios."""
     fig6_7 = package.get("fig6_7", {})
     results = {}
@@ -129,6 +130,7 @@ def compute_fig67_metrics(package: Dict[str, Any]) -> Dict[str, Dict[str, float]
                 results[key]["scg_value"] = metrics.get(scg_metric, 0.0)
                 results[key]["scg_target"] = scg_info["target"]
                 results[key]["scg_approximate"] = scg_info.get("approximate", False)
+                results[key]["scg_metric_type"] = scg_metric
 
     return results
 
@@ -164,10 +166,26 @@ def check_model_files(config_track: str = "calibration") -> Dict[str, Dict[str, 
         model_path = Path(rel_path)
         exists = model_path.exists()
         size_kb = model_path.stat().st_size / 1024 if exists else 0
+        metadata_path = Path(f"{model_path}.metadata.json")
+        metadata_valid = config_track != "fidelity"
+        if config_track == "fidelity" and metadata_path.exists():
+            try:
+                metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                metadata_valid = (
+                    metadata.get("config_track") == "fidelity"
+                    and metadata.get("fidelity_rl") is True
+                    and metadata.get("training_episodes") == 300
+                    and metadata.get("subframes") == 1000
+                )
+            except (OSError, json.JSONDecodeError):
+                metadata_valid = False
         status[name] = {
             "exists": exists,
             "path": str(model_path),
             "size_kb": round(size_kb, 1),
+            "metadata_path": str(metadata_path),
+            "metadata_valid": metadata_valid,
+            "valid": exists and metadata_valid,
         }
     return status
 
@@ -359,7 +377,7 @@ def format_report(
                 continue
             approx = "~" if m.get("scg_approximate") else ""
             lines.append(
-                f"    {key+' SCG':<22} {'peak_scg' if 'peak' in key else 'overall_scg':<12} "
+                f"    {key+' SCG':<22} {m.get('scg_metric_type', 'unknown'):<12} "
                 f"{m['scg_value']:>7.2f}% {approx}{m['scg_target']:>7.2f}%"
             )
         lines.append("")
@@ -415,16 +433,17 @@ def format_report(
         lines.append("")
         all_models_ok = True
         for name, info in model_status.items():
-            if info["exists"]:
+            if info.get("valid", info["exists"]):
                 lines.append(f"    {info['path']}  ({info['size_kb']:>7.1f} KB)")
             else:
-                lines.append(f"    {info['path']}  [MISSING]")
+                reason = "missing" if not info["exists"] else "invalid metadata"
+                lines.append(f"    {info['path']}  [{reason}]")
                 all_models_ok = False
         lines.append("")
         if all_models_ok:
             lines.append("  Models: ALL 4 CHECKPOINTS PRESENT")
         else:
-            missing_models = [n for n, v in model_status.items() if not v["exists"]]
+            missing_models = [n for n, v in model_status.items() if not v.get("valid", v["exists"])]
             lines.append(f"  Models: MISSING {', '.join(missing_models)}")
         lines.append("")
 
@@ -475,7 +494,7 @@ def format_report(
     if not all_png_ok:
         issues.append("Missing PNG files")
     if model_status is not None:
-        missing_models = [n for n, v in model_status.items() if not v["exists"]]
+        missing_models = [n for n, v in model_status.items() if not v.get("valid", v["exists"])]
         if missing_models:
             issues.append(f"Missing model files: {', '.join(missing_models)}")
 

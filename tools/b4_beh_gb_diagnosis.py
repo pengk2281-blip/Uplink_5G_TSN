@@ -321,6 +321,8 @@ def main() -> int:
             continue
         regs = []
         for key in ("beta_light", "poisson_light", "poisson_heavy"):
+            if key not in base["combos"] or key not in s["combos"]:
+                continue
             b_err = abs(base["combos"][key]["peak"] - PAPER_TARGETS[key])
             v_err = abs(s["combos"][key]["peak"] - PAPER_TARGETS[key])
             if v_err > max(b_err, 5.0):

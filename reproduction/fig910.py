@@ -74,7 +74,7 @@ FIG910_PROFILE_DEFAULTS = {
         # (filters doomed flows, keeps queue short). The paper's "up to 50%"
         # likely refers to the mid-load operating point, not the absolute
         # maximum across all injection counts.
-        "utilization_mode": "psfp_metered",
+        "utilization_mode": "queue_occupied",
         "gateway_aos_model": "stratified_frame",
         "gateway_capacity_override": None,
         "paper_public_default": True,
@@ -90,6 +90,16 @@ FIG910_PROFILE_DEFAULTS = {
             "rate'. 'Effective utilization of forwarding resources' = "
             "success/arrived (psfp_metered): of all flows that arrived at the "
             "TSN gateway, what fraction was effectively forwarded (successful). "
+            "[2026-08-15 R68b switch] utilization_mode changed BACK from "
+            "psfp_metered to queue_occupied (occupied/capacity): psfp_metered "
+            "gives AoS and CQF the SAME arrived denominator, so relative "
+            "improvement mathematically collapses to the Fig.9(b) success "
+            "gain (~82%) and cannot reproduce 'up to 50%' — the two paper "
+            "numbers are mutually exclusive under that metric. queue_occupied "
+            "reproduces paper Fig.10(c)(d) absolute levels (CQF ~44% vs AoS "
+            "~85% at 60k). The pre-2026-07-20 psfp_metered rationale above "
+            "is retained as history. See assumptions.py R68B_FIG10_"
+            "UTILIZATION_SWITCH. "
             "[2026-07-20 Round 34 fix] utilization_mode changed from "
             "success_resource (success/capacity, INCREASING trend — wrong) to "
             "psfp_metered (success/arrived, DECREASING trend — matches paper "
@@ -666,17 +676,10 @@ def _simulate_tsn_scheduler(
         return paper_aos_gate_allows(params, flow, arrival_slot)
 
     def _actual_tsn_latency_us(flow: Flow, slot: int) -> float:
-        """Eq. (10) TSN forwarding latency for Fig. 10 reporting.
-
-        The paper's Eq. (10) defines D^{TSN}_m = sum_{e in E(f_m)} t_slot,
-        i.e., hop-count times slot duration.  Gateway queue wait (slot minus
-        generation_slot) is included because the flow's age at injection
-        contributes to the measured end-to-end delay.
-
-        CQF alignment jitter and per-hop processing delay are intentionally
-        excluded from the REPORTED latency (they are implementation details
-        not published by the paper).  They remain in paper_aos_gate_allows
-        to keep the admission gate conservative.
+        """Eq. (10) + 5G delay: Full transmission latency from generation to TSN delivery.
+        
+        AoS discards high-AoS (delayed in 5G) flows at gateway, which is why
+        AoS achieves significantly lower average latency than CQF in Fig. 10(b).
         """
         generation_slot = int(round(flow.generation_time / params.slot_duration_ms))
         hop_slots = _tsn_hop_slots(flow)
