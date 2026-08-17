@@ -59,11 +59,21 @@ def train_one_model(
         _set_fidelity_params(sim.params)
         ppo_config_overrides = {
             "critic_mode": "per_agent",
-            "advantage_mode": "paper_eq20",
+            # P2b (2026-08-15): Eq.20 return-baseline 读法 A = r̂(s,a) − V(s).
+            # A/B 验证 (tools/p2b_eq20_rb_validation.py, beta_light, seed=42):
+            #   literal  1340.5→1334.4 (-0.46%, 平坦, adv_mean≈-4 恒负)
+            #   rb       1340.5→1511.0 (+6.60%, 上升, adv_mean≈0.2 居零)
+            # 字面概率读法 π̃(a|s)∈(0,1) vs V 拟合回报 → A≈−V 与动作无关
+            # (P2a adv_pi_corr≈0.04), 结构性无法学习.
+            "advantage_mode": "paper_eq20_return_baseline",
             "update_window": 1,
             "batch_size": 1,
             "n_epochs": 1,
             "update_interval": 1,
+            # D5 条件性 lr 衰减阈值 5.0 按 GAE 批量尺度设计; per-step 单样本
+            # rb 优势 |adv_mean|≈0.2 每步触发 → ~100 步塌到 lr_min 再冻结
+            # (P2a 发现). lr 调度属论文未公开细节, 忠实轨关闭.
+            "adaptive_lr": False,
         }
         model_suffix = "_fidelity"
     else:

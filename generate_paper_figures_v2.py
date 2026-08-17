@@ -186,12 +186,38 @@ def get_config_track() -> str:
 
 
 def _set_fidelity_params(p: SystemParameters) -> None:
-    """Set paper-literal unified params on a SystemParameters object (track-shared)."""
-    p.path_loss_model = "paper_fspl"
+    """Set paper-literal unified params on a SystemParameters object (track-shared).
+
+    2026-08-15 R68d fix: path_loss_model changed paper_fspl -> paper_eta
+    (eta=2). ROOT CAUSE: device path_loss_linear is BAKED at construction
+    inside make_sim_from_profile (FullSimulationV4.__init__ ->
+    FlowGenerator._generate_devices), using the profile's paper_eta +
+    path_loss_exponent=4.0. The previous post-hoc assignment
+    p.path_loss_model="paper_fspl" could NEVER affect the already-baked
+    devices, so every "fidelity" run to date actually executed on d^-4
+    physics while params claimed d^-2 (GAP-5 class config drift,
+    confirmed empirically 2026-08-15: make_sim(config_track="fidelity")
+    -> params.path_loss_model="paper_fspl" but device path_loss_linear
+    matches the d^-4 prediction). The fix aligns the declared params with
+    the baked physics AND with the register's eta=2 reading of Eq.7/8
+    (R43/R44: eta=1 makes the eta parameter meaningless; ref [31] urban
+    macro). NOTE: any future change of path loss model/exponent MUST be
+    threaded into FullSimulationV4 construction, not set post-hoc.
+    """
+    p.path_loss_model = "paper_eta"
+    p.path_loss_exponent = 4.0  # eta=2 in L_m^eta -> d^-4 (register reading)
     p.gf_collision_mode = "all_fail"
     p.gf_collision_sinr_margin_db = 0.0
     p.gb_sic_mode = "full_sic"
-    p.gb_failure_filter = "all"
+    # R68e adoption (2026-08-17): "all" -> "collision_only". Evidence:
+    # paper L2151-2154 states GB retransmits "the flows with collision";
+    # A/B on unified literal physics (1000sf x 10runs, static,
+    # tools/p54_gbfail_filter_ab.py) — PoL err 72.3%->13.1%, PoH
+    # 23.0%->10.4%, BeL 86.8%->47.1%, BeH 12.4%->10.1%, NormL1(3q)
+    # 0.6068->0.2355 (-61%); 3-runs pre-check values stable. Competing
+    # literal reading (Algorithm 1 "not successfully transmitted") kept
+    # in register R68E_P5_FIDELITY_AUDIT.
+    p.gb_failure_filter = "collision_only"
     p.gb_polling_ctus_per_reserved_slot = 4.0
     p.gb_assignment_mode = "noma_round_robin"
 
@@ -199,18 +225,24 @@ def _set_fidelity_params(p: SystemParameters) -> None:
 def apply_fidelity_track_params(sim: FullSimulationV4) -> None:
     """Paper-literal unified config — identical for every scenario.
 
-    每项取值均为论文公开内容或论文字面声明, 无结果驱动选择:
-      - path_loss_model="paper_fspl": Eq.7 FSPL d^-2 (论文 L845-846 明写 FSPL).
-        注意: 实测此配置打不出论文 Fig.7 BeH≈100% (R45: BeH=67.56%),
-        这正是"方法忠实与结果忠实不可兼得"的核心证据.
-      - gf_collision_mode="all_fail": 论文未公开 collision CTU 的部分解码机制,
-        取保守字面解释 (collision 全部失败, 进入 GB 候选池).
+    每项取值均为论文公开内容或登记的解释读法, 无结果驱动选择:
+      - path_loss_model="paper_eta", exponent=4.0: Eq.7 FSPL 基式 + Eq.8 eta=2
+        登记读法 (eta=1 使 Eq.8 的 eta 参数无意义; ref [31] 城市宏蜂窝).
+        2026-08-15 前此处置为 paper_fspl 但从未生效 (设备烘焙于构造期,
+        见 _set_fidelity_params docstring 的 R68d 漂移记录).
+      - gf_collision_mode="all_fail": "collision 即干扰" —— 2026-08-15 起为
+        机制论证读法 (R68c): 字面 SIC 瀑布解码使四场景全部崩塌到个位数,
+        论文自身结果面否定字面瀑布 (assumptions.py
+        R68C_GF_COLLISION_MECHANISM_ARGUMENT).
       - gb_sic_mode="full_sic": 论文 Algorithm 2 字面 (完整 SIC).
       - gb_failure_filter="all": Algorithm 1 "not successfully transmitted" 字面.
       - gb_polling_ctus_per_reserved_slot=4.0: Round 40 语义修正后的统一值,
         不做场景分叉 (校准轨 light 用 1.25 属 T 类旋钮).
       - 噪声保持 -132 dBm (Table III 字面值); Eq.6 per-flow RTT 已在
         _gb_result_latency_slots 生效 (Round 7 fix).
+    统一字面配置探针 (2026-08-15, 500sf x 2runs, static): BeH 97.36 —— 零场景
+    旋钮即达论文 ~100 定性目标; light 过冲 (BeL 21.95/PoL 15.17) 为待 CMA-PPO
+    (Eq.20 修复) 收敛的缺口.
     """
     _set_fidelity_params(sim.params)
 
@@ -936,11 +968,18 @@ def run_training_curves(
     if applied_config_track == "fidelity":
         ppo_config_overrides = {
             "critic_mode": "per_agent",
-            "advantage_mode": "paper_eq20",
+            # P2b (2026-08-15): Eq.20 return-baseline 读法 A = r̂(s,a) − V(s)
+            # (与 train_cmappo_aligned.py --fidelity-rl 同步). A/B 证据见
+            # tools/p2b_eq20_rb_validation.py 与 logs/p2b_eq20_rb_validation.json:
+            # literal 平坦 (-0.46%, A≈−V 恒负), rb 上升 (+6.60%).
+            "advantage_mode": "paper_eq20_return_baseline",
             "update_window": 1,
             "batch_size": 1,
             "n_epochs": 1,
             "update_interval": 1,
+            # P2a: D5 lr 衰减 (阈值 5.0) 在 per-step 单样本模式下每步触发,
+            # ~100 步塌缩到 lr_min. lr 调度为论文未公开细节, 忠实轨关闭.
+            "adaptive_lr": False,
         }
         model_suffix = "_fidelity"
     else:

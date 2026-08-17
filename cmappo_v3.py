@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.distributions import Categorical
-from typing import List, Dict, Tuple
+from typing import List, Dict, Optional, Tuple
 from dataclasses import dataclass
 from collections import deque
 import random
@@ -99,12 +99,22 @@ class PPOConfig:
     #   "gae" (默认, 偏离): GAE-λ (D2 audit 记录).
     #   "paper_eq20" (论文忠实): Eq.20 字面 A^θ(s,a) = π̃_θ(a|s) − V_φ(s)
     #     (paper.md L1574). Critic 目标改用折扣回报 r̂ (Eq.18/26, D4 audit).
+    #     已知尺度病理 (P2a 2026-08-15): 概率 π̃∈(0,1) vs 回报尺度 V →
+    #     A≈−V 恒负且与动作无关, 训练必然平坦.
+    #   "paper_eq20_return_baseline" (Eq.20 语义修正读法, P2b 2026-08-15):
+    #     A = r̂(s,a) − V(s) (REINFORCE-with-baseline). 依据论文 L1568-1571
+    #     "guarantee a_τ as the best action" — 优势须区分动作好坏, 概率
+    #     读法结构性做不到; π̃(a|s) 读作动作回报估计. Eq.19/21/22/25/26
+    #     结构全部保持.
     advantage_mode: str = "gae"
     # 更新窗口 (配合 train_cmappo 的 update_interval):
     #   0 (默认): 每次更新使用整个 buffer (当前 50-子帧批量行为).
     #   >0: 仅用最近 N 条经验. Algorithm 4 Line 5 "for each step τ" 的字面
     #   per-step 更新 = update_interval=1 + update_window=1 + batch_size=1.
     update_window: int = 0
+    # P2a 诊断插桩 (2026-08-15): 非 None 时 update() 追加逐更新统计
+    # (V/π̃/A 尺度, ratio, 熵, 梯度范数). 仅诊断用, 生产训练保持 None.
+    diag_log: Optional[list] = None
 
 
 class ActorNetwork(nn.Module):
@@ -334,9 +344,13 @@ class CMAPPOAgent:
         if config.critic_mode not in ("global", "per_agent"):
             raise ValueError(
                 f"critic_mode must be 'global' or 'per_agent', got {config.critic_mode!r}")
-        if config.advantage_mode not in ("gae", "paper_eq20"):
+        if config.advantage_mode not in (
+            "gae", "paper_eq20", "paper_eq20_return_baseline",
+        ):
             raise ValueError(
-                f"advantage_mode must be 'gae' or 'paper_eq20', got {config.advantage_mode!r}")
+                "advantage_mode must be 'gae', 'paper_eq20' or "
+                "'paper_eq20_return_baseline', got "
+                f"{config.advantage_mode!r}")
         if config.update_window < 0:
             raise ValueError("update_window must be >= 0")
 
@@ -485,7 +499,10 @@ class CMAPPOAgent:
 
         num_agents = self.config.num_agents
         per_agent_critic = self.config.critic_mode == "per_agent"
-        use_eq20 = self.config.advantage_mode == "paper_eq20"
+        use_eq20 = self.config.advantage_mode.startswith("paper_eq20")
+        diag_active = self.config.diag_log is not None
+        diag_ratio = None
+        diag_grad_norm = None
 
         total_actor_loss = 0
         total_critic_loss = 0
@@ -534,19 +551,13 @@ class CMAPPOAgent:
                 values_all = self.critic(global_states_all).squeeze(-1)
                 next_values_all = self.critic(global_next_states_all).squeeze(-1)
 
-        if use_eq20:
-            # 论文 Eq.20 字面: A^i = π̃_θi(a|s) − V(s) (paper.md L1574)
-            with torch.no_grad():
-                probs_list = []
-                for i in range(num_agents):
-                    lp, _ = self.actors[i].evaluate_action(
-                        agent_states[i], agent_actions[i])
-                    probs_list.append(torch.exp(lp))
-            advantages_list = []
-            for i in range(num_agents):
-                v_i = values_list[i] if per_agent_critic else values_all
-                advantages_list.append(probs_list[i] - v_i)
-            # Critic 目标: 折扣回报 r̂ (Eq.18/26, D4 audit)
+        probs_list = None
+        use_eq20_literal = self.config.advantage_mode == "paper_eq20"
+        use_eq20_rb = (self.config.advantage_mode
+                       == "paper_eq20_return_baseline")
+        if use_eq20 or use_eq20_rb:
+            # Critic 目标: 折扣回报 r̂ (Eq.18/26, D4 audit) — 两种 Eq.20
+            # 读法共用
             returns = torch.zeros(traj_len, device=self.device)
             running = 0.0
             for t in reversed(range(traj_len)):
@@ -554,6 +565,33 @@ class CMAPPOAgent:
                     + self.config.gamma * (1 - dones_all[t]) * running
                 returns[t] = running
             returns_list = [returns] * num_agents
+            advantages_list = []
+            if use_eq20_literal:
+                # 论文 Eq.20 字面(概率读法): A^i = π̃_θi(a|s) − V(s)
+                # (paper.md L1574). 已知尺度病理 (P2a, 2026-08-15): π̃∈(0,1)
+                # 而 V 拟合 r̂ (量级>>1) → A≈−V<0 恒负, 与动作无关,
+                # 无法满足论文 L1568-1571 "guarantee a_τ as the best
+                # action" 的自述目的. 保留仅为对照.
+                with torch.no_grad():
+                    probs_list = []
+                    for i in range(num_agents):
+                        lp, _ = self.actors[i].evaluate_action(
+                            agent_states[i], agent_actions[i])
+                        probs_list.append(torch.exp(lp))
+                for i in range(num_agents):
+                    v_i = values_list[i] if per_agent_critic else values_all
+                    advantages_list.append(probs_list[i] - v_i)
+            else:
+                # 论文 Eq.20 return-baseline 读法 (P2b, 2026-08-15):
+                # A^i = r̂(s,a) − V^i(s), 其中 Eq.20 的 π̃_θ(a_τ|s_τ) 读作
+                # "在 s_τ 采取 a_τ 的回报估计"(MC 折扣回报), 而非动作概率.
+                # 依据: 论文 L1568-1571 声称优势函数要 "guarantee a_τ as
+                # the best action" — 需要区分动作好坏(A>0 才强化), 概率读法
+                # 结构上做不到. 该读法 = REINFORCE-with-baseline, 保持
+                # Eq.19/21/22/25/26 全部结构不变, 仅重读 Eq.20 中 π̃ 的语义.
+                for i in range(num_agents):
+                    v_i = values_list[i] if per_agent_critic else values_all
+                    advantages_list.append(returns - v_i)
         elif per_agent_critic:
             # GAE per-agent (V^i 独立 → 优势逐 agent)
             advantages_list = []
@@ -648,6 +686,13 @@ class CMAPPOAgent:
 
                     self.actor_optimizers[agent_id].zero_grad()
                     actor_loss.backward()
+                    if diag_active and agent_id == 0:
+                        diag_grad_norm = float(
+                            torch.sqrt(sum(
+                                (p.grad ** 2).sum()
+                                for p in self.actors[0].parameters()
+                                if p.grad is not None)).item())
+                        diag_ratio = float(ratio.mean().item())
                     nn.utils.clip_grad_norm_(
                         self.actors[agent_id].parameters(),
                         self.config.max_grad_norm)
@@ -661,6 +706,33 @@ class CMAPPOAgent:
         # 清空缓冲区
         for buffer in self.buffers:
             buffer.clear()
+
+        if diag_active:
+            v_cat = (torch.cat(values_list) if per_agent_critic
+                     else values_all)
+            adv_cat = torch.cat(advantages_list)
+            entry = {
+                "traj_len": int(traj_len),
+                "reward_mean": float(rewards_all.mean().item()),
+                "v_mean": float(v_cat.mean().item()),
+                "v_std": float(v_cat.std().item()) if v_cat.numel() > 1 else 0.0,
+                "pi_mean": (float(torch.cat(probs_list).mean().item())
+                            if probs_list is not None else None),
+                "adv_mean": float(adv_cat.mean().item()),
+                "adv_std": float(adv_cat.std().item()) if adv_cat.numel() > 1 else 0.0,
+                "adv_pi_corr": None,
+                "ratio0": diag_ratio,
+                "grad_norm0": diag_grad_norm,
+            }
+            if probs_list is not None and adv_cat.numel() > 2:
+                pi_cat = torch.cat(probs_list)
+                v_adv = adv_cat - adv_cat.mean()
+                v_pi = pi_cat - pi_cat.mean()
+                denom = (v_adv.std() * v_pi.std()).item()
+                if denom > 1e-12:
+                    entry["adv_pi_corr"] = float(
+                        (v_adv * v_pi).mean().item() / denom)
+            self.config.diag_log.append(entry)
 
         n_updates = self.config.n_epochs * num_minibatches * self.config.num_agents
         stats = {

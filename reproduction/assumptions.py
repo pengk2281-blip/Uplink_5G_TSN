@@ -1005,3 +1005,135 @@ R68C_GF_COLLISION_MECHANISM_ARGUMENT: Dict[str, Any] = {
     "diagnosis_date": "2026-08-15",
     "resolution": "literal_waterfall_rejected_by_paper_own_results",
 }
+
+# ── R68d (2026-08-15): Eq.20 advantage reading — literal -> return-baseline ──
+R68D_EQ20_RETURN_BASELINE: Dict[str, Any] = {
+    "problem": (
+        "Paper Eq.20 (L1574) literally gives A^θ(s,a) = π̃_θ(a|s) − V_φ(s). "
+        "With π̃ the ACTION PROBABILITY (∈(0,1), ~0.005 in the 3D joint "
+        "space) and V fitting discounted returns (~2-6), the advantage "
+        "collapses to A≈−V<0, independent of the action taken."
+    ),
+    "evidence": (
+        "P2a instrumentation (tools/p2a_eq20_instrumentation.py, "
+        "logs/p2a_eq20_instrumentation.json, beta_light seed=42): "
+        "adv_pi_corr≈0.04 (advantage uncorrelated with the action), "
+        "pi_mean≈0.0054 vs v_mean≈2.19, adv_mean≈−2.18 — structural no-"
+        "learning-signal pathology. Compounding factor: D5 conditional lr "
+        "decay (|adv_mean|<5 → ×0.95) fires EVERY step in per-step "
+        "single-sample mode, collapsing lr to lr_min after ~100 steps."
+    ),
+    "decision": (
+        "Adopted 2026-08-15 after P2b A/B validation "
+        "(tools/p2b_eq20_rb_validation.py, 30ep x 300sf, beta_light, "
+        "seed=42, identical fidelity six-key per-step pipeline, "
+        "adaptive_lr=False in BOTH arms): literal 1340.5→1334.4 (−0.46%, "
+        "flat, adv_mean≈−4.0) vs return-baseline 1340.5→1511.0 (+6.60%, "
+        "rising, adv_mean≈0.2 centred). Reading: Eq.20's π̃_θ(a_τ|s_τ) is "
+        "the RETURN estimate of taking a_τ in s_τ (MC discounted return), "
+        "giving A = r̂(s,a) − V(s) = REINFORCE-with-baseline. Justification: "
+        "paper L1568-1571 requires the advantage to 'guarantee a_τ as the "
+        "best action' — needs action-dependent sign, which the probability "
+        "reading structurally cannot provide. Eq.19/21/22/25/26 unchanged. "
+        "Production wiring: train_cmappo_aligned.py --fidelity-rl and "
+        "generate_paper_figures_v2.py Fig.11/12 fidelity branch both set "
+        "advantage_mode=paper_eq20_return_baseline + adaptive_lr=False "
+        "(lr schedule is an undisclosed paper detail; the D5 threshold=5.0 "
+        "was designed for GAE batch scale, not per-step single-sample)."
+    ),
+    "status": "adopted_ab_validated",
+    "diagnosis_date": "2026-08-15",
+    "resolution": "eq20_semantics_reread_literal_kept_for_contrast_only",
+    "production_outcome": (
+        "Retrained all 4 _fidelity models with the rb reading "
+        "(300ep x 1000sf, seed=42, 2026-08-17): all curves rising "
+        "(last10-first10: light_beta +282.5, heavy_beta +967.3, "
+        "light_poisson +178.7, heavy_poisson +387.3). Fidelity-track "
+        "Fig.8 (agent track, 10 runs): proposed vs MCG (AoS) "
+        "light_beta +16.98% / light_poisson +14.75% / heavy_beta "
+        "+21.41% / heavy_poisson +17.10%; SCG lowest in all 4; max "
+        "+21.41% vs paper 'up to 24.02%'. Fig.11/12 curves: PPO "
+        "rising in 4/4 and final PPO > DDQN everywhere (5279>4000, "
+        "5799>4630, 14182>7525, 19687>10913)."
+    ),
+}
+
+# ── R68e (2026-08-17): P5 fidelity audit — metric mapping, agent-refutation,
+#      light-side GB-pool decomposition, gb_failure_filter A/B ──
+R68E_P5_FIDELITY_AUDIT: Dict[str, Any] = {
+    "metric_mapping_finding": (
+        "Paper quotes Fig.6 (Beta) improvements 'at the flow peak' "
+        "(L2084-2087) but Fig.7 (Poisson) improvements 'for all the "
+        "subframes' = OVERALL (L2110-2122). scoring.py paper_peak mode "
+        "applies the peak window to BOTH distributions — a metric-reading "
+        "misalignment for Poisson. Correct mapping now implemented in "
+        "tools/r68d_fidelity_summary.py (beta=peak, poisson=overall). "
+        "Paper also quotes vs-SCG targets in the same paragraphs: BeL "
+        "18.29 (peak), PoL 12.97 (overall), PoH 88.06 (overall), BeH "
+        "'six times' ~500 (peak, qualitative)."
+    ),
+    "agent_track_refutation": (
+        "R68c hypothesised the light-side static overshoot would be "
+        "closed by CMA-PPO agents. REFUTED (tools/r68d_fig67_agent_track."
+        "py, fidelity physics, 1000sf x 3runs, R68d-trained agents): "
+        "BeL agent 22.95 vs static 25.60 vs paper 13.71; PoL agent 14.97 "
+        "vs static 10.99 vs paper 8.68 (WORSE); PoH 47.53 vs 50.53 vs "
+        "40.13; BeH 83.47 vs 84.44 vs ~100. NormL1(3q) agent 0.5276 ≈ "
+        "static 0.464. Conclusion: the light-side overshoot is a "
+        "mechanism/physics-layer effect, NOT an RL-layer effect."
+    ),
+    "gb_pool_decomposition": (
+        "P1 static pkl diagnostics (whole-run means): light failure mix "
+        "is SINR-dominated — beta_light gf_sinr_failed 29514 vs "
+        "gf_collision_failed 18966 (61% SINR); poisson_light 32343 vs "
+        "14446 (69%). gb_failure_filter='all' feeds BOTH classes to GB. "
+        "Also contradicts the paper premise 'collisions ... more common "
+        "in the Poisson distribution scenario' (L2151-2154): our light "
+        "collisions Beta 18966 > Poisson 14446 (Beta burst concentrates "
+        "arrivals into peak subframes)."
+    ),
+    "filter_ab_probe_3runs": (
+        "A/B (tools/p54_gbfail_filter_ab.py, unified literal physics, "
+        "static, 1000sf x 3runs, seed=42, paper metric mapping): "
+        "collision_only vs all — PoL 7.51 vs 15.46 (paper 8.68, err "
+        "13.5% vs 78.1% PASS), PoH 43.25 vs 48.87 (paper 40.13, err "
+        "7.8% vs 21.8% PASS), BeL 28.06 vs 29.00 (paper 13.71, "
+        "unchanged — peak-window failures are collision-dominated so "
+        "the filter does not move the peak metric), BeH 77.30 vs 79.20 "
+        "(paper ~100). NormL1(3q) 0.4196 vs 0.7046 (-40%). Mechanism "
+        "case for collision_only: L2151-2154 names collision flows as "
+        "the GB retransmission pool; physically coherent (weak-channel "
+        "SINR failures would likely fail again on retransmission, "
+        "collision flows get a clean grant). Competing reading "
+        "(Algorithm 1 'not successfully transmitted') supports 'all'. "
+        "10-run validation ordered by user before adoption decision."
+    ),
+    "filter_ab_validation_10runs": (
+        "10-run confirmation (1000sf, static, same protocol, "
+        "logs/p54_gbfail_filter_ab_10runs.json): collision_only vs all — "
+        "BeL 20.17 (err 47.1%) vs 25.60 (86.8%); PoL 7.54 (13.1%) vs "
+        "14.95 (72.3%) PASS; BeH 89.93 (10.1%) vs 87.64 (12.4%) PASS; "
+        "PoH 44.32 (10.4%) vs 49.36 (23.0%) PASS. NormL1(3q) 0.2355 vs "
+        "0.6068 (-61%). Values stable vs the 3-run probe (PoL 7.51->7.54, "
+        "PoH 43.25->44.32): not seed noise. Protocol self-check: the "
+        "'all' arm BeL 25.60 bit-matches the P1 static track (same "
+        "10-run protocol). 3/4 scenarios err <= 13.1%; residual BeL "
+        "overshoot (20.17 vs 13.71) is the remaining structural gap "
+        "(Beta peak-window collision concentration), queued for the "
+        "next audit round."
+    ),
+    "adoption": (
+        "User decision 2026-08-17: ADOPT collision_only as the fidelity-"
+        "track default. _set_fidelity_params now sets "
+        "gb_failure_filter='collision_only' (calibration paper_public "
+        "profile untouched, keeps 'all'); test at test_paper_assumptions."
+        "py L610 targets the calibration profile and is unaffected. "
+        "Consequences accepted: 4 _fidelity models retrained under "
+        "collision_only (R68d reading retained), then Fig.6/7 (static) "
+        "+ Fig.8 + Fig.11/12 full rerun. Justification: method-level "
+        "(L2151-2154 explicit mechanism text + physical coherence), "
+        "not result-fitting alone."
+    ),
+    "status": "adopted_validated_10runs",
+    "diagnosis_date": "2026-08-17",
+}

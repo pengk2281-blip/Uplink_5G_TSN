@@ -126,7 +126,6 @@ python -u generate_paper_figures_v2.py ^
     --eval-runs 10 ^
     --tsn-trials 10 ^
     --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 ^
-    --utilization-mode psfp_metered ^
     --gateway-aos-model stratified_frame ^
     --fig910-assumption-profile fig910_public ^
     --fig67-assumption-profile paper_public ^

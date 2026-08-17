@@ -28,7 +28,7 @@
 | GB polling | light: 1.25 / heavy: 4.0 | 4.0（统一） |
 | 阴影/余量 | light: 9.0dB / heavy: 0.0dB | margin=0 |
 | 场景自适应 | 有（`_set_calibration_params`，R59 单一事实源） | 无（统一配置） |
-| RL 训练 | 批量 PPO（工程增强：minibatch、多 epoch、GAE） | 论文字面六键：critic_mode=per_agent、advantage_mode=paper_eq20、update_window=1、batch_size=1、n_epochs=1、update_interval=1 |
+| RL 训练 | 批量 PPO（工程增强：minibatch、多 epoch、GAE） | 论文字面六键：critic_mode=per_agent、advantage_mode=**paper_eq20_return_baseline**（R68d，2026-08-15 起；字面 paper_eq20 概率读法经 P2a/P2b 证明结构性无学习信号，仅留作对照）、update_window=1、batch_size=1、n_epochs=1、update_interval=1，另 adaptive_lr=False（D5 衰减在 per-step 模式每步触发） |
 | 模型文件 | `models/*.pt` | `models/*_fidelity.pt` |
 
 切换方式：CLI `--config-track {calibration,fidelity}` 或环境变量 `REPRO_CONFIG_TRACK`；整线脚本 `run_all.bat [calibration|fidelity]`；整线编排器 `tools/desktop_full_repro.py`（五阶段，state.json 断点续跑）。
@@ -50,7 +50,15 @@ Fig.6/7 5G 侧 peak improvement（GB vs MCG，paper_peak 口径）：
 
 ### 3.2 忠实轨 RL stage2（`train_cmappo_aligned.py --fidelity-rl`，100 episodes）
 
-4 个模型（light/heavy × beta/poisson）训练完成。per-step 字面配置（batch_size=1、update_window=1、n_epochs=1）下，per-step reward 曲线自 episode 10 起平坦、无上升趋势——与论文 Fig.11/12 的收敛曲线定性不符。判断：论文未公开其训练侧工程细节；忠实轨模型仅用于"方法字面"对照，不用于结果面声明。
+4 个模型（light/heavy × beta/poisson）训练完成。per-step 字面配置（batch_size=1、update_window=1、n_epochs=1）下，per-step reward 曲线自 episode 10 起平坦、无上升趋势——与论文 Fig.11/12 的收敛曲线定性不符。
+
+**R68d 更新（2026-08-15）**：平坦根因已定位并修复——Eq.20 字面概率读法 A = π̃(a|s) − V(s) 中 π̃∈(0,1) 而 V 拟合回报（量级 ~2-6），A≈−V 恒负且与动作无关（P2a 插桩 adv_pi_corr≈0.04）；叠加 D5 条件性 lr 衰减在 per-step 单样本模式下每步触发、~100 步塌缩到 lr_min。P2b A/B 验证（同种子、同六键、唯一变量为读法）：literal 1340.5→1334.4（−0.46% 平坦）vs return-baseline 1340.5→1511.0（+6.60% 上升）。生产接线已切换为 advantage_mode=paper_eq20_return_baseline + adaptive_lr=False（见 assumptions.py R68D_EQ20_RETURN_BASELINE）。忠实轨 _fidelity 模型需按新读法重训后方可用于对照声明。
+
+**R68d 重训+重跑完成（2026-08-17）**：4 个 _fidelity 模型按新读法重训（300ep×1000sf，seed=42），全部上升（后10−前10ep：light_beta +282.5 / heavy_beta +967.3 / light_poisson +178.7 / heavy_poisson +387.3）。忠实轨 Fig.8（agent 轨，新模型，10 runs）：proposed vs MCG（AoS）light_beta +16.98% / light_poisson +14.75% / heavy_beta +21.41% / heavy_poisson +17.10%，SCG 四场景全部最低，max +21.41% vs 论文 "up to 24.02%"（重过冲的旧校准 agent 轨 heavy 侧 +45~+52%，per-step 字面 agent 显著更保守）。Fig.11/12（新读法收敛曲线，PPO+DDQN 各 4 训练）：4/4 场景 PPO 曲线上升且终值全部高于 DDQN（5279>4000 / 5799>4630 / 14182>7525 / 19687>10913），符合论文收敛性定性结论。Fig.6/7 保持 P1 静态轨结果（fig67_track=static）。
+
+**P5 全面排查（2026-08-17，R68e）**：(1) 口径忠实性修正——论文 Fig.6（Beta）引 "at the flow peak"、Fig.7（Poisson）引 "for all the subframes"（overall），此前对 Poisson 也用 peak 窗口属口径误读；论文同时给出 vs-SCG 目标（18.29/12.97/88.06/约6×）。(2) 忠实轨 fig9/10 PNG 陈旧（8-7 旧口径）已按 queue_occupied 重绘，数据本身有效（含 R67c）；Fig.9 数值对照极佳：9a 全程 0%（论文 AoS≈CQF），9b @60k Beta 82.35% vs 论文 82.22%（差 0.13pp）、Poisson 75.05% vs 70.29%。(3) 登记册 R68c "agent 关闭 light 侧过冲" 预判被证伪——R68d 真学习 agent 下 BeL 22.95/PoL 14.97（目标 13.71/8.68），NormL1(3q) 0.5276≈静态 0.464，过冲在机制层非 RL 层。(4) 机制分解：light 侧失败以 SINR 为主（BeL 61%），'all' 过滤器把 SINR 失败也喂给 GB；且我方 light 碰撞数 Beta>Poisson，与论文 "碰撞 Poisson 更常见" 前提相悖。(5) gb_failure_filter A/B（3runs 初值）：collision_only 使 Poisson 两场景 PASS（PoL err 78%→13.5%、PoH 22%→7.8%），NormL1(3q) −40%，Beta 不变；10 runs 复核中，采纳决策待复核结果。
+
+**R68e 采纳（2026-08-17）**：10-runs 复核成立——collision_only vs all：BeL 20.17（err 47.1%）vs 25.60（86.8%）、PoL 7.54（13.1% PASS）vs 14.95（72.3%）、BeH 89.93（10.1%）vs 87.64、PoH 44.32（10.4% PASS）vs 49.36（23.0%），**NormL1(3q) 0.2355 vs 0.6068（−61%）**，与 3-runs 数值稳定一致（非种子噪声）；all 臂 BeL 25.60 与 P1 静态轨逐位一致（协议自检）。用户决策采纳 collision_only 为忠实轨默认（方法依据：L2151-2154 机制原文 + 物理自洽，非单纯追结果；校准轨 paper_public 不动）。_set_fidelity_params 已切换；4 个 _fidelity 模型重训中（保留 R68d 读法），随后重跑 Fig.6/7（静态轨）+ Fig.8 + Fig.11/12。残留缺口：BeL 仍过冲（20.17 vs 13.71），为下一轮排查对象（Beta 峰窗碰撞集中特性）。
 
 ### 3.3 stage3 双轨对照（`tools/fidelity_track_control.py --subframes 1000 --runs 3 --track agent`）
 

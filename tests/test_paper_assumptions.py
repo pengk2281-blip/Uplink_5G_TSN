@@ -864,6 +864,42 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(ranked[0]["name"], "paper_dynamic")
         self.assertLess(ranked[0]["score"]["normalized_l1"], ranked[1]["score"]["normalized_l1"])
 
+    def test_fidelity_track_path_loss_params_match_baked_devices(self):
+        """R68d regression (2026-08-15): the fidelity track post-hoc path
+        loss override (paper_fspl) never affected devices, because
+        path_loss_linear is baked at construction inside
+        make_sim_from_profile. The declared params must stay consistent
+        with the baked physics (paper_eta, exponent 4.0 = eta=2)."""
+        import numpy as np
+
+        import generate_paper_figures_v2 as g
+
+        np.random.seed(0)
+        sim = g.make_sim(100, 50, "beta", "light", 1000, config_track="fidelity")
+        p = sim.params
+
+        self.assertEqual(p.path_loss_model, "paper_eta")
+        self.assertEqual(p.path_loss_exponent, 4.0)
+
+        # The baked device path gain must match a d^-4 prediction for its
+        # own radius (a silent d^-2/d^-4 mismatch is exactly the GAP-5
+        # drift this test guards against).
+        dev = sim.flow_generator.devices[0]
+        radius_km = getattr(dev, "distance_to_bs", None)
+        if radius_km is None:
+            self.skipTest("device radius attribute unavailable")
+        wavelength = p.carrier_wavelength_m
+        reference_gain = (wavelength / (4 * np.pi)) ** 2
+        d_m = max(radius_km * 1000, 1.0)
+        d4 = reference_gain / d_m ** 4
+        d2 = reference_gain / d_m ** 2
+        ratio4 = dev.path_loss_linear / d4
+        ratio2 = dev.path_loss_linear / d2
+        self.assertLess(abs(np.log10(ratio4)), 0.01,
+                        f"baked path gain deviates from d^-4 (ratio={ratio4})")
+        self.assertGreater(abs(np.log10(ratio2)), 2.0,
+                           "baked path gain unexpectedly matches d^-2")
+
 
 if __name__ == "__main__":
     unittest.main()
