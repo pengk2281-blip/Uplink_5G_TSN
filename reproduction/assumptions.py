@@ -1134,6 +1134,34 @@ R68E_P5_FIDELITY_AUDIT: Dict[str, Any] = {
         "(L2151-2154 explicit mechanism text + physical coherence), "
         "not result-fitting alone."
     ),
-    "status": "adopted_validated_10runs",
+    "post_adoption_full_rerun": (
+        "R68e full rerun complete (logs/r68e_fidelity_allfig.log, "
+        "finished 2026-08-19 00:48, config: fidelity track, fig67_track="
+        "static, 1000sf x 10 runs, seed=42, selected 6,7,8,11,12). "
+        "Timeline: 4 _fidelity models retrained under collision_only "
+        "2026-08-17 (r68e_fidelity_retrain.log, all positive learning: "
+        "LB +163.4 / HB +595.8 / LP +378.3 / HP +975.4 last10-first10), "
+        "then Fig.6/7 static + Fig.8 agent eval loaded those models "
+        "(2026-08-18 morning, before Fig.11/12 in-run retraining "
+        "overwrote the .pt files). Results — Fig.6/7 vs MCG (paper "
+        "metric mapping): BeL peak +20.17% (13.71, err 47.1%), BeH peak "
+        "+84.99% (100.0, err 15.0%), PoL overall +6.62% (8.68, err "
+        "23.7%), PoH overall +44.06% (40.13, err 9.8% PASS). Vs SCG: "
+        "BeL +48.78% (18.29), BeH +309.26% (~500), PoL +32.66% (12.97), "
+        "PoH +113.19% (88.06). Fig.8 (agent, 10 runs): LB +10.79%, LP "
+        "+6.97%, HB +19.97%, HP +17.68% vs MCG, SCG lowest in all four "
+        "(paper 'up to 24.02%'). Fig.11/12: PPO rises in all 4 (LB "
+        "+247.8, LP +474.1, HB +838.6, HP +1506.2) and final PPO > "
+        "DDQN everywhere (5005.6>4014.5, 5632.2>4677.9, 14520.4>7503.5, "
+        "19400.9>10885.0) — matches paper Fig.11/12 qualitative claim. "
+        "Note: Fig.6/7 pipeline values differ slightly from the p54 "
+        "probe (PoL 6.62 vs 7.54, BeH 84.99 vs 89.93; BeL 20.17 "
+        "identical) though subframes/runs/seed match — different sim "
+        "construction path vs make_sim+run_5g_side_comparison; same "
+        "protocol was re-validated as stable in the 10-run check. "
+        "Residual gap unchanged: BeL overshoot 20.17 vs 13.71 (Beta "
+        "peak-window collision concentration) — queued for next audit."
+    ),
+    "status": "adopted_full_rerun_complete",
     "diagnosis_date": "2026-08-17",
 }

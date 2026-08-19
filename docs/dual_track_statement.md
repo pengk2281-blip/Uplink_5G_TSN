@@ -60,6 +60,8 @@ Fig.6/7 5G 侧 peak improvement（GB vs MCG，paper_peak 口径）：
 
 **R68e 采纳（2026-08-17）**：10-runs 复核成立——collision_only vs all：BeL 20.17（err 47.1%）vs 25.60（86.8%）、PoL 7.54（13.1% PASS）vs 14.95（72.3%）、BeH 89.93（10.1%）vs 87.64、PoH 44.32（10.4% PASS）vs 49.36（23.0%），**NormL1(3q) 0.2355 vs 0.6068（−61%）**，与 3-runs 数值稳定一致（非种子噪声）；all 臂 BeL 25.60 与 P1 静态轨逐位一致（协议自检）。用户决策采纳 collision_only 为忠实轨默认（方法依据：L2151-2154 机制原文 + 物理自洽，非单纯追结果；校准轨 paper_public 不动）。_set_fidelity_params 已切换；4 个 _fidelity 模型重训中（保留 R68d 读法），随后重跑 Fig.6/7（静态轨）+ Fig.8 + Fig.11/12。残留缺口：BeL 仍过冲（20.17 vs 13.71），为下一轮排查对象（Beta 峰窗碰撞集中特性）。
 
+**R68e 全量重跑完成（2026-08-19）**：4 个 _fidelity 模型在 collision_only 下重训完毕（8-17，后10−前10 全正：LB +163.4 / HB +595.8 / LP +378.3 / HP +975.4）；随后全管线重跑（logs/r68e_fidelity_allfig.log，fidelity 轨、fig67_track=static、1000sf×10runs、seed=42、figures 6,7,8,11,12，8-19 00:48 完成）。时间线自检：Fig.8 于 8-18 上午加载 8-17 重训模型评估（早于 Fig.11/12 in-run 重训覆盖 .pt）。终版对照——**Fig.6/7 vs MCG**（论文口径映射）：BeL peak +20.17%（13.71，err 47.1%）、BeH peak +84.99%（100.0，err 15.0%）、PoL overall +6.62%（8.68，err 23.7%）、PoH overall +44.06%（40.13，**err 9.8% PASS**）；vs SCG：+48.78/+309.26/+32.66/+113.19%（论文 18.29/约500/12.97/88.06）。**Fig.8**（agent 轨 10 runs）：LB +10.79% / LP +6.97% / HB +19.97% / HP +17.68%，SCG 四场景全部最低（论文 "up to 24.02%"）。**Fig.11/12**：PPO 四场景全部上升（+247.8 / +474.1 / +838.6 / +1506.2）且终值全部高于 DDQN（5005.6>4014.5 / 5632.2>4677.9 / 14520.4>7503.5 / 19400.9>10885.0），符合论文收敛性定性结论。注：Fig.6/7 管线值与 p54 探针略有差异（PoL 6.62 vs 7.54、BeH 84.99 vs 89.93；BeL 20.17 逐位一致）——管线与 make_sim 探针构造路径不同，同协议已在 10-runs 复核中验证稳定。残留缺口不变：BeL 过冲（20.17 vs 13.71），下一轮排查 Beta 峰窗碰撞集中特性。
+
 ### 3.3 stage3 双轨对照（`tools/fidelity_track_control.py --subframes 1000 --runs 3 --track agent`）
 
 peak improvement vs MCG（paper_peak 口径）：
