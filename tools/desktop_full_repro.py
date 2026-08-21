@@ -117,6 +117,9 @@ def stage0_cmd() -> list[str]:
 
 def stage1_cmd() -> list[str]:
     # 与 run_all.bat 完全一致的全量配置, 显式标注 calibration 轨 (GAP-1)
+    # R70 (2026-08-21): 移除陈旧的 psfp_metered/stratified_frame 显式覆盖
+    # (R68b 已采纳 queue_occupied), 并切换到 R70 生产 profile fig910_aos_tail
+    # (queue_occupied + stratified_with_tail 标定尾部)。
     return [
         sys.executable, "-u", "generate_paper_figures_v2.py",
         "--mode", "all",
@@ -126,9 +129,7 @@ def stage1_cmd() -> list[str]:
         "--tsn-trials", "10",
         "--injection-counts",
         "5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000",
-        "--utilization-mode", "psfp_metered",
-        "--gateway-aos-model", "stratified_frame",
-        "--fig910-assumption-profile", "fig910_public",
+        "--fig910-assumption-profile", "fig910_aos_tail",
         "--fig67-assumption-profile", "paper_public",
         "--config-track", "calibration",
         "--train-episodes", "300",
@@ -161,6 +162,7 @@ def stage3_cmd() -> list[str]:
 
 
 def stage4_cmd() -> list[str]:
+    # R70 (2026-08-21): 同 stage1, 移除陈旧覆盖并切换 fig910_aos_tail。
     return [
         sys.executable, "-u", "generate_paper_figures_v2.py",
         "--mode", "all",
@@ -170,9 +172,7 @@ def stage4_cmd() -> list[str]:
         "--tsn-trials", "10",
         "--injection-counts",
         "5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000",
-        "--utilization-mode", "psfp_metered",
-        "--gateway-aos-model", "stratified_frame",
-        "--fig910-assumption-profile", "fig910_public",
+        "--fig910-assumption-profile", "fig910_aos_tail",
         "--fig67-assumption-profile", "paper_public",
         "--config-track", "fidelity",
         "--results-file", "paper_figures_results_fidelity.pkl",

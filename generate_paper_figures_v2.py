@@ -1458,9 +1458,11 @@ def parse_args() -> argparse.Namespace:
         choices=FIG910_ASSUMPTION_PROFILES,
         default=DEFAULT_FIG910_ASSUMPTION_PROFILE,
         help=(
-            "Fig.9/10 assumption profile. fig910_public keeps the conservative "
-            "paper-public defaults; fig910_aos_tail_candidate is an explicit "
-            "unpublished AoS-tail sensitivity profile."
+            "Fig.9/10 assumption profile. fig910_aos_tail (default) is the "
+            "R70 production profile: stratified_frame core plus the "
+            "analytically calibrated CL AoS tail (results-inferred from the "
+            "paper's own digitized Fig.10(c) miss rates); fig910_public is "
+            "the conservative no-tail paper-public ablation."
         ),
     )
     parser.add_argument(

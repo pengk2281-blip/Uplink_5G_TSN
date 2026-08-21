@@ -278,7 +278,7 @@ class PaperAssumptionTests(unittest.TestCase):
             results_path="results/paper_figures_results.pkl",
             utilization_mode="queue_occupied",
             gateway_aos_model="stratified_with_tail",
-            fig910_assumption_profile={"profile": "fig910_aos_tail_candidate"},
+            fig910_assumption_profile={"profile": "fig910_aos_tail"},
         )
 
         self.assertEqual(metadata["selected_figures"], [10])
@@ -286,7 +286,7 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(metadata["gateway_aos_model"], "stratified_with_tail")
         self.assertEqual(
             metadata["fig910_assumption_profile"]["profile"],
-            "fig910_aos_tail_candidate",
+            "fig910_aos_tail",
         )
         self.assertEqual(metadata["source_results_file"], "results/paper_figures_results.pkl")
         self.assertEqual(metadata["output_dir"], "figures")
@@ -435,7 +435,7 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertTrue(public["metadata"]["paper_public_default"])
         self.assertIn("gateway_aos_distribution", public["metadata"]["unpublished_assumptions"])
 
-        tail = fig910.resolve_fig910_assumption_profile("fig910_aos_tail_candidate")
+        tail = fig910.resolve_fig910_assumption_profile("fig910_aos_tail")
         self.assertEqual(tail["utilization_mode"], "queue_occupied")
         self.assertEqual(tail["gateway_aos_model"], "stratified_with_tail")
         self.assertFalse(tail["metadata"]["paper_public_default"])
@@ -504,6 +504,7 @@ class PaperAssumptionTests(unittest.TestCase):
             arrivals,
             "aos_cqf",
             preserve_arrival_slot=True,
+            carry_gateway_pending=True,
             aos_priority_order=False,
         )
         cqf = fig910.simulate_tsn_scheduler(
@@ -511,19 +512,59 @@ class PaperAssumptionTests(unittest.TestCase):
             arrivals,
             "cqf",
             preserve_arrival_slot=True,
+            carry_gateway_pending=True,
         )
 
         gap = (
             aos["utilization_modes"]["queue_occupied"]
             - cqf["utilization_modes"]["queue_occupied"]
         )
-        # Paper-faithful design (project_memory): cl_la flows have long
-        # deadlines (CL=2ms=16 slots, LA=5ms=40 slots), making the AoS gate
-        # ineffective by design (paper L2159-2162). The stratified_with_tail
-        # model gives 1% of CL flows AoS=12, but 12+3=15 ≤ 16 (CL deadline),
-        # so even tail flows pass the gate. gap=0.0 is the correct behavior.
-        self.assertGreaterEqual(gap, 0.0)
-        self.assertLess(gap, 1.0)
+        # R70 (2026-08-21): the calibrated tail deliberately creates the
+        # paper's small cl_la CQF/AoS utilization gap. Paper Fig.10(c) at
+        # 10k: AoS 99.9 vs CQF 98.3 (gap 1.6pp); at 60k: 99.0 vs 97.6
+        # (1.4pp). Mechanism: Band B (2.6% of CL flows, aos=17-hop) is
+        # gate-blocked under AoS but injected-and-doomed under CQF
+        # (~1.4% of injected hops), while Band A (1.8%, aos=15-hop) only
+        # misses when gw_wait>=1 (rare at low load). carry_gateway_pending
+        # =True matches the production path (run_tsn_per_flow_type,
+        # Round 9 fix): without it the legacy per-subframe path silently
+        # drops cross-subframe high-aos arrivals and the tail never
+        # reaches the scheduler. Measured at 5k Poisson: gap 1.42pp.
+        self.assertGreaterEqual(gap, 0.5)
+        self.assertLess(gap, 3.0)
+
+    def test_fig910_calibrated_tail_bands_match_r70_constants(self):
+        import reproduction.fig910 as fig910
+
+        params = SystemParameters()
+        flows = [
+            fig910.make_tsn_flow(params, flow_id, FlowType.CLOSED_LOOP, 0, 0)
+            for flow_id in range(20000)
+        ]
+        band_a = band_b = 0
+        for flow in flows:
+            mixed = (flow.flow_id * 37 + (flow.flow_id // 11) * 17 + 5) % 10000
+            hop = fig910._tsn_hop_slots(flow)
+            age = fig910.gateway_aos_slots(params, flow, "stratified_with_tail", age_mod=10)
+            core = (flow.flow_id * 7) % 10
+            if mixed < 180:
+                band_a += 1
+                self.assertEqual(age, max(core, 15 - hop))
+            elif mixed < 440:
+                band_b += 1
+                self.assertEqual(age, max(core, 17 - hop))
+            else:
+                self.assertEqual(age, core)
+
+        # Band fractions pinned by R70 analytic calibration (1.8% / 2.6%).
+        self.assertAlmostEqual(band_a / len(flows), 0.018, delta=0.002)
+        self.assertAlmostEqual(band_b / len(flows), 0.026, delta=0.002)
+        # Non-CL flows never enter a tail band.
+        la_flow = fig910.make_tsn_flow(params, 1, FlowType.LEVEL_ALARM, 0, 0)
+        self.assertEqual(
+            fig910.gateway_aos_slots(params, la_flow, "stratified_with_tail", age_mod=10),
+            (la_flow.flow_id * 7) % 10,
+        )
 
     def test_fig67_comparison_includes_secondary_scg_targets(self):
         import reproduction.fig67 as fig67
