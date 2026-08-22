@@ -1527,3 +1527,54 @@ R73_MEMORY_HYGIENE: Dict[str, Any] = {
     "status": "complete",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── R74 (2026-08-22): full two-track paper-conformance sweep — two new
+#      findings registered; equation coverage confirmed complete ──
+R74_TWO_TRACK_SWEEP: Dict[str, Any] = {
+    "coverage_dangling_promise": (
+        "Paper Section VI-B roadmap (L2066-2076) promises a FOURTH "
+        "evaluation: 'Finally, we simulate the coverage performance of "
+        "the proposed MCG-GF-NOMA framework aided by the CMA-PPO in "
+        "light and heavy access scenarios' — but no coverage results, "
+        "figures, or numbers appear anywhere in the results section "
+        "(text runs Fig.6/7 -> Fig.8 -> Fig.9/10 -> Fig.11/12 -> "
+        "Conclusion). Dangling promise, likely cut during revision. "
+        "ZERO reproduction impact (nothing to reproduce); registered so "
+        "future sessions do not hunt for a missing coverage experiment."
+    ),
+    "adaptive_lr_tension": (
+        "Paper L2332-2338 EXPLICITLY attributes CMA-PPO's faster "
+        "convergence to adjusting the learning rate at each iteration "
+        "('decreasing the learning rate when the updated policy "
+        "approximates the local optimal solution'). Current state: the "
+        "calibration track keeps the D5 conditional decay ON (batch "
+        "mode, threshold 5.0 designed for GAE advantage scale) over the "
+        "R71 published base lr=1e-3 — mechanism present; the FIDELITY "
+        "track disables adaptive_lr (P2a: |adv_mean|~0.2 in per-step "
+        "return-baseline mode triggers the threshold-5.0 decay every "
+        "step, collapsing lr to lr_min in ~100 steps). QUEUED CANDIDATE "
+        "R74a: recalibrate the decay threshold for the per-step "
+        "return-baseline advantage scale (e.g. episode-window |adv| "
+        "check at the ~0.2 scale) and re-enable adaptive lr on the "
+        "fidelity track — a paper-mechanism-backed method-fidelity "
+        "improvement. Probe first; do NOT touch during the running R71 "
+        "adoption retrain (stage1-6)."
+    ),
+    "equation_coverage_check": (
+        "Sweep of every numbered equation vs implementation: Eq.1-2 "
+        "(AoS g_m) R70 chain; Eq.3 (K-rep) R67c V1; Eq.4/5/6 (wait/"
+        "5G-delay/per-flow RTT) Round 7 fix verified this round; "
+        "Eq.7/8 (path loss eta) R71 Table III; Eq.9 (noise) registered "
+        "interpretation; Eq.10 (TSN latency) R69; Eq.11 (Q_size<=3) "
+        "R67; Eq.12-16 (constraints/gate) Rounds 33/40; Eq.17 (reward) "
+        "registered unpublished GB-efficiency suspicion; Eq.20 R68d "
+        "return-baseline; Eq.25 (clip) R71; Eq.28-30 (arrivals) P94 "
+        "verified vs paper Fig.5. Flow-type mix order verified: "
+        "list(FlowType)=ES/CL/LA with p=(0.3,0.6,0.1) => CL=0.6 is the "
+        "main flow, matching L2061-2063 (proportions themselves "
+        "unpublished, registered). Hop counts via BFS path (H7, "
+        "L977-979). No unimplemented equation remains."
+    ),
+    "status": "findings_registered_r74a_queued",
+    "diagnosis_date": "2026-08-22",
+}
