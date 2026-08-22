@@ -1,0 +1,49 @@
+{
+ "correction": "p75/p79/p80 digitized Fig.6 panels (page-11 y69-124, green); the real Fig.5 is the left-column plot at y134-182 digitized here. No registered decision consumed the misidentified curves (chain was exploratory), but the provenance labels are corrected.",
+ "y_ticks": [
+  [
+   181.2,
+   0.0
+  ],
+  [
+   157.9,
+   20.0
+  ],
+  [
+   134.5,
+   40.0
+  ]
+ ],
+ "series_note": "Three series confirmed at 600dpi: blue SOLID (Beta empirical, peak ~20 at x~400), blue DASHED overlay (excluded here, steep rise/fall at the edges reaching ~40), red vertical bars (Poisson, typical 10-15).",
+ "beta_curve": {
+  "n_points": 295,
+  "peak_value": 19.71,
+  "argmax_tau": 0.402,
+  "value_at_edges": [
+   5,
+   2
+  ]
+ },
+ "poisson_bars": {
+  "n_points": 1665,
+  "median_stem_height": 11.78,
+  "stem_p70": 14.46,
+  "stem_p90": 18.46,
+  "method": "ink-density survival (median = w for Poisson)"
+ },
+ "model_prediction": {
+  "beta_peak": 20.79,
+  "beta_argmax_tau": 0.4,
+  "poisson_mean": 10.0,
+  "source": "simulation_v4._generate_beta_flows (Eq.28-30, Beta(3,4))"
+ },
+ "verdict": {
+  "peak_match": true,
+  "argmax_match": true,
+  "poisson_match": true,
+  "peak_ratio_digitized": 1.67,
+  "peak_ratio_model": 2.08,
+  "ARRIVAL_MODEL_FAITHFUL_TO_FIG5": true,
+  "implication": "The paper's own Fig.5 shows the Beta hump peaking ~1.7x above the Poisson level (digitized ratio; model 2.08). With collision losses growing superlinearly in concurrent actives, Beta peak-window collisions arithmetically exceed Poisson's \u2014 L2151-2154 'collisions ... more common in the Poisson distribution scenario' is inconsistent with the paper's own arrival figure + Eq.28-30. Registered as paper-internal tension; arrival model untouched; BeL overshoot residual reclassified as paper-side."
+ }
+}

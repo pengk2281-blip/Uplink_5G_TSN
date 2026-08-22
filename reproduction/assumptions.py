@@ -1406,3 +1406,78 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
     "status": "eta_resolved_rl_probe_passed_adoption_undecided",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── R72 (2026-08-22): pre-retrain fidelity audit (user-ordered, before the
+#      R71 adoption retraining was allowed to burn compute) ──
+R72_PRE_RETRAIN_AUDIT: Dict[str, Any] = {
+    "hyperparameter_wiring": (
+        "R71 change verified complete and correct: (1) no hardcoded "
+        "copies of the old 3e-4/0.99/0.2 remain in any production path "
+        "(grep across cmappo_v3/simulation_v4/train_cmappo_aligned/"
+        "generate_paper_figures_v2/reproduction; only historical comments, "
+        "the p92 probe, and registry text); (2) CMAPPOAgent optimizers, "
+        "PPO clip (L681) and returns/GAE all read PPOConfig -> now "
+        "1e-3/0.9/0.1; (3) MultiAgentDDQN optimizer uses its OWN "
+        "constructor default lr=1e-3 (already equal to the published "
+        "value by historical coincidence) while its TD target gamma "
+        "follows config.gamma -> 0.9 (defensible reading: Table III "
+        "discount factor applies to the RL setup; DDQN eps-greedy "
+        "annealing 1.0->0.1 is a separate mechanism, untouched); (4) "
+        "Table III's RL section contains exactly lr/xi/epsilon/T_sub — "
+        "no hidden-dim/GAE/entropy values are published, those remain "
+        "registered engineering choices."
+    ),
+    "start_offset_convention_resolved": (
+        "R71 open item CLOSED by text analysis: paper L547-550 itself "
+        "uses 0-based slot numbering ('Slots from 0 to 3 are defined as "
+        "CTUs'), so Table III's '{1,2,3,4}' is the 1-based CG-LABEL "
+        "reading (CG1-CG4), not a 1-based slot timing offset. The "
+        "reproduction's start_offset = CG index i (Round 33 fix, Fig.3 "
+        "structure) is timing-equivalent; R69's cross-panel latency "
+        "evidence (92us ~= 0.74 slot hop difference) already validated "
+        "the accounting. No code change."
+    ),
+    "scg_latency_review_closed": (
+        "Registered last vs-SCG lever reviewed: _scg_latency_slots = "
+        "wait_slots + slot_index + 1 (wait = T_frame - slot_in_subframe "
+        "to the next subframe start, then slot_index+1 inside it) matches "
+        "L2143-2147 'start transmitting in another subframe' exactly; no "
+        "double counting; R67c's deliberate non-movement with repetition "
+        "index is paper-grounded. vs-SCG light residual stays a "
+        "registered structural gap (no public lever remains)."
+    ),
+    "fig5_verification": (
+        "P1 resolved (tools/p94_fig5_arrival_calibration.py + logs/"
+        "p94_fig5_arrival_calibration.json): the REAL paper Fig.5 (page "
+        "idx 11 LEFT column, y134-182 — see chain correction below) was "
+        "digitized against the reproduction arrival model: blue solid "
+        "Beta curve peak 19.71 (model M*rho_max/T_sub = 20.79) at "
+        "tau=0.402 (model 0.40); red Poisson stems median height 11.78 "
+        "via ink-density survival (paper-stated w=10); peak/level ratio "
+        "1.67 (model 2.08). VERDICT: arrival model faithful. "
+        "Implication: L2151-2154 'collisions ... more common in the "
+        "Poisson distribution scenario' is inconsistent with the paper's "
+        "own Fig.5 + Eq.28-30 (Beta hump ~1.7-2x above the Poisson level "
+        "=> Beta peak-window collisions arithmetically exceed Poisson's). "
+        "Registered as PAPER-INTERNAL TENSION; arrival model untouched; "
+        "the fidelity-track BeL overshoot residual (20.17 vs 13.71, "
+        "R68E 'queued for next audit') is reclassified as paper-side."
+    ),
+    "fig5_chain_correction": (
+        "p75/p76/p79/p80 (2026-08-19 'Fig.5 digitization') actually "
+        "digitized the two green panels at page-11 y69-124, which are "
+        "Fig.6's (a)/(b) panels (Fig.6 caption y=173.9, RIGHT column). "
+        "The real Fig.5 (caption y=214.9, LEFT column) is digitized by "
+        "p94. No registered decision consumed the misidentified curves "
+        "(the chain was exploratory; R69/R70 decisions used p70-p74 and "
+        "p83-p87), but provenance labels are corrected here."
+    ),
+    "retrain_relaunch": (
+        "After this audit the R71 adoption pipeline was relaunched "
+        "(run_r71_adoption.bat stages 1-6; logs/r71_*). The first "
+        "calibration-retrain attempt started BEFORE this audit and was "
+        "stopped at ~ep180/300 of model 1 with nothing saved."
+    ),
+    "status": "audit_clean_retrain_relaunched",
+    "diagnosis_date": "2026-08-22",
+}

@@ -36,10 +36,12 @@ def train_one_model(
 
     fidelity_rl=False (默认, 校准轨): 场景自适应物理层 (Full SIC) + 当前 PPO 配置
         (GAE/全局critic/50步批量), 模型存至 models/cmappo_{scenario}_{dist}.pt.
-    fidelity_rl=True (忠实轨): 论文字面统一物理层 (paper_fspl/all_fail/full_sic/
-        filter=all/polling=4.0, 不分场景) + Algorithm 4 字面 RL
-        (per-agent V^i, Eq.20 优势, per-step 更新), 模型存至
-        models/cmappo_{scenario}_{dist}_fidelity.pt, 不覆盖生产模型.
+    fidelity_rl=True (忠实轨): 论文字面统一物理层 (paper_eta d^-4(R71 Table III
+        η=4)/all_fail/full_sic/collision_only(R68e)/polling=4.0, 不分场景) +
+        Algorithm 4 字面 RL (per-agent V^i, Eq.20 return-baseline 优势(R68d),
+        per-step 更新), 模型存至 models/cmappo_{scenario}_{dist}_fidelity.pt,
+        不覆盖生产模型. PPO 超参 (lr=1e-3/ξ=0.9/clip=0.1) 为 Table III 公开值
+        (R71 采纳).
     """
     random.seed(seed)
     np.random.seed(seed)
@@ -149,9 +151,10 @@ def main() -> None:
     parser.add_argument("--eval-window", type=int, default=50,
                         help="Early stop evaluation window in episodes (default 50)")
     parser.add_argument("--fidelity-rl", action="store_true",
-                        help="忠实轨 RL 预设: 论文字面统一物理层 (paper_fspl/all_fail/full_sic/"
-                             "filter=all/polling=4.0) + Algorithm 4 字面 PPO (per-agent V^i, "
-                             "Eq.20 优势, per-step 更新); 模型存 _fidelity 后缀, 不覆盖生产模型")
+                        help="忠实轨 RL 预设: 论文字面统一物理层 (paper_eta d^-4/all_fail/"
+                             "full_sic/collision_only/polling=4.0) + Algorithm 4 字面 PPO "
+                             "(per-agent V^i, Eq.20 return-baseline 优势, per-step 更新); "
+                             "模型存 _fidelity 后缀, 不覆盖生产模型")
     args = parser.parse_args()
 
     os.makedirs("models", exist_ok=True)
