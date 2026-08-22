@@ -78,3 +78,9 @@
 
 如需恢复某个归档文件，可从 `archive/` 对应子目录移回项目根目录。
 归档操作未删除任何文件，仅做了位置移动。
+
+## 2026-08-22 增补（R73 记忆卫生）
+
+- `archive/scripts/` 新收 7 个历史一次性 bat：`run_b4_diagnosis.bat`、`run_r67_diagnosis.bat`、`run_r67_fig8_rerun.bat`、`run_r67c2_pipeline.bat`、`run_scg_v1_decode_parity.bat`、`run_r67c_fig678_rerun.bat`、`run_r67c_fig910_rerun.bat`（dual_track_statement §5/§7 引用已同步更新）。
+- `archive/docs/` 新收 `Uplink_5G_TSN_复现评估报告_第2次修订_2026-08-06.md`（历史快照，已被 R67c→R73 演进超越）。
+- 被推翻结论一览见 `docs/memory_hygiene.md`。

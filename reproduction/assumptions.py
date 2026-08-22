@@ -1481,3 +1481,49 @@ R72_PRE_RETRAIN_AUDIT: Dict[str, Any] = {
     "status": "audit_clean_retrain_relaunched",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── R73 (2026-08-22): memory hygiene — register of overturned conclusions
+#      and safe file-structure simplification ──
+R73_MEMORY_HYGIENE: Dict[str, Any] = {
+    "motivation": (
+        "User-ordered audit (2026-08-22): some diagnostic results and "
+        "historical memories were written under wrong premises or are "
+        "outdated and could mislead future reproduction decisions."
+    ),
+    "negative_memory_register": (
+        "docs/memory_hygiene.md created: a consolidated table of 10 "
+        "OVERTURNED conclusions with their refuting evidence and current "
+        "standing — notably (1) the external IDE project_memory.md "
+        "(stale at 2026-08-01, old project path) claimed partial_sic and "
+        "the light-side 'all' GB filter as current production and "
+        "collision_only as refuted, all overturned by R68/R68e; (2) the "
+        "P73-P78 Beta/Poisson swap hypothesis, disproven by P83-P86; "
+        "(3) P88's 'tail infeasible', superseded by R70; (4) p75/p79/p80 "
+        "'Fig.5' digitization actually captured Fig.6 panels, corrected "
+        "by p94; (5) README's 2026-07-22 note listed Round-38-era "
+        "'current facts' (track=agent, psfp_metered) overturned by "
+        "R68b/R68e."
+    ),
+    "external_memory_banner": (
+        "The external IDE memory file (under the .trae-cn memory-projects "
+        "area, old project path Desktop-test-Uplink-5G-TSN, stale at "
+        "2026-08-01) now carries a SUPERSEDED banner pointing to "
+        "this registry; its two still-valid hard constraints (300-episode "
+        "offline pre-training; DDQN epsilon 1.0->0.1/200ep annealing) are "
+        "preserved and remain honored in code."
+    ),
+    "structure_simplification": (
+        "Zero-functional-impact moves only: (1) 7 historical one-off bats "
+        "(run_b4/r67*/r67c2/scg_v1) -> archive/scripts/ with the 7 "
+        "doc references updated in dual_track_statement.md; (2) the "
+        "2026-08-06 evaluation report -> archive/docs/ (historical "
+        "snapshot, README pointer updated); (3) 6 stale probe models "
+        "(p2a/p2b/p92a/p92b, on-disk only) -> models/archive_probes/, "
+        "leaving exactly the 8 production .pt files; (4) README header "
+        "rewritten to point at the authoritative files; handoff header "
+        "gained an R71-R73 addendum. logs/ and tools/ p-series paths are "
+        "NEVER moved (§7 provenance references them by path)."
+    ),
+    "status": "complete",
+    "diagnosis_date": "2026-08-22",
+}

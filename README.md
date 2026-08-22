@@ -1,14 +1,14 @@
 # 5G-TSN上行链路联合流调度方案复现项目
 
-> **⚠️ 文档注意 (2026-07-22)**: 本 README 部分内容已过时 (止于 V7.1/V7.3, Round 23 前后).
-> 当前复现已推进至 Round 38, 主要变更包括:
-> - GB polling 从 2.0 回退到 1.0 (Round 23 fix, NON-SIC + polling=1.0 匹配论文 Fig.8 +24.02%)
-> - 动作空间从 4D {N_CTU, N_s, N_r, N_GB} 改为 3D {N_CTU, N_r, N_GB} (P5-1 fix, offset_head 移除)
-> - Fig.6/7 默认 track='agent' (Round 30 revert, NormL1: agent 0.2785 vs static 0.3968)
-> - Fig.10 utilization_mode='psfp_metered' (Round 34 fix, 趋势方向修正)
-> - 评估 metric 默认 'deadline_satisfied' (匹配 Eq.17 N_suc)
-> 当前权威状态见 `Uplink_5G_TSN_复现评估报告_第2次修订_2026-08-06.md` 和 `docs/dual_track_statement.md`。
-> Round 34/38 Handoff 已移入 `archive/docs/`，本 README 的历史版本说明仅作背景参考。
+> **⚠️ 文档注意 (2026-08-22, R73 记忆卫生)**: 本 README 正文止于 Round 38 时代，其中所有
+> "当前默认/当前配置" 表述（track='agent'、psfp_metered、polling 回退等）均已被后续轮次
+> 推翻——**不要依据本 README 判断当前配置**。
+> 当前唯一权威：
+> - **配置与假设登记册**: `reproduction/assumptions.py`（R66→R73 全部条目，改动前必读）
+> - **双轨声明与证据链**: `docs/dual_track_statement.md`（§2 当前两轨配置表、§5 残留清单、§7 数据溯源）
+> - **会话交接**: `docs/handoff_20260821.md`（R70 时点）+ 其顶部 R71-R73 增补
+> - **被推翻结论一览**: `docs/memory_hygiene.md`（防止旧记忆误导判断）
+> 历史评估报告/handoff 均已移入 `archive/docs/`，仅作历史快照。
 
 ## 论文信息
 
@@ -17,6 +17,38 @@
 **期刊**: IEEE Transactions on Cognitive Communications and Networking, Volume 12, 2026
 
 **DOI**: 10.1109/TCCN.2025.3583193
+
+---
+
+## 📌 论文仿真参数表 (Table Ⅲ Simulation Parameters)
+
+> 完整参数文档与程序配置文件见：
+> - 📄 Markdown/LaTeX/CSV 完整文档：[`Table_III_参数表.md`](file:///c:/Users/Administrator/Desktop/%E5%A4%8D%E7%8E%B0%E6%94%B9%E8%89%AF/Uplink_5G_TSN/Table_III_%E5%8F%82%E6%95%B0%E8%A1%A8.md)
+> - ⚙️ 结构化 JSON 配置文件：[`Table_III_参数表.json`](file:///c:/Users/Administrator/Desktop/%E5%A4%8D%E7%8E%B0%E6%94%B9%E8%89%AF/Uplink_5G_TSN/Table_III_%E5%8F%82%E6%95%B0%E8%A1%A8.json)
+
+| # | Parameter (参数名称与数学符号) | Value (数值与单位) | 中文物理/系统含义说明 |
+| :-: | :--- | :---: | :--- |
+| 1 | **The number of devices $M$** | `10000, 50000` | 仿真终端设备总数（轻载 $10000$ / 重载 $50000$） |
+| 2 | **Wireless bandwidth of subcarrier** | `60 kHz` | 子载波无线带宽 ($\Delta f = 15 \times 2^\mu\text{ kHz}$) |
+| 3 | **The number of RBs** | `4` | 频域资源块 (Resource Blocks) 数量 |
+| 4 | **The number of CTUs** | `64` | 竞争传输单元 (Contention Transmission Units) 总数 |
+| 5 | **The transmitting power of each device $P$** | `23 dBm` | 每个终端的发射功率 (约 $200\text{ mW}$) |
+| 6 | **Noise power $N_0$** | `-132 dBm` | 背景热噪声功率谱密度总功率 |
+| 7 | **Path-loss parameter $\eta$** | `4` | 路径损耗指数 (Path-loss exponent) |
+| 8 | **Distance to the BS $d$** | `0-1000 m` | 设备至基站的拓扑分布距离区间 |
+| 9 | **Numerology factor $\mu$** | `2` | 5G NR Numerology 参数 ($\mu=2$ 对应 $\Delta f=60\text{ kHz}$) |
+| 10 | **Slot number in a subframe** | `8` | 单个子帧内的时隙数 ($2^\mu \times 2 = 8$) |
+| 11 | **Subframe duration** | `1 ms` | 单个子帧时长 |
+| 12 | **SINR decoding threshold $\gamma_{\mathrm{th}}$** | `-3 dB` | 信号与干噪比 (SINR) 成功解调门限 |
+| 13 | **The set of start offset** | `\{1, 2, 3, 4\}` | 起始时隙偏移候选集合 |
+| 14 | **Learning rate** | `0.001` | 强化学习学习率 ($\alpha = 10^{-3}$) |
+| 15 | **Discount factor $\xi$** | `0.9` | 强化学习折扣因子 |
+| 16 | **PPO clip parameter $\epsilon$** | `0.1` | PPO 策略裁剪截断参数 |
+| 17 | **Switch flow number capacity $Q_{\mathrm{size}}$** | `3` | TSN 交换机端口转发队列容量 |
+| 18 | **Subframe length in a episode $T_{\mathrm{sub}}$** | `1000` | 每个训练回合 (Episode) 包含的子帧数 |
+| 19 | **Deadline of emergency stop flow** | `1 ms` | 紧急制动业务 (Emergency Stop) 端到端时延上限 |
+| 20 | **Deadline of closed-loop control flow** | `2 ms` | 闭环控制业务 (Closed-loop Control) 端到端时延上限 |
+| 21 | **Deadline of level alarm flow** | `5 ms` | 液位报警业务 (Level Alarm) 端到端时延上限 |
 
 ---
 
