@@ -33,9 +33,13 @@ class PPOConfig:
     num_agents: int = 4         # Agent数量（CG数量）
 
     # PPO参数 (论文Section V-D)
-    gamma: float = 0.99         # 折扣因子 ξ
-    epsilon: float = 0.2        # 裁剪参数 ε
-    learning_rate: float = 3e-4 # 初始学习率
+    # R71 (2026-08-22): Table III 公开值采纳 (lr=0.001, ξ=0.9, clip ε=0.1;
+    # 此前默认 3e-4/0.99/0.2 无论文依据)。采纳前置门 P92 A/B 探针
+    # (tools/p92_rl_hyperparam_ab.py): 公开值在 R68d return-baseline 读法
+    # 下可学习、无失稳 (C1/C2 PASS, final10 1398 vs 1407 噪声内)。
+    gamma: float = 0.9          # 折扣因子 ξ (Table III: 0.9)
+    epsilon: float = 0.1        # 裁剪参数 ε (Table III: 0.1)
+    learning_rate: float = 1e-3 # 初始学习率 (Table III: 0.001)
     entropy_coef: float = 0.01
     max_grad_norm: float = 0.5
 
