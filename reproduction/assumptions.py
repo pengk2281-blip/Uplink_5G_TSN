@@ -1710,3 +1710,41 @@ P97A_SINR_DECOMPOSITION: Dict[str, Any] = {
     "status": "phase_b_running",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── P97 phase B result (2026-08-22): single-knob reconciliation FAILS —
+#      heavy exposes a second, independent structural dimension ──
+P97B_OPERATING_POINT_SWEEP: Dict[str, Any] = {
+    "probe": (
+        "tools/p97b_operating_point_ab.py + logs/p97b_operating_point_ab."
+        "json (Delta {0,3,6,9}dB noise re-reading x 4 scenarios x 1000sf "
+        "x 1run x seed42, calibration track)."
+    ),
+    "findings": (
+        "Delta=+3dB fixes light EXACTLY: beta_light MCG peak 13.84 / GB "
+        "15.76 (paper ~15/~17), peak-window GB-vs-MCG 12.2% (paper "
+        "13.71%), poisson overall 9.4%/45.3% (paper 8.68/40.13, within "
+        "tolerance) — C1+C3 pass. But heavy BREAKS: MCG peak rises "
+        "11.12->18.56 (paper ~12), GB 22.96->28.84 (paper ~24) — C2 "
+        "fails, worsening with Delta. Mechanism (consistent with phase "
+        "A): the repro's heavy failures are 68.5% NOISE-limited, so a "
+        "noise re-reading converts them to successes; the paper's heavy "
+        "43% loss must be INTERFERENCE-limited (their operating point is "
+        "high enough that noise never bites anywhere). CONCLUSION: no "
+        "single operating-point constant reconciles light and heavy "
+        "absolutes simultaneously — the repro's heavy-side Eq.9 "
+        "interference strength is weaker than the paper's implied 43% "
+        "(a second, independent structural dimension)."
+    ),
+    "decision": (
+        "NOT adopted (user gate). The light absolute gap alone is "
+        "one-dimensionally fixable at +3dB with ratios intact — that "
+        "half of P97 is proven feasible. Any adoption must wait for the "
+        "heavy interference dimension to be understood (P98 candidate: "
+        "why does the repro's heavy Eq.9 interference kill only ~11% of "
+        "collision-free devices vs the paper's 43% — CTU-to-RB mapping "
+        "density, K-rep interferer re-draw semantics, or collision "
+        "accounting). No production change."
+    ),
+    "status": "not_adopted_second_dimension_identified",
+    "diagnosis_date": "2026-08-22",
+}

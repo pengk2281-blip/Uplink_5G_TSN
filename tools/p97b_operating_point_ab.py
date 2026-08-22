@@ -67,10 +67,13 @@ def run_case(dist: str, scen: str, delta_db: float) -> dict:
 
     res = sim.run_5g_side_comparison(num_runs=1)
     raw = res if "gb_enhanced" in res else res.get("raw", res)
-    gb = np.asarray(raw["gb_enhanced"], dtype=float)
-    mcg = np.asarray(raw["mcg_no_gb"], dtype=float)
-    scg = np.asarray(raw["scg"], dtype=float)
-    fc = np.asarray(raw["flow_counts"], dtype=float)
+
+    def curve(key):
+        a = np.asarray(raw[key], dtype=float)
+        return a.mean(axis=0) if a.ndim == 2 else a
+
+    gb, mcg, scg, fc = curve("gb_enhanced"), curve("mcg_no_gb"), \
+        curve("scg"), curve("flow_counts")
 
     k = 25
     sm = lambda a: np.convolve(a, np.ones(k) / k, mode="same")
