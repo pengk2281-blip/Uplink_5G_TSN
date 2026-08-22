@@ -246,7 +246,11 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual(public_metadata["path_loss_exponent"], 4.0)
         self.assertIn("actual flow peak", public_metadata["peak_window_interpretation"])
         self.assertNotIn("eta=5.5", public_metadata["evidence"])
-        self.assertIn("eta", public_metadata["unpublished_assumptions"])
+        # R71 (2026-08-22): Table III publishes eta=4 -> d^-4 directly; the
+        # production exponent was already 4.0, so "eta" is no longer an
+        # unpublished assumption.
+        self.assertNotIn("eta", public_metadata["unpublished_assumptions"])
+        self.assertIn("Table III", public_metadata["evidence"])
 
         from reproduction.fig67 import make_sim_from_profile
 
@@ -265,7 +269,10 @@ class PaperAssumptionTests(unittest.TestCase):
         metadata = fig67_profile_metadata("beta_peak_candidate")
         self.assertEqual(metadata["profile"], "beta_peak_candidate")
         self.assertFalse(metadata["paper_public_default"])
-        self.assertIn("eta", metadata["unpublished_assumptions"])
+        # R71: eta=4 published in Table III — no longer unpublished anywhere;
+        # this diagnostic profile's exponent=2.0 now contradicts the published
+        # value and is retained as history only.
+        self.assertNotIn("eta", metadata["unpublished_assumptions"])
         validate_fig67_profile_for_figures("paper_public", {6, 7})
         validate_fig67_profile_for_figures("beta_peak_candidate", {6})
         with self.assertRaises(ValueError):
@@ -636,7 +643,8 @@ class PaperAssumptionTests(unittest.TestCase):
         )
         self.assertEqual(metadata["profile"], "ceiling_candidate")
         self.assertFalse(metadata["paper_public_default"])
-        self.assertIn("eta", metadata["unpublished_assumptions"])
+        # R71: eta=4 published in Table III (see paper_public test note).
+        self.assertNotIn("eta", metadata["unpublished_assumptions"])
 
     def test_fig67_result_metadata_records_core_model_interpretations(self):
         from reproduction.results import build_result_metadata

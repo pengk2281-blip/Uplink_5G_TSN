@@ -1,0 +1,35 @@
+{
+  "table_iii_simulation_parameters": {
+    "network_and_devices": {
+      "num_devices_M": [10000, 50000],
+      "subcarrier_bandwidth_khz": 60,
+      "num_rbs": 4,
+      "num_ctus": 64,
+      "device_transmitting_power_dbm": 23,
+      "noise_power_dbm": -132,
+      "path_loss_exponent_eta": 4,
+      "distance_to_bs_range_m": [0, 1000]
+    },
+    "phy_and_frame_structure": {
+      "numerology_factor_mu": 2,
+      "slots_per_subframe": 8,
+      "subframe_duration_ms": 1,
+      "sinr_decoding_threshold_db": -3,
+      "start_offset_candidates": [1, 2, 3, 4]
+    },
+    "reinforcement_learning_cmappo": {
+      "learning_rate": 0.001,
+      "discount_factor_xi": 0.9,
+      "ppo_clip_parameter_epsilon": 0.1,
+      "subframes_per_episode_T_sub": 1000
+    },
+    "tsn_and_traffic_qos": {
+      "switch_queue_capacity_Q_size": 3,
+      "deadlines_ms": {
+        "emergency_stop_flow": 1.0,
+        "closed_loop_control_flow": 2.0,
+        "level_alarm_flow": 5.0
+      }
+    }
+  }
+}
