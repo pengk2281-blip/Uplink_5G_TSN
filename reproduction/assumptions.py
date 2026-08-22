@@ -1614,3 +1614,62 @@ R74A_PROBE_RESULT: Dict[str, Any] = {
     "status": "not_adopted_queued_full_scale_ab",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── R75 (2026-08-22): absolute-level validation (P96) + method-sweep notes ──
+R75_ABSOLUTE_VALIDATION: Dict[str, Any] = {
+    "p96_findings": (
+        "tools/p96_fig67_absolute_validation.py + logs/p96_fig67_absolute_"
+        "validation.json (paper anchors from 500dpi renders logs/"
+        "p96_fig6a/b_hires.png, cross-checked against paper TEXT quotes): "
+        "(1) HEAVY Beta absolutes MATCH the paper (repro/paper: MCG 12.38/"
+        "~12 = 1.03x, GB 22.70/~24 = 0.95x) — collision + Eq.9-"
+        "interference + K-repetition physics validated at the ABSOLUTE "
+        "level for the first time. (2) LIGHT Beta absolutes are ~35-40% "
+        "LOW (MCG 9.63/~15 = 0.64x, GB 10.56/~17 = 0.62x) at identical "
+        "arrival peaks (20.0 vs paper Fig.5's 20.8). (3) SCG heavy "
+        "absolute too high (9.19 vs ~3.4) — the registered vs-SCG heavy "
+        "residual gains an absolute anchor."
+    ),
+    "mechanism_hypothesis": (
+        "Loss decomposition at the light peak: collision-free devices "
+        "~14.8 (birthday arithmetic) — the paper loses ~0% of them to "
+        "SINR (MCG ~15) while the repro loses ~35% (MCG 9.63); heavy "
+        "both lose ~41-43% (interference-driven). The paper's pattern = "
+        "noise-limited(light) vs interference-limited(heavy) split; the "
+        "repro's light regime sits on the noise floor set by the "
+        "UNPUBLISHED operating point (Eq.7's lambda^2/16pi^2 constant — "
+        "carrier frequency is not published — times the -132dBm noise "
+        "interpretation). Historically this pair was calibrated ONLY "
+        "against relative targets (Round 44/51/53); the absolute "
+        "dimension was never checked (T3-1 note)."
+    ),
+    "p97_candidate": (
+        "USER GATE before any adoption: analytically shift the SINR "
+        "operating point (single additive constant: Eq.7 lambda constant "
+        "or an equivalent re-reading of the -132dBm noise) so light Beta "
+        "MCG peak lands ~15/20, then verify (a) heavy absolutes stay "
+        "12/24 (heavy is interference-limited, expected insensitive), "
+        "(b) all four ratio targets survive (BeL 13.71/PoL 8.68/PoH "
+        "40.13/BeH ~100). The paper achieves both absolute and relative "
+        "simultaneously, so a consistent operating point exists — "
+        "whether the repro's other mechanics hold it is exactly what "
+        "P97 tests. Same compliance class as R70 (results-inferred from "
+        "the paper's own published absolute figure, with mechanism "
+        "justification)."
+    ),
+    "method_sweep_notes": (
+        "(a) mini-slot Nsys=7 (L1948-1949): declared in system_model but "
+        "used NOWHERE in scheduling/physics — harmless, matching the "
+        "paper (all equations Eq.3-6 use t_slot; the mini-slot statement "
+        "is numerology context only). (b) Algorithm 1/2/4 fresh spot-"
+        "checks this round: gate inequality (g_m+N_GB)*t_slot+T_pre<=T_D "
+        "implemented (gb_eligibility_cumulative_deadline); Algorithm 2 "
+        "'break on first decode failure' semantics consistent with the "
+        "registered collision readings (R68c); Algorithm 4 per R68d. "
+        "(c) Paper Fig.6(b) text quote 'one and six times' CONFIRMS the "
+        "registered BeH~100%/vs-SCG~600% targets (a vision misread of "
+        "19-vs-24 was corrected by the text)."
+    ),
+    "status": "registered_p97_user_gate",
+    "diagnosis_date": "2026-08-22",
+}
