@@ -1351,14 +1351,23 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
         "use: learning rate 0.001 (cmappo_v3.py default 3e-4), discount "
         "factor xi 0.9 (default 0.99), PPO clip epsilon 0.1 (default 0.2). "
         "These are published paper values, so the current defaults are a "
-        "KNOWN deviation — an A/B probe (same seed, literal six-key "
-        "fidelity training, R68d return-baseline reading; only lr/gamma/"
-        "epsilon varied) is required before adoption, because gamma=0.9 "
-        "+ lr=1e-3 may destabilize the per-step literal mode that R68d "
-        "only just made learnable. Note: the paper's adaptive-lr text "
-        "(L2332-2338) coexists with the Table III base lr — base value "
-        "published + adjustment rule published are two layers. Evidence: "
-        "tools/p92_rl_hyperparam_ab.py + logs/p92_rl_hyperparam_ab.json."
+        "KNOWN deviation. P92 A/B probe (2026-08-22, tools/"
+        "p92_rl_hyperparam_ab.py, logs/p92_rl_hyperparam_ab.json; P2b "
+        "protocol: 30ep x 300sf, seed=42, light/beta, six literal keys + "
+        "return-baseline reading in BOTH arms, only lr/gamma/epsilon "
+        "varied): arm A (current) rise +47.9, final10 1407.1; arm B "
+        "(Table III) rise +14.3, final10 1398.0, best 1483 vs A 1463, "
+        "and B starts higher (early3rd 1383.7 vs 1359.2). Pre-registered "
+        "criteria: C1 learnability PASS (B rises), C2 no-collapse PASS "
+        "(final10 within noise, no destabilization from 3.3x lr), C3 "
+        "adoption_candidate TRUE — published hyperparameters are "
+        "learnable under the R68d reading and reach the same level "
+        "within noise at probe scale. ADOPTION NOT YET DECIDED: switching "
+        "cmappo_v3 defaults requires retraining all 4 calibration + 4 "
+        "_fidelity agents and rerunning Fig.8/11/12 (a user decision "
+        "point per project discipline). Note: the paper's adaptive-lr "
+        "text (L2332-2338) coexists with the Table III base lr — base "
+        "value published + adjustment rule published are two layers."
     ),
     "confirmed_matching": (
         "Table III values already matching the reproduction (no action): "
@@ -1384,6 +1393,6 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
         "decision; adopting them requires retraining the 4 calibration "
         "agents and 4 _fidelity agents plus Fig.8/11/12 reruns."
     ),
-    "status": "eta_resolved_rl_probe_pending",
+    "status": "eta_resolved_rl_probe_passed_adoption_undecided",
     "diagnosis_date": "2026-08-22",
 }

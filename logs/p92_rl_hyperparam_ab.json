@@ -1,0 +1,131 @@
+{
+ "protocol": {
+  "episodes": 30,
+  "subframes": 300,
+  "seed": 42,
+  "scenario": "light",
+  "distribution": "beta",
+  "base_keys": {
+   "critic_mode": "per_agent",
+   "advantage_mode": "paper_eq20_return_baseline",
+   "update_window": 1,
+   "batch_size": 1,
+   "n_epochs": 1,
+   "update_interval": 1,
+   "adaptive_lr": false
+  },
+  "note": "P2b-protocol A/B; both arms share the R68d return-baseline reading; only lr/gamma/epsilon vary"
+ },
+ "arms": {
+  "p92a_current": {
+   "hyperparams": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "epsilon": 0.2
+   },
+   "rewards": [
+    1244.0,
+    1320.0,
+    1282.0,
+    1309.0,
+    1367.0,
+    1378.0,
+    1426.0,
+    1421.0,
+    1415.0,
+    1430.0,
+    1443.0,
+    1399.0,
+    1373.0,
+    1361.0,
+    1377.0,
+    1441.0,
+    1412.0,
+    1385.0,
+    1356.0,
+    1441.0,
+    1426.0,
+    1392.0,
+    1417.0,
+    1405.0,
+    1403.0,
+    1443.0,
+    1463.0,
+    1351.0,
+    1406.0,
+    1365.0
+   ],
+   "summary": {
+    "episodes": 30,
+    "early_third_mean": 1359.2,
+    "late_third_mean": 1407.1,
+    "rise_late_minus_early": 47.899999999999864,
+    "first10_mean": 1359.2,
+    "final10_mean": 1407.1,
+    "final10_std": 31.68422320335469,
+    "best": 1463.0
+   }
+  },
+  "p92b_table3": {
+   "hyperparams": {
+    "learning_rate": 0.001,
+    "gamma": 0.9,
+    "epsilon": 0.1
+   },
+   "rewards": [
+    1330.0,
+    1283.0,
+    1332.0,
+    1443.0,
+    1405.0,
+    1376.0,
+    1409.0,
+    1454.0,
+    1419.0,
+    1386.0,
+    1415.0,
+    1432.0,
+    1430.0,
+    1442.0,
+    1483.0,
+    1346.0,
+    1435.0,
+    1400.0,
+    1429.0,
+    1425.0,
+    1380.0,
+    1378.0,
+    1431.0,
+    1381.0,
+    1366.0,
+    1452.0,
+    1421.0,
+    1441.0,
+    1331.0,
+    1399.0
+   ],
+   "summary": {
+    "episodes": 30,
+    "early_third_mean": 1383.7,
+    "late_third_mean": 1398.0,
+    "rise_late_minus_early": 14.299999999999955,
+    "first10_mean": 1383.7,
+    "final10_mean": 1398.0,
+    "final10_std": 35.93048844644336,
+    "best": 1483.0
+   }
+  }
+ },
+ "criteria": {
+  "C1_learnability(B rises)": true,
+  "C2_no_collapse(B >= 0.5*A final10)": true,
+  "C3_comparison": {
+   "rise_A": 47.899999999999864,
+   "rise_B": 14.299999999999955,
+   "final10_A": 1407.1,
+   "final10_B": 1398.0,
+   "adoption_candidate": true
+  }
+ },
+ "generated_at": "2026-08-22T10:33:41"
+}
