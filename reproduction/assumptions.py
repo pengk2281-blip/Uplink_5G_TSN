@@ -1673,3 +1673,40 @@ R75_ABSOLUTE_VALIDATION: Dict[str, Any] = {
     "status": "registered_p97_user_gate",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── P97 phase A result (2026-08-22): noise-limited verdict (D3) ──
+P97A_SINR_DECOMPOSITION: Dict[str, Any] = {
+    "probe": (
+        "tools/p97_sinr_decomposition.py + logs/p97_sinr_decomposition."
+        "json (SICDecoder.decode_rb_level monkeypatch, 1000sf x 1run, "
+        "seed=42, calibration track): per-singleton-evaluation logging of "
+        "signal / undecoded-singleton interference / collision "
+        "interference / noise and SINR margins."
+    ),
+    "verdict_d3_noise_limited": (
+        "Light GF failures are PURELY noise-limited: interference "
+        "composition p50 = 100% noise (collision and undecoded-singleton "
+        "terms essentially zero for the median failure), fail margin "
+        "p50 only -5.5dB / p90 -1.1dB below the -3dB threshold (near-"
+        "misses), passed-signal median -130dBm vs noise -132dBm. Heavy "
+        "failures noise-dominated too (68.5% p50). The whole system runs "
+        "a few dB around threshold at the assumed 3.5GHz lambda-constant "
+        "x -132dBm operating point. Implications: (1) the light absolute "
+        "gap IS an operating-point problem as hypothesized in R75; (2) "
+        "the heavy absolute MATCH is 'right for the wrong reason' — "
+        "noise-limited there too, whereas the paper's heavy 43% loss "
+        "must be interference-driven (their point is high enough that "
+        "noise never bites in light); (3) the correction knob semantics: "
+        "re-read the noise/constant combination (NOT a signal boost, "
+        "preserving the interference-limited structure exactly)."
+    ),
+    "phase_b": (
+        "tools/p97b_operating_point_ab.py + logs/p97b_operating_point_ab."
+        "json: Delta in {0,3,6,9} dB noise re-reading x 4 scenarios x "
+        "1000sf x 1run, seed 42. Pre-registered: C1 light MCG peak "
+        "[13,17]; C2 heavy MCG [10,14] & GB [21,27]; C3 BeL peak-window "
+        "[8,20]% & BeH >= +60%. Results appended on completion."
+    ),
+    "status": "phase_b_running",
+    "diagnosis_date": "2026-08-22",
+}

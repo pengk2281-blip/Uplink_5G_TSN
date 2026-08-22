@@ -1,0 +1,61 @@
+{
+ "protocol": {
+  "subframes": 1000,
+  "runs": 1,
+  "seed": 42,
+  "track": "calibration",
+  "profile": "paper_public",
+  "instrumentation": "SICDecoder.decode_rb_level monkeypatch"
+ },
+ "scenarios": {
+  "beta_light": {
+   "scheme_totals": {
+    "gb_enhanced_total": 5725.0,
+    "mcg_no_gb_total": 5139.0,
+    "scg_total": 4214.0
+   },
+   "n_evaluations": 52377,
+   "pass_rate": 0.363,
+   "fail_sinr_db_quartiles": {
+    "p10": -16.9,
+    "p50": -8.5,
+    "p90": -4.1
+   },
+   "fail_interference_composition": {
+    "collision_frac_p50": 0.0,
+    "undecoded_frac_p50": 0.0,
+    "noise_frac_p50": 100.0
+   },
+   "fail_margin_below_thr_db": {
+    "p50": -5.5,
+    "p90": -1.1
+   },
+   "passed_sig_dbm_p50": -130.0
+  },
+  "beta_heavy": {
+   "scheme_totals": {
+    "gb_enhanced_total": 14071.0,
+    "mcg_no_gb_total": 8844.0,
+    "scg_total": 5465.0
+   },
+   "n_evaluations": 118792,
+   "pass_rate": 0.261,
+   "fail_sinr_db_quartiles": {
+    "p10": -25.2,
+    "p50": -11.1,
+    "p90": -4.7
+   },
+   "fail_interference_composition": {
+    "collision_frac_p50": 0.0,
+    "undecoded_frac_p50": 0.0,
+    "noise_frac_p50": 68.5
+   },
+   "fail_margin_below_thr_db": {
+    "p50": -8.1,
+    "p90": -1.7
+   },
+   "passed_sig_dbm_p50": -128.8
+  }
+ },
+ "generated_at": "2026-08-22T14:44:05"
+}
