@@ -1578,3 +1578,39 @@ R74_TWO_TRACK_SWEEP: Dict[str, Any] = {
     "status": "findings_registered_r74a_queued",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── R74a probe result (2026-08-22, P95): windowed adaptive-lr NOT adopted;
+#      torch-seed caveat registered for all RL probes ──
+R74A_PROBE_RESULT: Dict[str, Any] = {
+    "probe": (
+        "tools/p95_adaptive_lr_windowed.py + logs/p95_adaptive_lr_windowed."
+        "json. Windowed conditional decay (rolling 200-update |adv| mean, "
+        "decay 0.95 when window < 0.5x early-training reference) via "
+        "subclass, zero production-code change, control = P92 p92b_table3."
+    ),
+    "findings": (
+        "(1) MECHANISM INACTIVE AT PROBE SCALE: 9000 updates, 0 decay "
+        "events, lr stayed 1e-3; the return-baseline |adv| window means "
+        "stayed ~1.2-2.1 (never below 0.5x reference). The paper's "
+        "'decrease lr near local optimum' semantics cannot be exercised "
+        "at 30ep x 300sf. (2) TORCH-SEED CONFOUND: probe rewards "
+        "(final10 1275.2, rise -70.3) differ from the mathematically "
+        "identical control (1398.0, +14.3) because neither P92 nor P95 "
+        "seeds torch before agent construction — network initial weights "
+        "are process-entropy random. Fine-grained cross-run comparisons "
+        "in P92 (e.g. 'B starts higher') carry this init noise; the "
+        "robust conclusions (learnable, no collapse) stand."
+    ),
+    "decision": (
+        "R74a NOT adopted. Stage 4 (fidelity retrain) proceeds with the "
+        "registered adaptive_lr=False. R74a remains queued behind a "
+        "properly designed experiment: paired full-scale A/B on one model "
+        "(torch.manual_seed pinned in BOTH arms, 300ep x 1000sf, "
+        "adaptive-off vs windowed-on). All future RL A/B probes MUST "
+        "torch.manual_seed(SEED) for paired comparisons (new probe "
+        "discipline, mirrors the 2026-07-06 scg make_sim-before-seed "
+        "lesson)."
+    ),
+    "status": "not_adopted_queued_full_scale_ab",
+    "diagnosis_date": "2026-08-22",
+}
