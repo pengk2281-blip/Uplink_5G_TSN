@@ -1748,3 +1748,39 @@ P97B_OPERATING_POINT_SWEEP: Dict[str, Any] = {
     "status": "not_adopted_second_dimension_identified",
     "diagnosis_date": "2026-08-22",
 }
+
+# ── P98 phase A (2026-08-23): heavy-dimension diagnostics — OVERTURNS the
+#      P97B C2 verdict (metric artifact); P97c confirm launched ──
+P98_HEAVY_DIMENSION_DIAGNOSTICS: Dict[str, Any] = {
+    "probe": (
+        "tools/p98_heavy_interference_dimension.py + logs/"
+        "p98_heavy_interference_dimension.json (decode_rb_level "
+        "instrumentation at Delta=+3dB, 1000sf x 1run x seed42)."
+    ),
+    "taxonomy": (
+        "heavy_beta whole-run (25974 singleton-evaluated devices): "
+        "first-try pass 45.9%; rescued-by-retry 7369 (interference-"
+        "limited at rep1: 2912, noise-limited: 4457); never-pass "
+        "interference 5135 / noise 1546. light_beta (6163): "
+        "interference never-pass only 11 (~0.2%) — matching the paper's "
+        "~0% light interference loss; noise never-pass 176 (2.9%). The "
+        "K-rep cross-rep rescue (Round 7 semantics) is a material heavy "
+        "mechanism: freezing interferer draws would convert up to 2912 "
+        "heavy rescues into failures (D2 lever, registered NOT to pull "
+        "without paper evidence)."
+    ),
+    "c2_reversal": (
+        "P97B's 'heavy breaks at +3dB (MCG 18.56)' is a METRIC ARTIFACT: "
+        "single-run smoothed-MAX vs the production peak-window-mean. At "
+        "Delta=+3dB the official-style window metric gives heavy MCG=11.5 "
+        "/ GB=25.6 / window improvement +122% vs paper ~12/~24/~100% — "
+        "ALL THREE MATCH. Same-seed totals are bit-identical between "
+        "P97B and P98 (MCG 11302, GB 18063), proving the runs agree and "
+        "only the peak statistic differed. The 'second structural "
+        "dimension' conclusion in P97B is WITHDRAWN pending P97c "
+        "confirmation (3-run screening, official metrics, Delta {0,3} x "
+        "4 scenarios; PASS -> full 10-run confirm -> user adoption gate)."
+    ),
+    "status": "p97c_screening_running",
+    "diagnosis_date": "2026-08-23",
+}

@@ -1,0 +1,65 @@
+{
+ "protocol": {
+  "subframes": 1000,
+  "runs": 1,
+  "seed": 42,
+  "delta_db": 3.0,
+  "note": "P97B operating point; taxonomy across reps"
+ },
+ "scenarios": {
+  "beta_heavy": {
+   "totals": {
+    "gb_enhanced_total": 18063.0,
+    "mcg_no_gb_total": 11302.0,
+    "scg_total": 6955.0
+   },
+   "taxonomy": {
+    "devices_evaluated": 25974,
+    "first_try_pass": 11924,
+    "rescued_by_retry_interference_rep1": 2912,
+    "rescued_by_retry_noise_rep1": 4457,
+    "never_pass_interference_final": 5135,
+    "never_pass_noise_final": 1546
+   },
+   "ctus_per_rb_cg_slot": {},
+   "official_peak_window": {
+    "peak_window": [
+     395,
+     406
+    ],
+    "run_overall_improvements": [
+     59.82127057158026
+    ]
+   }
+  },
+  "beta_light": {
+   "totals": {
+    "gb_enhanced_total": 7377.0,
+    "mcg_no_gb_total": 6576.0,
+    "scg_total": 5403.0
+   },
+   "taxonomy": {
+    "devices_evaluated": 6163,
+    "first_try_pass": 3840,
+    "rescued_by_retry_interference_rep1": 102,
+    "rescued_by_retry_noise_rep1": 2034,
+    "never_pass_interference_final": 11,
+    "never_pass_noise_final": 176
+   },
+   "ctus_per_rb_cg_slot": {},
+   "official_peak_window": {
+    "peak_window": [
+     395,
+     406
+    ],
+    "run_overall_improvements": [
+     12.180656934306569
+    ]
+   }
+  }
+ },
+ "directions_verdict_placeholders": {
+  "D2_test": "if heavy rescued_by_retry_interference ~= 6-7 per peak-CG (the 18.56->12 gap), freezing interferer draws across same-slot reps explains the dimension"
+ },
+ "generated_at": "2026-08-23T15:48:47"
+}
