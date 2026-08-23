@@ -1784,3 +1784,37 @@ P98_HEAVY_DIMENSION_DIAGNOSTICS: Dict[str, Any] = {
     "status": "p97c_screening_running",
     "diagnosis_date": "2026-08-23",
 }
+
+# ── P97c screening result (2026-08-23): Delta=+3dB near-miss under the
+#      official metric — mild two-sided tension remains; parked at user gate ──
+P97C_SCREENING_RESULT: Dict[str, Any] = {
+    "probe": (
+        "tools/p97c_operating_point_confirm.py + logs/p97c_operating_point_"
+        "confirm.json (Delta {0,3} x 4 scenarios x 3 runs, seed42, "
+        "official-style peak-window/overall metrics)."
+    ),
+    "results_d3": (
+        "beta_light window MCG 12.79 (paper ~15, C1 [13,17] MISS by "
+        "0.2 outside), window improvement 15.88% (paper 13.71, within "
+        "[8,20] PASS); beta_heavy MCG 13.18 (PASS [10,14]), GB 27.85 "
+        "(C2 cap 27, MISS by 0.85), improvement 111.26% (paper ~100 "
+        "PASS); poisson overall 9.93%/46.52% (paper 8.68/40.13, C4 "
+        "PASS). C3/C4 PASS, C1/C2 near-miss within 3-run noise."
+    ),
+    "conclusion": (
+        "The operating-point tension is now MILD and two-sided (light "
+        "MCG wants more shift, heavy GB slightly less) — a huge "
+        "narrowing from P97B's apparent hard break, but no single Delta "
+        "passes all four at screening. Grid-searching Delta further "
+        "would cross into result-fitting (prohibited); the defensible "
+        "options are parked for the user: (a) 10-run confirm at the "
+        "analytic Delta=3 (accepting the two near-misses as noise), "
+        "(b) park the absolute-dimension work (ratios already pass at "
+        "Delta=0; absolutes are a NEW fidelity dimension, not a "
+        "regression), (c) seek an analytic midpoint justification "
+        "(e.g., a specific published carrier-frequency reading) before "
+        "any adoption. No production change."
+    ),
+    "status": "screened_near_miss_user_gate",
+    "diagnosis_date": "2026-08-23",
+}
