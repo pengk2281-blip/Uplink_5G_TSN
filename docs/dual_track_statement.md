@@ -23,6 +23,7 @@
 | 维度 | 校准轨 calibration（默认） | 忠实轨 fidelity |
 | --- | --- | --- |
 | 路径损耗 | `paper_eta`（d^-4） | `paper_eta`（d^-4；R68d 起——此前声明的 `paper_fspl` 因设备构造期烘焙从未生效；R71：Table III 公开 η=4，d^-4 为论文公开值） |
+| 载波频率（λ 常数） | 2.5 GHz（NR n41，R76 采纳；载频未公开，+2.94dB 使绝对量级与论文 Fig.6 双端闭合，Table III 全字面保持） | 同左（共享常数） |
 | SIC | full_sic（2026-08-14 R68 起，两场景统一；此前 partial_sic 0.85/0.80） | full_sic |
 | 解码顺序 | light: decode_strongest / heavy: all_fail | all_fail |
 | GB 失败过滤 | light: all / heavy: collision_only | collision_only（R68e 采纳，依据 L2151-2154 机制原文） |

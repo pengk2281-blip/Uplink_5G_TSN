@@ -2,8 +2,10 @@
 
 对照实验: 在同一评估口径 (paper_peak, GB-vs-MCG peak improvement) 下比较
   - calibration track: R59 场景自适应五参数分叉 (T 类旋钮, 当前生产配置)
-  - fidelity track:    论文字面统一配置 (paper_fspl d^-2, all_fail, full_sic,
-                       filter=all, polling=4.0, 不分场景)
+  - fidelity track:    论文字面统一配置 (paper_eta d^-4 / fc=2.5GHz(R76),
+                       all_fail, full_sic, collision_only(R68e), polling=4.0,
+                       不分场景; 2026-08-15 前的 paper_fspl/filter=all 描述
+                       已被 R68d/R68e 推翻, 勿回退)
 
 用途: 定量确认"方法忠实与结果忠实不可兼得", 为双轨报告提供忠实轨基线。
 默认小规模 (80sf x 1run) 用于沙箱快速验证; 生产对照请在桌面运行:

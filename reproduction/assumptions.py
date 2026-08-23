@@ -1916,3 +1916,40 @@ R76_FC_N41_ADOPTION: Dict[str, Any] = {
     "status": "adopted_verified_both_tracks",
     "diagnosis_date": "2026-08-24",
 }
+
+# ── R77 (2026-08-24): memory hygiene round 2 — post-R71..R76 overturned
+#      and outdated items registered; stale descriptions fixed ──
+R77_MEMORY_HYGIENE_2: Dict[str, Any] = {
+    "new_negative_memory_rows": (
+        "docs/memory_hygiene.md rows 12-15: (12) P97B's 'heavy breaks at "
+        "+3dB / second structural dimension' WITHDRAWN (P98 same-seed "
+        "proof: single-run smoothed-MAX artifact; P97d 10-run confirm "
+        "passed all five criteria); (13) R75/P96's 'light absolute gap "
+        "35-40%' RESOLVED by R76 (fc=2.5GHz); (14) Round-45 ratio-only "
+        "sweep conclusion kept as history — the absolute dimension was "
+        "completed by R76; (15) R75's 'heavy physics validated' wording "
+        "corrected to 'right for the wrong reason at fc=3.5, resolved "
+        "by R76'."
+    ),
+    "stale_descriptions_fixed": (
+        "tools/fidelity_track_control.py docstring (still described the "
+        "pre-R68d/R68e fidelity config paper_fspl/filter=all — now "
+        "marked overturned); README two carrier-frequency lines "
+        "(3.5GHz -> 2.5GHz with R76 notes); handoff_20260821.md header "
+        "addendum extended to R71-R77 (was R71-R73, pre-R76); "
+        "dual_track_statement §2 config table gained the "
+        "carrier-frequency row (2.5GHz n41, shared constant); probe "
+        "model p95 archived to models/archive_probes/ (8 production "
+        ".pt remain)."
+    ),
+    "hindrance_assessment": (
+        "Yes, the un-withdrawn P97B conclusion was the highest-risk "
+        "stale memory (it directly contradicted the R76 adoption "
+        "evidence and would have blocked future operating-point work "
+        "if trusted); now explicitly withdrawn in the registry AND the "
+        "hygiene table. Remaining 3.5GHz mentions in assumptions.py "
+        "evidence texts are historical records, intentionally kept."
+    ),
+    "status": "complete",
+    "diagnosis_date": "2026-08-24",
+}

@@ -1573,7 +1573,7 @@ python generate_paper_figures_v2.py --mode plot --figures 9-10 --results-file fi
 
 2. ✅ **路径损耗模型多模式支持** (system_model_v3.py)
    - 新增3种路径损耗模式: `paper_eta`（默认，η/2有效指数）、`paper_fspl`（纯FSPL）、`legacy_uma`（含可选shadowing/excess loss）
-   - 默认参数: η=4.0（Table III）、SINR阈值=-3dB、噪声=-132dBm、发射功率=23dBm、载波=3.5GHz
+   - 默认参数: η=4.0（Table III）、SINR阈值=-3dB、噪声=-132dBm、发射功率=23dBm、载波=2.5GHz（NR n41，R76 采纳；本行原文 3.5GHz 已过时）
    - `path_loss_exponent=4.0`、`shadowing_std_db=0.0`、`excess_loss_db=0.0`
 
 3. ✅ **GB eligibility改为paper_algorithm** (mcg_gf_noma_v3.py)
@@ -2160,7 +2160,7 @@ python generate_paper_figures_v2.py --figures 11,12 --mode plot
 
 | 参数 | 论文值(Table III) | 代码默认值 | 状态 |
 |------|-------------------|-----------|------|
-| 载波频率 | 3.5 GHz | 3.5 GHz | ✅ |
+| 载波频率 | 2.5 GHz (R76: NR n41) | 2.5 GHz | ✅（原文 3.5 GHz 已被 R76 修订） |
 | 子载波间隔 | 60 kHz (μ=2) | 60 kHz | ✅ |
 | RB数 (F) | 4 | 4 | ✅ |
 | CTU总数 (N_CTU) | 64 | 64 | ✅ |
