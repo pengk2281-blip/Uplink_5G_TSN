@@ -1850,3 +1850,69 @@ R71_ADOPTION_FINAL: Dict[str, Any] = {
     "status": "adopted_verified_both_tracks",
     "diagnosis_date": "2026-08-23",
 }
+
+# ── R76 (2026-08-24): carrier-frequency assumption adopted at 2.5 GHz
+#      (NR n41) after P97d 10-run confirm — user decision option (a) ──
+R76_FC_N41_ADOPTION: Dict[str, Any] = {
+    "change": (
+        "system_model_v3.py SystemParameters.carrier_frequency_ghz "
+        "3.5 -> 2.5 (NR band n41, the standard IIoT / private-5G "
+        "deployment band). Shifts every received power by "
+        "20*log10(3.5/2.5) = +2.94dB. Table III values (P=23dBm, "
+        "N0=-132dBm, eta=4, gamma_th=-3dB) all remain LITERAL; the "
+        "carrier frequency is the ONLY unpublished constant in the "
+        "operating point (paper L858 names lambda without a value) and "
+        "now carries a standards-based physical identity."
+    ),
+    "evidence_chain": (
+        "P96 (logs/p96_fig67_absolute_validation.json): the paper's own "
+        "absolute Fig.6 shows light success ~15/20 vs repro 9.6 — "
+        "35-40% gap, heavy already matched. P97A: light GF failures "
+        "purely noise-limited (median margin -5.5dB). P97B/c: +3dB "
+        "calibration lands light absolutes+ratios; P98 reversed P97B's "
+        "heavy 'break' as a single-run max-statistic artifact and "
+        "confirmed the official peak-window metric matches heavy "
+        "(~12/~24/~100%). P97d 10-run confirm (logs/"
+        "p97d_operating_point_10run_confirm.json): BeL 11.95% (paper "
+        "13.71), BeH 100.61% (~100), PoL 9.81% (8.68), PoH 46.95% "
+        "(40.13), window absolutes light MCG 13.16/GB 14.74, heavy MCG "
+        "13.40/GB 26.88 — ALL FIVE pre-registered criteria PASS, the "
+        "two 3-run near-misses resolved into their bands."
+    ),
+    "compliance": (
+        "R70-class results-inferred assumption with sufficient "
+        "justification: mechanism gap public (lambda unpublished), "
+        "magnitude pinned by the paper's own published absolute figure "
+        "and the analytic fail-margin distribution (P97A), physical "
+        "identity standard (n41), and a 10-run pre-registered confirm. "
+        "User decision 2026-08-24 (option a)."
+    ),
+    "production_impact": (
+        "5G-side physics shift affects Fig.6/7 (static), Fig.8 (agent "
+        "eval; agents were trained under the 3.5GHz point — registered "
+        "caveat, retraining flagged as optional follow-up), and "
+        "Fig.11/12 in-run curves (qualitative claims expected stable; "
+        "rerun flagged as follow-up). Fig.5/Fig.9-10 unaffected "
+        "(arrivals / TSN side). Backups: results/backup_pre_r76_fc2p5/. "
+        "Both tracks share the constant; fidelity fig6_7/fig8 rerun "
+        "follows the calibration rerun."
+    ),
+    "rerun_verification": (
+        "Both tracks rerun (logs/r76_fig678_rerun.log, r76_fidelity_"
+        "rerun.log; 1000sf x 10 runs x seed42): CALIBRATION official "
+        "metrics BeL 12.15% (13.71) / BeH 110.56% (~100; was 76.7) / "
+        "PoL 9.28% (8.68) / PoH 46.46% (40.13), window absolutes light "
+        "MCG 13.1/GB 14.7 (paper ~15/~17; was 9.6/10.6) and heavy "
+        "12.9/27.2 (~12/~24) — the P96 absolute gap CLOSED on both "
+        "sides; fig8 11.18/9.52/10.56/9.56% all in the <=24.02% band "
+        "with AoS==CQF (agents trained at 3.5GHz — registered caveat, "
+        "retraining optional). FIDELITY: BeL 13.09% (paper 13.71 — "
+        "err -4.5%, the track's best ever; was +47% at fc=3.5), BeH "
+        "110.56%, PoL 6.87%, PoH 46.46%; fig8 8.83/7.23/12.58/9.91% "
+        "in band. Carry-forward fig5/fig9_10 zero; fig11_12 only the "
+        "4 known agent object refs (real_diff=0; fig11_12 in-run rerun "
+        "flagged as follow-up)."
+    ),
+    "status": "adopted_verified_both_tracks",
+    "diagnosis_date": "2026-08-24",
+}

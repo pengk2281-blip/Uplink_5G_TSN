@@ -66,8 +66,19 @@ class SystemParameters:
 
     # 信道参数
     # MED-1 audit (2026-07-17): 论文未发布载波频率 (paper.md L858 仅说 "λ denotes
-    # the carrier wavelength", 无数值). 3.5 GHz 是 5G NR n78 频段的常见假设值.
-    carrier_frequency_ghz: float = 3.5     # assumed (paper does not publish fc)
+    # the carrier wavelength", 无数值).
+    # R76 (2026-08-24) 采纳 2.5 GHz (NR n41, IIoT/私有 5G 标准频段, 匹配论文场景):
+    # 相对 2026-08-23 前的 3.5 GHz 假设, 全部接收功率 +2.94dB。依据链——
+    # P96: 论文自己的绝对 Fig.6 显示 light 侧成功数 ~15/20 (复现 9.6, 缺口 35-40%);
+    # P97A: light GF 失败 100% 纯噪声极限 (中位裕度仅 -5.5dB);
+    # P97B/c: +3dB 使 light 绝对+比率落位, 峰窗口径下 heavy 同步吻合;
+    # P98: light 干扰性死亡 ~0.2% (论文同款模式);
+    # P97d 10-run 确认: BeL 11.95% (论文 13.71) / BeH 100.61% (~100) /
+    # PoL 9.81% (8.68) / PoH 46.95% (40.13), 绝对峰 light 13.2/heavy 13.4+26.9,
+    # 五判据全过。Table III 全部数值保持字面 (P/N0/eta/gamma_th 未动);
+    # 载频是唯一未公开常数, 以标准频段 n41 为其物理身份 (R70 类合规:
+    # 结果反推 + 充分合理性验证, 见 assumptions.py::R76_FC_N41_ADOPTION)。
+    carrier_frequency_ghz: float = 2.5     # assumed (paper does not publish fc; R76: NR n41)
     # Round 45 analysis (2026-07-29): Comprehensive sweep of path loss + noise
     # combinations confirms d^-4 + total noise (-132 dBm) is the BEST match:
     #   - d^-4 + total: BeH 96.72% (target ~100%), PoH 46.89% (target 40.13%)
