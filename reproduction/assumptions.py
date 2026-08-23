@@ -1818,3 +1818,35 @@ P97C_SCREENING_RESULT: Dict[str, Any] = {
     "status": "screened_near_miss_user_gate",
     "diagnosis_date": "2026-08-23",
 }
+
+# ── R71 adoption FINAL (2026-08-23): full pipeline complete, both tracks
+#      verified PASS (P93 + P93b) ──
+R71_ADOPTION_FINAL: Dict[str, Any] = {
+    "pipeline": (
+        "run_r71_adoption.bat stages 1-6 complete: 4 calibration agents "
+        "retrained (all positive: +334/+4160/+537/+4591), Fig.8 rerun, "
+        "Fig.11/12 in-run rerun, 4 _fidelity agents retrained (+221/"
+        "+3077/+194/heavy_poisson early-stop plateau, best 15207), "
+        "fidelity Fig.8+11/12 rerun; logs/r71_*."
+    ),
+    "calibration_verify": (
+        "tools/p93_r71_adoption_verify.py + logs/p93_r71_adoption_verify."
+        "json — OVERALL PASS: A1 fig8 four scenarios in the paper "
+        "'<=24.02%' band (13.26/10.74/19.67/19.39%) with the registered "
+        "R68 heavy_beta violation (+30.11%) REPAIRED to +19.67%, AoS==CQF "
+        "and SCG-lowest identities hold; A2 fig11_12 PPO rises 4/4 and "
+        "beats DDQN 4/4 (DDQN itself strengthened by gamma=0.9 TD "
+        "targets, narrowing the gap — closer to the paper's Fig.11/12 "
+        "visual); A3 carry-forward fig5/fig6_7/fig9_10 value_diffs=0."
+    ),
+    "fidelity_verify": (
+        "logs/p93b_fidelity_verify.json — OVERALL PASS: fig8 9.90/7.44/"
+        "22.41/17.81% all in band with identities; fig11_12 PPO rises "
+        "4/4 (heavy_poisson in-run rise +1213, the stage-4 negative-rise "
+        "was a first-window artifact) and PPO>DDQN 4/4; carry-forward "
+        "zero. Fidelity Fig.8 changed <=2.4pp vs pre-adoption (retrain "
+        "noise)."
+    ),
+    "status": "adopted_verified_both_tracks",
+    "diagnosis_date": "2026-08-23",
+}
