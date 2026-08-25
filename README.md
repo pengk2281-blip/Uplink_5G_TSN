@@ -1,12 +1,12 @@
 # 5G-TSN上行链路联合流调度方案复现项目
 
-> **⚠️ 文档注意 (2026-08-22, R73 记忆卫生)**: 本 README 正文止于 Round 38 时代，其中所有
+> **⚠️ 文档注意 (2026-08-22 创建, 2026-08-26 更新至 R78)**: 本 README 正文止于 Round 38 时代，其中所有
 > "当前默认/当前配置" 表述（track='agent'、psfp_metered、polling 回退等）均已被后续轮次
 > 推翻——**不要依据本 README 判断当前配置**。
 > 当前唯一权威：
-> - **配置与假设登记册**: `reproduction/assumptions.py`（R66→R73 全部条目，改动前必读）
+> - **配置与假设登记册**: `reproduction/assumptions.py`（R66→R78 全部条目，改动前必读）
 > - **双轨声明与证据链**: `docs/dual_track_statement.md`（§2 当前两轨配置表、§5 残留清单、§7 数据溯源）
-> - **会话交接**: `docs/handoff_20260821.md`（R70 时点）+ 其顶部 R71-R73 增补
+> - **会话交接**: `docs/handoff_20260821.md`（R70 时点）+ 其顶部 R71-R78 增补
 > - **被推翻结论一览**: `docs/memory_hygiene.md`（防止旧记忆误导判断）
 > 历史评估报告/handoff 均已移入 `archive/docs/`，仅作历史快照。
 

@@ -35,13 +35,24 @@
   （IDE 工具记忆，止于 2026-08-01，指向**旧项目路径**）：已在其顶部加 SUPERSEDED 横幅，
   指向本仓库登记册。其中 "300 episodes 离线预训练" 与 "DDQN ε 1.0→0.1/200ep 退火" 两条
   硬约束仍被代码遵守且与论文不冲突，保留有效；其余配置类记述以上表为准。
+- `C:\Users\Administrator\.trae-cn\memory\projects\-c-Users-Administrator-Desktop------Uplink-5G-TSN--p2-39b5da6dfe22f9a56beb\project_memory.md`
+  （**当前项目路径**的 IDE 工具记忆，快照曾止于 2026-08-22，即 R76/R78 之前）：2026-08-26
+  刷新至 R78 状态——修正过时项 "eta=2"（R71 起 η=4 为 Table III 公开值）、"AoS 尾部 aos=12"
+  （R70 最终为两带标定：A=1.8% aos=15−hop / B=2.6% aos=17−hop）、"BeL 过冲源于碰撞密度"
+  （R72/P94 改判论文内部张力，fc=2.5GHz 后 BeL=13.09% 过冲已不存在）；补充 fc=2.5GHz（R76）、
+  RL 超参采纳（R71）、P99 裁决与 r76b 权重状态（R78）。该文件自动注入每个新会话，
+  过时事实的误导杠杆最高（本次为主动排查发现，非误判后补救）。
 
 ## 四、维护规则
 
 - 每次推翻旧结论时，必须在本表追加一行（与 `assumptions.py` 登记同步）。
 - 归档移动只允许指向 `archive/`，且必须同步更新 `docs/dual_track_statement.md` §7 与
   `ARCHIVE.md` 中的路径引用。
-- `logs/p70-p94` 与 `tools/p70-p94` 的文件名/路径**永不移动**（§7 溯源按路径引用）。
+- `logs/p70-p99` 与 `tools/p70-p99` 的文件名/路径**永不移动**（§7 溯源按路径引用）。
+- 物理/配置级变更轮次（如 R71 超参、R76 载频）采纳提交后，**当日同步刷新**当前路径外部
+  IDE 记忆文件（`.trae-cn\memory\projects\-c-Users-Administrator-Desktop------Uplink-5G-TSN--p2-*\project_memory.md`）；
+  该文件自动注入每个新会话，是全系统误导杠杆最高的记忆载体（2026-08-26 曾发现其停留在
+  R76 之前状态达 4 天/两轮物理变更）。
 | 11 | （论文侧悬空项）Section VI-B 承诺的第四部分 coverage 实验在正文从未出现 | R74 全文扫描（L2066-2076 vs 结果节实际内容） | 论文自身遗漏（疑为修稿删减）；复现无缺失，勿再搜寻该实验 |
 | 12 | "Δ=+3dB 会打破 heavy（MCG 冲到 18.56），存在与工作点独立的第二结构维度"（P97B，2026-08-23） | `tools/p98_heavy_interference_dimension.py`（同种子 totals 逐位一致，仅峰值统计口径不同）+ `p97d` 10-run 确认 | **已撤回**——单 run 平滑取最大值的统计伪影（heavy 逐子帧方差 10-70%）；官方峰窗口径下 heavy 三项与论文吻合，P97d 五判据全过后由 R76 采纳 |
 | 13 | "light 侧绝对量级缺口 35-40%"（R75/P96，2026-08-22 登记为开放残留 §5-10） | `tools/p97d_operating_point_10run_confirm.py` + R76 重跑核验 | **已解决**——载频假设 2.5GHz (NR n41) 采纳后 light 绝对峰 13.1/14.7（原 9.6/10.6），heavy 12.9/27.2 双端闭合；§5-10 已改记 resolved |
