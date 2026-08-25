@@ -1953,3 +1953,63 @@ R77_MEMORY_HYGIENE_2: Dict[str, Any] = {
     "status": "complete",
     "diagnosis_date": "2026-08-24",
 }
+
+# ── R78 (2026-08-26): r76b retrain closure + P99 Fig.8/Fig.11-12
+#      digitization adjudication ──
+R78_R76B_RETRAIN_P99_ADJUDICATION: Dict[str, Any] = {
+    "r76b_retrain_closure": (
+        "R76's registered follow-ups (agents trained at 3.5GHz caveat; "
+        "fig11_12 in-run rerun) closed by full retrain under fc=2.5GHz "
+        "via run_r76b_retrain.bat stage 3->4->5 (logs/r76b_calibration_"
+        "retrain.log, r76b_fig8_rerun.log, r76b_fig1112_rerun.log, "
+        "r76b_fidelity_retrain.log, r76b_fidelity_rerun.log). CAL PPO "
+        "finals: light_beta 6766 (+577 last10-first10), heavy_beta "
+        "18986 (+5291), light_poisson 7502 (+629), heavy_poisson 25232 "
+        "(+6059) — heavy scenarios now reproduce the paper's rising "
+        "convergence shape (+33.7% over first 100 eps, paper +54% over "
+        "first 12). FID heavy_poisson PPO final 23932 (+262): flat-from-"
+        "start retained, expected for the literal track (policy affects "
+        "a smaller share of reward when physics is fixed)."
+    ),
+    "p99_fig8_adjudication": (
+        "500dpi digitization (tools/p99_fig8_digitize_main.py, logs/"
+        "p99_fig8_paper_vs_repro.json) VALIDATES the pipeline: paper "
+        "heavy_poisson GB effect digitizes to 24.01% vs the paper's own "
+        "claimed 24.02% (L~2336). Adjudication: repro light_beta GB "
+        "effect 10.88% MATCHES paper 10.33%; heavy undershoots (13.53/"
+        "10.09% vs paper 21.88/24.01%) because the repro MCG baseline "
+        "itself sits +33..46% above the paper's digitized MCG absolutes "
+        "(10961/14899 vs 7514/11193), compressing relative GB headroom. "
+        "SCG absolutes +41..106% above paper — the paper's SCG "
+        "congestion-collapse logic is unpublished. Verdict: GB-effect "
+        "magnitude gap belongs to unpublished MCG-GF-NOMA/SCG baseline "
+        "physics, NOT to the GB mechanism implementation (light match "
+        "proves the GB implementation correct). No knob introduced."
+    ),
+    "p99_fig1112_adjudication": (
+        "Curve digitization (tools/p99_fig1112_digitize.py + series, "
+        "logs/p99_fig1112_series.json) with legend OCR confirming the "
+        "paper's own labels: DDQN = 'MCG-GF-NOMA, CMA-DDQN', PPO = "
+        "'Proposed, CMA-PPO' — repro DDQN already runs on MCG-GF-NOMA "
+        "no-GB (D10 fix, simulation_v4.py L2036-2079), config-faithful, "
+        "NO retrain needed. FID poisson flat curve is NOT anomalous "
+        "(literal-track property, see above). Known residual: paper "
+        "PPO/DDQN plateau ratio 5.9x(light)/4.8x(heavy) vs repro 1.1-"
+        "1.9x — repro DDQN converges to ~96% of its no-GB framework "
+        "ceiling while the paper's DDQN reaches only ~17-21% of PPO; "
+        "attributed to unpublished DDQN hyperparameters in the paper's "
+        "implementation. Deliberately degrading repro DDQN to match is "
+        "forbidden (falsification); registered as known difference. "
+        "Reward scale differs ~1000x (paper 0-22 normalized vs repro "
+        "6k-25k absolute) — dimensional, not substantive."
+    ),
+    "production_impact": (
+        "Production pkls (paper_figures_results.pkl / _fidelity.pkl) "
+        "now contain r76b-retrained agents evaluated under fc=2.5GHz; "
+        "R76's 'agents trained at 3.5GHz' caveat is retired. models/*.pt "
+        "replaced by r76b weights (2026-08-24/25); pre-r76b weights "
+        "backed up in models/backup_pre_r76b_retrain/."
+    ),
+    "status": "complete",
+    "diagnosis_date": "2026-08-26",
+}
