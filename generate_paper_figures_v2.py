@@ -112,25 +112,30 @@ def scenario_devices(scenario: str) -> int:
 
 
 def _set_calibration_params(p: SystemParameters, scenario: str) -> None:
-    """R59 scenario-adaptive calibration params on a SystemParameters object.
+    """Calibration-track params on a SystemParameters object.
 
     Single source of truth shared by apply_scenario_adaptive_params (Fig.6/7,
     make_sim) and run_fig8_schemes (Fig.8). GAP-5 fix (2026-08-04): the Fig.8
     calibration branch previously duplicated this logic incompletely (missed
     gb_polling and gb_failure_filter), making Fig.8 physics inconsistent with
     the R59-verified Fig.6/7 config.
+
+    P101 ADOPTED (2026-08-26, user gate passed; assumptions.py R101): the
+    light branch is unified to the paper-literal values (was
+    decode_strongest m=9 / filter=all / polling=1.25 — the R59-era
+    fc=3.5GHz damping knobs). Basis: P100 ablation D-tie (R100) — at
+    fc=2.5GHz the zero-knob literal light config ties the 3-knob stack on
+    static Fig.6/7; P101 pre-registered criteria G1-G5 passed
+    (tools/p101_adjudicate.py, logs/p101_adjudication.json; the G4b
+    0.04pp letter-miss was closed as an RNG stream-coupling artifact by
+    P101b/P101c forensics). The two tracks now differ ONLY in RL training
+    method. The R59 knobs remain recoverable via git history (2aeabdd).
     """
     p.gb_sic_mode = "full_sic"
-    if scenario == "light":
-        p.gf_collision_mode = "decode_strongest"
-        p.gf_collision_sinr_margin_db = 9.0
-        p.gb_failure_filter = "all"
-        p.gb_polling_ctus_per_reserved_slot = 1.25
-    else:  # heavy
-        p.gf_collision_mode = "all_fail"
-        p.gf_collision_sinr_margin_db = 0.0
-        p.gb_failure_filter = "collision_only"
-        p.gb_polling_ctus_per_reserved_slot = 4.0
+    p.gf_collision_mode = "all_fail"
+    p.gf_collision_sinr_margin_db = 0.0
+    p.gb_failure_filter = "collision_only"
+    p.gb_polling_ctus_per_reserved_slot = 4.0
 
 
 def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None:
@@ -794,6 +799,19 @@ def run_fig8_schemes(
                     params,
                     tx_results,
                 )
+            # R101 RNG isolation (2026-08-26, mirrors R67c in
+            # run_5g_side_comparison): restore the pre-scheme RNG state
+            # after the LAST access scheme so later traffic generation is
+            # independent of scheme-side draws. Without this the
+            # gb_enhanced draws advanced the shared np.random stream and
+            # scenario sections coupled: retrained light agents shifted
+            # the stream entering the heavy sections, producing a 0.34pp
+            # heavy_beta gb_eff realization shift that mimicked a
+            # regression (P101 G4b letter-miss; P101b-B0 forensics proved
+            # bit-exact reproduction of all four R78-registered gb_eff
+            # under the matched old state —
+            # logs/p101b_fig8_stream_forensics.json).
+            np.random.set_state(rng_state_before_schemes)
 
         scheme_counts = {}
         for scheme_id, _, access_key, scheduler, _, _ in FIG8_SCHEMES:

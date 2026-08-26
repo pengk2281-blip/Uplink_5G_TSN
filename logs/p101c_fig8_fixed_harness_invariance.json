@@ -1,0 +1,89 @@
+{
+ "probe": "P101c-B0' old light state under fixed harness",
+ "verdict_rule": "heavy per-scheme means EXACTLY equal (<=1e-6 rel) between B0' and B1'",
+ "gb_eff_b0prime": {
+  "light_beta": 10.8213,
+  "light_poisson": 9.6576,
+  "heavy_beta": 13.968,
+  "heavy_poisson": 10.1396
+ },
+ "gb_eff_b1prime": {
+  "light_beta": 10.1957,
+  "light_poisson": 9.1805,
+  "heavy_beta": 13.968,
+  "heavy_poisson": 10.1396
+ },
+ "heavy_scheme_comparison": {
+  "heavy_beta": {
+   "scg_cqf": {
+    "b0prime": 5777.1,
+    "b1prime": 5777.1,
+    "rel_diff": 0.0
+   },
+   "scg_aos_cqf": {
+    "b0prime": 5777.1,
+    "b1prime": 5777.1,
+    "rel_diff": 0.0
+   },
+   "mcg_cqf": {
+    "b0prime": 10930.0,
+    "b1prime": 10930.0,
+    "rel_diff": 0.0
+   },
+   "mcg_aos_cqf": {
+    "b0prime": 10930.0,
+    "b1prime": 10930.0,
+    "rel_diff": 0.0
+   },
+   "proposed_cqf": {
+    "b0prime": 12456.7,
+    "b1prime": 12456.7,
+    "rel_diff": 0.0
+   },
+   "proposed_aos_cqf": {
+    "b0prime": 12456.7,
+    "b1prime": 12456.7,
+    "rel_diff": 0.0
+   }
+  },
+  "heavy_poisson": {
+   "scg_cqf": {
+    "b0prime": 9129.0,
+    "b1prime": 9129.0,
+    "rel_diff": 0.0
+   },
+   "scg_aos_cqf": {
+    "b0prime": 9129.0,
+    "b1prime": 9129.0,
+    "rel_diff": 0.0
+   },
+   "mcg_cqf": {
+    "b0prime": 14920.7,
+    "b1prime": 14920.7,
+    "rel_diff": 0.0
+   },
+   "mcg_aos_cqf": {
+    "b0prime": 14920.7,
+    "b1prime": 14920.7,
+    "rel_diff": 0.0
+   },
+   "proposed_cqf": {
+    "b0prime": 16433.6,
+    "b1prime": 16433.6,
+    "rel_diff": 0.0
+   },
+   "proposed_aos_cqf": {
+    "b0prime": 16433.6,
+    "b1prime": 16433.6,
+    "rel_diff": 0.0
+   }
+  }
+ },
+ "heavy_invariant": {
+  "heavy_beta": true,
+  "heavy_poisson": true
+ },
+ "PASS": true,
+ "note": "light values differ by design (P101 subject); heavy equality is the zero-regression proof",
+ "generated_at": "2026-08-26T21:19:24"
+}

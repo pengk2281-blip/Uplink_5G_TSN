@@ -2093,3 +2093,89 @@ R100_P100_CALIBRATION_KNOB_ABLATION: Dict[str, Any] = {
     "status": "negative_result_status_quo_retained",
     "diagnosis_date": "2026-08-26",
 }
+
+R101_P101_FULL_KNOB_REMOVAL_ADOPTED: Dict[str, Any] = {
+    "design": (
+        "P101 full-knob-removal evaluation, the pre-registered round "
+        "R100's d_tie_open_observation called for. Hypothesis: at "
+        "fc=2.5GHz the three light-side calibration knobs (K1 "
+        "decode_strongest+9dB / K2 filter=all / K3 polling=1.25, all "
+        "R59-era fc=3.5GHz damping artifacts with no paper basis) can "
+        "be removed entirely — calibration light physics unified to "
+        "paper-literal (all_fail/0.0/collision_only/4.0, same as "
+        "heavy and as fidelity). Criteria G1-G5 PRE-REGISTERED and "
+        "committed (87e8008) BEFORE stage A. Stages: A retrain 2 light "
+        "calibration agents under literal physics (batch-enhanced RL "
+        "unchanged); B fig 6,7,8 pipeline rerun (static Fig.6/7 + "
+        "agent Fig.8, 1000sf x 10 runs, seed 42); C fig 11/12 in-run "
+        "training rerun. Evidence: logs/p101_light_retrain.log, "
+        "p101_fig678_rerun.log, p101_fig1112_rerun.log, "
+        "p101_adjudication.json."
+    ),
+    "adjudication": (
+        "G1 Fig.6/7 light PASS (BeL 13.09 in [11.2,16.2] — EXACTLY the "
+        "fidelity registered value, static tracks now coincide; PoL "
+        "6.87 in [6.2,11.2]). G2 Fig.8 light PASS (gb_eff 10.58 / 8.76 "
+        "vs paper 10.33 / 6.34). G3 Fig.11/12 light PPO rising PASS "
+        "(beta 5890.9->6091.8, poisson 6656.0->6905.6, both "
+        ">=0.95*max). G4a Fig.6/7 heavy PASS EXACT (110.56 / 46.46, "
+        "bit-identical to R78 registration). G4b Fig.8 heavy: "
+        "heavy_poisson 10.32 in band; heavy_beta 13.87 vs 13.53+/-0.3 "
+        "-> LETTER-FAIL by 0.04pp. G4c heavy PPO rising PASS "
+        "(18646.3->19040.0, 25046.4->25203.2). G5 fig9/10 zero impact "
+        "PASS (no _set_calibration_params call site, code-verified)."
+    ),
+    "g4b_resolution": (
+        "The G4b heavy_beta letter-miss is a MEASUREMENT ARTIFACT, not "
+        "a regression. Root cause: run_fig8_schemes lacked the R67c "
+        "post-scheme RNG restore that run_5g_side_comparison has — the "
+        "gb_enhanced draws advanced the shared np.random stream, so "
+        "scenario sections coupled; stage B ran fig 6,7 before fig 8 "
+        "(the R78 registration ran figures=8 alone) AND the retrained "
+        "light agents changed the light sections' draw counts, "
+        "shifting the stream entering the heavy sections. dMCG=-0.24%, "
+        "dProp=+0.06% amplified to +0.34pp in the gb_eff ratio. "
+        "P101b-B0 forensics (tools/p101b_fig8_stream_forensics.py): "
+        "replicating the r76b_fig8_rerun process exactly (monkeypatched "
+        "old branchy params + backup_pre_p101 light models + figures=8 "
+        "order, seed 42) reproduced ALL FOUR R78-registered gb_eff "
+        "BIT-EXACTLY (10.8779/9.2343/13.5292/10.0881, delta=0.0pp; "
+        "logs/p101b_fig8_stream_forensics.json) — pipeline determinism "
+        "and heavy code+model invariance proven. Corroborated by G4a "
+        "exact match in the same process (Fig.6/7 has R67c isolation)."
+    ),
+    "rng_isolation_fix": (
+        "ADOPTED with R101 (user gate 2026-08-26): run_fig8_schemes now "
+        "restores rng_state_before_schemes after the last access scheme "
+        "(mirrors R67c), making every Fig.8 scenario section's traffic "
+        "stream independent of scheme-side draws. Positive proof "
+        "(tools/p101c_fig8_fixed_harness_invariance.py): under the "
+        "fixed harness, heavy per-scheme means are EXACTLY equal "
+        "between old-light-state (B0') and new-light-state (B1') runs "
+        "(gb_eff 13.968/10.1396 identical; light differs by design "
+        "10.82/9.66 vs 10.20/9.18; logs/"
+        "p101c_fig8_fixed_harness_invariance.json). Zero-regression "
+        "proven by construction, closing G4b."
+    ),
+    "new_canonical_fig8": (
+        "Fixed-harness calibration Fig.8 (figures=8 process, seed 42, "
+        "1000sf x 10 runs, logs/p101_fig8_fixed_rerun.log, written to "
+        "results/paper_figures_results.pkl): gb_eff light_beta 10.20 "
+        "(paper 10.33), light_poisson 9.18 (paper 6.34), heavy_beta "
+        "13.97, heavy_poisson 10.14. G2 bands still hold under the "
+        "fixed harness. These supersede the R78-registered Fig.8 "
+        "calibration values (unfixed harness)."
+    ),
+    "strategic_effect": (
+        "Calibration light unfaithful surface collapses to ZERO. The "
+        "two tracks now differ ONLY in RL training method "
+        "(calibration: batch-enhanced CMA-PPO; fidelity: literal "
+        "six-key Algorithm 4) — the R68c prescription 'unified literal "
+        "physics + a CMA-PPO that can actually learn' fully realized. "
+        "Static Fig.6/7 light values are now identical across tracks "
+        "(BeL 13.09); remaining cross-track differences are the RL "
+        "method effect, isolating it for the first time."
+    ),
+    "status": "adopted_user_gate_2026_08_26",
+    "diagnosis_date": "2026-08-26",
+}

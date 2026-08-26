@@ -239,8 +239,10 @@ class PaperAssumptionTests(unittest.TestCase):
         default_sim = make_sim(10000, 5, "beta", "light", 1000)
         self.assertEqual(default_sim.params.path_loss_exponent, 4.0)
         # make_sim applies the calibration track after constructing the public
-        # profile; light calibration intentionally uses polling=1.25.
-        self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 1.25)
+        # profile. R101 (2026-08-26): the light-side R59 knobs were removed
+        # (P100 ablation D-tie + P101 G1-G5) — light now uses the paper-literal
+        # polling=4.0, same as heavy and fidelity.
+        self.assertEqual(default_sim.params.gb_polling_ctus_per_reserved_slot, 4.0)
 
         public_metadata = fig67_profile_metadata("paper_public")
         self.assertEqual(public_metadata["path_loss_exponent"], 4.0)
@@ -627,7 +629,8 @@ class PaperAssumptionTests(unittest.TestCase):
         existing = make_sim(10000, 5, "beta", "light", 1000, "paper_public")
         self.assertEqual(shared.params.path_loss_exponent, existing.params.path_loss_exponent)
         self.assertEqual(shared.params.gb_polling_ctus_per_reserved_slot, 4.0)
-        self.assertEqual(existing.params.gb_polling_ctus_per_reserved_slot, 1.25)
+        # R101: calibration light knobs removed -> both paths are literal 4.0.
+        self.assertEqual(existing.params.gb_polling_ctus_per_reserved_slot, 4.0)
         self.assertEqual(shared.params.flow_type_probabilities, existing.params.flow_type_probabilities)
 
     def test_reproduction_results_metadata_marks_non_public_profiles(self):
