@@ -5,7 +5,7 @@
   下写入、或已被后续证据推翻/超越的"记忆"。它们仍保留在仓库中作为证据链，但**其结论
   已失效**，不得作为决策依据。
 - 权威文件（正面记忆）：`reproduction/assumptions.py`（登记册）、`docs/dual_track_statement.md`
-  （双轨声明）、`docs/handoff_20260821.md`（+R71-R73 增补）。
+  （双轨声明）、`docs/handoff_20260821.md`（+R71-R78 增补）。
 
 ## 一、已推翻的诊断结论（证据链保留，结论失效）
 
@@ -24,7 +24,7 @@
 
 ## 二、权威源层级（判断配置时只看这些）
 
-1. `reproduction/assumptions.py` —— 假设登记册（`R66→R73` 条目；**任何配置改动前必读必登记**）
+1. `reproduction/assumptions.py` —— 假设登记册（`R66→R100` 条目；**任何配置改动前必读必登记**）
 2. `docs/dual_track_statement.md` —— §2 两轨配置表（当前值）、§5 残留清单（含"登记不追赶"项）、§7 数据溯源
 3. `docs/handoff_20260821.md` + 顶部增补 —— 会话交接快照
 4. `cmappo_v3.py` / `simulation_v4.py` / `generate_paper_figures_v2.py` 中的 docstring（与登记册同步维护）
@@ -58,3 +58,4 @@
 | 13 | "light 侧绝对量级缺口 35-40%"（R75/P96，2026-08-22 登记为开放残留 §5-10） | `tools/p97d_operating_point_10run_confirm.py` + R76 重跑核验 | **已解决**——载频假设 2.5GHz (NR n41) 采纳后 light 绝对峰 13.1/14.7（原 9.6/10.6），heavy 12.9/27.2 双端闭合；§5-10 已改记 resolved |
 | 14 | "d^-4 + 总噪声(-132dBm) 是最佳匹配"（Round 45 扫描，system_model_v3.py 注释，2026-07-29） | R75/P96 绝对量级维度（该扫描只对齐比率） | 结论在其口径内仍成立，但**只覆盖比率维度**；绝对量级由 R76 的载频标定补全（该注释保留为历史，R76 注释已置于其上方） |
 | 15 | "heavy 绝对值吻合（复现 heavy 物理被绝对级验证）"（R75 初版表述） | `p97_sinr_decomposition.py`（heavy 失败 68.5% 噪声性） | 修正为"fc=3.5GHz 时右错了理由（噪声极限非干扰极限）"；R76 后该疑虑消除（新工作点下 heavy 损失转向干扰主导模式） |
+| 16 | "decode_strongest+9dB 对 PoL 近惰性、可考虑删除；`all` 过滤器承载 PoL 补偿（有 P99 背书）"（2026-08-26 消融前预测） | `tools/p100_calibration_knob_ablation.py`（4 臂阶梯，官方窗口口径，配对设计；`logs/p100_calibration_knob_ablation.json`） | **两条机制归因均被推翻**——K1 移除使 PoL +2.96pp（Poisson light 碰撞密度真实）；K2 `all` 在字面物理下是放大器非补偿器，PoL 对齐来自 K1+K3 阻尼。三旋钮为耦合系统：部分移除（B/C 臂）比两个端点都差，无安全渐进收窄路径。R100 登记，现状保留 |

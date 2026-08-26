@@ -2013,3 +2013,83 @@ R78_R76B_RETRAIN_P99_ADJUDICATION: Dict[str, Any] = {
     "status": "complete",
     "diagnosis_date": "2026-08-26",
 }
+
+R100_P100_CALIBRATION_KNOB_ABLATION: Dict[str, Any] = {
+    "design": (
+        "Ablation ladder testing whether the three light-side "
+        "scenario-adaptive calibration knobs (no paper basis, R59 era) "
+        "can be narrowed after R76 (fc=2.5GHz). 4 arms x 2 light "
+        "scenarios x 1000sf x 10 runs, static track, seed 42 before "
+        "make_sim (p97d discipline), criteria PRE-REGISTERED in "
+        "tools/p100_calibration_knob_ablation.py. Arms: A=cal3 (status "
+        "quo: decode_strongest+9dB, filter=all, polling=1.25), B=-K1 "
+        "(all_fail), C=-K1-K3 (polling 4.0), D=zero-knob (= fidelity "
+        "light config). Paired design: flow_counts is knob-independent, "
+        "all arms share identical windows and draws. Evidence: logs/"
+        "p100_calibration_knob_ablation.json."
+    ),
+    "verdict": (
+        "ALL four removability criteria FAILED (X0 protocol "
+        "consistency PASS; C1 K1-removable FAIL via PoL +2.96pp; C2 "
+        "K3-removable FAIL via BeL +7.53pp; C3 all-filter-carries-PoL "
+        "FAIL; C4 armC-viable FAIL). Per pre-registered decision "
+        "semantics: STATUS QUO RETAINED, no production change."
+    ),
+    "knob_roles_corrected": (
+        "Corrects the pre-ablation mechanism hypotheses (previous "
+        "session): K1 decode_strongest+9dB is NOT PoL-inert (removal "
+        "moves PoL 9.81->12.77, err +1.13->+4.09 — repro Poisson "
+        "light collision density is real, consistent with R72 "
+        "paper-internal-tension finding); K1 lifts the MCG baseline "
+        "(denominator) in collisions and damps BOTH metrics. K3 "
+        "polling=1.25 is the BeL-specific damper (removal BeL "
+        "14.96->22.49 while PoL only +0.87pp — beta peak-window GB "
+        "demand is throttled, poisson light arrivals are spread). K2 "
+        "gb_failure_filter='all' is NOT a PoL compensator but an "
+        "AMPLIFIER under literal physics (C->D: BeL -9.4pp, PoL "
+        "-6.5pp); the calibration stack's PoL alignment comes from "
+        "K1+K3 damping, not from the filter."
+    ),
+    "partial_removal_trap": (
+        "The three knobs form a COUPLED compensation system: partial "
+        "removals are worse than both endpoints (|err| sums: A 2.69, "
+        "B 5.34, C 13.74, D 2.11). There is NO safe incremental "
+        "narrowing path — only all-or-nothing. This is why the "
+        "pre-registered one-at-a-time hypotheses all failed."
+    ),
+    "d_tie_open_observation": (
+        "OPEN OBSERVATION (registered, NOT a candidate — D was the "
+        "reference endpoint, not a pre-registered arm): at fc=2.5GHz "
+        "the zero-knob literal light config TIES the 3-knob stack on "
+        "static Fig.6/7 (BeL err -0.62 vs -1.56; PoL err -1.49 vs "
+        "+1.13; both within +/-1.6pp of paper 13.71/8.68). The knobs "
+        "were born in the fc=3.5GHz era to damp massive light "
+        "overshoot (BeL 20.17); R76's carrier-frequency correction "
+        "absorbed most of what they were compensating. Any future "
+        "'collapse calibration light to literal' decision requires a "
+        "NEW pre-registered round covering Fig.8 (agents trained "
+        "under knob physics) and fig9/10 — out of P100 scope."
+    ),
+    "window_semantics_protocol_finding": (
+        "Discovered via tools/_p100b_window_diagnostic.py: beta light "
+        "arrivals PLATEAU at 20.0/subframe across a wide range (raw "
+        "argmax=342, 25-tap smoothed argmax=354, official center=400 "
+        "all inside the plateau); per-subframe GB/MCG ratio noise "
+        "spans -3%..+36%, so window placement inside the plateau "
+        "moves the metric by several pp (same config: 19.16% at "
+        "frames 349-359 vs 13.09% at 395-405). The OFFICIAL semantics "
+        "(simulation_v4.py L1306-1318, matching every registered "
+        "pipeline value) is: beta center = int(0.4*num_subframes) "
+        "(theoretical Beta(3,4) mode), poisson center = argmax(mean "
+        "flow_counts), window +/-5. P100 v2 re-extracted on the "
+        "official caliber: arm A reproduces the pipeline value 12.15 "
+        "and arm D reproduces 13.09 EXACTLY (bit-identical draws, "
+        "confirmed by D-cell per-run values matching r76_fidelity_"
+        "rerun.log). This also explains the historical p97d-probe vs "
+        "pipeline BeL gap (11.95 vs 12.15) as window-placement "
+        "difference, not physics difference; p97d's C3 adoption band "
+        "[8,20] holds under both calibers (unaffected)."
+    ),
+    "status": "negative_result_status_quo_retained",
+    "diagnosis_date": "2026-08-26",
+}
