@@ -2857,7 +2857,11 @@ R109_AUDIT_ROUND_2: Dict[str, Any] = {
         "are bound to it; reordering requires full retrain of both "
         "tracks); M4 comment corrected to state the true paper order; "
         "future retrains should adopt cc,sc,ic,suc,fail. This is now "
-        "a REGISTERED literal-fidelity deviation of the RL layer."
+        "a REGISTERED literal-fidelity deviation of the RL layer. "
+        "[SUPERSEDED 2026-08-27 by R110_OBS_ORDER_PAPER_LITERAL: code "
+        "order changed to the paper literal and checkpoints migrated "
+        "by exact weight-column permutation — deterministic eval path "
+        "verified bitwise identical, so published results unaffected.]"
     ),
     "issue_6_case1_dead_path": (
         "CONFIRMED but ALREADY REGISTERED (not a new finding). "
@@ -2879,6 +2883,64 @@ R109_AUDIT_ROUND_2: Dict[str, Any] = {
         "pkl, or model changes in this round."
     ),
     "status": "fixed_and_adjudicated_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+
+# ── R110 (2026-08-27): 观测向量顺序改为论文字面顺序 + checkpoint 等价迁移 ──
+R110_OBS_ORDER_PAPER_LITERAL: Dict[str, Any] = {
+    "design": (
+        "R109 issue 5 follow-up: apply the paper-literal observation order "
+        "s_tau = {N_cc, N_sc, N_ic, N_suc, N_fail} in code AND migrate the "
+        "8 trained CMA-PPO checkpoints (2 tracks x 4 scenarios) by "
+        "first-layer weight column permutation — an exact mathematical "
+        "equivalence, no retraining required."
+    ),
+    "code_change": (
+        "simulation_v4.py _compute_observations: both branches now emit "
+        "(cc, sc, ic, suc, fail) per the original PDF p.9 (was cc, ic, sc, "
+        "suc, fail — N_ic/N_sc swapped since the erroneous M4 fix). "
+        "stacked-observation layout unchanged (4 frames x 5)."
+    ),
+    "checkpoint_migration": (
+        "tools/r110_migrate_obs_order.py: for each actor/critic, "
+        "W_new = W_old @ P^T where P swaps indices 1<->2 inside every "
+        "5-dim input block (y = Wx + b is invariant under paired "
+        "permutation of input entries and weight columns). Biases and all "
+        "deeper layers untouched. Payload gains obs_order="
+        "'paper_cc_sc_ic_suc_fail'; originals backed up in models/"
+        "backup_pre_r110_obs_order/ (models/ is git-ignored, the backup "
+        "is the rollback path). Metadata jsons annotated."
+    ),
+    "verification": (
+        "1) Per-network equivalence (8/8 checkpoints, all 4 actors + "
+        "critics): max logit diff 4.8e-07..7.6e-06, max value diff 0.."
+        "1.5e-05 — float32 ulp level, caused solely by matmul accumulation "
+        "order; deterministic argmax actions and seeded stochastic samples "
+        "matched 100% (0 mismatches). "
+        "2) End-to-end probe (tools/r110_e2e_probe.py, light_beta, 300 "
+        "subframes, seed 42, legacy-order+original vs paper-order+"
+        "migrated): DETERMINISTIC mode — per-subframe rewards and success "
+        "counts BITWISE IDENTICAL (0/300 mismatches); STOCHASTIC mode — "
+        "total reward identical but 197/300 subframes differ, from rare "
+        "multinomial boundary flips at ulp-level logit differences "
+        "cascading through the observation history."
+    ),
+    "impact_on_experiment_results": (
+        "ZERO on published figures: Fig.6/7/8 evaluation and "
+        "verify_results load trained models and call select_actions with "
+        "deterministic=True (simulation_v4.py run-time eval path), where "
+        "the migration is provably bitwise identical — no figure, pkl or "
+        "metric regeneration needed. Training-mode trajectories (future "
+        "retrains) are statistically equivalent but not bitwise identical "
+        "(rare stochastic action flips at ~1e-6 logit differences); "
+        "existing Fig.11/12 curves were produced under the legacy order "
+        "and remain valid — the order is capacity-equivalent for "
+        "from-scratch training, so DDQN/PPO comparison conclusions are "
+        "unaffected. RL layer now literal-faithful: the last known "
+        "unregistered literal deviation of the observation vector is "
+        "closed (adaptive_lr remains a registered deviation, R109 audit)."
+    ),
+    "status": "fixed_and_verified_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
 

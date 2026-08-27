@@ -1057,14 +1057,11 @@ class CMAEnvironment:
         M4 fix (2026-07-16) + R109 裁决 (2026-08-27, 原始 PDF 核对):
         原始 PDF (archive/paper_versions/...pdf, p.9) 明确:
         s_τ = {N_cc, N_sc, N_ic, N_suc, N_fail}  (cc, sc, ic, suc, fail)
-        本代码输出 [collision, idle, singleton, success, fail]
-        = (cc, ic, sc, suc, fail) — **N_ic 与 N_sc 相对论文互换**.
-        M4 fix 注释当时声称 "论文顺序为 {N_cc, N_ic, N_sc, ...}" 是错的
-        (paper.md 双列 PDF 提取错位所致), 实际按错误顺序 "修复" 过一次.
-        保持现状不改代码的原因: 已训练模型 (两轨 PPO/DDQN, models/) 绑定
-        当前输入排列, 改序需全量重训; 输入特征排列对网络学习能力等价
-        (置换不变), 不影响仿真物理与评估口径. 已登记 assumptions.py
-        R109; 若未来重训, 建议改为论文顺序 cc, sc, ic, suc, fail.
+        R109 审计发现本代码曾输出 (cc, ic, sc, suc, fail) — N_ic 与 N_sc
+        相对论文互换, 根因是 M4 fix 误信 paper.md 双列提取的错位顺序.
+        R110 fix (2026-08-27): 代码顺序已改为论文顺序 (见下方 R110 注释);
+        8 个已训练 checkpoint 经首层权重列置换迁移至新顺序 (数学严格等价,
+        tools/r110_migrate_obs_order.py), 无需重训.
 
         Round 7 fix (2026-07-17): 论文 L1356-1373 用绝对计数 ("the number of
         collision CTUs", "the number of flows that have been successfully
@@ -1077,20 +1074,27 @@ class CMAEnvironment:
         for cg_id in range(self.params.num_cgs):
             if cg_stats and cg_id in cg_stats:
                 # Round 7 fix: 绝对计数 (论文 L1356-1373)
+                # R110 fix (2026-08-27): 观测顺序改为原始 PDF p.9 的论文字面顺序
+                # s_τ = {N_cc, N_sc, N_ic, N_suc, N_fail} = (cc, sc, ic, suc, fail).
+                # 此前为 (cc, ic, sc, suc, fail), N_ic/N_sc 相对论文互换 —
+                # R109 审计发现, M4 fix 当年误信 paper.md 双列提取的错位顺序.
+                # 已训练模型经首层权重列置换迁移 (tools/r110_migrate_obs_order.py,
+                # 数学严格等价), 见 assumptions.py R110.
                 cg = cg_stats[cg_id]
                 observation = np.array([
                     float(cg.get('collision_ctus', 0)),
-                    float(cg.get('idle_ctus', 0)),
                     float(cg.get('singleton_ctus', 0)),
+                    float(cg.get('idle_ctus', 0)),
                     float(cg.get('success_flows', 0)),
                     float(cg.get('failed_flows', 0))
                 ], dtype=np.float32)
             else:
                 # 默认：均匀分配全局统计, 绝对计数 (Round 7 fix)
+                # R110: 同上, 论文顺序 (cc, sc, ic, suc, fail).
                 observation = np.array([
                     float(stats_5g.get('collision_ctus', 0)),
-                    float(stats_5g.get('idle_ctus', 0)),
                     float(stats_5g.get('singleton_ctus', 0)),
+                    float(stats_5g.get('idle_ctus', 0)),
                     float(success_count),
                     float(total_flows - success_count)
                 ], dtype=np.float32)
