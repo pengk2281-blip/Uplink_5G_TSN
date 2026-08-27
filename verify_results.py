@@ -128,6 +128,11 @@ def compute_fig67_metrics(package: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
                 "metric_type": metric_type,
                 "value": metrics.get(metric_type, 0.0),
                 "target": target_info.get("target", 0.0),
+                # R111 (2026-08-27): 定性锚 (BeH "more than about one time")
+                # 与无溯源读图参考透传给报告层.
+                "qualitative": bool(target_info.get("qualitative", False)),
+                "paper_wording": target_info.get("paper_wording", ""),
+                "digitized_reference": target_info.get("digitized_reference"),
                 "overall": metrics.get("overall", 0.0),
                 "peak": metrics.get("peak", 0.0),
                 "peak_caliber": (
@@ -371,6 +376,37 @@ def format_report(
         value = m["value"]
         target = m["target"]
         dev = deviation_pp(value, target)
+
+        # R111 (2026-08-27): 定性锚判分. 论文正文对 BeH 只有定性表述
+        # ("more than about one and six times at the flow peak", paper.md
+        # L2095-2099) — 判据为 value > 100% 即满足 "more than about one
+        # time", 数值偏差不进入 PASS/WARN 容差带. 之前把定性锚当精确
+        # 数值锚评出 WARN +10.56pp 属口径误报 (与 R108 修复的 BeL 误报
+        # 同类). 读图参考 (111.65/57.06, 无数字化管线溯源) 仅作次级
+        # 参考展示, 不参与判分.
+        if m.get("qualitative"):
+            status = "PASS" if value > target else (
+                "WARN" if value > 0.9 * target else "FAIL")
+            if status != "PASS":
+                all_pass = False
+            sign = "+" if dev >= 0 else ""
+            lines.append(
+                f"    {key:<22} {m['metric_type']:<10} {value:>7.2f}% {target:>7.2f}% {sign}{dev:>7.2f}  [{status}]"
+            )
+            lines.append(
+                f"      qualitative anchor: '{m.get('paper_wording', '')}' "
+                f"-> {value:.2f}% {'>' if value > target else '<='} {target:.0f}% "
+                f"criterion [{'met' if value > target else 'NOT met'}]"
+            )
+            dig = m.get("digitized_reference")
+            if dig is not None:
+                ddev = value - dig
+                lines.append(
+                    f"      digitized figure reference (unprovenanced, R111): "
+                    f"{dig:.2f}% -> delta {ddev:+.2f}pp (secondary, not scored)"
+                )
+            continue
+
         status = status_icon(abs(dev), tol_pass, tol_warn)
 
         if status != "PASS":
@@ -380,6 +416,13 @@ def format_report(
         lines.append(
             f"    {key:<22} {m['metric_type']:<10} {value:>7.2f}% {target:>7.2f}% {sign}{dev:>7.2f}  [{status}]"
         )
+        dig = m.get("digitized_reference")
+        if dig is not None:
+            ddev = value - dig
+            lines.append(
+                f"      digitized figure reference (unprovenanced, R111): "
+                f"{dig:.2f}% -> delta {ddev:+.2f}pp (secondary, not scored)"
+            )
 
     lines.append("")
 
@@ -499,7 +542,10 @@ def format_report(
     if not all_pass:
         failed = [
             k for k, m in fig67_metrics.items()
-            if abs(deviation_pp(m["value"], m["target"])) > tol_pass
+            # R111: 定性锚按判据 (>100%) 判 PASS, 不进数值容差带
+            if (m.get("qualitative") and m["value"] <= m["target"])
+            or (not m.get("qualitative")
+                and abs(deviation_pp(m["value"], m["target"])) > tol_pass)
         ]
         if config_track == "fidelity":
             issues.append(

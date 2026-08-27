@@ -6,9 +6,23 @@ from typing import Any, Dict, Set, Tuple
 
 
 PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
-    ("poisson", "heavy"): {"metric": "overall", "target": 40.13},
+    # R111 (2026-08-27) 参照口径裁决:
+    # 权威锚 = 论文正文自述数字 (paper.md L2095-2099, L2113-2122):
+    #   - BeH: "more than about one and six times at the flow peak" —
+    #     定性, 判据 value > 100% 即满足 "more than about one time".
+    #   - PoH: "up to 40.13%" — 论文自己的精确数字, 保持数值锚.
+    # 111.65 / 57.06 为 R105 分析期的一次性手工读图值 (仅出现于
+    # tools/r105_full_compare.py:35, 无数字化管线产出), 且 57.06 与
+    # 论文正文 40.13 矛盾 — 一律降级为无溯源次级参考 (digitized_
+    # reference), 不作为判分锚. 详见 R111_BEH_POH_ANCHOR_ADJUDICATION.
+    ("poisson", "heavy"): {"metric": "overall", "target": 40.13,
+                           "digitized_reference": 57.06,
+                           "digitized_provenance": "unverified one-off figure reading (R105)"},
     ("beta", "heavy"): {"metric": "peak", "target": 100.0, "qualitative": True,
-                        "paper_wording": "more than about one and six times"},
+                        "paper_wording": "more than about one and six times",
+                        "qualitative_criterion": "value > 100 satisfies 'more than about one time'",
+                        "digitized_reference": 111.65,
+                        "digitized_provenance": "unverified one-off figure reading (R105)"},
     ("poisson", "light"): {"metric": "overall", "target": 8.68},
     ("beta", "light"): {"metric": "peak", "target": 13.71},
 }
@@ -2941,6 +2955,69 @@ R110_OBS_ORDER_PAPER_LITERAL: Dict[str, Any] = {
         "closed (adaptive_lr remains a registered deviation, R109 audit)."
     ),
     "status": "fixed_and_verified_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+
+# ── R111 (2026-08-27): BeH/PoH 参照口径裁决 — 定性锚按定性判据, 读图值降级 ──
+R111_BEH_POH_ANCHOR_ADJUDICATION: Dict[str, Any] = {
+    "design": (
+        "External audit item 2 flagged BeH 110.56% WARN +10.56pp and "
+        "PoH 47.29% vs 40.13% +7.16pp as 'true overshoot'. Investigation "
+        "found TWO coexisting anchor sets; this register adjudicates which "
+        "is authoritative and fixes the scoring caliber."
+    ),
+    "anchor_provenance": (
+        "AUTHORITATIVE (paper's own prose): BeH — 'more than about one "
+        "and six times at the flow peak' (paper.md L2095-2099), "
+        "qualitative, criterion value > 100%; PoH — 'up to 40.13% and "
+        "88.06%' (paper.md L2116-2122), the paper's own precise number. "
+        "UNPROVENANCED: BeH 111.65 / PoH 57.06 appear ONLY in "
+        "tools/r105_full_compare.py:35 ('Table digitized') and one "
+        "assumptions.py mention — a one-off hand figure reading from the "
+        "R105 analysis with NO digitization pipeline output anywhere in "
+        "the repo (grep over tools/ and logs/ confirms). Worse, 57.06 "
+        "CONTRADICTS the paper's own stated 40.13 — a paper-internal "
+        "prose-vs-figure inconsistency that cannot be resolved without "
+        "the authors' data; the prose number is adopted per "
+        "reproduction convention (stated claims outrank figure readings "
+        "of unverified provenance)."
+    ),
+    "fix": (
+        "1) PAPER_TARGETS ('beta','heavy') now carries qualitative=True "
+        "with an explicit qualitative_criterion (value > 100%) plus the "
+        "digitized_reference 111.65 demoted to secondary; "
+        "('poisson','heavy') keeps the prose target 40.13 with 57.06 as "
+        "demoted secondary reference. 2) verify_results.py scores "
+        "qualitative anchors by their criterion (PASS iff value > 100%) "
+        "instead of numeric tolerance bands, and prints both anchors' "
+        "deltas transparently. 3) r105_full_compare.py PAPER_REF "
+        "annotated with provenance. Numeric tolerance bands continue to "
+        "apply to the three prose-precise targets (BeL 13.71, PoL 8.68, "
+        "PoH 40.13)."
+    ),
+    "result_after_fix": (
+        "BeH 110.56%: PASSES the qualitative criterion (> 100 satisfies "
+        "'more than about one time'); the previous WARN +10.56pp was a "
+        "caliber artifact of treating the qualitative prose as a precise "
+        "100.0 anchor — same class as the R108 BeL paper_peak misreport. "
+        "Incidentally 110.56 sits -1.09pp from the unprovenanced figure "
+        "reading 111.65. PoH 47.29% vs 40.13% remains a GENUINE +7.16pp "
+        "WARN under the paper's own prose number (and would be -9.77pp "
+        "short under the 57.06 reading — out of band under EITHER "
+        "anchor, so the PoH gap is real and unaffected by the caliber "
+        "adjudication)."
+    ),
+    "impact_on_experiment_results": (
+        "ZERO — reporting-tool caliber change only; no figure, pkl or "
+        "model touched. Effect: verify_results Fig.6/7 now shows 3 PASS "
+        "(BeL, BeH-qualitative, PoL) + 1 genuine WARN (PoH +7.16pp). "
+        "PoH joins the registered structural-gap list (with SCG light "
+        "ratio and Fig.8 MCG absolute) as a true residual overshoot, "
+        "not chased: candidate levers (GB K-repetition, Case 1 deferral, "
+        "SCG repetition parity) are each registered with reasons they "
+        "stay unimplemented."
+    ),
+    "status": "fixed_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
 

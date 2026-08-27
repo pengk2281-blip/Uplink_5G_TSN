@@ -31,6 +31,11 @@ OUT = ROOT / "logs" / "r105_full_compare.json"
 
 PAPER_REF = {
     # fig6/7 G1/G4a bands + registered point values (Table digitized)
+    # R111 (2026-08-27) 溯源注: BeH 111.65 / PoH 57.06 为本脚本作者
+    # R105 期间的一次性手工读图值, 无数字化管线产出; 其中 57.06 与
+    # 论文正文自述 "up to 40.13%" (paper.md L2120) 矛盾. 两者均已降级
+    # 为无溯源次级参考 (assumptions.py PAPER_TARGETS digitized_reference),
+    # 不作为判分锚. 判分锚 = 论文正文: BeH 定性 >100%, PoH 40.13.
     "BeL_peak": 13.71, "PoL_overall": 8.68,
     "BeH_peak": 111.65, "PoH_overall": 57.06,
 }
