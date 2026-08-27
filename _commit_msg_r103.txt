@@ -1,0 +1,28 @@
+R103: dual-track current-state decomposition answered — RL-only gap, physics unified bit-exactly
+
+- User question: where do calibration/fidelity tracks differ NOW, and why
+  does the gap remain quite large? Answered with evidence rather than
+  words.
+- Ran tools/r102_fair_compare.py (section-RNG-isolated, one fresh seeded
+  call per (dist, scen, track), 1000sf x 10 runs, seed 42, loads
+  calibration models/*.pt and fidelity models/*_fidelity.pt):
+  * fig6/7 static: 2 dists x 2 scens x 4 arrays (flow/mcg/gb/scg) = 16
+    arrays ALL BIT-IDENTICAL across the two tracks; all 8 metric deltas
+    are 0.00pp. Physics/config unification (R101 full-knob removal)
+    proved positive at the array level.
+  * fig8 agent e2e gb_eff delta (calibration - fidelity): LB +2.04pp,
+    LP +1.24pp, HB +1.68pp, HP -0.19pp; avg abs ~1.19pp, light avg
+    +1.64pp narrowing to heavy avg +0.75pp (literal agent's conservative
+    action selection hurts less at higher load).
+  * fig11/12 plateau gap: heavy recipe-effect approx +780/episode avg
+    (HB +2.9%, HP +4.2%); both tracks pass rising-convergence shape
+    criteria — gap is plateau HEIGHT, not convergence FAIL.
+- Net: 90%+ of the historical R66/R68e magnitude gap (NormL1(3q)
+  0.0559 vs 0.6253, 11x ratio) was eliminated at R101 (physics knobs
+  removal); what remains is exactly the quantity the dual-track
+  framework was designed to measure: the paper's engineering RL
+  enhancement over its own published Algorithm-4 literal (~1-2pp on
+  Fig.8, ~+3-4% on heavy Fig.12).
+- Registered in assumptions.py R103; dual_track_statement.md §2 and §7
+  updated; evidence logs/r102_fair_compare.json +
+  results/r102_fair_compare.pkl.

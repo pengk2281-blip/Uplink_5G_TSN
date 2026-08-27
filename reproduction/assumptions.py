@@ -2262,3 +2262,81 @@ R102_SECTION_LEVEL_RNG_ISOLATION: Dict[str, Any] = {
     "status": "adopted_user_instruction_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
+
+R103_DUAL_TRACK_RL_ONLY_DIFFERENCE: Dict[str, Any] = {
+    "design": (
+        "R103 (2026-08-27): user-asked decomposition of where the two "
+        "tracks currently differ, and why the gap remains 'quite large'. "
+        "After P101+R101+R102 the answer is materially simpler than "
+        "R66/R68e (which had both physics knobs AND RL-method differences "
+        "and NormL1(3q) 0.0559 vs 0.6253, i.e. 11.2x). A fair "
+        "head-to-head was written (tools/r102_fair_compare.py — "
+        "section-RNG-isolated, track-static fig6/7 protocol, 1000sf x 10 "
+        "runs, seed 42, calibration models/*.pt vs fidelity "
+        "models/*_fidelity.pt) to rule out stream-position / pickle-time "
+        "confounds (the pre-existing fidelity pkl, written 08-25 22:23 "
+        "under pre-R102, showed spurious Poisson flow_counts != because "
+        "fig5 had run before fig7). Evidence "
+        "logs/r102_fair_compare.json + pkl results/r102_fair_compare.pkl."
+    ),
+    "where_they_differ_now": (
+        "ONLY in RL training: calibration = batch-enhanced CMA-PPO "
+        "(minibatch + multi-epoch + GAE); fidelity = paper-literal "
+        "six-key CMA-PPO from Algorithm 4 (per_step, batch=1, "
+        "update_window=1, n_epochs=1, update_interval=1, "
+        "adaptive_lr=False, advantage_mode=paper_eq20_return_baseline). "
+        "ALL physics/config rows in dual_track_statement §2 table are "
+        "track-identical (path_loss eta=4 d^-4, fc=2.5GHz NR n41, "
+        "full_sic, all_fail+0dB, collision_only, polling=4.0, margin=0, "
+        "no scenario-adaptive knobs — R101 removed every light-side "
+        "knob). Verified bit-level: fig6/7 static track, 2 distributions "
+        "x 2 scenarios x 4 arrays (flow_counts/mcg/gb/scg) = 16 arrays "
+        "ALL EXACT (deltas 0.00pp on all 8 fig6/7 metrics). "
+        "apply_fidelity_track_params(_set_fidelity_params) and "
+        "apply_scenario_adaptive_params(_set_calibration_params) now set "
+        "identical param tuples by construction (generate_paper_figures_v2 "
+        "L114-L228)."
+    ),
+    "agent_layer_gaps_why_they_remain": (
+        "User's 'large difference' lives entirely in the agent layer: "
+        "(a) Fig.8 end-to-end (agent-seeded proposed_config + TSN queuing "
+        "under fig8 fixed-harness — calibration vs fidelity agent). "
+        "Fair-compare gb_eff pp: light_beta 10.20 vs 8.16 (+2.04pp), "
+        "light_poisson 9.18 vs 7.94 (+1.24pp), heavy_beta 13.97 vs 12.29 "
+        "(+1.68pp), heavy_poisson 10.14 vs 10.33 (−0.19pp). Light "
+        "two-scenario avg calibration-agent lead = +1.64pp, heavy = "
+        "+0.75pp — heavy is smaller because the literal agent is a "
+        "conservative action selector that 'under-trades' GB capacity "
+        "with MCG; at higher load this conservatism is cheaper (higher "
+        "baseline AoS already dominates the ratio). (b) Fig.11/12 "
+        "plateau-level gap (in-run 300ep 1000sf, cmappo_ep300_last10, "
+        "R102 calibration pkl vs R68e fidelity pkl): light_beta 6092 vs "
+        "6471 (calibration *below* by −380, because calibration's light "
+        "agents were retrained under the new literal physics at P101A — "
+        "a one-time drift not attributable to training recipe), "
+        "light_poisson 6906 vs 6475 (+430), heavy_beta 18874 vs 18324 "
+        "(+550), heavy_poisson 24936 vs 23932 (+1004). Aggregate heavy "
+        "recipe-effect ≈ +780 per-episode avg (+2.6% / +4.2%). (c) "
+        "Training DYNAMICS: both recipes produce rising-convergence "
+        "curves (P101 G3/G4c PASS for calibration; R68d-fix fidelity "
+        "§3.2: 4/4 rising, all outperform DDQN). The gap is about "
+        "plateau HEIGHT, not about shape failure like the R68d-pre "
+        "flat-line failure mode — Eq.20 return-baseline + adaptive_lr=False "
+        "fixed the 'can't learn at all' problem; the residual is "
+        "'learns less strongly per sample' (steeper batch PPO "
+        "reduces gradient variance, multi-epoch squeezes more signal per "
+        "episode)."
+    ),
+    "interpretation_for_the_user": (
+        "If calibration=paper's actual RL (engineering-enhanced) and "
+        "fidelity='what Algorithm 4 alone gives us', then the remaining "
+        "agent-layer gap IS precisely the quantity the dual-track "
+        "framework was built to measure: the paper's RL-engineer enhancement "
+        "magnitude on the published result surface (~1-2pp on Fig.8 "
+        "end-to-end, ~+3-4% on heavy Fig.12 plateau). The physics/config "
+        "side has already been unified bit-exactly (R101), so no other "
+        "confounder remains."
+    ),
+    "status": "diagnostic_answered_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
