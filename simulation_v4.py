@@ -325,7 +325,20 @@ class TSNNetwork:
     """
     TSN网络模型 (CQF多跳转发)
     论文Section III.D: TSN网络是有向图 G = {V, E}
-    CQF: 每个子帧, 流在交换机间前进一步, 到达目的地后输出
+    CQF: 每次 advance() 调用, 流在交换机间前进一步 (一跳), 到达目的地后输出.
+
+    粒度说明 (R109 2026-08-27 澄清): 论文 CQF 是每 125μs slot 一跳
+    ("a flow generated in the first slot can be forwarded to the switch
+    in the second slot"), 即每 1ms 子帧推进 T_frame=8 跳. 调用方粒度:
+    - run_end_to_end_comparison queue_sim 路径: 经 _advance_tsn_cycles
+      每子帧循环调用 T_frame 次 advance() → per-slot, 与论文一致.
+    - CMAEnvironment.step: 每子帧仅调用一次 advance() (per-subframe,
+      8 倍慢于论文粒度), 但对 reward 不生效 — reward 走
+      _paper_e2e_successful_flows(require_actual_delivery=False) 的
+      无状态理论 TSN 延迟 (见 _reward_from_results 与 reset 的 BUG#7
+      注释), 此处 advance 仅维护队列状态, 仅供诊断.
+    - 生产 Fig.8/9/10 均不走本类: Fig.8 用 paper_theoretical 理论延迟,
+      Fig.9/10 用 fig910._simulate_tsn_scheduler (per-slot).
     """
 
     def __init__(self, params: SystemParameters):
@@ -1041,9 +1054,17 @@ class CMAEnvironment:
         - N_suc_i: 该CG的成功流数
         - N_fail_i: 该CG的失败流数
 
-        M4 fix (2026-07-16): 论文 L1355-1375 顺序为
-        {N_cc, N_ic, N_sc, N_suc, N_fail}, 之前 N_ic 与 N_sc 互换.
-        修复为论文顺序: collision, idle, singleton, success, fail.
+        M4 fix (2026-07-16) + R109 裁决 (2026-08-27, 原始 PDF 核对):
+        原始 PDF (archive/paper_versions/...pdf, p.9) 明确:
+        s_τ = {N_cc, N_sc, N_ic, N_suc, N_fail}  (cc, sc, ic, suc, fail)
+        本代码输出 [collision, idle, singleton, success, fail]
+        = (cc, ic, sc, suc, fail) — **N_ic 与 N_sc 相对论文互换**.
+        M4 fix 注释当时声称 "论文顺序为 {N_cc, N_ic, N_sc, ...}" 是错的
+        (paper.md 双列 PDF 提取错位所致), 实际按错误顺序 "修复" 过一次.
+        保持现状不改代码的原因: 已训练模型 (两轨 PPO/DDQN, models/) 绑定
+        当前输入排列, 改序需全量重训; 输入特征排列对网络学习能力等价
+        (置换不变), 不影响仿真物理与评估口径. 已登记 assumptions.py
+        R109; 若未来重训, 建议改为论文顺序 cc, sc, ic, suc, fail.
 
         Round 7 fix (2026-07-17): 论文 L1356-1373 用绝对计数 ("the number of
         collision CTUs", "the number of flows that have been successfully

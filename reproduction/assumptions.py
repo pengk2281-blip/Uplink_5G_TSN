@@ -2784,3 +2784,101 @@ R108_AUDIT_HYGIENE_ROUND: Dict[str, Any] = {
     "diagnosis_date": "2026-08-27",
 }
 
+# ── R109 (2026-08-27): 第二轮审计 6 项漏网问题核实 (R109 audit round 2) ──
+R109_AUDIT_ROUND_2: Dict[str, Any] = {
+    "design": (
+        "External audit round 2 flagged 6 issues missed by R108. All "
+        "verified against code and, for the state-vector question, "
+        "against the ORIGINAL PDF (archive/paper_versions/). Verdicts: "
+        "4 confirmed (doc-only), 1 confirmed-with-PDF-adjudication "
+        "(behavioral, kept as-is with justification), 1 factually "
+        "incorrect (queue_sim granularity)."
+    ),
+    "issue_1_fidelity_docstring_stale_filter": (
+        "CONFIRMED (doc-only). apply_fidelity_track_params docstring "
+        "still said gb_failure_filter='all' (Algorithm 1 literal) while "
+        "code sets collision_only since R68e (2026-08-17). Misleading: "
+        "readers would believe the fidelity track uses the 'all' "
+        "reading. FIXED: docstring now states collision_only with R68e "
+        "citation and change history. No behavior change."
+    ),
+    "issue_2_gb_retransmission_docstring_contradiction": (
+        "CONFIRMED (doc-only). _process_gb_retransmission_shared "
+        "docstring claimed 'Round 51 fix: implements GB K-repetition' "
+        "while the code body comments (L862, L1640) say 'single "
+        "polling, T_retrans=1 (K-repetition reverted)'. Actual "
+        "timeline: Round 28 cross-CTU K-rep -> Round 29 (2026-07-19) "
+        "revert -> Round 51 (2026-07-29) same-CTU K-rep retry -> "
+        "self-reverted. Production behavior: single polling, "
+        "T_retrans=1; paper L816-817 literal K-repetition semantics "
+        "NOT implemented (registered decision, Eq.5 degrades to "
+        "(T_wait+T_RTT+1)*t_slot). FIXED: docstring rewritten to "
+        "describe actual behavior with the true timeline."
+    ),
+    "issue_3_gf_noma_access_docstring_wrong_numbers": (
+        "CONFIRMED (doc-only). Docstring said CG0/CG1/CG2/CG3 = "
+        "25/19/12/6 'CTUs/slot'; get_cg_configurations actually "
+        "outputs 26/19/13/6 (round + drift-to-CG0 correction), and "
+        "the counts are per-CG totals, not per-slot. FIXED with "
+        "correct values and units."
+    ),
+    "issue_4_queue_sim_tsn_granularity": (
+        "FACTUALLY INCORRECT as stated. The audit claimed "
+        "run_end_to_end_comparison + TSNNetwork.advance forward one "
+        "hop per 1ms subframe (8x slower than the paper's 125us-slot "
+        "CQF). Actual code: the queue_sim path goes through "
+        "_advance_tsn_cycles which loops range(T_frame=8) calling "
+        "advance() per cycle -> 8 hops per subframe = per-slot, "
+        "matching the paper. TSNNetwork class docstring ('each "
+        "subframe advance one hop') was misleading about per-CALL "
+        "semantics and was clarified. CMAEnvironment.step DOES call "
+        "advance() once per subframe (8x slow), but that call is "
+        "inert for reward: production reward uses the stateless "
+        "theoretical TSN delay (_paper_e2e_successful_flows, "
+        "require_actual_delivery=False); the advance() there only "
+        "maintains queue state for diagnostics (see BUG#7 comment). "
+        "Production Fig.8/9/10 never route through TSNNetwork. "
+        "IMPACT ON RESULTS: none."
+    ),
+    "issue_5_state_vector_order": (
+        "CONFIRMED via ORIGINAL PDF adjudication. PDF p.9: "
+        "s_tau = {N_cc, N_sc, N_ic, N_suc, N_fail}. Code "
+        "_compute_observations outputs [collision, idle, singleton, "
+        "success, fail] = (cc, IC, SC, suc, fail) — N_ic and N_sc are "
+        "SWAPPED relative to the paper. Root cause: the M4 fix "
+        "(2026-07-16) trusted paper.md's two-column-extraction-"
+        "scrambled order and 'fixed' to a wrong order, claiming it "
+        "matched the paper. IMPACT ON RESULTS: none for simulation "
+        "physics or evaluation — the observation vector is a feature "
+        "permutation fed to the RL networks; permutation is capacity-"
+        "equivalent for training-from-scratch, and all existing "
+        "trained models (both tracks, PPO+DDQN) are self-consistent "
+        "with the current order. DECISION: keep current order (models/"
+        "are bound to it; reordering requires full retrain of both "
+        "tracks); M4 comment corrected to state the true paper order; "
+        "future retrains should adopt cc,sc,ic,suc,fail. This is now "
+        "a REGISTERED literal-fidelity deviation of the RL layer."
+    ),
+    "issue_6_case1_dead_path": (
+        "CONFIRMED but ALREADY REGISTERED (not a new finding). "
+        "_create_flow uses randint(0, mcg_ctu_slots) so flows only "
+        "generate in slots 0-3; Eq.(4) Tframe-tg branch and "
+        "deferred_gf_buffer never trigger; all flows T_wait=1. "
+        "Registered 2026-07-10: enabling Case 1 (slots 0-7) regressed "
+        "NormL1 0.7136->1.8361 (all 4 scenarios worse), docs/"
+        "mechanism_gap_diagnosis_2026-07-10.md + assumptions entries "
+        "at the Case 1 notes. Known consequence: Fig.6/7 latency "
+        "distribution more concentrated than paper. No new action; "
+        "cited here for completeness of the audit trail."
+    ),
+    "net_impact_on_experiment_results": (
+        "ZERO for issues 1-4 (documentation only / incorrect claim). "
+        "ZERO behavioral for issue 5 (feature permutation, models "
+        "self-consistent; registered deviation). Issue 6 already "
+        "registered and active by documented decision. No figure, "
+        "pkl, or model changes in this round."
+    ),
+    "status": "fixed_and_adjudicated_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+

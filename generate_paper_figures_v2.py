@@ -232,7 +232,13 @@ def apply_fidelity_track_params(sim: FullSimulationV4) -> None:
         论文自身结果面否定字面瀑布 (assumptions.py
         R68C_GF_COLLISION_MECHANISM_ARGUMENT).
       - gb_sic_mode="full_sic": 论文 Algorithm 2 字面 (完整 SIC).
-      - gb_failure_filter="all": Algorithm 1 "not successfully transmitted" 字面.
+      - gb_failure_filter="collision_only": R68e (2026-08-17) 裁决读法
+        (论文 L2151-2154 "GB retransmits the flows with collision" vs
+        Algorithm 1 "not successfully transmitted" 两可; A/B 证据
+        PoL err 72.3%->13.1%, 见上方 _set_fidelity_params 内注释).
+        注意: 本函数曾长期标注 "all" 字面读法, 2026-08-17 起随 R68e
+        改为 collision_only (R109 2026-08-27 修正此 docstring 使其与
+        代码一致).
       - gb_polling_ctus_per_reserved_slot=4.0: Round 40 语义修正后的统一值,
         不做场景分叉 (校准轨 light 用 1.25 属 T 类旋钮).
       - 噪声保持 -132 dBm (Table III 字面值); Eq.6 per-flow RTT 已在

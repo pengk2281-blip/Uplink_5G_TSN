@@ -635,45 +635,35 @@ class GBEnhancedMCGGFNOMA:
                                             current_subframe: int,
                                             total_reserved_slots: int,
                                             cg_config: Dict = None) -> Tuple[List[TransmissionResult], List[int], List[Tuple[Device, Flow]]]:
-        """GB重传处理 (论文Algorithm 1) — GB K-repetition (Round 51).
+        """GB重传处理 (论文Algorithm 1) — 单次 polling, T_retrans = 1 (实际行为).
 
-        Round 51 fix (2026-07-29): 实现 GB K-repetition (论文 L816-817 忠实).
-        论文 L816-817: "T_retrans is the GB transmission repetition number that
-        satisfies flow decoding of the flow of m-th device."
-        T_retrans 是实际重复次数 (outcome), 不是配置上界. 之前硬编码 T_retrans=1
-        违反论文语义.
+        ⚠️ R109 (2026-08-27) docstring 修正: 本函数历史上标注 "Round 51 fix:
+        实现 GB K-repetition", 与实际行为矛盾. 真实时间线:
+          - Round 28: 跨 CTU 重传 (每个 retransmission 占新 polling slot)
+            → GB 容量下降, Fig.8 Heavy 过冲 (+47% vs paper +24%).
+          - Round 29 (2026-07-19): 回退 Round 28, 单次 polling.
+          - Round 51 (2026-07-29): 曾再试同 CTU 内 HARQ-style K-repetition,
+            最终自身回退 (见 L862 注释 "K-repetition reverted").
+          - **当前生产行为: 单次 polling, T_retrans = 1** (L1640 注释同).
+        论文 L816-817 "T_retrans is the GB transmission repetition number
+        that satisfies flow decoding" 的字面 K-repetition 语义因此未被
+        完整实现; 单次 polling 下 T_retrans 恒为 1, Eq.(5) 延迟退化为
+        (T_wait + T_RTT + 1) * t_slot. 该决策已登记 (assumptions.py
+        Round 29/51 条目), 本 docstring 仅如实描述行为.
 
-        K-repetition 机制 (HARQ-style, 论文 L622-624 + L816-817):
-        - 每个 GB flow 分配一个 polling CTU (容量不变)
-        - 在该 CTU 内, flow 可重复传输最多 N^GB_i 次 (新信道实现)
-        - 每次 retransmission 重抽 channel gain (L868 h_{m,n}(k) 独立衰落)
-        - T_retrans = 成功解码时的实际重复次数 (1, 2, ..., N^GB_i)
-        - 延迟公式 Eq.(5): D^5G = (T_wait + T_RTT + T_retrans) * t_slot
-
-        与 Round 28 K-repetition 的区别:
-        - Round 28: 跨 CTU 重传 (每个 retransmission 占用新 polling slot)
-          → 减少 GB 容量, 导致 Fig.8 Heavy 过冲 (+47% vs paper +24%)
-        - Round 51: 同 CTU 内重传 (HARQ-style, 不占额外 polling slot)
-          → GB 容量不变, 仅提高 per-flow 成功率
-
-        论文依据:
-        - L624: "N_GB_i(τ) is the configured GB repetition slot number"
-          (N_GB_i 是上界, T_retrans 是实际值)
-        - L816-817: "T_retrans is the GB transmission repetition number that
-          satisfies flow decoding" (actual, not config)
-        - Eq.(5): D^5G = (T_wait + T_RTT + T_retrans) * t_slot
-        - Algorithm 1 Line 7: polling 分配 CTU (一次分配, CTU 内可多次传输)
-        - L639-641: GB 通过 polling 避免 collision (N^cc=0)
+        当前机制 (单次 polling):
+        - 每个 GB flow 分配一个 polling CTU (容量 = reserved slots × F)
+        - 单次传输 + SIC 解码 (gb_sic_mode 控制, 默认 full_sic)
+        - 失败的 flow 进入 failed_pairs (等待后续子帧重试或超时)
+        - 延迟: _gb_result_latency_slots(params, flow, T_retrans=1)
 
         门控一致性:
-        - _gb_eligibility_delay_slots 用 N_GB_i (上界) 检查门控
-        - 实际 T_retrans ≤ N_GB_i, 所以实际延迟 ≤ 门控假设 (保守)
-        - 通过门控的 flow 可以承受最多 N_GB_i 次重传
+        - _gb_eligibility_delay_slots 用 N_GB_i (配置上界) 检查门控
+        - 实际 T_retrans = 1 ≤ N_GB_i, 门控假设保守 (slack 登记于 L157 注释)
 
         SIC 解码 (Round 42 fix 保留, 论文 Algorithm 2):
         - 按 received_power 降序排列同 RB 的 GB flow
         - 逐个解码, 成功后减去功率 (降低后续 flow 干扰)
-        - K-repetition: SIC 失败的 flow 重抽信道, 重新 SIC 解码
         """
         results = []
         success_ids = []
@@ -956,11 +946,14 @@ class GBEnhancedMCGGFNOMA:
         GF-NOMA随机接入
 
         论文约束(16a): Σ N_CTU_i(τ) = N_CTU = 64
-        所有CG共享64个CTU, 按MCG时隙数比例分配:
-        - CG0 (4 MCG slots): 4/10 * 64 = 25 CTUs/slot
-        - CG1 (3 MCG slots): 3/10 * 64 = 19 CTUs/slot
-        - CG2 (2 MCG slots): 2/10 * 64 = 12 CTUs/slot
-        - CG3 (1 MCG slot):  1/10 * 64 =  6 CTUs/slot
+        所有CG共享64个CTU, 按MCG时隙数比例分配 (round + 漂移修正到 CG0,
+        实际值见 system_model_v3.get_cg_configurations):
+        - CG0 (4 MCG slots): round(4/10 * 64) = 26 CTUs (含漂移修正 +1)
+        - CG1 (3 MCG slots): round(3/10 * 64) = 19 CTUs
+        - CG2 (2 MCG slots): round(2/10 * 64) = 13 CTUs
+        - CG3 (1 MCG slot):  round(1/10 * 64) =  6 CTUs
+        (R109 2026-08-27 修正: 原注释写 25/19/12/6 为未取整的 floor 值,
+        与 get_cg_configurations 实际输出 26/19/13/6 不符.)
 
         Round 7 fix (2026-07-17): 回到论文忠实语义 — K-repetition 后续重复
         完全保持原 CTU 分配 (slot, RB, MA signature 全部固定), 只重新抽取
