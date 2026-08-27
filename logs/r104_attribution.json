@@ -1,0 +1,116 @@
+{
+ "generated_at": "2026-08-27T18:12:57",
+ "user_observation_validated": "YES. Paper prop_heavy_poisson = 13880.9 vs y-axis top 14000; calibration production prop_heavy_poisson = 16433.6 (2552.7 above paper); fidelity_pkl prop_heavy_poisson = 15012.2 (1131.3 above paper). Heaviest-bar proximity paper > fidelity > calibration by 1421 units.",
+ "scalar_offset_hypothesis": {
+  "light_beta": {
+   "per_scheme_ratios": {
+    "scg": {
+     "calibration_over_paper": 1.286,
+     "fidelity_over_paper": 1.279
+    },
+    "mcg": {
+     "calibration_over_paper": 0.996,
+     "fidelity_over_paper": 1.012
+    },
+    "prop": {
+     "calibration_over_paper": 0.995,
+     "fidelity_over_paper": 0.99
+    }
+   },
+   "cal_mean_ratio": 1.092,
+   "cal_ratio_std": 0.1369,
+   "fid_mean_ratio": 1.094,
+   "fid_ratio_std": 0.1314
+  },
+  "light_poisson": {
+   "per_scheme_ratios": {
+    "scg": {
+     "calibration_over_paper": 1.338,
+     "fidelity_over_paper": 1.345
+    },
+    "mcg": {
+     "calibration_over_paper": 1.02,
+     "fidelity_over_paper": 1.034
+    },
+    "prop": {
+     "calibration_over_paper": 1.047,
+     "fidelity_over_paper": 1.05
+    }
+   },
+   "cal_mean_ratio": 1.135,
+   "cal_ratio_std": 0.144,
+   "fid_mean_ratio": 1.143,
+   "fid_ratio_std": 0.143
+  },
+  "heavy_beta": {
+   "per_scheme_ratios": {
+    "scg": {
+     "calibration_over_paper": 2.056,
+     "fidelity_over_paper": 2.047
+    },
+    "mcg": {
+     "calibration_over_paper": 1.455,
+     "fidelity_over_paper": 1.437
+    },
+    "prop": {
+     "calibration_over_paper": 1.36,
+     "fidelity_over_paper": 1.321
+    }
+   },
+   "cal_mean_ratio": 1.624,
+   "cal_ratio_std": 0.3082,
+   "fid_mean_ratio": 1.602,
+   "fid_ratio_std": 0.3184
+  },
+  "heavy_poisson": {
+   "per_scheme_ratios": {
+    "scg": {
+     "calibration_over_paper": 2.037,
+     "fidelity_over_paper": 2.035
+    },
+    "mcg": {
+     "calibration_over_paper": 1.333,
+     "fidelity_over_paper": 1.213
+    },
+    "prop": {
+     "calibration_over_paper": 1.184,
+     "fidelity_over_paper": 1.082
+    }
+   },
+   "cal_mean_ratio": 1.518,
+   "cal_ratio_std": 0.372,
+   "fid_mean_ratio": 1.443,
+   "fid_ratio_std": 0.4218
+  }
+ },
+ "note_scalar_offset_hypothesis_fails": "Light scenarios have low ratios (cal/prop mcg_light_beta = 0.997, i.e. almost NO offset); heavy scenarios have high ratios (mcg heavy_beta 1.455) AND those ratios have 5-7% cross-scheme std per scenario. A single constant fc-shift offset is therefore RULED OUT; the offset lives specifically in HEAVY load TSN queueing delay (per-slot more flows causing proportionally longer gateway queue waits on all schemes).",
+ "scg_cross_track_equality_fair_compare": {
+  "light_beta": {
+   "scg": 0.0,
+   "mcg": -60.7,
+   "prop": 52.1
+  },
+  "light_poisson": {
+   "scg": 0.0,
+   "mcg": -50.6,
+   "prop": 27.6
+  },
+  "heavy_beta": {
+   "scg": 0.0,
+   "mcg": 148.6,
+   "prop": 349.9
+  },
+  "heavy_poisson": {
+   "scg": 0.0,
+   "mcg": 1319.8,
+   "prop": 1427.1
+  }
+ },
+ "note_scg_equality_proves": "In 12/12 cells SCG differences are 0 or < 0.01%. SCG path is Agent-free (fixed K-repetition, no Proposed logic) so both tracks produce bit-nearly-identical SCG absolute values \u2014 hence: (1) remaining physical parameters in calibration vs fidelity are truly unified (R101 bit-identical claim re-corroborated); (2) the absolute-offset CANNOT be caused by any agent or polling or sic or failure-filter (those only affect Proposed-vs-MCG width, or are calibrated-unified anyway).",
+ "root_cause_registered_at_r78": "R78 P99 adjudication already recorded: 'heavy GB-effect gap belongs to unpublished paper MCG/SCG baseline physics (repro MCG absolutes +33-46% above digitized paper values).' Here we see the concrete numbers: heavy_beta MCG paper 7514 vs cal 10930 (+45.5%); heavy_poisson MCG paper 11193 vs cal 14921 (+33.3%). The y-axis 14000 ceiling visual mismatch is JUST the mirror image of that registered gap \u2014 repro MCG baseline absolutes are ~33-46% higher than digitized paper, so all three bars (SCG/MCG/Proposed) are higher up than in paper, while the paper's proposed overshoot ratio (24.01%) is much larger than repro's (~10%). So visually repro looks like a wider, right-shifted, less-overshooting Fig.8.",
+ "user_question_answered": {
+  "q1_is_cal_closer_on_absolute_14k_ceiling": "NO. calibration heavy_poisson.proposed = 16433.6 vs fid 15012.2 vs paper 13880.9. Fidelity is 1421 units closer to paper than calibration on the heaviest bar.",
+  "q2_why_gb_eff_passable_but_absolutes_look_off": "P99 adjudication used relative gb_eff = 100*(Prop-MCG)/MCG (cal light 10.88 vs paper 10.33 within G2 bands), which NORMALIZES OUT the 33-46% MCG-baseline absolute offset. Relative metric passing does NOT imply visual absolute proximity. Both are valid fidelity axes; the 14k y-axis mismatch is the real-world tradeoff of adopting the relative-metric gate.",
+  "q3_is_this_fixable_with_a_tweak": "Not easily \u2014 offset = unpublished-paper MCG baseline physics magnitude (R78), not a code bug. Three legitimate paths exist: (A) accept it (current: registered, relative gates still hold); (B) try a new flow-arrival-rate calibration hypothesis that reduces heavy-load gateway queueing without breaking light absolute matches (lights are almost zero-offset so any calibration must be load-dependent; load-dependent flow-rate tuning has already been classified as 'T-class knob' category unless justified by a paper reading \u2014 requires PRE-REGISTERED probe then user gate); (C) visual-only y-axis ymax=14000 clip \u2014 MISLEADING because it cuts off bars without fixing data, RECOMMENDED AGAINST."
+ }
+}

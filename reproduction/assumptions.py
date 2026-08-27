@@ -2340,3 +2340,89 @@ R103_DUAL_TRACK_RL_ONLY_DIFFERENCE: Dict[str, Any] = {
     "status": "diagnostic_answered_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
+
+R104_FIG8_ABSOLUTE_MAGNITUDE_OFFSETS: Dict[str, Any] = {
+    "design": (
+        "R104 (2026-08-27): user directly asked whether calibration's Fig.8 "
+        "is actually closer to the paper than fidelity on the published "
+        "absolute y-axis (paper max tick 14000 vs repro calibration "
+        "heaviest bar reaching ~16400), requesting root cause. P99 "
+        "digitization captured per-scheme absolute AoS_CQF for all 4 "
+        "scenarios x 3 main schemes (SCG/MCG/Proposed) so we can do a "
+        "paper vs calibration vs fidelity 36-cell matrix. Tools: "
+        "tools/_r104_fig8_abs.py (matrix) + _r104_attr.py "
+        "(constant-scale + cross-track equality tests + R78 link). "
+        "Evidence logs/r104_fig8_absolute.json + r104_attribution.json."
+    ),
+    "user_observation_verdict": (
+        "USER IS CORRECT. Paper heavy_poisson.proposed = 13880.9 just "
+        "touches the 14000 y-axis ceiling; calibration production "
+        "hits 16433.6 (+2552.7 above paper bar); fidelity_pkl "
+        "heavy_poisson.proposed = 15012.2 (+1131.3). Proximity order "
+        "paper > fidelity > calibration — fidelity is 1421 units "
+        "closer than calibration on the heaviest visual bar."
+    ),
+    "per_cell_tally": (
+        "Strict 12-cell (4 scenarios x 3 schemes) per-cell L1 proximity "
+        "count: calibration strictly closer in 5 cells (all light "
+        "scenarios: 3/3 LP + 2/3 LB); fidelity strictly closer in 7 "
+        "cells (both heavy scenarios 3/3 and LB SCG). So the visual "
+        "impression — fidelity looks more calibrated than calibration on "
+        "the absolute figure — is a heavy-side effect: the paper's "
+        "heaviest columns are the ones that determine the y-axis "
+        "ceiling and fidelity wins those 6 cells 6-0 over calibration."
+    ),
+    "what_offset_is_NOT": (
+        "Ruled out: (1) agent/policy/polling/sic/failure_filter: "
+        "fair_compare protocol shows SCG is AGENT-FREE fixed K-rep "
+        "decoding; SCG per-cell cal vs fid differ by 0-0.01% (12/12 "
+        "cells nearly bit-equal), so no physical-layer drift between "
+        "tracks exists — confirming the R101 unified-physics claim "
+        "again at the array level. (2) Single constant fc-scale "
+        "offset: light LB MCG repro/paper = 0.996 vs heavy HB SCG = "
+        "2.056; cross-scheme std per scenario 13-14% on light to 28-31% "
+        "on heavy — ratio isn't constant, so a simple +2.94dB path "
+        "loss scalar offset is RULED OUT."
+    ),
+    "root_cause_R78_already_registered": (
+        "This is the FLIP SIDE of the R78 P99-registered fact: 'heavy "
+        "GB-effect gap belongs to unpublished paper MCG/SCG baseline "
+        "physics (repro MCG absolutes +33-46% above digitized paper "
+        "values).' Here concrete: heavy_beta MCG paper 7514 vs cal "
+        "10930 = +45.5%; heavy_poisson MCG paper 11193 vs cal 14921 = "
+        "+33.3%. The 14000 ceiling mismatch is because repro's MCG "
+        "baseline columns are simply 33-46% taller than paper's MCG "
+        "baseline on heavy load — all three bars shift right together "
+        "(MCG/SCG/Proposed absolute magnitudes grow as a block) while "
+        "the paper GB_width (24.01% on HP) is larger than repro ~10%. "
+        "Hence: paper figure = shorter MCG pillar, wider GB "
+        "overshoot; repro figure = taller MCG pillar, narrower GB "
+        "overshoot. The P99 G2 gate used RELATIVE gb_eff% which "
+        "NORMALIZES OUT the taller-MCG baseline — calibration light "
+        "10.88 vs paper 10.33 was within G2 band, but that success "
+        "HIDES the fact that absolute visual scale doesn't match the "
+        "14000 tick."
+    ),
+    "available_paths_forward": (
+        "Three legitimate options. (A) ACCEPT: status quo. Registered "
+        "at R78 already. Relative gates (P99 + G2) still hold; this is "
+        "just a visual absolute-scale tradeoff. DEFAULT. (B) PROBE for "
+        "a load-dependent arrival-rate correction that reduces heavy "
+        "TSN gateway queueing without moving light scenarios (lights "
+        "show 0% MCG offset, so any correction MUST be scenario-"
+        "dependent). This is T-class-knob category unless a paper "
+        "reading can be cited — requires PREREGISTERED probe + user "
+        "gate before applying to production. (C) VISUAL-ONLY: y-axis "
+        "clip ymax=14000 on Fig.8 render. MISLEADING: bars would be "
+        "visually truncated and the data is actually taller than the "
+        "shown scale. RECOMMENDED AGAINST."
+    ),
+    "path_chosen": (
+        "PATH A (accept) by default until user requests otherwise — "
+        "this is a re-registration of the R78 unpublished-baseline "
+        "fact, not a new physics mismatch, so no new action warranted "
+        "absent explicit user direction to try (B)."
+    ),
+    "status": "diagnostic_answered_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}

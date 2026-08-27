@@ -1,0 +1,199 @@
+{
+ "generated_at": "2026-08-27T18:11:27",
+ "user_observation_verified": "Paper heaviest bar (heavy_poisson.proposed) = 13880.9; y-axis max 14000 in paper figure is a ceiling marker, calibration production hits 16402.9 (~2522 over paper 14k ceiling); fidelity_pkl heavy_poisson.proposed = 15012.2 (1131 over 14k). User's perception that calibration does NOT appear closer to paper's published 14k ceiling on absolute y-axis is CORRECT.",
+ "per_scenario_scheme": {
+  "light_beta": {
+   "scg": {
+    "paper": 3239.0,
+    "calibration": 4165.4,
+    "fidelity_pkl": 4143.3,
+    "delta_cal": 926.4,
+    "delta_fid": 904.3,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 4165.4,
+    "fair_fidelity": 4165.4
+   },
+   "mcg": {
+    "paper": 5800.4,
+    "calibration": 5779.9,
+    "fidelity_pkl": 5870.0,
+    "delta_cal": -20.5,
+    "delta_fid": 69.6,
+    "closer": "calibration",
+    "fair_calibration": 5779.9,
+    "fair_fidelity": 5840.6
+   },
+   "prop": {
+    "paper": 6399.5,
+    "calibration": 6369.2,
+    "fidelity_pkl": 6336.4,
+    "delta_cal": -30.3,
+    "delta_fid": -63.1,
+    "closer": "calibration",
+    "fair_calibration": 6369.2,
+    "fair_fidelity": 6317.1
+   }
+  },
+  "light_poisson": {
+   "scg": {
+    "paper": 3555.0,
+    "calibration": 4756.7,
+    "fidelity_pkl": 4782.8,
+    "delta_cal": 1201.7,
+    "delta_fid": 1227.8,
+    "closer": "calibration",
+    "fair_calibration": 4756.7,
+    "fair_fidelity": 4756.7
+   },
+   "mcg": {
+    "paper": 6472.9,
+    "calibration": 6604.2,
+    "fidelity_pkl": 6690.4,
+    "delta_cal": 131.3,
+    "delta_fid": 217.5,
+    "closer": "calibration",
+    "fair_calibration": 6604.2,
+    "fair_fidelity": 6654.8
+   },
+   "prop": {
+    "paper": 6883.6,
+    "calibration": 7210.5,
+    "fidelity_pkl": 7230.6,
+    "delta_cal": 326.9,
+    "delta_fid": 347.0,
+    "closer": "calibration",
+    "fair_calibration": 7210.5,
+    "fair_fidelity": 7182.9
+   }
+  },
+  "heavy_beta": {
+   "scg": {
+    "paper": 2810.4,
+    "calibration": 5777.1,
+    "fidelity_pkl": 5753.7,
+    "delta_cal": 2966.7,
+    "delta_fid": 2943.3,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 5777.1,
+    "fair_fidelity": 5777.1
+   },
+   "mcg": {
+    "paper": 7514.0,
+    "calibration": 10930.0,
+    "fidelity_pkl": 10795.5,
+    "delta_cal": 3416.0,
+    "delta_fid": 3281.5,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 10930.0,
+    "fair_fidelity": 10781.4
+   },
+   "prop": {
+    "paper": 9157.7,
+    "calibration": 12456.7,
+    "fidelity_pkl": 12099.4,
+    "delta_cal": 3299.0,
+    "delta_fid": 2941.7,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 12456.7,
+    "fair_fidelity": 12106.8
+   }
+  },
+  "heavy_poisson": {
+   "scg": {
+    "paper": 4482.6,
+    "calibration": 9129.0,
+    "fidelity_pkl": 9123.3,
+    "delta_cal": 4646.4,
+    "delta_fid": 4640.7,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 9129.0,
+    "fair_fidelity": 9129.0
+   },
+   "mcg": {
+    "paper": 11193.1,
+    "calibration": 14920.7,
+    "fidelity_pkl": 13574.6,
+    "delta_cal": 3727.6,
+    "delta_fid": 2381.5,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 14920.7,
+    "fair_fidelity": 13600.9
+   },
+   "prop": {
+    "paper": 13880.9,
+    "calibration": 16433.6,
+    "fidelity_pkl": 15012.2,
+    "delta_cal": 2552.7,
+    "delta_fid": 1131.3,
+    "closer": "fidelity_pkl",
+    "fair_calibration": 16433.6,
+    "fair_fidelity": 15006.5
+   }
+  }
+ },
+ "closer_tally": {
+  "calibration_closer": 5,
+  "fidelity_closer": 7,
+  "tie": 0,
+  "scenarios": {
+   "light_beta": {
+    "cal": 2,
+    "fid": 1,
+    "tie": 0
+   },
+   "light_poisson": {
+    "cal": 3,
+    "fid": 0,
+    "tie": 0
+   },
+   "heavy_beta": {
+    "cal": 0,
+    "fid": 3,
+    "tie": 0
+   },
+   "heavy_poisson": {
+    "cal": 0,
+    "fid": 3,
+    "tie": 0
+   }
+  }
+ },
+ "where_offset_lives_decomposition": {
+  "light_beta": {
+   "mcg_excess_over_paper_cal": -20.5,
+   "mcg_excess_over_paper_fid": 69.6,
+   "gb_width_cal": 589.3,
+   "gb_width_fid": 466.4,
+   "gb_width_paper": 599.1,
+   "prop_excess_over_paper_cal": -30.3,
+   "prop_excess_over_paper_fid": -63.1
+  },
+  "light_poisson": {
+   "mcg_excess_over_paper_cal": 131.3,
+   "mcg_excess_over_paper_fid": 217.5,
+   "gb_width_cal": 606.3,
+   "gb_width_fid": 540.2,
+   "gb_width_paper": 410.7,
+   "prop_excess_over_paper_cal": 326.9,
+   "prop_excess_over_paper_fid": 347.0
+  },
+  "heavy_beta": {
+   "mcg_excess_over_paper_cal": 3416.0,
+   "mcg_excess_over_paper_fid": 3281.5,
+   "gb_width_cal": 1526.7,
+   "gb_width_fid": 1303.9,
+   "gb_width_paper": 1643.7,
+   "prop_excess_over_paper_cal": 3299.0,
+   "prop_excess_over_paper_fid": 2941.7
+  },
+  "heavy_poisson": {
+   "mcg_excess_over_paper_cal": 3727.6,
+   "mcg_excess_over_paper_fid": 2381.5,
+   "gb_width_cal": 1512.9,
+   "gb_width_fid": 1437.6,
+   "gb_width_paper": 2687.8,
+   "prop_excess_over_paper_cal": 2552.7,
+   "prop_excess_over_paper_fid": 1131.3
+  }
+ }
+}
