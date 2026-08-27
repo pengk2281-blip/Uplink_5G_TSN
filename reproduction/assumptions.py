@@ -2227,6 +2227,38 @@ R102_SECTION_LEVEL_RNG_ISOLATION: Dict[str, Any] = {
         "restore pkl from backup, register negative result. No criterion "
         "may be widened post hoc."
     ),
-    "status": "preregistered_2026_08_27",
+    "adjudication": (
+        "All pre-registered criteria PASSED (2026-08-27). C1 carry "
+        "zero-diff: fig5 / fig6_7.beta / fig8 / fig9_10 / fig11_12.light "
+        "all BIT-IDENTICAL to the pre-R102 backup after both reruns "
+        "(tools/_r102_verify.py, logs/r102_verification.json). C2 fig7 "
+        "gate: PoL 7.19 in [6.2, 11.2] (drift +0.32pp from 6.87); PoH "
+        "47.29 (drift +0.82pp from 46.46) — both within the pre-registered "
+        "halt thresholds; drift measured BEFORE the code change via the "
+        "fresh-seed probe (tools/_r102_fig7_drift.py) and the production "
+        "rerun reproduced the probe BIT-IDENTICALLY (V1). C3 fig12 gate: "
+        "heavy cmappo rising BOTH distributions — beta ep100 18324.1 -> "
+        "ep300 18873.6 (max 19169.0, plateau OK), poisson 24812.7 -> "
+        "24936.2 (max 25248.0, plateau OK); last10 drift vs P101 "
+        "registration beta -0.9% / poisson -1.1% (realization scale, "
+        "shape robust — same outcome class as the r76b->P101 fig12 "
+        "re-anchor). C4 composition invariance: a mixed --figures 6,7 "
+        "process reproduced fig6_7.beta == pre-R102 registered AND "
+        "fig6_7.poisson == post-R102 production, all arrays bit-identical "
+        "(tools/_r102_c4_verify.py, logs/r102_c4_verify.json)."
+    ),
+    "new_anchors": (
+        "R102 re-anchored registered values (supersede the chained-prefix "
+        "registrations): fig7 PoL overall 6.87 -> 7.19, PoH overall "
+        "46.46 -> 47.29; fig12 heavy cmappo last10 beta 19040.0 -> "
+        "18873.6, poisson 25203.2 -> 24936.2. All other sections "
+        "(fig5, fig6 beta BeL 13.09 / BeH 110.56, fig8 fixed-harness "
+        "10.20/9.18/13.97/10.14, fig9_10 R70 values, fig11 light curves) "
+        "unchanged bit-exactly. Reproduction constraint from R101 §7 "
+        "('fig9/10 registered values require a --figures 9-10 dedicated "
+        "process') is SUPERSEDED: under R102 ANY --figures composition "
+        "reproduces every section's registered values."
+    ),
+    "status": "adopted_user_instruction_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }

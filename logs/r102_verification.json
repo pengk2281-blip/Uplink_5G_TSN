@@ -1,0 +1,39 @@
+{
+ "probe": "R102 verification",
+ "stages": {
+  "V1_prod_eq_probe_poisson": {
+   "light": true,
+   "heavy": true
+  },
+  "C1_carry_zero_diff": {
+   "fig5": true,
+   "fig6_7.beta": true,
+   "fig8": true,
+   "fig9_10": true,
+   "fig11_12.light": true
+  },
+  "note_fig12_heavy_eq_backup_so_far": false,
+  "C3_fig12_heavy_rising": {
+   "beta": {
+    "ep100": 18324.1,
+    "ep300": 18873.6,
+    "max": 19169.0,
+    "rising": true,
+    "plateau": true
+   },
+   "poisson": {
+    "ep100": 24812.7,
+    "ep300": 24936.2,
+    "max": 25248.0,
+    "rising": true,
+    "plateau": true
+   }
+  }
+ },
+ "PASS_partial": {
+  "V1": true,
+  "C1": true,
+  "C3": true
+ },
+ "generated_at": "2026-08-27T15:18:03"
+}

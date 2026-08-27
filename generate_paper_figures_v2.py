@@ -1189,10 +1189,17 @@ def build_result_package(
             print(f"  [checkpoint] {msg}", flush=True)
 
     if 5 in selected_figures:
+        # R102 (2026-08-27): section-level RNG isolation — reseed at every
+        # figure-section entry so section values depend only on the section,
+        # never on which other sections ran earlier in this process (kills
+        # the P101-G4b / R101-fig910 stream-coupling artifact class).
+        seed_all(args.seed)
         package["fig5"] = run_fig5_data(args.num_subframes)
         _checkpoint("Fig.5 done")
 
     if 6 in selected_figures:
+        # R102 section-level RNG isolation (see fig5 block).
+        seed_all(args.seed)
         package["fig6_7"]["beta"] = {
             "light": run_5g_for_figure(
                 "beta",
@@ -1218,6 +1225,11 @@ def build_result_package(
         _checkpoint("Fig.6 done")
 
     if 7 in selected_figures:
+        # R102 section-level RNG isolation (see fig5 block). Note: this
+        # re-anchors the fig7-poisson registered values (they were chained
+        # after fig6-beta in the pre-R102 6,7,8 process); drift registered
+        # in assumptions.py R102.
+        seed_all(args.seed)
         package["fig6_7"]["poisson"] = {
             "light": run_5g_for_figure(
                 "poisson",
@@ -1243,6 +1255,8 @@ def build_result_package(
         _checkpoint("Fig.7 done")
 
     if 8 in selected_figures:
+        # R102 section-level RNG isolation (see fig5 block).
+        seed_all(args.seed)
         for scenario in ("light", "heavy"):
             for distribution in ("beta", "poisson"):
                 key = f"{scenario}_{distribution}"
@@ -1258,6 +1272,8 @@ def build_result_package(
         _checkpoint("Fig.8 done")
 
     if 9 in selected_figures or 10 in selected_figures:
+        # R102 section-level RNG isolation (see fig5 block).
+        seed_all(args.seed)
         params, _, _, _ = create_system()
         package["fig9_10"] = run_tsn_per_flow_type(
             params,
@@ -1274,6 +1290,10 @@ def build_result_package(
         for fig_num, scenario in ((11, "light"), (12, "heavy")):
             if fig_num not in selected_figures:
                 continue
+            # R102 section-level RNG isolation (see fig5 block). Per-figure
+            # seeding inside the loop: fig12's values no longer depend on
+            # whether fig11 ran in the same process.
+            seed_all(args.seed)
             package["fig11_12"][scenario] = run_training_curves(
                 scenario=scenario,
                 num_subframes=args.num_subframes,
