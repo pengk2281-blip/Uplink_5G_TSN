@@ -774,12 +774,15 @@ def run_fig8_schemes(
                         devices, flows_copy, sf, action_dicts
                     )
                     # Update observations from gb_enhanced stats (same as Fig.6/7 agent path)
-                    # BUG#4 fix (2026-07-17): 观测顺序必须与训练路径
-                    # (CMAEnvironment._compute_observations) 完全一致,
-                    # 即 [collision, idle, singleton, success, fail].
-                    # 之前此处为 [collision, singleton, idle, success, fail],
-                    # 第 2/3 位 (idle/singleton) 互换, 导致评估时 agent 看到
-                    # 错误的状态映射.
+                    # BUG#4 fix (2026-07-17) + R112 fix (2026-08-27): 观测顺序必须
+                    # 与训练路径 (CMAEnvironment._compute_observations) 完全一致,
+                    # 即论文序 [collision, singleton, idle, success, fail]
+                    # (原始 PDF p.9, R110 改定). R110 迁移模型权重、R112 修复了
+                    # simulation_v4.py 的 Fig.6/7 评估路径, 此处 (Fig.8 路径) 是
+                    # 第 3 处独立观测构造点, R112 后由外部审计发现漏改 — 迁移后
+                    # 模型被喂旧序观测 (与 R112 修复前的 Fig.6/7 同构错位).
+                    # 修复: 与训练路径同序. 已发布 pkl (19:44/20:30) 均为迁移前
+                    # 旧模型+旧序 (自洽) 生成, 不受影响 (见 R113 登记).
                     if access_key == "gb_enhanced":
                         cg_stats = stats.get('cg_stats', {})
                         # Round 33 fix (2026-07-20): 评估路径与训练路径
@@ -793,8 +796,8 @@ def run_fig8_schemes(
                                 cg = cg_stats[cg_id]
                                 obs = np.array([
                                     float(cg.get('collision_ctus', 0)),
-                                    float(cg.get('idle_ctus', 0)),
                                     float(cg.get('singleton_ctus', 0)),
+                                    float(cg.get('idle_ctus', 0)),
                                     float(cg.get('success_flows', 0)),
                                     float(cg.get('failed_flows', 0))
                                 ], dtype=np.float32)

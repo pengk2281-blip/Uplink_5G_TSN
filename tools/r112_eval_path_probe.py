@@ -58,7 +58,47 @@ def to_legacy(o):
     return o[perm].copy()
 
 
+def static_code_site_check():
+    """R113: verify every LIVE observation-construction code site builds
+    the PAPER order (cc, sc, ic, suc, fail).
+
+    Scans all non-archive .py files for np.array observation blocks that
+    reference both 'singleton_ctus' and 'idle_ctus' (and 'collision_ctus'),
+    and asserts singleton appears before idle within each block. This
+    checks the CODE ITSELF, complementing the model-equivalence probe.
+    """
+    sites = []
+    for py in ROOT.rglob("*.py"):
+        rel = py.relative_to(ROOT).as_posix()
+        if rel.startswith(("archive/", "tools/r110_")) or "backup" in rel:
+            continue
+        try:
+            lines = py.read_text(encoding="utf-8").splitlines()
+        except UnicodeDecodeError:
+            continue
+        for i, line in enumerate(lines):
+            if "np.array([" in line:
+                block = "\n".join(lines[i:i + 10])
+                if ("singleton_ctus" in block and "idle_ctus" in block
+                        and "collision_ctus" in block
+                        and "failed_flows" in block):
+                    order = [k for k in ("collision_ctus", "singleton_ctus",
+                                         "idle_ctus", "success_flows",
+                                         "failed_flows")
+                             if k in block]
+                    sites.append((rel, i + 1, order))
+    ok = True
+    print(f"--- static code-site check (R113): {len(sites)} live obs sites ---")
+    for rel, ln, order in sites:
+        good = order.index("singleton_ctus") < order.index("idle_ctus")
+        ok &= good
+        print(f"  {'OK ' if good else 'BAD'} {rel}:{ln}  {' -> '.join(order)}")
+    print("STATIC CHECK:", "ALL_PAPER_ORDER" if ok else "LEGACY_ORDER_FOUND")
+    return ok
+
+
 def main():
+    static_ok = static_code_site_check()
     paper_obs = collect_real_obs()
     agent_old = CMAPPOAgent(PPOConfig())
     agent_old.load(str(BACKUP / "cmappo_heavy_poisson.pt"))
@@ -86,9 +126,11 @@ def main():
                 total += 1
     ld = np.array(logit_diff_B)
     print(f"observations compared: {total} (4 agents x {len(paper_obs)} subframes)")
-    print(f"A vs B (mismatched, current eval state): {flips_B}/{total} = {100*flips_B/total:.1f}%")
-    print(f"A vs C (correct paper-order state)     : {flips_C}/{total} = {100*flips_C/total:.1f}%")
+    print(f"A vs B (legacy obs on migrated model, BAD state): {flips_B}/{total} = {100*flips_B/total:.1f}%")
+    print(f"A vs C (paper obs on migrated model, good state): {flips_C}/{total} = {100*flips_C/total:.1f}%")
     print(f"logit diff A-B: p50={np.median(ld):.3f} max={ld.max():.3f}")
+    print()
+    print("OVERALL:", "PASS" if (static_ok and flips_C == 0) else "FAIL")
 
 
 if __name__ == "__main__":

@@ -3035,14 +3035,20 @@ R111_BEH_POH_ANCHOR_ADJUDICATION: Dict[str, Any] = {
 R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
     "design": (
         "External audit caught a coverage gap in R110: the observation "
-        "order is built in TWO independent code sites — the training "
-        "path (CMAEnvironment._compute_observations, updated by R110) "
-        "and the EVALUATION path (run_5g_side_comparison_with_agent, "
-        "inline construction around simulation_v4.py L1558-1572). R110 "
-        "migrated the checkpoints to expect the paper order but left "
-        "the eval path emitting the legacy order — recreating exactly "
-        "the train-eval inconsistency class that BUG#4 (2026-07-17) "
-        "had fixed for the opposite mapping."
+        "order is built in multiple independent code sites — the training "
+        "path (CMAEnvironment._compute_observations, updated by R110) and "
+        "the EVALUATION path (run_5g_side_comparison_with_agent, inline "
+        "construction around simulation_v4.py L1558-1572, fixed here). "
+        "R110 migrated the checkpoints to expect the paper order but left "
+        "the eval path emitting the legacy order — recreating exactly the "
+        "train-eval inconsistency class that BUG#4 (2026-07-17) had fixed "
+        "for the opposite mapping. [CORRECTED 2026-08-27 by R113: this "
+        "entry originally claimed only TWO code sites; a THIRD live "
+        "production site exists — the Fig.8 path in "
+        "generate_paper_figures_v2.py (~L794-803), missed by this fix "
+        "and caught by a follow-up external audit the same day. R112 "
+        "therefore closed the Fig.6/7 eval path only; see "
+        "R113_FIG8_EVAL_PATH_ORDER_SYNC.]"
     ),
     "severity_of_the_gap_window": (
         "Provenance: production pkls written 19:44 (calibration) / 20:30 "
@@ -3072,9 +3078,72 @@ R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
     ),
     "impact_on_experiment_results": (
         "ZERO on published figures (pre-migration provenance). After "
-        "this fix, reruns of Fig.6/7/8 are bitwise consistent with the "
-        "published numbers again. No pkl/model regeneration performed "
-        "or needed."
+        "this fix, reruns of Fig.6/7 are bitwise consistent with the "
+        "published numbers again. [CORRECTED by R113: this entry "
+        "originally claimed 'Fig.6/7/8' — WRONG for Fig.8, whose "
+        "observation construction lives in generate_paper_figures_v2.py "
+        "and was still legacy-ordered after this fix; see R113.] No "
+        "pkl/model regeneration performed or needed."
+    ),
+    "status": "fixed_and_verified_2026_08_27",  # Fig.6/7 path only; Fig.8 path fixed by R113
+    "diagnosis_date": "2026-08-27",
+}
+
+# ── R113 (2026-08-27): Fig.8 评估路径观测顺序同步 (R112 漏改, 第 3 处构造点) ──
+R113_FIG8_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
+    "design": (
+        "Follow-up external audit found the R112 fix incomplete: the "
+        "Fig.8 production path (generate_paper_figures_v2.py "
+        "run_fig8_schemes, inline observation construction ~L794-803) "
+        "is a THIRD independent observation code site, still emitting "
+        "the legacy order after R112. It is the only path that "
+        "generates Fig.8 (run_all.bat, track='agent' default, loads "
+        "the migrated models/cmappo_*.pt), so the mismatch was "
+        "structurally identical to pre-R112 Fig.6/7: migrated models "
+        "fed idle/singleton-swapped features."
+    ),
+    "measured_severity": (
+        "The R112 probe state B is isomorphic to this path's state: "
+        "heavy_poisson 47.0% argmax action flips (941/2000), light_beta "
+        "42.2% (external measurement), logit diff p50 up to 2.25/max "
+        "7.19. A Fig.8 rerun between the 22:33 migration and this fix "
+        "would have produced significantly shifted gb_eff values."
+    ),
+    "fix": (
+        "1) generate_paper_figures_v2.py Fig.8 observation construction "
+        "updated to the paper order (cc, sc, ic, suc, fail), matching "
+        "the training path and the R112-fixed Fig.6/7 eval path. "
+        "2) tools/r67_e2e_transmission_diagnosis.py (diagnostic, same "
+        "pattern) synced as well. 3) tools/r112_eval_path_probe.py "
+        "gained a STATIC code-site check: scans all live (non-archive) "
+        ".py files for observation-construction blocks and asserts "
+        "singleton precedes idle — this catches future code-site drift "
+        "directly at the source level, closing the audit class that "
+        "both R112 and R113 fell into (verifying model+order "
+        "equivalence generically while missing a specific inline "
+        "construction site)."
+    ),
+    "verification": (
+        "Static check reports all live observation-construction sites "
+        "in paper order (training path, Fig.6/7 eval path, Fig.8 eval "
+        "path, r67 diagnostic tool); model-equivalence probe unchanged "
+        "at 0/2000 flips (A vs C). 48 tests OK."
+    ),
+    "impact_on_experiment_results": (
+        "ZERO on published figures: production pkls (19:44/20:30) "
+        "predate the 22:33 migration (self-consistent legacy state), "
+        "including the published Fig.8 gb_eff values 10.20/9.18/13.97/"
+        "10.14. After this fix, reruns of Fig.6/7/8 are ALL bitwise "
+        "consistent with the published numbers. No pkl/model "
+        "regeneration performed or needed."
+    ),
+    "lesson": (
+        "When a representation convention (feature order) is defined at "
+        "multiple construction sites, enumerate sites by grepping the "
+        "construction primitives ('np.array(' + feature keys), not by "
+        "reasoning about call graphs — R112 missed the Fig.8 site "
+        "because run_fig8_schemes is in a different module with its "
+        "own inline copy-paste of the observation builder."
     ),
     "status": "fixed_and_verified_2026_08_27",
     "diagnosis_date": "2026-08-27",

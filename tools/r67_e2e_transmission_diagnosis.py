@@ -107,10 +107,12 @@ def run_5g_stage(distribution: str, scenario: str, num_subframes: int,
                 for cg_id in range(params.num_cgs):
                     if cg_stats and cg_id in cg_stats:
                         cg = cg_stats[cg_id]
+                        # R113 (2026-08-27): 论文序 (cc, sc, ic, suc, fail), 与
+                        # 训练路径/R112 修复后的评估路径一致 (迁移模型期望论文序)
                         obs = np.array([
                             float(cg.get('collision_ctus', 0)),
-                            float(cg.get('idle_ctus', 0)),
                             float(cg.get('singleton_ctus', 0)),
+                            float(cg.get('idle_ctus', 0)),
                             float(cg.get('success_flows', 0)),
                             float(cg.get('failed_flows', 0)),
                         ], dtype=np.float32)
