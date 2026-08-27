@@ -2586,3 +2586,125 @@ R105_CAN_WE_SWITCH_TO_FIDELITY_RECIPE: Dict[str, Any] = {
     "diagnosis_date": "2026-08-27",
 }
 
+R106_FIG11_12_AXIS_SEMANTICS_AND_MAGNITUDE: Dict[str, Any] = {
+    "design": (
+        "R106 (2026-08-27): user observed that Fig.11/12 y-axis 'meaning "
+        "AND order of magnitude are both different from the paper'. "
+        "Diagnostic chain: (a) check stored cmappo/ddqn_rewards vs fig6/7 "
+        "static GB+MCG success-flow totals scaled up over 1000 subframes — "
+        "logs/r106b_reward_plateau_alignment.json. (b) Check caption vs "
+        "code ylabel (paper.md L2316/2318 'Rewards of different algorithms' "
+        "vs code set_ylabel('Reward')). (c) Check Algorithm 4 vs Table III "
+        "episode duration: Algorithm 4 Input T_episode = TOTAL episode "
+        "count (=300), single episode spans T_sub=1000 subframes per Table "
+        "III — code's DEFAULT_SUBFRAMES=1000 matches published T_sub."
+    ),
+    "diagnosis": (
+        "Y-axis LABEL semantic match: code's old label 'Reward' matches "
+        "paper caption 'Rewards of different algorithms' TEXTUALLY, but "
+        "the ORDER OF MAGNITUDE mismatch was a real bug: code plotted "
+        "RAW cumulative (sum of Eq.17 N_suc per episode over T_sub=1000 "
+        "subframes), magnitude 6000-25000, while paper Fig.11/12 tops out "
+        "visually at ~22. That is a ~1000x ratio exactly matching "
+        "T_sub=1000: the paper plots the PER-SUBFRAME average reward "
+        "(= Eq.17 r_{τ+1} averaged over the episode's τ range = episode "
+        "total / T_sub), not the raw cumulative. Previously registered "
+        "only qualitatively (P99 p99_fig1112_adjudication noted 'Reward "
+        "scale differs ~1000x'), but production PNG still rendered the "
+        "raw values, which is exactly what the user flagged."
+    ),
+    "reward_semantic_correctness_proof": (
+        "Cross-check: fig6_7 static agent evaluation reports per-sf "
+        "GB-enhanced success = 6.625 (LB), 7.210 (LP), 18.117 (HB), "
+        "24.113 (HP). Multiply by 1000 subframes → predicted "
+        "cumulative 6625 / 7210 / 18117 / 24113. Training plateau "
+        "(ep300 last10 avg): 6092 / 6906 / 18874 / 24936. Ratios "
+        "0.92 / 0.96 / 1.04 / 1.03 — all within [0.9, 1.06]. So "
+        "reward SEMANTICS are correct (Eq.17 N_suc) and the only "
+        "defect was the plotting convention (cumulative vs average)."
+    ),
+    "fix_applied": (
+        "generate_paper_figures_v2.py _paper_reward_series + "
+        "plot_fig11_12: divide the stored raw values by num_subframes "
+        "(default 1000, read from curve dict's own 'num_subframes' key). "
+        "STORAGE in pkl is UNCHANGED for backwards compatibility and for "
+        "all registered reward-window metrics. Only VISUAL PLOT changes. "
+        "New y-axis label = 'Average reward per subframe (episode total "
+        "reward / 1000)'. New plateau magnitude: light PPO 6.09-6.91, "
+        "DDQN 5.41-6.12; heavy PPO 18.87-24.94, DDQN 10.86-14.86 — "
+        "matches the paper's ~22 top visual scale within the heavy-side "
+        "R78-registered +3pp absolute-baseline overshoot (HP PPO 24.94 "
+        "vs paper ~22 = SAME ROOT CAUSE as the Fig.8 14k ceiling gap, "
+        "not a new discrepancy)."
+    ),
+    "remaining_known_differences_vs_paper": (
+        "Same R78/P99 registration: (a) PPO/DDQN plateau RATIO on light "
+        "5.9x paper → repro 1.13x; on heavy 4.8x paper → repro 1.7x. "
+        "Repro DDQN converges much closer to its no-GB framework ceiling "
+        "(91-96% of predicted) than paper's DDQN which reaches only "
+        "17-21% of PPO level; root = unpublished DDQN training "
+        "hyperparameters. Deliberately NOT degrading repro DDQN to match "
+        "(would be falsification, per P99 adjudication). (b) HP PPO "
+        "per-sf plateau 24.94 vs paper visual top ~22 — same R78 "
+        "unpublished-MCG absolute-baseline overshoot also seen in "
+        "Figs.8/6-7 heavy side (33-46% taller MCG pillar propagates to "
+        "training rewards)."
+    ),
+    "status": "visual_fix_applied_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+
+R107_FIG910_DUAL_TRACK_DIFFERENCE_DIAGNOSIS: Dict[str, Any] = {
+    "design": (
+        "R107 (2026-08-27): user asked what causes the Fig.10 difference "
+        "between the two tracks. Structural fact first: the fig9_10 "
+        "pipeline (generate_paper_figures_v2 L1307-1320 -> reproduction/"
+        "fig910.run_tsn_per_flow_type) receives ONLY create_system() "
+        "params, injection_counts, num_subframes, tsn_trials, "
+        "psfp_metering_alpha, gateway_aos_model and gateway_capacity_"
+        "override — NO config_track, NO agent weights, NO models, NO "
+        "track-scoped physics knobs (fig5/6/7/8/11/12 blocks are the "
+        "only track consumers). Therefore a genuine track effect on "
+        "Fig.9/10 is structurally impossible in the current harness."
+    ),
+    "diagnosis": (
+        "Observed cross-pkl fig9_10 differences (80/82 series differ, "
+        "success up to +/-460 flows, latency up to ~490 us, utilization "
+        "up to ~2.35pp) were a STALE-STREAM ARTIFACT, not a track "
+        "effect: the fidelity pkl's fig9_10 section was written "
+        "2026-08-25 09:11 under the PRE-R102 chained RNG discipline "
+        "(its values depend on which figure sections ran before it in "
+        "that process), while the calibration pkl's fig9_10 section "
+        "carries the R70/R102 registered dedicated-process values. "
+        "Decisive probe (logs/r107_fig910_probe.log): a fresh dedicated "
+        "--figures 9,10 process (2026-08-27, seed 42, calibration "
+        "config) reproduced the calibration pkl's fig9_10 BIT-"
+        "IDENTICALLY on all 82 series (max_abs_diff 0) and differed "
+        "from the fidelity pkl on 80/82 (max_abs_diff 603). Same code, "
+        "same seed, same physics -> the fidelity pkl section was simply "
+        "an out-of-date realization from the pre-R102 chaining era "
+        "(the same class of artifact R103 documented for fidelity-pkl "
+        "fig6_7 poisson flow_counts)."
+    ),
+    "fix_applied": (
+        "Fidelity pkl fig9_10 section refreshed with the canonical "
+        "dedicated-process values (copied from calibration pkl; verified "
+        "82/82 bit-identical after round-trip; fig5/fig6_7/fig8/fig11_12 "
+        "sections untouched). Pre-refresh backup: results/"
+        "backup_pre_r107_fig910_refresh/paper_figures_results_fidelity."
+        "pkl. After this refresh the two tracks' Fig.9 AND Fig.10 are "
+        "IDENTICAL by construction, which is the correct expected state: "
+        "TSN-side scheduling (CQF vs AoS) has no dependency on either "
+        "track's 5G physics or RL recipe. figures_fidelity/ PNG set "
+        "refreshed the same day via --mode plot from the refreshed "
+        "fidelity pkl (plot-only, no recompute): fig9/fig10 rendered "
+        "for the first time in that directory (the 08-19 fidelity run "
+        "had selected only --figures 6,7,8,11,12, so no fig9/10 PNG "
+        "existed there), and fig5-8/11/12 re-rendered to pick up the "
+        "R106 y-axis convention for Fig.11/12 (log: logs/"
+        "r107_fidelity_full_replot.log)."
+    ),
+    "status": "diagnosed_and_fixed_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+

@@ -1,0 +1,122 @@
+{
+ "generated_at": "2026-08-27T19:41:42",
+ "num_subframes_per_episode": 1000,
+ "config": {
+  "num_subframes": 1000,
+  "train_episodes": 300
+ },
+ "curves": {
+  "light": {
+   "beta": {
+    "cmappo": {
+     "ep0_first": 5618.0,
+     "ep0_10_mean": 5671.6,
+     "ep300_last10_mean": 6091.8,
+     "max": 6224.0,
+     "min": 5525.0,
+     "n_episodes": 300,
+     "approx_ylim_top_fig": 6721.9
+    },
+    "ddqn": {
+     "ep0_first": 5011.0,
+     "ep0_10_mean": 5068.2,
+     "ep300_last10_mean": 5405.5,
+     "max": 5595.0,
+     "min": 4924.0,
+     "n_episodes": 300
+    },
+    "approx_ylim_top_autoscale": 6721.9,
+    "pp_ep300_per_subframe_flows": 6.09,
+    "dd_ep300_per_subframe_flows": 5.41
+   },
+   "poisson": {
+    "cmappo": {
+     "ep0_first": 6230.0,
+     "ep0_10_mean": 6327.2,
+     "ep300_last10_mean": 6905.6,
+     "max": 7185.0,
+     "min": 6077.0,
+     "n_episodes": 300,
+     "approx_ylim_top_fig": 7759.8
+    },
+    "ddqn": {
+     "ep0_first": 5827.0,
+     "ep0_10_mean": 5847.5,
+     "ep300_last10_mean": 6121.9,
+     "max": 6372.0,
+     "min": 5737.0,
+     "n_episodes": 300
+    },
+    "approx_ylim_top_autoscale": 7759.8,
+    "pp_ep300_per_subframe_flows": 6.91,
+    "dd_ep300_per_subframe_flows": 6.12
+   }
+  },
+  "heavy": {
+   "beta": {
+    "cmappo": {
+     "ep0_first": 12593.0,
+     "ep0_10_mean": 13923.3,
+     "ep300_last10_mean": 18873.6,
+     "max": 19169.0,
+     "min": 12593.0,
+     "n_episodes": 300,
+     "approx_ylim_top_fig": 20702.5
+    },
+    "ddqn": {
+     "ep0_first": 9416.0,
+     "ep0_10_mean": 9392.7,
+     "ep300_last10_mean": 10862.0,
+     "max": 11181.0,
+     "min": 9267.0,
+     "n_episodes": 300
+    },
+    "approx_ylim_top_autoscale": 20702.5,
+    "pp_ep300_per_subframe_flows": 18.87,
+    "dd_ep300_per_subframe_flows": 10.86
+   },
+   "poisson": {
+    "cmappo": {
+     "ep0_first": 17433.0,
+     "ep0_10_mean": 19225.8,
+     "ep300_last10_mean": 24936.2,
+     "max": 25248.0,
+     "min": 17433.0,
+     "n_episodes": 300,
+     "approx_ylim_top_fig": 27267.8
+    },
+    "ddqn": {
+     "ep0_first": 13522.0,
+     "ep0_10_mean": 13439.2,
+     "ep300_last10_mean": 14858.8,
+     "max": 15297.0,
+     "min": 13345.0,
+     "n_episodes": 300
+    },
+    "approx_ylim_top_autoscale": 27267.8,
+    "pp_ep300_per_subframe_flows": 24.94,
+    "dd_ep300_per_subframe_flows": 14.86
+   }
+  }
+ },
+ "back_of_envelope_flows_per_sf_from_fig6_7": {
+  "light": {
+   "note": "Beta peak 0.4*N_devices=4000/sf (N=10k)",
+   "beta_peak_flows_per_sf": 20.0,
+   "beta_mean_flows_per_sf": 9.529,
+   "beta_p90_flows_per_sf": 20.0,
+   "poisson_peak_flows_per_sf": 13.6,
+   "poisson_mean_flows_per_sf": 9.9649,
+   "poisson_p90_flows_per_sf": 11.2
+  },
+  "heavy": {
+   "note": "Poisson mean ~80 flows/sf \u00d7 50k but peak ~?",
+   "beta_peak_flows_per_sf": 103.0,
+   "beta_mean_flows_per_sf": 49.473,
+   "beta_p90_flows_per_sf": 100.10000000000002,
+   "poisson_peak_flows_per_sf": 57.8,
+   "poisson_mean_flows_per_sf": 49.909099999999995,
+   "poisson_p90_flows_per_sf": 52.7
+  }
+ }
+}

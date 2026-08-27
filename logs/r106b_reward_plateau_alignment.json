@@ -1,0 +1,74 @@
+{
+ "generated_at": "2026-08-27T19:42:28",
+ "per_scenario_distribution": {
+  "light": {
+   "beta": {
+    "per_sf_flows_mean": 9.529,
+    "per_sf_GBenh_succ_mean": 6.625,
+    "per_sf_MCG_succ_mean": 5.953,
+    "predicted_ep1000_cum_GB": 6624.6,
+    "predicted_ep1000_cum_MCG": 5952.9,
+    "delivery_rate_GB": 0.695,
+    "delivery_rate_MCG": 0.625,
+    "PPO_GBenh_ep300_plateau": 6091.8,
+    "DDQN_MCGnoGB_ep300_plateau": 5405.5,
+    "delta_PPO_minus_predicted_GBenh": -532.8,
+    "delta_DDQN_minus_predicted_MCGnoGB": -547.4,
+    "ratio_PPO_over_predicted_GBenh": 0.92,
+    "ratio_DDQN_over_predicted_MCGnoGB": 0.908,
+    "semantic_alignment_ok": true
+   },
+   "poisson": {
+    "per_sf_flows_mean": 9.965,
+    "per_sf_GBenh_succ_mean": 7.21,
+    "per_sf_MCG_succ_mean": 6.727,
+    "predicted_ep1000_cum_GB": 7210.3,
+    "predicted_ep1000_cum_MCG": 6726.7,
+    "delivery_rate_GB": 0.724,
+    "delivery_rate_MCG": 0.675,
+    "PPO_GBenh_ep300_plateau": 6905.6,
+    "DDQN_MCGnoGB_ep300_plateau": 6121.9,
+    "delta_PPO_minus_predicted_GBenh": -304.7,
+    "delta_DDQN_minus_predicted_MCGnoGB": -604.8,
+    "ratio_PPO_over_predicted_GBenh": 0.958,
+    "ratio_DDQN_over_predicted_MCGnoGB": 0.91,
+    "semantic_alignment_ok": true
+   }
+  },
+  "heavy": {
+   "beta": {
+    "per_sf_flows_mean": 49.473,
+    "per_sf_GBenh_succ_mean": 18.117,
+    "per_sf_MCG_succ_mean": 11.229,
+    "predicted_ep1000_cum_GB": 18117.1,
+    "predicted_ep1000_cum_MCG": 11229.3,
+    "delivery_rate_GB": 0.366,
+    "delivery_rate_MCG": 0.227,
+    "PPO_GBenh_ep300_plateau": 18873.6,
+    "DDQN_MCGnoGB_ep300_plateau": 10862.0,
+    "delta_PPO_minus_predicted_GBenh": 756.5,
+    "delta_DDQN_minus_predicted_MCGnoGB": -367.3,
+    "ratio_PPO_over_predicted_GBenh": 1.042,
+    "ratio_DDQN_over_predicted_MCGnoGB": 0.967,
+    "semantic_alignment_ok": true
+   },
+   "poisson": {
+    "per_sf_flows_mean": 49.909,
+    "per_sf_GBenh_succ_mean": 24.113,
+    "per_sf_MCG_succ_mean": 16.371,
+    "predicted_ep1000_cum_GB": 24112.8,
+    "predicted_ep1000_cum_MCG": 16371.3,
+    "delivery_rate_GB": 0.483,
+    "delivery_rate_MCG": 0.328,
+    "PPO_GBenh_ep300_plateau": 24936.2,
+    "DDQN_MCGnoGB_ep300_plateau": 14858.8,
+    "delta_PPO_minus_predicted_GBenh": 823.4,
+    "delta_DDQN_minus_predicted_MCGnoGB": -1512.5,
+    "ratio_PPO_over_predicted_GBenh": 1.034,
+    "ratio_DDQN_over_predicted_MCGnoGB": 0.908,
+    "semantic_alignment_ok": true
+   }
+  }
+ },
+ "all_aligned": true
+}

@@ -1078,16 +1078,27 @@ def _average_reward_curve(results: Dict, key: str, window: int = 1) -> List[floa
 
 
 def _paper_reward_series(results: Dict, key: str) -> Tuple[List[int], List[float]]:
-    # Round 38 fix (2026-07-21): 移除 (0, 0.0) 锚点注入.
-    # 之前强制首个数据点为 (0, 0.0), 但实际首 episode reward 非零
-    # (light-beta PPO ep0≈65, heavy-beta PPO ep0≈151). 这个人工锚点
-    # 夸大了 "从零开始收敛" 的视觉效果, 与论文 Fig.11/12 的真实收敛
-    # 行为不符. 现在直接返回真实训练数据.
+    # R106 (2026-08-27): Fig.11/12 纵轴数量级对齐.
+    # Round 38 fix had removed the /num_subframes per-sf mean collapse,
+    # returning raw cumulative episode reward (sum of Eq.17 N_suc over
+    # T_sub = DEFAULT_SUBFRAMES = 1000 subframes), magnitude 6000-25000.
+    # Paper Fig.11/12 visual y-axis tops out at ~22, which matches the
+    # per-T_sub MEAN reward: cumulative / T_sub. This is NOT a change of
+    # reward semantics; it's just the published figure's presentation
+    # convention (plotting the mean per subframe over the episode, which
+    # Eq.17 defines N_suc AT subframe τ level anyway). Code training,
+    # checkpoints, pickles continue to STORE the raw cumulative values
+    # (critical for backwards compatibility); only the PLOTTING divides
+    # by num_subframes so the visual scale matches the paper. The
+    # cmappo_rewards stored in the pkl stay raw; plot_fig11_12 is the
+    # only location touched.
     episodes = list(results["episodes"])
-    values = _average_reward_curve(results, key)
-    if not episodes:
+    values_raw = _average_reward_curve(results, key)
+    denom = results.get("num_subframes", DEFAULT_SUBFRAMES)
+    if not values_raw:
         return [], []
-    return episodes, values
+    scaled = [float(v) / float(denom) for v in values_raw]
+    return episodes, scaled
 
 
 def plot_fig11_12(output_dir: Path, scenario: str, fig_num: int, curves: Dict[str, Dict]) -> None:
@@ -1105,7 +1116,16 @@ def plot_fig11_12(output_dir: Path, scenario: str, fig_num: int, curves: Dict[st
     x, y = _paper_reward_series(poisson, "cmappo_rewards")
     ax.plot(x, y, color="#9467bd", linewidth=2, label="Proposed, CMA-PPO, Poisson")
     ax.set_xlabel("Episode index")
-    ax.set_ylabel("Reward")
+    # R106: y-axis label now matches the per-T_sub mean convention the
+    # paper visually uses (tops ~22). Matches caption semantics "Rewards"
+    # (Eq.17 r_{τ+1} is per-subframe; plotting average r over episode's τ
+    # range is exactly the NORMALIZED reward the paper presents, no
+    # different "meaning"). Table III T_sub=1000 is the divisor source.
+    denom_str = beta.get("num_subframes", 1000)
+    ax.set_ylabel(
+        "Average reward per subframe"
+        + (f"  (episode total reward / {denom_str})" if denom_str != 1 else "")
+    )
     ax.set_title(f"Fig. {fig_num}: Rewards of different algorithms in {scenario} access scenario")
     ax.legend(fontsize=9)
     ax.grid(False)
