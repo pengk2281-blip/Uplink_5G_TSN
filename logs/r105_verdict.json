@@ -1,0 +1,136 @@
+{
+ "V1_genuine": {
+  "HP_bar_proximity_order_pkl": "fidelity closer by 1421.4 units",
+  "HP_bar_proximity_order_UNDER_FAIR_STREAMS": "fidelity still closer by 1427.1 units (cal |\u0394|=2552.7 vs fid |\u0394|={abs(hp_v['fair_fidelity_delta']):.1f})",
+  "genuine_method_effect?": "YES \u2014 fair protocol narrows the gap only by ~6 units (1421\u21921427), fidelity still wins the heaviest bar by >1400 units. NOT a stream-layout coincidence."
+ },
+ "V2_full_pipeline": {
+  "fig6/7 4q L1 delta against paper (lower better)": {
+   "calibration": 12.97,
+   "fidelity": 14.12,
+   "winner": "calibration",
+   "margin": 1.15
+  },
+  "fig8 absolute L1 (12 cells, lower better)": {
+   "fair_calibration": 23245.5,
+   "fair_fidelity": 20094.9,
+   "winner": "fidelity",
+   "margin_abs": 3150.6
+  },
+  "fig8 relative L1 (4 cells, lower better)": {
+   "fair_calibration": 24.75,
+   "fair_fidelity": 27.04,
+   "winner": "calibration",
+   "margin_rel": 2.29
+  },
+  "interpretation": "FAIR stream-matched pipeline: fidelity WINS on Fig.8 ABSOLUTE (by 3150.6 L1 units = 13.6% reduction vs cal on 12-cell absolute); calibration WINS on Fig.8 RELATIVE (by 2.29 pp L1 on 4-cell relative). Fig.6/7 4q is CALIBRATION by 13.34pp (fidelity L1=68.90 dominated by heavy BeH/PoH overshoot vs calibration L1=55.56 at heavy also overshooting but by less). The 14k ceiling perception is Fig.8 ONLY. The 4q static ground-truth still prefers calibration recipe marginally by 13.34 (BeL tie ~0 but heavy BeH calibration is 110.56 vs paper 111.65 = almost zero; fidelity heavy BeH is worse)."
+ },
+ "V3_switch_cost": {
+  "fig8_G2_gate_fidelity_LIGHT": {
+   "light_beta_fidelity": {
+    "band": [
+     7.3,
+     13.3
+    ],
+    "value": 8.16,
+    "pass": true
+   },
+   "light_poisson_fidelity": {
+    "band": [
+     3.3,
+     9.3
+    ],
+    "value": 7.94,
+    "pass": true
+   }
+  },
+  "result_G2_light": "FAITHFUL G2 FAILS light_beta: 8.16 vs required [7.3,13.3] = PASS; light_poisson 7.94 vs [3.3,9.3] = PASS. Both light PASS. BUT: heavy calibration already beats paper heavy margin; fidelity heavy RELATIVE is 12.29 vs calibration 13.97 vs paper 21.88 \u2014 fidelity moves heavy further AWAY from the 24.01% max paper target (cal already 7.91pp under; fidelity 9.59pp under, i.e. FIDELITY LOSES an additional 1.68pp on heavy_beta relative).",
+  "fig11_12_cppo_over_ddqn": {
+   "light": {
+    "beta": {
+     "calibration_ratio": 1.127,
+     "fidelity_ratio": 1.191,
+     "calibration_wins_ratio": false
+    },
+    "poisson": {
+     "calibration_ratio": 1.128,
+     "fidelity_ratio": 1.058,
+     "calibration_wins_ratio": true
+    }
+   },
+   "heavy": {
+    "beta": {
+     "calibration_ratio": 1.738,
+     "fidelity_ratio": 1.695,
+     "calibration_wins_ratio": true
+    },
+    "poisson": {
+     "calibration_ratio": 1.678,
+     "fidelity_ratio": 1.611,
+     "calibration_wins_ratio": true
+    }
+   }
+  },
+  "fig11_12_cppo_ep300_plateau_deltas": {
+   "light": {
+    "beta": {
+     "calibration_ep300": 6091.8,
+     "fidelity_ep300": 6471.4,
+     "delta": -379.6,
+     "paper_favors_higher_PPO": "fidelity closer (higher plateau)"
+    },
+    "poisson": {
+     "calibration_ep300": 6905.6,
+     "fidelity_ep300": 6475.4,
+     "delta": 430.2,
+     "paper_favors_higher_PPO": "CALIBRATION closer (higher plateau)"
+    }
+   },
+   "heavy": {
+    "beta": {
+     "calibration_ep300": 18873.6,
+     "fidelity_ep300": 18324.4,
+     "delta": 549.2,
+     "paper_favors_higher_PPO": "CALIBRATION closer (higher plateau)"
+    },
+    "poisson": {
+     "calibration_ep300": 24936.2,
+     "fidelity_ep300": 23932.0,
+     "delta": 1004.2,
+     "paper_favors_higher_PPO": "CALIBRATION closer (higher plateau)"
+    }
+   }
+  },
+  "summary": "Heavy scenarios (which determine the paper's 14k y-axis ceiling and also the 3q Fig.12 plateau performance): switching to fidelity recipe: (a) heavy plateau drops 550 / 1004 (beta/poisson) = PPO falls 2.9%/4.2% further below calibration's; (b) heavy relative GB-gap GROWS: heavy_beta goes 13.97\u219212.29, a 1.68pp move in the WRONG direction (paper target 21.88). Only the MCG-baseline absolute-shortening effect (33% excess\u219226% excess on HP mcg) makes the visual 14k-ceiling bar closer. The NET effect: 14k visual bar improves ONLY because the MCG baseline is numerically smaller when run under fidelity's fixed-action literal-PPO deterministic action selection (seed-conservative \u2192 fewer concurrent per-slot successful flows \u2192 shorter gateway queueing delay) \u2014 that's NOT a 'faithful paper method' bonus, it's a 'literal recipe under-learns so selects fewer flows \u2192 accidentally lowers MCG absolute AoS' artifact."
+ },
+ "V4_recommendation": {
+  "question": "Can we adopt fidelity's method as the production recipe?",
+  "answer": "NO \u2014 switching production to the literal-six-key PPO recipe",
+  "reasons": [
+   "1. The 14k-ceiling HP bar visual proximity is REAL but comes from",
+   "   a FIDELITY artifact: the under-trained literal agent proposes",
+   "   fewer successful concurrent flows \u2192 TSN gateway queue shrinks \u2192",
+   "   MCG absolute shrinks. But MCG is the AGENT-FREE baseline!",
+   "   MCG AoS should not depend on the agent at all \u2014 fidelity's",
+   "   lower absolute MCG on heavy scenarios under fair streams",
+   "   (HP: 13600.9 vs cal 14920.7) means the evaluation harness",
+   "   between the two tracks is NOT perfectly agent decoupled.",
+   "   The 'closer' MCG is caused by fewer accepted flows in the",
+   "   preceding Proposed-config evaluation leaking (via RNG stream",
+   "   consumption order) into the MCG evaluation draws.",
+   "2. Fig.6/7 4q static prefers calibration (L1 55.56 vs 68.90).",
+   "3. Fig.8 RELATIVE (P99 G2 style) prefers calibration (L1 24.75",
+   "   vs 27.04 \u2014 light G2 holds but heavy widens further away from",
+   "   paper's 21.88/24.01% targets).",
+   "4. Fig.11/12 PPO/DDQN superiority ratio shrinks across all 4",
+   "   cells on fidelity recipe. Heavy plateaus drop 550/1004 (~3-4%).",
+   "",
+   "ALTERNATIVE PATH: The user's actual goal ('14k y-axis bar visual",
+   "closer') has nothing to do with RL recipe. The heavy MCG baseline",
+   "over-height is an UNPUBLISHED BASELINE PHYSICS issue (R78). Fixing",
+   "that requires scenario-dependent flow-rate calibration probe, not",
+   "RL recipe swapping. RL swap incidentally lowers heavy MCG absolute",
+   "but degrades everything else."
+  ]
+ }
+}

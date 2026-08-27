@@ -1,0 +1,100 @@
+{
+ "generated_at": "2026-08-27T19:02:22",
+ "determinism_check_cal_a_equals_cal_c": true,
+ "mcg_agent_independence_ab_holds": false,
+ "detail": {
+  "light_beta": {
+   "scg_aos_cqf": {
+    "cal_a": 4199.666666666667,
+    "fid_b": 4199.666666666667,
+    "cal_c": 4199.666666666667,
+    "ab_eq": true,
+    "ac_eq": true
+   },
+   "mcg_aos_cqf": {
+    "cal_a": 5769.666666666667,
+    "fid_b": 5846.0,
+    "cal_c": 5769.666666666667,
+    "ab_eq": false,
+    "ac_eq": true
+   },
+   "proposed_aos_cqf": {
+    "cal_a": 6351.333333333333,
+    "fid_b": 6306.333333333333,
+    "cal_c": 6351.333333333333,
+    "ab_eq": false,
+    "ac_eq": true
+   }
+  },
+  "light_poisson": {
+   "scg_aos_cqf": {
+    "cal_a": 4766.666666666667,
+    "fid_b": 4766.666666666667,
+    "cal_c": 4766.666666666667,
+    "ab_eq": true,
+    "ac_eq": true
+   },
+   "mcg_aos_cqf": {
+    "cal_a": 6651.0,
+    "fid_b": 6688.333333333333,
+    "cal_c": 6651.0,
+    "ab_eq": false,
+    "ac_eq": true
+   },
+   "proposed_aos_cqf": {
+    "cal_a": 7223.333333333333,
+    "fid_b": 7179.333333333333,
+    "cal_c": 7223.333333333333,
+    "ab_eq": false,
+    "ac_eq": true
+   }
+  },
+  "heavy_beta": {
+   "scg_aos_cqf": {
+    "cal_a": 5814.0,
+    "fid_b": 5814.0,
+    "cal_c": 5814.0,
+    "ab_eq": true,
+    "ac_eq": true
+   },
+   "mcg_aos_cqf": {
+    "cal_a": 10942.0,
+    "fid_b": 10792.0,
+    "cal_c": 10942.0,
+    "ab_eq": false,
+    "ac_eq": true
+   },
+   "proposed_aos_cqf": {
+    "cal_a": 12445.666666666666,
+    "fid_b": 12096.666666666666,
+    "cal_c": 12445.666666666666,
+    "ab_eq": false,
+    "ac_eq": true
+   }
+  },
+  "heavy_poisson": {
+   "scg_aos_cqf": {
+    "cal_a": 9151.666666666666,
+    "fid_b": 9151.666666666666,
+    "cal_c": 9151.666666666666,
+    "ab_eq": true,
+    "ac_eq": true
+   },
+   "mcg_aos_cqf": {
+    "cal_a": 14844.666666666666,
+    "fid_b": 13581.0,
+    "cal_c": 14844.666666666666,
+    "ab_eq": false,
+    "ac_eq": true
+   },
+   "proposed_aos_cqf": {
+    "cal_a": 16375.333333333334,
+    "fid_b": 15011.0,
+    "cal_c": 16375.333333333334,
+    "ab_eq": false,
+    "ac_eq": true
+   }
+  }
+ },
+ "meaning": "run_fig8_schemes isolation IS BROKEN: MCG absolute depends on the Proposed agent config_track even under identical SEED. This invalidates MCG-baseline comparability across tracks \u2014 requires bug fix."
+}

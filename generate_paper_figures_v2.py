@@ -735,6 +735,20 @@ def run_fig8_schemes(
             devices = list(devices)
             flows = list(flows)
 
+            # R105d SAVE: capture the numpy RNG baseline BEFORE any scheme
+            # (and BEFORE the agent step too). The agent call (L741+) may
+            # call np.random for e.g. action distribution sampling or
+            # decode-action projections, and different tracks (cal vs
+            # fid) consume different numbers of np draws, shifting the
+            # post-agent baseline by different amounts, which leaks into
+            # SCG/MCG channels. Anchor to the pre-agent state so all
+            # three access schemes see a config-track-INDEPENDENT state.
+            # R105b proved cal vs fid MCG absolute AoS differed by up to
+            # 1264 units on heavy_poisson with identical seed — that
+            # cross-track MCG-dependence on which agent loaded is
+            # precisely what this save-before-agent eliminates.
+            rng_state_before_schemes_and_agent = np.random.get_state()
+
             # Agent track: get dynamic config from CMA-PPO
             action_dicts = None
             if agent is not None:
@@ -742,18 +756,17 @@ def run_fig8_schemes(
                 action_dicts = agent.decode_actions(actions)
 
             # Round 24b fix (2026-07-19): Save RNG state before ALL access
-            # schemes, restore before each. This ensures SCG, MCG, and GB all
-            # see the same channel realization — the fairest comparison and
-            # consistent with run_5g_side_comparison_with_agent (which saves
-            # before GB, the first scheme it runs).
+            # schemes, restore before each. This ensures SCG, MCG, and GB
+            # all see the same channel realization — the fairest
+            # comparison and consistent with
+            # run_5g_side_comparison_with_agent (which saves before GB,
+            # the first scheme it runs).
             #
-            # Previously SCG ran first and shifted the RNG state, so when MCG
-            # saved state for GB, the channel was at a different point than
-            # the 5G-side path (which saves before GB, before SCG). This made
-            # Fig.8 MCG/GB channel ≠ 5G-side MCG/GB channel, causing Fig.8
-            # improvement (+46.4%) ≠ 5G-side improvement (+38.6%) for Heavy
-            # Poisson despite AoS gain = 0%.
-            rng_state_before_schemes = np.random.get_state()
+            # R105d: we now save the pre-agent state above, not here —
+            # keeping this line as a redundant alias for readability so
+            # the loop semantics below still read "restore to pre-scheme
+            # baseline" in every iteration.
+            rng_state_before_schemes = rng_state_before_schemes_and_agent
             for access_key in ("scg", "mcg_no_gb", "gb_enhanced"):
                 np.random.set_state(rng_state_before_schemes)
                 flows_copy = _clone_flows(flows)

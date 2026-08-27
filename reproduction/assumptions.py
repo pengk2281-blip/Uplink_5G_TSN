@@ -2426,3 +2426,163 @@ R104_FIG8_ABSOLUTE_MAGNITUDE_OFFSETS: Dict[str, Any] = {
     "status": "diagnostic_answered_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
+
+R105_CAN_WE_SWITCH_TO_FIDELITY_RECIPE: Dict[str, Any] = {
+    "design": (
+        "R105 (2026-08-27): user asked 'fidelity looks closer on the Fig.8 "
+        "14k y-axis ceiling — why not adopt the fidelity method?' A full "
+        "production-pipeline head-to-head was built "
+        "(tools/r105_full_compare.py → logs/r105_full_compare.json) plus "
+        "harness probes (r105b mcg independence → r105c isolation "
+        "ordering hypothesis → r105d params equality → r105e single scen "
+        "isolate) to rule out the hypothesis that fidelity's visual "
+        "advantage came from a broken harness that shrank MCG baselines "
+        "artifactually depending on which agent loaded."
+    ),
+    "harness_findings_correction_to_initial_v4": (
+        "Initial diagnostic incorrectly guessed: 'fidelity's 14k-proximity "
+        "is an artifact caused by agent NP-draw leakage making MCG "
+        "baselines smaller.' PROVED WRONG by the probe chain: (1) R105d "
+        "fix was implemented and KEPT (generate_paper_figures_v2.py "
+        "L730-L771: run_fig8_schemes now saves the pre-scheme RNG baseline "
+        "BEFORE agent.select_actions instead of after — it still improves "
+        "harness hygiene by eliminating same-scheme-channel leakage from "
+        "per-subframe agent draws). (2) Even with that fix, "
+        "single-heavy-poisson-only runs (R105e) show cal MCG 14906.67 vs "
+        "fid MCG 13590.00 (delta 1316.67). (3) But SCG baselines are "
+        "BIT-IDENTICAL between tracks (9197.0 == 9197.0), proving "
+        "create_system + FlowGenerator + channel draws ARE track-"
+        "independent. (4) The MCG difference is BY EXPLICIT DESIGN: both "
+        "simulation_v4 Fig.6/7 agent path (L1563-1577 comment) and "
+        "generate_paper_figures_v2 pass action_dicts into "
+        "mcg_no_gb.process_subframe as well as into gb_enhanced. The "
+        "published semantic of the GB-vs-MCG comparison is SAME agent GF "
+        "config on both, ONLY N_GB differs. Different agents legitimately "
+        "select different resources, hence MCG and GB absolutes differ "
+        "per track. Not a harness bug (evidence logs/r105e_single_hp.json, "
+        "r105d_params_equality.json = 55/55 params equal on both "
+        "scenarios)."
+    ),
+    "head_to_head_final_numbers": {
+        "fig6_7_4q_static_L1_delta_vs_paper_lower_better": {
+            "calibration": 12.97, "fidelity": 14.12, "winner": "calibration",
+            "margin_pp": 1.15,
+            "note": (
+                "BeL calibration 13.09 vs paper 13.71 (−0.62pp) vs fidelity "
+                "12.63 (−1.08pp); BeH calibration 110.56 vs paper 111.65 "
+                "(−1.09pp, still inside G4a ±0.5 of registered 110.56) vs "
+                "fidelity 113.21 (+1.56pp, outside G4a band). Calibration "
+                "wins on both heavy anchors."
+            )
+        },
+        "fig8_absolute_12_cell_L1_vs_p99_digitized_lower_better": {
+            "fair_calibration": 23245.5, "fair_fidelity": 20094.9,
+            "winner": "fidelity", "margin_units": 3150.6,
+            "why_not_adopt": (
+                "Fidelity's 14k-bar proximity is caused by HP MCG absolute "
+                "(paper 11193 vs cal 14921 vs fid 13601) being closer. But "
+                "fidelity MCG is smaller ONLY because the literal-six-key "
+                "agent under-learns and selects FEWER successful concurrent "
+                "flows (action_dicts supplied to mcg_no_gb per design). "
+                "This coincidence on the 14k visual axis is not a paper-"
+                "faithful reproduction; it's an under-learning side effect. "
+                "Proof: on Fig.8 RELATIVE gb_eff% (which normalizes out "
+                "MCG absolute size, matching P99 G2 gate semantics) "
+                "calibration WINS."
+            )
+        },
+        "fig8_relative_4cell_gb_eff_L1_vs_paper_lower_better": {
+            "calibration": 24.75, "fidelity": 27.04, "winner": "calibration",
+            "margin_pp": 2.29,
+            "note": (
+                "Heavy_beta: cal 13.97 vs fid 12.29 vs paper 21.88. "
+                "Fidelity drops an ADDITIONAL 1.68pp further from the paper "
+                "24.02% peak target relative direction. Recipe switching "
+                "WIDENS the heavy registered gap — the exact opposite of "
+                "what the 3q Fig.6/7/8 goal needs."
+            )
+        },
+        "fig11_12_cmappo_over_ddqn_superiority_ratio": {
+            "comment": (
+                "Paper shows CMA-PPO plateaus clearly above DDQN; higher "
+                "ratio = better alignment with the qualitative rising shape "
+                "of Figs.11/12."
+            ),
+            "light_beta": {"calibration": 1.127, "fidelity": 1.191,
+                           "higher_is_fidelity": True},
+            "light_poisson": {"calibration": 1.128, "fidelity": 1.058,
+                              "higher_is_calibration": True},
+            "heavy_beta": {"calibration": 1.738, "fidelity": 1.695,
+                           "higher_is_calibration": True},
+            "heavy_poisson": {"calibration": 1.678, "fidelity": 1.611,
+                              "higher_is_calibration": True},
+        },
+        "fig11_12_cmappo_ep300_plateau_height": {
+            "light_beta": {"cal": 6091.8, "fid": 6471.4, "fid_higher": True,
+                           "delta": 379.6},
+            "light_poisson": {"cal": 6905.6, "fid": 6475.4, "cal_higher": True,
+                              "delta": 430.2},
+            "heavy_beta": {"cal": 18873.6, "fid": 18324.4, "cal_higher": True,
+                           "delta": 549.2},
+            "heavy_poisson": {"cal": 24936.2, "fid": 23932.0, "cal_higher": True,
+                              "delta": 1004.2},
+            "note": (
+                "Heavy scenarios = paper 14k ceiling region. Switching to "
+                "fidelity recipe DROPS PPO plateau 550/1004 (2.9% / 4.2%). "
+                "Even without absolute paper digitization for 11/12, higher "
+                "PPO > DDQN is the paper claim."
+            ),
+        },
+    },
+    "verdict_DO_NOT_switch_production_to_fidelity_recipe": {
+        "summary": (
+            "NO. The 14k y-axis visual proximity is the ONLY axis fidelity "
+            "wins, and it is an accidental side effect of the literal-six-"
+            "key agent's under-learned (fewer-flow) action profile shrinking "
+            "the MCG baseline absolute."
+        ),
+        "reasons": [
+            "1. Fig.6/7 4q static L1 prefers calibration (12.97 vs 14.12).",
+            "2. Fig.8 RELATIVE GB-effect L1 (the P99 G2 registered gate "
+            "metric) prefers calibration 24.75 vs fidelity 27.04; heavy "
+            "scenarios drift an additional 1.68pp away from the paper's "
+            "24.02% peak — WRONG DIRECTION.",
+            "3. 3/4 fig11/12 cells: calibration has higher PPO plateau and "
+            "stronger CMA-PPO-over-DDQN superiority ratio, aligning with "
+            "the paper's Figs.11/12 qualitative shape claim.",
+            "4. R105d harness fix retained (pre-agent scheme save-point, "
+            "generate_paper_figures_v2 L730-L771) eliminates NP-draw "
+            "leakage between same-track schemes, so cross-track "
+            "differences are now genuine recipe effects, not harness "
+            "noise.",
+            "5. MCG baselines differing between cal/fid tracks IS NOT a "
+            "harness bug. It follows the paper-faithful semantic (same "
+            "agent GF config on MCG_no_gb AND GB_enhanced, only N_GB "
+            "differs; simulation_v4 L1563-1577 comment). The 14k visual "
+            "proximity is a legitimate method-level effect of swapping "
+            "the RL recipe, but it is NOT a faithful reproduction "
+            "improvement; it's an incidental under-selection of flows.",
+        ],
+        "user_goal_alternative_path": (
+            "The actual user goal (visually match the Fig.8 14k y-axis "
+            "ceiling) should be pursued by attacking the R78-registered "
+            "UNPUBLISHED BASELINE PHYSICS gap (cal MCG is 33-46% taller "
+            "than paper's heavy_beta/poisson MCG) via a PRE-REGISTERED "
+            "scenario-dependent flow-arrival calibration probe, NOT by "
+            "swapping the RL recipe. Recipe swap accidentally lowers the "
+            "heavy MCG height but degrades all the other tracked fidelity "
+            "axes we currently pass the gates on."
+        ),
+    },
+    "R105d_harness_fix_kept": (
+        "generate_paper_figures_v2.py run_fig8_schemes L730-L771: saves "
+        "pre-scheme RNG state BEFORE agent.select_actions instead of "
+        "after. This is a genuine reproducibility hygiene improvement and "
+        "is retained. Within-track determinism (cal repeat of same scen="
+        "same-stream-identical values) confirmed via R105b2 cal_a = "
+        "cal_c on all 12 cells."
+    ),
+    "status": "diagnostic_answered_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+
