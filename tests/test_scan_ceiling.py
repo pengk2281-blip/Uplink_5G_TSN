@@ -93,8 +93,15 @@ class TestProfileDeviceOverride(unittest.TestCase):
 
 class TestCollisionSIC(unittest.TestCase):
     def test_collision_with_one_strong_signal_can_decode(self):
-        """The current collision decoder can recover the strongest signal."""
+        """The decode_strongest collision decoder can recover the strongest signal.
+
+        R108: gf_collision_mode default is now the production literal
+        'all_fail' (retired R59 knob removed from defaults). This test
+        exercises the decode_strongest MECHANISM, so it sets that mode
+        explicitly instead of relying on the dataclass default.
+        """
         params = SystemParameters()
+        params.gf_collision_mode = "decode_strongest"
         channel_model = ChannelModel(params)
         sic_decoder = SICDecoder(params, channel_model)
 

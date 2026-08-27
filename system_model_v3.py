@@ -144,24 +144,27 @@ class SystemParameters:
     # Kept for CLI/backward-compat; do not rely on it to switch eligibility formulas.
     gb_eligibility_model: str = "paper_algorithm"  # NO-OP (see audit note above)
     gb_retransmission_timing: str = "next_subframe"  # Paper L715-716: retransmit at next subframe
-    # Algorithm 1 says "not successfully transmitted"; Fig.8 discussion
-    # emphasizes collisions. Keep "all" as the paper-public interpretation and
-    # record the wording tension in Fig.6/7 result metadata.
-    gb_failure_filter: str = "all"
+    # R68e (2026-08-17): 生产读法 "collision_only" — 论文 L2151-2154 "GB retransmits
+    # the flows with collision" (A/B 证据 PoL err 72.3%->13.1%, 见 assumptions.py
+    # R68E_P5_FIDELITY_AUDIT). Algorithm 1 "not successfully transmitted" 的竞争
+    # 读法 ("all") 保留在登记中. R108 (2026-08-27): 默认值从历史 "all" 改为生产值,
+    # 消除 GAP-5 型默认值漂移 (绕过 apply_track_params 直接构造本类的调用方
+    # 此前会静默拿到废弃配置).
+    gb_failure_filter: str = "collision_only"
     gb_polling_ctus_per_reserved_slot: float = 4.0    # Round 40 fix (2026-07-27): 论文忠实度修正.
     # Round 54 GB-SIC exploration (2026-07-31): 探索论文未公开的 GB 成功率建模.
     # 假设: 论文 "especially with Poisson" 暗示其 GB 成功率低于本项目实现.
     # gb_sic_mode 控制 GB 流同 RB 干扰处理:
-    #   "full_sic": 完整 SIC, 解码后减功率 (论文 Algorithm 2 字面)
-    #   "partial_sic" (default): 部分功率减除, 模型 imperfect SIC (Round 54 best)
+    #   "full_sic" (default, R108): 完整 SIC, 解码后减功率 (论文 Algorithm 2 字面,
+    #     B4 fix 2026-08-14 起为两轨统一生产值)
+    #   "partial_sic": 部分功率减除, 模型 imperfect SIC (Round 54 探索, 已退役;
+    #     曾产生 BeH<PoH 密度反转异常, 见 generate_paper_figures_v2.py B4 注释)
     #   "no_sic": 不减功率, 同 RB 全部 GB 流互为干扰 (GB 更弱)
     #   "collision_strict": 同 RB 2+ 流全部失败 (intra-GB collision, GB 最弱)
     #   "limited_sic": 仅解码最强流, 其余失败 (SIC 仅 1 次)
-    # Round 54 sweep (1000sf x 3runs): partial_sic(f=0.85) gives best balance:
-    #   BeH=85.46 (vs full_sic 98.81, still "about one time"), PoH err +6.49 (vs +10.11),
-    #   NormL1(3q)=0.4137 (vs 0.4448, 7% improvement). Imperfect SIC is a physically
-    #   plausible unpublished mechanism (residual self-interference after cancellation).
-    gb_sic_mode: str = "partial_sic"
+    # R108 (2026-08-27): 默认值从历史 "partial_sic" 改为生产值 full_sic
+    # (GAP-5 型默认值漂移修复; partial_sic 等探索模式仍可显式指定).
+    gb_sic_mode: str = "full_sic"
     # gb_sic_cancellation_factor: only used when gb_sic_mode="partial_sic".
     # Fraction of decoded power subtracted (1.0=full SIC, 0.0=no SIC, 0.5=residual interference).
     # Models imperfect SIC cancellation — a plausible unpublished mechanism.
@@ -177,19 +180,16 @@ class SystemParameters:
     gb_assignment_mode: str = "noma_round_robin"
     # Round 54b/55/56 GF collision exploration (2026-07-31): 探索 GF collision CTU 解码方式.
     # gf_collision_mode 控制 collision CTU 处理:
-    #   "all_fail": collision CTU 全部失败, 进入 GB 候选池
-    #   "decode_strongest" (default): collision CTU 中最强流尝试 SIC 解码, 其余失败
+    #   "all_fail" (default, R108): collision CTU 全部失败, 进入 GB 候选池
+    #     (R68c 机制论证读法: 字面 SIC 瀑布解码使四场景全部崩塌到个位数,
+    #      论文自身结果面否定字面瀑布, 见 assumptions.py
+    #      R68C_GF_COLLISION_MECHANISM_ARGUMENT)
+    #   "decode_strongest": collision CTU 中最强流尝试 SIC 解码, 其余失败
+    #     (R59 校准旋钮 K1, P101 2026-08-26 已撤销)
     #   "full_sic": collision CTU 中所有流按功率降序 SIC 解码
-    # Round 56b sweep (1000sf x 5runs, static track): decode_strongest m=7 + partial_sic(0.85)
-    # is the best combined config (NormL1=0.2167, Fig8BeH=25.0%, Fig8PoH=23.4%):
-    #   - BeL=13.58 (target 13.71, err -0.13pp, near-perfect)
-    #   - PoL=10.56 (target 8.68, err +1.88pp)
-    #   - PoH=23.09 (target 40.13, err -17.04pp, structural undershoot)
-    #   - Fig8BeH=25.0% (target 24.9%, err +0.1pp, near-perfect)
-    #   - Fig8PoH=23.4% (target 23.3%, err +0.1pp, near-perfect)
-    # m=7 is the sweet spot: m=6 gives PoH=22.55/Fig8=25.2 (slightly worse NormL1),
-    # m=9 gives PoH=27.79/Fig8=31.6 (Fig8 overshoots). Combined score = NormL1 + Fig8_err/100.
-    gf_collision_mode: str = "decode_strongest"
+    # R108 (2026-08-27): 默认值从历史 "decode_strongest" 改为生产值 all_fail
+    # (GAP-5 型默认值漂移修复; Round 56b sweep 证据链保留在 git 历史).
+    gf_collision_mode: str = "all_fail"
     # Round 55/56 SINR-gated collision decoding (2026-07-31): collision CTU 解码
     # 使用提高的 SINR 阈值 (sinr_threshold + margin). 物理含义: collision 中
     # 最强流需要比 normal SINR 阈值高 margin dB 才能被 GF SIC 解码, 否则全部
@@ -197,13 +197,14 @@ class SystemParameters:
     # 轻场景 (collision 少, 功率差异大): 最强流 SINR 高 → 部分解码 → 减少 GB 候选
     # 重场景 (collision 多, 功率差异小): 最强流 SINR 低 → 全部失败 → 保持 GB 候选
     #
-    # Round 58 scenario-adaptive config (2026-07-31):
-    # Light: decode_strongest m=9 (BeL=15.87 vs target 13.71, err +15.7%)
-    # Heavy: all_fail m=0 s=0.80 (BeH=72.31 vs ~100, PoH=46.44 vs 40.13)
-    # 3q NormL1=0.717, 4q=0.994 (vs R54 baseline 3q=1.009, 4q=1.714)
+    # Round 58 scenario-adaptive config (2026-07-31) — 历史, P101 (2026-08-26)
+    # 已撤销全部场景自适应旋钮:
+    # Light 曾用 decode_strongest m=9, Heavy 曾用 all_fail m=0 s=0.80.
+    # R108 (2026-08-27): 默认值从历史 9.0 改为生产值 0.0 (margin 仅在
+    # decode_strongest 模式下生效; 该模式已退役, margin 保持惰性).
     # The figure generation code (generate_paper_figures_v2.py) sets these
-    # per-scenario; the defaults here are for light scenarios.
-    gf_collision_sinr_margin_db: float = 9.0
+    # per-track; defaults here match the unified literal production config.
+    gf_collision_sinr_margin_db: float = 0.0
     # 论文 L622-624: "N^GB_i(τ) is the configured GB repetition slot number" — N^GB_i 是
     # 时间槽数 (Algorithm 1 Line 7 物理意义: (g_m(t) + N^GB_i) × t_slot 是时间量).
     # 每个时间槽有 F=4 个 RB, polling 分配唯一 (slot, RB) 对给每个 GB flow.

@@ -109,9 +109,19 @@ def compute_fig67_metrics(package: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
             key = f"{distribution}_{scenario}"
             target_info = PAPER_TARGETS.get((distribution, scenario), {})
             metric_type = target_info.get("metric", "overall")
-            peak_mode = "paper_peak" if metric_type == "peak" else "default"
-
+            # R108 (2026-08-27): peak 指标 (仅 beta 场景) 改用登记口径
+            # beta_theory_peak (0.4*N 理论峰窗口), 与 R102 锚定值 BeL=13.09
+            # 同源 (tools/r102_fair_compare.py). 旧 paper_peak (argmax 实际峰)
+            # 会因有限样本峰位漂移误报 WARN; 其值保留为 secondary 参考.
+            peak_mode = (
+                "beta_theory_peak" if metric_type == "peak"
+                else "default"
+            )
             metrics = improvement_metrics(raw, peak_window_mode=peak_mode)
+            metrics_paper_peak = (
+                improvement_metrics(raw, peak_window_mode="paper_peak")
+                if metric_type == "peak" else {}
+            )
             results[key] = {
                 "distribution": distribution,
                 "scenario": scenario,
@@ -120,6 +130,13 @@ def compute_fig67_metrics(package: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
                 "target": target_info.get("target", 0.0),
                 "overall": metrics.get("overall", 0.0),
                 "peak": metrics.get("peak", 0.0),
+                "peak_caliber": (
+                    "beta_theory_peak (registered)" if metric_type == "peak" else ""
+                ),
+                "peak_paper_peak_reference": (
+                    metrics_paper_peak.get("peak", 0.0)
+                    if metric_type == "peak" else None
+                ),
             }
 
             # SCG secondary targets

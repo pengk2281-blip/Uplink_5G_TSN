@@ -7,7 +7,7 @@ from typing import Dict, Tuple
 import numpy as np
 
 
-PEAK_WINDOW_MODES = ("default", "actual_peak", "oracle_improvement", "paper_peak")
+PEAK_WINDOW_MODES = ("default", "actual_peak", "oracle_improvement", "paper_peak", "beta_theory_peak")
 
 
 def normalized_abs_error(value: float, target: float) -> float:
@@ -55,6 +55,15 @@ def select_peak_window(
     if peak_window_mode == "paper_peak":
         # "at the flow peak" = center on the subframe with maximum flow count.
         center = int(np.argmax(flow_counts))
+        return peak_window_indices(len(flow_counts), center, peak_window_half_width)
+
+    if peak_window_mode == "beta_theory_peak":
+        # R108 (2026-08-27): 登记口径 — Beta 到达的理论峰位于 0.4*N 子帧
+        # (3GPP Beta(i, a, b) 峰值位置参数; 见 tools/r102_fair_compare.py
+        # "beta peak 0.4*N, poisson argmax"). R102 锚定值 BeL 13.09 即此口径.
+        # 与 paper_peak (argmax 实际峰) 的差异: 有限样本下 argmax 相对理论峰
+        # 有随机漂移, 两口径对同一 pkl 可给出 PASS/WARN 两种结论.
+        center = int(0.4 * len(flow_counts))
         return peak_window_indices(len(flow_counts), center, peak_window_half_width)
 
     # oracle_improvement: exhaustive search over all subframes

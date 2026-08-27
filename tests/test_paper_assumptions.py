@@ -659,7 +659,9 @@ class PaperAssumptionTests(unittest.TestCase):
             seed=42,
         )
 
-        self.assertEqual(metadata["gb_failure_filter"], "all")
+        # R108: metadata reflects the production reading (R68e collision_only,
+        # unified across tracks by P101), not the pre-R68e historical "all".
+        self.assertEqual(metadata["gb_failure_filter"], "collision_only")
         self.assertEqual(metadata["noise_power_dbm"], -132.0)
         self.assertIn(
             "gb_failure_scope_interpretation",

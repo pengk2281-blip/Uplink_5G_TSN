@@ -76,7 +76,9 @@ FIG67_ASSUMPTION_PROFILES = (
 )
 DEFAULT_FIG67_ASSUMPTION_PROFILE = "paper_public"
 FIG67_CORE_MODEL_INTERPRETATIONS = {
-    "gb_failure_filter": "all",
+    # R108 (2026-08-27): 从 "all" 更新为生产值 "collision_only" (R68e 采纳,
+    # 两轨统一). 旧值 "all" 是 R68e 之前的历史登记, 与实际生产配置不符.
+    "gb_failure_filter": "collision_only",
     "noise_power_dbm": -132.0,
     "interpretation_choices": [
         "gb_failure_scope_interpretation",
@@ -84,10 +86,16 @@ FIG67_CORE_MODEL_INTERPRETATIONS = {
     ],
     "core_model_evidence": {
         "gb_failure_scope_interpretation": (
-            "Algorithm 1 and the subframe description say GB may retransmit "
-            "flows that are not successfully transmitted; Fig.8 discussion "
-            "emphasizes collisions as the dominant source, so this is recorded "
-            "as an explicit interpretation choice."
+            "Algorithm 1 says GB may retransmit flows that are 'not "
+            "successfully transmitted', while paper L2151-2154 says GB "
+            "retransmits 'the flows with collision'. R68e (2026-08-17) A/B "
+            "adjudication on unified literal physics: collision_only PoL "
+            "err 72.3%->13.1%, PoH 23.0%->10.4%, BeL 86.8%->47.1%, BeH "
+            "12.4%->10.1%, NormL1(3q) 0.6068->0.2355 (-61%); adopted as "
+            "the production reading on BOTH tracks (P101). The competing "
+            "literal reading ('all') is kept in register R68E_P5_FIDELITY_"
+            "AUDIT; this metadata field records the reading actually "
+            "executed by production runs."
         ),
         "noise_power_interpretation": (
             "Eq.(9) writes B_RB*N0 and calls N0 a PSD, while Table III reports "
@@ -2705,6 +2713,74 @@ R107_FIG910_DUAL_TRACK_DIFFERENCE_DIAGNOSIS: Dict[str, Any] = {
         "r107_fidelity_full_replot.log)."
     ),
     "status": "diagnosed_and_fixed_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+
+# ── R108 (2026-08-27): 外部审计四项未登记问题核实与修复 (hygiene round) ──
+R108_AUDIT_HYGIENE_ROUND: Dict[str, Any] = {
+    "design": (
+        "External audit flagged 4 unregistered issues; all VERIFIED on "
+        "2026-08-27 and fixed in one hygiene round. A 5th same-class "
+        "residue was found during verification."
+    ),
+    "issue_1_stale_systemparameter_defaults": (
+        "CONFIRMED. system_model_v3.py dataclass defaults still carried "
+        "retired R59-era values: gb_sic_mode='partial_sic'+factor 0.85, "
+        "gf_collision_mode='decode_strongest', gf_collision_sinr_margin_"
+        "db=9.0, gb_failure_filter='all'. Production path (make_sim -> "
+        "apply_track_params) always overrides to full_sic/all_fail/"
+        "collision_only/0.0 so behavior was correct, but any tool "
+        "constructing SystemParameters() directly (~25 sites, mostly TSN-"
+        "side diagnostics where 5G fields are inert) would silently get "
+        "the deprecated config — GAP-5's exact failure mode. FIX: all "
+        "four defaults changed to the unified literal production values, "
+        "comments rewritten with R68e/R68c/P101 citations. The round-54/"
+        "55/56 exploration evidence chains remain in git history."
+    ),
+    "issue_2_verify_results_caliber_mismatch": (
+        "CONFIRMED. verify_results.py used peak_window_mode='paper_peak' "
+        "(argmax actual flow peak +/-5) for the beta peak metric, giving "
+        "BeL=20.71 WARN, while the registered R102 anchor BeL=13.09 uses "
+        "the beta THEORETICAL peak window 0.4*N (tools/r102_fair_compare."
+        "py 'beta peak 0.4*N, poisson argmax'). Finite-sample argmax "
+        "drift vs the theoretical peak position caused the spurious WARN. "
+        "FIX: scoring.py gained peak_window_mode='beta_theory_peak' "
+        "(center = int(0.4*N)); verify_results.py now scores the beta "
+        "peak metric with the registered caliber and additionally reports "
+        "the old paper_peak value as 'peak_paper_peak_reference' for "
+        "transparency. paper_peak mode itself unchanged (still tested)."
+    ),
+    "issue_3_dead_code_gateway_aos_jitter": (
+        "CONFIRMED. simulation_v4.py _gateway_aos_jitter had zero callers "
+        "(removed at M8 fix 2026-07-16, definition left behind; only a "
+        "comment at paper_aos_gate_allows referenced its removal). "
+        "DELETED."
+    ),
+    "issue_4_stale_docstring": (
+        "CONFIRMED. apply_scenario_adaptive_params docstring still "
+        "described the R59 three-knob config (decode_strongest m=9 / "
+        "filter all / polling 1.25 light) contradicting the post-P101 "
+        "unified literal code. REWRITTEN: current state (identical to "
+        "fidelity track, R103 bit-verified) + R59->P101 history for "
+        "provenance."
+    ),
+    "issue_5_metadata_stale_reading_found_during_audit": (
+        "NEW, same class as issue 1: FIG67_CORE_MODEL_INTERPRETATIONS['gb"
+        "_failure_filter']='all' (feeds build_result_metadata -> pkl "
+        "result metadata) contradicted the production collision_only "
+        "(R68e adopted, P101 unified both tracks). Evidence text updated "
+        "to record the R68e A/B adjudication and that the field reports "
+        "the reading actually executed; tests/test_paper_assumptions.py "
+        "assertion updated in lockstep."
+    ),
+    "verification": (
+        "Full unittest suite rerun after changes (48 tests expected). "
+        "Behavior-impact scope: zero change on any production figure "
+        "path (all four defaults are overridden by apply_track_params; "
+        "verify_results is a reporting tool, not a production input; "
+        "metadata field is descriptive only)."
+    ),
+    "status": "fixed_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
 

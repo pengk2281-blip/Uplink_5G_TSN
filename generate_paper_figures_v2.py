@@ -139,31 +139,23 @@ def _set_calibration_params(p: SystemParameters, scenario: str) -> None:
 
 
 def apply_scenario_adaptive_params(sim: FullSimulationV4, scenario: str) -> None:
-    """Round 59 scenario-adaptive parameters (2026-07-31), updated 2026-08-14.
+    """Calibration-track params (historical name kept for API compat).
 
-    Single unified config (no distribution-adaptive tuning) for paper fidelity.
-    R60 distribution-adaptive results retained as reference only (see project_memory).
+    P101 (2026-08-26) 之后本函数与 apply_fidelity_track_params 设置完全相同的
+    统一字面物理配置 (R103 已验证 16 个 fig6/7 数组位级一致), 两轨差异仅剩
+    RL 训练方法. 详见 _set_calibration_params docstring.
 
-    2026-08-14 (B4 fix): gb_sic_mode unified to "full_sic" for BOTH scenarios
-    (paper Algorithm 2 literal: decode success -> subtract full power). The
-    previous partial_sic calibration factors (f=0.85 light / f=0.80 heavy)
-    had no paper basis and produced a density-inverted GB success anomaly
-    (BeH 38.5% < PoH 42.9% at same load, see logs/b4_beh_diagnosis.json).
-
-    Light (10000 devices):
-      - decode_strongest m=9, full_sic
-      - gb_failure_filter="all", polling=1.25 (reduces PoL from 12.17 to 8.78)
-    Heavy (50000 devices):
-      - all_fail m=0, full_sic
-      - gb_failure_filter="collision_only", polling=4.0 (reduces PoH from 46.44 to 43.31)
-
-    Production verification BEFORE full_sic (1000sf, partial_sic, 2026-08-06):
-      BeL=14.36 PoL=8.90 PoH=43.48 BeH=76.73 (3/4 targets pass)
-    Production verification AFTER full_sic (1000sf x 10runs, 2026-08-15):
-      BeL=8.70 PoL=10.34 PoH=54.80 BeH=92.17 (BeH gap -23.3 -> -7.8pp,
-      but BeL/PoH overshoot). Net: mechanism fidelity up, result fidelity
-      down. Motivates the unified literal track (see assumptions.py
-      2026-08-15 probe evidence).
+    历史 (R59 -> P101, 仅供溯源):
+      - Round 59 (2026-07-31) 场景自适应旋钮: light 用 decode_strongest m=9 +
+        gb_failure_filter="all" + polling=1.25, heavy 用 all_fail +
+        collision_only + polling=4.0; 2026-08-14 (B4 fix) gb_sic_mode 统一
+        full_sic (此前 light/heavy 曾用 partial_sic f=0.85/0.80).
+      - P100 消融发现 fc=2.5GHz 下零旋钮与三旋钮打平; P101 预注册 G1-G5
+        全部通过后撤销全部 light 侧旋钮, 旋钮可经 git 历史 2aeabdd 找回.
+      - B4 前生产验证 (partial_sic, 2026-08-06): BeL=14.36 PoL=8.90
+        PoH=43.48 BeH=76.73; full_sic 后 (2026-08-15): BeL=8.70 PoL=10.34
+        PoH=54.80 BeH=92.17 — 机制忠实度上升, 结果贴合度下降, 推动了
+        统一字面轨 (见 assumptions.py 2026-08-15 探针证据).
     """
     _set_calibration_params(sim.params, scenario)
 

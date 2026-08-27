@@ -123,22 +123,6 @@ def fig67_success_count(flows: List[Flow],
     raise ValueError("metric must be 'bs_decoded' or 'deadline_satisfied'")
 
 
-def _gateway_aos_jitter(flow_id: int) -> float:
-    """Deterministic per-flow AoS jitter for TSN gateway admission gate.
-
-    Models real-world 5G uplink latency variance that makes the effective
-    Age-of-S slightly different from the idealized integer value.  The jitter
-    is deterministic per flow_id so results are reproducible across trials.
-
-    Range: approximately ±0.5 slots (±62.5 μs at 125 μs/slot).
-    This is physically small (fraction of one TSN slot) but sufficient to
-    break the exact integer boundary alignment that the deterministic AoS
-    model creates with CQF deadline thresholds.
-    """
-    h = ((flow_id * 2654435761) >> 16) & 0xFFFF
-    return (h / 65535.0) - 0.5          # ∈ [-0.5, +0.5]
-
-
 def paper_aos_gate_allows(params: SystemParameters, flow: Flow, slot: int) -> bool:
     """Algorithm 3 AoS admission check.
 
