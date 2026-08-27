@@ -1539,13 +1539,15 @@ class FullSimulationV4:
                 gb_counts.append(gb_ok)
 
                 # 更新智能体观测（带历史序列），归一化与训练一致
-                # BUG#4 fix (2026-07-17): 观测顺序必须与训练路径
-                # (CMAEnvironment._compute_observations L861-867) 完全一致,
-                # 即 [collision, idle, singleton, success, fail].
-                # 之前此处为 [collision, singleton, idle, success, fail],
-                # 第 2/3 位 (idle/singleton) 互换, 导致训练好的 agent 在评估时
-                # 看到错误的状态映射 (学到的 "idle" 实际是 "singleton"),
-                # 决策质量退化. 这是 train-eval 分布不一致的根因之一.
+                # BUG#4 fix (2026-07-17) + R112 fix (2026-08-27): 观测顺序必须
+                # 与训练路径 (CMAEnvironment._compute_observations) 完全一致,
+                # 即论文序 [collision, singleton, idle, success, fail]
+                # (原始 PDF p.9, R110 改定). R110 只改了训练路径与模型权重
+                # 迁移, 此处漏改 — 迁移后模型 (期望论文序) 被喂旧序观测,
+                # 实测 heavy_poisson 真实观测下 47% 子帧 argmax 动作翻转
+                # (tools/r112_eval_path_probe.py), 重跑 Fig.6/7/8 会显著偏移.
+                # 修复: 与训练路径同序. 已发布 pkl (19:44/20:30) 均为迁移前
+                # 旧模型+旧序 (自洽) 生成, 不受影响 (见 R112 登记).
                 cg_stats = stats_gb.get('cg_stats', {})
                 # Round 33 fix (2026-07-20): 评估路径与训练路径 (Round 7 fix,
                 # CMAEnvironment._compute_observations L949-997) 必须使用相同
@@ -1559,8 +1561,8 @@ class FullSimulationV4:
                         cg = cg_stats[cg_id]
                         obs = np.array([
                             float(cg.get('collision_ctus', 0)),
-                            float(cg.get('idle_ctus', 0)),
                             float(cg.get('singleton_ctus', 0)),
+                            float(cg.get('idle_ctus', 0)),
                             float(cg.get('success_flows', 0)),
                             float(cg.get('failed_flows', 0))
                         ], dtype=np.float32)

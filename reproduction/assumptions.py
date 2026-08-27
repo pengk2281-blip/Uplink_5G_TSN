@@ -2940,22 +2940,32 @@ R110_OBS_ORDER_PAPER_LITERAL: Dict[str, Any] = {
         "cascading through the observation history."
     ),
     "impact_on_experiment_results": (
-        "ZERO on published figures: Fig.6/7/8 evaluation and "
-        "verify_results load trained models and call select_actions with "
-        "deterministic=True (simulation_v4.py run-time eval path), where "
-        "the migration is provably bitwise identical — no figure, pkl or "
-        "metric regeneration needed. Training-mode trajectories (future "
-        "retrains) are statistically equivalent but not bitwise identical "
-        "(rare stochastic action flips at ~1e-6 logit differences); "
-        "existing Fig.11/12 curves were produced under the legacy order "
-        "and remain valid — the order is capacity-equivalent for "
-        "from-scratch training, so DDQN/PPO comparison conclusions are "
-        "unaffected. RL layer now literal-faithful: the last known "
-        "unregistered literal deviation of the observation vector is "
-        "closed (adaptive_lr remains a registered deviation, R109 audit)."
+        "ZERO on published figures AT THE TIME (see R112 correction): the "
+        "production pkls were generated 2026-08-27 19:44/20:30, BEFORE the "
+        "22:33 checkpoint migration, under the self-consistent legacy "
+        "state (old models + legacy-order eval path). HOWEVER the "
+        "original claim that the Fig.6/7/8 EVALUATION path is 'provably "
+        "bitwise identical' was WRONG — the e2e probe only covered the "
+        "env.step training path; run_5g_side_comparison_with_agent builds "
+        "its observations INLINE (separate code site) and was NOT updated "
+        "by R110, leaving migrated models fed legacy-order observations. "
+        "Measured on real simulated observations (tools/"
+        "r112_eval_path_probe.py): 47.0% argmax action flips (941/2000, "
+        "heavy_poisson), logit diff p50=2.25/max=7.19 — a rerun of "
+        "Fig.6/7/8 between 22:33 and the R112 fix would have produced "
+        "significantly shifted numbers. FIXED same day by R112 (eval "
+        "path observation order updated; verified 0/2000 flips vs "
+        "pre-migration state). See R112_EVAL_PATH_ORDER_SYNC."
     ),
-    "status": "fixed_and_verified_2026_08_27",
+    "status": "fixed_and_verified_2026_08_27",  # amended by R112 same day
     "diagnosis_date": "2026-08-27",
+    "amendment_2026_08_27_r112": (
+        "Eval-path coverage gap discovered and fixed by R112 within "
+        "hours; this register's bitwise-identical claim is valid for the "
+        "training path and for the published pkls (pre-migration "
+        "provenance), invalid for post-migration eval reruns before the "
+        "R112 fix."
+    ),
 }
 
 # ── R111 (2026-08-27): BeH/PoH 参照口径裁决 — 定性锚按定性判据, 读图值降级 ──
@@ -3018,6 +3028,55 @@ R111_BEH_POH_ANCHOR_ADJUDICATION: Dict[str, Any] = {
         "stay unimplemented."
     ),
     "status": "fixed_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
+
+# ── R112 (2026-08-27): 评估路径观测顺序同步 (R110 漏改) ──
+R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
+    "design": (
+        "External audit caught a coverage gap in R110: the observation "
+        "order is built in TWO independent code sites — the training "
+        "path (CMAEnvironment._compute_observations, updated by R110) "
+        "and the EVALUATION path (run_5g_side_comparison_with_agent, "
+        "inline construction around simulation_v4.py L1558-1572). R110 "
+        "migrated the checkpoints to expect the paper order but left "
+        "the eval path emitting the legacy order — recreating exactly "
+        "the train-eval inconsistency class that BUG#4 (2026-07-17) "
+        "had fixed for the opposite mapping."
+    ),
+    "severity_of_the_gap_window": (
+        "Provenance: production pkls written 19:44 (calibration) / 20:30 "
+        "(fidelity), checkpoint migration 22:33 — so every PUBLISHED "
+        "figure was generated under the self-consistent pre-migration "
+        "state and is unaffected. The danger was prospective: any "
+        "rerun of Fig.6/7/8 between 22:33 and this fix would silently "
+        "produce shifted numbers and could overwrite the pkls. Measured "
+        "on real simulated observations (tools/r112_eval_path_probe.py, "
+        "heavy_poisson, 500 subframes x 4 agents): 47.0% argmax action "
+        "flips (941/2000), logit diff p50=2.25/max=7.19 — far beyond "
+        "argmax margins. Note: an earlier uniform-random-observation "
+        "probe had suggested ~1% flips; real observations flip an order "
+        "of magnitude more because sc/ic are conditionally anti-correlated "
+        "(heavy load: idle~0; light load: singleton~0), so swapping them "
+        "presents the network a different regime, not noise. Lesson "
+        "recorded: measure mismatch rates on REAL observation "
+        "distributions, never uniform synthetics."
+    ),
+    "fix": (
+        "simulation_v4.py eval-path observation construction updated to "
+        "the paper order (cc, sc, ic, suc, fail), matching the training "
+        "path; BUG#4 comment rewritten to state the current invariant. "
+        "Verified: migrated model + paper order == pre-migration model "
+        "+ legacy order, 0/2000 argmax flips (mathematical identity "
+        "W_new @ x_paper == W_old @ x_legacy)."
+    ),
+    "impact_on_experiment_results": (
+        "ZERO on published figures (pre-migration provenance). After "
+        "this fix, reruns of Fig.6/7/8 are bitwise consistent with the "
+        "published numbers again. No pkl/model regeneration performed "
+        "or needed."
+    ),
+    "status": "fixed_and_verified_2026_08_27",
     "diagnosis_date": "2026-08-27",
 }
 
