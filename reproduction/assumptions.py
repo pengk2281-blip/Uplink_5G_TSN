@@ -2179,3 +2179,54 @@ R101_P101_FULL_KNOB_REMOVAL_ADOPTED: Dict[str, Any] = {
     "status": "adopted_user_gate_2026_08_26",
     "diagnosis_date": "2026-08-26",
 }
+
+R102_SECTION_LEVEL_RNG_ISOLATION: Dict[str, Any] = {
+    "design": (
+        "R102 (2026-08-27): figure-section-level RNG isolation in "
+        "generate_paper_figures_v2.build_result_package. Each figure "
+        "section block (fig5 / fig6 / fig7 / fig8 / fig9_10 / per-figure "
+        "inside the 11/12 training loop) re-seeds via seed_all(args.seed) "
+        "at its entry, so every section's values depend ONLY on the "
+        "section — not on which other sections ran earlier in the same "
+        "process. Motivation: the stream-coupling artifact class struck "
+        "twice (P101 G4b scenario-section coupling; R101 fig910 "
+        "figure-section prefix shift, 917 diffs under --figures 5,9-10). "
+        "Approved plan B from the 2026-08-27 cost assessment; user "
+        "instructed to keep R101 knob removal untouched (this change is "
+        "pure pipeline determinism, physics and models unchanged)."
+    ),
+    "preservation_analysis": (
+        "Registered-section survival under per-section reseeding, from "
+        "each section's canonical registration process prefix: fig5 "
+        "(first section, 08-15 process; re-confirmed bit-identical twice "
+        "on 2026-08-27), fig6-beta (first, Stage B 6,7,8), fig8 (first, "
+        "figures=8 processes incl. fixed-harness rerun), fig9_10 (first, "
+        "figures=9-10 processes), fig11-light (first, Stage C 11,12) -> "
+        "all BIT-PRESERVED by construction. fig7-poisson (registered as "
+        "SECOND section after fig6-beta) and fig12-heavy (registered as "
+        "SECOND after fig11-light) get fresh-seed realizations -> "
+        "re-anchored under R102 with drift reported. Intra-section "
+        "ordering (fig8 light->heavy, fig9_10 cl_la->es_cl, both fig "
+        "curves) is unchanged and unreachable by the CLI."
+    ),
+    "preregistered_criteria": (
+        "C1 carry zero-diff: after the R102 rerun, fig5 / fig6_7.beta / "
+        "fig8 / fig9_10 / fig11_12.light sections must be BIT-IDENTICAL "
+        "to the pre-R102 pkl (backup results/backup_pre_r102_section_"
+        "reseed/). C2 fig7 gate: PoL overall in [6.2, 11.2] (G1 band, "
+        "paper 8.68 +/-2.5); PoH overall drift vs 46.46 reported; HALT "
+        "+ user gate if |PoH drift| > 1.0pp or PoL out of band. C3 fig12 "
+        "gate: heavy cmappo rising for BOTH distributions (ep300_last10 "
+        "> ep100_last10 AND ep300_last10 >= 0.95*max), same rule as P101 "
+        "G4c; baseline reference last10 19040.0 (beta) / 25203.2 "
+        "(poisson). C4 composition invariance: a mixed-process run "
+        "(e.g. --figures 6,7 in ONE process) must reproduce the "
+        "section-registered fig7 values bit-identically — this is the "
+        "defining property of the change. ADOPT requires C1..C4 ALL "
+        "PASS (then user gate). Any FAIL -> git revert the code change, "
+        "restore pkl from backup, register negative result. No criterion "
+        "may be widened post hoc."
+    ),
+    "status": "preregistered_2026_08_27",
+    "diagnosis_date": "2026-08-27",
+}
