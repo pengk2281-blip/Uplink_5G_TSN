@@ -3671,3 +3671,40 @@ R123_LINE_AUDIT_DIGITIZATION_PROBES_AND_SUPPORT_MODULES: Dict[str, Any] = {
     "impact": "none_readonly_audit_no_code_change_no_rerun",
     "resolution": "digitization_and_support_modules_line_audited_2026_08_28",
 }
+
+
+# ── R124 (2026-08-29): R114 修复后 calibration 轨模型重训 + Fig.8/11/12 重跑闭环 ──
+R124_R114_FIX_RETRAIN_CLOSURE: Dict[str, Any] = {
+    "design": (
+        "R114 训练路径语义修复（failed_flows 非负构造 + 观测语义统一）登记时明确“仅影响未来重训，模型未重训”。本次按用户指令完成闭环：以生产协议重训 4 个 calibration 模型（light/heavy x beta/poisson），重跑 Fig.8（agent 轨评估用新模型）与 Fig.11/12（内部现场训练曲线，修复后训练路径生成），量化 R114 修复对结果的完整影响。新结果写入独立 pkl results/paper_figures_results_retrain_cal.pkl（生产 pkl results/paper_figures_results.pkl 未动）；重训前模型/pkl 备份于 models/backup_pre_retrain_r114fix/ 与 results/backup_pre_retrain_r114fix/。对照基线：旧 pkl 的 fig8 段为 R114 修复后评估语义 + 旧模型（R116 “Fig.8 sections carried forward from R114 rerun”），fig11_12 段为 R114 修复前代码生成（R114 明确 Fig.11/12 unchanged）——两侧各自只含 R114 修复这一变量，对比干净。"
+    ),
+    "retrain_protocol": (
+        "train_cmappo_aligned.py --scenarios {light|heavy} --distributions {beta|poisson} "
+        "--episodes 300 --subframes 1000 --profile paper_public --seed 42，与生产协议逐位一致；metadata 验证 training_episodes=300 / subframes=1000 / seed=42 / "
+        "reward_mode=paper_e2e_deadline / action_projection_mode=paper_dynamic_repetition / config_track=calibration / fidelity_rl=False。日志：logs/retrain_r114fix_{light_beta,light_poisson,heavy_beta,heavy_poisson}.log。"
+    ),
+    "model_final_rewards": (
+        "训练日志最终值（最后10集均）：light_beta 6198.60 / light_poisson 6941.80 / heavy_beta 18763.10 / heavy_poisson 25390.70；对比旧 pkl fig11_12 同协议同 seed 曲线 final_mean（6091.8 / 6905.6 / 18873.6 / 24936.2），分别 +106.8 / +36.2 / -110.5 / +454.5（+0.5%~+1.8%）——R114 训练语义修复后重训收敛值水平等同，heavy_poisson 提升最大。注意：train_cmappo_aligned 与 fig11_12 内部训练虽同协议参数，但 early_stop_patience 等设置不同（前者3/后者0），并非逐位相同运行，模型最终值差异（如 light_beta 6198.60 vs 6165.90）属实现差异范围。"
+    ),
+    "fig8_delta": (
+        "重跑后 10 runs 均值 vs 旧 pkl（R114 评估修复后+旧模型）："
+        "light_beta GB_eff +10.08->+11.10 (+1.02pp)、vsSCG +52.71->+48.80 (-3.91pp)；"
+        "light_poisson +8.87->+8.11 (-0.76pp)、vsSCG +51.00->+51.27 (+0.27pp)；"
+        "heavy_beta +13.36->+12.54 (-0.82pp)、vsSCG +114.58->+112.44 (-2.14pp)；"
+        "heavy_poisson +9.71->+8.73 (-0.99pp)、vsSCG +79.00->+77.37 (-1.63pp)。"
+        "SCG/MCG 比 0.7208/0.7210/0.5283/0.6129 -> 0.7467/0.7147/0.5297/0.6130；SCG 绝对幅度 dSCG=0 全部（静态方案不受模型影响，RNG 隔离有效）。max |dGB_eff or dvsSCG| = 3.91pp。分析工具：tools/_retrain_compare.py。"
+    ),
+    "fig11_12_delta": (
+        "300ep 曲线对比（新=修复后训练路径）：CMA-PPO final 旧->新 light_beta 6091.8->6165.9 (+74.1)、light_poisson 6905.6->6929.9 (+24.3)、"
+        "heavy_beta 18873.6->18989.9 (+116.3)、heavy_poisson 24936.2->25111.7 (+175.5)；DDQN final 5405.5->5404.2 (-1.3)、6121.9->6185.8 (+63.9)、"
+        "10862.0->10752.6 (-109.4)、14858.8->14946.5 (+87.7)。曲线中段 max|diff| 346~1237（早期探索阶段正常波动），收敛段一致；最终值偏移 CMA-PPO ≤175.5（≤1.2%）、DDQN ≤109.4（≤1.0%）。分析工具：tools/_retrain_compare_curves.py。"
+    ),
+    "verification": (
+        "(1) fig8 段在 fig11/12 合并后保持不变（对比输出与独立 fig8 运行一致）；(2) fig11/12 内部训练用 try/finally 字节级恢复生产模型（run_training_curves L1037-1067），跑完后 4 个重训模型保持在位；(3) 新 pkl 仅含 fig8+fig11_12 段，生产 pkl 未触动；(4) 语义对照干净：fig8 两侧评估语义相同、fig11_12 两侧训练路径相同只差 R114 修复前后。"
+    ),
+    "conclusion": (
+        "R114 修复对结果的完整影响：Fig.8 关键指标 ≤1.02pp（GB_eff）/≤3.91pp（vsSCG），四场景方向不变且都在论文“≤24.02%”区间内（新值 8.11~12.54% vs 论文峰值 24.02%）；Fig.11/12 最终收敛值偏移 ≤1.2%，CMA-PPO 四组一致上升、DDQN 基本持平，PPO胜出 DDQN 结论不变。R114 登记“整体偏移小”判断成立；训练路径修复与评估路径已统一（端到端），train-eval gap 收敛，未来重训无需再考虑该偏差。生产 pkl/图片未更新（保留旧结果）；是否将新结果接纳为生产版由用户决定。"
+    ),
+    "impact": "results_updated_retrain_closure_new_pkl_independent_production_untouched",
+    "resolution": "retrained_4_calibration_models_reran_fig8_11_12_registered_2026_08_29",
+}
