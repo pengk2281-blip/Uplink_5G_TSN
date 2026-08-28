@@ -131,6 +131,9 @@ def stage1_cmd() -> list[str]:
         "5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000",
         "--fig910-assumption-profile", "fig910_aos_tail",
         "--fig67-assumption-profile", "paper_public",
+        # R117 (2026-08-28): 生产 fig6/7 协议 = static (R68e/R102/R116),
+        # 缺省 agent 轨会切换 fig6_7 段语义, 与登记值不一致.
+        "--fig67-track", "static",
         "--config-track", "calibration",
         "--train-episodes", "300",
         "--train-eval-runs", "10",
@@ -174,6 +177,9 @@ def stage4_cmd() -> list[str]:
         "5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000",
         "--fig910-assumption-profile", "fig910_aos_tail",
         "--fig67-assumption-profile", "paper_public",
+        # R117 (2026-08-28): 生产 fig6/7 协议 = static (R68e/R102/R116),
+        # 缺省 agent 轨会切换 fig6_7 段语义, 与登记值不一致.
+        "--fig67-track", "static",
         "--config-track", "fidelity",
         "--results-file", "paper_figures_results_fidelity.pkl",
         "--output-dir", "figures_fidelity",

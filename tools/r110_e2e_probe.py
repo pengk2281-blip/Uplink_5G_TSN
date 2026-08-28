@@ -65,7 +65,7 @@ def run_track(model_path: Path, legacy_order: bool, deterministic: bool) -> dict
             action_dicts = agent.decode_actions(actions)
             obs, reward, done, info = env.step(action_dicts)
             rewards.append(reward)
-            successes.append(int(info.get("success_count", -1)) if info else -1)
+            successes.append(int(info.get("success_5g", -1)) if info else -1)
         return {"rewards": rewards, "successes": successes}
     finally:
         CMAEnvironment._compute_observations = orig

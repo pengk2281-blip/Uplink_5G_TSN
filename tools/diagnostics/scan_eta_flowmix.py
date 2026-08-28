@@ -4,6 +4,11 @@ Scans path-loss exponent (eta) and flow-type probabilities (ES/CL/LA) in a 2D
 grid, evaluating each combination against the four published Fig. 6/7 targets.
 Produces global and constrained rankings plus per-scenario sensitivity analysis.
 
+R68e 口径注 (2026-08-17): 论文判分映射为 Fig.6 Beta=peak / Fig.7
+Poisson=overall (PAPER_TARGETS 的 metric 字段); 本工具的默认
+--peak-window-mode paper_peak 是 R68e 前的历史口径, 仅供历史扫描复现,
+新扫描请显式传 beta=peak / poisson=overall 口径 (见 scoring.py)。
+
 Usage examples::
 
     # Quick single-point validation

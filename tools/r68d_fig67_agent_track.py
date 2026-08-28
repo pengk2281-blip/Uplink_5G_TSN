@@ -9,6 +9,11 @@
 口径与 tools/fidelity_track_control.py 完全一致 (paper_peak), 仅跑
 fidelity 单轨以省时.
 
+R68e 口径注 (2026-08-17): 判分映射为 beta=peak / poisson=overall; 本工具
+保留 paper_peak 双口径输出 (peak+overall 均打印)。其结论 (agent 不关闭
+light 侧过冲, NormL1≈静态) 在两种口径下均成立, 数值作为 R68e 登记证据
+原样保留。
+
 用法:
   E:/miniconda/python.exe tools/r68d_fig67_agent_track.py \
       --subframes 1000 --runs 3

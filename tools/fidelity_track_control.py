@@ -12,6 +12,12 @@
   E:/miniconda/python.exe tools/fidelity_track_control.py --subframes 1000 --runs 3
 
 评估口径固定为 paper_peak (scoring.py 中最忠实口径), 禁用 oracle_improvement。
+
+R68e 口径修正 (2026-08-17): 论文 Fig.6 (Beta) 引 "at the flow peak" (peak),
+Fig.7 (Poisson) 引 "for all the subframes" (overall) — 判分口径现按
+beta=peak / poisson=overall (PAPER_TARGETS 的 metric 映射), 与
+tools/r68d_fidelity_summary.py / verify_results.py 一致。peak 与 overall
+两个原始值仍同时输出备查。
 """
 
 from __future__ import annotations
@@ -49,6 +55,15 @@ def combo_key(distribution: str, scenario: str) -> str:
     return f"{distribution}_{scenario}"
 
 
+# R68e (2026-08-17): 论文口径映射 — Beta 引 peak, Poisson 引 overall。
+PAPER_METRIC = {
+    "beta_light": "peak",
+    "beta_heavy": "peak",
+    "poisson_light": "overall",
+    "poisson_heavy": "overall",
+}
+
+
 def norm_l1_3q(metrics_by_combo: dict) -> float:
     total = 0.0
     n = 0
@@ -56,7 +71,7 @@ def norm_l1_3q(metrics_by_combo: dict) -> float:
         if target is None or key not in metrics_by_combo:
             continue
         total += normalized_abs_error(
-            metrics_by_combo[key]["peak_improvement_vs_mcg"], target)
+            metrics_by_combo[key]["scored_improvement_vs_mcg"], target)
         n += 1
     return total / n if n else float("nan")
 
@@ -95,9 +110,13 @@ def main() -> int:
                 config_track=config_track,
             )
             m = improvement_metrics(res["raw"], peak_window_mode="paper_peak")
+            scored = (m["peak"] if PAPER_METRIC[key] == "peak"
+                      else m["overall"])
             entry = {
                 "peak_improvement_vs_mcg": m["peak"],
                 "overall_improvement_vs_mcg": m["overall"],
+                "scored_improvement_vs_mcg": scored,
+                "scored_metric": PAPER_METRIC[key],
                 "peak_improvement_vs_scg": m.get("peak_scg"),
                 "peak_window": [m["peak_window_lo"], m["peak_window_hi"]],
                 "paper_target": PAPER_TARGETS[key],
@@ -105,22 +124,24 @@ def main() -> int:
             track_results[key] = entry
             tgt = PAPER_TARGETS[key]
             tgt_txt = f"{tgt:.2f}" if tgt is not None else "~100 (qualitative)"
-            print(f"  peak={m['peak']:.2f}%  (paper target {tgt_txt}%)  "
-                  f"overall={m['overall']:.2f}%")
+            print(f"  {PAPER_METRIC[key]}={scored:.2f}%  "
+                  f"(paper target {tgt_txt}%)  "
+                  f"peak={m['peak']:.2f}%  overall={m['overall']:.2f}%")
         track_results["norm_l1_3q"] = norm_l1_3q(track_results)
         all_results[config_track] = track_results
 
     print("\n" + "=" * 72)
     print(f"汇总 (track={args.track}, {args.subframes}sf x {args.runs}runs, "
-          f"peak_window=paper_peak)")
-    header = f"{'combo':<16}{'calib%':>10}{'fidelity%':>12}{'paper%':>10}"
+          f"判分口径 beta=peak / poisson=overall, R68e)")
+    header = f"{'combo':<16}{'metric':>8}{'calib%':>10}{'fidelity%':>12}{'paper%':>10}"
     print(header)
     for distribution, scenario in combos:
         key = combo_key(distribution, scenario)
-        cal = all_results["calibration"].get(key, {}).get("peak_improvement_vs_mcg")
-        fid = all_results["fidelity"].get(key, {}).get("peak_improvement_vs_mcg")
+        cal = all_results["calibration"].get(key, {}).get("scored_improvement_vs_mcg")
+        fid = all_results["fidelity"].get(key, {}).get("scored_improvement_vs_mcg")
         tgt = PAPER_TARGETS[key]
         print(f"{key:<16}"
+              f"{PAPER_METRIC[key]:>8}"
               f"{(f'{cal:.2f}' if cal is not None else '-'):>10}"
               f"{(f'{fid:.2f}' if fid is not None else '-'):>12}"
               f"{(f'{tgt:.2f}' if tgt is not None else '~100q'):>10}")
@@ -135,6 +156,11 @@ def main() -> int:
         "runs": args.runs,
         "track": args.track,
         "peak_window_mode": "paper_peak",
+        "scored_metric_mapping": PAPER_METRIC,
+        "scoring_note": (
+            "R68e (2026-08-17): Fig.6 Beta = peak, Fig.7 Poisson = overall. "
+            "scored_improvement_vs_mcg follows this mapping; the raw "
+            "peak/overall values are kept for reference."),
         "results": all_results,
     }
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False),

@@ -251,6 +251,33 @@ def check_config(package: Dict[str, Any]) -> Dict[str, Any]:
         "ok": injection_counts == expected_counts,
     }
 
+    # R117 (2026-08-28): production protocol checks — fig6_7 track=static
+    # (R68e/R102/R116), Fig.9/10 profile=fig910_aos_tail + queue_occupied
+    # (R70/R68b). Prevents silent track/profile drift on reruns.
+    fig67_track = config.get("fig67_track")
+    checks["fig67_track"] = {
+        "value": fig67_track,
+        "expected": "static",
+        "ok": fig67_track == "static",
+    }
+    fig910_profile = config.get("fig910_assumption_profile")
+    profile_name = (
+        fig910_profile.get("profile")
+        if isinstance(fig910_profile, dict)
+        else fig910_profile
+    )
+    checks["fig910_assumption_profile"] = {
+        "value": profile_name,
+        "expected": "fig910_aos_tail",
+        "ok": profile_name == "fig910_aos_tail",
+    }
+    util_mode = config.get("utilization_mode")
+    checks["utilization_mode"] = {
+        "value": util_mode,
+        "expected": "queue_occupied",
+        "ok": util_mode == "queue_occupied",
+    }
+
     return checks
 
 

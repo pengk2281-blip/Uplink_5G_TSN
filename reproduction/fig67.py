@@ -88,7 +88,7 @@ def run_case(
     peak_window_half_width: int = 5,
     paired_framework_randomness: bool = False,
     quiet: bool = True,
-    track: str = "static",
+    track: str = "agent",
     models_dir: str = "models",
     success_metric: str = "deadline_satisfied",
 ) -> Dict[str, float]:
@@ -182,7 +182,7 @@ def compare_targets(
     peak_window_half_width: int = 5,
     paired_framework_randomness: bool = False,
     quiet: bool = True,
-    track: str = "static",
+    track: str = "agent",
     models_dir: str = "models",
     success_metric: str = "deadline_satisfied",
 ) -> Dict:

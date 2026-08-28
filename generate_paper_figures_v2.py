@@ -45,6 +45,7 @@ from simulation_v4 import (
     FullSimulationV4,
     StandardCQFScheduler,
     TSNNetwork,
+    _apply_e2e_observation_override,
     _clone_flows,
     paper_aos_gate_allows,
 )
@@ -682,6 +683,9 @@ def run_fig8_schemes(
 
     # Agent track: load CMA-PPO model and enable 3D action space
     agent = None
+    # R114: TSN network for the e2e observation override (stateless use —
+    # only calculate_tsn_delay / BFS path; no injection state consumed).
+    fig8_tsn_network = TSNNetwork(params)
     if track == "agent":
         from cmappo_v3 import CMAPPOAgent, PPOConfig
         model_path = agent_model_path(models_dir, scenario, distribution,
@@ -784,6 +788,16 @@ def run_fig8_schemes(
                     # 修复: 与训练路径同序. 已发布 pkl (19:44/20:30) 均为迁移前
                     # 旧模型+旧序 (自洽) 生成, 不受影响 (见 R113 登记).
                     if access_key == "gb_enhanced":
+                        # R114 fix (2026-08-27): 观测语义对齐训练路径 (论文端到端
+                        # L1363-1373). 之前直接读 stats 的 cg_stats = GF 阶段解码
+                        # 计数, 与训练路径的 e2e 覆盖语义分裂 (实测 69% CG-子帧
+                        # 不一致). 与 Fig.6/7 评估路径 (simulation_v4.py) 同步修复.
+                        # 覆盖不消耗 RNG, 不影响后续 scheme 的 RNG 恢复.
+                        _apply_e2e_observation_override(
+                            flows_copy, tx_results, fig8_tsn_network,
+                            params.slot_duration_ms,
+                            stats.get('cg_stats', {}), params.num_cgs,
+                        )
                         cg_stats = stats.get('cg_stats', {})
                         # Round 33 fix (2026-07-20): 评估路径与训练路径
                         # (CMAEnvironment._compute_observations) 必须使用相同的
@@ -1570,12 +1584,15 @@ def parse_args() -> argparse.Namespace:
         choices=["agent", "static"],
         default="agent",
         help=(
-            "Fig.6/7 evaluation track. 'agent' (default, paper-faithful) uses "
-            "trained CMA-PPO with 3D action space {N_CTU, N_r, N_GB}; the paper's GB "
+            "Fig.6/7 evaluation track. PRODUCTION PROTOCOL = 'static' "
+            "(R68e full pipeline, R102 anchors, R116: pkl fig6_7 sections "
+            "carry track=static; run_all.bat/.sh pass --fig67-track static). "
+            "'agent' (R30 paper-faithful default, used by Fig.8) uses trained "
+            "CMA-PPO with 3D action space {N_CTU, N_r, N_GB}; the paper's GB "
             "retransmission mechanism requires CMA-PPO-configured N^GB_i to "
             "provide sufficient GB capacity (empirical NormL1: agent 0.2785 "
-            "vs static 0.3968). 'static' uses fixed MCG config (diagnostic "
-            "baseline only)."
+            "vs static 0.3968). 'static' uses fixed MCG config (registered "
+            "production Fig.6/7 protocol; agent track = diagnostic/Fig.8)."
         ),
     )
     parser.add_argument(
@@ -1589,9 +1606,11 @@ def parse_args() -> argparse.Namespace:
         choices=["agent", "static"],
         default="agent",
         help=(
-            "Fig.8 evaluation track. 'agent' (default) uses trained CMA-PPO "
-            "for GB-enhanced and MCG-no-GB (paper-faithful, consistent with "
-            "Fig.6/7 agent track); 'static' uses fixed MCG config (fallback)."
+            "Fig.8 evaluation track. 'agent' (default, production protocol "
+            "R68e/R102) uses trained CMA-PPO for GB-enhanced and MCG-no-GB "
+            "(paper-faithful); 'static' uses fixed MCG config (fallback). "
+            "Note: Fig.6/7 production protocol is separately 'static' "
+            "(R68e/R102/R116, --fig67-track)."
         ),
     )
     parser.add_argument(
@@ -1599,9 +1618,12 @@ def parse_args() -> argparse.Namespace:
         choices=list(VALID_CONFIG_TRACKS),
         default=None,
         help=(
-            "Configuration track (GAP-1 fix). 'calibration' = R59 scenario-adaptive "
-            "knobs (default); 'fidelity' = paper-literal unified config + Algorithm-4 "
-            "literal RL for Fig.11/12. When omitted, falls back to the "
+            "Configuration track (GAP-1 fix). 'calibration' = production "
+            "track (default; R101 removed the scenario-adaptive knobs, physics "
+            "now unified with the paper-literal config; differs from fidelity "
+            "only in the RL training method); 'fidelity' = paper-literal "
+            "Algorithm-4 RL (per-agent critic, Eq.20 return-baseline advantage) "
+            "for Fig.11/12. When omitted, falls back to the "
             "REPRO_CONFIG_TRACK environment variable (default calibration)."
         ),
     )

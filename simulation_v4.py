@@ -306,6 +306,48 @@ def _paper_e2e_successful_flows(flows: List[Flow],
     return [f for f in ok_flows if f is not None]
 
 
+def _apply_e2e_observation_override(flows: List[Flow],
+                                    results: List,
+                                    tsn_network,
+                                    slot_duration_ms: float,
+                                    cg_stats: Dict,
+                                    num_cgs: int) -> None:
+    """R114 fix (2026-08-27): 统一观测 N_suc/N_fail 语义为论文端到端定义.
+
+    论文 L1363-1373: N_suc = "successfully decoded AND transmitted to
+    receiver under deadline" (端到端, 含跨子帧 orphan GB 成功),
+    N_fail = 反事件. Round 9 fix (2026-07-17) 只在训练路径做了此覆盖,
+    评估路径 (run_5g_side_comparison_with_agent / run_fig8_schemes) 直接
+    读 process_subframe 返回的 cg_stats = GF 阶段解码计数 — 训练/评估
+    观测语义分裂 (实测 heavy_poisson 300sf: 69% CG-子帧不一致).
+
+    本 helper 是三条路径 (训练 + Fig.6/7 评估 + Fig.8 评估) 的唯一覆盖
+    实现, 保证语义一致. 直接就地修改 cg_stats 的 success_flows/
+    failed_flows.
+
+    R114b: failed_flows 由 "cg_total - cg_e2e(含 orphan)" 改为
+    "cg_total - cg_e2e(仅当前子帧流)" — 前者因 orphan 越界流入可为负
+    (实测 4% CG-子帧, 最差 -6), 后者按构造非负. success_flows 保持含
+    orphan 的完整 e2e 计数 (匹配 reward N_suc 语义).
+    """
+    e2e_success_flows = _paper_e2e_successful_flows(
+        flows, results, tsn_network, slot_duration_ms,
+        require_actual_delivery=False,
+    )
+    current_ids = {f.flow_id for f in flows}
+    for cg_id in range(num_cgs):
+        if cg_id not in cg_stats:
+            continue
+        cg_total = sum(1 for f in flows if getattr(f, 'assigned_cg', -1) == cg_id)
+        cg_e2e_all = sum(1 for f in e2e_success_flows
+                         if getattr(f, 'assigned_cg', -1) == cg_id)
+        cg_e2e_current = sum(1 for f in e2e_success_flows
+                             if getattr(f, 'assigned_cg', -1) == cg_id
+                             and f.flow_id in current_ids)
+        cg_stats[cg_id]['success_flows'] = cg_e2e_all
+        cg_stats[cg_id]['failed_flows'] = max(0, cg_total - cg_e2e_current)
+
+
 def _advance_tsn_cycles(tsn_network, admitted_flows: List[Flow],
                         params: SystemParameters) -> List[Flow]:
     arrived = []
@@ -953,19 +995,16 @@ class CMAEnvironment:
         # 导致 DDQN (gb=0) reward 永远为 0 (Fig.11/12 完全失效), PPO 仅从
         # orphan GB flows 获得 reward (严重低估). 还原为 False 后, 训练和
         # 评估路径都使用理论 TSN 延迟, 匹配论文 Eq.17 语义.
+        # Round 9 fix (2026-07-17) + R114 (2026-08-27): state observation
+        # N_suc/N_fail 语义对齐论文端到端定义 (L1363-1373).
+        # R114: 覆盖逻辑抽取为 _apply_e2e_observation_override, 训练与评估
+        # (Fig.6/7, Fig.8) 三条路径共用, 消除观测语义分裂; 并修复
+        # failed_flows 可为负的问题 (R114b, orphan 越界流入).
         cg_stats = stats_5g.get('cg_stats', {})
-        e2e_success_flows = _paper_e2e_successful_flows(
+        _apply_e2e_observation_override(
             flows, results_5g, self.tsn_network, self.params.slot_duration_ms,
-            require_actual_delivery=False,
+            cg_stats, self.params.num_cgs,
         )
-        # 按 CG 归属分桶, 覆盖 cg_stats 的 success_flows/failed_flows
-        for cg_id in range(self.params.num_cgs):
-            if cg_id not in cg_stats:
-                continue
-            cg_total = sum(1 for f in flows if getattr(f, 'assigned_cg', -1) == cg_id)
-            cg_e2e_success = sum(1 for f in e2e_success_flows if getattr(f, 'assigned_cg', -1) == cg_id)
-            cg_stats[cg_id]['success_flows'] = cg_e2e_success
-            cg_stats[cg_id]['failed_flows'] = cg_total - cg_e2e_success
 
         # 计算每个Agent的局部观测（使用端到端结果, 与 reward 一致）
         raw_observations = self._compute_observations(stats_5g, len(successful_flows), len(flows), cg_stats)
@@ -1537,6 +1576,17 @@ class FullSimulationV4:
                     flows_gb, results_gb, self.params.slot_duration_ms, success_metric
                 )
                 gb_counts.append(gb_ok)
+
+                # R114 fix (2026-08-27): 观测语义对齐训练路径 (论文端到端).
+                # 之前此处直接读 stats_gb 的 cg_stats = GF 阶段解码计数,
+                # 与训练路径的 e2e 覆盖语义分裂 (实测 69% CG-子帧不一致),
+                # 属于 train-eval 观测分布不一致 (与 BUG#4 同类, 语义维度).
+                # 覆盖不消耗 RNG, 不影响下方 MCG 的 RNG 恢复.
+                _apply_e2e_observation_override(
+                    flows_gb, results_gb, self.tsn_network,
+                    self.params.slot_duration_ms,
+                    stats_gb.get('cg_stats', {}), self.params.num_cgs,
+                )
 
                 # 更新智能体观测（带历史序列），归一化与训练一致
                 # BUG#4 fix (2026-07-17) + R112 fix (2026-08-27): 观测顺序必须
@@ -2375,9 +2425,9 @@ def main():
                        help='Fig.8端到端TSN模型: paper_theoretical使用论文理论TSN延迟, queue_sim保留队列仿真诊断')
     parser.add_argument('--path_loss_model', type=str, default='paper_eta',
                        choices=['paper_eta', 'paper_fspl', 'legacy_uma'],
-                       help='信道路径损耗模型: paper_eta默认使用η且η=2等价论文FSPL')
-    parser.add_argument('--path_loss_exponent', type=float, default=2.0,
-                       help='路径损耗指数η，paper_eta/legacy_uma使用 (2.0=FSPL per paper L845-846)')
+                       help='信道路径损耗模型: paper_eta为生产选择 (eta=2 in L_m^eta -> d^-4, R68d/R76登记)')
+    parser.add_argument('--path_loss_exponent', type=float, default=4.0,
+                       help='路径损耗指数(直接为d的指数); 生产=4.0 -> d^-4 (R68d/R76; R44的d^-2 FSPL读法已回退)')
     parser.add_argument('--shadowing_std_db', type=float, default=0.0,
                        help='阴影衰落标准差dB；论文未声明，默认0')
     parser.add_argument('--excess_loss_db', type=float, default=0.0,

@@ -32,7 +32,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import generate_paper_figures_v2 as gp  # noqa: E402
-from simulation_v4 import FlowGenerator, _clone_flows  # noqa: E402
+from simulation_v4 import (  # noqa: E402
+    FlowGenerator, TSNNetwork, _apply_e2e_observation_override, _clone_flows,
+)
 from reproduction.fig910 import simulate_tsn_scheduler  # noqa: E402
 
 ACCESS_KEYS = ("mcg_no_gb", "gb_enhanced")
@@ -102,6 +104,13 @@ def run_5g_stage(distribution: str, scenario: str, num_subframes: int,
             tx_results, stats = frameworks[access_key].process_subframe(
                 devices, flows_copy, sf, action_dicts)
             if access_key == "gb_enhanced":
+                # R114 (2026-08-27): 观测语义对齐训练路径 (论文端到端),
+                # 与 Fig.6/7 和 Fig.8 生产路径同步.
+                _apply_e2e_observation_override(
+                    flows_copy, tx_results, TSNNetwork(params),
+                    params.slot_duration_ms,
+                    stats.get('cg_stats', {}), params.num_cgs,
+                )
                 cg_stats = stats.get('cg_stats', {})
                 observations = []
                 for cg_id in range(params.num_cgs):

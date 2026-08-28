@@ -74,7 +74,17 @@ for group in ("cl_la", "es_cl"):
         d = g[dist]
         lat_aos = d["aos_cqf_latency"][-1]
         lat_cqf = d["cqf_latency"][-1]
-        util_aos = d["aos_cqf_utilization_modes"]["psfp_metered"][-1]
-        util_cqf = d["cqf_utilization_modes"]["psfp_metered"][-1]
-        print(f"[{group}/{dist}] latency cqf={lat_cqf:.3f} aos={lat_aos:.3f} | "
-              f"util(psfp_metered) cqf={util_cqf:.2f}% aos={util_aos:.2f}%")
+        # R68b (2026-08-15): 生产口径已切为 queue_occupied; psfp_metered
+        # 仅存于 R68b 前的历史 pkl. 此处按可用口径输出, 缺键时跳过避免误导。
+        util_aos_modes = d.get("aos_cqf_utilization_modes") or {}
+        util_cqf_modes = d.get("cqf_utilization_modes") or {}
+        util_key = "queue_occupied" if "queue_occupied" in util_cqf_modes else (
+            "psfp_metered" if "psfp_metered" in util_cqf_modes else None)
+        if util_key is not None:
+            util_aos = util_aos_modes.get(util_key, [None])[-1]
+            util_cqf = util_cqf_modes.get(util_key, [None])[-1]
+            print(f"[{group}/{dist}] latency cqf={lat_cqf:.3f} aos={lat_aos:.3f} | "
+                  f"util({util_key}) cqf={util_cqf:.2f}% aos={util_aos:.2f}%")
+        else:
+            print(f"[{group}/{dist}] latency cqf={lat_cqf:.3f} aos={lat_aos:.3f} | "
+                  f"util: 无可用口径键")

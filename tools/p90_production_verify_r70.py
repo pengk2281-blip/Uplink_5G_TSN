@@ -87,8 +87,8 @@ def main() -> int:
     config = package.get("config", {})
     fig910_meta = config.get("fig910_assumption_profile") or {}
     print("production config: gateway_aos_model="
-          f"{config.get('gateway_aos_model')}, "
-          f"fig10_utilization_mode={config.get('fig10_utilization_mode')}, "
+          f"{fig910_meta.get('gateway_aos_model')}, "
+          f"utilization_mode={config.get('utilization_mode')}, "
           f"profile={fig910_meta.get('profile')}")
     if fig910_meta.get("profile") != "fig910_aos_tail":
         print("WARNING: production pkl was not generated under fig910_aos_tail!")
@@ -157,8 +157,8 @@ def main() -> int:
 
     (ROOT / "logs" / "p90_production_verify_r70.json").write_text(
         json.dumps({"panels": panels, "detail": report,
-                    "config": {"gateway_aos_model": config.get("gateway_aos_model"),
-                               "fig10_utilization_mode": config.get("fig10_utilization_mode"),
+                    "config": {"gateway_aos_model": fig910_meta.get("gateway_aos_model"),
+                               "utilization_mode": config.get("utilization_mode"),
                                "profile": fig910_meta.get("profile")}},
                    indent=1),
         encoding="utf-8")

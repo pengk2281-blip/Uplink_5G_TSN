@@ -317,14 +317,15 @@ class ChannelModel:
         """
         计算路径损耗 (公式7-8)
 
-        Round 44 fix (2026-07-29): 论文忠实度修正 — 使用 FSPL d^-2.
-        论文 L845-846: "free space path-loss (FSPL) model"
-        论文 Eq.7: L_m = λ²/(16π²d²) = (λ/(4πd))² ∝ d^-2 (标准 FSPL)
-        论文 Eq.8: P = P × |h|² × L_m^η, FSPL 对应 η=1 → L_m^1 = d^-2
+        R44 (2026-07-29) 曾尝试 FSPL d^-2 读法后已回退 (assumptions.py
+        R68d 分析记录, L164-178): 论文 Eq.7 的 L_m = λ²/(16π²d²)
+        是 FSPL 基准式, 论文 Eq.8 P = P × |h|² × L_m^η 的 η 为公开参数
+        (Table III, R71); 登记读法 η=2 → d^-4, 生产物理统一为
+        path_loss_exponent=4.0 (R68d/R76).
 
         代码中 path_loss_exponent 直接是 d 的指数:
-          2.0 → d^-2 (FSPL, 论文明确声明)
-          4.0 → d^-4 (城市宏蜂窝, 之前使用但与论文 FSPL 声明矛盾)
+          4.0 → d^-4 (生产, eta=2 in L_m^eta, R68d/R76 登记)
+          2.0 → d^-2 (R44 FSPL 读法, 已回退; 仅 paper_fspl 遗留选项)
 
         阴影衰落和额外损耗是论文未说明的假设，默认关闭。
         返回线性值
@@ -336,8 +337,8 @@ class ChannelModel:
         if self.params.path_loss_model == "paper_fspl":
             path_gain = reference_gain / (d_m ** 2)
         elif self.params.path_loss_model == "paper_eta":
-            # Round 44: path_gain = reference_gain / d^path_loss_exponent
-            # path_loss_exponent=2.0 → d^-2 (FSPL, 论文 L845-846)
+            # path_gain = reference_gain / d^path_loss_exponent (直接为d的指数)
+            # 生产 exponent=4.0 → d^-4 (eta=2 in L_m^eta, R68d/R76; R44 d^-2 已回退)
             path_gain = reference_gain / (d_m ** self.params.path_loss_exponent)
         elif self.params.path_loss_model == "legacy_uma":
             path_gain = reference_gain / (d_m ** self.params.path_loss_exponent)

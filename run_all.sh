@@ -72,7 +72,8 @@ START_EPOCH=$(date +%s)
 mkdir -p "$OUT_DIR" results models
 
 # Check if trained CMA-PPO models exist for THIS track.
-# Fig.6/7/8 use track="agent" by default, which requires pre-trained models:
+# Fig.6/7 production protocol = --fig67-track static (R68e/R102/R116).
+# Fig.8 uses the agent track (requires pre-trained models):
 #   calibration -> models/cmappo_*.pt            (train_cmappo_aligned.py)
 #   fidelity    -> models/cmappo_*_fidelity.pt   (add --fidelity-rl)
 MODELS_MISSING=0
@@ -105,10 +106,9 @@ $PYTHON -u generate_paper_figures_v2.py \
     --eval-runs 10 \
     --tsn-trials 10 \
     --injection-counts 5000,10000,15000,20000,25000,30000,35000,40000,45000,50000,55000,60000 \
-    --utilization-mode psfp_metered \
-    --gateway-aos-model stratified_frame \
-    --fig910-assumption-profile fig910_public \
+    --fig910-assumption-profile fig910_aos_tail \
     --fig67-assumption-profile paper_public \
+    --fig67-track static \
     --config-track "$TRACK" \
     --results-file "$RESULT_NAME" \
     --output-dir "$OUT_DIR" \

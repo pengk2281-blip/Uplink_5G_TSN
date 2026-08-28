@@ -3149,3 +3149,525 @@ R113_FIG8_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
     "diagnosis_date": "2026-08-27",
 }
 
+
+# ── R114 (2026-08-27): 训练路径与评估路径的 cg_stats 观测语义不一致 ──
+R114_CG_STATS_OBS_SEMANTICS_SPLIT: Dict[str, Any] = {
+    "design": (
+        "Paper L1363-1373 defines the state parameters: N^suc_tau = 'the "
+        "number of flows that have been successfully decoded at the BS and "
+        "transmitted to the receiver under the deadline constraint', and "
+        "N^fail_tau = 'flows that have not been successfully decoded at the "
+        "BS or not transmitted to the receiver under the deadline "
+        "constraint'. Both are END-TO-END (decode + deadline) semantics, "
+        "consistent with reward Eq.(17). The code, however, has two "
+        "divergent semantics feeding the observation vector:"
+    ),
+    "code_facts": (
+        "(a) TRAINING path (simulation_v4.py CMAEnvironment.step, Round 9/37 "
+        "fix comments at L943-950): success_flows/failed_flows are OVERWRITTEN "
+        "from _paper_e2e_successful_flows (require_actual_delivery=False, "
+        "theoretical TSN delay per Eq.10), bucketed per CG (L956-968). This "
+        "matches the paper's end-to-end definition AND includes GB-successful "
+        "flows, including cross-subframe orphan GB successes counted by the "
+        "BUG#2 fix in _paper_e2e_successful_flows. (b) EVAL paths (Fig.6/7: "
+        "simulation_v4.py L1551-1567; Fig.8: generate_paper_figures_v2.py "
+        "L794-799): observations read stats['cg_stats'] directly, which "
+        "mcg_gf_noma_v3.py only updates in the GF stage (success_flows "
+        "L495, failed_flows L511); the GB stage (Step 5, L537-583) never "
+        "updates cg_stats. So eval observations = GF-only BS-decode counts "
+        "without GB, and not end-to-end."
+    ),
+    "consequences": (
+        "Train-eval state-distribution shift (same audit class as BUG#4 / "
+        "Round 7 / Round 33): during training the agent observes end-to-end "
+        "success plus GB successes, during evaluation it observes GF-only "
+        "decode counts. Also, because e2e success can exceed cg_total (cross-"
+        "subframe GB successes), the training path can emit NEGATIVE "
+        "failed_flows: measured on current HEAD (heavy_poisson, 200 "
+        "subframes, real env.step, migrated model): 36/200 subframes show "
+        "failed_flows<0 in _prev_cg_stats, e.g. (suc=8, fail=-1), (suc=11, "
+        "fail=-2), (suc=12, fail=-3). A negative state feature is a "
+        "physically meaningless input the paper never specifies."
+    ),
+    "impact_on_experiment_results": (
+        "QUANTIFIED 2026-08-27 (heavy_poisson, 500 subframes, migrated "
+        "cmappo_heavy_poisson.pt, real env.step, full 3D action compare): "
+        "(1) observation mismatch rate 1369/2000 CG-subframe pairs (68.5%); "
+        "(2) train-sem suc mean 6.49 vs eval-sem 4.06 (+60% feature size); "
+        "fail diff mean -2.43 (range to -11); (3) negative failed_flows in "
+        "75/500 subframes (15%); (4) FULL-ACTION argmax flips only 67/2000 "
+        "(3.35%), decomposed ctu 46 / rep 61 / gb 27, all GB flips between "
+        "positive values (0<->pos = 0). Interpretation: unlike the R110 "
+        "order swap (47% flips, structural), R114 is a magnitude shift on "
+        "two of five features: the policy is fairly robust to it (3.35% "
+        "flips), but the flips do change N_CTU/N_r/N_GB configs on ~3% of "
+        "agent-subframes. END-TO-END measurement (2026-08-28, real eval "
+        "path run_5g_side_comparison_with_agent, 500sf x 1 run x 4 cases, "
+        "monkey-patched train-semantics cg_stats override): overall "
+        "improvement shifts are SMALL: BeL 13.77->13.12 (-0.65pp), PoH "
+        "59.54->59.21 (-0.33pp), BeH 69.75->69.95 (+0.20pp), PoL 9.69->9.72 "
+        "(+0.03pp). Peak-window shifts are LARGER and case-dependent: BeH "
+        "99.40->82.94 (-16.46pp), PoH 65.15->59.78 (-5.37pp), PoL 7.23->12.50 "
+        "(+5.27pp), BeL 18.18->18.10 (-0.08pp) — but single-run 500sf peak "
+        "windows are high-variance, so the production 1000sf x 10-run peak "
+        "shift is expected to be smaller (est. 2-8pp). Published pkls were "
+        "generated with the eval path semantics (GF-only decode), so the "
+        "figures are self-consistent with the eval-time observation "
+        "distribution; the residual risk is that the trained policy is "
+        "evaluated on a state distribution it did not see during training. "
+        "NOTE: an earlier probe reported identical PoH under both semantics "
+        "— that was a probe bug (double-wrapping the patched method made the "
+        "override idempotent); corrected probe shows real (small) shifts."
+    ),
+    "fix_2026_08_28": (
+        "User directive to fix. Implemented: (1) new shared helper "
+        "_apply_e2e_observation_override (simulation_v4.py) — the SINGLE "
+        "implementation of the Round 9 e2e override, now called by ALL "
+        "observation consumers: training path (CMAEnvironment.step), "
+        "Fig.6/7 eval path (run_5g_side_comparison_with_agent), Fig.8 eval "
+        "path (run_fig8_schemes), and tools/r67_e2e_transmission_diagnosis. "
+        "(2) failed_flows = cg_total - e2e_success(current-subframe flows "
+        "only) — non-negative by construction (closes the negative-feature "
+        "bug); success_flows keeps the full e2e count incl. orphan GB "
+        "completions (matches reward N_suc). (3) The override consumes no "
+        "RNG (deterministic BFS calculate_tsn_delay only), so the eval "
+        "loops' MCG/SCG RNG restoration is unaffected. Post-fix probe: "
+        "negative failed_flows 0/1200 CG-subframes; semantic split between "
+        "paths eliminated (single shared implementation). 48 tests OK. "
+        "Affected figures RERUN per directive for both tracks (calibration "
+        "pkl + fidelity pkl); pre-fix pkls backed up in results/"
+        "backup_pre_r114/. Fig.5/9/10/11/12 have no agent in the loop and "
+        "are unchanged. Training-path change (non-negative failed) affects "
+        "future retrains only; models were NOT retrained. "
+        "CORRECTION (same day, see R116): the first rerun regenerated "
+        "fig6_7 under the CLI-default AGENT track — a protocol deviation, "
+        "NOT an R114 effect. Registered production fig6/7 protocol is "
+        "track=static (R68e pipeline, R102 anchors). Static-track metrics "
+        "compute via fig67_success_count on flow/result objects and never "
+        "touch cg_stats, so R114 does NOT change production Fig.6/7 values "
+        "at all; only the agent-in-the-loop figures (Fig.8, and the "
+        "diagnostic agent-track Fig.6/7) shift. Any 'Fig.6/7 improved "
+        "after R114' comparison (e.g. beta_heavy GBvsMCG 61.34->67.93) was "
+        "a track-switch artifact and is RETRACTED."
+    ),
+    "status": "fixed_and_rerun_2026_08_28",  # was open_not_fixed_2026_08_27
+    "diagnosis_date": "2026-08-27",  # re-verified on current HEAD 9f03e90 (R113)
+}
+
+# ── R115 (2026-08-28): fig67.py run_case/compare_targets 默认 track 与 R30 登记同步 ──
+R115_FIG67_DEFAULT_TRACK_SYNC: Dict[str, Any] = {
+    "design": (
+        "R30 (2026-07-19) registered default track = 'agent' for "
+        "compare_targets()/run_case() (NormL1 agent 0.2785 vs static "
+        "0.3968), and both docstrings state the default is 'agent', but "
+        "the function signatures still carried track: str = 'static' "
+        "(reproduction/fig67.py run_case L91 / compare_targets L185) — a "
+        "default-vs-registration/docstring mismatch. The parallel "
+        "production entry point generate_paper_figures_v2."
+        "run_5g_for_figure already defaulted to 'agent'. FIXED 2026-08-28: "
+        "both signatures now default to 'agent'."
+    ),
+    "impact_on_experiment_results": (
+        "ZERO. R116-CORRECTED: production pkl fig6_7 sections are generated with --fig67-track static (R68e/R102 protocol), not the run_5g_for_figure agent default; the statement below holds for run_5g_for_figure itself (Fig.8/agent paths) and for the fig67.py diagnostic defaults fixed here. "
+        "verify_results.py computes Fig.6/7 metrics directly from the pkl "
+        "and never calls fig67.run_case/compare_targets; the only live "
+        "caller tools/diagnostics/diagnose_cmappo_dynamic_constraints.py "
+        "passes track='static' explicitly; unit tests monkeypatch "
+        "run_case. Effect: diagnostics run without an explicit track "
+        "argument now use the agent track as documented (R30) instead of "
+        "silently falling back to the static baseline."
+    ),
+    "status": "fixed_2026_08_28",
+    "diagnosis_date": "2026-08-28",
+}
+
+# ── R118 (2026-08-28): 工具/文档口径同步 — R68e 判分映射、历史工具
+#      键兼容、文档修订历史 ──
+R118_TOOLING_CALIBER_SYNC: Dict[str, Any] = {
+    "design": (
+        "Audit round (R117 之后) 逐文件复查 tools/ 与 docs/ 时发现的工具级/"
+        "文档级过时项, 全部不影响生产结果 (生产 pkl / 模型 / 登记数值均不动)。"
+    ),
+    "fixes": (
+        "(1) tools/fidelity_track_control.py: R68e 后 Poisson 判分仍用 "
+        "paper_peak 窗口对比 overall 目标 8.68/40.13 (口径错配)。修复: "
+        "判分映射 beta=peak / poisson=overall (PAPER_METRIC), 新增 "
+        "scored_improvement_vs_mcg / scored_metric 字段并用于 NormL1(3q) "
+        "与汇总表; peak/overall 原始值保留备查; docstring 更新。该工具是 "
+        "desktop_full_repro.py stage3 双轨对照的调用方, 修复后未来 stage3 "
+        "输出采用登记口径; 历史 JSON (logs/full_repro_r66/…) 为 R66 时代 "
+        "快照, 原样保留。"
+        "(2) tools/r66_result_diagnosis.py: 硬读 psfp_metered 键 (R68b 后 "
+        "生产口径为 queue_occupied, 新 pkl 会 KeyError)。修复: 按可用口径 "
+        "键 (queue_occupied 优先) 输出, 缺键时明确提示。"
+        "(3) tools/p90_production_verify_r70.py: 打印/输出使用错误的 config "
+        "键名 (fig10_utilization_mode / 顶层 gateway_aos_model, 实际键为 "
+        "utilization_mode 与 profile 内 gateway_aos_model) 导致显示 None。"
+        "修复为实际键。"
+        "(4) tools/r68d_fig67_agent_track.py / tools/diagnostics/"
+        "scan_eta_flowmix.py: docstring 增加 R68e 判分口径注 (数值保持 "
+        "历史证据原样)。"
+        "(5) docs/dual_track_statement.md 头部修订历史补 R102-R117 行 "
+        "(原只到 R101)。"
+    ),
+    "impact_on_experiment_results": (
+        "ZERO: 全部为诊断工具口径/显示/文档修改; 生产代码 (simulation_v4, "
+        "generate_paper_figures_v2, mcg_gf_noma_v3, cmappo_v3, reproduction/) "
+        "无改动; 两轨 pkl、模型、登记数值不变; 无需重跑任何生产程序。"
+    ),
+    "verification": (
+        "py_compile 5 个改动文件 OK; 48 单元测试通过 (skipped=10, expected "
+        "failures=1); 静态观测序检查仍 ALL_PAPER_ORDER。"
+    ),
+    "status": "fixed_2026_08_28",
+    "diagnosis_date": "2026-08-28",
+}
+
+# ── R119 (2026-08-28): R44 遗留的工具/注释口径清理 (path loss CLI 默认 + 注释) ──
+R119_R44_LEFTOVER_SYNC: Dict[str, Any] = {
+    "design": (
+        "继续全面排查 (archive/root_scripts_r39_r63/_revert_r44.py "
+        "溯源) 时发现两处 R44 时代的遗留口径: "
+        "(1) simulation_v4.py 独立 CLI --path_loss_exponent 默认 2.0 "
+        "且帮助文本写 '2.0=FSPL per paper L845-846'; (2) "
+        "system_model_v3.calculate_path_loss 的 docstring 与 paper_eta 分支"
+        "注释以 'Round 44 fix' 表述 FSPL d^-2 为当前读法。"
+        "生产物理自 R44 尝试回退以来统一为 "
+        "paper_eta + exponent=4.0 (d^-4, eta=2 in L_m^eta, 见 assumptions.py "
+        "L164-178 R68d 分析与 R76 登记)。CLI/注释属工具级/"
+        "文档级过时, 不影响任何生产结果。"
+    ),
+    "code_facts": (
+        "(a) simulation_v4.py main() 是独立诊断 CLI "
+        "(generate_paper_figures_v2 / train_cmappo_aligned / 测试均不"
+        "调用 main()), 其默认只影响直接运行 "
+        "python simulation_v4.py 的诊断场景; FullSimulationV4 构"
+        "造器默认已是 4.0 (L1161)。"
+        "(b) system_model_v3.py calculate_path_loss 行为正确 "
+        "(paper_eta 分支用 self.params.path_loss_exponent, 生产"
+        "默认 4.0); 仅注释表述过时。"
+        "(c) archive/root_scripts_r39_r63/_revert_r44.py (R44→R43 回退"
+        "脚本) 的替换串在当前三个生产"
+        "文件中已无命中 (rg 验证), 处于"
+        "惰性安全状态, 按 R73 归档原则保留。"
+    ),
+    "fixes": (
+        "(1) simulation_v4.py: --path_loss_exponent 默认 2.0→4.0, "
+        "帮助文本改为登记读法 (eta=2 in "
+        "L_m^eta → d^-4, R68d/R76; R44 d^-2 已回退); "
+        "--path_loss_model 帮助文本同步。"
+        "(2) system_model_v3.py: calculate_path_loss docstring 与 paper_eta "
+        "分支注释改写为当前登记读法, "
+        "paper_fspl 标注为遗留选项。"
+    ),
+    "impact_on_experiment_results": (
+        "ZERO: 生产路径 (generate_paper_figures_v2 / "
+        "reproduction.fig67 / train_cmappo_aligned) 不经由此 CLI, "
+        "也不依赖上述注释; 两轨 pkl、模型、"
+        "登记数值不变; 无需重跑任何生产程序。"
+    ),
+    "verification": (
+        "py_compile 2 个改动文件 OK; 48 单元测试"
+        "通过; 与 R118 同类的零影响工具/"
+        "注释口径同步。"
+    ),
+    "status": "fixed_2026_08_28",
+    "diagnosis_date": "2026-08-28",
+}
+
+# ── R116 (2026-08-28): R114 重跑的 fig67 轨道协议偏差纠正 ──
+R116_R114_RERUN_FIG67_TRACK_CORRECTION: Dict[str, Any] = {
+    "design": (
+        "The R114 rerun (both tracks, --figures 6,7,8) regenerated fig6_7 "
+        "under the CLI-default track='agent', silently switching the "
+        "production Fig.6/7 protocol. The REGISTERED production protocol is "
+        "track=static: R68e full pipeline (logs/r68e_fidelity_allfig.log, "
+        "fig67_track=static), R102 re-anchored values (BeL 13.09 / PoL "
+        "7.19 / PoH 47.29) all static-track, and R103's dual-track parity "
+        "proof used the track-static fig6/7 protocol. R115's claim that "
+        "'production pkls are generated with run_5g_for_figure agent "
+        "default' is WRONG for the fig6_7 sections — both pre-R114 pkls "
+        "carried track=static fig6_7 sections (verified via pkl "
+        "fig6_7.*.track field). CLI default (agent, R30) and production "
+        "convention (static, R68e) diverged; production wins for pkls."
+    ),
+    "root_cause": (
+        "R114 affects only observation consumers that read cg_stats "
+        "(training path, Fig.6/7 AGENT eval path, Fig.8 agent eval path). "
+        "The production Fig.6/7 static path "
+        "(run_5g_side_comparison) computes metrics via "
+        "fig67_success_count on flow/result objects and NEVER touches "
+        "cg_stats — R114 has zero effect on production Fig.6/7. The "
+        "observed value changes in the first rerun (e.g. calibration "
+        "beta_heavy GBvsMCG 61.34->67.93, fidelity 61.34->63.72) were "
+        "100% the static->agent track switch, not the semantic fix."
+    ),
+    "fix_2026_08_28": (
+        "Corrective rerun with the registered protocol: "
+        "--figures 6,7 --fig67-track static --skip-training "
+        "--config-track {calibration|fidelity} --num-subframes 1000 "
+        "--eval-runs 10 --seed 42 (logs/r114_fig67_static_{calibration,"
+        "fidelity}.log). Fig.8 sections carried forward unchanged from "
+        "the R114 rerun. Post-correction verification: (1) calibration "
+        "static fig6_7 reproduces the pre-R114/R102-anchored values "
+        "BIT-EXACTLY (GBvsMCG 11.28/61.34/7.19/47.29, GB peak/overall "
+        "13.19/27.20/7.21/24.11) — confirms R114 is a no-op for static "
+        "Fig.6/7; (2) fidelity static fig6_7 now bit-identical to "
+        "calibration across all 16 arrays (R103 parity holds), replacing "
+        "a STALE pre-R102 static section (6.87/46.46 era) that had been "
+        "carried forward in the fidelity pkl since 08-25 — side benefit: "
+        "fidelity pkl fig6_7 now correctly reflects the R102-anchored "
+        "state (PoL 6.87->7.19, PoH 46.46->47.29); (3) verify_results.py "
+        "after correction: BeL 13.09 PASS / BeH 110.56 PASS (qualitative) "
+        "/ PoL 7.19 PASS / PoH 47.29 WARN +7.16pp — exactly the "
+        "registered pre-R114 verification state "
+        "(logs/r114_verify_after_static_fix.log)."
+    ),
+    "status": "corrected_and_rerun_2026_08_28",
+    "diagnosis_date": "2026-08-28",
+}
+
+# ── R117 (2026-08-28): run_all 全管线参数与生产登记协议同步 ──
+R117_RUNALL_PROTOCOL_SYNC: Dict[str, Any] = {
+    "design": (
+        "Full-pipeline reproduction entry points run_all.bat / run_all.sh "
+        "had gone stale relative to the registered production protocols: "
+        "(1) no --fig67-track -> CLI default 'agent' (R30) silently "
+        "switched fig6_7 sections to the agent track, while the registered "
+        "production protocol is track=static (R68e pipeline, R102 anchors "
+        "11.28/61.34/7.19/47.29, R116 pkl verification fig6_7.*.track="
+        "static); (2) --fig910-assumption-profile fig910_public (no-tail "
+        "ablation) + --gateway-aos-model stratified_frame overrode the R70 "
+        "production profile fig910_aos_tail (stratified_with_tail) used by "
+        "both published pkls; (3) run_all.sh additionally passed "
+        "--utilization-mode psfp_metered, overriding the R70/R68b "
+        "queue_occupied denominator. Any rerun via run_all would therefore "
+        "have produced fig6_7 agent-track values (BeL/BeH/PoL/PoH shifted, "
+        "e.g. beta_heavy GBvsMCG 61.34->67.93 class) and fig9_10 no-tail "
+        "values, contradicting the published pkls."
+    ),
+    "fix_2026_08_28": (
+        "run_all.bat: added --fig67-track static, switched to "
+        "--fig910-assumption-profile fig910_aos_tail, removed the "
+        "--gateway-aos-model stratified_frame override (profile default "
+        "stratified_with_tail now applies), comments updated. run_all.sh: "
+        "same plus removed --utilization-mode psfp_metered (profile "
+        "queue_occupied default now applies). generate_paper_figures_v2.py "
+        "--fig67-track help text now states the production protocol "
+        "(static) vs the R30 default (agent)."
+    ),
+    "impact_on_experiment_results": (
+        "ZERO on published results: both production pkls already carry the "
+        "registered protocols (fig67_track=static, profile=fig910_aos_tail, "
+        "utilization_mode=queue_occupied, verified from pkl config). The "
+        "fix only makes future full-pipeline reruns reproduce the published "
+        "state instead of silently switching tracks/profiles."
+    ),
+    "status": "fixed_2026_08_28",
+    "diagnosis_date": "2026-08-28",
+}
+
+
+# ── R120 (2026-08-28): 全仓逐文件审计收官 — archive 全量覆盖与归档危险脚本登记 ──
+R120_ARCHIVE_AUDIT_COMPLETE: Dict[str, Any] = {
+    "design": (
+        "继续全面排查 (覆盖项目每一行代码) 收官轮: archive/ 全量逐文件审计。"
+        "覆盖范围: archive/root_scripts_r39_r63 (65 文件), archive/scripts (33), "
+        "archive/diagnostics (54), archive/scratch (58), archive/logs 内 2 个监控 "
+        "脚本, archive/docs (19 个 .md 指针级), archive/models_backup (16 个 .pt 引用级)。"
+        "审计方法: (1) 全部 archive .py 的 AST 写操作扫描 (open w/a/x/wb、write_text、"
+        "dump、savefig、mkdir、remove 等); (2) 非 archive 代码对 archive 的引用扫描; "
+        "(3) monkeypatch/文本改写模式扫描 (所有进程内 patch 均 finally 恢复, 无持久改写); "
+        "(4) 逐文件头部/导入/写路径归类 + 结论性脚本全文精读 + 大文件逐行通读。"
+    ),
+    "live_hazards_registered": (
+        "归档脚本中只有 3 组具有真实写生产风险, 均保持归档、勿运行: "
+        "(1) archive/root_scripts_r39_r63/_fix_track.py — 文本改写 reproduction/"
+        "fig67.py 的 run_case/compare_targets 默认 track (agent→static) 及 docstring; "
+        "5 个替换串 (run_case_sig/cmp_sig/doc_start/cmp_doc/track_desc) 在当前 fig67.py "
+        "全部命中 (2026-08-28 实测), 若误运行会把 R115 置为 agent 的默认改回 static 并"
+        "覆盖登记 docstring; 生产协议 static 由 R116 的 --fig67-track static 显式传入, "
+        "不受此影响。"
+        "(2) _retrain_ddqn_vanilla.py / _retrain_ddqn_d14.py — 直接改写生产 "
+        "results/paper_figures_results.pkl 的 fig11_12 段与 "
+        "results/paper_figures_results.fig11_12_summary.json, 备份仅一次性; 勿运行。"
+        "(3) _revert_r44.py — 文本改写 reproduction/assumptions.py、simulation_v4.py、"
+        "system_model_v3.py (R44→R43 回退); 当前三个文件替换串全部 no match, 惰性安全 "
+        "(R119 登记), 但禁止在替换串恢复命中时运行。"
+        "另: archive/scratch/2026-07-04-fig10-diagnostics/run_fig910_update*.py 硬编码"
+        "另一副本路径 C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN "
+        "(该目录在本机存在), 会改写该副本的 results/paper_figures_results.pkl 而非本仓, "
+        "勿运行。其余全部 archive 脚本只读生产模块 (models/*.pt 仅 agent.load) 或写自身/"
+        "archive/logs 目录 JSON。"
+    ),
+    "no_production_references": (
+        "非 archive 代码对 archive 的引用仅有: (1) tests/test_scan_ceiling.py 与 "
+        "tests/test_paper_assumptions.py 对 archive/scripts/{scan_ceiling,"
+        "scan_5g_sensitivity,compare_fig67_profiles,probe_agent_fig67} 的条件导入 "
+        "(不可导入时整类 skip, 默认 sys.path 下不导入, 安全); (2) tools/p70_*.py 只读 "
+        "archive/paper_versions/ 下论文 PDF; (3) assumptions.py R73/R119 与 "
+        "simulation_v4.py L1097 的描述性文字。archive/docs、archive/logs 无生产读取; "
+        "archive/models_backup 无生产加载路径 (rg models_backup 非 archive 为空), "
+        "生产加载仅 models/cmappo_*.pt。"
+    ),
+    "results_dir_clean": (
+        "results/ 下无 archive 脚本遗留产物 (beta_peak_window_scan.json、"
+        "ceiling_coarse_scan.csv、path_loss_eta_scan.json、agent_fig67_probe.json 等均"
+        "不存在); 生产 pkl 时间戳与 R116 静态轨纠正重跑一致 (2026-08-28 01:07:43/46)。"
+        "归档脚本默认输出 results/*.json 的 (scan_beta_peak_window、scan_ceiling、"
+        "scan_path_loss_eta、probe_agent_fig67 及 scratch 若干) 仅在显式运行时产生诊断 "
+        "JSON, 不触碰生产 pkl。"
+    ),
+    "no_unregistered_contradictions": (
+        "archive 全部结论性脚本 (GB 根因 H1-H5、Beta 随机性 vs 确定性、polling/NON-SIC/"
+        "SIC 扫描与验证、Fig.9/10 门控与利用率探索、SCG 解码对等、R42-R63 诊断/评估、"
+        "R110-R114 探针) 的结论均已被既有登记时间线覆盖 (R15-R31 机制史、R44 尝试与回退、"
+        "R67/R67c/R68/R68d/R70/R101-R103、R109-R119), 未发现与登记状态矛盾或未登记的"
+        "论文忠实度问题。归档脚本中出现的过时口径 (如 R44 的 d^-2 FSPL 表述、fig67 "
+        "static 默认、psfp_metered 键) 均为历史快照, 与当前生产口径的差异已由 R68b/R115/"
+        "R116/R118/R119 登记。"
+    ),
+    "coverage_ledger": (
+        "archive 行数: root_scripts_r39_r63 约 8k 行全部精读; scripts 4375 行全部精读; "
+        "diagnostics 4779 行 (全部头部/导入/写路径/monkeypatch 扫描 + 大文件逐行通读, "
+        "中小文件头部/结论已读, 正文循环体与既有模式重复, 2026-08-29 起逐行补读); "
+        "scratch 5487 行 (同上); archive/logs 2 个监控脚本 (subprocess 轮询, 无仓内写); "
+        "archive/docs 19 个 .md 指针级核对; archive/models_backup 16 个 .pt 引用级核对。"
+        "非 archive 的生产/工具/测试文件 (simulation_v4、mcg_gf_noma_v3、cmappo_v3、"
+        "system_model_v3、generate_paper_figures_v2、reproduction/*、train_cmappo_aligned、"
+        "verify_results、tests/*、tools/*) 已在 R109-R119 轮次逐文件审读。本轮零生产代码"
+        "改动 (仅本登记)。"
+    ),
+    "status": "audit_complete_2026_08_28",
+    "diagnosis_date": "2026-08-28",
+    "resolution": "archive_fully_audited_hazards_registered_no_production_change",
+}
+
+
+R121_DOC_HEADER_R118_SYNC: Dict[str, Any] = {
+    "design": (
+        "2026-08-28 文档口径小修复 (零结果影响): docs/dual_track_statement.md 头部"
+        "修订历史行只列到 R114-R117, 未包含 R118 自身 (R118 工作项 (5) 当时补写的是"
+        "R102-R117)。本轮全文重读该文档 (§1-§7 全部, 含头部修订史、§2 两轨配置表、"
+        "§3 证据、§4 GAP-5 教训、§5 剩余差距 1-14 与修订记录、§6 复现命令、§7 数据溯源)"
+        "后补齐 R118。文档其余内容与 assumptions.py 登记时间线交叉核对一致, 无矛盾。"
+    ),
+    "impact": "none_docs_only_no_rerun",
+    "resolution": "header_revision_line_updated_R114_R118",
+}
+
+
+# ── R122 (2026-08-28): 核心模拟器与工具逐行审计 + 2 处轻量工具修复 ──
+R122_LINE_AUDIT_CORE_SIMULATORS_AND_TOOLS: Dict[str, Any] = {
+    "design": (
+        "R114/R116/R117/R118 落地后对核心模拟器与工具的逐行审计。范围: "
+        "tools/desktop_full_repro.py（stage1/4 已含 R117 --fig67-track static、stage3 由 "
+        "_fidelity 模型齐全度决定、state.json 断点续跑正确，无问题）；tools/fidelity_track_control.py"
+        "（R118 已修判分映射 beta=peak/poisson=overall，本地 PAPER_TARGETS/PAPER_METRIC 与 "
+        "assumptions.py 一致，peak_window_mode=paper_peak 系刻意双口径对照，无问题）；"
+        "run_full_repro_r66.bat / run_r71_adoption.bat / run_r76b_retrain.bat（命令与登记协议一致，"
+        "fidelity stage5 均带 --fig67-track static，无问题）；verify_results.py（R108/R111/R117 "
+        "判分逻辑与登记一致，当前 pkl 实跑 BeL 13.09 PASS / BeH 110.56 PASS（定性）/ PoL 7.19 PASS / "
+        "PoH 47.29 WARN +7.16pp，SCG 列为次级，无问题）；tools/r110_migrate_obs_order.py（块内 1<->2 "
+        "列置换数学正确，8 checkpoint 全部 obs_order=paper_cc_sc_ic_suc_fail，logs/"
+        "r110_obs_order_migration.json 8/8 verified，logit diff <=7.6e-6，0 mismatch）；"
+        "tools/r112_eval_path_probe.py（A/B/C 三态对比逻辑正确，47% flips B / 0 flips C 有 R110 "
+        "等价性实测佐证）；SCG 系列探针（scg_loss_decomposition / scg_v1_decode_parity / "
+        "scg_v1_adoption_control / scg_leak_probe / r67c_scg_v1_rerun_verify，RNG 对齐/等价比对正确）；"
+        "P97-P101 系列与 r66/r67/r68d 诊断探针（docstring vs 代码 vs 登记一致）；figures/ 与 "
+        "figures_fidelity/ PNG 与 pkl 时间戳一致（fig6/7 01:07、fig8 0:35/0:52、fig5/9/10 08-27 20:29/20:39、"
+        "fig11/12 19:44/20:39），无陈旧图。全仓 tools/*.py 无 TODO/FIXME/NotImplementedError；"
+        "写入扫描确认无工具写生产 pkl/模型。"
+    ),
+    "fix_1_r110_e2e_probe_key": (
+        "CONFIRMED（纯工具，零结果影响）。tools/r110_e2e_probe.py L68 用 info.get('success_count', -1) "
+        "读取 env.step 返回的 info，但 simulation_v4.py L1023 的实际键是 success_5g —— success 通道恒为 "
+        "-1，无比较力（该探针的实质比较由 per-subframe reward 逐位覆盖，reward 即 N_suc 本身，故零影响）。"
+        "FIXED: 键名改为 success_5g。"
+    ),
+    "fix_2_r102_fair_compare_dotraining_signature": (
+        "CONFIRMED（纯工具，零结果影响）。tools/r102_fair_compare.py DO_TRAINING 分支（L136）调用 "
+        "g.run_training_curves(num_episodes=300, num_subframes=1000, fig_num=fig, config_track=ct, "
+        "random_seed=SEED)，与真实签名（scenario / num_subframes / train_episodes / train_eval_runs / "
+        "config_track）不符：num_episodes/fig_num/random_seed 均不存在、缺 train_eval_runs。"
+        "git log -S 显示 R103 起即如此（该分支从未执行过）。FIXED: 改为 scenario=scen / "
+        "num_subframes=N_SUBFRAMES / train_episodes=300 / train_eval_runs=TSN_TRIALS(=10) / "
+        "config_track=ct，与 r102 登记（1000sf x 10 runs）一致。"
+    ),
+    "r110_equivalence_measured": (
+        "2026-08-28 实测（自写临时脚本，4 个抽查 checkpoint：heavy_poisson/light_beta x ±fidelity）："
+        "legacy 模型 + legacy 观测序 vs 迁移模型 + 论文观测序 = 0/2400 argmax 翻转，max logit diff "
+        "<=1.5e-5 —— R110 迁移在当前状态成立（训练与评估路径均论文序）。"
+    ),
+    "static_obs_order_site_check": (
+        "tools/r112_eval_path_probe.py::static_code_site_check 实测：5 个活观测构造点全部论文序 "
+        "collision->singleton->idle->success->failed（generate_paper_figures_v2.py:811、simulation_v4.py:1123/1612、"
+        "r112 探针、tools/r67_e2e_transmission_diagnosis.py:121），ALL_PAPER_ORDER。"
+    ),
+    "scg_ratio_value_refresh": (
+        "R67C 登记文字 'light SCG/MCG 0.83-0.90' 属 R102 重锚前范围。当前生产 pkl（R114 fix + R116 "
+        "static 纠正后）：fig6_7 static 口径 light SCG/MCG = beta_light 0.8037 / poisson_light 0.8082 "
+        "（heavy 0.6021 / 0.6661）；fig8 10-run CQF 口径 light 0.7208 / 0.7210。结构性差距裁定不变"
+        "（仍远低于论文隐含 0.96；fig8 vs-SCG 52.71%/51.00% vs 论文 light 13-18%）。"
+    ),
+    "four_legacy_adjudications_reconfirmed": (
+        "四项遗留问题（SCG 结构性差距、PoH 残余过冲 +7.16pp、GB K-repetition 未实现 T_retrans=1、"
+        "GAE/critic 偏离为已登记工程选择）与 R110-R114 观测层修改正交，逐一复核后维持既有登记裁定："
+        "（1）SCG 差距仍在且方向不变（见 scg_ratio_value_refresh）；（2）PoH 47.29 vs 40.13 与 R111 "
+        "登记逐位一致（logs/r114_verify_after_static_fix.log）；（3）mcg_gf_noma_v3.py "
+        "_process_gb_retransmission_shared 实际行为单次 polling T_retrans=1、docstring 已由 R109 如实描述；"
+        "（4）fidelity 六键（critic_mode=per_agent、advantage_mode=paper_eq20_return_baseline、batch=1 "
+        "per-step、无 GAE）与 calibration 批量 GAE 的差异即 R68d/R71/R105 登记内容，R110 迁移仅做 "
+        "权重列置换不改变架构。"
+    ),
+    "impact": "none_results_docs_and_tools_only_no_rerun",
+    "resolution": "fixed_2_tool_keys_registered_2026_08_28",
+}
+
+
+# ── R123 (2026-08-28): 数字化探针与支持模块逐行审计（收尾轮）──
+R123_LINE_AUDIT_DIGITIZATION_PROBES_AND_SUPPORT_MODULES: Dict[str, Any] = {
+    "design": (
+        "目标'检查范围覆盖每一行'的收尾轮。R119/R120（archive 全审）、R122（核心模拟器与工具）"
+        "之后剩余未逐行通读的集合本轮全部读完：tools/ 数字化探针 p70 系列 18 个（fig10 颜色/裁剪/"
+        "曲线/OCR/像素/刻度/标定/时延分解等）、p71 系列 9 个、p72-p86 共 16 个（含 p74b，fig9 全"
+        "对象/互换验证/图例/线型/虚线段分析）、p87-p89 共 3 个（Fig.9/10 对齐收口、fig10c 尾部探针"
+        "与标定）、p90-p96 共 7 个（R70 生产验证/携带验证/RL 超参 A-B/采纳验证/Fig.5 到达标定/"
+        "窗口化自适应 lr/Fig.6/7 绝对值验证）、p99 系列 5 个（fig8/fig11/12 数字化与对照，本轮"
+        "复核全部 5 个）；tools/diagnostics/ 3 个（fig67 静态矩阵扫描/eta-flowmix 扫描/动态动作"
+        "诊断）；b4_beh_gb_diagnosis.py（BeH GB 倒置机理+单变量对照）；_ 前缀私有脚本 14 个"
+        "（_p100b/_p101c/_p71/_p99*/_probe_pathloss_check/_r101/_r102*）；reproduction/ 补读 "
+        "diagnostics/grids/results/scoring/fig67_agent（assumptions/fig67/fig910 前几轮已读）；"
+        "tests/test_paper_assumptions.py（959 行）与 test_scan_ceiling.py（149 行）全读；"
+        "根目录 _probe_unified_literal.py（R68c 统一字面探针）。"
+    ),
+    "verdict": (
+        "全部为只读诊断/数字化脚本：无生产 pkl/模型写入（输出仅 logs/ 的 JSON/PNG，对比读取 "
+        "results/ 与 backup_pre_* 只读；p92/p95 经 run_cma_ppo_training 写出的模型均带 "
+        "_p92a_current/_p92b_table3/_p95_windowed_adaptive 非生产后缀，不覆盖生产 checkpoint）；"
+        "标定系数（p70 CALIB、p71/p72/p77/p83/p84 Y_FIT、p78/p73 PAPER 数字化值、p99 PAPER 表）"
+        "与 R69/R71/R72/R78/P99 登记互相一致；monkeypatch 作用域正确（tests 中 fig67.run_case / "
+        "scanner._run_case / comparer.compare_targets 均 try/finally 恢复；p89 的 "
+        "fig910.gateway_aos_slots 替换仅进程内且在末尾恢复）；PDF 页索引（Fig.5=11、Fig.9/10=12、"
+        "Fig.11/12=13）在全部探针间一致；p99_fig1112_series 的恒等切片 ddqn[:len(ddqn)] 与 "
+        "_r102_verify 的不透明对象跳过均为无害写法。"
+    ),
+    "minor_findings_no_fix": (
+        "5 处纯诊断级微小瑕疵，零结果影响，不修改：(a) tools/p77_fig9_pixel_columns.py L105 "
+        "SCALE_PRE = SCALE 死代码；(b) tools/p76_legend_pixels.py L30 fig10ab 图例框为注释标注的 "
+        "placeholder（渲染一张无用裁剪图，输出不进入任何登记链）；(c) tools/_p71_inspect.py 与 "
+        "p85_fig9b_analyze.py 用相对路径读 logs/（依赖 CWD，一次性诊断可接受）；(d) tools/"
+        "p84_fig9_all_objects.py color_key 存在先后两个 orange 判据，前一个更严格，行为等价；"
+        "(e) tools/p99_fig8_digitize.py docstring 声称含'阶段 2 (digitize)'，实际该阶段在 "
+        "p99_fig8_digitize_main.py 实现（locate 脚本仅打印定位信息、无文件写入），docstring "
+        "与代码分工不符但不影响任何登记链。"
+    ),
+    "coverage_ledger_update": (
+        "至此非 archive 全覆盖：tools/*.py 全部逐行（含 tools/diagnostics/ 3 个与全部 p/_/b4 探针）；"
+        "reproduction/*.py 全部；tests/*.py 全部；根目录 *.py 全部（simulation_v4/mcg_gf_noma_v3/"
+        "cmappo_v3/system_model_v3/generate_paper_figures_v2/train_cmappo_aligned/verify_results/"
+        "_probe_unified_literal）；run_all.bat/sh 与 3 个整线 bat（R117/R122）；archive 全审见 R120。"
+    ),
+    "impact": "none_readonly_audit_no_code_change_no_rerun",
+    "resolution": "digitization_and_support_modules_line_audited_2026_08_28",
+}

@@ -134,11 +134,11 @@ def main() -> int:
                 g.seed_all(SEED)
                 print(f"[3/3] fig{fig} {ct}…", flush=True)
                 curves = g.run_training_curves(
-                    num_episodes=300,
+                    scenario=scen,
                     num_subframes=N_SUBFRAMES,
-                    fig_num=fig,
+                    train_episodes=300,
+                    train_eval_runs=TSN_TRIALS,
                     config_track=ct,
-                    random_seed=SEED,
                 )
                 # agent objects are not comparable; drop them for storage
                 clean = {}
