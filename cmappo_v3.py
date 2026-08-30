@@ -59,9 +59,6 @@ class PPOConfig:
     lr_min: float = 1e-5          # 学习率下限
     lr_adv_threshold: float = 5.0  # D5 fix: |adv_mean| 阈值, 低于此值认为接近局部最优
     lr_decay_factor: float = 0.95  # 条件性降 lr 衰减因子
-    # lr_total_steps 保留用于诊断 (D5 fix 后不再用于 cosine annealing)
-    lr_total_steps: int = 6300    # 诊断用: 训练总 update 次数
-
     # 训练参数
     # P1.1 fix (2026-07-13): batch_size 64 > update_interval 50 导致
     # 训练中每 50 步检查更新时 buffer 不满阈值，实际每 episode 只更新一次。
@@ -316,11 +313,6 @@ class ExperienceBuffer:
 
     def sample(self, batch_size: int):
         return random.sample(self.buffer, min(batch_size, len(self.buffer)))
-
-    def sample_by_indices(self, indices: List[int]):
-        """按指定索引抽样（用于跨智能体对齐）"""
-        buf = list(self.buffer)
-        return [buf[i] for i in indices]
 
     def get_all(self) -> list:
         """按插入顺序返回全部经验（用于GAE计算，需要保持时序）"""
@@ -880,9 +872,10 @@ class DDQNNetwork(nn.Module):
     与 PPO CriticNetwork (L212-239) 对称. 这使 Q 目标条件化于所有智能体状态,
     消除 IQL 的非平稳目标问题 (其他智能体策略变化导致 Q 目标漂移).
 
-    论文 L2320-2322 "CMA-DDQN" 前缀 "CMA" (Cognitive Multi-Agent) 暗示多智能体
-    协调. 集中式 Q-learning 是 CTDE 框架下的 DQN 对应, 与 PPO 的 CTDE 对称,
-    是公平对比.
+    论文 L194-196 定义 CMA = "cooperative multi-agent"（协作多智能体，
+    R129 更正：原注释误写为 Cognitive）；L1307 章节标题亦为 "COOPERATIVE
+    MULTI-AGENT PROXIMAL POLICY OPTIMIZATION APPROACH"。集中式 Q-learning
+    是 CTDE 框架下的 DQN 对应, 与 PPO 的 CTDE 对称, 是公平对比.
 
     Round 38 fix (2026-07-21): LayerNorm 稳定训练, 是 DQN 工程惯例.
     """

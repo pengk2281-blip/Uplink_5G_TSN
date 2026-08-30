@@ -97,6 +97,29 @@ def static_code_site_check():
     return ok
 
 
+def _obs_perm_matrix():
+    # paper (cc, sc, ic, ...) -> legacy (cc, ic, sc, ...): swap idx 1/2 per 5-block
+    perm = np.arange(20)
+    for b in range(0, 20, 5):
+        perm[b + 1], perm[b + 2] = perm[b + 2], perm[b + 1]
+    return perm
+
+
+def _is_permuted_migration(agent_old, agent_new) -> bool:
+    """True if agent_new is still the column-permuted migration of agent_old
+    (R110 era): first-layer weights of every actor equal the old weights with
+    the obs-order permutation applied. False once models were retrained
+    (R124/R125) — weights then differ beyond any permutation."""
+    perm = torch.tensor(_obs_perm_matrix(), dtype=torch.long)
+    with torch.no_grad():
+        for a_old, a_new in zip(agent_old.actors, agent_new.actors):
+            w_old = a_old.feature_net[0].weight
+            w_new = a_new.feature_net[0].weight
+            if not torch.equal(w_new[:, perm], w_old):
+                return False
+    return True
+
+
 def main():
     static_ok = static_code_site_check()
     paper_obs = collect_real_obs()
@@ -130,7 +153,22 @@ def main():
     print(f"A vs C (paper obs on migrated model, good state): {flips_C}/{total} = {100*flips_C/total:.1f}%")
     print(f"logit diff A-B: p50={np.median(ld):.3f} max={ld.max():.3f}")
     print()
-    print("OVERALL:", "PASS" if (static_ok and flips_C == 0) else "FAIL")
+    # R112-era criterion (flips_C == 0) assumed agent_new was the column-
+    # permuted migration of agent_old — bit-equal by construction. Since
+    # R124/R125 the production model is RETRAINED from scratch: its argmax
+    # actions are unrelated to the pre-R110 backup (independent training
+    # runs on a 256-way joint action space), so A-vs-C flips are expected
+    # and carry NO obs-order information. Post-retrain, order correctness
+    # rests on the static check (all live obs sites, training AND eval,
+    # emit paper order). B-vs-C is reported as the order-mismatch impact
+    # on the production model (informational).
+    retrain_era = not _is_permuted_migration(agent_old, agent_new)
+    if retrain_era:
+        print("[retrain era] production model is a retrain: A-vs-C vs "
+              "pre-R110 backup is informational only (independent runs)")
+        print("OVERALL:", "PASS" if static_ok else "FAIL")
+    else:
+        print("OVERALL:", "PASS" if (static_ok and flips_C == 0) else "FAIL")
 
 
 if __name__ == "__main__":

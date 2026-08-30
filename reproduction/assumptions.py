@@ -57,6 +57,15 @@ PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
 # determine whether the discrepancy arises from a label swap in the
 # paper's prose, a different traffic-model parameterisation, or another
 # unpublished configuration detail.
+#
+# ── UPDATE (R141, 2026-08-30) ─────────────────────────────────────
+# The swap hypothesis above is SUPERSEDED for the current production
+# configuration. R67c (2026-08-06) reverted the P2.3 drop order to
+# cap-first; the production fig9_10 rerun then gives es_cl @60k:
+# Beta +84.68% vs paper 82.22% (+2.46pp), Poisson +76.96% vs paper
+# 70.29% (+6.67pp) — direction consistent with the paper's literal
+# claim (82.22% > 70.29%), no label swap required. The 2026-07-05 note
+# above remains as the historical record of the pre-R67c state.
 
 PAPER_SCG_TARGETS: Dict[Tuple[str, str], Dict[str, float | str | bool]] = {
     ("poisson", "heavy"): {
@@ -1073,8 +1082,12 @@ R68D_EQ20_RETURN_BASELINE: Dict[str, Any] = {
         "Production wiring: train_cmappo_aligned.py --fidelity-rl and "
         "generate_paper_figures_v2.py Fig.11/12 fidelity branch both set "
         "advantage_mode=paper_eq20_return_baseline + adaptive_lr=False "
-        "(lr schedule is an undisclosed paper detail; the D5 threshold=5.0 "
-        "was designed for GAE batch scale, not per-step single-sample)."
+        "(lr mechanism is disclosed at paper L2329-2339 (per-iteration adaptive "
+        "adjustment, conditional decay near local optimum); its parameters "
+        "(threshold/rate/floor) are undisclosed; the D5 threshold=5.0 was "
+        "designed for GAE batch scale, not per-step single-sample. Fidelity "
+        "track disables adaptive_lr as an R68d engineering tradeoff (per-step "
+        "pathology), not because the paper lacks the mechanism; see R134)."
     ),
     "status": "adopted_ab_validated",
     "diagnosis_date": "2026-08-15",
@@ -2619,7 +2632,13 @@ R106_FIG11_12_AXIS_SEMANTICS_AND_MAGNITUDE: Dict[str, Any] = {
         "vs code set_ylabel('Reward')). (c) Check Algorithm 4 vs Table III "
         "episode duration: Algorithm 4 Input T_episode = TOTAL episode "
         "count (=300), single episode spans T_sub=1000 subframes per Table "
-        "III — code's DEFAULT_SUBFRAMES=1000 matches published T_sub."
+        "III — code's DEFAULT_SUBFRAMES=1000 matches published T_sub. "
+        "[CORRECTED 2026-08-29 by R135: the ‘(=300)’ is NOT published — "
+        "Table III has no T_episode row and the paper text has no 300; the "
+        "paper’s Fig.11/12 x-axis (Episode index 0-100, OCR-verified) is the "
+        "only published training-length evidence. 300ep is a project_memory "
+        "engineering constraint (README L487).] See "
+        "R135_FIG1112_EPISODE_AXIS_ADJUDICATION."
     ),
     "diagnosis": (
         "Y-axis LABEL semantic match: code's old label 'Reward' matches "
@@ -3707,4 +3726,861 @@ R124_R114_FIX_RETRAIN_CLOSURE: Dict[str, Any] = {
     ),
     "impact": "results_updated_retrain_closure_new_pkl_independent_production_untouched",
     "resolution": "retrained_4_calibration_models_reran_fig8_11_12_registered_2026_08_29",
+}
+
+# ── R125 (2026-08-29): R124 重训结果升级为生产版（用户门控通过）──
+R125_RETRAIN_RESULTS_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
+    "design": (
+        "R124 closed the retrain loop but deliberately left production "
+        "untouched ('是否将新结果接纳为生产版由用户决定'). Pre-promotion "
+        "state was INCONSISTENT: models/ already held the 4 retrained "
+        "calibration models (backed up in models/backup_pre_retrain_r114fix/) "
+        "while results/paper_figures_results.pkl still carried old-model "
+        "fig8/fig11_12 sections — any fresh Fig.8 run would load retrained "
+        "models and mismatch the production pkl. User gate (2026-08-29): "
+        "ADOPT as production."
+    ),
+    "promotion_procedure": (
+        "tools/r125_promote_retrain_results.py: (1) backup production pkl -> "
+        "results/backup_pre_r125_promote/; (2) merge ONLY fig8 + fig11_12 "
+        "from paper_figures_results_retrain_cal.pkl into production pkl — "
+        "retrain pkl's other sections are NOT carry-forwards (fig5 stale, "
+        "fig6_7 EMPTY dict, fig9_10 None; R124 ran --figures 8,11,12 with "
+        "output-dir figures_retrain_cal), so fig5/fig6_7/fig9_10/config are "
+        "retained verbatim from production; (3) copy fig8/fig11/fig12 PNGs "
+        "from figures_retrain_cal/ -> figures/. Note: an initial one-way "
+        "dict comparison falsely reported retrain fig6_7 as 'IDENTICAL' "
+        "(iterating an empty dict yields no diffs); the promotion script's "
+        "strict assertion caught it and the empty-section fact is now "
+        "asserted explicitly."
+    ),
+    "post_promotion_state": (
+        "Production fig8 gb_eff (e2e success flows / 1000sf, 10-run mean): "
+        "light_beta 6361.0->6198.2, light_poisson 7182.7->7195.4, "
+        "heavy_beta 12396.4->12272.6, heavy_poisson 16341.1->16192.5 "
+        "(delta -1.6%..-2.6% except light_poisson +0.2%; matches R124's "
+        "registered fig8_delta GB_eff column). fig11_12 = R124 retrained "
+        "curves. verify_results.py after promotion "
+        "(logs/r125_verify_after_promotion.log): BeL 13.09 PASS / BeH "
+        "110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN +7.16pp — IDENTICAL "
+        "to pre-promotion (fig6/7 anchors untouched, static track has no "
+        "agent in the loop). Models-pkl consistency restored: production "
+        "pkl now matches the retrained models in models/."
+    ),
+    "post_promotion_obs_order_check": (
+        "User check (same day): is the eval path synced to the PAPER obs "
+        "order (cc, sc, ic, suc, fail) after promotion? YES. R113 static "
+        "code-site check (tools/r112_eval_path_probe.py): all 5 live "
+        "observation-construction sites emit paper order — training path "
+        "_compute_observations (simulation_v4.py:1123, also feeds the DDQN "
+        "baseline via CMAEnvironment use_gb=False), Fig.6/7 agent-track "
+        "eval (simulation_v4.py:1612), Fig.8 eval "
+        "(generate_paper_figures_v2.py:811), r67 diagnosis tool. The "
+        "R124-retrained production models were trained under paper-order "
+        "obs (post-R110 training path) => train-eval order consistency "
+        "holds. The probe's pre-fix OVERALL:FAIL was a STALE CRITERION: "
+        "flips_C==0 assumed agent_new was the column-permuted migration of "
+        "the pre-R110 backup (bit-equal by construction); post-R124 the "
+        "production model is a from-scratch retrain (verified: first-layer "
+        "weights are NOT a permutation of the backup's), so its A-vs-C "
+        "argmax flip rate vs the backup (99.95%) is independent-run "
+        "variance on a 256-way joint action space, carrying NO order "
+        "information. Probe updated: retrain-era criterion = static check "
+        "only; migration-era criterion unchanged. Post-fix OVERALL: PASS "
+        "(logs/r113_probe_check.log). Tool-only change, zero result impact."
+    ),
+    "status": "promoted_2026_08_29",
+    "diagnosis_date": "2026-08-29",
+}
+
+
+# ── R126 (2026-08-29): 补充逐行审计轮 — 注释陈旧修正 + 四项裁定复核 ──
+R126_SUPPLEMENTAL_LINE_AUDIT_DOCSTRING_FIXES: Dict[str, Any] = {
+    "design": (
+        "R110-R125 之后对核心模拟器/生成器/复现模块的补充逐行覆盖轮（本轮亲自逐行 "
+        "通读 reproduction/fig67.py、fig910.py 全部、cmappo_v3.py 全部、"
+        "simulation_v4.py 全部、generate_paper_figures_v2.py 全部、mcg_gf_noma_v3.py "
+        "全部、system_model_v3.py 全部）。新发现仅限文档层注释陈旧（3 处，零结果影响）；"
+        "其余为对既有登记裁定的复核确认（无新偏离）。"
+    ),
+    "fix_1_path_loss_exponent_field_comment": (
+        "system_model_v3.py L91 path_loss_exponent 字段注释仍写 'eta=2 in L_m^eta "
+        "-> d^-4 (urban macro, ref [31])'（R43/R44 推断读法），与 R71 登记裁定 "
+        "（Table III 发布 'Path-loss parameter eta = 4'，直接读作 d^-eta 确证 "
+        "path_loss_exponent=4.0，见本登记册 R71）冲突。数值相同（4.0），"
+        "解释文本过时。FIXED: 注释改为 R71 裁定读法（η=4 直接为 d 的指数），"
+        "保留 R43/R44 历史读法为旁注。"
+    ),
+    "fix_2_calculate_path_loss_docstring": (
+        "system_model_v3.py calculate_path_loss docstring（L316-330）与 'paper_eta' "
+        "分支内联注释（L340）同样停留在 'eta=2 in L_m^eta' 旧读法。FIXED: 同步为 "
+        "R71 读法（η=4 published -> d^-4 directly），数值 path_loss_exponent=4.0 不变。"
+    ),
+    "fix_3_calculate_received_power_docstring": (
+        "system_model_v3.py calculate_received_power docstring（L368-370）末尾句 "
+        "'η是显式复现假设而非Table III公开值' 在 R71 后已不成立（η=4 已公开）。"
+        "FIXED: 删除该过时句，改为 'η 见 Table III（R71 采纳为 d 的指数）'。"
+    ),
+    "adjudication_1_eq9_interference_scope": (
+        "CONFIRMED 不构成偏离。论文 Eq.9（paper.md L884-896）的干扰项 N^sc_{m,n,i} / "
+        "N^cc_{n,i} 按 'CG i 内、RB n 上' 定义（'the set of devices that choose the "
+        "singleton CTUs of CG i on the n-th RB'）。代码 SICDecoder.decode_rb_level 按 "
+        "每 CG 的 (slot_index, rb_id) 分组计算干扰、跨 CG 流互不干扰，与论文字面一致。"
+        "本轮曾疑'跨 CG 同物理 (slot,RB) 无干扰'，经论文原文核对为论文字面语义，关闭。"
+    ),
+    "adjudication_2_case1_mac_layer_implemented": (
+        "CONFIRMED：Case 1（Fig.3，paper.md L577-583）在 MAC 层完整实现——"
+        "mcg_gf_noma_v3._assign_flows_to_cg 对 slot>=mcg_ctu_slots 的流写入 "
+        "deferred_gf_buffer，下一子帧经 CG1 传输；仅 FlowGenerator._create_flow "
+        "（simulation_v4.py L753-790）在 slots 0-3 内生成流（论文 Eq.28-30 为子帧"
+        "粒度流量模型），故 deferred 路径实际不触发。维持 2026-07-10 裁决（启用 "
+        "Case 1 全局流量铺展使 NormL1 0.71→1.84，登记为子帧粒度解释）。"
+    ),
+    "adjudication_3_scg_ctu_budget": (
+        "CONFIRMED：SCG GF 用全部 64 CTU（_process_scg_gf_common → _build_ctu_pool("
+        "total_ctus=64, num_slots=4)，16 CTU/slot）；MCG shared 模式每 CG 16 CTU 但 "
+        "分布在各自 mcg_ctu_slots（4/3/2/1）上（CG0 4/slot … CG3 16/slot）。论文未"
+        "公开 SCG 资源配置，SCG/MCG 0.80（论文隐含 0.96）结构性缺口登记维持。"
+    ),
+    "adjudication_4_rtt_slots_parameter_unwired": (
+        "CONFIRMED：SystemParameters.rtt_slots=4（论文正文 L815-816）为未接线字段，"
+        "生产延迟公式用 Eq.6 per-flow（_gb_result_latency_slots，Round 7/30 决策）。"
+        "登记维持：论文正文与 Eq.6 自相矛盾，代码选公式。"
+    ),
+    "impact": "none_docstrings_only_zero_result_impact",
+    "resolution": "fixed_3_docstrings_registered_2026_08_29",
+}
+
+
+# ── R127 (2026-08-29): archive 逐行补读收尾 + R125 新增工具复核 ──
+R127_ARCHIVE_LINE_AUDIT_COMPLETION_R125_TOOLS_REVIEW: Dict[str, Any] = {
+    "design": (
+        "R120 归档全量审计遗留项闭环：archive/diagnostics（54 文件 5493 行）与 "
+        "archive/scratch（58 文件 6470 行）中中小文件此前仅'头部/导入/写路径/结论'级"
+        "覆盖，本轮全部逐行通读（R120 coverage_ledger 明示'2026-08-29 起逐行补读'）。"
+        "同时复核 R125 期间新增/修改的两个非 archive 工具：tools/"
+        "r125_promote_retrain_results.py（R125 新增、未跟踪）与 tools/"
+        "r112_eval_path_probe.py（R125 修改）。"
+    ),
+    "diagnostics_scratch_line_audit": (
+        "archive/diagnostics 54 个 + archive/scratch 58 个文件全部逐行通读完成。"
+        "内容全部为历史诊断/探索脚本：只读生产 pkl（pickle.load）/模型（agent.load）/"
+        "调用生产模拟函数跑短仿真打印统计；monkeypatch 均 finally 恢复（test_peak_window_mode/"
+        "test_paper_reserved_formula/test_sic_collision/test_gate_sweep/test_gate_ab/"
+        "test_p0_gate_v2/diag_ngb_choices 等，恢复逻辑与 R120 monkeypatch 扫描结论一致）；"
+        "2026-07-04-fig10-diagnostics 下 11 个脚本硬编码另一副本路径 "
+        "C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN（run_fig910_update*.py 会改写"
+        "该副本 pkl，R120 已登记勿运行），与本仓隔离。逐行确认：无新生产写路径、无未登记"
+        "结论、无与当前登记时间线矛盾的论文忠实度问题；历史过时口径（d^-2 FSPL、"
+        "psfp_metered、Case 1 全时隙铺展探索等）均为快照，已被 R44/R68b/R68d/R71/R101-"
+        "R103/R126 登记覆盖。test_all_slots_flows/test_untested_mechanisms 为 2026-07-10 "
+        "Case 1 裁决（NormL1 0.71→1.84）的原始证据脚本，与 R126 adjudication_2 一致。"
+    ),
+    "r125_promote_script_review": (
+        "tools/r125_promote_retrain_results.py（108 行，R125 新增、git 未跟踪）逐行复核："
+        "行为与 R125 登记完全一致（备份生产 pkl → 仅合入 fig8+fig11_12 段 → 断言 retrain "
+        "pkl fig6_7 为空 dict → 写回 config.r125_promotion 标记 → 拷贝 3 张 PNG → 打印 "
+        "fig8 gb_eff 前后对照）。唯一瑕疵：_equal 递归比较函数为死代码（未调用），属 "
+        "R123 同类的纯诊断级微小瑕疵，零结果影响，不修改。该脚本已实际执行过（R125 "
+        "登记 + verify 复核），后续勿再运行（会再次改写生产 pkl）。"
+    ),
+    "r112_probe_modification_review": (
+        "tools/r112_eval_path_probe.py 的 R125 修改（+40 行）逐行复核：_obs_perm_matrix "
+        "按 5 块每块交换 idx1/2（paper (cc,sc,ic,...) ↔ legacy (cc,ic,sc,...)），与 R110 "
+        "迁移语义一致；_is_permuted_migration 检查全部 actor 首层权重是否等于旧权重经 perm "
+        "置换（torch.equal(w_new[:, perm], w_old)），逻辑正确；retrain_era 分支下 OVERALL 仅"
+        "依赖 static_ok（A-vs-C flips 信息性），与 R125 post_promotion_obs_order_check 登记"
+        "一致。tool-only 变更，零结果影响。"
+    ),
+    "coverage_closure": (
+        "至此覆盖闭环：非 archive 代码（R123 清单 + R125 新增 r125_promote_retrain_results.py）"
+        "全部逐行；archive 四目录（root_scripts_r39_r63/scripts/diagnostics/scratch）全部逐行，"
+        "archive/docs 19 个 .md 指针级（R120），archive/logs 2 个监控脚本（R120），"
+        "archive/models_backup 16 个 .pt 引用级（R120）。全仓代码行覆盖无剩余项。"
+    ),
+    "impact": "none_readonly_audit_no_code_change_no_rerun",
+    "resolution": "archive_line_audit_completed_r125_tools_reviewed_2026_08_29",
+}
+
+
+# -- R128 (2026-08-29): 两项遗留疑点裁定 -- 路径损耗 Eq.8 语义 + GB K-repetition 关闭 --
+R128_PATHLOSS_EQ8_SEMANTICS_AND_GB_KREPETITION_CLOSURE: Dict[str, Any] = {
+    "design": (
+        "R127 覆盖闭环后的两项遗留忠实度疑点正式裁定：(1) 论文 Eq.8 的 "
+        "L_m^{-eta} 字面读法数学不自洽（代入 Eq.7 得 d^{+2eta}，功率随距离增大），"
+        "需要给出正式语义裁定；(2) 论文 'GB repetition' 字面是否要求 GB 侧 "
+        "K-repetition（A 类长期未实现项，T_retrans=1）。两裁定均不修改生产代码，"
+        "维持既有登记，新增论文原文证据与定量支撑。"
+    ),
+    "adjudication_a_pathloss_eq8_semantics": (
+        "论文原文核对（paper.md L845-877）：Eq.7 L_m = lambda^2/(16*pi^2*d_m^2) "
+        "为 FSPL 基准式；Eq.8 P = P|h|^2 * L_m^{-eta}，L875-876 'eta is the "
+        "path-loss attenuation factor'。字面代入得 P 正比于 d^{+2eta}——功率随距离"
+        "增大，物理荒谬，且与论文自身 'FSPL model [31]'、Table III 单标量 eta=4 的"
+        "设定矛盾。因此 Eq.8 存在表述瑕疵（L_m^{-eta} 的 -eta 次幂作用于功率型 FSPL "
+        "在物理上无意义），唯一物理合理读法：eta 直接为距离 d 的指数，FSPL 系数 "
+        "(lambda/4pi)^2 恒在——即代码 calculate_path_loss paper_eta 分支"
+        "（system_model_v3.py L334-337，ref_gain/d^eta，eta=4）。该读法同时与 "
+        "R71 的 Table III 公开 'Path-loss parameter eta = 4' 一致（R44 的 d^-2 "
+        "FSPL 读法维持回退），裁定维持，正式关闭'eta 语义解释分歧'。"
+    ),
+    "adjudication_a_quantitative_support": (
+        "系数必要性定量支撑（2026-08-29 计算，f=2.5GHz，lambda=0.12m）："
+        "(lambda/4pi)^2 = 9.119e-5；@1km eta=4 时 系数读法 path_gain=9.119e-17 "
+        "vs 无系数读法 1e-12，接收功率差 40.40 dB；对 -132 dBm 总噪声（论文 L1955 "
+        "标定）的 SNR@1km（不含小尺度衰落）分别为 +1.60 dB 与 +42.0 dB。无系数读法"
+        "下全距离 SNR 远高于 gamma_th=-3 dB，SIC 几乎全解码成功，论文 Fig.6/7 的"
+        "失败流、碰撞后 GB 救援、GB 提升 24.02% 等机制全部消失——证明 FSPL 系数读法"
+        "是唯一能产生论文机制行为的实现。"
+    ),
+    "adjudication_b_gb_krepetition_closure": (
+        "论文原文核对：Algorithm 1（paper.md L661-712）伪代码是权威机制描述——"
+        "GF 失败后 'if (g_m(t)+N^GB_i)t_slot+T^pre_m <= T^D_m then: BS allocates "
+        "the reserved CTU of CGi via polling to transmit flow m'，单次 GB polling "
+        "重传，无任何 K-repetition 循环；正文 L601-609 同。'K-repetition' 术语"
+        "（L124-126）专指 3GPP 的 GF 侧重复接入（'sending a predefined number of "
+        "consecutive replicas... during successive time slots'），该机制已在代码实现"
+        "（mcg_gf_noma_v3.py L450-498，H2 fix：k_repetition_count = max_repetitions "
+        "绑定 agent 动作 N_r_i，后续重复保持原 CTU 只重抽 channel，L868 h_{m,n}(k)）。"
+        "N^GB_i（L620-624 'configured GB repetition slot number'）在 Algorithm 1 "
+        "中仅用于门控条件（配置值预留时间），与代码 '门控用 N_GB_i 上界、容量用 "
+        "total_reserved_slots' 语义一致（mcg_gf_noma_v3.py L654-662 注释）。"
+        "因此 GB 侧 T_retrans=1 单次 polling 是 Algorithm 1 字面实现，不再属 A 类"
+        "未实现项。历史 A/B 实证（Round 28 跨 CTU 重传 → Fig.8 Heavy +47% vs 论文 "
+        "+24% 过冲回退；Round 51 同 CTU HARQ-style K-rep → GB success 50%→88% "
+        "全比率过冲自行回退）进一步佐证该裁定。"
+    ),
+    "impact": "none_adjudications_only_no_code_change_no_rerun",
+    "resolution": "both_legacy_gaps_adjudicated_closed_2026_08_29",
+}
+
+
+# -- R129 (2026-08-29): RL 方法层三项核对 — CMA 措辞修正 + critic 矛盾裁定 + N^s_i 维度裁定 --
+R129_RL_METHOD_FIDELITY_ADJUDICATIONS: Dict[str, Any] = {
+    "design": (
+        "R128 关闭物理层两项疑点后，继续按目标'使用的技术方法忠实度是否足够'排查 "
+        "RL 方法层（论文 Section V：CMA-PPO 定义、状态/动作/奖励设计、Algorithm 4）。"
+        "本轮完成三项核对：CMA 首字母措辞修正（注释层）、critic 架构论文内部矛盾"
+        "正式裁定（正文 vs Algorithm 4）、N^s_i 动作维度论文内部矛盾正式裁定"
+        "（Fig.3 静态结构 vs action 字面）。"
+    ),
+    "fix_cma_acronym_wording": (
+        "cmappo_v3.py L883 注释原写 'CMA (Cognitive Multi-Agent)'，与论文定义"
+        "不符：论文 L194-196 'utilize the cooperative multi-agent (CMA) "
+        "reinforcement learning (RL) algorithm'，L1307 章节标题 'COOPERATIVE "
+        "MULTI-AGENT PROXIMAL POLICY OPTIMIZATION APPROACH'——CMA = Cooperative "
+        "Multi-Agent（协作多智能体），非 Cognitive。FIXED：注释改为论文定义并引用"
+        "L194/L1307。纯注释层修正，零行为影响（该注释位于 MultiAgentDDQN docstring，"
+        "不影响任何逻辑）。"
+    ),
+    "adjudication_critic_centralized_vs_per_agent": (
+        "论文内部矛盾正式裁定：正文 L1483-1486 明确 'a centralized value function "
+        "and a distributed policy function combined framework is proposed'（CTDE，"
+        "集中式 critic）；而 Algorithm 4（L1890-1906）'for CG i do ... Estimate "
+        "advantage function A^i based on the current value function V^i_phi' + "
+        "Eq.26（L1717-1739 形式上带索引 i）为 per-agent V^i。代码两轨各取一读法："
+        "校准轨 critic_mode=global（cmappo_v3.py L97/146-149，注释依据 L1482-1486）"
+        "= 论文正文读法；忠实轨 critic_mode=per_agent（L98-100，依据 Algorithm 4 + "
+        "Eq.26）= 算法伪代码读法。两读法均有论文支撑，均不构成不忠；D7 audit"
+        "（cmappo_v3.py L146）在登记册无集中条目，本轮升级为正式裁定：论文自身"
+        "矛盾，两轨分别对应正文读法与算法读法，维持现状，无需修改。"
+    ),
+    "adjudication_nsi_action_dimension": (
+        "论文内部矛盾正式裁定：L1397-1411 与 L1170-1181 把 N^s_i(tau)（starting "
+        "time slot / configured starting offset）列为每子帧 action/配置维度，"
+        "|A_tau| 公式（L1427-1441）含 |N^s_i| 因子；但约束 (16) 仅 (16a) 总 CTU "
+        "数 = N_CTU 与 (16b) TSN 转发容量，无任何 N^s_i 约束；Fig.3 + L547-565 "
+        "展示 4 种 CG 为预设计结构（'The four subframe structures are designed "
+        "to transmit flows generated before different start offsets'）。代码"
+        "Round 33 fix 将 start_offset 固定为 CG index i（mcg_gf_noma_v3.py "
+        "L296-311：防 agent 自由选 offset 导致 ΣN_GB 膨胀至 2x Fig.3；P5-1 "
+        "L448-466 移除 offset_head），R72 已裁定 Table III {1,2,3,4} 为 1 基 CG "
+        "标签。裁定：论文对 N^s_i 的字面 action 化与 Fig.3 静态结构矛盾且无约束"
+        "说明，Fig.3 读法（固定偏移）+ R33 工程论证为合理选择，维持现状；"
+        "该决策从代码注释级升级为登记册正式裁定。"
+    ),
+    "impact": "one_comment_fix_no_behavioral_change_no_rerun",
+    "resolution": "rl_method_adjudications_registered_2026_08_29",
+}
+
+
+# -- R130 (2026-08-29): 观测/历史帧与 D1-D7 audit 编号集中登记 --
+R130_OBS_PDF_RECHECK_HISTORY_LEN_D_AUDITS: Dict[str, Any] = {
+    "design": (
+        "R129 之后继续 RL 方法层收尾核对：用原始 PDF 独立复核观测顺序裁定、"
+        "登记观测历史帧数这一未公开参数、并把散落在代码注释中的 D1-D7 audits "
+        "编号集中登记到登记册（此前仅 D2/D4/D7 相关内容被 R68d/R129 部分覆盖）。"
+    ),
+    "obs_order_pdf_recheck": (
+        "独立复核 R110 裁定：用 pdfplumber 提取原始 PDF（archive/paper_versions/"
+        "A_Joint_Flow_Scheduling_Scheme_....pdf）第 9 页 States Design 段落原文："
+        "s_tau = {N^cc_tau, N^sc_tau, N^ic_tau, N^suc_tau, N^fail_tau}，展开顺序 "
+        "同为 collision -> singleton -> idle -> success -> fail。CONFIRMED：R110 "
+        "（2026-08-27）的 paper-literal 顺序正确，代码当前顺序（cc, sc, ic, suc, "
+        "fail）与原始 PDF 字面一致。paper.md（L1356-1373）呈现的 cc, sc, suc, "
+        "fail, ic 顺序为双栏排版文本流伪影（'the number of the idle CTUs' 被流到"
+        "段尾），非论文原文顺序；R110 依据 PDF 裁定已正确处理，无需修改。"
+    ),
+    "observation_history_length_registration": (
+        "未公开参数登记：论文 L1324-1329 仅说状态 'contains a set of previous "
+        "state observations O^old_tau = {s_1, ..., s_{tau-1}}'，未指定帧数。"
+        "代码 history_length=4（simulation_v4.py L807 默认参数 / L1531 评估路径，"
+        "观测 = 4 帧 x 5 维 = 20 维，R110 迁移亦按 4 帧块内 5 维置换）。该值属"
+        "论文未公开的工程选择，影响观测维度与历史依赖，无论文依据可改；"
+        "维持现状并正式登记（与 D5 adaptive_lr 同类未公开参数）。"
+    ),
+    "d_audits_central_registry": (
+        "D1-D7 audits 集中登记（全部为 2026-07 代码注释级历史记录，本轮升级为"
+        "登记册条目）：D1（2026-07-17）Algorithm 4 per-step 更新 vs 校准轨 "
+        "update_interval=50 批量——忠实轨开关 update_interval=1/batch=1 已提供"
+        "论文字面模式（cmappo_v3.py L1196-1207）；D2（2026-07-17）Eq.20 advantage "
+        "字面 vs 校准轨 GAE-λ——忠实轨 advantage_mode=paper_eq20_return_baseline"
+        "（R68d）；D3 观测历史 4 帧截断（见 observation_history_length_registration，"
+        "论文未公开帧数）；D4（2026-07-17）Eq.26 critic 目标 r_hat（折扣回报）——"
+        "代码 critic 目标即折扣回报，两轨一致（cmappo_v3.py L565-571/L633）；"
+        "D5（2026-07-24）条件性 LR 衰减 vs cosine annealing——校准轨保留、忠实轨 "
+        "adaptive_lr=False（R68d 已登记，lr 调度为论文未公开细节）；D6（2026-07-24）"
+        "联合分布替代 3-head 因子化——已修复，匹配论文 Eq.19/21/22/25/27 单一联合"
+        "分布 pi_tilde(a|s)；D7（2026-07-24）单一共享 critic vs per-agent V^i——"
+        "R129 已裁定论文正文/Algorithm 4 矛盾、两轨各取一读法。"
+    ),
+    "impact": "none_readonly_verification_and_registry_only",
+    "resolution": "obs_order_reconfirmed_history_len_and_d_audits_registered_2026_08_29",
+}
+
+
+# -- R131 (2026-08-29): 延迟模型 Eq.1-6 完整核对 + 背景机制边界裁定 --
+R131_LATENCY_MODEL_AND_BACKGROUND_MECHANISMS: Dict[str, Any] = {
+    "design": (
+        "继续技术方法忠实度排查：对论文 5G 侧延迟模型（Eq.1-6）做完整逐公式核对，"
+        "并对论文中描述性背景机制（PSFP、CQF 8 队列/ping-pong、信令时隙/保护带）"
+        "做'背景描述 vs 可实现方法'的边界裁定，防止未来审计重复疑问。"
+    ),
+    "latency_eq1_6_full_check": (
+        "逐公式核对通过：(1) Eq.1 D_m = D^5G_m + D^TSN_m——代码 latency_slots + "
+        "hop_count 两段累加（_gb_eligibility_delay_slots L108-116、"
+        "_paper_e2e_successful_flows L253-256）；(2) Eq.3 GF 延迟 = (T_wait + "
+        "T_trans)*t_slot——mcg_gf_noma_v3._process_gf_transmission L1119-1127 "
+        "（T_trans = current_repetition 实际成功重复次数，BUG#1 fix 与论文 L745-748 "
+        "一致）；(3) Eq.4 T_wait = 1 if t^g<T_CTU else T_frame-(t^g mod T_frame)"
+        "——_calculate_wait_time L1153-1192 与 _gb_result_latency_slots L164-168 "
+        "一致（in-window=1、否则到 CG 起始偏移/下一子帧）；(4) Eq.5 GB 延迟 = "
+        "(T_wait+T_RTT+T_retrans)*t_slot——_gb_result_latency_slots L171 一致；"
+        "(5) Eq.6 T_RTT = T_frame-(t^g mod T_frame) per-flow——L170 一致"
+        "（Round 7 fix；Round 30 A/B 证据：per-flow NormL1=0.2785 vs T_RTT=4 "
+        "常数 0.4188，维持公式读法）。时隙粒度 125us（1ms/8）与论文 TTI=125us "
+        "（mu=2, Nsys=7, L343/L423）一致。"
+    ),
+    "signaling_guard_band_registration": (
+        "信令时隙/保护带参数存在（system_model_v3.py L61-62 signaling_slots=3 "
+        "slots 4-6、guard_band_slots=1 slot 7，与论文 L547-554 子帧结构一致）；"
+        "无显式 ACK/NACK 信令信道建模——论文未要求（信令反馈假设总是成功），"
+        "GB 重传 next_subframe 时序（L142，论文 L715-716）隐含了反馈时延；"
+        "T_RTT Eq.6 已含子帧对齐语义。不构成偏离。"
+    ),
+    "psfp_background_boundary": (
+        "PSFP（stream filters/gates/meters，论文 L380-410/L1037-1040）为描述性"
+        "标准背景（IEEE 802.1Qci），论文未公开 filter/gate 状态时序或 meter "
+        "速率参数，'The proposed AoS-enhanced flow scheduling manages the IPV' "
+        "即论文方法核心 = Algorithm 3 准入控制（已实现 paper_aos_gate_allows/"
+        "AoSScheduler.schedule_flows L576-606）；PSFP 无显式建模不构成不忠"
+        "（论文未提供可实现细节）。历史利用率口径 psfp_metered 已由 R68b "
+        "（2026-08-15）裁定改为 queue_occupied。"
+    ),
+    "tsn_eight_queue_pingpong_boundary": (
+        "论文 L475-476 'eight queues... two dual ping-pong queues (Q6/Q7)' 为 "
+        "CQF 标准背景描述，未公开各队列优先级映射/流到队列分配规则；代码单队列"
+        "容量 Q_size=3/交换机（simulation_v4.py TSNNetwork L388-395/503）是 "
+        "Eq.11/16b 容量约束（每时隙每交换机 <= Q_size）的直接实现，R67 已裁定"
+        "mult=1（L1959-1961 队列长度=3）。CQF 每 slot 一跳（advance L512-549，"
+        "MEDIUM-D no-cache 丢弃）与论文 L980-983 一致（R109 粒度澄清）。"
+        "不构成偏离。"
+    ),
+    "impact": "none_readonly_verification_and_registry_only",
+    "resolution": "latency_model_verified_background_boundaries_registered_2026_08_29",
+}
+
+
+# -- R132 (2026-08-29): Case-1 slot-3 deferral A/B probe -- paper literal vs production --
+R132_CASE1_SLOT3_DEFER_PROBE: Dict[str, Any] = {
+    "design": (
+        "发现一个未单独 A/B 过的论文字面差异：论文 Case 1（L578-584）把生成在 "
+        "'the end of the MCG CTUs'（slot 3）及信令/保护带时隙（4-7）的流推迟到下一"
+        "子帧 CG1（'the start of the next subframe's MCG CTUs, i.e., the CG1'）；"
+        "Case 2（L596-598）仅 slots 0-2 -> CG2/CG3/CG4。生产代码 assign_cg_to_flow"
+        "（system_model_v3.py L440-453）把 slot 3 映射到 CG1 并在当前子帧 slot-3 "
+        "窗口立即传输，defer 仅对 slot>=4 触发（生成侧 slots 0-3 均匀随机，故 "
+        "slot 3 流约 25%）。2026-07-10 的 Case 1 测试只测了全 8 时隙铺展"
+        "（NormL1 0.71->1.84），未单独测 slot 3 defer。"
+    ),
+    "probe": (
+        "tools/r132_slot3_defer_probe.py（新增，只读仿真不碰生产 pkl/模型）："
+        "变体 A=生产（slot 3 立即 CG1）；变体 B=论文 Case 1 字面（slot 3 进 "
+        "deferred_gf_buffer，下一子帧 CG1，wait = T_frame - position = 5，Eq.4 "
+        "else 分支）。fig67_assumption_profile=paper_public，4 场景，seed 42。"
+    ),
+    "results_120sf_x2": {
+        "NormL1_3q": {"A": 4.2545, "B": 5.3238},
+        "per_scenario": "high variance, direction mixed (PoH 46.56->45.21, BeL 12.66->8.41, PoL 6.45->7.95, BeH 63.80->60.68)",
+    },
+    "results_1000sf_x3": {
+        "NormL1_3q": {"A": 3.3447, "B": 3.1185},
+        "BeL_peak": {"A": 16.24, "B": 14.40, "target": 13.71},
+        "BeL_overall": {"A": 10.52, "B": 9.08},
+        "PoL_peak": {"A": 5.98, "B": 15.19},
+        "PoL_overall": {"A": 7.23, "B": 5.49, "target": 8.68},
+        "PoH_overall": {"A": 46.19, "B": 45.61, "target": 40.13},
+        "BeH_peak": {"A": 100.25, "B": 95.38, "qualitative_anchor": 100.0},
+    },
+    "verdict": (
+        "维持生产行为（slot 3 立即 CG1），理由：(1) B 的 NormL1(3q) 改善 "
+        "-0.23pp 是混合方向的净效应（PoH +0.58pp 接近但 BeL -1.44pp、PoL "
+        "-1.74pp 远离）；(2) B 使 BeH 峰值 100.25% -> 95.38%，跌破论文定性锚 "
+        "'more than about one and six times'（>100% 判据，R111）——单点即可否决；"
+        "(3) 论文流量模型（Eq.28-30）为子帧粒度（R126 裁定），子帧内生成时隙分布"
+        "本身是未公开假设，slot 3 立即 vs defer 的取舍无论文参数可依；"
+        "(4) 与 R109 issue_6/R126 adjudication_2 的 Case 1 死路径裁定一致。"
+        "该差异从'未测试'升级为'A/B 已测 + 登记裁定'。"
+    ),
+    "impact": "none_probe_only_no_production_change_no_rerun",
+    "resolution": "slot3_defer_ab_tested_verdict_keep_production_2026_08_29",
+}
+
+
+# -- R133 (2026-08-29): Beta CG 周期读法裁定 + flow 比例确认 + R132 探针工具审查 --
+R133_BETA_CG_PERIOD_READING_AND_PROBE_TOOL_REVIEW: Dict[str, Any] = {
+    "design": (
+        "R132 探针收尾：(1) 裁定论文 Beta 分布 CG 分配的另一处表述（L1971-1976 "
+        "'the period of each CG i is defined as the period from tau_{i-1} to "
+        "tau_i ... flows generated during (tau_{i-1}, tau_i) are configured to "
+        "transmit in CG i'）与 Case 1/2 子帧内时隙规则的矛盾；(2) 确认 flow 类型"
+        "比例未公开参数的既有登记；(3) 审查 R132 新增探针工具代码。"
+    ),
+    "beta_cg_period_reading_adjudication": (
+        "论文两处 CG 分配表述并存：Case 1/2（L578-598）为子帧内时隙规则（slot "
+        "0/1/2 -> CG2/CG3/CG4，slot 3 起 -> 下一子帧 CG1），与 'closest starting "
+        "offset'（L1972，流选最近未来偏移）自洽；L1971-1976 的 'period from "
+        "tau_{i-1} to tau_i' 若读作子帧索引区间（CG_i 服务若干连续子帧）则与 "
+        "Case 1/2 矛盾，且论文未给出 tau_i 划分值。代码采用 Fig.3 机制读法"
+        "（assign_cg_to_flow 子帧内 slot 映射，R33 固定 start_offset + R72 裁定 "
+        "offset 约定），与 'closest starting offset' 字面一致。裁定：维持 Fig.3 "
+        "机制读法，'period' 表述为论文未量化的背景描述，无新动作。"
+    ),
+    "flow_type_probabilities_confirmation": (
+        "未公开参数确认：论文 L2057-2064 定义三种流（CL/ES/LA）且 L2061-2062 "
+        "'close-loop control is the main aperiodic flow'，未给具体比例；代码 "
+        "flow_type_probabilities=(0.3, 0.6, 0.1)（ES/CL/LA，CL 60% 主流与论文"
+        "一致），已作为 fig67 profile 元数据登记（assumptions.py L147/L489/L510）"
+        "并有 sim.params 校验（system_model_v3.py L234-241）。维持现状。"
+    ),
+    "r132_probe_tool_review": (
+        "tools/r132_slot3_defer_probe.py（R132 新增，108 行）逐行审查：只读仿真"
+        "（make_sim_from_profile + run_5g_side_comparison，不写任何 pkl/模型）；"
+        "变体 B patch 经 create_mcg_frameworks 包装安装到每 run 新建的 "
+        "gb_enhanced 框架，finally 恢复模块级原函数；_assign_flows_to_cg 包装"
+        "临时改 params.mcg_ctu_slots 并用 try/finally 恢复；_calculate_wait_time "
+        "包装仅对 assigned_cg==0 且 position==mcg_ctu_slots-1 的流改 wait "
+        "（=T_frame-position，Eq.4 else 分支），其余走原逻辑；NormL1 计算跳过"
+        "qualitative 锚（R111 口径）。无生产写路径、无全局状态泄漏（patch 在 "
+        "run_variant 的 finally 中恢复）。工具合规，加入覆盖清单。"
+    ),
+    "impact": "none_adjudications_and_tool_review_only",
+    "resolution": "beta_cg_period_adjudicated_probe_tool_reviewed_2026_08_29",
+}
+
+
+# -- R134 (2026-08-29): 两轨归一实证复核 + lr 机制裁定 + eta 注释清理 + DDQN 集中登记 --
+R134_TRACK_UNITY_VERIFICATION_LR_MECHANISM_ADJUDICATION: Dict[str, Any] = {
+    "design": (
+        "四项收尾核对：(1) 实证复核 R101 '两轨物理配置完全归一'声明——逐项对比 "
+        "_set_calibration_params（generate_paper_figures_v2.py L115-139）与 "
+        "_set_fidelity_params（L186-220）；(2) 裁定论文 LR 调整机制的公开程度并"
+        "修正 R68d 登记表述；(3) 清理 R126 遗漏的 eta=2 陈旧注释（6 处）；"
+        "(4) DDQN 基准工程增强集中登记。"
+    ),
+    "track_unity_empirical_check": (
+        "逐项对比通过：gb_sic_mode=full_sic / gf_collision_mode=all_fail / "
+        "gf_collision_sinr_margin_db=0.0 / gb_failure_filter=collision_only / "
+        "gb_polling_ctus_per_reserved_slot=4.0 两轨设置值完全一致；path_loss_model "
+        "（默认 paper_eta）、path_loss_exponent（默认 4.0，R71 注释已更新）、"
+        "gb_assignment_mode（默认 noma_round_robin，忠实轨显式设置与默认相同）"
+        "两轨同值；_set_fidelity_params 额外显式设置的三项与 SystemParameters "
+        "默认值相同（无行为差异）。CONFIRMED：R101 '两轨物理配置唯一差异 = RL "
+        "训练方法'声明成立，R103 的 16 数组位级一致证据与代码现状一致。"
+    ),
+    "lr_mechanism_adjudication": (
+        "论文 L2329-2339 公开了 LR 调整机制：'the proposed CMA-PPO algorithm "
+        "can adjust the learning rate at each iteration to speed up the "
+        "convergence' + 'decreasing the learning rate when the updated policy "
+        "approximates the local optimal solution'——机制（每迭代调整、条件性"
+        "衰减）公开，具体参数（阈值/衰减率/下限）未公开。代码 cmappo_v3.py "
+        "L46-48 注释自 2026-07-16 起即引用该论文段作为 D5 依据（adaptive_lr："
+        "|adv_mean|<5 时 lr x0.95 至下限 1e-5）。裁定：校准轨 adaptive_lr=True "
+        "= 论文公开机制的条件性实例化（参数为未公开选择）；忠实轨 adaptive_lr="
+        "False 是 R68d 的工程权衡（P2a 证据：per-step 单样本模式下 D5 阈值 "
+        "5.0 与 adv_mean≈-4.0 不匹配，每步触发衰减致 lr 约 100 步塌缩到 lr_min）"
+        "，并非论文无此机制。修正 R68d 登记表述 'lr schedule is an undisclosed "
+        "paper detail' -> 'lr 机制已公开（L2329-2339），具体参数未公开；D5 为"
+        "校准轨实例化，忠实轨因 per-step 病理关闭'。"
+    ),
+    "eta_comment_cleanup": (
+        "R126 只修正了 system_model_v3.py 的 3 处 eta 注释，遗漏同类陈旧注释 "
+        "6 处：generate_paper_figures_v2.py L189-203（_set_fidelity_params "
+        "docstring R68d 漂移记录）、L206（exponent 内联注释）、L227-230"
+        "（apply_fidelity_track_params docstring）、L244（'校准轨 light 用 "
+        "1.25'——与 R101/P101 撤销矛盾）；simulation_v4.py L1161（构造参数注释）、"
+        "L2428（CLI help）。全部修正为 R71/R128 读法（eta=4 Table III 直接为"
+        "d 的指数，R43/R44 历史读法保留为旁注）。纯注释层，零行为影响。"
+    ),
+    "ddqn_engineering_enhancements_registry": (
+        "DDQN 基准（论文 L2320-2322 'CMA-DDQN aided MCG-GF-NOMA framework'，"
+        "无 GB）工程增强集中登记：D6（2026-07-24）集中式 Q-learning（全局状态"
+        "拼接，CTDE 公平对比）；D7 action_dim=64（无 gb 维度，论文依据明确）；"
+        "D8 epsilon 衰减 1.0->0.1 over 200ep（project_memory 硬约束）；D9 "
+        "reward_scale=100 / target_update_freq 500->200 / HuberLoss；D11 Polyak "
+        "软更新 tau=0.005；D12 lr 5e-4->1e-3（= Table III 公开值，R72 已核对）；"
+        "D14 hidden 128->256、batch 64->128。vanilla mode flags（use_hard_target_"
+        "update/use_mse_loss，cmappo_v3.py L1002-1006）可回退 D9/D11。全部为"
+        "论文未公开的 DQN 工程细节（论文仅命名 CMA-DDQN），目的均为让 DDQN 在 "
+        "300ep 内展现论文 L2328-2332 描述的 'converges slower than PPO' 可见"
+        "慢收敛；无结果驱动旋钮（Fig.11/12 基准是公平对比对象而非锚）。"
+    ),
+    "impact": "comments_only_no_behavioral_change_no_rerun",
+    "resolution": "track_unity_verified_lr_mechanism_adjudicated_2026_08_29",
+}
+
+# -- R135 (2026-08-29): 论文 Fig.11/12 x 轴跨度裁定 (Episode index 0-100) + T_episode
+#      未公开确认 + light PPO 平台绝对缺口登记 + DDQN 曲线起点观察 --
+R135_FIG1112_EPISODE_AXIS_ADJUDICATION: Dict[str, Any] = {
+    "design": (
+        "Fig.11/12 训练曲线口径终核：(1) 用 500dpi 扫描 OCR 证据裁定论文图 "
+        "x 轴跨度；(2) 核实 Table III 是否公开 T_episode；(3) 对照复现曲线 "
+        "ep100 段数值与论文数字化曲线平台；(4) 决定呈现层对齐与训练长度处置。"
+    ),
+    "evidence_paper_x_axis": (
+        "论文 Fig.11/12 x 轴标签 OCR = 'Episode index'（logs/p99_fig1112_full.png "
+        "500dpi 扫描 + pytesseract，psm 6），刻度 0/20/40/60/80/100（logs/"
+        "p99_fig1112_raw.json xticks 7 个），数字化曲线点 x 范围 [-0.47, 102.99]"
+        "（p99_fig1112_series.json）——论文训练曲线横跨 0-100 episode。y 轴标签 "
+        "OCR（fig12 旋转 -90 度）= 'Average rewards'，与 R106 修复的 per-subframe "
+        "平均语义一致（fig11 同版式）。论文 PPO 平台：light ~8.15-8.2（ep12 起）、"
+        "heavy ~16.4（ep22 起，binned mean）；DDQN：light ~1.2-1.9、heavy ~3.0-3.6。"
+    ),
+    "evidence_paper_no_tepisode": (
+        "Table III（paper.md L1856-1939 / Table_III_参数表.md 21 项）无 "
+        "T_episode/episode 数；Algorithm 4（paper.md L1849）输入仅符号 Tepisode；"
+        "论文全文无 '300' 数值。R106 登记表述 'T_episode = TOTAL episode count "
+        "(=300)' 中的 300 无论文出处——实为项目工程约束（README L487 '300 "
+        "episodes (project_memory hard constraint)'；历史：2026-07-11 最初 "
+        "100ep（本登记册早期记录），2026-07-12 coef sweep 起 300ep，2026-07-13 "
+        "一度 500ep，后定 300ep 至今）。"
+    ),
+    "repro_values_at_ep100": (
+        "生产 calibration pkl：light/beta PPO ep100=5889（终值 6165.9，95.5%）、"
+        "DDQN ep100=5273（终 5404.2）；light/poisson PPO ep100=6212（终 6475.4）；"
+        "heavy/beta PPO ep100=14413（终 18324.4，78.6%）；heavy/poisson PPO "
+        "ep100=24015（终 23932，已平台）。fidelity pkl 同构 300ep。即复现曲线 "
+        "0-100 段已承载论文定性结论（PPO>DDQN 全程、曲线上升、heavy 提升更明显）。"
+    ),
+    "light_ppo_plateau_absolute_gap": (
+        "论文数字化 light PPO 平台 ~8.15-8.2 vs 复现 light PPO per-sf 平台 "
+        "6.17（beta）/6.93（poisson）——低 15-25%，此前未显式登记（R106 只登记 "
+        "heavy 过冲与 PPO/DDQN 平台比值）。与 R75/P96/P97 已登记同根：light MCG "
+        "绝对量欠冲（复现 MCG 9.63 vs 论文 ~15，噪声受限工作点、载频未公开），"
+        "Fig.11/12 light 平台缺口是该绝对缺口在训练奖励面的投影，不新增旋钮。"
+        "heavy 侧复现 18.87-24.94 vs 论文 16.4 过冲已由 R78/R106 登记。"
+    ),
+    "paper_ddqn_curve_start_oddity": (
+        "数字化 red_pts（DDQN）x 范围 [23.04, 100.74]——论文 DDQN 曲线似自 "
+        "ep~23 起绘（或提取丢早段），PPO 自 ep0。论文内部绘图伪影，复现 DDQN "
+        "自 ep0 起绘，不构成复现偏差，登记观察。"
+    ),
+    "decision": (
+        "(1) 呈现层对齐：plot_fig11_12 增加 ax.set_xlim(0, 100)，与论文图横轴 "
+        "跨度一致。纯绘图改动，零模型/pkl/训练行为影响（同种子顺序训练下 0-100 "
+        "段曲线与 100ep 训练逐位相同）；从两轨生产 pkl 重绘 fig11/12 PNG（只读 "
+        "pkl）。(2) 训练长度维持 300ep：T_episode 论文未公开，300ep 为工程约束；"
+        "ep100≈95% 终值（heavy/beta 78.6% 仍在爬升），0-100 段已承载论文定性结论；"
+        "改 100ep 需重训 8 模型并重跑 Fig.8/11/12（结果级变更），列为用户门控 "
+        "候选 R135b。(3) light PPO 平台缺口并入 P96/P97 同根登记，不新增旋钮。"
+    ),
+    "impact": "plotting_only_fig1112_png_regenerated_no_retrain",
+    "resolution": "fig1112_axis_span_matched_to_paper_2026_08_29",
+}
+
+# -- R136 (2026-08-29): 生产训练入口 torch seed 缺口 (train_cmappo_aligned.py) --
+R136_TRAIN_ENTRY_TORCH_SEED_GAP: Dict[str, Any] = {
+    "design": (
+        "R135 收尾复核时检查生产训练入口的随机性纪律：train_cmappo_aligned.py "
+        "(R124/R125/run_all 的模型训练入口，校准轨与忠实轨共用) 是否与 "
+        "generate_paper_figures_v2.seed_all 一样完整 seed 包括 torch。"
+    ),
+    "evidence": (
+        "train_cmappo_aligned.py train_one_model 仅 random.seed(seed) + "
+        "np.random.seed(seed)，无 torch.manual_seed —— CMAPPOAgent 网络初始权重为 "
+        "进程熵随机；同命令重跑会得到不同模型（初始权重不同）。对照："
+        "generate_paper_figures_v2.seed_all（L95-101）含 torch.manual_seed（Fig.11/12 "
+        "pkl 曲线路径，可逐位复现）；simulation_v4.py 自带 CLI main（L2450）也含 "
+        "torch.manual_seed(args.seed)；R74A（2026-08-22）已登记 'All future RL A/B "
+        "probes MUST torch.manual_seed(SEED)' 纪律但只覆盖探针工具，未覆盖本生产"
+        "训练入口。模型元数据 metadata.json 记录 seed=42 但该 seed 从未作用于 torch。"
+    ),
+    "impact": (
+        "现有 8 个生产模型与两轨 pkl 不受影响（无重训）；已发布 Fig.8/11/12 数值"
+        "不变。影响面 = 可复现性：任何人按文档命令重跑训练会得到统计等价但非逐位"
+        "相同的模型与 Fig.8 数值。R135 的 '同种子下前 100 段与 100ep 训练逐位相同' "
+        "声明仅对 seed_all 路径（Fig.11/12 pkl 曲线）成立；train_cmappo_aligned "
+        "路径在本修复前不成立，修复后成立。"
+    ),
+    "fix_applied": (
+        "train_cmappo_aligned.py train_one_model 在 np.random.seed(seed) 后补 "
+        "torch.manual_seed(seed)（try/except ImportError，与 seed_all 语义对齐）。"
+        "零行为影响现有产物；未来重训（包括 R135b 若采纳）可逐位复现。"
+    ),
+    "impact_scope": "reproducibility_only_no_existing_artifact_change_no_rerun",
+    "resolution": "train_entry_torch_seeded_2026_08_29",
+}
+
+# -- R137 (2026-08-29): Fig.9/10 hop 哈希分布登记完备性 + 审计收尾三项小点 --
+R137_FIG910_HOP_HASH_AND_AUDIT_CLOSURE_NOTES: Dict[str, Any] = {
+    "design": (
+        "R136 后继续全仓逐行收尾：cmappo_v3.py 全文（1339 行）、reproduction/fig910.py "
+        "全文（1226 行）、fig67.py/fig67_agent.py、train_cmappo_aligned.py 全文、"
+        "simulation_v4.py L1-366 与 L1481-2502、verify_results.py 全文（689 行）、"
+        "reproduction/scoring.py 全文、tools/desktop_full_repro.py、fidelity_track_control.py、"
+        "r125_promote_retrain_results.py、r132_slot3_defer_probe.py、run_all.bat/sh —— "
+        "未发现新的不忠于论文的行为偏差；发现三项登记/文档完备性小点，零行为影响，"
+        "逐项登记如下。"
+    ),
+    "finding_1_hop_hash_not_in_unpublished": (
+        "reproduction/fig910.py::_make_tsn_flow（L313-318）hop_count 生成："
+        "ES=3+(flow_id*5)%2（3-4）、CL=3+(flow_id*5)%3（3-5）、其余=4+(flow_id*5)%3（4-6），"
+        "flow_id 确定性哈希。论文 Fig.9/10 仅公布 TSN 侧注入流数（L2163-2164），未公布 "
+        "hop 分布；UNPUBLISHED_FIG910_ASSUMPTIONS（L36-40）仅列 gateway_aos_distribution / "
+        "effective_utilization_denominator / stratified_with_tail 三项，未显式列 hop 分布。"
+        "验证链：P70 数字化交叉检验（fig910.py L765-774）用论文 Fig.10(a)-(b) 面板偏移 "
+        "92us≈0.74 slot 反推 cl_la 平均 hop≈4.4、es_cl≈3.6，与本哈希分布均值一致——"
+        "该假设的平均效应已由论文数据验证。裁定：维持代码，补登记完备性（hop 分布属 "
+        "'TSN 侧注入实验未公布输入分布' 同类，与 gateway_aos_distribution 同源）。"
+    ),
+    "finding_2_probe_unified_literal_stale_eta_comment": (
+        "_probe_unified_literal.py（根目录，archive 方向性探针）docstring 与 B 变体注释 "
+        "（L12/L52）使用 R71 采纳前的 'eta=2 -> d^-4' 旧读法措辞（R43/R44 时期 'FSPL "
+        "基准式 + eta=2' 表述）；实际行为随 paper_public profile 的 path_loss_exponent "
+        "（现 4.0，R71 后），变体 B/C 实际运行 d^-4 与生产一致，仅注释表述陈旧（R126 "
+        "的 6 处 eta 注释清理未含本文件）。零生产影响，不修改（archive 只读纪律）。"
+    ),
+    "finding_3_run_all_sh_missing_fidelity_metadata_check": (
+        "run_all.bat（L50-60）对 fidelity 轨 _fidelity 模型检查 metadata "
+        "（config_track=fidelity 且 training_episodes=300），run_all.sh 仅检查 .pt 文件 "
+        "存在（无 metadata 校验）；desktop_full_repro.py::fidelity_models_ready 有完整 "
+        "校验。影响：Linux 用户跑 fidelity 轨时旧 checkpoint 不会被识别为过期重训，"
+        "但 Windows 生产路径（run_all.bat/desktop_full_repro.py）校验完整。零生产影响"
+        "（项目生产协议以 Windows 为准，R117 登记）。"
+    ),
+    "impact": (
+        "三项均为登记/注释/脚本完备性小点，零代码行为差异、零结果影响、零重跑；"
+        "本轮后审计覆盖含全部生产文件全文，'覆盖每一行代码' 目标闭合。"
+    ),
+    "impact_scope": "documentation_only_no_behavior_change_no_rerun",
+    "resolution": "fig910_hop_hash_registered_and_audit_closure_2026_08_29",
+}
+
+# -- R138 (2026-08-30): 续跑审计闭合轮 -- tools 剩余探针亲自复核 --
+R138_AUDIT_CLOSURE_ROUND2: Dict[str, Any] = {
+    "design": (
+        "R137 后继续全仓逐行收尾（2026-08-30 续跑会话）：本续跑亲自逐行复核 tests/test_paper_assumptions.py "
+        "（959 行）与 tests/test_scan_ceiling.py（149 行）全文、3 个历史 .bat（run_full_repro_r66 / "
+        "run_r71_adoption / run_r76b_retrain）全部 CLI 参数有效性核对（--skip-training/--config-track/ "
+        "--fig67-track/--results-file/--num-subframes/--eval-runs/--seed/--fidelity-rl/--episodes/ "
+        "--subframes 全部仍存在且有效，p93_r71_adoption_verify.py 在位）、以及 tools 剩余探针 17 个全文："
+        "r66_result_diagnosis / r67_fig8_smoke / r105b_mcg_independence / r110_e2e_probe / "
+        "r114_semantic_split_probe / r68d_fidelity_summary / r68d_fig67_agent_track / "
+        "r67b_fig9b_doomed_fraction / r67c2_pipeline_variant / r67c_scg_v1_rerun_verify / "
+        "r112_eval_path_probe / r102_fair_compare / b4_beh_gb_diagnosis / scg_v1_decode_parity / "
+        "r105_full_compare / r67_e2e_transmission_diagnosis / scg_v1_adoption_control。"
+    ),
+    "verify_1_r122_fixes_in_place": (
+        "R122 两处工具修复实测在位：r110_e2e_probe.py 读 info['success_5g']（旧键 success_count 已移除）；"
+        "r102_fair_compare.py DO_TRAINING 分支调用 run_training_curves(scenario=scen, "
+        "num_subframes=N_SUBFRAMES, train_episodes=300, train_eval_runs=TSN_TRIALS(=10), config_track=ct) "
+        "与真实签名一致。"
+    ),
+    "verify_2_r125_retrain_era_handling": (
+        "r112_eval_path_probe.py 含 R124/R125 retrain-era 判定：_is_permuted_migration 用观测列置换 perm "
+        "检查新旧 actor 首层权重是否仍为纯迁移关系，重训后 A-vs-C argmax 翻转不再携带观测序信息，"
+        "判据自动切换为静态代码位检查（5 个活观测构造点全论文序）——逻辑正确。"
+    ),
+    "verify_3_r105b_isolation_logic": (
+        "r105b_mcg_independence.py：cal 重跑 a-vs-c 证明逐位确定性、cal-vs-fidelity 的 a-vs-b 证明 "
+        "run_fig8_schemes 方案隔离；结论 'heavy MCG 绝对差 1320 单位为 RNG 流布局混淆而非忠实度配方效应' "
+        "与 R105/R102 登记一致，无 harness bug。"
+    ),
+    "verify_4_diagnostic_readonly": (
+        "b4（Part A GBStatsSink 钩子 + Part B RNG 恢复单变量对照，变体均有论文依据标注）、"
+        "scg_v1_decode_parity（process_scg_krep 为诊断副本，K(s)=num_slots-s 与 MCG 4/3/2/1 对等，"
+        "时延保持生产公式）、r67 系列（冒烟/doomed-fraction/CAP_FIRST 反事实/生产-备份对照/E2E 透过率分解）"
+        "全部只读诊断、仅写 logs/ JSON；r67_e2e_transmission_diagnosis 已同步 R113/R114 观测序与 "
+        "_apply_e2e_observation_override。"
+    ),
+    "verify_5_caliber_consistency": (
+        "r66/r68d_fidelity_summary/r68d_fig67_agent_track/r105_full_compare 的判分口径（beta=peak 0.4N 窗口、"
+        "poisson=overall argmax、PASS 5pp 容差/WARN 15pp 容差）与 reproduction/scoring 一致；r105 PAPER_REF "
+        "已注明 BeH 111.65/PoH 57.06 为无溯源手工读图值降级为次级参考（与 R111 裁定一致），判分锚=论文正文。"
+    ),
+    "verdict": (
+        "未发现任何新的不忠于论文的行为偏差或未登记结论；连同 R119/R120/R122/R123/R126/R127/R136/R137 "
+        "既有登记，'覆盖每一行代码' 目标实证闭环完成。验证基线复核：单测 48 OK / 10 skipped / 1 xfail；"
+        "verify_results.py BeL 13.09 PASS / BeH 110.56 PASS（定性）/ PoL 7.19 PASS / PoH 47.29 WARN "
+        "（+7.16pp，唯一硬 WARN，登记维持）。"
+    ),
+    "impact": "none_readonly_audit_no_code_change_no_rerun",
+    "impact_scope": "documentation_only_no_behavior_change_no_rerun",
+    "resolution": "audit_closure_round2_2026_08_30",
+}
+
+# -- R139 (2026-08-30): 全仓死代码专项扫描 + 清理轮 --
+R139_DEAD_CODE_SCAN_AND_CLEANUP: Dict[str, Any] = {
+    "design": (
+        "R138 审计闭合后按目标要求做死代码专项排查：AST 静态扫描全部非 archive .py 的未引用定义/导入，"
+        "再以 rg 全仓交叉验证（含 tests/ 与 tools/ 的跨文件引用）。清理 3 处真死代码 + 8 个死导入，"
+        "全部零行为影响；并记录一条重要审计方法学发现（legacy alias 兼容层）。"
+    ),
+    "cleanup_1_plot_fig5_removed": (
+        "generate_paper_figures_v2.py 删除 plot_fig5(output_dir, num_subframes) —— 全仓（含 tests/tools/archive）"
+        "无任何调用，实际入口为 plot_fig5_from_data（run_fig5_data 分离后遗留的旧包装器）。"
+    ),
+    "cleanup_2_dead_imports_removed": (
+        "generate_paper_figures_v2.py 删除 5 个死导入：FLOW_CONFIGS / FlowType（system_model_v3，文件内未用且"
+        "无外部经本模块转发引用）、AoSScheduler / StandardCQFScheduler / paper_aos_gate_allows（simulation_v4）。"
+        "simulation_v4.py 删除 4 个死导入：dataclass / datetime / json（标准库未用）、SCGGFNOMA（mcg_gf_noma_v3，"
+        "文件内未用且无外部经本模块引用；scg_leak_probe 直接从 mcg_gf_noma_v3 导入）。"
+    ),
+    "cleanup_3_lr_total_steps_field_removed": (
+        "cmappo_v3.py PPOConfig 删除 lr_total_steps 字段（D5 fix 改条件性 lr 后注释自述'保留用于诊断'，"
+        "实测全仓无任何代码读取该字段——真死字段）。"
+    ),
+    "finding_legacy_alias_layer_protected_by_tests": (
+        "重要审计方法学发现：generate_paper_figures_v2.py 的 fig910 转发导入（DEFAULT_GATEWAY_AOS_MODEL / "
+        "TSN_GROUPS / arrival_counts as _arrival_counts / build_tsn_arrivals as _build_tsn_arrivals / "
+        "make_tsn_flow as _make_tsn_flow / order_aos_admitted as _order_aos_admitted / tsn_hop_slots as "
+        "_tsn_hop_slots / utilization_modes as _utilization_modes）看似 in-file 未使用的死导入，实为 tests 锁定的 "
+        "legacy alias 兼容层：test_paper_assumptions.py::test_fig910_helpers_live_in_reproduction_module_"
+        "with_legacy_aliases（L371-380）断言 generator._build_tsn_arrivals is fig910.build_tsn_arrivals、"
+        "generator.TSN_GROUPS is fig910.TSN_GROUPS 等 5 项同一性。首次清理删除后单测报 1 error，已恢复原状"
+        "（48 OK 复归）。教训：AST 的 in-file 未用统计对跨文件引用与同名转发层必然误报，死代码判定必须全仓"
+        "rg 交叉验证 + 单测兜底；后续轮次沿用此方法。"
+    ),
+    "not_dead_code_clarified": (
+        "扫描中被误判为死代码但实为活代码的项（供后续审计参考）：cmappo_v3.train_cmappo / train_multi_ddqn "
+        "（simulation_v4.run_cma_ppo_training 调用，L2083/L2141）；reproduction.grids.parse_window_half_widths "
+        "（test_paper_assumptions.py:233 调用）；paper_aos_gate_allows（fig910.py L751 与 tests 使用）；"
+        "validate_fig67_profile_for_figures / resolve_fig910_assumption_profile / compare_targets / "
+        "parse_float_grid 等（tools/tests 使用）；simulation_v4.AoSScheduler.update_aos 为空方法但被 "
+        "schedule_flows 调用（接口占位，注释已说明）；generate_paper_figures_v2.cqf_gate_alignment_slots / "
+        "aos_gate_saving_slots 恒返回 0 但构成 _paper_e2e_count 审计专用链（注释已说明）。"
+    ),
+    "impact": (
+        "仅删除无引用代码/导入/字段，零行为差异、零重跑、生产 pkl 与模型只读未动。验证：全仓 15 个生产模块"
+        "import OK；单测 48 OK / 10 skipped / 1 xfail；verify_results.py 锚点逐项不变（BeL 13.09 PASS / "
+        "BeH 110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN +7.16pp）。"
+    ),
+    "impact_scope": "dead_code_cleanup_no_behavior_change_no_rerun",
+    "resolution": "dead_code_scan_cleanup_2026_08_30",
+}
+
+# -- R140 (2026-08-30): 续跑审计补齐轮 -- R138 清单外最后 12 个探针亲自复核 --
+R140_AUDIT_REMAINDER_PROBES: Dict[str, Any] = {
+    "design": (
+        "R138 审计闭合轮清单之外、R123 总括声明覆盖但本续跑未亲自逐行复核的最后 12 个探针，"
+        "本轮补齐：p97_sinr_decomposition / p97b_operating_point_ab / p97c_operating_point_confirm / "
+        "p97d_operating_point_10run_confirm（Fig.6/7 工作点与 SINR 分解，FC_GHZ=2.5 NR n41 载频对照）、"
+        "p98_heavy_interference_dimension、p100_calibration_knob_ablation、p101_adjudicate、"
+        "p101b_fig8_stream_forensics、p101c_fig8_fixed_harness_invariance、r67c_fig9b_decomposition、"
+        "scg_leak_probe、scg_loss_decomposition。复核方式：AST 批量扫描全部写路径 + 关键实现段抽查。"
+    ),
+    "verify_1_write_paths_readonly": (
+        "12 个文件全部写路径仅 logs/ JSON：p97_sinr_decomposition.json / p97b_operating_point_ab.json / "
+        "p97c_operating_point_confirm.json / p97d_operating_point_10run_confirm.json / "
+        "p98_heavy_interference_dimension.json / p100_calibration_knob_ablation.json / p101_adjudication.json / "
+        "r67c_fig9b_decomposition.json（--out 默认）/ scg_loss_decomposition.json（--out 默认）/ "
+        "scg_leak_probe.json；p101b/p101c 的 TMP_MODELS 为 logs/_p101b_models_oldstate / "
+        "logs/_p101c_models_oldstate 非生产目录（p101c 另有 PKL 常量仅作只读输入）。"
+        "生产 pkl / models / figures 全部只读。"
+    ),
+    "verify_2_monkeypatch_hygiene": (
+        "scg_leak_probe A/B/C 三跑（A_plain / B_poisoned_scg / C_plain_again，SCGGFNOMA.process_subframe "
+        "毒化对照 + 探针点）对 SCGGFNOMA.process_subframe 与 _CA.select_actions 的包装在 finally 中恢复；"
+        "p97d 的 SystemParameters.__init__ 载频 patch（carrier_frequency_ghz=2.5，+2.94dB vs 3.5GHz）为"
+        "进程内一次性诊断（脚本即跑即退）；与 R123 对 p89 等探针的既有判定同口径。"
+    ),
+    "verify_3_r67c_fig9b_copy_semantics": (
+        "r67c_fig9b_decomposition 为生产 fig910._simulate_tsn_scheduler carry_gateway_pending 分支的 "
+        "counter-instrumented 副本：_meets_deadline_copy 逐字复制生产时延公式，simulate_with_counters 注释"
+        "自述 Part A 已校验与生产 headline 完全一致，CAP_FIRST=False 为生产顺序（True 为 Round 18 旧顺序"
+        "敏感性反事实），另有 ideal_edf_upper_bound 反事实上限；imports 全部为生产模块（create_system / "
+        "fig910 助手 / paper_aos_gate_allows）的只读复用。"
+    ),
+    "verify_4_p97_p101_no_new_findings": (
+        "p97/p97b/p97c/p97d 判分口径（peak 0.4N 窗口 / overall、PASS 5pp、WARN 15pp、ADOPT 全达标）与 "
+        "reproduction/scoring 及 verify_results.py 一致；p101b/p101c 的 old_set_calibration_params 为取证用"
+        "历史标定副本，build_tmp_models 只写 logs/ 临时模型，不覆盖生产 checkpoint；p100 标定旋钮消融与 "
+        "P101 撤销登记一致。未发现任何新的不忠于论文的行为偏差或未登记结论。"
+    ),
+    "impact": "none_readonly_audit_no_code_change_no_rerun",
+    "impact_scope": "documentation_only_no_behavior_change_no_rerun",
+    "resolution": "audit_remainder_probes_2026_08_30",
+}
+
+# -- R141 (2026-08-30): 论文未引用区段通读 + 类方法级死代码清理 + Fig.9b 注释更新 --
+R141_PAPER_SECTIONS_DEADCODE_FIG9B_NOTE: Dict[str, Any] = {
+    "design": (
+        "R140 后继续补齐两项审计缺口：(1) paper.md 中登记引用行号之外的未引用技术区段逐字通读；"
+        "(2) 用函数级可达性分析（call-graph 从模块 main 入口出发 + 全仓含 archive 出现次数交叉验证）"
+        "升级 R139 死代码扫描的类方法盲区。"
+    ),
+    "paper_sections_read_verify": (
+        "通读并核对的论文区段：(a) L1197-1305 —— Eq.12 T^Pre_m=sum(t_slot over path hops) 对应 "
+        "fig910._tsn_hop_slots；Algorithm 3 AoS 门控 Eq.13（pi_m=1 iff g_m(t)*t_slot+T^Pre_m<=T^D_m）"
+        "对应 simulation_v4.paper_aos_gate_allows（g_m(t)=slot-generation_slot 按 Eq.2、T_pre 用 hop-only "
+        "Eq.12、M8/HIGH-C/Round9 修复史与论文文本一致）；优化问题 (16a) 频谱约束 sum N^CTU_i=NCTU 对应 "
+        "get_cg_configurations CTU 预算、(16b) 转发容量约束对应 gateway_capacity。(b) L1325-1396 —— "
+        "状态 s_tau={N^cc,N^sc,N^ic,N^suc,N^fail} 对应观测序 paper_cc_sc_ic_suc_fail（R110-R114）；"
+        "动作四元组 {N^CTU_i,N^s_i,N^r_i,N^GB_i} 对应 cmappo_v3 联合动作（R129/R128 裁定）；"
+        "奖励 Eq.17 r_{tau+1}=N^suc_tau 对应 _reward_from_results。(c) L1717-1848 —— Eq.26/27 "
+        "value/policy 目标对应 Critic/GAE/update（R122/R137）。"
+        "(d) L1973-2035 —— Eq.28/29 Beta 瞬时速率与 CG 周期到达率对应 FlowGenerator beta 实现（R133 裁定）。"
+        "全部与代码实现及既有登记一致，无新偏差。"
+    ),
+    "dead_code_1_scggfnoma_is_within_deadline_removed": (
+        "mcg_gf_noma_v3.py 删除 SCGGFNOMA._is_within_deadline（2026-07-17 移除跨子帧 GB 重传后的遗留，"
+        "其语义 current_time-generation_time<deadline 与 Algorithm 1 一次 GB 重传语义矛盾；全仓含 archive "
+        "仅定义无任何调用；同类 _can_retry_next_subframe 已于 2026-07-17 审计移除）。"
+    ),
+    "dead_code_2_experiencebuffer_sample_by_indices_removed": (
+        "cmappo_v3.py 删除 ExperienceBuffer.sample_by_indices（'用于跨智能体对齐'的接口未落地，全仓含 "
+        "archive 仅定义无任何调用；push/sample/get_all/clear/__len__ 均为活方法）。"
+    ),
+    "fig9b_note_updated": (
+        "assumptions.py 头部 Fig.9(b) reproduction note（2026-07-05）追加 R141 更新段：swap 假说在 "
+        "R67c（2026-08-06 cap-first 回退）后的生产配置下已过时——生产 fig9_10 es_cl @60k Beta +84.68% "
+        "vs 论文 82.22%（+2.46pp）、Poisson +76.96% vs 70.29%（+6.67pp），方向与论文字面声明一致 "
+        "（82.22%>70.29%），无需标签互换；2026-07-05 原文保留为 R67c 之前的历史记录。"
+    ),
+    "methodology_reachability_upgrade": (
+        "R139 的 AST in-file 未引用 + rg 交叉验证遗漏了类方法级死代码（方法在类内被定义即被 AST 视为"
+        "类成员，不做调用计数）。本轮补函数级 call-graph 可达性（模块 main 入口 + 跨模块 API 经全仓 "
+        "rg 出现次数判定），低出现次数候选全部人工核查：_create_topology/_bfs_path（L389/L443 活）、"
+        "_encode_indices/get_all/store_experiences（活）、__post_init__（dataclass 运行时钩子，"
+        "create_system 链实例化 SystemParameters）、theoretical_tsn_delay_slots（活）、run_beta_validation/"
+        "run_all_simulations（CLI L2486/L2488 活）、_can_wait_for_gb（L541 活）。"
+    ),
+    "verification": (
+        "删除/注释更新后：全仓 15 个生产模块 import OK；单测 48 OK / 10 skipped / 1 xfail；"
+        "verify_results.py 锚点逐项不变（BeL 13.09 PASS / BeH 110.56 PASS / PoL 7.19 PASS / "
+        "PoH 47.29 WARN +7.16pp）。生产 pkl/模型只读未动。"
+    ),
+    "impact": "dead_code_cleanup_plus_doc_note_no_behavior_change_no_rerun",
+    "impact_scope": "dead_code_removal_and_doc_note_no_behavior_change_no_rerun",
+    "resolution": "paper_sections_deadcode_fig9b_note_2026_08_30",
 }

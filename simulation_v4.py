@@ -6,10 +6,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from typing import List, Dict, Tuple
-from dataclasses import dataclass
-from datetime import datetime
 from collections import deque
-import json
 import copy
 
 from system_model_v3 import (
@@ -17,7 +14,7 @@ from system_model_v3 import (
     Flow, Device, FlowType, FLOW_CONFIGS, create_system
 )
 from mcg_gf_noma_v3 import (
-    GBEnhancedMCGGFNOMA, MCGGFNOMANoGB, SCGGFNOMA,
+    GBEnhancedMCGGFNOMA, MCGGFNOMANoGB,
     create_mcg_frameworks, TransmissionResult
 )
 from cmappo_v3 import (
@@ -1158,7 +1155,7 @@ class FullSimulationV4:
                  queue_size: int = 3,
                  e2e_tsn_model: str = "paper_theoretical",
                  path_loss_model: str = "paper_eta",
-                 path_loss_exponent: float = 4.0,  # eta=2 in L_m^eta -> d^-4 (urban macro)
+                 path_loss_exponent: float = 4.0,  # eta=4 (Table III, R71) -> d^-4 直接为 d 的指数
                  shadowing_std_db: float = 0.0,
                  excess_loss_db: float = 0.0,
                  gb_eligibility_model: str = "paper_algorithm"):
@@ -2425,7 +2422,7 @@ def main():
                        help='Fig.8端到端TSN模型: paper_theoretical使用论文理论TSN延迟, queue_sim保留队列仿真诊断')
     parser.add_argument('--path_loss_model', type=str, default='paper_eta',
                        choices=['paper_eta', 'paper_fspl', 'legacy_uma'],
-                       help='信道路径损耗模型: paper_eta为生产选择 (eta=2 in L_m^eta -> d^-4, R68d/R76登记)')
+                       help='信道路径损耗模型: paper_eta为生产选择 (eta=4 Table III, R71 -> d^-4 直接为 d 的指数)')
     parser.add_argument('--path_loss_exponent', type=float, default=4.0,
                        help='路径损耗指数(直接为d的指数); 生产=4.0 -> d^-4 (R68d/R76; R44的d^-2 FSPL读法已回退)')
     parser.add_argument('--shadowing_std_db', type=float, default=0.0,

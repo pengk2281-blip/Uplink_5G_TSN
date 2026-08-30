@@ -79,16 +79,12 @@ class SystemParameters:
     # 载频是唯一未公开常数, 以标准频段 n41 为其物理身份 (R70 类合规:
     # 结果反推 + 充分合理性验证, 见 assumptions.py::R76_FC_N41_ADOPTION)。
     carrier_frequency_ghz: float = 2.5     # assumed (paper does not publish fc; R76: NR n41)
-    # Round 45 analysis (2026-07-29): Comprehensive sweep of path loss + noise
-    # combinations confirms d^-4 + total noise (-132 dBm) is the BEST match:
-    #   - d^-4 + total: BeH 96.72% (target ~100%), PoH 46.89% (target 40.13%)
-    #   - d^-2 + total: BeH 167% (overshoot), PoH 60.8% (overshoot)
-    #   - d^-2 + PSD(-73.43): BeH 70% (too low), PoH 44.6% (close)
-    # No single combination matches both BeH and PoH simultaneously.
-    # d^-4 gives lowest NormL1 (0.1125). Paper L845-846 says "FSPL model" but
-    # Eq.8 introduces η as attenuation factor; ref [31] is urban macro (η=2).
-    # The "FSPL" refers to the base model (Eq.7), with η=2 giving d^-4.
-    path_loss_exponent: float = 4.0        # eta=2 in L_m^eta -> d^-4 (urban macro, ref [31])
+    # R71 (2026-08-22): Table III 正式公开 "Path-loss parameter eta = 4"，
+    # 直接读作 d^-η → d^-4，确证 path_loss_exponent=4.0（此前 R43/R44 曾按
+    # "FSPL 基准式 Eq.7 + η=2 in L_m^eta" 推断出同一数值，殊途同归；
+    # R44 的 d^-2 FSPL 读法已回退）。Round 45 扫描亦证实 d^-4 + total noise
+    # (-132 dBm) 组合 NormL1 最低（0.1125）。此注释为 R71 裁定读法。
+    path_loss_exponent: float = 4.0        # eta=4 (Table III) -> d^-4 直接为 d 的指数
     path_loss_model: str = "paper_eta"     # paper_eta: path_gain = ref_gain / d^η
     sinr_threshold_db: float = -3.0        # γ_th = -3 dB (paper L1955)
     shadowing_std_db: float = 0.0          # 论文未声明阴影衰落，默认关闭
@@ -317,14 +313,13 @@ class ChannelModel:
         """
         计算路径损耗 (公式7-8)
 
-        R44 (2026-07-29) 曾尝试 FSPL d^-2 读法后已回退 (assumptions.py
-        R68d 分析记录, L164-178): 论文 Eq.7 的 L_m = λ²/(16π²d²)
-        是 FSPL 基准式, 论文 Eq.8 P = P × |h|² × L_m^η 的 η 为公开参数
-        (Table III, R71); 登记读法 η=2 → d^-4, 生产物理统一为
-        path_loss_exponent=4.0 (R68d/R76).
+        R71 (2026-08-22): Table III 公开 "Path-loss parameter eta = 4",
+        直接读作 d^-η → d^-4, 生产物理统一为 path_loss_exponent=4.0。
+        (R43/R44 曾按 "Eq.7 FSPL 基准式 + η=2 in L_m^eta" 推断出同一数值,
+        殊途同归; R44 的 d^-2 FSPL 读法已回退, 见 assumptions.py R68d/R71)
 
         代码中 path_loss_exponent 直接是 d 的指数:
-          4.0 → d^-4 (生产, eta=2 in L_m^eta, R68d/R76 登记)
+          4.0 → d^-4 (生产, eta=4 in Table III, R71 登记)
           2.0 → d^-2 (R44 FSPL 读法, 已回退; 仅 paper_fspl 遗留选项)
 
         阴影衰落和额外损耗是论文未说明的假设，默认关闭。
@@ -338,7 +333,7 @@ class ChannelModel:
             path_gain = reference_gain / (d_m ** 2)
         elif self.params.path_loss_model == "paper_eta":
             # path_gain = reference_gain / d^path_loss_exponent (直接为d的指数)
-            # 生产 exponent=4.0 → d^-4 (eta=2 in L_m^eta, R68d/R76; R44 d^-2 已回退)
+            # 生产 exponent=4.0 → d^-4 (eta=4 in Table III, R71; R44 d^-2 已回退)
             path_gain = reference_gain / (d_m ** self.params.path_loss_exponent)
         elif self.params.path_loss_model == "legacy_uma":
             path_gain = reference_gain / (d_m ** self.params.path_loss_exponent)
@@ -366,7 +361,8 @@ class ChannelModel:
         """
         计算接收功率 (公式8)
         P_m,n,i(k) = P × |h_m,n(k)|² × path_gain
-        path_gain由calculate_path_loss给出；η是显式复现假设而非Table III公开值。
+        path_gain 由 calculate_path_loss 给出；η 见 Table III（R71 采纳为
+        d 的指数，η=4 → d^-4）。
         """
         channel_gain_sq = np.abs(channel_gain) ** 2
         # 正确公式: P * |h|^2 * L_m

@@ -591,11 +591,6 @@ class GBEnhancedMCGGFNOMA:
         stats['cg_stats'] = cg_stats
         return all_results, stats
 
-    def _is_within_deadline(self, flow: Flow, current_subframe: int) -> bool:
-        """检查流是否仍在截止时间内(可用于后续子帧重传)"""
-        current_time_ms = current_subframe * self.params.subframe_duration_ms
-        return (current_time_ms - flow.generation_time) < flow.deadline
-
     def _can_wait_for_gb(self, flow: Flow,
                          current_subframe: int,
                          total_reserved_slots: int) -> bool:

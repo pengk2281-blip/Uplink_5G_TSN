@@ -45,6 +45,18 @@ def train_one_model(
     """
     random.seed(seed)
     np.random.seed(seed)
+    # R136 (2026-08-29): 补 torch seed —— 此前仅 seed random/np.random,
+    # torch 网络初始权重为进程熵随机, 同命令重跑得到不同模型 (图8数值统计内
+    # 漂移), 违反 R74A "RL 探针必须 torch.manual_seed" 纪律 (该纪律此前只
+    # 覆盖探针工具, 未覆盖本生产训练入口). 与 generate_paper_figures_v2.
+    # seed_all 语义对齐; 零影响现有模型/pkl (仅影响未来重训). 登记
+    # reproduction/assumptions.py::R136_TRAIN_ENTRY_TORCH_SEED_GAP.
+    try:
+        import torch
+
+        torch.manual_seed(seed)
+    except ImportError:
+        pass
     # Build sim with the SAME profile as evaluation (fixes train-eval mismatch)
     sim = make_sim_from_profile(
         scenario_devices(scenario),

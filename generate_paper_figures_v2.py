@@ -28,7 +28,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from system_model_v3 import FLOW_CONFIGS, Flow, FlowType, SystemParameters, create_system
+from system_model_v3 import Flow, SystemParameters, create_system
 from mcg_gf_noma_v3 import create_mcg_frameworks
 from reproduction.assumptions import (
     DEFAULT_FIG67_ASSUMPTION_PROFILE,
@@ -40,14 +40,11 @@ from reproduction.fig67 import make_sim_from_profile
 from reproduction.grids import parse_injection_counts
 
 from simulation_v4 import (
-    AoSScheduler,
     FlowGenerator,
     FullSimulationV4,
-    StandardCQFScheduler,
     TSNNetwork,
     _apply_e2e_observation_override,
     _clone_flows,
-    paper_aos_gate_allows,
 )
 
 
@@ -186,8 +183,8 @@ def get_config_track() -> str:
 def _set_fidelity_params(p: SystemParameters) -> None:
     """Set paper-literal unified params on a SystemParameters object (track-shared).
 
-    2026-08-15 R68d fix: path_loss_model changed paper_fspl -> paper_eta
-    (eta=2). ROOT CAUSE: device path_loss_linear is BAKED at construction
+    2026-08-15 R68d fix: path_loss_model changed paper_fspl -> paper_eta.
+    ROOT CAUSE: device path_loss_linear is BAKED at construction
     inside make_sim_from_profile (FullSimulationV4.__init__ ->
     FlowGenerator._generate_devices), using the profile's paper_eta +
     path_loss_exponent=4.0. The previous post-hoc assignment
@@ -197,13 +194,14 @@ def _set_fidelity_params(p: SystemParameters) -> None:
     confirmed empirically 2026-08-15: make_sim(config_track="fidelity")
     -> params.path_loss_model="paper_fspl" but device path_loss_linear
     matches the d^-4 prediction). The fix aligns the declared params with
-    the baked physics AND with the register's eta=2 reading of Eq.7/8
-    (R43/R44: eta=1 makes the eta parameter meaningless; ref [31] urban
-    macro). NOTE: any future change of path loss model/exponent MUST be
-    threaded into FullSimulationV4 construction, not set post-hoc.
+    the baked physics. R71 (2026-08-22) 裁定：Table III 公开 "Path-loss
+    parameter eta = 4"，η 直接为 d 的指数（R43/R44 的 "eta=2 in L_m^eta"
+    推断读法已回退，见 assumptions.py R71/R128）。NOTE: any future change
+    of path loss model/exponent MUST be threaded into FullSimulationV4
+    construction, not set post-hoc.
     """
     p.path_loss_model = "paper_eta"
-    p.path_loss_exponent = 4.0  # eta=2 in L_m^eta -> d^-4 (register reading)
+    p.path_loss_exponent = 4.0  # eta=4 (Table III, R71) -> d^-4 直接为 d 的指数
     p.gf_collision_mode = "all_fail"
     p.gf_collision_sinr_margin_db = 0.0
     p.gb_sic_mode = "full_sic"
@@ -224,10 +222,12 @@ def apply_fidelity_track_params(sim: FullSimulationV4) -> None:
     """Paper-literal unified config — identical for every scenario.
 
     每项取值均为论文公开内容或登记的解释读法, 无结果驱动选择:
-      - path_loss_model="paper_eta", exponent=4.0: Eq.7 FSPL 基式 + Eq.8 eta=2
-        登记读法 (eta=1 使 Eq.8 的 eta 参数无意义; ref [31] 城市宏蜂窝).
-        2026-08-15 前此处置为 paper_fspl 但从未生效 (设备烘焙于构造期,
-        见 _set_fidelity_params docstring 的 R68d 漂移记录).
+      - path_loss_model="paper_eta", exponent=4.0: R71 裁定读法——Table III
+        公开 eta=4，η 直接为 d 的指数，FSPL 系数 (lambda/4pi)^2 恒在
+        （R128 定量支撑：无系数读法 @1km SNR 42dB 使 SIC 全成功，论文
+        失败流/GB 救援机制消失）。2026-08-15 前此处置为 paper_fspl 但
+        从未生效 (设备烘焙于构造期, 见 _set_fidelity_params docstring 的
+        R68d 漂移记录).
       - gf_collision_mode="all_fail": "collision 即干扰" —— 2026-08-15 起为
         机制论证读法 (R68c): 字面 SIC 瀑布解码使四场景全部崩塌到个位数,
         论文自身结果面否定字面瀑布 (assumptions.py
@@ -241,7 +241,7 @@ def apply_fidelity_track_params(sim: FullSimulationV4) -> None:
         改为 collision_only (R109 2026-08-27 修正此 docstring 使其与
         代码一致).
       - gb_polling_ctus_per_reserved_slot=4.0: Round 40 语义修正后的统一值,
-        不做场景分叉 (校准轨 light 用 1.25 属 T 类旋钮).
+        不做场景分叉 (R101/P101 已撤销全部 light 侧旋钮, 含旧 polling=1.25).
       - 噪声保持 -132 dBm (Table III 字面值); Eq.6 per-flow RTT 已在
         _gb_result_latency_slots 生效 (Round 7 fix).
     统一字面配置探针 (2026-08-15, 500sf x 2runs, static): BeH 97.36 —— 零场景
@@ -346,10 +346,6 @@ def plot_fig5_from_data(output_dir: Path, fig5_data: Dict[str, List[int]]) -> No
     plt.tight_layout()
     plt.savefig(output_dir / "fig5_flow_distributions.png", dpi=300, bbox_inches="tight")
     plt.close()
-
-
-def plot_fig5(output_dir: Path, num_subframes: int = DEFAULT_SUBFRAMES) -> None:
-    plot_fig5_from_data(output_dir, run_fig5_data(num_subframes))
 
 
 # ---------------------------------------------------------------------------
@@ -1131,6 +1127,14 @@ def plot_fig11_12(output_dir: Path, scenario: str, fig_num: int, curves: Dict[st
     x, y = _paper_reward_series(poisson, "cmappo_rewards")
     ax.plot(x, y, color="#9467bd", linewidth=2, label="Proposed, CMA-PPO, Poisson")
     ax.set_xlabel("Episode index")
+    # R135 (2026-08-29): 论文 Fig.11/12 x 轴为 Episode index 0-100
+    # (500dpi OCR: logs/p99_fig1112_raw.json xticks 0,20,...,100;
+    # 曲线点 x 范围 [-0.5, 103]). 训练沿用 300ep (T_episode 论文未公开,
+    # README L487 工程约束; ep100 已达终值 95%), 但绘图横轴与论文图
+    # 跨度一致取 0-100 —— 同种子顺序训练下前 100 段曲线与 100ep 训练
+    # 逐位相同, 纯呈现层对齐, 零模型/pkl 影响 (登记 assumptions.py::
+    # R135_FIG1112_EPISODE_AXIS_ADJUDICATION).
+    ax.set_xlim(0, 100)
     # R106: y-axis label now matches the per-T_sub mean convention the
     # paper visually uses (tops ~22). Matches caption semantics "Rewards"
     # (Eq.17 r_{τ+1} is per-subframe; plotting average r over episode's τ
