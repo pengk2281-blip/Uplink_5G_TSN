@@ -1,0 +1,104 @@
+{
+ "protocol": {
+  "episodes": 5,
+  "subframes": 300,
+  "seed": 42,
+  "scenario": "light",
+  "distribution": "beta",
+  "profile": "paper_public",
+  "base_keys": {
+   "critic_mode": "per_agent",
+   "advantage_mode": "paper_eq20_return_baseline",
+   "update_window": 1,
+   "batch_size": 1,
+   "n_epochs": 1,
+   "update_interval": 1
+  },
+  "window_rule": {
+   "WINDOW": 200,
+   "REF_UPDATES": 500,
+   "REF_RATIO": 0.5,
+   "DECAY": 0.95,
+   "lr_min": 1e-05
+  },
+  "control": "fidelity production config, adaptive_lr=False",
+  "smoke": true
+ },
+ "pairing_check": {
+  "keys": [
+   "actor_loss",
+   "critic_loss",
+   "entropy"
+  ],
+  "prefix": 500,
+  "identical": true,
+  "mismatches": {},
+  "first_divergence_episode": null
+ },
+ "control": {
+  "summary": {
+   "episodes": 5,
+   "early_third_mean": 1669.0,
+   "late_third_mean": 1900.0,
+   "rise": 231.0,
+   "final10_mean": 1789.6,
+   "best": 1900.0
+  },
+  "episode_rewards": [
+   1669.0,
+   1816.0,
+   1843.0,
+   1720.0,
+   1900.0
+  ]
+ },
+ "windowed": {
+  "summary": {
+   "episodes": 5,
+   "early_third_mean": 1669.0,
+   "late_third_mean": 1900.0,
+   "rise": 231.0,
+   "final10_mean": 1789.6,
+   "best": 1900.0
+  },
+  "episode_rewards": [
+   1669.0,
+   1816.0,
+   1843.0,
+   1720.0,
+   1900.0
+  ],
+  "adaptive_diagnostics": {
+   "lr_calls": 1500,
+   "decay_events": 0,
+   "first_decay_update": null,
+   "final_lr": 0.001,
+   "initial_lr": 0.001,
+   "adv_window_means_sample": [
+    1.8595,
+    1.9227,
+    1.3792,
+    1.315,
+    2.0218,
+    1.4736,
+    1.4263,
+    2.1766,
+    1.6918,
+    1.7699,
+    2.3374,
+    1.569,
+    1.7089,
+    2.6394,
+    2.0359
+   ]
+  }
+ },
+ "criteria": {
+  "C1_mechanism_active": false,
+  "C2_no_harm(final10 >= 0.9x ctrl)": true,
+  "C3_paper_direction(final10 >= ctrl)": true,
+  "C3_relaxed(final10 >= 0.98x ctrl)": true,
+  "OVERALL": false
+ },
+ "generated_at": "2026-08-31T12:12:56"
+}

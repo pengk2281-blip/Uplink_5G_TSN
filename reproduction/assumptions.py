@@ -4695,3 +4695,43 @@ R143_SCG_LATENCY_ACCOUNTING_AB: Dict[str, Any] = {
     "impact_scope": "probe_tool_and_logs_only_no_production_config_code_result_change",
     "resolution": "scg_latency_accounting_ab_2026_08_31",
 }
+
+# -- R144 (2026-08-31): R74a 全尺度双臂 A/B — windowed adaptive-lr 判据失败 --
+R144_ADAPTIVE_LR_WINDOWED_FULL_AB: Dict[str, Any] = {
+    "design": (
+        "R74a 队列的正式实验: 按 per-step 优势尺度重新设计条件 lr 衰减 (P95 窗口规则: "
+        "rolling 200-update |adv| mean < 0.5x 早期 500-update 参考 -> lr x0.95, 下限 "
+        "lr_min), 双臂全尺度配对 A/B (300ep x 1000sf, beta_light, seed=42): control = "
+        "生产忠实轨配置 (adaptive_lr=False), windowed = 同配置 + adaptive_lr=True + 窗口"
+        "规则子类 (零生产改动). torch.manual_seed 双臂钉死 (R136 纪律, seed 先于 make_sim), "
+        "early_stop_patience=0 双臂 (避免早停截断机制表达)."
+    ),
+    "evidence": (
+        "tools/r144_adaptive_lr_full_ab.py + logs/r144_adaptive_lr_full_ab.json + "
+        "logs/r144_smoke.json. 配对自检 PASS: 两臂 training_stats 前 500 次更新逐位一致, "
+        "episode1 奖励逐位一致, first_divergence_episode=1 (机制生效点 = episode 1 末)."
+    ),
+    "findings": (
+        "(1) 机制激活但时机错误: decay_events=301, first_decay_update=1000 (episode 1 末), "
+        "final_lr=1e-05 (塌缩到 lr_min, 约 episode 18 到达) -> 学习提前冻结. "
+        "(2) 原因: per-step 单样本 |adv| 呈 ~500 步周期震荡 (窗口均值 0.19-2.44), 频繁击穿 "
+        "0.5x 早期参考 -> 相对阈值规则同样误触发 (D5 绝对阈值 5.0 的 P2a 病理在窗口化后仅从 "
+        "~100 步推迟到 ~1000 步, 衰减粒度变粗但塌缩结局不变). "
+        "(3) 结果: windowed final10 6343.5 vs control 6361.2 (-0.28%, 噪声内), rise 222.2 vs "
+        "444.5 (提前冻结), 早期 10ep 略高 (6121 vs 5917). "
+        "(4) 判据: C1 false (final_lr==lr_min 塌缩, 不满足 '>5x lr_min'), C2 true (无损害), "
+        "C3 false (终值未超 control), C3_relaxed true (>=0.98x), OVERALL false."
+    ),
+    "decision": (
+        "R74a 队列关闭: 论文公开的 '接近局部最优时降低学习率' 机制在忠实轨 per-step 制度下 "
+        "无可可靠实例化的代理规则 —— D5 绝对阈值 (P2a: 每步触发), P95/本论窗口相对阈值 "
+        "(300ep: 周期震荡误触发 + 塌缩), cosine 无条件衰减 (D5 历史: 不符合论文条件语义). "
+        "忠实轨维持 adaptive_lr=False (R68d 继续成立); 校准轨 D5 (批量 GAE 尺度) 不受影响. "
+        "不追加变体 A/B: light/beta 终值已饱和 (control 6361 平台), 正确激活的预期收益上限低, "
+        "且任何采纳都需重训 4 忠实轨模型 + 重跑 Fig.8/11/12 + verify 锚重核 (结果级变更). "
+        "若用户要求穷举可再试 hysteresis/趋势触发等变体 (每变体 ~5h 算力)."
+    ),
+    "impact": "read_only_diagnosis_no_production_change_no_rerun",
+    "impact_scope": "probe_tool_and_logs_only_no_production_config_code_result_change",
+    "resolution": "r74a_adaptive_lr_windowed_full_ab_2026_08_31",
+}
