@@ -1,0 +1,647 @@
+{
+  "generated_at": "2026-08-31T11:36:59",
+  "subframes": 1000,
+  "seed": 42,
+  "note": "R143 read-only A/B: SCG latency accounting semantics; same-seed flows, only SCG latency formula varies; production config/code unchanged",
+  "paper_anchors": {
+    "fiveg_implied_scg_over_mcg": {
+      "beta_light": 0.9613,
+      "poisson_light": 0.962,
+      "poisson_heavy": 0.7451
+    },
+    "e2e_digitized_scg_over_mcg": {
+      "beta_light": 0.5584,
+      "poisson_light": 0.5492,
+      "poisson_heavy": 0.4005
+    },
+    "e2e_digitized_scg_ratio_pct": {
+      "beta_light": 97.576,
+      "poisson_light": 93.632,
+      "poisson_heavy": 209.662
+    }
+  },
+  "results": {
+    "beta_light": {
+      "prod": {
+        "mode": "prod",
+        "n5g": {
+          "scg": 5730,
+          "mcg_no_gb": 5724,
+          "gb_enhanced": 6430
+        },
+        "arrivals_in_window": {
+          "scg": 4383,
+          "mcg_no_gb": 5724,
+          "gb_enhanced": 6430
+        },
+        "zero_margin": {
+          "scg": 1347,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 0,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 4122,
+              "mcg_no_gb": 5677,
+              "gb_enhanced": 6258
+            },
+            "arrived": {
+              "scg": 4383,
+              "mcg_no_gb": 5724,
+              "gb_enhanced": 6430
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 242,
+              "stale CL gf 5-8": 9,
+              "stale CL gf 9-12": 4,
+              "stale LA gf 9-12": 1,
+              "stale ES gf 5-8": 4,
+              "stale LA gf 5-8": 1
+            },
+            "t_scg": 0.7193717277486911,
+            "scg_over_mcg": 0.7260877223885855,
+            "scg_ratio_pct": 51.819505094614264
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 4122,
+              "mcg_no_gb": 5677,
+              "gb_enhanced": 6258
+            },
+            "arrived": {
+              "scg": 4383,
+              "mcg_no_gb": 5724,
+              "gb_enhanced": 6430
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 242,
+              "stale CL gf 5-8": 9,
+              "stale CL gf 9-12": 4,
+              "stale LA gf 9-12": 1,
+              "stale ES gf 5-8": 4,
+              "stale LA gf 5-8": 1
+            },
+            "t_scg": 0.7193717277486911,
+            "scg_over_mcg": 0.7260877223885855,
+            "scg_ratio_pct": 51.819505094614264
+          }
+        },
+        "fiveg_scg_over_mcg": 0.7657232704402516
+      },
+      "offset0": {
+        "mode": "offset0",
+        "n5g": {
+          "scg": 5730,
+          "mcg_no_gb": 5724,
+          "gb_enhanced": 6430
+        },
+        "arrivals_in_window": {
+          "scg": 4871,
+          "mcg_no_gb": 5724,
+          "gb_enhanced": 6430
+        },
+        "zero_margin": {
+          "scg": 859,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 0,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 3969,
+              "mcg_no_gb": 5677,
+              "gb_enhanced": 6258
+            },
+            "arrived": {
+              "scg": 4871,
+              "mcg_no_gb": 5724,
+              "gb_enhanced": 6430
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 608,
+              "stale CL gf 5-8": 150,
+              "stale CL gf 9-12": 48,
+              "stale ES gf 5-8": 54,
+              "stale LA gf 5-8": 31,
+              "stale LA gf 9-12": 11
+            },
+            "t_scg": 0.6926701570680628,
+            "scg_over_mcg": 0.6991368680641183,
+            "scg_ratio_pct": 57.67195767195767
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 3969,
+              "mcg_no_gb": 5677,
+              "gb_enhanced": 6258
+            },
+            "arrived": {
+              "scg": 4871,
+              "mcg_no_gb": 5724,
+              "gb_enhanced": 6430
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 608,
+              "stale CL gf 5-8": 150,
+              "stale CL gf 9-12": 48,
+              "stale ES gf 5-8": 54,
+              "stale LA gf 5-8": 31,
+              "stale LA gf 9-12": 11
+            },
+            "t_scg": 0.6926701570680628,
+            "scg_over_mcg": 0.6991368680641183,
+            "scg_ratio_pct": 57.67195767195767
+          }
+        },
+        "fiveg_scg_over_mcg": 0.8509783368273934
+      },
+      "offset3": {
+        "mode": "offset3",
+        "n5g": {
+          "scg": 5730,
+          "mcg_no_gb": 5724,
+          "gb_enhanced": 6430
+        },
+        "arrivals_in_window": {
+          "scg": 4011,
+          "mcg_no_gb": 5724,
+          "gb_enhanced": 6430
+        },
+        "zero_margin": {
+          "scg": 1719,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 0,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 3904,
+              "mcg_no_gb": 5677,
+              "gb_enhanced": 6258
+            },
+            "arrived": {
+              "scg": 4011,
+              "mcg_no_gb": 5724,
+              "gb_enhanced": 6430
+            },
+            "scg_buckets": {
+              "stale CL gf 9-12": 91,
+              "stale LA gf 9-12": 16
+            },
+            "t_scg": 0.681326352530541,
+            "scg_over_mcg": 0.6876871587105866,
+            "scg_ratio_pct": 60.29713114754098
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 3904,
+              "mcg_no_gb": 5677,
+              "gb_enhanced": 6258
+            },
+            "arrived": {
+              "scg": 4011,
+              "mcg_no_gb": 5724,
+              "gb_enhanced": 6430
+            },
+            "scg_buckets": {
+              "stale CL gf 9-12": 91,
+              "stale LA gf 9-12": 16
+            },
+            "t_scg": 0.681326352530541,
+            "scg_over_mcg": 0.6876871587105866,
+            "scg_ratio_pct": 60.29713114754098
+          }
+        },
+        "fiveg_scg_over_mcg": 0.700733752620545
+      }
+    },
+    "poisson_light": {
+      "prod": {
+        "mode": "prod",
+        "n5g": {
+          "scg": 6707,
+          "mcg_no_gb": 6685,
+          "gb_enhanced": 7293
+        },
+        "arrivals_in_window": {
+          "scg": 5113,
+          "mcg_no_gb": 6685,
+          "gb_enhanced": 7293
+        },
+        "zero_margin": {
+          "scg": 1592,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 2,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 4815,
+              "mcg_no_gb": 6674,
+              "gb_enhanced": 7258
+            },
+            "arrived": {
+              "scg": 5113,
+              "mcg_no_gb": 6685,
+              "gb_enhanced": 7293
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 297,
+              "stale CL gf 9-12": 1
+            },
+            "t_scg": 0.7179066646786939,
+            "scg_over_mcg": 0.7214563979622415,
+            "scg_ratio_pct": 50.73727933541018
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 4815,
+              "mcg_no_gb": 6674,
+              "gb_enhanced": 7258
+            },
+            "arrived": {
+              "scg": 5113,
+              "mcg_no_gb": 6685,
+              "gb_enhanced": 7293
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 297,
+              "stale CL gf 9-12": 1
+            },
+            "t_scg": 0.7179066646786939,
+            "scg_over_mcg": 0.7214563979622415,
+            "scg_ratio_pct": 50.73727933541018
+          }
+        },
+        "fiveg_scg_over_mcg": 0.7648466716529544
+      },
+      "offset0": {
+        "mode": "offset0",
+        "n5g": {
+          "scg": 6707,
+          "mcg_no_gb": 6685,
+          "gb_enhanced": 7293
+        },
+        "arrivals_in_window": {
+          "scg": 5678,
+          "mcg_no_gb": 6685,
+          "gb_enhanced": 7293
+        },
+        "zero_margin": {
+          "scg": 1026,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 3,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 4868,
+              "mcg_no_gb": 6674,
+              "gb_enhanced": 7258
+            },
+            "arrived": {
+              "scg": 5678,
+              "mcg_no_gb": 6685,
+              "gb_enhanced": 7293
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 731,
+              "stale CL gf 5-8": 47,
+              "stale ES gf 5-8": 8,
+              "stale LA gf 5-8": 6,
+              "stale CL gf 9-12": 14,
+              "stale LA gf 9-12": 4
+            },
+            "t_scg": 0.7258088564186671,
+            "scg_over_mcg": 0.7293976625711717,
+            "scg_ratio_pct": 49.09613804437141
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 4868,
+              "mcg_no_gb": 6674,
+              "gb_enhanced": 7258
+            },
+            "arrived": {
+              "scg": 5678,
+              "mcg_no_gb": 6685,
+              "gb_enhanced": 7293
+            },
+            "scg_buckets": {
+              "deadline_miss ES gf 5-8": 731,
+              "stale CL gf 5-8": 47,
+              "stale ES gf 5-8": 8,
+              "stale LA gf 5-8": 6,
+              "stale CL gf 9-12": 14,
+              "stale LA gf 9-12": 4
+            },
+            "t_scg": 0.7258088564186671,
+            "scg_over_mcg": 0.7293976625711717,
+            "scg_ratio_pct": 49.09613804437141
+          }
+        },
+        "fiveg_scg_over_mcg": 0.8493642483171279
+      },
+      "offset3": {
+        "mode": "offset3",
+        "n5g": {
+          "scg": 6707,
+          "mcg_no_gb": 6685,
+          "gb_enhanced": 7293
+        },
+        "arrivals_in_window": {
+          "scg": 4691,
+          "mcg_no_gb": 6685,
+          "gb_enhanced": 7293
+        },
+        "zero_margin": {
+          "scg": 2014,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 2,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 4669,
+              "mcg_no_gb": 6674,
+              "gb_enhanced": 7258
+            },
+            "arrived": {
+              "scg": 4691,
+              "mcg_no_gb": 6685,
+              "gb_enhanced": 7293
+            },
+            "scg_buckets": {
+              "stale CL gf 9-12": 18,
+              "stale LA gf 9-12": 4
+            },
+            "t_scg": 0.6961383629044282,
+            "scg_over_mcg": 0.6995804614923584,
+            "scg_ratio_pct": 55.45084600556864
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 4669,
+              "mcg_no_gb": 6674,
+              "gb_enhanced": 7258
+            },
+            "arrived": {
+              "scg": 4691,
+              "mcg_no_gb": 6685,
+              "gb_enhanced": 7293
+            },
+            "scg_buckets": {
+              "stale CL gf 9-12": 18,
+              "stale LA gf 9-12": 4
+            },
+            "t_scg": 0.6961383629044282,
+            "scg_over_mcg": 0.6995804614923584,
+            "scg_ratio_pct": 55.45084600556864
+          }
+        },
+        "fiveg_scg_over_mcg": 0.7017202692595362
+      }
+    },
+    "poisson_heavy": {
+      "prod": {
+        "mode": "prod",
+        "n5g": {
+          "scg": 13192,
+          "mcg_no_gb": 16159,
+          "gb_enhanced": 25717
+        },
+        "arrivals_in_window": {
+          "scg": 10055,
+          "mcg_no_gb": 16159,
+          "gb_enhanced": 25717
+        },
+        "zero_margin": {
+          "scg": 3124,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 13,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 9064,
+              "mcg_no_gb": 14834,
+              "gb_enhanced": 16160
+            },
+            "arrived": {
+              "scg": 10055,
+              "mcg_no_gb": 16159,
+              "gb_enhanced": 25717
+            },
+            "scg_buckets": {
+              "stale LA gf 5-8": 36,
+              "stale CL gf 5-8": 195,
+              "stale ES gf 5-8": 63,
+              "deadline_miss ES gf 5-8": 569,
+              "stale CL gf 9-12": 112,
+              "stale LA gf 9-12": 16
+            },
+            "t_scg": 0.6870830806549424,
+            "scg_over_mcg": 0.6110287178104354,
+            "scg_ratio_pct": 78.28773168578994
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 9064,
+              "mcg_no_gb": 14834,
+              "gb_enhanced": 16160
+            },
+            "arrived": {
+              "scg": 10055,
+              "mcg_no_gb": 16159,
+              "gb_enhanced": 25717
+            },
+            "scg_buckets": {
+              "stale LA gf 5-8": 36,
+              "stale CL gf 5-8": 195,
+              "stale ES gf 5-8": 63,
+              "deadline_miss ES gf 5-8": 569,
+              "stale CL gf 9-12": 112,
+              "stale LA gf 9-12": 16
+            },
+            "t_scg": 0.6870830806549424,
+            "scg_over_mcg": 0.6110287178104354,
+            "scg_ratio_pct": 78.28773168578994
+          }
+        },
+        "fiveg_scg_over_mcg": 0.6222538523423479
+      },
+      "offset0": {
+        "mode": "offset0",
+        "n5g": {
+          "scg": 13192,
+          "mcg_no_gb": 16159,
+          "gb_enhanced": 25717
+        },
+        "arrivals_in_window": {
+          "scg": 11184,
+          "mcg_no_gb": 16159,
+          "gb_enhanced": 25717
+        },
+        "zero_margin": {
+          "scg": 1995,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 13,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 7271,
+              "mcg_no_gb": 14834,
+              "gb_enhanced": 16160
+            },
+            "arrived": {
+              "scg": 11184,
+              "mcg_no_gb": 16159,
+              "gb_enhanced": 25717
+            },
+            "scg_buckets": {
+              "stale LA gf 5-8": 250,
+              "stale CL gf 5-8": 1408,
+              "stale CL gf 9-12": 488,
+              "stale LA gf 9-12": 66,
+              "deadline_miss ES gf 5-8": 1208,
+              "stale ES gf 5-8": 493
+            },
+            "t_scg": 0.5511673741661614,
+            "scg_over_mcg": 0.4901577457192935,
+            "scg_ratio_pct": 122.25278503644616
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 7271,
+              "mcg_no_gb": 14834,
+              "gb_enhanced": 16160
+            },
+            "arrived": {
+              "scg": 11184,
+              "mcg_no_gb": 16159,
+              "gb_enhanced": 25717
+            },
+            "scg_buckets": {
+              "stale LA gf 5-8": 250,
+              "stale CL gf 5-8": 1408,
+              "stale CL gf 9-12": 488,
+              "stale LA gf 9-12": 66,
+              "deadline_miss ES gf 5-8": 1208,
+              "stale ES gf 5-8": 493
+            },
+            "t_scg": 0.5511673741661614,
+            "scg_over_mcg": 0.4901577457192935,
+            "scg_ratio_pct": 122.25278503644616
+          }
+        },
+        "fiveg_scg_over_mcg": 0.6921220372547806
+      },
+      "offset3": {
+        "mode": "offset3",
+        "n5g": {
+          "scg": 13192,
+          "mcg_no_gb": 16159,
+          "gb_enhanced": 25717
+        },
+        "arrivals_in_window": {
+          "scg": 9201,
+          "mcg_no_gb": 16159,
+          "gb_enhanced": 25717
+        },
+        "zero_margin": {
+          "scg": 3978,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "out_of_window": {
+          "scg": 13,
+          "mcg_no_gb": 0,
+          "gb_enhanced": 0
+        },
+        "e2e": {
+          "cqf": {
+            "success": {
+              "scg": 7844,
+              "mcg_no_gb": 14834,
+              "gb_enhanced": 16160
+            },
+            "arrived": {
+              "scg": 9201,
+              "mcg_no_gb": 16159,
+              "gb_enhanced": 25717
+            },
+            "scg_buckets": {
+              "stale LA gf 9-12": 195,
+              "stale CL gf 9-12": 1162
+            },
+            "t_scg": 0.594602789569436,
+            "scg_over_mcg": 0.5287852231360388,
+            "scg_ratio_pct": 106.0173380928098
+          },
+          "aos_cqf": {
+            "success": {
+              "scg": 7844,
+              "mcg_no_gb": 14834,
+              "gb_enhanced": 16160
+            },
+            "arrived": {
+              "scg": 9201,
+              "mcg_no_gb": 16159,
+              "gb_enhanced": 25717
+            },
+            "scg_buckets": {
+              "stale LA gf 9-12": 195,
+              "stale CL gf 9-12": 1162
+            },
+            "t_scg": 0.594602789569436,
+            "scg_over_mcg": 0.5287852231360388,
+            "scg_ratio_pct": 106.0173380928098
+          }
+        },
+        "fiveg_scg_over_mcg": 0.5694040472801535
+      }
+    }
+  }
+}

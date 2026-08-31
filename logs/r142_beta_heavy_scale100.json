@@ -1,0 +1,316 @@
+{
+  "generated_at": "2026-08-31T11:18:06",
+  "subframes": 1000,
+  "runs": 1,
+  "note": "R142 read-only diagnosis; production config/code unchanged",
+  "paper_implied_retention": {
+    "poisson_heavy": "24.013/40.13 = 59.8%",
+    "beta_heavy": "21.875/111.65 = 19.6%",
+    "poisson_light": "6.345/8.68 = 73.1%",
+    "beta_light": "10.329/13.71 = 75.3%"
+  },
+  "results": {
+    "beta_heavy": {
+      "gb_scale": 1.0,
+      "n5g": {
+        "scg": 8393,
+        "mcg_no_gb": 11450,
+        "gb_enhanced": 19040
+      },
+      "imp_5g_pct": 66.2882096069869,
+      "imp_5g_vs_scg_pct": 126.85571309424522,
+      "zero_margin": {
+        "scg": 1968,
+        "mcg_no_gb": 0,
+        "gb_enhanced": 0
+      },
+      "out_of_window": {
+        "scg": 0,
+        "mcg_no_gb": 0,
+        "gb_enhanced": 0
+      },
+      "arrivals_in_window": {
+        "scg": 6425,
+        "mcg_no_gb": 11450,
+        "gb_enhanced": 19040
+      },
+      "stage_elapsed_s": 13.536679983139038,
+      "e2e": {
+        "cqf": {
+          "scg": {
+            "success": 5985,
+            "arrived": 6425,
+            "injected": 6308,
+            "attempted": 6308,
+            "discarded": 117,
+            "buckets": {
+              "deadline_miss ES gf 5-8": 323,
+              "stale ES gf 5-8": 19,
+              "stale CL gf 9-12": 29,
+              "stale CL gf 5-8": 59,
+              "stale LA gf 5-8": 6,
+              "stale LA gf 9-12": 4
+            },
+            "success_detail": {
+              "success CL gf 9-12": 2955,
+              "success LA gf 9-12": 501,
+              "success CL gf 5-8": 2072,
+              "success ES gf 5-8": 133,
+              "success LA gf 5-8": 324
+            }
+          },
+          "mcg_no_gb": {
+            "success": 10890,
+            "arrived": 11450,
+            "injected": 10890,
+            "attempted": 10890,
+            "discarded": 560,
+            "buckets": {
+              "stale CL gf 1-4": 329,
+              "stale ES gf 1-4": 173,
+              "stale LA gf 1-4": 58
+            },
+            "success_detail": {
+              "success CL gf 1-4": 6426,
+              "success ES gf 1-4": 3205,
+              "success LA gf 1-4": 1034,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 69,
+              "success LA gf 5-8": 19
+            }
+          },
+          "gb_enhanced": {
+            "success": 12214,
+            "arrived": 19040,
+            "injected": 12273,
+            "attempted": 12273,
+            "discarded": 6767,
+            "buckets": {
+              "stale LA gf 1-4": 269,
+              "stale CL gf 1-4": 1522,
+              "stale CL gb 5-8": 1634,
+              "stale ES gf 1-4": 788,
+              "stale LA gb 5-8": 266,
+              "stale CL gb 9-12": 1907,
+              "stale LA gb 9-12": 292,
+              "deadline_miss ES gf 5-8": 21,
+              "deadline_miss ES gf 1-4": 38,
+              "cap ES gf 1-4": 25,
+              "cap CL gf 1-4": 60,
+              "cap LA gf 1-4": 4
+            },
+            "success_detail": {
+              "success CL gf 1-4": 5173,
+              "success ES gf 1-4": 2527,
+              "success LA gf 1-4": 819,
+              "success CL gb 5-8": 1428,
+              "success CL gb 9-12": 1542,
+              "success LA gb 9-12": 291,
+              "success LA gb 5-8": 230,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 48,
+              "success LA gf 5-8": 19
+            }
+          },
+          "imp_e2e_pct": 12.157943067033976,
+          "imp_e2e_vs_scg_pct": 104.07685881370092,
+          "t_gb": 0.6414915966386555,
+          "t_mcg": 0.9510917030567686,
+          "t_scg": 0.713094245204337,
+          "gb_increment_retention": 0.183410340075809,
+          "discard_breakdown": {
+            "gb_enhanced": {
+              "stale LA gf 1-4": 269,
+              "stale CL gf 1-4": 1522,
+              "stale CL gb 5-8": 1634,
+              "stale ES gf 1-4": 788,
+              "stale LA gb 5-8": 266,
+              "stale CL gb 9-12": 1907,
+              "stale LA gb 9-12": 292,
+              "deadline_miss ES gf 5-8": 21,
+              "deadline_miss ES gf 1-4": 38,
+              "cap ES gf 1-4": 25,
+              "cap CL gf 1-4": 60,
+              "cap LA gf 1-4": 4
+            },
+            "mcg_no_gb": {
+              "stale CL gf 1-4": 329,
+              "stale ES gf 1-4": 173,
+              "stale LA gf 1-4": 58
+            }
+          },
+          "success_detail": {
+            "gb_enhanced": {
+              "success CL gf 1-4": 5173,
+              "success ES gf 1-4": 2527,
+              "success LA gf 1-4": 819,
+              "success CL gb 5-8": 1428,
+              "success CL gb 9-12": 1542,
+              "success LA gb 9-12": 291,
+              "success LA gb 5-8": 230,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 48,
+              "success LA gf 5-8": 19
+            },
+            "mcg_no_gb": {
+              "success CL gf 1-4": 6426,
+              "success ES gf 1-4": 3205,
+              "success LA gf 1-4": 1034,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 69,
+              "success LA gf 5-8": 19
+            }
+          }
+        },
+        "aos_cqf": {
+          "scg": {
+            "success": 5985,
+            "arrived": 6425,
+            "injected": 6308,
+            "attempted": 6308,
+            "discarded": 117,
+            "buckets": {
+              "deadline_miss ES gf 5-8": 323,
+              "stale ES gf 5-8": 19,
+              "stale CL gf 9-12": 29,
+              "stale CL gf 5-8": 59,
+              "stale LA gf 5-8": 6,
+              "stale LA gf 9-12": 4
+            },
+            "success_detail": {
+              "success CL gf 9-12": 2955,
+              "success LA gf 9-12": 501,
+              "success CL gf 5-8": 2072,
+              "success ES gf 5-8": 133,
+              "success LA gf 5-8": 324
+            }
+          },
+          "mcg_no_gb": {
+            "success": 10890,
+            "arrived": 11450,
+            "injected": 10890,
+            "attempted": 10890,
+            "discarded": 560,
+            "buckets": {
+              "stale CL gf 1-4": 329,
+              "stale ES gf 1-4": 173,
+              "stale LA gf 1-4": 58
+            },
+            "success_detail": {
+              "success CL gf 1-4": 6426,
+              "success ES gf 1-4": 3205,
+              "success LA gf 1-4": 1034,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 69,
+              "success LA gf 5-8": 19
+            }
+          },
+          "gb_enhanced": {
+            "success": 12214,
+            "arrived": 19040,
+            "injected": 12273,
+            "attempted": 12273,
+            "discarded": 6767,
+            "buckets": {
+              "stale LA gf 1-4": 269,
+              "stale CL gf 1-4": 1522,
+              "stale CL gb 5-8": 1634,
+              "stale ES gf 1-4": 788,
+              "stale LA gb 5-8": 266,
+              "stale CL gb 9-12": 1907,
+              "stale LA gb 9-12": 292,
+              "deadline_miss ES gf 5-8": 21,
+              "deadline_miss ES gf 1-4": 38,
+              "cap ES gf 1-4": 25,
+              "cap CL gf 1-4": 60,
+              "cap LA gf 1-4": 4
+            },
+            "success_detail": {
+              "success CL gf 1-4": 5173,
+              "success ES gf 1-4": 2527,
+              "success LA gf 1-4": 819,
+              "success CL gb 5-8": 1428,
+              "success CL gb 9-12": 1542,
+              "success LA gb 9-12": 291,
+              "success LA gb 5-8": 230,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 48,
+              "success LA gf 5-8": 19
+            }
+          },
+          "imp_e2e_pct": 12.157943067033976,
+          "imp_e2e_vs_scg_pct": 104.07685881370092,
+          "t_gb": 0.6414915966386555,
+          "t_mcg": 0.9510917030567686,
+          "t_scg": 0.713094245204337,
+          "gb_increment_retention": 0.183410340075809,
+          "discard_breakdown": {
+            "gb_enhanced": {
+              "stale LA gf 1-4": 269,
+              "stale CL gf 1-4": 1522,
+              "stale CL gb 5-8": 1634,
+              "stale ES gf 1-4": 788,
+              "stale LA gb 5-8": 266,
+              "stale CL gb 9-12": 1907,
+              "stale LA gb 9-12": 292,
+              "deadline_miss ES gf 5-8": 21,
+              "deadline_miss ES gf 1-4": 38,
+              "cap ES gf 1-4": 25,
+              "cap CL gf 1-4": 60,
+              "cap LA gf 1-4": 4
+            },
+            "mcg_no_gb": {
+              "stale CL gf 1-4": 329,
+              "stale ES gf 1-4": 173,
+              "stale LA gf 1-4": 58
+            }
+          },
+          "success_detail": {
+            "gb_enhanced": {
+              "success CL gf 1-4": 5173,
+              "success ES gf 1-4": 2527,
+              "success LA gf 1-4": 819,
+              "success CL gb 5-8": 1428,
+              "success CL gb 9-12": 1542,
+              "success LA gb 9-12": 291,
+              "success LA gb 5-8": 230,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 48,
+              "success LA gf 5-8": 19
+            },
+            "mcg_no_gb": {
+              "success CL gf 1-4": 6426,
+              "success ES gf 1-4": 3205,
+              "success LA gf 1-4": 1034,
+              "success CL gf 5-8": 137,
+              "success ES gf 5-8": 69,
+              "success LA gf 5-8": 19
+            }
+          }
+        }
+      },
+      "gb_flow_composition": {},
+      "mcg_flow_composition": {},
+      "gb_enhanced_5g_composition": {
+        "gb 5-8 CL": 3062,
+        "gb 5-8 LA": 496,
+        "gb 9-12 CL": 3449,
+        "gb 9-12 LA": 583,
+        "gf 1-4 CL": 6755,
+        "gf 1-4 ES": 3378,
+        "gf 1-4 LA": 1092,
+        "gf 5-8 CL": 137,
+        "gf 5-8 ES": 69,
+        "gf 5-8 LA": 19
+      },
+      "mcg_no_gb_5g_composition": {
+        "gf 1-4 CL": 6755,
+        "gf 1-4 ES": 3378,
+        "gf 1-4 LA": 1092,
+        "gf 5-8 CL": 137,
+        "gf 5-8 ES": 69,
+        "gf 5-8 LA": 19
+      }
+    }
+  }
+}

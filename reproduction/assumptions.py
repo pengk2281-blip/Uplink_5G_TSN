@@ -4584,3 +4584,114 @@ R141_PAPER_SECTIONS_DEADCODE_FIG9B_NOTE: Dict[str, Any] = {
     "impact_scope": "dead_code_removal_and_doc_note_no_behavior_change_no_rerun",
     "resolution": "paper_sections_deadcode_fig9b_note_2026_08_30",
 }
+
+# -- R142 (2026-08-31): Fig.8 heavy 端到端 GB 增量压缩分解 (只读) --
+# 背景: Fig.8 heavy 5G 侧 GB 增益过冲 (PoH 47.29% / BeH 110.56%, 见 verify 锚),
+# 但端到端 GB_eff 欠冲 (PoH ~8.7-9.0% / BeH ~12.2-12.5% vs 论文数字化 24.01%/21.88%),
+# 即 GB 增量在 TSN 段被大量淘汰。R142 用逐环节分桶探针 (tools/r142_fig8_e2e_decomposition.py)
+# 在 R125+ 生产语义 (calibration agent, R105d RNG 隔离, R114 观测覆盖, gateway mult=1)
+# 下分解压缩来源, 并做 gb-scale A/B (同一批 5G arrivals, 只重放 TSN) 检验过冲级联假说。
+R142_FIG8_E2E_GB_COMPRESSION_DECOMPOSITION: Dict[str, Any] = {
+    "design": (
+        "5G 阶段逐流记录 (stage/latency_slots/flow_type/deadline), TSN 用插桩版 "
+        "_simulate_tsn_scheduler (preserve_arrival_slot+carry_gateway_pending, mult=1), "
+        "淘汰分桶 = cap/stale/aos_gate/deadline_miss x flow_type x stage x latency 带; "
+        "插桩器逐位自检 vs 生产 simulate_tsn_scheduler (PASS)。全量 4 场景 1000sf x 1run; "
+        "PoH 另做 gb-scale 扫描 (1.0/0.85/0.7045/0.5/0.3, 缓存 5G arrivals 后只重放 TSN)。"
+    ),
+    "findings_5g_side": (
+        "GB 方案相对 MCG 的 5G 增量是纯增量: gf 流两方案逐位同数同延迟带。GB 增量 "
+        "= 9479 (PoH) / 7590 (BeH) 条 gb 流, 全部生成于帧内 slot 0-2、5G 时延固定 "
+        "8-10 slot, 经论文 Eq.(4)+Eq.(6) (T_wait=1, T_RTT=T_frame-pos, T_retrans=1) "
+        "到达槽 = pos+(1+(8-pos)+1) = 10, 即 100% 落在下一帧 TSN 网关 slot 2 (模 8) — "
+        "生成位置在公式中完全抵消, 是论文公式的确定性必然, 非代码伪影。"
+    ),
+    "findings_tsn_side": (
+        "网关 egress = Q_size=3 流/slot (论文 L1959-1961), CQF wait>2 即 stale (R16d), "
+        "无偏选择 (R16f)。slot 2 到达率 ≈ 13.6 流/帧-slot (gf 4.25 + gb 9.3) vs 容量 3 "
+        "→ 4.5x 过载 → 排队 wait>2 大面积 stale。PoH 增量淘汰构成: 5083 条 gb 流 stale "
+        "(占增量 53.6%), 2926 条 gf 流被连带 stale (拥塞), 其余 cap/deadline_miss ≈ 127。"
+        "注入量仅 +9.6% (14871→16300), t_gb 0.629/0.637 vs t_mcg 0.913/0.948。"
+    ),
+    "findings_ab_scale": (
+        "PoH gb-scale A/B (同一 5G arrivals, 仅 TSN 重放): 保留率 1.0/0.85/0.7045/0.5/0.3 "
+        "= 15.5%/17%/19%/23%/30%; 在论文自身 5G 增益量级 (40.30% ≈ 40.13%) 下端到端 "
+        "GB_eff 仅 7.54% (保留率 19%), 远低于论文隐含 59.8% (24.01/40.13)。边际 GB 流 "
+        "存活率 ≈ 8-10%, 与 scale 基本无关 — 因 gb 流 slot-2 堆积结构不随缩样改变。"
+    ),
+    "verdict": (
+        "压缩机制完整分解且自洽: 论文 Eq.(4)+(6) 的确定性 slot-2 堆积 x Q_size=3 + wait>2 "
+        "漏斗 = 端到端压缩的直接机制, 无新代码错误。R78/R105 'heavy 欠冲归因论文未公开 "
+        "MCG/SCG 基线物理' 的归因需精化: 基线物理只是部分贡献 — 即使把 5G 增益压到论文量级 "
+        "并固定 MCG, 当前漏斗保留率仍仅 19% vs 论文隐含 59.8% (PoH)。论文的 PoH 物理要求 "
+        "gb 到达结构/TSN 漏斗不同于复现 (未公开)。BeH 保留率 17.6% ≈ 论文数字化点 19.6% "
+        "(饱和漏斗物理一致); light 侧复现保留率 93.6%/81.2% 高于论文隐含 73.1%/75.3% "
+        "(轻载漏斗略宽松, 次要)。"
+    ),
+    "evidence": (
+        "logs/r142_fig8_e2e_decomposition.json (全量 4 场景), logs/r142_poisson_heavy_"
+        "scale{100,085,070,050,030}.json + logs/r142_beta_heavy_scale100.json (A/B), "
+        "logs/r142_poisson_heavy_arrivals.pkl / r142_beta_heavy_arrivals.pkl (arrivals 缓存), "
+        "logs/r142_smoke.json (300sf 冒烟)。"
+    ),
+    "impact": "read_only_diagnosis_no_production_change_no_rerun",
+    "impact_scope": "probe_tools_and_logs_only_no_production_config_code_result_change",
+    "resolution": "fig8_heavy_e2e_gb_compression_decomposition_2026_08_31",
+}
+
+# -- R143 (2026-08-31): SCG 时延记账语义 A/B (只读, 用户决策支撑) --
+# 待决策项 (R67c v1_verdict 遗留): _scg_latency_slots 二选一 ——
+#   prod   (Round 15 slot_index 公式, 生产): wait + slot_index + 1 (slot_index 随机 0-3)
+#   offset0 (单偏移语义, 偏移=slot 0):        wait + 0 + 1
+#   offset3 (单偏移语义, 偏移=slot 3):        wait + 3 + 1
+R143_SCG_LATENCY_ACCOUNTING_AB: Dict[str, Any] = {
+    "design": (
+        "tools/r143_scg_latency_ab.py: 3 场景 (beta_light/poisson_light/poisson_heavy) x "
+        "3 模式 (prod/offset0/offset3), 1000sf x 1run, seed=42 同流量 A/B (每模式前 "
+        "np.random.seed(42), 只对 scg 结果的 latency_slots 做浅拷贝覆盖, MCG/GB 逐位一致 "
+        "assert PASS); 5G 阶段语义 = R142 (R125+ 生产, calibration agent, R105d RNG 隔离, "
+        "R114 观测覆盖), TSN 重放复用 R142 逐位自检过的 e2e_replay (mult=1)。"
+    ),
+    "findings_math": (
+        "固定偏移语义的数学必然: entry = gen + (T_frame - gen%T_frame) + offset + 1 = "
+        "下一帧起点 + offset + 1, 生成位置完全抵消 —— 全部 SCG 流确定性堆积于 TSN 单一 "
+        "slot (offset0 -> 下一帧 slot 1, offset3 -> 下一帧 slot 4), 与 R142 gb 流 slot-2 "
+        "堆积同构; 生产 slot_index 公式反而把 SCG 到达铺开在下一帧 slot 1-4 (MCG 式结构)。"
+    ),
+    "findings_5g_layer": (
+        "5G 层 SCG/MCG (arrivals_in_window 口径): beta_light 0.766->0.851 (offset0) / "
+        "0.701 (offset3), poisson_light 0.765->0.849 / 0.702, poisson_heavy 0.622->0.692 / "
+        "0.569; 论文隐含 0.961/0.962/0.745。offset0 全部朝论文但剩余缺口 0.05-0.11 —— "
+        "缺口 = 等下一子帧惩罚本身 (slot0 生成流 wait=8, ES 仍 zero_margin) + 到达铺展 "
+        "0-3 (Case 1 已裁决作废), 非本杠杆可闭合。"
+    ),
+    "findings_e2e_layer": (
+        "E2E 层 (cqf): light 两场景三模式几乎不动 —— beta_light SCG/MCG 0.726/0.699/0.688, "
+        "scg_ratio 51.8%/57.7%/60.3% (论文 0.558/97.6%); poisson_light SCG/MCG "
+        "0.721/0.729/0.700, scg_ratio 50.7%/49.1%/55.5% (论文 0.549/93.6%)。heavy_poisson "
+        "显著向论文: SCG/MCG 0.611->0.490 (offset0) / 0.529 (offset3), scg_ratio "
+        "78.3%->122.3% / 106.0% (论文 0.400/209.7%)。结论: light E2E 缺口不可由该杠杆闭合; "
+        "heavy 因漏斗饱和, 堆积直接放大淘汰。"
+    ),
+    "findings_mechanism": (
+        "offset0 下更多 SCG 流过 5G 层 (5G有效 +488/+565/+1129) 但 E2E 成功反而下降 "
+        "(beta_light 4122->3969, poisson_light 4815->4868 持平, heavy 9064->7271): 额外流 "
+        "全部死于 TSN (stale/deadline_miss 暴增: beta_light deadline_miss 242->608, stale "
+        "9->150; heavy stale 195->1408) 并挤掉部分原成功流 —— '5G 增强不传导 + 堆积淘汰'。"
+    ),
+    "verdict": (
+        "单偏移语义在全部三个指标上方向均朝论文 (早先担心的 '一杆两表冲突' 不成立: E2E 影响 "
+        "来自固定偏移堆积淘汰而非 5G 增强传导), 且更贴论文 L2143-2147 'start transmitting in "
+        "another subframe' 字面; 但 light E2E 缺口 (0.70-0.73 vs 论文 0.558, scg_ratio 49-60% "
+        "vs 94-98%) 只能收敛 ~6-9pp, 主导因素在 TSN 段 SCG 淘汰结构 (与 R142 同源, 论文未公开, "
+        "无字面依据)。维持生产 prod 公式的建议不变 (R71 scg_latency_review_closed 继续成立); "
+        "若用户仍要采纳单偏移, 需先定 offset 位置 (论文未公开: offset0 在 5G 层/heavy E2E 更优, "
+        "offset3 在 light scg_ratio 略优), 且属生产行为变更需全量重跑 + verify 锚重核。"
+    ),
+    "evidence": (
+        "logs/r143_scg_latency_ab.json (全量 3 场景 x 3 模式), logs/r143_smoke.json (200sf 冒烟)。"
+    ),
+    "impact": "read_only_diagnosis_no_production_change_no_rerun",
+    "impact_scope": "probe_tool_and_logs_only_no_production_config_code_result_change",
+    "resolution": "scg_latency_accounting_ab_2026_08_31",
+}
