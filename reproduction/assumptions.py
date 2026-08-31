@@ -4735,3 +4735,41 @@ R144_ADAPTIVE_LR_WINDOWED_FULL_AB: Dict[str, Any] = {
     "impact_scope": "probe_tool_and_logs_only_no_production_config_code_result_change",
     "resolution": "r74a_adaptive_lr_windowed_full_ab_2026_08_31",
 }
+
+# -- R146 (2026-08-31): light PPO 平台"缺口"参照复核 — 论文 Fig.11/12 vs Fig.8 内部不一致 --
+# 纯数据交叉验证（零新读图）：p99 数字化 JSON（论文两图）+ 生产 pkl（复现两图）
+R146_LIGHT_PLATFORM_GAP_REFERENCE_REVIEW: Dict[str, Any] = {
+    "design": (
+        "R135 登记的 'light PPO 平台绝对缺口（论文 ~8.2 vs 复现 6.2-6.9 per-sf）' 参照复核："
+        "该 8.2 来自论文 Fig.11/12 训练曲线数字化（p99_fig1112_series fig11_light_black_pts "
+        "binned 8.15, y 轴刻度 0-20 无 x10^3 标注）。核对论文同一指标（Eq.17 E2E 成功流数）在"
+        "其 Fig.8 柱状图上的数字化值，并对照复现两图一致性。全部使用既有数据文件，无新读图。"
+    ),
+    "evidence_data": (
+        "论文 Fig.8 数字化（logs/p99_fig8_digitize.json, proposed_aos_cqf 柱高/1000sf）: "
+        "light_beta 6.400, light_poisson 6.884, heavy_beta 9.157, heavy_poisson 13.881 (per-sf). "
+        "论文 Fig.11/12 数字化（logs/p99_fig1112_series.json, PPO 平台 binned）: light 8.15, "
+        "heavy 16.4 (per-sf). 复现生产 pkl（results/paper_figures_results.pkl, R125 版）: "
+        "Fig.8 proposed_aos_cqf 6198.2/7195.4/12272.6/16192.5 (6.198/7.195/12.273/16.192 per-sf); "
+        "Fig.11/12 cmappo_rewards final10 6165.9/6929.9/18989.9/25111.7 (6.166/6.930/18.990/25.112 per-sf)."
+    ),
+    "findings": (
+        "(1) 论文两图同方案同指标不一致: light_beta Fig.11 8.15 vs Fig.8 6.40 = +27.4%, "
+        "heavy_beta Fig.12 16.4 vs Fig.8 9.16 = +79.2% (论文训练曲线平台显著高于其 Fig.8 评估柱). "
+        "(2) 复现两图自洽(light): light_beta Fig.11 6.166 vs Fig.8 6.198 = +0.5%, light_poisson "
+        "6.930 vs 7.195 = +3.8%; heavy 差 ~55% (训练曲线 vs 10-run 评估均值, 与论文同因但幅度小). "
+        "(3) 以同口径 Fig.8 为参照: 复现 light_beta 6.198 vs 论文 6.400 = -3.1%, light_poisson "
+        "7.195 vs 6.884 = +4.5% —— light 端到端结果面实际已对齐."
+    ),
+    "decision": (
+        "R135 的 'light PPO 平台绝对缺口（论文 ~8.2）' 参照不可靠: 论文 Fig.11/12 训练曲线平台 "
+        "与其自己 Fig.8（同一 Eq.17 E2E 成功流数语义）差 +27%(light)/+79%(heavy)，而复现两图差 "
+        "仅 0.5-3.8%(light)。该缺口重新归因为论文内部不一致（Fig.11/12 训练曲线 vs Fig.8 评估柱），"
+        "不再作为复现缺口追踪; light 结果面以同口径 Fig.8 参照已对齐（±3-5%，BeL/PoL PASS）。"
+        "heavy 侧绝对过冲维持 R78/P99 归因（论文未公开 MCG 基线物理）; PPO/DDQN 平台比差异维持 "
+        "R135/R134 登记（论文 DDQN 收敛差，超参未公开）。"
+    ),
+    "impact": "read_only_documentation_no_code_change_no_rerun",
+    "impact_scope": "registration_only_no_production_change",
+    "resolution": "light_platform_gap_reclassified_paper_internal_tension_2026_08_31",
+}
