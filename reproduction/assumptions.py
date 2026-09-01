@@ -4773,3 +4773,105 @@ R146_LIGHT_PLATFORM_GAP_REFERENCE_REVIEW: Dict[str, Any] = {
     "impact_scope": "registration_only_no_production_change",
     "resolution": "light_platform_gap_reclassified_paper_internal_tension_2026_08_31",
 }
+
+
+# -- R147 (2026-09-01): R136 确定性重训闭环 — 生产协议 4 模型 + 确定性逐位验证 + Fig.8 量化 --
+# R136 (2026-08-29 提交 e6163f7) 修复 train_cmappo_aligned.py 缺失 torch.manual_seed 的
+# 纪律缺口（此前 torch 权重随进程熵, 同命令重跑得不同模型）。本次按用户指令以修复后代码
+# 执行完整确定性重训（calibration 轨, 生产协议）。
+R147_R136_DETERMINISTIC_RETRAIN_CLOSURE: Dict[str, Any] = {
+    "design": (
+        "R136 登记时明确'零影响现有模型/pkl（仅影响未来重训）'；本次执行该'未来重训'闭环："
+        "以 R136 修复后代码按生产协议重训 4 个 calibration 模型（light/heavy x beta/poisson, "
+        "300ep x 1000sf, seed 42, profile paper_public），验证 (1) 确定性：同命令两次独立运行 "
+        "逐位一致；(2) 与 R124 时代 pkl 内嵌 agent 的关系；(3) 对 Fig.8（agent 轨）结果的影响。"
+        "重训前生产模型备份 models/backup_pre_r136_retrain/（含 8 ckpt + 8 metadata + R144 探针模型）；"
+        "重训产物备份 models/backup_r136_retrained/。生产 pkl/图片未动。日志："
+        "logs/retrain_r136_cal.log（4 模型全量）、logs/retrain_r136_determinism.log（light_beta 复跑）、"
+        "logs/r136_fig8.log（Fig.8 评估）。"
+    ),
+    "retrain_protocol": (
+        "train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42 "
+        "（4 模型依次训练，2026-08-31 23:24 启动，2026-09-01 03:27 完成，err=0）；"
+        "确定性验证：同命令 --scenarios light --distributions beta 复跑（03:43-04:30），"
+        "与第一次产物逐位对比。Fig.8 评估：generate_paper_figures_v2.py --figures 8 --eval-runs 10 "
+        "--tsn-trials 10 --config-track calibration --fig67-track static --fig67-assumption-profile "
+        "paper_public --fig910-assumption-profile fig910_aos_tail --seed 42 --skip-training，"
+        "独立 pkl results/paper_figures_results_r136_fig8.pkl。"
+    ),
+    "model_final_rewards": (
+        "训练日志最后10集均值（train_cmappo_aligned 入口）：light_beta 6165.90 / light_poisson "
+        "6944.66 / heavy_beta 18989.52 / heavy_poisson 25372.48。对照 R124 登记 train 值"
+        "（6198.60/6941.80/18763.10/25390.70）：light_beta -32.7、light_poisson +2.9、"
+        "heavy_beta +226.4、heavy_poisson -18.2（-0.5%~+1.2%），水平等同。"
+    ),
+    "determinism_verification": (
+        "(1) PASS：light_beta 两次独立运行（同命令同 seed 42）权重逐位一致（4 actors + critic "
+        "全部 torch.equal identical），R136 修复生效，图8数值内漂移根源消除（R74A 纪律覆盖生产入口）。"
+        "(2) 强结果：R136 重训的 beta 两模型（light/beta、heavy/beta）与生产 pkl fig11_12 段内嵌 "
+        "agent（R124 时代 generate_paper_figures_v2 seed_all 入口产物）逐位一致——两个训练入口在 "
+        "beta 场景下随机消耗路径一致，torch seed 补齐后 train_cmappo_aligned 与 seed_all 入口确定性等价；"
+        "poisson 两模型与 pkl 不一致（入口间 early_stop_patience 3 vs 0 等参数差异，R124 时代亦如此，"
+        "属实现差异范围，非缺口）。"
+    ),
+    "fig8_delta": (
+        "Fig.8 评估（R136 新模型 vs 生产 R124 模型，10 runs 均值）：light_beta GB_eff +11.10->+10.61 "
+        "(-0.49pp)、vsSCG +48.80->+51.54 (+2.74pp)；light_poisson +8.11->+8.12 (+0.01pp)、"
+        "vsSCG +51.27->+50.61 (-0.66pp)；heavy_beta +12.54->+11.47 (-1.07pp)、vsSCG +112.44->+113.62 "
+        "(+1.19pp)；heavy_poisson +8.73->+9.93 (+1.21pp)、vsSCG +77.37->+79.90 (+2.53pp)。"
+        "max |dGB_eff or dvsSCG| = 2.74pp（与 R124 的 3.91pp 同量级），四场景方向不变，"
+        "GB_eff 全部仍处论文区间（8.12~11.47% vs 论文峰值 24.02%）；SCG 静态方案 per-run 逐位不变"
+        "（dSCG=0，RNG 隔离有效）。分析工具：$env:TEMP\\compare_r136_fig8.py（已归档逻辑，同 "
+        "tools/_retrain_compare.py 口径）。"
+    ),
+    "conclusion": (
+        "R136 确定性重训闭环成立：修复后生产训练入口确定性复现（逐位一致），模型收敛值与 R124 "
+        "同水平（±1.2%），Fig.8 关键指标偏移 ≤2.74pp 且方向不变；beta 场景两入口（train_cmappo_aligned "
+        "vs generate_paper_figures_v2 seed_all）确定性等价。重训模型已替换 models/（备份在 "
+        "models/backup_r136_retrained/）；生产 pkl/图片未更新（保留登记结果），是否接纳为生产版由用户决定。"
+    ),
+    "impact": "models_replaced_with_r136_deterministic_retrain_production_pkl_untouched",
+    "impact_scope": "models_dir_replaced_results_and_figures_unchanged_pending_user_gate",
+    "resolution": "r136_deterministic_retrain_closed_2026_09_01",
+}
+
+
+# -- R148 (2026-09-01): R136 确定性重训结果提升为生产版（用户门控通过）--
+R148_R136_DETERMINISTIC_RETRAIN_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
+    "design": (
+        "R147 closed the R136 retrain loop but left production untouched "
+        "('是否将 R136 模型接纳为生产版由用户决定'). User gate (2026-09-01): "
+        "ADOPT as production. Pre-promotion state: models/ already held the 4 "
+        "R136 deterministic models (backed up in models/backup_r136_retrained/) "
+        "while results/paper_figures_results.pkl still carried the R124-model "
+        "fig8 section — a fresh Fig.8 run would load R136 models and mismatch "
+        "the production pkl (same inconsistency class R125 fixed)."
+    ),
+    "promotion_procedure": (
+        "tools/r148_promote_r136_results.py: (1) backup production pkl -> "
+        "results/backup_pre_r136_promote/paper_figures_results_20260901_104850.pkl; "
+        "(2) merge ONLY fig8 from results/paper_figures_results_r136_fig8.pkl "
+        "(R136 evaluation, --figures 8: fig5 None / fig6_7 EMPTY / fig9_10 None / "
+        "fig11_12 EMPTY, asserted) into production pkl; fig5/fig6_7/fig9_10/"
+        "fig11_12/config retained verbatim (fig11_12 = R125 promoted R124 curves, "
+        "unchanged — R136 trains train_cmappo_aligned models, fig11_12 section is "
+        "the independent seed_all training-curve entry and was already "
+        "bit-verified against production in the 8/31 full rerun); "
+        "(3) copy fig8 PNG from figures_r136/ -> figures/; (4) config.r136_promotion "
+        "field added."
+    ),
+    "post_promotion_state": (
+        "Production fig8 proposed_cqf (e2e success flows / 1000sf, 10-run mean): "
+        "light_beta 6198.2->6312.3 (+1.84%), light_poisson 7195.4->7163.9 (-0.44%), "
+        "heavy_beta 12272.6->12341.2 (+0.56%), heavy_poisson 16192.5->16423.2 (+1.42%) "
+        "— all within R147's registered <=2.74pp / direction-unchanged band. "
+        "verify_results.py after promotion (logs/r148_verify_after_promotion.log): "
+        "BeL 13.09 PASS / BeH 110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN +7.16pp — "
+        "IDENTICAL to pre-promotion (fig6/7 static-track anchors have no agent in "
+        "the loop; fig8 carries no verify anchor). Models-pkl consistency restored: "
+        "production fig8 section now matches the R136 models in models/."
+    ),
+    "impact": "production_pkl_fig8_and_png_updated_to_r136_models_anchors_unchanged",
+    "impact_scope": "results_paper_figures_results_pkl_fig8_section_and_figures_fig8_png_only",
+    "resolution": "r136_retrain_promoted_to_production_2026_09_01",
+}
