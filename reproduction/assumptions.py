@@ -4875,3 +4875,131 @@ R148_R136_DETERMINISTIC_RETRAIN_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
     "impact_scope": "results_paper_figures_results_pkl_fig8_section_and_figures_fig8_png_only",
     "resolution": "r136_retrain_promoted_to_production_2026_09_01",
 }
+
+# -- R149 (2026-09-01): Fig.8 AoS+CQF vs CQF 零差距根因 (只读诊断) --
+R149_FIG8_AOS_CQF_ZERO_GAP_ROOT_CAUSE: Dict[str, Any] = {
+    "design": (
+        "用户报告: 论文 Fig.8 的 AoS+CQF 与 CQF 柱有小差距, 复现图为零差距, 要求排查。"
+        "数字化基线 (logs/p99_fig8_paper_vs_repro.json 'aos_eff'): 论文四场景 +1.17%/"
+        "+0.72%/+0.80%/+1.12% (LB/LP/HB/HP) —— 论文差距真实非零。复现生产 pkl 实测: "
+        "4 场景 x 3 框架 = 12 组合的 cqf 与 aos_cqf 曲线逐位相同 (maxdiff=0)。"
+    ),
+    "probe": (
+        "tools/r149_fig8_aos_gap_probe.py + r149b_gate_margin_probe.py (log: "
+        "logs/r149_fig8_aos_gap_probe.log)。复用 r67 的 5G 阶段 (calibration agent, "
+        "heavy_poisson 300sf + heavy_beta 600sf) 产出网关到达流, 重放生产 Fig.8 TSN "
+        "调度器分支 (carry_gateway_pending, multiplier=1) 加计数器。"
+    ),
+    "root_cause": (
+        "Algorithm 3 AoS 准入门在 Fig.8 管线中淘汰集为空 —— gate_disc = 0 / 全部约 "
+        "3.1 万到达流 (cqf_would_gate_disc 同为 0, 排除重放实现偏差)。门控条件 "
+        "(到达时刻) hop*t_slot <= 剩余 deadline 对 100% 到达流成立 (margin 分布最小值 "
+        "=0, 即边界流恰好通过)。两调度器因此执行逐位相同代码。结构性原因: (1) GB 重传"
+        "资格判定 (Algorithm 1, 同用 T_pre=hop 阈值) 在上游已过滤同口径人群 —— GB 送达"
+        "流必满足; (2) GF 送达流 5G 时延小 (2-4 slot) vs deadline >= 8 slot; (3) 5G 侧"
+        "流生成 hop 分布 1-3 (实测 MCG 全 hop=1, GB hop 1-3), 阈值低。竞争通道本身存在"
+        "(sel_bind_slots 962-1927, cap_trunc 6-37) 但无人群可淘汰, 差距无从产生。"
+    ),
+    "paper_tension": (
+        "论文自身矛盾 (paper-internal tension, 与 BeL 同类): (a) Algorithm 3 字面语义 = "
+        "到达时刻门控 (L1061 'arrives the BS at t') + 论文 L2154-2165 自述 Fig.8 中 "
+        "AoS 优势未显现 => 字面推论 Fig.8 差距应为 0, 与复现一致但与其自己的图 (+0.7-"
+        "1.2%) 矛盾; (b) 论文 L2183-2187 'guaranteeing' 叙述 => 队列感知 (注入时刻) 门控 "
+        "语义才能产生 +1% 量级差距 —— 但 Round 15 (2026-07-18) 已实测注入时刻语义使 "
+        "Fig.9(b) AoS 增益 +200% vs 论文 +70-82%, 被回退。两实验共用一个调度器, 单一"
+        "语义无法同时匹配 Fig.8 (+1%) 与 Fig.9(b) (+70-82%)。探针测得等待致死人群 "
+        "24-39 流 (~0.3-0.5%), 即使注入时刻语义也只能到 ~0.5%, 论文 +0.7-1.2% 还需"
+        "内部链路争用 (Eq.16b 对全部 7 交换机 vs 复现仅建模网关链路) 等未公开细节。"
+    ),
+    "decision": (
+        "维持 arrival-time 门控语义 (由 Fig.9/10 校准锚定, R67c/Round15/Round18 登记), "
+        "Fig.8 零差距登记为该语义的结构性结果。不引入 per-harness 门控语义开关 (属 "
+        "results-informed 旋钮, 需用户门控; 且两图两语义本身不忠于单一算法描述)。"
+        "候选开关 (若用户日后要求): _simulate_tsn_scheduler 增加 injection-time gate "
+        "选项仅用于 Fig.8。"
+    ),
+    "impact": "read_only_diagnosis_no_code_change_no_rerun",
+    "resolution": "fig8_aos_gap_zero_registered_as_paper_internal_tension_2026_09_01",
+}
+
+# -- R150 (2026-09-01): 注入时刻门控语义复测 —— Round 15 证伪数值过时, 结论维持 (只读) --
+R150_INJECTION_GATE_SEMANTICS_RETEST: Dict[str, Any] = {
+    "design": (
+        "用户质疑 (成立): Round 15 (2026-07-18) 的注入时刻门控 +200% 证伪测量于 Round 18 "
+        "无偏选择 / R67 容量 multiplier=1 / R67c cap-first / R70 AoS 尾部标定之前, 历史 "
+        "结论可能过时。本轮在当前生产代码上重测: 同一到达流上跑三种门控语义 "
+        "(cqf 无门控 / arrival 到达时刻=生产 / injection 注入时刻), 检验注入时刻语义"
+        "能否同时满足 Fig.9(b) (+82.22%/+70.29%) 与 Fig.8 (+0.7-1.2%)。"
+    ),
+    "probe": (
+        "tools/r150_injection_gate_ab.py + logs/r150_injection_gate_ab.{log,json}。"
+        "重放引擎为生产 carry_gateway_pending 分支的忠实副本, 已对生产 pkl 逐位验证: "
+        "cl_la@60k cqf 18075/arr 18431、es_cl@60k beta cqf 7824/arr 14449、poisson "
+        "cqf 11455/arr 20270 —— 与 pkl 值 (18075.2/18431.2/7824.1/14449.4/11455.1/"
+        "20270.5) 全部一致。Fig.9/10 全扫描按生产 RNG 纪律复现 (seed_all(42), 12 注入"
+        "点 x 2 dist x 10 trials, stratified_with_tail)。"
+    ),
+    "findings": (
+        "(1) Round 15 的 +200% 数值确认过时: 当前代码下注入时刻语义在 es_cl@60k 给 "
+        "+90.7%(Beta)/+82.1%(Poisson), 不再爆炸 —— 旧数值的机制是 Round 15 时代 FIFO "
+        "选择把 CQF 基线压到 ~25-33%, Round 18 无偏选择后 CQF ~50%+, 比值不再爆炸。"
+        "(2) 但 '两图同时满足' 假设被实测否定: Fig.9(b) 注入时刻 +90.7/+82.1 比到达时刻 "
+        "+84.7/+77.0 更远离论文锚 (误差 +8.5/+11.8pp vs +2.5/+6.7pp), 且 Beta>Poisson "
+        "排序两语义均保持; cl_la 两语义均 +1.7-2.0% ('nearly same' 均不受破坏)。"
+        "(3) Fig.8 侧注入时刻语义仅 +0.013-0.020% (heavy_beta/poisson gb_enhanced 各 "
+        "+1 流, 注入门淘汰 4-9 流), 仍比论文数字化 +0.7-1.2% 低约 50 倍; mcg_no_gb "
+        "仍为 0 (淘汰集空)。即两种门控时序都无法产生论文 Fig.8 的小差距 —— 差距来源"
+        "不在门控时序, 进一步支持 R149 的 paper-internal tension 判定 (且修正 R149 中 "
+        "'注入时刻语义上限 ~0.5%' 的估计: 实测仅 ~0.02%, 等待致死流的替换链极弱)。"
+    ),
+    "decision": (
+        "维持 arrival-time 门控 (生产语义): Fig.9(b) 锚点误差最小, Fig.8 零差距登记"
+        "为结构性结果。注入时刻语义在两图上均不占优 (Fig.9(b) 过冲更多 + Fig.8 仍"
+        "近零), 不采纳。R149 结论维持, 其 'Round 15 已证伪' 的论据由本轮数据替换为: "
+        "当前代码下注入时刻语义在 Fig.9(b) 上向远离论文方向移动 +6.0/+5.1pp。"
+    ),
+    "impact": "read_only_diagnosis_no_code_change_no_rerun",
+    "resolution": "injection_gate_retested_conclusion_held_evidence_refreshed_2026_09_01",
+}
+
+# -- R151 (2026-09-01): Fig.8 零差距排查收口 —— multiplier x 门控时序全矩阵 + 历史链 (只读) --
+R151_FIG8_ZERO_GAP_FULL_CLOSURE: Dict[str, Any] = {
+    "design": (
+        "用户要求收口排查 Fig.8 AoS+CQF 与 CQF 零差距的原因。历史链考古 (git V7.0 "
+        "README 2026-06-06): 零差距是该 Fig.8 架构当初要解决的原问题 —— V7.0 引入有限"
+        "网关注入时, multiplier=2 配置下曾实测 +0.26-0.78% (light, '匹配论文 slightly "
+        "above 模式'), 并明确放弃三种凑数手段 (固定 AoS 节省 slot / 单网关 Q_size=3 / "
+        "优先级重排)。R67 (2026-08-05) 移除 multiplier (2/4->1, 论文字面 Q_size) 时附"
+        "带观察 'AoS==CQF 在全部 12 (combo x multiplier) 组合保持' —— 该观察测于 8 月"
+        "代码 (R114/R148 之前), 按 R150 教训需在当前代码复测。"
+    ),
+    "probe": (
+        "tools/r151_mult_gate_matrix.py + logs/r151_mult_gate_matrix.{log,json}。"
+        "r143 重放引擎 (已对生产 pkl 逐位验证) 参数化 multiplier 与门控时序: 4 场景 "
+        "(heavy 300/600sf, light 300sf) x 2 框架 (mcg/gb) x multiplier {1,2,4} x "
+        "门控 {cqf, arrival, injection} = 24 格。mult=2 x injection 近似 V7.0 时代"
+        "配置 (7 月前 gate 公式重复计入等待, 最接近注入时刻语义)。"
+    ),
+    "findings": (
+        "24/24 格差距 <= +0.020%: arrival 语义全部 +0.000%; injection 语义仅 "
+        "mult=1 heavy gb 两格 +1 流 (+0.014/+0.020%); mult=2/4 全部 +0.000%。"
+        "(1) R67 的 '全 multiplier 下 AoS==CQF' 观察在当前代码上成立 (复测通过)。"
+        "(2) V7.0 的 +0.26-0.78% 差距与 multiplier 无关 —— 由 7 月前代码缺陷承载 "
+        "(M8/HIGH-C/Round9 修复前的 gate 公式缺陷与/或 Round18 修复前的 FIFO 选择), "
+        "7 月修复后淘汰集清空, 差距在所有 multiplier 下消失。"
+        "(3) 至此所有曾产生差距的非字面元素均已独立定位并排除: 固定 slot 节省 "
+        "(V7.0 放弃), 优先级重排 (V7.0 放弃, Round10 复核), multiplier=2/4 (R67 "
+        "移除, 本轮复测确认), 7 月前 gate 公式 (M8/HIGH-C/Round9 修复), 注入时刻"
+        "语义 (R150 排除, +0.02%)。"
+    ),
+    "conclusion": (
+        "零差距是忠实实现的收敛性结构结果: 论文 Fig.8 的 +0.7-1.2% 数字化差距在当前"
+        "字面实现的无残余空间 (最强候选注入时刻语义仅及论文值 1/50)。其来源只能是 "
+        "(a) 数字化噪声 (论文 L2154-2165 自述 AoS 优势未在 Fig.8 显现), 或 (b) 论文"
+        "未公开的实现细节 —— 且鉴于 V7.0 经验, 与我方 7 月修复的同构缺陷 (gate 重复"
+        "计等待等) 是最可能的形态。维持 R149 paper-internal tension 判定与 arrival "
+        "语义, 零差距为最终登记结论。"
+    ),
+    "impact": "read_only_diagnosis_no_code_change_no_rerun",
+    "resolution": "fig8_zero_gap_full_closure_matrix_complete_2026_09_01",
+}
