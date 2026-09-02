@@ -299,14 +299,22 @@
 
 ### 4.4 扰动 C：周期流 + 事件流混合（P2，1-2 天）
 
-> **已执行（2026-09-02，R155）→ heavy 失配确认 / light 无信号**。
-> 预算守恒混合（周期设备 n=φ·M·avg\_period/T\_sub，周期 {1,2,5} 子帧对应
-> ES/CL/LA，固定 slot-0；事件流按 (1−φ) 缩放）。heavy\_beta −45.3%、
-> heavy\_poisson −57.7% @φ=0.75（碰撞质量 9954→15318）；light 空闲 CTU
-> 吸收 slot-0 集中（−4.1% \~ +8.3%，无信号）。与 B 相反：heavy 的 gb\_gain
-> 在高 φ 收缩（+45.3→+30.2%）——GB 救援容量饱和。**D1-D3 数据集就此
-> 完成：D 关闭 / B 悬崖+增益保持 / C heavy 失配**。证据：
-> `tools/perturb_c_mixed.py` + `logs/perturb_C_mixed.{log,json}`。
+> 已执行（2026-09-02，R155）→ heavy 失配确认 / light 无信号**。
+> 预算守恒混合（周期设备 n=φ·M·avg_period/T_sub，周期 {1,2,5} 子帧对应
+> ES/CL/LA，固定 slot-0；事件流按 (1−φ) 缩放）。heavy_beta −45.3%、
+> heavy_poisson −57.7% @φ=0.75（碰撞质量 9954→15318）；light 空闲 CTU
+> 吸收 slot-0 集中（−4.1% ~ +8.3%，无信号）。与 B 相反：heavy 的 gb_gain
+> 在高 φ 收缩（+45.3→+30.2%）——GB 救援容量饱和。
+> **归因补充（R156，agent-on-mixed）→ H1 训练故事确认**：CMA-PPO 在混合流
+> 下的掉幅与 static 完全同步（d_agent/d_static = 0.87/1.08 @φ=0.5，
+> 1.00/1.05 @0.75）——策略无法识别周期结构（观测为计数统计，周期集中与
+> 事件突发不可区分）；agent 相对 static 的 +8% 优势在全部 φ 保持，说明该
+> 优势来自负载水平适配而非流量结构适配。修复方向裁定：**周期感知训练**
+> （混合流重训/周期特征入观测），非 GB 容量机制。
+> **D1-D3 数据集就此完成且归因闭合：D 关闭 / B 链路层（合并分集）/
+> C 策略层（周期感知训练）/ R142 网关层（价值准入）**。证据：
+> `tools/perturb_c_mixed.py` + `logs/perturb_C_mixed.{log,json}` +
+> `tools/perturb_c_agent_mixed.py` + `logs/perturb_C_agent_mixed.{log,json}`。
 
 - **目标**：TSN 典型负载是确定性周期流（如 1ms/2ms/5ms 周期），论文只有事件触发；
   混合后 MCG/GB 配置是否明显不匹配。

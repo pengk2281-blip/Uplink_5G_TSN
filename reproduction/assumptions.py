@@ -5117,3 +5117,40 @@ R155_PERTURB_C_MIXED_TRAFFIC: Dict[str, Any] = {
     "impact": "eval_only_no_production_change",
     "resolution": "perturb_c_mixed_heavy_mismatch_confirmed_2026_09_02",
 }
+
+# -- R156 (2026-09-02): agent-on-mixed 归因 — CMA-PPO 无周期自适应, H1 训练故事确认 (R155 补充) --
+R156_AGENT_ON_MIXED_ATTRIBUTION: Dict[str, Any] = {
+    "design": (
+        "R155 的归因补充实验: 区分 H1 (策略失配, 修复=混合流重训/周期感知策略) vs "
+        "H2 (机制饱和, 修复=GB 容量机制)。预注册 (tools/perturb_c_agent_mixed.py "
+        "docstring): d_agent/d_static >= 0.8@phi=0.5 判 H1; <= 0.4 判 H2; 中间为混合"
+        "归因。预期 agent-on-mixed 介于 static-on-mixed 与纯事件 agent 基线之间。"
+    ),
+    "method": (
+        "与 R155 完全同构 (同 MixedFlowGenerator, 同 seed_all(42)/cell, 同 300sf "
+        "bs_decoded), 仅 track 换为 agent (生产 R136 模型, paper_dynamic_repetition)。"
+        "字段差异修正: agent 轨返回 gb_total/mcg_total (非静态轨的 gb_enhanced_total)。"
+        "heavy_beta/heavy_poisson x phi {0,0.25,0.5,0.75}。证据: tools/"
+        "perturb_c_agent_mixed.py + logs/perturb_C_agent_mixed.{log,json}。"
+    ),
+    "findings": (
+        "H1 确认 (双场景一致): d_agent/d_static @phi=0.5 = 0.87 (heavy_beta, "
+        "-16.8% vs -19.2%) / 1.08 (heavy_poisson, -34.9% vs -32.3%); @0.75 = "
+        "1.00/1.05 —— agent 掉幅与 static 完全同步, 均远超 0.8 阈值。phi=0 基线 "
+        "agent 优势保持 (5844 vs static 5409, +8.1%; 7715 vs 7231, +6.7%)。"
+        "机制: agent 观测是 per-CG 计数统计, 周期性 slot-0 碰撞集中反映为持续偏高"
+        "的碰撞计数 —— 与事件突发在高负载下的观测不可区分, 策略无法识别周期结构; "
+        "且训练分布 (纯事件流) 中不存在该模式。CMA-PPO 的动态 {N_CTU,N_r,N_GB} "
+        "重配在混合流下提供的增益与静态配置完全同幅 (相对 static 的 +8% 优势在 "
+        "全部 phi 保持), 说明该优势来自负载水平的适配而非流量结构的适配。"
+    ),
+    "decision": (
+        "C 的修复故事裁定为训练侧 (H1): 周期感知策略/混合流重训/周期结构显式入"
+        "观测 (如 slot 索引 or 周期特征)。机制侧修复 (GB 容量) 不是主因 —— agent "
+        "与 static 同幅掉幅说明瓶颈在策略层。D1-D3 数据集归因完整: B=链路层 "
+        "(合并分集), C=策略层 (周期感知训练), R142=网关层 (价值准入) —— 三个互补"
+        "层次, 可独立成篇也可组合。roadmap §4.4 更新归因结论。"
+    ),
+    "impact": "eval_only_no_production_change",
+    "resolution": "agent_on_mixed_h1_training_story_confirmed_2026_09_02",
+}
