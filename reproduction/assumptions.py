@@ -5079,3 +5079,41 @@ R154_PERTURB_B_BLOCKAGE_SENSITIVITY: Dict[str, Any] = {
     "impact": "eval_only_no_production_change",
     "resolution": "perturb_b_blockage_cliff_confirmed_combining_motivation_2026_09_02",
 }
+
+# -- R155 (2026-09-02): 扰动 C 周期+事件混合流 — heavy 失配确认, light 无信号 (roadmap §4.4) --
+R155_PERTURB_C_MIXED_TRAFFIC: Dict[str, Any] = {
+    "design": (
+        "roadmap §4.4 扰动 C: TSN 典型负载是周期流, 论文只有事件流; 混合后 MCG/GB 配置"
+        "是否失配。预注册 (tools/perturb_c_mixed.py docstring): 机制=周期流固定落 slot-0 "
+        "造成结构性碰撞集中, 静态 MCG 配置无法跟踪; 阈值 mismatch>=15% 掉幅@phi>=0.5 / "
+        "weak 5-15% / no-signal<5%。"
+    ),
+    "method": (
+        "预算守恒混合 (冒烟测试修正: 首版 n_periodic=phi*M 设备导致 ~100x 负载爆炸, "
+        "152974 GF 失败@phi=0.5, 修正为 n_periodic=phi*M*avg_period/T_sub): 周期设备"
+        "周期 {1,2,5} 子帧 (0.3/0.6/0.1, 对应 ES/CL/LA), 固定 slot-0 到达; 事件流按 "
+        "(1-phi) 缩放。phi {0,0.25,0.5,0.75} x 4 场景 x 300sf, static 轨, seed_all(42)/"
+        "cell, bs_decoded。phi=0 与扰动 B 的 0dB 基线逐位一致 (1972/2197/5409/7231)。"
+        "证据: tools/perturb_c_mixed.py + logs/perturb_C_mixed.{log,json}。"
+    ),
+    "findings": (
+        "(1) heavy 双场景失配确认 (预注册阈值): heavy_beta gb 5409->4368 (-19.3%@phi="
+        "0.5) ->2958 (-45.3%@0.75); heavy_poisson 7231->4897 (-32.3%@0.5) ->3053 "
+        "(-57.7%@0.75)。碰撞质量 9954->15318 / 7919->15140 (结构性集中), SINR 失败"
+        "反降 (1540->713, 碰撞吞噬了到解码阶段的流)。(2) light 双场景无信号: gb 反升 "
+        "(1972->2135@0.5, +8.3%) 后微降 (-4.1%@0.75) —— 空闲 CTU 充足, slot-0 集中被"
+        "吸收; gb_gain 上升 (1.10->1.20, GB 救援增量碰撞)。(3) heavy 的 gb_gain 在高 "
+        "phi 下收缩 (heavy_poisson +45.3%->+30.2%) —— 与扰动 B 相反: GB 救援容量 "
+        "(polling=1, ~6 CTU/sf) 在碰撞质量超阈值后饱和, '增益比例保持' 不成立。"
+    ),
+    "decision": (
+        "按预注册裁定: 混合流失配在 heavy 场景确认 (19-58% 掉幅), 是 D1-D3 数据集中"
+        "信号最强的负载侧入口。与 B (链路侧) 互补: B 打 SIC/GB 可靠性 (合并分集修复), "
+        "C 打 MCG 配置适配 (周期感知调度/训练修复)。三因子: C 的故事完整度高 "
+        "(TSN 论文语境周期流是常态, 论文机制在典型负载下失配), 可修复性高 (下一步"
+        "agent-on-mixed eval-only 即可量化 CMA-PPO 的适应性, 再决定重训方向)。"
+        "roadmap §4.4 标注已执行。"
+    ),
+    "impact": "eval_only_no_production_change",
+    "resolution": "perturb_c_mixed_heavy_mismatch_confirmed_2026_09_02",
+}
