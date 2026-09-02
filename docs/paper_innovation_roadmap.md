@@ -212,6 +212,12 @@
 
 ### 4.2 扰动 D：跨场景/跨规模泛化（P0，当天可出数据）
 
+> **已执行（2026-09-02，R153）→ 无信号，方向关闭**。全部 4 个交叉单元格
+> |δ|≤3.29%（阈值 <5% = no-signal）；对照组逐位一致验证协议正确。
+> 证据：`results/perturb_D_cross_{heavy,light}.pkl` + `tools/perturb_d_cross_eval.py`
+> （预注册 docstring）。GNN/元学习入口的 motivation 需另找（如 §4.5 CG 扩展），
+> 跨规模（10k↔50k 设备）不是有效入口。
+
 - **目标**：量化"训练好的策略在场景迁移下的泛化崩塌"——light(10000 设备) 训练的
   agent 直接跑 heavy(50000) 场景，反之亦然。
 - **现状**：`models/cmappo_{scenario}_{dist}.pt` 4 个模型现成；Fig.6/7 是 static 轨

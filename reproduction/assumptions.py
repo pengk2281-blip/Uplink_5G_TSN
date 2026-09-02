@@ -5003,3 +5003,36 @@ R151_FIG8_ZERO_GAP_FULL_CLOSURE: Dict[str, Any] = {
     "impact": "read_only_diagnosis_no_code_change_no_rerun",
     "resolution": "fig8_zero_gap_full_closure_matrix_complete_2026_09_01",
 }
+
+# -- R153 (2026-09-02): 扰动 D 跨规模泛化交叉评估 — 无信号, 方向关闭 (roadmap §4.2) --
+R153_PERTURB_D_CROSS_SCALE_GENERALIZATION: Dict[str, Any] = {
+    "design": (
+        "roadmap (docs/paper_innovation_roadmap.md §4.2) 扰动 D: 量化 CMA-PPO 策略跨规模"
+        "迁移的泛化崩塌。预注册 (tools/perturb_d_cross_eval.py docstring, 运行前写死): "
+        "机制=绝对计数观测分布逸出训练分布; 采纳阈值 cliff>=15%/weak 5-15%/no-signal<5%。"
+    ),
+    "method": (
+        "eval-only 零重训: models_cross_heavy/ (light 模型替 heavy 位) 与 models_cross_light/ "
+        "(heavy 模型替 light 位), 对角场景保留原模型作对照; 生产 harness run_fig8_schemes "
+        "(1000sf x 10 runs x seed 42, --models-dir 指向交叉目录), 与生产 pkl fig8 段 "
+        "(R148/R136 模型, 同 seed 同协议) 配对比较。输出 results/perturb_D_cross_{heavy,"
+        "light}.pkl + logs/perturb_D_cross_{heavy,light}.log。"
+    ),
+    "findings": (
+        "全部 4 个交叉单元格 |delta| <= 3.29% (light->heavy: gb -2.47/-3.29%, mcg "
+        "-6.76/-1.04%; heavy->light: gb -1.10/+1.39%, mcg -3.30/-2.26%), 按 预注册"
+        "阈值全部 no-signal (<5%)。对照组 (对角场景, 同模型同场景) 逐位一致 (delta=0), "
+        "验证评估协议与 RNG 纪律正确。机制归因 (预注册预期 (c)): mcg_no_gb 掉幅与 "
+        "gb_enhanced 同量级 -> 观测尺度失配是普遍的 (非 GB 分配特异), 但幅度太小不构成"
+        "研究入口。"
+    ),
+    "decision": (
+        "泛化方向按预注册裁定关闭 (诚实负结果, 与 R144 同类)。roadmap §4.2 的 "
+        "'GNN/元学习入口' 优先级下调: 该方向的 motivation 需另找 (如 4->8/16 CG 架构"
+        "泛化, 即 roadmap §4.5 CG 扩展), 跨规模 (10k<->50k 设备) 不是有效入口。"
+        "两周主线候选重新聚焦: 扰动 B (遮挡, §4.1) / 扰动 C (混合流, §4.4) / "
+        "R142 保留率存量入口 (§5.2)。"
+    ),
+    "impact": "eval_only_new_pkls_no_production_change",
+    "resolution": "perturb_d_cross_scale_no_signal_direction_closed_2026_09_02",
+}
