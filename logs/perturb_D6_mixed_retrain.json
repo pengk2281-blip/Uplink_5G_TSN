@@ -1,0 +1,48 @@
+{
+ "protocol": {
+  "phi": 0.75,
+  "stagger": false,
+  "seed": 42,
+  "train_sf": 1000,
+  "eval_sf": 300,
+  "episodes": 40,
+  "eval_runs": 3,
+  "state_dim": 21,
+  "feature_dim": 1,
+  "r155_phi0": {
+   "heavy_beta": 5409,
+   "heavy_poisson": 7231
+  },
+  "r155_base": {
+   "heavy_beta": 2958,
+   "heavy_poisson": 3053
+  },
+  "d5_srp_static_gb": {
+   "heavy_beta": 4937.0,
+   "heavy_poisson": 5139.0
+  }
+ },
+ "models": {
+  "heavy_beta": {
+   "tag": "heavy_beta_d6phi75",
+   "model_path": "models\\cmappo_heavy_beta_d6phi75.pt",
+   "trained": true,
+   "save_path": "models\\cmappo_heavy_beta_d6phi75.pt",
+   "reward_first10_mean": 9318.7,
+   "reward_last10_mean": 12732.4,
+   "reward_late_vs_early": 3413.699999999999,
+   "d6_gb_mean": 4221.666666666667,
+   "d6_gb_runs": [
+    4302.0,
+    4243.0,
+    4120.0
+   ],
+   "d6_recovery_pct": 51.55718754249967,
+   "d6_mech_capture": 0.638537982145865,
+   "ctrl_note": "production model missing: models\\cmappo_heavy_beta.pt (R136 .pt cleaned 2026-09-02; control skipped)"
+  }
+ },
+ "verdicts": {
+  "heavy_beta": "story-confirmed"
+ }
+}
