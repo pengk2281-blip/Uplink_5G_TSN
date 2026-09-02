@@ -58,7 +58,9 @@
   | poisson_heavy | overall | 47.29% | 40.13% | **WARN +7.16pp（唯一硬差距）** |
 - 最近轮次：R142（Fig.8 heavy e2e GB 压缩分解）、R143（SCG 时延记账 A/B）、
   R144（自适应学习率 A/B，判据失败队列关闭）、R146（light 平台缺口重新归因为
-  论文内部矛盾）、R147-R148（R136 确定性重训 + 提升生产）。
+  论文内部矛盾）、R147-R148（R136 确定性重训 + 提升生产）、R149-R151（Fig.8
+  AoS≡CQF 零差距收口：准入门 0/31k 淘汰 + 注入门控语义复测 + 全矩阵，只读已登
+  记）、R152（项目精简清理：archive 无引用目录 + 旧轮次备份 + 死代码）。
 
 ### 1.3 关键文件索引
 
@@ -221,8 +223,9 @@
      5000,...,60000 --fig910-assumption-profile fig910_aos_tail
      --fig67-assumption-profile paper_public --fig67-track static --config-track
      calibration --models-dir models_cross --results-file
-     results/perturb_D_cross_<case>.pkl --output-dir figures_perturb_D --skip-training
-     --seed 42`（注意 `--results-file` 传**不带目录前缀的文件名**，脚本自动放 results/）；
+     perturb_D_cross_<case>.pkl --output-dir figures_perturb_D --skip-training
+     --seed 42`（注意 `--results-file` 传**不带目录前缀的文件名**，脚本自动拼到
+     results/；带 `results/` 前缀会产出 `results/results/` 双目录）；
   3. 与生产 Fig.8（R148 版）对比 proposed_cqf / GB_eff / vsSCG。
 - **耗时**：每组 ~10-20 分钟（10 runs × 4 场景）。
 - **输出**：迁移前后 GB_eff/绝对幅度表；若 heavy 模型跑 light 崩塌（或反之）→
@@ -289,7 +292,7 @@
   悬崖——5G 侧 GB 增益 +47% → E2E 仅 ~9%，保留率 19% vs 论文 60%
   （gb_width heavy_poisson 1513 vs 论文 2688）。修复方向明确（网关价值感知
   准入替二值门控，改动就在网关循环内），这张图比任何新扰动都硬；
-- **D5-D8**：对选定方向做改进方案原型（首选"感知/预测辅助的自适应 GB 或 AoS"，
+- **D5-D8**：对选定方向做改进方案原型（首选"感知/预测辅助的自适应 GB 或网关价值感知准入（R142）"，
   改动控制在训练入口/门控决策层，复用现有训练与评估管线）；
 - **D9-D12**：改进方案 vs 基线（生产版）全场景对比 + verify 锚点复核 + 消融；
 - **D13-D14**：论文框架（Intro/Motivation 用扰动数据，Method，Experiment 表）+
