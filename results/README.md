@@ -29,6 +29,7 @@ They are reproducible from code and not tracked in version control.
 
 ## Historical Results
 
-Historical result packages and diagnostic JSON files have been archived to
-`archive/logs/results_history/`. Refer to the root evaluation report and
-`docs/dual_track_statement.md` for the latest verified result summary.
+Historical result packages and diagnostic JSON files were previously archived
+under `archive/` (cleaned up 2026-09-02; recoverable from git history).
+Refer to the root evaluation report and `docs/dual_track_statement.md` for the
+latest verified result summary.

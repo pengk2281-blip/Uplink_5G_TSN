@@ -104,7 +104,7 @@ Uplink_5G_TSN/
 ├── # 论文原文
 ├── paper.md                         # 论文 Markdown 版本
 │
-└── archive/                         # 历史文件归档 (诊断脚本、日志、文档)
+└── archive/                         # 历史脚本与论文原文
 ```
 
 ---
@@ -207,6 +207,5 @@ git pull --rebase         # 多机协作时先拉取
 | `docs/handoff_*.md` | 会话交接（如 handoff_20260821.md） |
 | `docs/history/README_legacy_assessments.md` | README 历史正文：复现评估报告与统一评分（2026-05/06，已过时） |
 | `docs/history/README_legacy_version_logs.md` | README 历史正文：版本改进日志与 GPT 更新（2026-05/06，已过时） |
-| `archive/docs/` | 更早历史文档（handoff、评估、审计） |
 | `paper.md` | 论文 Markdown 原文 |
 | `Table_III_参数表.md` / `.json` | 论文 Table III 完整参数文档/配置 |
