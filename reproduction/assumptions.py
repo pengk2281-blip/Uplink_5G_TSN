@@ -5154,3 +5154,48 @@ R156_AGENT_ON_MIXED_ATTRIBUTION: Dict[str, Any] = {
     "impact": "eval_only_no_production_change",
     "resolution": "agent_on_mixed_h1_training_story_confirmed_2026_09_02",
 }
+# -- R157 (2026-09-02): D5 机制上界探针 — 周期感知静态 MCG 配置可回收 R155 heavy 损失的 ~50-81% --
+R157_D5_MECHANISM_CEILING_PROBE: Dict[str, Any] = {
+    "design": (
+        "roadmap §5.2 D5 / §4.4 / §8.6 的执行: 在投入混合流重训 (D6-D8) 前, 先用量化"
+        "天花板决定主线可行性。R155 heavy phi=0.75 损失 (gb 5409->2958, -45.3% / 7231->"
+        "3053, -57.7%) 中, 有多少可被一个静态、结构感知的 MCG 配置 (Σ N_CTU_i = 64 预算"
+        "守恒, Eq.16a) 回收。2^3 因子设计, 三杠杆: L1 stagger=周期流按类落不同 MCG slot "
+        "(ES/CL/LA -> slot 0/1/2, R155 为全落 slot-0 最坏情形); L2 realloc=per-CG GF CTU "
+        "预算按实现类需求比例重分配; L3 partition=同 CG 内周期/事件流分池隔离 (类专属"
+        "前缀 CTU)。预注册阈值 (tools/perturb_d5_period_reservation.py docstring): 机制可行"
+        "= 最大回收 >= 50%; partial = 20-50%; 机制弱 = < 20%。"
+    ),
+    "method": (
+        "只读探针, 生产代码/pkl/models 未动: D5MixedFlowGenerator (stagger 仅改 generation "
+        "slot 算术, RNG 消耗与 R155 相同) + D5ReservedGB 子类 (仅覆写首次接入 CTU 抽取为"
+        "类受限, K-repetition 走 super 保持原 CTU) + simulation_v4.create_mcg_frameworks "
+        "factory monkeypatch (只替换 gb_enhanced, mcg_no_gb/scg/scg_gb 基线框架不动)。"
+        "realloc 需求 = 实现周期设备数 (seed 42 下确定) 的每子帧平均类到达 + 均匀事件"
+        "slot 份额, round + drift 保 Σ=64。heavy_beta/heavy_poisson x phi=0.75 x 8 cells, "
+        "300sf, static 轨, bs_decoded, seed_all(42)/cell。identity 断言: srp 格必须逐位复现"
+        "R155 log (2958/3053) —— PASS。中途发现并修复 stagger+realloc 需求->CG 映射的 "
+        "off-by-one (键位差一档导致预算错配到空转 CG), 修复后为最终数。证据: tools/"
+        "perturb_d5_period_reservation.py + logs/perturb_D5_period_reservation.json。"
+    ),
+    "findings": (
+        "(1) 身份断言 PASS: 基线格与 R155 逐位一致, 探针机制机器零扰动。(2) 单杠杆: "
+        "realloc alone = +64.0% (beta) / +46.8% (poisson); stagger alone = +39.6% / +23.3%; "
+        "partition alone ≈ 0 (-0.1% / +2.3%) —— 隔离不创造容量, 与预注册预期一致。(3) "
+        "stagger+realloc (SRp) 为最优: beta gb 2958->4937 回收 80.7%, poisson 3053->5139 "
+        "回收 49.9%。再加 partition (SRP) 反降 (66.2% / 45.1%): 预算对齐后类专属分池在"
+        "周期到达的时间稀疏性下浪费容量 —— 机制设计指引: 预算对齐 >> 硬分池。(4) 两场景"
+        "剩余未回收部分即动态/逐子帧适配与策略层 (agent 重训) 的空间; SRp 的绝对增益 "
+        "beta +66.9% / poisson +68.3% (相对 R155 基线)。"
+    ),
+    "decision": (
+        "机制层可行 (预注册阈值): beta 80.7% >= 50% 决定性通过; poisson 49.9% 处于边界"
+        "(≈50%)。静态结构感知 MCG 配置 (类错峰 slot + 按结构重分配 per-CG N_CTU 预算) 能"
+        "回收 R155 heavy 损失的 ~50-81%, 机制上界成立 -> 主线 (方案 A) 值得进入 D6-D8: "
+        "重训让 CMA-PPO 学会按流量结构动态移动 per-CG N_CTU 预算 (正是其 N_CTU 动作语义), "
+        "并以 SRp 静态配置作为对照天花板/基线。同时给出负向设计约束: 不要做类专属 CTU "
+        "硬分池 (partition 在预算对齐后是负贡献)。"
+    ),
+    "impact": "eval_only_no_production_change",
+    "resolution": "d5_mechanism_ceiling_stagger_realloc_viable_2026_09_02",
+}

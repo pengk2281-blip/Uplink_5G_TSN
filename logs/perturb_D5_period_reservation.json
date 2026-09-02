@@ -1,0 +1,530 @@
+{
+ "protocol": {
+  "sf": 300,
+  "phi": 0.75,
+  "seed": 42,
+  "metric": "bs_decoded",
+  "r155_loss_basis": {
+   "heavy_beta": 5409,
+   "heavy_poisson": 7231
+  }
+ },
+ "cells": {
+  "heavy_beta": {
+   "srp": {
+    "stagger": false,
+    "realloc": false,
+    "partition": false,
+    "gb_total": 2958.0,
+    "mcg_total": 2186.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 2186,
+     "gf_failed": 16031,
+     "gb_attempted": 7519,
+     "gb_success": 772,
+     "gb_failed": 6747,
+     "gb_retry": 0,
+     "gb_candidate_failed": 15318,
+     "gf_collision_failed": 15318,
+     "gf_sinr_failed": 713,
+     "collision_ctus": 11792,
+     "singleton_ctus": 4335,
+     "idle_ctus": 19281
+    },
+    "cuts": null,
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": true,
+    "recovery_pct": 0.0,
+    "wall_s": 4.2
+   },
+   "srP": {
+    "stagger": false,
+    "realloc": false,
+    "partition": true,
+    "gb_total": 2956.0,
+    "mcg_total": 2186.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 2135,
+     "gf_failed": 16082,
+     "gb_attempted": 7583,
+     "gb_success": 821,
+     "gb_failed": 6762,
+     "gb_retry": 0,
+     "gb_candidate_failed": 15366,
+     "gf_collision_failed": 15366,
+     "gf_sinr_failed": 716,
+     "collision_ctus": 11426,
+     "singleton_ctus": 4309,
+     "idle_ctus": 19593
+    },
+    "cuts": {
+     "1": 15
+    },
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": -0.08159934720522236,
+    "wall_s": 4.1
+   },
+   "sRp": {
+    "stagger": false,
+    "realloc": true,
+    "partition": false,
+    "gb_total": 4527.0,
+    "mcg_total": 2186.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 3625,
+     "gf_failed": 14592,
+     "gb_attempted": 6197,
+     "gb_success": 902,
+     "gb_failed": 5295,
+     "gb_retry": 0,
+     "gb_candidate_failed": 11996,
+     "gf_collision_failed": 11996,
+     "gf_sinr_failed": 2596,
+     "collision_ctus": 13803,
+     "singleton_ctus": 12636,
+     "idle_ctus": 27264
+    },
+    "cuts": null,
+    "ctu_counts": {
+     "1": 55,
+     "0": 3,
+     "2": 3,
+     "3": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 64.01468788249693,
+    "wall_s": 3.9
+   },
+   "sRP": {
+    "stagger": false,
+    "realloc": true,
+    "partition": true,
+    "gb_total": 4604.0,
+    "mcg_total": 2186.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 3626,
+     "gf_failed": 14591,
+     "gb_attempted": 6308,
+     "gb_success": 978,
+     "gb_failed": 5330,
+     "gb_retry": 0,
+     "gb_candidate_failed": 12192,
+     "gf_collision_failed": 12192,
+     "gf_sinr_failed": 2399,
+     "collision_ctus": 14006,
+     "singleton_ctus": 12109,
+     "idle_ctus": 27585
+    },
+    "cuts": {
+     "1": 52
+    },
+    "ctu_counts": {
+     "1": 55,
+     "0": 3,
+     "2": 3,
+     "3": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 67.156262749898,
+    "wall_s": 3.9
+   },
+   "Srp": {
+    "stagger": true,
+    "realloc": false,
+    "partition": false,
+    "gb_total": 3928.0,
+    "mcg_total": 2603.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 2603,
+     "gf_failed": 15614,
+     "gb_attempted": 7256,
+     "gb_success": 1325,
+     "gb_failed": 5931,
+     "gb_retry": 0,
+     "gb_candidate_failed": 14478,
+     "gf_collision_failed": 14478,
+     "gf_sinr_failed": 1136,
+     "collision_ctus": 12542,
+     "singleton_ctus": 5717,
+     "idle_ctus": 18925
+    },
+    "cuts": null,
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 39.575683394532845,
+    "wall_s": 4.0
+   },
+   "SrP": {
+    "stagger": true,
+    "realloc": false,
+    "partition": true,
+    "gb_total": 3757.0,
+    "mcg_total": 2603.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 2269,
+     "gf_failed": 15948,
+     "gb_attempted": 7589,
+     "gb_success": 1488,
+     "gb_failed": 6101,
+     "gb_retry": 0,
+     "gb_candidate_failed": 14933,
+     "gf_collision_failed": 14933,
+     "gf_sinr_failed": 1015,
+     "collision_ctus": 12377,
+     "singleton_ctus": 5195,
+     "idle_ctus": 19628
+    },
+    "cuts": {
+     "1": 14,
+     "2": 14,
+     "3": 5
+    },
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 32.598939208486335,
+    "wall_s": 3.8
+   },
+   "SRp": {
+    "stagger": true,
+    "realloc": true,
+    "partition": false,
+    "gb_total": 4937.0,
+    "mcg_total": 2603.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 3697,
+     "gf_failed": 14520,
+     "gb_attempted": 6766,
+     "gb_success": 1240,
+     "gb_failed": 5526,
+     "gb_retry": 0,
+     "gb_candidate_failed": 12558,
+     "gf_collision_failed": 12558,
+     "gf_sinr_failed": 1962,
+     "collision_ctus": 12149,
+     "singleton_ctus": 9632,
+     "idle_ctus": 22254
+    },
+    "cuts": null,
+    "ctu_counts": {
+     "1": 31,
+     "2": 25,
+     "3": 5,
+     "0": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 80.74255405956752,
+    "wall_s": 3.9
+   },
+   "SRP": {
+    "stagger": true,
+    "realloc": true,
+    "partition": true,
+    "gb_total": 4580.0,
+    "mcg_total": 2603.0,
+    "scg_total": 3496.0,
+    "diag": {
+     "gf_success": 3122,
+     "gf_failed": 15095,
+     "gb_attempted": 7273,
+     "gb_success": 1458,
+     "gb_failed": 5815,
+     "gb_retry": 0,
+     "gb_candidate_failed": 13355,
+     "gf_collision_failed": 13355,
+     "gf_sinr_failed": 1740,
+     "collision_ctus": 12657,
+     "singleton_ctus": 8548,
+     "idle_ctus": 22905
+    },
+    "cuts": {
+     "1": 28,
+     "2": 22,
+     "3": 2
+    },
+    "ctu_counts": {
+     "1": 31,
+     "2": 25,
+     "3": 5,
+     "0": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 66.17707058343534,
+    "wall_s": 3.8
+   }
+  },
+  "heavy_poisson": {
+   "srp": {
+    "stagger": false,
+    "realloc": false,
+    "partition": false,
+    "gb_total": 3053.0,
+    "mcg_total": 2346.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 2346,
+     "gf_failed": 15880,
+     "gb_attempted": 7416,
+     "gb_success": 707,
+     "gb_failed": 6709,
+     "gb_retry": 0,
+     "gb_candidate_failed": 15140,
+     "gf_collision_failed": 15140,
+     "gf_sinr_failed": 740,
+     "collision_ctus": 11526,
+     "singleton_ctus": 4512,
+     "idle_ctus": 24394
+    },
+    "cuts": null,
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": true,
+    "recovery_pct": 0.0,
+    "wall_s": 3.9
+   },
+   "srP": {
+    "stagger": false,
+    "realloc": false,
+    "partition": true,
+    "gb_total": 3151.0,
+    "mcg_total": 2346.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 2429,
+     "gf_failed": 15797,
+     "gb_attempted": 7427,
+     "gb_success": 722,
+     "gb_failed": 6705,
+     "gb_retry": 0,
+     "gb_candidate_failed": 15069,
+     "gf_collision_failed": 15069,
+     "gf_sinr_failed": 728,
+     "collision_ctus": 11355,
+     "singleton_ctus": 4585,
+     "idle_ctus": 24220
+    },
+    "cuts": {
+     "1": 15
+    },
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 2.3456199138343705,
+    "wall_s": 3.9
+   },
+   "sRp": {
+    "stagger": false,
+    "realloc": true,
+    "partition": false,
+    "gb_total": 5007.0,
+    "mcg_total": 2346.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 4051,
+     "gf_failed": 14175,
+     "gb_attempted": 6054,
+     "gb_success": 956,
+     "gb_failed": 5098,
+     "gb_retry": 0,
+     "gb_candidate_failed": 11550,
+     "gf_collision_failed": 11550,
+     "gf_sinr_failed": 2625,
+     "collision_ctus": 13585,
+     "singleton_ctus": 13190,
+     "idle_ctus": 28125
+    },
+    "cuts": null,
+    "ctu_counts": {
+     "1": 55,
+     "0": 3,
+     "2": 3,
+     "3": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 46.76878889420775,
+    "wall_s": 4.0
+   },
+   "sRP": {
+    "stagger": false,
+    "realloc": true,
+    "partition": true,
+    "gb_total": 4876.0,
+    "mcg_total": 2346.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 3890,
+     "gf_failed": 14336,
+     "gb_attempted": 6192,
+     "gb_success": 986,
+     "gb_failed": 5206,
+     "gb_retry": 0,
+     "gb_candidate_failed": 11659,
+     "gf_collision_failed": 11659,
+     "gf_sinr_failed": 2677,
+     "collision_ctus": 13809,
+     "singleton_ctus": 13128,
+     "idle_ctus": 27969
+    },
+    "cuts": {
+     "1": 52
+    },
+    "ctu_counts": {
+     "1": 55,
+     "0": 3,
+     "2": 3,
+     "3": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 43.63331737673528,
+    "wall_s": 4.1
+   },
+   "Srp": {
+    "stagger": true,
+    "realloc": false,
+    "partition": false,
+    "gb_total": 4028.0,
+    "mcg_total": 2782.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 2782,
+     "gf_failed": 15444,
+     "gb_attempted": 7086,
+     "gb_success": 1246,
+     "gb_failed": 5840,
+     "gb_retry": 0,
+     "gb_candidate_failed": 14285,
+     "gf_collision_failed": 14285,
+     "gf_sinr_failed": 1159,
+     "collision_ctus": 12253,
+     "singleton_ctus": 5968,
+     "idle_ctus": 22963
+    },
+    "cuts": null,
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 23.336524652943993,
+    "wall_s": 3.9
+   },
+   "SrP": {
+    "stagger": true,
+    "realloc": false,
+    "partition": true,
+    "gb_total": 3953.0,
+    "mcg_total": 2782.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 2516,
+     "gf_failed": 15710,
+     "gb_attempted": 7445,
+     "gb_success": 1437,
+     "gb_failed": 6008,
+     "gb_retry": 0,
+     "gb_candidate_failed": 14690,
+     "gf_collision_failed": 14690,
+     "gf_sinr_failed": 1020,
+     "collision_ctus": 12411,
+     "singleton_ctus": 5456,
+     "idle_ctus": 23653
+    },
+    "cuts": {
+     "1": 14,
+     "2": 14,
+     "3": 5
+    },
+    "ctu_counts": null,
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 21.541407371948303,
+    "wall_s": 3.9
+   },
+   "SRp": {
+    "stagger": true,
+    "realloc": true,
+    "partition": false,
+    "gb_total": 5139.0,
+    "mcg_total": 2782.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 3873,
+     "gf_failed": 14353,
+     "gb_attempted": 6666,
+     "gb_success": 1266,
+     "gb_failed": 5400,
+     "gb_retry": 0,
+     "gb_candidate_failed": 12381,
+     "gf_collision_failed": 12381,
+     "gf_sinr_failed": 1972,
+     "collision_ctus": 12095,
+     "singleton_ctus": 9943,
+     "idle_ctus": 23984
+    },
+    "cuts": null,
+    "ctu_counts": {
+     "1": 31,
+     "2": 25,
+     "3": 5,
+     "0": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 49.92819530876017,
+    "wall_s": 3.9
+   },
+   "SRP": {
+    "stagger": true,
+    "realloc": true,
+    "partition": true,
+    "gb_total": 4938.0,
+    "mcg_total": 2782.0,
+    "scg_total": 3650.0,
+    "diag": {
+     "gf_success": 3541,
+     "gf_failed": 14685,
+     "gb_attempted": 7042,
+     "gb_success": 1397,
+     "gb_failed": 5645,
+     "gb_retry": 0,
+     "gb_candidate_failed": 12876,
+     "gf_collision_failed": 12876,
+     "gf_sinr_failed": 1809,
+     "collision_ctus": 12421,
+     "singleton_ctus": 9269,
+     "idle_ctus": 24682
+    },
+    "cuts": {
+     "1": 28,
+     "2": 22,
+     "3": 2
+    },
+    "ctu_counts": {
+     "1": 31,
+     "2": 25,
+     "3": 5,
+     "0": 3
+    },
+    "n_periodic": 75,
+    "identity_assert": false,
+    "recovery_pct": 45.117280995691715,
+    "wall_s": 3.9
+   }
+  }
+ }
+}
