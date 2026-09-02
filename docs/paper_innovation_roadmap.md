@@ -187,6 +187,14 @@
 
 ### 4.1 扰动 B：工业遮挡/阴影（P0，当天可出数据）
 
+> **已执行（2026-09-02，R154）→ 悬崖确认，定位为合并分集修复的 motivation**。
+> 全部 4 场景单调悬崖：3dB 即掉 ~21-23%，12dB 掉 ~71-72%；SINR 失败主导
+> （light_poisson 520→2020，3.9×），碰撞失败几乎不变——机制与预注册一致。
+> **反预期发现（更有价值）**：gb_gain 几乎不收缩（heavy_beta +63→+54%）——
+> "GB 增益比例保持而绝对可靠性崩塌"（GB 成功率 40→11%）是 chase 合并方向
+> 最锋利的 motivation：重传机制结构有效但缺链路级分集。
+> 证据：`tools/perturb_b_blockage.py` + `logs/perturb_B_blockage.{log,json}`。
+
 - **目标**：量化"论文方案在遮挡环境下的 SIC/GB 鲁棒性"——遮挡使近远端功率差
   缩小/接收功率整体下降，SIC 瀑布解码与 −3 dB 阈值判定直接受影响。
 - **现状**：`ChannelModel.calculate_path_loss`（system_model_v3.py:312）的

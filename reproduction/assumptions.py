@@ -5036,3 +5036,46 @@ R153_PERTURB_D_CROSS_SCALE_GENERALIZATION: Dict[str, Any] = {
     "impact": "eval_only_new_pkls_no_production_change",
     "resolution": "perturb_d_cross_scale_no_signal_direction_closed_2026_09_02",
 }
+
+# -- R154 (2026-09-02): 扰动 B 工业遮挡灵敏度 — 悬崖确认 + GB 增益保持 (roadmap §4.1) --
+R154_PERTURB_B_BLOCKAGE_SENSITIVITY: Dict[str, Any] = {
+    "design": (
+        "roadmap §4.1 扰动 B: 量化论文方案在工业遮挡下的 SIC/GB 鲁棒性。预注册 "
+        "(tools/perturb_b_blockage.py docstring, 运行前写死): 机制=均匀功率塌陷经噪声"
+        "项传导至 SINR (排序不变但解码裕度收窄); 预期 GB 掉幅快于 GF (选择效应)、"
+        "gb_gain 随遮挡收缩、heavy 快于 light; 阈值 cliff>=30% 相对掉幅@<=9dB / "
+        "gradual<30%@9dB / robust<10%@12dB。定位按 roadmap: B 为合并分集修复方向的 "
+        "motivation 材料, 非独立主线。"
+    ),
+    "method": (
+        "patch-before-construct (roadmap rev3 时序修正): monkeypatch ChannelModel."
+        "calculate_path_loss 叠加常数损耗 10^(-L/10) 后再 make_sim_from_profile; "
+        "L_extra {0,3,6,9,12} dB x 4 场景 x 300sf, static 轨 (无 agent, 隔离物理"
+        "效应), seed_all(42)/cell, bs_decoded 口径。证据: tools/perturb_b_blockage.py "
+        "+ logs/perturb_B_blockage.{log,json}。"
+    ),
+    "findings": (
+        "(1) 悬崖确认 (预注册阈值): 全部 4 场景在 3dB 即掉 ~21-23%, 6dB ~43-45%, "
+        "9dB ~59-60%, 12dB ~71-72% —— 单调悬崖形, 且各场景掉幅惊人一致 (12dB 处 "
+        "70.7-72.4%)。(2) SINR 失败主导: light_poisson gf_sinr_failed 520->2020 "
+        "(3.9x), heavy_poisson 1921->5334 (2.8x); 碰撞失败几乎不变 (432->412) —— "
+        "与预注册机制一致 (功率排序保持, 噪声项塌陷 SINR)。(3) GB 掉幅快于 GF "
+        "(预注册预期确认): light_beta GF 62.9->17.6%, GB 成功率 62.4->18.6% 但 "
+        "绝对救援量 179->54; heavy_beta GB 成功率 40.1->10.7% (2.6x 快于 GF 22.4->"
+        "6.9% 的相对结构)。(4) 反预期: gb_gain (GB vs MCG 提升率) 几乎不收缩 —— "
+        "light +10.0->+10.8%, heavy_beta +63.4->+54.3%, heavy_poisson +45.3->+41.1% "
+        "(收缩 <5pp): GB 机制在遮挡下保持相对优势, 因 GB 救援的是碰撞失败流 "
+        "(碰撞数不随遮挡变), SINR 塌陷同等地打击 MCG 与 GB 基线。"
+    ),
+    "decision": (
+        "悬崖确认 -> 按 roadmap §4.1 定位, B 定为合并分集修复方向的 motivation "
+        "材料 (非独立主线, 掉幅最狠但修复故事属 '跨阶段 chase 合并' 创新点)。"
+        "意外收获 (对新论文叙事更有价值): 遮挡下论文方案的 GB 机制优势保持 "
+        "(heavy +54~58% @6-12dB), 但绝对成功率塌到 10-29% —— '增益比例保持而"
+        "绝对可靠性崩塌' 是比 '增益消失' 更锋利的 motivation: 说明重传机制结构"
+        "有效但缺少链路级分集, 正是 chase 合并 (GF 首传 + GB 重传 MRC) 的设计"
+        "空间。B 数据可直接用于合并分集创新点的 intro 图。"
+    ),
+    "impact": "eval_only_no_production_change",
+    "resolution": "perturb_b_blockage_cliff_confirmed_combining_motivation_2026_09_02",
+}
