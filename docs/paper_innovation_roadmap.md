@@ -101,7 +101,8 @@
 
 核心逻辑：**复现中暴露的"对不上"就是创新点最可靠的来源**。流程分三步：
 1. **异常清单**：回答下面 5 个问题（每条一行），列出所有"对不上/敏感/简化/低效/自相矛盾"；
-2. **扰动实验**：在现有代码上只改一个假设，量化性能掉多少——掉得最狠的方向 = 最值得研究；
+2. **扰动实验**：在现有代码上只改一个假设，量化性能掉多少——初筛按下跌幅度排序，
+   终选按 §5.3 三因子准则（下跌 × 可修复性 × 故事完整度，单一"掉得最狠"已被取代）；
 3. **收敛选题**：选 1 个主线 + 1 个改进方案，用数据找导师拍板。
 
 **五问清单**（在原四问基础上增加第 5 问）：
@@ -192,11 +193,12 @@
   `paper_eta`/`paper_fspl` 分支**不应用** shadowing/excess_loss（只有 `legacy_uma`
   分支应用）——所以不能只改参数，需探针叠加。
 - **做法**（探针脚本）：
-  1. 构造生产 sim：`make_sim_from_profile(scenario_devices('light'), 1000, 'beta',
+  1. **先 monkeypatch、后构造 sim**：`path_loss_linear` 在 Device 构造时烘焙
+     （R68d 注记）——monkeypatch `ChannelModel.calculate_path_loss`（或包装
+     path_gain 乘 `10^(-L_extra/10)`）必须在 `make_sim_from_profile` 之前生效，
+     patch 晚于 sim 构造则遮挡不生效（白跑）；
+  2. 构造生产 sim：`make_sim_from_profile(scenario_devices('light'), 1000, 'beta',
      'light', paper_t_sub('beta','light'), 'paper_public')`（reproduction/fig67.py）；
-  2. 每子帧在 `process_subframe` 前对接收功率乘 `10^(-L_extra/10)`（等价于在
-     path_gain 上叠加常数/对数正态遮挡损耗）——monkeypatch `ChannelModel.
-     calculate_path_loss` 或直接在探针里包装；
   3. 扫描 `L_extra ∈ {0, 3, 6, 9, 12} dB` × 4 场景（light/heavy × beta/poisson），
      每档 ~300-1000 sf，统计 GF/GB 成功率、`gf_sinr_failed`、e2e 成功流数；
   4. 汇总"遮挡 dB → 锚点/成功率偏移"表。
