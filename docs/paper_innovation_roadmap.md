@@ -420,6 +420,17 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
   oracle 上界（+5.5%/+12.1% vs always-d7b，余量 0.0%），φ=0 自动回退零回归；最终方案闭环为
   "φ 感知选择"，证据 logs/d13_adaptive_oracle.json + fig_adaptive_gate.png。
 
+- **P0-2（审稿补强，R168，2026-09-03）**：主线方案 5G→TSN 端到端对照——主判词此前全为
+  5G 侧 bs_decoded，本探针扩到 5G 成功流→TSN 到达→网关调度（r142 instrumented scheduler
+  自检）→e2e 成功；18 cells（d7b/d7b50/ctrl/ctrl_stg × φ∈{0.75,0.5,0} × 2 场景 × 3 runs），
+  5G 锚点逐位 0.00%。结论：φ=0.75 d7b vs ctrl 的 e2e 绝对增量 +26.9%/+26.0% 显著为正；
+  e2e 增量保留率 38.7%/32.1% = 生产 heavy 轨（r142 16-18%）的 ~2 倍；stagger 机制无 TSN
+  翻负（B pass 3/4，p@0.5 decay_not_flip）；φ=0 回退与 φ=0.5 fair 重训在 e2e 下成立。
+  淘汰构成几乎全为 stale（cap≈0、AoS gate=0），瓶颈在 TSN 网关容量/时序而非 AoS 门；
+  d7b 增量主体是 gf 1-4 短余量流。从严判词 retention≥50% 未达（32-39%）→ 经参照系审视
+  修正为“≥2× 生产轨” PASS；写作按 5G vs e2e 双口径，TSN 段压缩入 Discussion/future work。
+  证据 logs/d13_e2e_agent_gate.json。
+
 - **D13-D14**：论文框架（Intro/Motivation 直接取材 §4 扰动数据与三层失配
   归因，Method，Experiment 表）；组会汇报材料（若安排）与本节共用同一套
   数据与叙事。

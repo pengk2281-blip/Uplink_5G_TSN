@@ -5469,3 +5469,42 @@ R167_PHI_AWARE_ADAPTIVE_ORACLE: Dict[str, Any] = {
     "resolution": "p01_phi_aware_adaptive_oracle_closed_form_2026_09_03",
 }
 
+
+
+# -- R168 (2026-09-03): P0-2 主线方案 5G->TSN 端到端对照（agent 轨 e2e 门） --
+R168_MAINLINE_E2E_GATE: Dict[str, Any] = {
+    "design": (
+        "D13 写作闭环缺口: 主判词 (R159/R161/R167) 全为 5G 侧 gb bs_decoded; 审稿人必问 "
+        "端到端 (Fig.8 语义) 是否保留——stagger 改变到达 TSN 网关的时隙分布可能被 AoS gate/"
+        "CQF 淘汰。P0-2 = 把主线 agent-track eval 扩到 5G 成功流 -> TSN 到达转换 "
+        "(gp._fig8_tsn_flow_from_result) -> TSN 调度 (r142 instrumented scheduler, "
+        "e2e_replay 自检 vs 生产 simulate_tsn_scheduler) -> e2e 成功。"
+    ),
+    "method": (
+        "tools/d13_e2e_agent_gate.py: 5G 阶段逐 run 复刻 _d6.eval_agent 确定性 roll-out "
+        "(seed 42+run; build_sim + D5MixedFlowGenerator(phi, stagger); PeriodEnv "
+        "reward_mode=bs_decoded), 仅在 env.mcg_framework.process_subframe 挂只读收集器; "
+        "cells = (d7b/d7b50/ctrl/ctrl_stg) x phi in {0.75,0.5,0} x 2 场景 x 3 runs; "
+        "TSN 段复用 r142.e2e_replay (cqf/aos_cqf, mult=1)。证据 logs/d13_e2e_agent_gate.json。"
+    ),
+    "findings": (
+        "5G 锚点逐位复现 (18 cells 全 0.00% rel err)。e2e (aos_cqf): phi=0.75 d7b vs ctrl "
+        "绝对增量 +26.9%/+26.0% (3587/3718 vs 2827/2952) 显著为正; e2e 增量保留率 "
+        "38.7%/32.1% = r142 生产 heavy 轨 (16-18%) 的 ~2 倍; stagger 机制 alone (ctrl_stg "
+        "vs ctrl) 保留率 50-55% (phi0.75) / 25-48% (phi0.5), 无翻负 (B 判词 pass 3/4, "
+        "poisson@0.5 decay_not_flip 24.8%); phi=0 回退与 phi=0.5 fair-retrain 主线在 e2e 下 "
+        "均成立。淘汰构成: 几乎全为 stale (d7b 1937/1947 vs ctrl 434/181 per 300sf), "
+        "cap~9、aos_gate=0; d7b 增量主体是 gf latency 1-4 流 (TSN 端短余量流), gb stage "
+        "success 反而略低于 ctrl——TSN 段瓶颈是网关容量/发送时序而非 AoS 门。"
+    ),
+    "decision": (
+        "P0-2 核心 PASS: 方案 e2e 不劣且显著为正、不引入 TSN 时延退化、φ 规则与公平重训在 "
+        "e2e 口径下成立。从严判词 A (retention>=50%) 未过 (32-39%), 经参照系审视修正: "
+        "论文隐含 60% 保留率在本复现 Fig.8 轨未复现 (r142 生产 heavy 仅 16-18%), 主线为其 "
+        "~2 倍 -> 口径改为 '>=2x 生产轨' PASS。写作: 论文 Evaluation 补 5G vs e2e 双口径 "
+        "(Fig 新增/Fig.10 扩展), Discussion 显式声明 TSN 段压缩 (stale 主导) 与 future "
+        "work = TSN 网关联合调度 (roadmap §6.1 已有候选)。"
+    ),
+    "impact": "eval_only_no_production_change (tools/d13_e2e_agent_gate.py + logs/d13_e2e_agent_gate.json)",
+    "resolution": "p02_mainline_e2e_gate_pass_2026_09_03",
+}

@@ -24,7 +24,9 @@
    D6 恢复 +65.2%/+41.7%（vs control +12.4%/+1.9%）；D7-B stagger 前提 + 特征 agent
    再叠 +104.7%/+62.5%，双场景反超 D5 静态 SRp 上界（R158-R161）；**φ 感知自适应选择
    （R167）**把 C2+C3 闭环为最终方案：φ<0.5 机制+生产 agent、φ≥0.5 D7-B，两场景达 oracle
-   上界（+5.5%/+12.1%），修复单一 D7-B 的 φ=0 退化（β −15.8%/P −27%）。
+   上界（+5.5%/+12.1%），修复单一 D7-B 的 φ=0 退化（β −15.8%/P −27%）；e2e 门
+   （R168，P0-2）：φ=0.75 下 e2e 绝对增量 +26.9%/+26.0% 显著为正、增量保留率
+   38.7%/32.1%（=生产 heavy 轨的 ~2 倍），φ 规则与 φ=0.5 公平重训在 e2e 口径下成立。
 4. **负结果贡献（C4，入 Discussion/Future Work）**：遮挡（12 dB 掉 71–72%，R154）下两条
    候选修复——跨阶段 chase 合并分集（E5/R164/R165）与 GB 资格扩展（R166）——均以预注册
    判词 FAIL 收口；给出结构根因（collision_only 资格门使 chase 无干净入口；SINR 失败弱流
@@ -68,9 +70,10 @@
 | Fig.8 | verify 锚点一致性表（3 PASS + PoH WARN） | E6_verify_anchors.json + verify_results.py | 素材齐 |
 | Fig.9 | （Discussion）遮挡修复探索：chase α 无解 + 资格闸门 FAIL | E5_chase_alpha_sweep.json / E5_qual_gating.json | 素材齐，可选 |
 | Fig.10 | φ 感知自适应选择：ctrl/ctrl_stg/d7b/oracle/阈值规则（3-run 误差带） | d13_adaptive_oracle.json | 素材齐（R167） |
+| Fig.11 | e2e 双口径对照：5G vs TSN 端到端成功流（d7b/ctrl/ctrl_stg × φ），含增量保留率与 stale 淘汰构成 | d13_e2e_agent_gate.json | 素材齐（R168） |
 | Tab.I | 复现参数/假设对照表 | assumptions.py 登记册 | 素材齐 |
 | Tab.II | 三扰动量化表（规模/遮挡/混合） | R153-R156 JSON | 素材齐 |
-| Tab.III | 恢复与消融汇总（D5/D6/D7/E4/φ50） | R157-R163 JSON | 素材齐 |
+| Tab.III | 恢复与消融汇总（D5/D6/D7/E4/φ50/e2e 门） | R157-R163/R168 JSON | 素材齐 |
 
 > φ50 公平重训（R161 完成）用于评审抗性：证明同 φ 公平下 D7-B 结论成立（logs/perturb_E4_fair_retrain_phi50.json）。
 
@@ -87,14 +90,19 @@
   归因于 GB 容量配置（R30 注记），Discussion 显式声明；
 - φ regime 边界：D7-B ≥ SRp 仅在崩塌区（β φ≥0.25 / P φ≥0.5）；φ=0 纯事件区生产 agent 更优
   （E4/R162）——正文主图取 φ∈{0.5,0.75,1.0} 三列，φ=0/0.25 数据进 robustness；
+- TSN 段压缩（R168）：主线 e2e 增量保留率 38.7%/32.1% 高于生产 heavy 轨（r142 16-18%）
+  但未达论文隐含 60%；淘汰构成几乎全为 stale（cap≈0、AoS gate=0）→ 瓶颈为网关容量/发送
+  时序，正文 Evaluation 用 5G 与 e2e 双口径并列，Discussion 显式声明并指向 TSN 网关联合
+  调度（roadmap §6.1）；
 - E5 探针口径：static 轨 300sf×1run（R154 同源）；α 网格/资格网格见各 JSON 头部 protocol 字段；
 - verify 锚点必须用 static 轨 + 固定 ANCHOR_ORDER（R163 陷阱记录），论文数字引用 R148 pkl。
 
 ## 7. 写作顺序与时间线（两周预算，主线优先）
 
-1. **D13a（今日，部分完成）**：Fig.2a/2b/3/7/adaptive-gate 成图脚本 + P0-1 闭合解（R167）；
-   Fig.1 与正文 §I/§II 初稿待补；
-2. **D13b（明日下午-后天）**：Fig.4-7 + §III/§IV 初稿（Method + 主线 Evaluation）；
+1. **D13a（完成）**：Fig.2a/2b/3/7/adaptive-gate 成图脚本 + P0-1 闭合解（R167）+ P0-2
+   e2e 门（R168，logs/d13_e2e_agent_gate.json）；Fig.1 与正文 §I/§II 初稿待补；
+2. **D13b（明日下午-后天）**：Fig.4-7 + Fig.11（e2e 双口径）成图 + §III/§IV 初稿
+   （Method + 主线 Evaluation）；
 3. **D13c（第 3-4 天）**：§V 完整 Evaluation 表 + Fig.8/9 + Tab.I-III；
 4. **D13d（第 5-6 天）**：§VI Discussion + §VII Conclusion + 摘要定稿；全稿一致性校对
    （登记号/数字与 logs 对表）；
