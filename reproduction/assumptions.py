@@ -5445,3 +5445,27 @@ R166_E5_QUAL_GATING_AB: Dict[str, Any] = {
     "resolution": "e5_qual_gating_all_filter_double_fail_scope_gate_2026_09_03",
 }
 
+# -- R167 (2026-09-03): P0-1 φ 感知自适应选择上界 — E4 闭合解（审稿漏洞 φ=0 退化修复） --
+R167_PHI_AWARE_ADAPTIVE_ORACLE: Dict[str, Any] = {
+    "design": (
+        "审稿审计暴露: 单一 D7-B agent 在 φ=0 纯事件流区显著劣于生产 agent (heavy_beta "
+        "4907 vs 5830 -15.8%; heavy_poisson 5682 vs 7789 -27%, 混合流重训分布覆盖缺口); "
+        "特征 agent 相对 ctrl_stg 的增量仅在 φ>=0.5-0.75 显著 (β φ0.5 差 +238<cv≈5%, "
+        "φ0.75 +1046)。P0-1 = 用 E4 数据闭合解量化'φ 感知自适应选择'上界, 无新训练。"
+    ),
+    "method": "tools/d13_adaptive_oracle.py: 读 logs/perturb_E4_phi_matrix.json rows (φ 0..1 x 6 列 x 3 runs), oracle=per-φ max{ctrl, ctrl_stg, d7b}, 阈值规则 φ<τ→ctrl_stg else d7b, τ∈{0.25,0.5,0.75}; 证据 logs/d13_adaptive_oracle.json + figures/paper_d13/fig_adaptive_gate.png。",
+    "findings": (
+        "heavy_beta: always-d7b 26370 -> 规则(τ=0.5) 27809 (+5.5% vs d7b) = oracle (余量 0.0%); "
+        "heavy_poisson: 27687 -> 31040 (+12.1%) = oracle (余量 0.0%)。关键机制: "
+        "ctrl_stg@φ=0 ≡ ctrl@0 (stagger 无周期流时自动退化), 故低 φ 基座用 ctrl_stg 天然回补 "
+        "φ=0 退化且零回归; τ=0.5 在离散格点上两场景均完全捕获 oracle。"
+    ),
+    "decision": (
+        "P0-1 PASS: 最终方案 = φ 感知选择 (φ<0.5 机制+生产 agent; φ>=0.5 D7-B), 修复审稿漏洞 1/2/3 "
+        "(φ=0 退化、增量 regime 依赖、无统一方案)。论文呈现需声明: oracle=格点上界; 连续 φ 与 "
+        "φ 估计误差鲁棒性留 P1 (φ 在线估计误差扫描 / 训练域随机化 φ∈[0,1] 单 agent)。"
+    ),
+    "impact": "eval_only_no_production_change (tools/d13_adaptive_oracle.py + logs/d13_adaptive_oracle.json + 图)",
+    "resolution": "p01_phi_aware_adaptive_oracle_closed_form_2026_09_03",
+}
+

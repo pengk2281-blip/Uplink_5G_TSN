@@ -415,6 +415,11 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
     越界 4/4，SINR 失败流放行挤占容量）→ 遮挡鲁棒性两路径（chase/资格）负结果收口，
     入 discussion/future work，主线转 D13-D14 论文收尾；
 
+- **P0-1（审稿补强，R167，2026-09-03）**：φ 感知自适应选择闭合解——单一 D7-B 在 φ=0 退化
+  （β −15.8%/P −27%）；阈值规则 φ<0.5→ctrl_stg（机制+生产 agent）≥0.5→D7-B 在两场景均达
+  oracle 上界（+5.5%/+12.1% vs always-d7b，余量 0.0%），φ=0 自动回退零回归；最终方案闭环为
+  "φ 感知选择"，证据 logs/d13_adaptive_oracle.json + fig_adaptive_gate.png。
+
 - **D13-D14**：论文框架（Intro/Motivation 直接取材 §4 扰动数据与三层失配
   归因，Method，Experiment 表）；组会汇报材料（若安排）与本节共用同一套
   数据与叙事。

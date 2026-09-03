@@ -22,7 +22,9 @@
    80.7%（heavy_beta）/49.9%（heavy_poisson）损失（R157/D5，机制上界）。
 3. **算法创新（C3）**：周期特征入观测的 CMA-PPO（21 维观测 + 混合流重训 + 预注册判定），
    D6 恢复 +65.2%/+41.7%（vs control +12.4%/+1.9%）；D7-B stagger 前提 + 特征 agent
-   再叠 +104.7%/+62.5%，双场景反超 D5 静态 SRp 上界（R158-R161）。
+   再叠 +104.7%/+62.5%，双场景反超 D5 静态 SRp 上界（R158-R161）；**φ 感知自适应选择
+   （R167）**把 C2+C3 闭环为最终方案：φ<0.5 机制+生产 agent、φ≥0.5 D7-B，两场景达 oracle
+   上界（+5.5%/+12.1%），修复单一 D7-B 的 φ=0 退化（β −15.8%/P −27%）。
 4. **负结果贡献（C4，入 Discussion/Future Work）**：遮挡（12 dB 掉 71–72%，R154）下两条
    候选修复——跨阶段 chase 合并分集（E5/R164/R165）与 GB 资格扩展（R166）——均以预注册
    判词 FAIL 收口；给出结构根因（collision_only 资格门使 chase 无干净入口；SINR 失败弱流
@@ -65,6 +67,7 @@
 | Fig.7 | φ 全矩阵 regime 边界（E4/R162 热图） | perturb_E4_phi_matrix.json | 素材齐 |
 | Fig.8 | verify 锚点一致性表（3 PASS + PoH WARN） | E6_verify_anchors.json + verify_results.py | 素材齐 |
 | Fig.9 | （Discussion）遮挡修复探索：chase α 无解 + 资格闸门 FAIL | E5_chase_alpha_sweep.json / E5_qual_gating.json | 素材齐，可选 |
+| Fig.10 | φ 感知自适应选择：ctrl/ctrl_stg/d7b/oracle/阈值规则（3-run 误差带） | d13_adaptive_oracle.json | 素材齐（R167） |
 | Tab.I | 复现参数/假设对照表 | assumptions.py 登记册 | 素材齐 |
 | Tab.II | 三扰动量化表（规模/遮挡/混合） | R153-R156 JSON | 素材齐 |
 | Tab.III | 恢复与消融汇总（D5/D6/D7/E4/φ50） | R157-R163 JSON | 素材齐 |
@@ -89,7 +92,8 @@
 
 ## 7. 写作顺序与时间线（两周预算，主线优先）
 
-1. **D13a（今日-明日上午）**：Fig.1-3 成图脚本 + 正文 §I/§II 初稿（材料已齐，纯写作/成图）；
+1. **D13a（今日，部分完成）**：Fig.2a/2b/3/7/adaptive-gate 成图脚本 + P0-1 闭合解（R167）；
+   Fig.1 与正文 §I/§II 初稿待补；
 2. **D13b（明日下午-后天）**：Fig.4-7 + §III/§IV 初稿（Method + 主线 Evaluation）；
 3. **D13c（第 3-4 天）**：§V 完整 Evaluation 表 + Fig.8/9 + Tab.I-III；
 4. **D13d（第 5-6 天）**：§VI Discussion + §VII Conclusion + 摘要定稿；全稿一致性校对
