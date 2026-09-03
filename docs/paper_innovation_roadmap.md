@@ -407,6 +407,9 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
     无解 → 结构性判定：collision_only 资格下碰撞副本合并是模型外推，chase 方向
     价值降级；12dB 崩塌主体 gf_sinr_failed 无 GB 资格，改指向负载自适应重传门控
     （§6.1 机制层候选）；
+  资格 A/B 闸门（R166）：filter=all × {0,12}dB 双 FAIL（12dB 恢复 0/4、0dB
+    越界 4/4，SINR 失败流放行挤占容量）→ 遮挡鲁棒性两路径（chase/资格）负结果收口，
+    入 discussion/future work，主线转 D13-D14 论文收尾；
 
 - **D13-D14**：论文框架（Intro/Motivation 直接取材 §4 扰动数据与三层失配
   归因，Method，Experiment 表）；组会汇报材料（若安排）与本节共用同一套

@@ -102,3 +102,10 @@ GF 首传副本且缓存功率可用，则计算合并 SINR 再判一次。GF �
 - **方向降级（同步 roadmap §5.2 / §6.1）**：E5 判词 FAIL 收口；chase 方向需改 GB 资格/合并口径
   （触碰调度语义，超出评估侧探针边界），价值降级。替代候选 = 负载自适应重传门控（SINR 失败入
   GB 资格 + 动态容量）。主线维持 D7-B 周期感知调度不变。
+- **资格 A/B 闸门（R166，方向 A 试错）**：`gb_failure_filter` collision_only vs all × {0,12}dB ×
+  4 场景。identity 4/4 逐位 PASS，但 12dB 恢复 0/4（light +4.7%/+7.1%，heavy −0.8%/−0.2%），
+  0dB overreach 4/4（+2.3~+6.9%）→ **双 FAIL**。诊断：12dB 下 SINR 失败流本身弱（GB 单副本
+  成功率 6-7.5%），无脑放行挤占 polling 容量并加重同 RB 干扰（attempted 大增、净成功不增）。
+- **E5 系最终收口**：chase（R164/R165）与资格扩展（R166）两条遮挡鲁棒性修复路径均以预注册
+  判词 FAIL 收口；margin-aware 选择性资格仅对 light 有效且绝对收益 <5-10%，不构成第二贡献。
+  遮挡鲁棒性线转论文 discussion/future work；主线回归 D7-B 周期感知调度（roadmap D13-D14）。

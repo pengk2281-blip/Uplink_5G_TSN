@@ -5416,3 +5416,32 @@ R165_E5_CHASE_ALPHA_SWEEP: Dict[str, Any] = {
     "resolution": "e5_chase_alpha_single_param_no_solution_scope_gate_2026_09_03",
 }
 
+# -- R166 (2026-09-03): E5-gating 资格 A/B 闸门 — filter=all 双 FAIL（方向 A 止损） --
+R166_E5_QUAL_GATING_AB: Dict[str, Any] = {
+    "design": (
+        "R165 建议方向 A 的评估侧闸门: gb_failure_filter collision_only(生产, R68e) vs all "
+        "(Algorithm 1 字面 'failed flows') x {0, 12}dB x 4 场景, 判词: 12dB recovery >=30% "
+        "(>=2/4 场景) 且 0dB overreach <=1% (全场景)。工具 tools/perturb_e5_qual_gating.py。"
+    ),
+    "method": "300sf x 1 run, seed_all 42, paper_public static 轨 bs_decoded paired=True; 仅切 freshly-built sim 的 params.gb_failure_filter, 生产零改动; 证据 logs/perturb_E5_qual_gating.json。",
+    "findings": (
+        "identity 4/4 逐位 PASS。12dB: filter=all 恢复几乎为零 (light_beta +4.7% / light_poisson "
+        "+7.1% / heavy_beta -0.8% / heavy_poisson -0.2%); 0dB overreach 全场景越界 (+2.27% ~ "
+        "+6.87%)。机制诊断: 12dB 下 SINR 失败流本身弱 (GB 单副本成功率 6.1%-7.5% vs "
+        "collision_only 的 16.7%-18.6%), 无脑放行挤占 polling 容量并增加同 RB 干扰, 稀释原 "
+        "collision 流救援机会——attempted 大增但净成功未增 (light_poisson 1298 att / rate 6.1% "
+        "仅净 +43 流)。"
+    ),
+    "decision": (
+        "资格 A/B 双 FAIL -> 方向 A 朴素版止损。margin-aware 选择性资格 (仅 GF 单副本接近 γ_th 的 "
+        "SINR 失败入 GB) 理论上只对 light 场景有效且需 GF SINR margin 记录 + 遮挡条件门控, "
+        "潜在绝对提升 (遮挡下 +5-10%) 远小于主线 D7-B 收益 (+104%/+62%), 作为第二贡献不成立; "
+        "heavy 场景 (论文 BeH/PoH 锚点) 候选全为 collision, 资格扩展无效, 仍需链路分集——"
+        "而 E5/R165 已示 chase 在 collision 副本上不干净。结论: 遮挡鲁棒性修复两周内无干净解, "
+        "E5 系 (chase + 资格扩展) 负结果收口, 入论文鲁棒性/讨论节与 future work; 主线回归 "
+        "D7-B 收尾 (roadmap D13-D14)。"
+    ),
+    "impact": "eval_only_no_production_change (tools/perturb_e5_qual_gating.py + logs/perturb_E5_qual_gating.json)",
+    "resolution": "e5_qual_gating_all_filter_double_fail_scope_gate_2026_09_03",
+}
+
