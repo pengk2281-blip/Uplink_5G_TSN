@@ -391,9 +391,16 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
   （D7-B）**，D6 无机制结果（65.2%/41.7%）保留为论文"slot-0 最坏情形鲁棒性"
   证据；
 
-- **D9-D12**：改进方案 vs 基线（生产版）全场景对比 + verify 锚点复核 + 消融
-  （φ 扫描 × 场景矩阵，经 D8 模块 reproduction/periodic_mechanism.py 调用）；
-  方案 B 的合并解码原型若时间允许一并启动；
+- **D9-D12（D9-D10 已完成，2026-09-03；D11-D12 进行中）**：D9 = E4 消融全矩阵
+  （经 D8 模块 reproduction/periodic_mechanism.py）：φ ∈ {0,.25,.5,.75,1} ×
+  heavy_beta/heavy_poisson × 6 列（静态基线 / SRp / D6 / D7-B / control×2），
+  300sf×3runs，R162 登记——C1 identity PASS、C2/C3 story-confirmed、C4 揭示
+  regime 边界：D7-B ≥ SRp 仅在崩塌区（β φ≥0.25 / P φ≥0.5；φ=1.0 d7b
+  4483/4374 vs SRp 3299/3413），φ=0 纯事件区生产 agent（5830/7789）或 SRp
+  更优；D10 = E6 verify 锚点复核（R163）：BeL 13.09 / BeH 110.56 / PoL 7.19 /
+  PoH 47.29 与生产 pkl 逐位 0.00pp（PoH +7.16pp 唯一硬 WARN 维持）；D11 =
+  φ=0.5 mainline 公平重训（R161 recipe，2 模型 ~3h，进行中）；D12 = 方案 B
+  合并解码原型（可选，时间允许则启动）；
 
 - **D13-D14**：论文框架（Intro/Motivation 直接取材 §4 扰动数据与三层失配
   归因，Method，Experiment 表）；组会汇报材料（若安排）与本节共用同一套
