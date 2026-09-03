@@ -1,0 +1,124 @@
+{
+  "protocol": {
+    "num_subframes": 1000,
+    "num_runs": 10,
+    "seed": 42,
+    "track": "static",
+    "config_track": "calibration",
+    "seeding": "seed_all(42) per Fig.6/7 section; light -> heavy share the section stream (mirrors build_result_package)",
+    "anchor_order": [
+      "beta_light",
+      "beta_heavy",
+      "poisson_light",
+      "poisson_heavy"
+    ],
+    "peak_caliber": "beta_theory_peak for beta / default for poisson (R108 registered)",
+    "paper_targets": {
+      "poisson_heavy": {
+        "metric": "overall",
+        "target": 40.13,
+        "digitized_reference": 57.06,
+        "digitized_provenance": "unverified one-off figure reading (R105)"
+      },
+      "beta_heavy": {
+        "metric": "peak",
+        "target": 100.0,
+        "qualitative": true,
+        "paper_wording": "more than about one and six times",
+        "qualitative_criterion": "value > 100 satisfies 'more than about one time'",
+        "digitized_reference": 111.65,
+        "digitized_provenance": "unverified one-off figure reading (R105)"
+      },
+      "poisson_light": {
+        "metric": "overall",
+        "target": 8.68
+      },
+      "beta_light": {
+        "metric": "peak",
+        "target": 13.71
+      }
+    },
+    "registered_anchors": {
+      "beta_light": 13.09,
+      "beta_heavy": 110.56,
+      "poisson_light": 7.19,
+      "poisson_heavy": 47.29
+    },
+    "package_pkl": "C:\\Users\\Administrator\\Desktop\\复现改良\\Uplink_5G_TSN\\results\\paper_figures_results.pkl"
+  },
+  "anchors": {
+    "beta_light": {
+      "metric_type": "peak",
+      "value": 13.094310210444258,
+      "overall": 11.283576072166536,
+      "peak_beta_theory": 13.094310210444258,
+      "peak_paper_peak": 20.71251035625517,
+      "target": 13.71,
+      "qualitative": false,
+      "paper_wording": "",
+      "deviation_pp": -0.6156897895557432,
+      "abs_error_pp": 0.6156897895557432,
+      "status_vs_paper": "PASS",
+      "registered": 13.09,
+      "drift_vs_registered_pp": 0.004310210444257834,
+      "package_value": 13.094310210444258,
+      "drift_vs_package_pp": 0.0,
+      "wall_s": 30.5
+    },
+    "beta_heavy": {
+      "metric_type": "peak",
+      "value": 110.55594651653762,
+      "overall": 61.33775034953203,
+      "peak_beta_theory": 110.55594651653762,
+      "peak_paper_peak": 103.99429386590586,
+      "target": 100.0,
+      "qualitative": true,
+      "paper_wording": "more than about one and six times",
+      "deviation_pp": 10.555946516537617,
+      "abs_error_pp": 10.555946516537617,
+      "status_vs_paper": "PASS",
+      "registered": 110.56,
+      "drift_vs_registered_pp": -0.004053483462385543,
+      "package_value": 110.55594651653762,
+      "drift_vs_package_pp": 0.0,
+      "wall_s": 114.0
+    },
+    "poisson_light": {
+      "metric_type": "overall",
+      "value": 7.18926070733048,
+      "overall": 7.18926070733048,
+      "peak_beta_theory": 4.710632570659492,
+      "peak_paper_peak": 0.0,
+      "target": 8.68,
+      "qualitative": false,
+      "paper_wording": "",
+      "deviation_pp": -1.4907392926695193,
+      "abs_error_pp": 1.4907392926695193,
+      "status_vs_paper": "PASS",
+      "registered": 7.19,
+      "drift_vs_registered_pp": -0.0007392926695199975,
+      "package_value": 7.18926070733048,
+      "drift_vs_package_pp": 0.0,
+      "wall_s": 33.9
+    },
+    "poisson_heavy": {
+      "metric_type": "overall",
+      "value": 47.287020578695675,
+      "overall": 47.287020578695675,
+      "peak_beta_theory": 42.29543039319869,
+      "peak_paper_peak": 0.0,
+      "target": 40.13,
+      "qualitative": false,
+      "paper_wording": "",
+      "deviation_pp": 7.157020578695672,
+      "abs_error_pp": 7.157020578695672,
+      "status_vs_paper": "WARN",
+      "registered": 47.29,
+      "drift_vs_registered_pp": -0.002979421304324603,
+      "package_value": 47.287020578695675,
+      "drift_vs_package_pp": 0.0,
+      "wall_s": 119.8
+    }
+  },
+  "wall_s": 298.4
+}

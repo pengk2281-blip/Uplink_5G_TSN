@@ -5309,3 +5309,57 @@ R161_D7B_STAGGER_POLICY_COMBO: Dict[str, Any] = {
     "impact": "eval_only_no_production_change (新增 models/cmappo_*_d6phi75_stg.pt, gitignore; JSON 双版本留档: perturb_D6_mixed_retrain.json=无 stagger, perturb_D6_mixed_retrain_stg.json=stagger)",
     "resolution": "d7b_stagger_policy_combo_story_confirmed_2026_09_03",
 }
+
+# -- R162 (2026-09-03): E4 phi-sweep x scenario matrix — D9 全矩阵消融（D8 模块驱动） --
+R162_E4_PHI_SWEEP_MATRIX: Dict[str, Any] = {
+    "design": (
+        "roadmap D9-D12 的 E4 消融: 用 D8 模块 reproduction/periodic_mechanism.py 跑 "
+        "phi 全扫描 x 场景矩阵 (heavy_beta/heavy_poisson), 列 = static levers-off 基线 "
+        "/ D5 SRp 静态上界 / D6 特征 agent(无 stagger) / D7-B 特征 agent(stagger) / "
+        "control x 2 (R136 生产 agent, stagger 无/有)。预注册 C1-C4 (脚本 docstring)。"
+    ),
+    "method": "tools/perturb_e4_phi_matrix.py: phi in {0, .25, .5, .75, 1}, 静态格 300sf x 1 run (seed 42), agent 格 300sf x 3 runs (seed 42+r); 证据 logs/perturb_E4_phi_matrix.json。",
+    "findings": (
+        "(1) identity 全 PASS (phi=0.75 static_base 2958/3053, SRp 4937/5139 逐位)。"
+        "(2) C2 主方案成立: phi=0.75 处 d7b gb 5524/5665 >= SRp 4937/5139 (R161 复核一致)。"
+        "(3) C3 鲁棒性成立: d6 无机制 recovery 65.2%/41.7% >= 阈值 40.4%/25.0% (story-confirmed); "
+        "但 c3_sweep 全 phi 保持 d6 >= static_base 不成立 (phi=0 事件流区 d6 4885/5101 < 静态 5409/7231)。"
+        "(4) C4 双 regime 边界: d7b >= SRp 仅于崩塌区 (beta phi>=0.25, poisson phi>=0.5; "
+        "phi=1.0 静态 956/959 -> d7b 4483/4374 远超 SRp 3299/3413); phi=0(纯事件) 与 poisson "
+        "phi=0.25 处 d7b < SRp——主方案不优于事件轨+机制 (恢复空间小/生产 agent 更优)。"
+        "(5) phi=0.75 已知判词逐位复现 (d6 4557/4796, d7b 5524/5665, ctrl 3262/3133, "
+        "ctrl_stg 4478/4210)。"
+    ),
+    "decision": (
+        "E4 全矩阵收口: 论文主图用 phi in {0.5, 0.75, 1.0} 崩塌区三列对比 (生产基线 / SRp "
+        "上界 / D7-B); phi=0 与 phi=0.25 数据入 robustness/discussion——方案存在 regime 边界 "
+        "(事件流主导区生产 agent 或 SRp 更优, 周期主导崩塌区 D7-B 完胜), 为后续 'phi 感知方案"
+        "选择' 叙事留口。verify 锚点复核 (E6) 单独登记 R163。"
+    ),
+    "impact": "eval_only_no_production_change (新 tools/perturb_e4_phi_matrix.py + logs/perturb_E4_phi_matrix.json; D8 模块扩展 load_agent/eval_agent 薄 API)",
+    "resolution": "e4_phi_sweep_matrix_d9_complete_2026_09_03",
+}
+
+# -- R163 (2026-09-03): E6 verify 锚点复核 — 四锚点静态轨逐位复现 pkl --
+R163_E6_VERIFY_ANCHORS_RECHECK: Dict[str, Any] = {
+    "design": (
+        "roadmap D9-D12 的 E6: 用当前生产管线重跑 Fig.6/7 四锚点 (BeL/BeH/PoL/PoH), "
+        "确认 R125/R138 登记值在 D9 创新实验时点仍然成立 (基线与扰动证据同源)。"
+    ),
+    "method": "tools/perturb_e6_verify_anchors.py: static 轨 (R68e/R117 生产口径), 1000sf x 10 runs, seed_all(42) 按 fig6/beta 段 (light->heavy 共享流) 与 fig7/poisson 段复刻 build_result_package 编排; 指标口径 R108 (beta=beta_theory_peak, poisson=overall)。",
+    "findings": (
+        "四锚点与生产 pkl 逐位一致 (drift 0.00pp): BeL 13.09 (paper 13.71, PASS -0.62pp) / "
+        "BeH 110.56 (paper ~100 定性, PASS) / PoL 7.19 (paper 8.68, PASS -1.49pp) / "
+        "PoH 47.29 (paper 40.13, WARN +7.16pp 唯一硬差距)。两处口径陷阱已排除: "
+        "(1) agent 轨会过冲 (R68d BeL 22.95), 锚点必须 static 轨; "
+        "(2) fig6/7 段内 cell 顺序 (light->heavy) 共享 RNG 流, 顺序颠倒会使 BeL 漂移 +4.6pp "
+        "(17.69), 修正为固定 ANCHOR_ORDER 后逐位 0.00pp。"
+    ),
+    "decision": (
+        "verify 锚点复核 PASS (3 PASS + PoH 已知 WARN 维持): 复现基线在 D9 时点仍与论文门一致, "
+        "E4 消融/扰动实验可与生产基线同源对比。E6 程序 (static 轨 + 固定 ANCHOR_ORDER) 定为 "
+        "今后锚点复核的标准入口。"
+    ),
+    "impact": "eval_only_no_production_change (新 tools/perturb_e6_verify_anchors.py + logs/perturb_E6_verify_anchors.json)",
+    "resolution": "e6_verify_anchors_static_recheck_bitwise_2026_09_03",
+}
