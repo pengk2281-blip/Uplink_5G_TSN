@@ -1,6 +1,6 @@
 # Manuscript Draft — Traffic-Structure-Aware Grant-Free Scheduling for Uplink 5G-TSN under Mixed Periodic and Event-Driven Traffic
 
-> 状态：v0.1（2026-09-03，D13b 开始）。本文件是**正文工作台**：英文正文可直接读，
+> 状态：v0.2（2026-09-03，D13d：§I-VI/Tab 齐，§VII+Abstract 定稿；待 D13d 数字对表）。本文件是**正文工作台**：英文正文可直接读，
 > 中文注释（`NOTE:` 前缀）留给作者；所有数字标注来源登记号（`{Rxxx}`）或图/表索引，
 > 定稿前必须与 logs JSON 对表（D13d 全稿一致性校对）。
 > 配套：`docs/paper_draft_outline_d13.md`（框架/图表清单）、`docs/paper_innovation_roadmap.md`
@@ -9,30 +9,28 @@
 
 ---
 
-## Abstract（草稿，定稿后压缩）
+## Abstract
 
-Mixed periodic and event-driven traffic is a realistic load for industrial uplink
-5G-TSN, yet the grant-free scheduling literature — including the reproduced baseline —
-assumes (near-)pure event traffic. We show that a periodic/event mix degrades the
-baseline end-to-end successful flows by up to 45–58% at a 75% periodic share, and trace
-the root cause to two mismatches: the observation fed to the reinforcement-learning
-scheduler carries no periodic-structure information, and the MCG/CTU configuration is
-period-blind. We introduce a two-layer, traffic-structure-aware fix: (i) a
-flow-generator-level class-staggering mechanism that separates periodic classes onto
-distinct subframe slots (recovering 80.7%/49.9% of the loss on heavy beta/poisson
-scenarios at fixed budget), and (ii) a periodic-feature-extended CMA-PPO (a per-CG
-expected-periodic-arrival feature appended to the 20-dim state) retrained on the mixed
-distribution. On top of the mechanism, the feature policy recovers 104.7%/62.5% of the
-loss and exceeds the best static mechanism ceiling. A phi-aware selector (mechanism +
-production agent for phi<0.5, feature agent for phi>=0.5) reaches the per-phi oracle at
-every grid point, closing a phi=0 regression of the feature agent. An end-to-end gate
-(5G success -> TSN gateway scheduling) confirms that the mainline gains persist
-through the TSN funnel (+26.9%/+26.0% e2e increment vs the production agent), with an
-increment-retention rate 2x that of the reproduced production GB track. We also report
-two pre-registered negative results (blockage-robust chase combining and GB eligibility
-extension) with structural root causes, as a systematic robustness study.
+Industrial 5G-TSN uplinks carry a mix of periodic process-control and event-driven
+traffic, yet grant-free scheduling research — including the reproduced baseline —
+assumes near-pure event traffic. We show that a 75% periodic share degrades the
+baseline's GB-enhanced MCG by 45–58% on the heavy scenarios, and trace the failure to
+two period-blind layers: the CMA-PPO observation (per-CG count statistics carry no
+periodic-structure information) and the MCG/CTU configuration. We fix both layers
+without touching the physical layer: (i) class-staggered periodic slots plus
+demand-aware per-CG budget reallocation, recovering 80.7%/49.9% of the loss on a
+static track; and (ii) a periodic-feature-extended CMA-PPO retrained on the mixed
+distribution, which on top of the mechanism recovers 104.7%/62.5% and exceeds the best
+static mechanism ceiling. A phi-aware selector (mechanism + production agent for
+phi<0.5, feature agent for phi>=0.5) reaches the per-phi oracle and removes a phi=0
+regression of the feature agent. An end-to-end 5G-to-TSN gate confirms the gains
+persist through the TSN funnel (+26.9%/+26.0% e2e increment vs the production agent,
+increment retention about 2x the reproduced production GB track). Two pre-registered
+blockage-robustness fixes (chase combining, GB eligibility extension) failed under
+their gates; we report the structural root causes as a systematic robustness study.
 
-<!-- NOTE: 负结果在 Abstract 只点一句，正文 §IV 展开。-->
+<!-- NOTE: ~215 words. 数字与 §I-D/§V 一致。-->
+
 
 ---
 
@@ -439,28 +437,65 @@ negative robustness study without ambiguity.
 Tab.III 恢复率定义 = (gb-base)/(phi0-base)，跨 D5/D6/D7 统一。-->
 
 
-## VI. Discussion（骨架）
+## VI. Discussion
 
-- TSN-funnel compression: 5G-side GB gains retain only 16-18% on the reproduced heavy
-  production track vs ~60% implied by the paper; the structure-aware mainline raises
-  retention to 32-39%. We attribute the paper-level gap to gateway AoS/queue modeling
-  ({R142}; gateway AoS distribution is unpublished and constrained only indirectly,
-  R70 note) — a faithful-reproduction caveat, not a claim about the mainline.
-- AoS gate idles in this reproduction (0/31k rejections; naive queue-aware gating
-  +0.02% {R149/R151}): the gate only becomes selective in saturation; joint
-  gateway-aware admission is future work.
-- PoH +7.16 pp over paper: overall-vs-peak caliber and GB capacity configuration
-  ({R108/R111}, Tab.I).
-- Negative robustness results (C4) as methodologically positive: pre-registered gates
-  prevent overfitting the fix to the failure mode.
+### VI-A. TSN-funnel compression: how much of a 5G gain is real
 
----
+The reproduced production GB track retains only 16-18% of its 5G-side increment
+through the TSN funnel on the heavy scenarios, far below the ~60% implied by the
+paper's poisson-heavy numbers {R142} — the reproduced gateway admits many marginal
+flows that then miss their deadline. Two points matter for our mainline claim. First,
+the structure-aware scheme's marginal flows survive the funnel *better*: under the
+same gateway model, its e2e increment retention is 38.7%/32.1% (phi=0.75), about 2x
+the production track, because its extra successes are short-latency GF flows with
+deadline margin rather than long-latency GB rescues {R168, Fig.11}. Second, the
+paper-level retention gap is a faithful-reproduction caveat about the unpublished
+gateway AoS distribution (constrained only indirectly, R70 note), not a claim about
+our method; we report e2e numbers side-by-side with 5G numbers throughout so the
+reader can separate the two accounts.
 
-## VII. Conclusion（占位 — D13d 写）
+### VI-B. The AoS gate idles in this reproduction
 
-<!-- NOTE: 3-5 句，从 §I-D 贡献倒推。-->
+Across the production combos the AoS admission gate rejects 0 of ~31k candidates and
+cqf == aos_cqf bit-for-bit; a naive queue-aware gating variant adds only +0.02%
+{R149/R151}. The gate becomes selective only in saturation, which the paper's
+parameters rarely reach. We keep the gate as specified (no re-tuning) and record this
+as an internal tension of the reproduced paper — used as motivation, not as an attack
+point — with gateway-aware admission listed as future work (see VI-A).
 
----
+### VI-C. The single hard verification gap: PoH +7.16 pp
+
+Poisson-heavy reproduces at 47.29% vs the paper's 40.13% (overall caliber): a
+directionally "GB works better" deviation, attributed to the GB capacity
+configuration and the overall-vs-peak metric caliber {R108/R111, Tab.I}. Beta-light
+(-0.62 pp), beta-heavy (110.56 vs ~100% qualitative) and poisson-light (-1.49 pp)
+match within their calibers {R163, Fig.8}.
+
+### VI-D. Regime honesty and negative results as methodology
+
+The mainline advantage is a collapse-regime effect: D7-B >= SRp only for phi>=0.25
+(beta) / phi>=0.5 (poisson), and the feature agent regresses at phi=0 — which is why
+the deployable scheme is the phi-aware selector, not a single agent {R162/R167}. At
+the phi=0.5 working point the fair-retrained mainline keeps a positive e2e edge, but
+its poisson-side retention is only 11.2% {R168} — we report it as such rather than
+selecting the favourable point. Finally, the two failed blockage fixes (IV-B/IV-C)
+are methodologically positive: pre-registered gates prevent overfitting the repair to
+the observed failure mode, and the structural root cause (eligibility gate +
+weak-flow capacity dilution) is a concrete pointer for future LLR-domain or
+conditional-eligibility designs.
+
+## VII. Conclusion
+
+We showed that mixed periodic and event-driven traffic breaks the event-trained,
+structure-blind grant-free scheduling baseline on heavy industrial uplinks, quantified
+the loss (45-58%) and its two root causes, and closed the gap with a deployable
+two-layer scheme — a class-staggering mechanism plus a periodic-feature CMA-PPO —
+selected by a phi-aware rule that reaches the per-phi oracle with zero residual.
+An end-to-end 5G-to-TSN gate confirmed that the gains survive the TSN funnel about 2x
+better than the reproduced production GB track, and two pre-registered robustness
+fixes were closed as negative results with structural root causes. The result is a
+traffic-structure-aware scheduling framework for 5G-TSN under realistic mixed load,
+backed by a fully reproducible, pre-registered evaluation protocol.
 
 ## 附录 A：本稿引用登记号速查（写作/校对用，勿删）
 

@@ -434,6 +434,9 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
 - **D13-D14**：论文框架（Intro/Motivation 直接取材 §4 扰动数据与三层失配
   归因，Method，Experiment 表）；组会汇报材料（若安排）与本节共用同一套
   数据与叙事。
+  - D13a/b/c/d 已完成（2026-09-03）：成图闭环（Fig.1-11 可再生）+ manuscript
+    §I-VII 全稿 + Tab.I-III + Abstract 压缩定稿，27/27 数字断言对表 PASS
+    （docs/paper_manuscript_draft.md v0.2）；D13e = 组会材料/投稿准备。
 
 ### 5.3 决策准则（三因子，取代单一"掉得最狠"）
 

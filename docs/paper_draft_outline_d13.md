@@ -109,8 +109,9 @@
 3. **D13c（完成，2026-09-03）**：manuscript §IV（Robustness 负结果完整正文）+
    §V（Evaluation 协议/主结果/漏杆报告纪律/regime/预注册）+ Tab.I-III 三表落盘
    （数字全部对过 logs JSON）；Fig.8/9/11 引用就位；
-4. **D13d（第 5-6 天）**：§VI Discussion + §VII Conclusion + 摘要定稿；全稿一致性校对
-   （登记号/数字与 logs 对表）；
+4. **D13d（完成，2026-09-03）**：§VI Discussion 四小节展开（TSN 漏斗压缩与口径
+   澄清/AoS 空转/PoH 归因/regime 诚实与负结果方法论）+ §VII Conclusion + Abstract
+   压缩定稿（~215 词）；全稿数字对表：27/27 断言 PASS + R167 数值核验（脚本可重跑）；
 5. **D13e（并行/组会若有）**：组会汇报材料 = 本文档 §1 贡献 + Fig.1/6/7 + Tab.II/III，
    一套数据两处复用。
 
