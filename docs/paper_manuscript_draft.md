@@ -367,7 +367,7 @@ rather than re-thresholding the gate.
 
 The phi matrix (phi in {0,0.25,0.5,0.75,1.0} x 6 columns x 3 runs, Table III)
 shows the mainline advantage over SRp concentrates in the collapse region
-(beta phi>=0.25, poisson phi>=0.5); at phi=1.0 the agent still tracks above the
+[Fig.7] (beta phi>=0.25, poisson phi>=0.5); at phi=1.0 the agent still tracks above the
 SRp configuration (4483/4374 vs 3299/3413). Verify anchors against the paper
 (Fig.8): beta-light 13.09 vs 13.71 (PASS), beta-heavy 110.56 vs ~100%
 qualitative (PASS), poisson-light 7.19 vs 8.68 (PASS), poisson-heavy 47.29 vs
