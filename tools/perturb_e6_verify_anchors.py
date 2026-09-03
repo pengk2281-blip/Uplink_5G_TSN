@@ -14,9 +14,12 @@ overall), then compares each anchor against:
 TRACK: static, matching the registered production caliber (R68e adopted
 fig6/7 track=static; R102 section-level RNG isolation re-anchored fig7;
 R116/R117 fix production protocol check to fig67_track=static).  Seeding
-choreography mirrors generate_paper_figures_v2.build_result_package:
-seed_all(seed) once per Fig.6/7 section (beta block: light then heavy
-sharing the stream; poisson block reseeded: light then heavy).
+choreography mirrors generate_paper_figures_v2.build_result_package
+EXACTLY: seed_all(seed) once per Fig.6/7 section, then light -> heavy
+inside the section sharing the stream (beta section, then reseeded
+poisson section).  Cell order inside the section MATTERS (the second
+cell consumes the continuing RNG stream) and is fixed here by
+ANCHOR_ORDER — do not sort by dict/PAPER_TARGETS insertion order.
 The agent track is NOT used for anchors (R68d: true-learning agent
 overshoots BeL 22.95 / PoL 14.97 vs static 13.09 / 7.19); it is exposed
 via --track agent for diagnostics only.
@@ -56,6 +59,15 @@ REGISTERED = {
     ("poisson", "light"): 7.19,
     ("poisson", "heavy"): 47.29,
 }
+
+# Fixed package order: beta section (light -> heavy), poisson section
+# (light -> heavy); seed_all(42) at each section entry.
+ANCHOR_ORDER = [
+    ("beta", "light"),
+    ("beta", "heavy"),
+    ("poisson", "light"),
+    ("poisson", "heavy"),
+]
 
 TOL_PASS = 5.0
 TOL_WARN = 15.0
@@ -135,8 +147,9 @@ def main() -> int:
         "seed": SEED,
         "track": track,
         "config_track": "calibration",
-        "seeding": ("seed_all(42) per Fig.6/7 section; light then heavy "
-                    "share the section stream (mirrors build_result_package)"),
+        "seeding": ("seed_all(42) per Fig.6/7 section; light -> heavy share "
+                    "the section stream (mirrors build_result_package)"),
+        "anchor_order": [f"{d}_{s}" for d, s in ANCHOR_ORDER],
         "peak_caliber": "beta_theory_peak for beta / default for poisson "
                         "(R108 registered)",
         "paper_targets": {f"{d}_{s}": dict(v) for (d, s), v
@@ -146,27 +159,24 @@ def main() -> int:
         "package_pkl": str(PKL) if PKL.exists() else None,
     }, "anchors": {}}
 
-    cases = (["beta_light"] if args.smoke
-             else [f"{d}_{s}" for d, s in PAPER_TARGETS])
-    # mirror package section seeding: beta block then poisson block
+    cases = [("beta", "light")] if args.smoke else list(ANCHOR_ORDER)
     for distribution in ("beta", "poisson"):
-        block = [c for c in cases if c.startswith(distribution + "_")]
+        block = [c for c in cases if c[0] == distribution]
         if not block:
             continue
         gp.seed_all(SEED)
-        for case in block:
-            _, scenario = case.split("_")
-            spec = PAPER_TARGETS[(distribution, scenario)]
+        for distribution_c, scenario in block:
+            spec = PAPER_TARGETS[(distribution_c, scenario)]
             metric_type = str(spec["metric"])
             target = (float(spec["target"])
                       if not spec.get("qualitative") else 100.0)
             qualitative = bool(spec.get("qualitative"))
             t0 = time.time()
-            res = run_cell(distribution, scenario, track, num_runs)
-            row = derive(res["raw"], distribution, scenario)
+            res = run_cell(distribution_c, scenario, track, num_runs)
+            row = derive(res["raw"], distribution_c, scenario)
             value = row["value"]
             dev = value - target
-            registered = REGISTERED[(distribution, scenario)]
+            registered = REGISTERED[(distribution_c, scenario)]
             row.update({
                 "target": target,
                 "qualitative": qualitative,
@@ -177,7 +187,7 @@ def main() -> int:
                 "registered": registered,
                 "drift_vs_registered_pp": value - registered,
             })
-            pkey = f"{distribution}_{scenario}"
+            pkey = f"{distribution_c}_{scenario}"
             if pkey in package_metrics:
                 pv = float(package_metrics[pkey]["value"])
                 row["package_value"] = pv
