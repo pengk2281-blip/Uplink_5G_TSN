@@ -1,0 +1,80 @@
+{
+  "protocol": {
+    "phi": 0.5,
+    "seed": 42,
+    "episodes": 300,
+    "train_sf": 1000,
+    "eval_sf": 300,
+    "eval_runs": 3,
+    "recipe": "R161 D7-B stagger feature agent retrain",
+    "recovery_basis": "same-phi static levers-off base (fair) + R155 phi=0.75 base (reference)",
+    "models_dir": "models"
+  },
+  "models": {
+    "heavy_beta": {
+      "tag": "heavy_beta_d6phi50_stg",
+      "model_path": "models\\cmappo_heavy_beta_d6phi50_stg.pt",
+      "static_base_phi": 4368.0,
+      "static_srp_phi": 5381.0,
+      "trained": true,
+      "save_path": "models\\cmappo_heavy_beta_d6phi50_stg.pt",
+      "reward_first10_mean": 14448.4,
+      "reward_last10_mean": 20395.4,
+      "reward_late_vs_early": 5947.000000000002,
+      "d7b_gb_mean": 6236.0,
+      "d7b_gb_runs": [
+        6429.0,
+        6062.0,
+        6217.0
+      ],
+      "rec_vs_same_phi_base": 179.44284341978866,
+      "rec_vs_r155_base075": 133.74133006935944,
+      "ctrl_gb_mean": 5619.0,
+      "ctrl_gb_runs": [
+        5656.0,
+        5557.0,
+        5644.0
+      ],
+      "ctrl_rec_vs_same_phi_base": 120.17291066282421
+    },
+    "heavy_poisson": {
+      "tag": "heavy_poisson_d6phi50_stg",
+      "model_path": "models\\cmappo_heavy_poisson_d6phi50_stg.pt",
+      "static_base_phi": 4897.0,
+      "static_srp_phi": 5803.0,
+      "trained": true,
+      "save_path": "models\\cmappo_heavy_poisson_d6phi50_stg.pt",
+      "reward_first10_mean": 16247.6,
+      "reward_last10_mean": 21510.4,
+      "reward_late_vs_early": 5262.800000000001,
+      "d7b_gb_mean": 6448.333333333333,
+      "d7b_gb_runs": [
+        6596.0,
+        6153.0,
+        6596.0
+      ],
+      "rec_vs_same_phi_base": 66.46672379320194,
+      "rec_vs_r155_base075": 81.26695388543162,
+      "ctrl_gb_mean": 5905.666666666667,
+      "ctrl_gb_runs": [
+        6090.0,
+        5928.0,
+        5699.0
+      ],
+      "ctrl_rec_vs_same_phi_base": 43.216223936018295
+    }
+  },
+  "verdicts": {
+    "heavy_beta": {
+      "transfer_d7b_gb": 5857.333333333333,
+      "fair_ge_srp_phi": true,
+      "fair_vs_transfer_gb_delta": 378.66666666666697
+    },
+    "heavy_poisson": {
+      "transfer_d7b_gb": 6100.0,
+      "fair_ge_srp_phi": true,
+      "fair_vs_transfer_gb_delta": 348.33333333333303
+    }
+  },
+  "wall_s": 8764.3
+}
