@@ -76,6 +76,9 @@
 | Tab.III | 恢复与消融汇总（D5/D6/D7/E4/φ50/e2e 门） | R157-R163/R168 JSON | 素材齐 |
 
 > φ50 公平重训（R161 完成）用于评审抗性：证明同 φ 公平下 D7-B 结论成立（logs/perturb_E4_fair_retrain_phi50.json）。
+>
+> 成图状态更新（D13b/c）：Fig.1-9/11 全部由 tools/paper_d13_figures.py 一键生成
+> （PNG 不入库，可再生）；Fig.10 = fig_adaptive_gate.png（tools/d13_adaptive_oracle.py）。
 
 ## 5. 负结果处理（写作口径，防审稿硬伤）
 
@@ -103,7 +106,9 @@
    e2e 门（R168，logs/d13_e2e_agent_gate.json）；Fig.1 与正文 §I/§II 初稿待补；
 2. **D13b（明日下午-后天）**：Fig.4-7 + Fig.11（e2e 双口径）成图 + §III/§IV 初稿
    （Method + 主线 Evaluation）；
-3. **D13c（第 3-4 天）**：§V 完整 Evaluation 表 + Fig.8/9 + Tab.I-III；
+3. **D13c（完成，2026-09-03）**：manuscript §IV（Robustness 负结果完整正文）+
+   §V（Evaluation 协议/主结果/漏杆报告纪律/regime/预注册）+ Tab.I-III 三表落盘
+   （数字全部对过 logs JSON）；Fig.8/9/11 引用就位；
 4. **D13d（第 5-6 天）**：§VI Discussion + §VII Conclusion + 摘要定稿；全稿一致性校对
    （登记号/数字与 logs 对表）；
 5. **D13e（并行/组会若有）**：组会汇报材料 = 本文档 §1 贡献 + Fig.1/6/7 + Tab.II/III，

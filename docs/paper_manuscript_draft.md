@@ -245,33 +245,199 @@ gateway-aware joint scheduling (Discussion).
 
 ---
 
-## IV. Robustness Study（负结果，骨架先行 — 详细数据待 D13c 填）
-
-- Blockage cliff {R154}: 12 dB extra path loss collapses GB-over-MCG e2e gain
-  ~71-72% across scenarios; GB per-copy success drops 40%->11% on heavy beta while the
-  bulk of failures are GF SINR failures without GB eligibility {Fig.2}.
-- Fix A (chase combining, E5): pre-registered H1 (12 dB recovery ratio >= 2x) and H2
-  (0 dB overreach <= 1 pp) both FAIL for every alpha in [0.25, 1.0]; root cause:
-  collision-only eligibility leaves no clean entry for cross-copy combining {R165,
-  Fig.9a}.
-- Fix B (GB eligibility extension, E6/R166): filter=all overreach 2.3-6.9% at 0 dB and
-  ~0 recovery at 12 dB; SINR-failed weak flows consume capacity without net gains
-  {R166, Fig.9b}.
-- Verdict: both directions closed as negative results with structural root cause;
-  future work: conditional eligibility, LLR-domain soft combining, 3GPP TR 38.901 O2I
-  blockage modeling.
 
 ---
 
-## V. Evaluation（骨架 — D13c 填表）
+## IV. Robustness Study: Blockage and Two Pre-registered Fix Attempts
 
-Planned figures/tables and their data sources are indexed in
-`docs/paper_draft_outline_d13.md` §4 (Fig.1-11, Tab.I-III). Verify anchors:
-beta-light 13.09 (paper 13.71), beta-heavy 110.56 (>100 qualitative), poisson-light
-7.19 (8.68), poisson-heavy 47.29 vs 40.13 — the single hard WARN (+7.16 pp) is
-attributed in Discussion {R163}.
+### IV-A. Blockage cliff (perturbation B, R154)
+
+We inject an extra 0-12 dB path-loss penalty on a subset of devices to emulate
+industrial blockage (O2I-like shadowing). The end-to-end success ratio collapses
+monotonically on every scenario: a 3 dB penalty costs 21-23% of the GB-over-MCG
+success ratio and 12 dB costs 71-72% (Table II, Fig.2a). The failure composition
+is a decode-level cliff, not a scheduling-level one: on heavy beta the GB per-copy
+success rate falls from ~40% to ~11% (Fig.2b), and the dominant failure class is
+GF SINR failures that *have no GB eligibility* under the collision-only gate
+(R68e). In other words the GB retransmission channel can no longer rescue the
+marginal flows it was designed for once the pre-decode SINR itself collapses.
+
+### IV-B. Fix attempt A: cross-stage chase combining (E5, R164-R165)
+
+Hypothesis: if the failure is a per-copy SINR collapse, coherent combining of the
+GF first transmission and the GB retransmission (across the two stages) should
+recover the SNR margin. We pre-registered two gates (design doc
+`docs/d12_merge_diversity_design.md`): H1 - at 12 dB extra blockage the recovery
+ratio (with/without chase) >= 2x; H2 - at 0 dB (no blockage) the overreach is
+<= 1 pp over the production baseline.
+
+Result (alpha in {0.25, 0.5, 0.75, 1.0}; model A coherent power-sum weighting):
+identity checks bitwise PASS (4/4), but **H1 and H2 FAIL at every alpha** — the
+12 dB ratio stays 1.17-1.51x (< 2x) while the 0 dB overreach grows 6.5-15.2 pp
+(>> 1 pp) (Fig.9a, R165). Root cause: under the collision-only GB eligibility
+gate, retransmissions only carry collision flows, whose per-copy SINR
+distribution is already healthy; the genuinely SNR-starved SINR-failed flows are
+never eligible, so there is no clean entry for chase combining — the mechanism
+does not fail because combining is weak but because the eligibility gate filters
+out exactly the flows that need it.
+
+### IV-C. Fix attempt B: GB eligibility extension (E6, R166)
+
+Alternative reading of Algorithm 1: "failed flows" literally = *all* failed
+flows (gf failure filter = all, not collision_only). We A/B tested the gate on
+the 4 scenarios x {0, 12} dB (identity 4/4 bitwise PASS). Result:
+filter=all gives ~0 recovery at 12 dB (rel. gain +4.7%/-0.8% etc., 0/4
+scenarios above the 30% bar) and 2.3-6.9% overreach at 0 dB (4/4 exceed the 1%
+budget) (Fig.9b, R166). Root cause: the SINR-failed weak flows that filter=all
+admits have 6-8% GB per-copy success, i.e. they occupy polling capacity and add
+interference without a net gain (light_poisson: +1298 attempts -> net +43
+flows).
+
+### IV-D. Verdict and narrative role (C4)
+
+Both directions close as **negative results under pre-registered gates**, with a
+structural root cause (eligibility gate + weak-flow capacity dilution) — exactly
+the outcome a reviewer can trust. We keep this as a robustness contribution
+rather than padding the mainline: it shows (i) where the reproduced scheme's
+reliability boundary is, and (ii) that fixing it requires changing the
+eligibility/combining scope (conditional eligibility for near-threshold GF
+single copies, LLR-domain soft combining, or 3GPP TR 38.901 O2I blockage
+modeling) — stated as future work, not claimed.
+
+<!-- NOTE: 遮挡注入协议与网格见 perturb_B_blockage.json protocol；E5 判词阈值
+来自 docs/d12_merge_diversity_design.md（预注册）；正文 §IV 目标 <= 1.5 页，
+完整数据移附录。-->
 
 ---
+
+## V. Evaluation
+
+### V-A. Protocol and reporting
+
+All mainline numbers follow the same deterministic protocol: seed 42 per run,
+run r uses seed 42+r, every cell rebuilds the sim/env (R105d/R136 discipline);
+agent-track cells report 300 sf x 3 runs of bs_decoded (5G) or the R168
+end-to-end replay (5G success -> instrumented TSN gateway scheduler, aos_cqf,
+bitwise self-checked against the production scheduler). Static cells report the
+same 300 sf with paired framework randomness. Pre-registered verdicts are cited
+by their registration id {R157-R168}; no post-hoc threshold adjustment is made —
+where a strict bar was missed, it is reported with the reference-frame analysis
+(Section V-C).
+
+### V-B. Mainline results (Table III)
+
+- **Static mechanism (R157/D5)**: at phi=0.75, stagger+realloc (SRp) recovers
+  80.7% (beta) / 49.9% (poisson) of the phi=0-level loss (gb 4937/5139 vs
+  levers-off 2958/3053; phi=0 event-only level 5409/7231). Adding a hard
+  per-class partition regresses (SRP 4580/4938) — budget alignment dominates
+  hard pooling (Fig.4).
+- **Feature retraining (R158/D6)**: the 21-dim feature agent (no stagger env,
+  slot-0 worst case) recovers 65.2%/41.7%, both above the pre-registered
+  half-mechanism thresholds 40.4%/25.0%; the production agent control on the
+  same mixed traffic/seed recovers only 12.4%/1.9% (Fig.5).
+- **D7-B mainline (R159)**: staggered env + feature agent recovers
+  104.7%/62.5% (gb 5524/5665) and *exceeds the best static mechanism ceiling*
+  (4937/5139) on both scenarios; beta even exceeds the phi=0 event-only level
+  (5409). Mechanism-alone in the staggered env (ctrl_stg) recovers 62.0%/27.7%,
+  so the policy contributes +42.7pp/+34.8pp beyond the mechanism (Fig.6).
+- **Phi-aware selection (R167)**: the single feature agent regresses at phi=0
+  (-15.8%/-27% vs the production agent); the deployable rule phi<0.5 ->
+  mechanism+production agent, phi>=0.5 -> feature agent reaches the per-phi
+  oracle at every grid point (+5.5%/+12.1% over always-feature, zero residual;
+  phi=0 fallback is regression-free by construction) (Fig.10).
+- **Fair-retrain at phi=0.5 (R161)**: a model trained *and* evaluated at phi=0.5
+  (d7b50) reaches gb 6236/6448 vs the same-phi SRp ceiling 5381/5803,
+  confirming the verdict is not an artifact of training at phi=0.75.
+- **End-to-end gate (R168)**: at phi=0.75 the mainline e2e increment over the
+  production agent is +26.9%/+26.0% (3587/3718 vs 2827/2952); the increment
+  retention through the TSN funnel is 38.7%/32.1% — about 2x the reproduced
+  production GB track at the same load (16-18%, R142) — and the mechanism alone
+  never flips sign in e2e (Fig.11). Funnel losses are dominated by stale
+  deadline drops, not AoS-gate or queue-cap rejections.
+
+### V-C. Where a strict bar was missed (reporting discipline)
+
+The R168 pre-registered retention bar (>= 50%) was missed (38.7%/32.1%). On
+inspection the reference frame itself does not hold in this reproduction: the
+paper's implied ~60% retention is not reproducible on the heavy production
+track, which retains only 16-18% (R142). Against that production baseline the
+mainline retention is ~2x. We therefore report the absolute number, the
+production-track comparison, and leave gateway-aware admission as future work —
+rather than re-thresholding the gate.
+
+### V-D. Regime analysis (E4/R162) and verification
+
+The phi matrix (phi in {0,0.25,0.5,0.75,1.0} x 6 columns x 3 runs, Table III)
+shows the mainline advantage over SRp concentrates in the collapse region
+(beta phi>=0.25, poisson phi>=0.5); at phi=1.0 the agent still tracks above the
+SRp configuration (4483/4374 vs 3299/3413). Verify anchors against the paper
+(Fig.8): beta-light 13.09 vs 13.71 (PASS), beta-heavy 110.56 vs ~100%
+qualitative (PASS), poisson-light 7.19 vs 8.68 (PASS), poisson-heavy 47.29 vs
+40.13 (WARN +7.16 pp) — the only hard deviation, attributed in Discussion to
+the GB-capacity configuration (R108/R111 caliber).
+
+<!-- NOTE: φ=0.5 工作点 poisson 侧 e2e 保留率 11.2%（Fig.11 右两点的低值）
+按 §V-C 同款口径呈现：绝对 e2e 增量仍为正（+3.3%），作为 regime 边界复核。-->
+
+### V-E. Pre-registration discipline (methodological note)
+
+Every verdict above (R157-R168) carries a pre-registered threshold and an
+identity check (bitwise reproduction of the cell it extends). This is the
+methodological backbone that lets us report both the positive mainline and the
+negative robustness study without ambiguity.
+
+---
+
+## Tables
+
+### Table I. Reproduction assumptions vs the paper (audit trail)
+
+| Parameter / assumption | Paper source | Adopted value / note | Registration |
+|---|---|---|---|
+| Path-loss exponent | Table III: eta=4 | d^-4 direct | R71 |
+| Noise power (per-RB total) | Fig.8-calibrated | -132 dBm (per-RB interpretation; matches Fig.8 heavy within ~4 pp) | R53 / Round 53 |
+| GB failure eligibility | Alg.1 "failed flows" (literal: all) | collision_only (A/B adopted) | R68e / R68d |
+| Fig.8 gateway capacity | L1959-1961 Q_size=3 per link per slot | multiplier = 1 | R67 |
+| State order s_tau | paper p.9: (N_cc, N_sc, N_ic, N_suc, N_fail) | adopted verbatim | R110 |
+| State history O^old | paper: full history | 4-step window (tractability; registered deviation) | D3 audit |
+| E2E observation semantics | Eq.(17) theoretical feasibility | aligned across train/eval/Fig.8 | R114 |
+| AoS definition | Eq.(2) g_m(t) = 5G-side latency | adopted (best per-flow latency_slots) | M8 fix |
+| GB retransmission | Alg.1 single polling, deadline-bound | adopted | Alg.1 |
+| SIC success threshold | Alg.2 SINR >= -3 dB | adopted | Alg.2 |
+| Traffic law (events) | Eq.28-29 Beta peak / Poisson | paper_public profile | fig67 |
+| Determinism / RNG | not published | seed_all(42); torch-seed; per-scheme RNG restore | R136 / R105d |
+| Periodic-device extension (ours) | absent in paper | phi fraction of devices, budget-conserving construction | R155 |
+
+### Table II. Three perturbations quantified (motivation data)
+
+| Perturbation | Regime | Main result | Verdict / registration |
+|---|---|---|---|
+| D: cross-scale (light <-> heavy) | both | light<->heavy cross error |delta|<=3.29% | no signal; direction closed | R153 |
+| B: occlusion 3 dB | both | e2e success ratio -21.2 to -23.0% | cliff starts at the link layer | R154 |
+| B: occlusion 12 dB | both | -70.7 to -72.4%; GB per-copy success 40%->11% (heavy beta) | SINR-failure dominated, no GB eligibility | R154 |
+| C: mixed traffic phi=0.75 | heavy | gb 5409->2958 (-45.3%), 7231->3053 (-57.8%) | mechanism/observation mismatch | R155 |
+| C: production agent on mixed | heavy | agent drops together with static track | observation lacks periodic structure (policy layer) | R156 |
+| C: same mix | light | no drop (1972->2093 / 2197->2106) | mismatch is a collision-limited-regime effect | R155 |
+
+### Table III. Recovery and ablation summary (mainline chain)
+
+| Cell | heavy_beta gb (recovery) | heavy_poisson gb (recovery) | Registration |
+|---|---|---|---|
+| phi=0 event-only level | 5409 (-) | 7231 (-) | R155 |
+| phi=0.75 levers off (base) | 2958 (0%) | 3053 (0%) | R155 |
+| Static SRp ceiling | 4937 (+80.7%) | 5139 (+49.9%) | R157/D5 |
+| Production agent (ctrl) | 3262 (+12.4%) | 3133 (+1.9%) | R158 |
+| D6 feature agent (no stagger) | 4557 (+65.2%) | 4796 (+41.7%) | R158 |
+| Mechanism alone (ctrl_stg) | 4478 (+62.0%) | 4210 (+27.7%) | R159 |
+| **D7-B mainline (phi=0.75)** | **5524 (+104.7%)** | **5665 (+62.5%)** | R159/E4 |
+| d7b50 fair retrain (phi=0.5) | 6236 (>= SRp 5381) | 6448 (>= SRp 5803) | R161 |
+| Regime: D7-B >= SRp | phi >= 0.25 | phi >= 0.5 | R162/E4 |
+| E2E increment vs ctrl (phi=0.75) | +26.9% | +26.0% | R168 |
+| E2E increment retention | 38.7% | 32.1% | R168 |
+
+<!-- NOTE: Tab.II/III 数字全部对过 logs JSON（R155/R157/R158/R159/R161/R168）。
+Tab.III 恢复率定义 = (gb-base)/(phi0-base)，跨 D5/D6/D7 统一。-->
+
 
 ## VI. Discussion（骨架）
 
