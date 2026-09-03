@@ -215,10 +215,27 @@ def expected_periodic_on_cg(env, sf: int, cg_id: int) -> float:
     return env.expected_periodic_on_cg(sf, cg_id)
 
 
+def load_agent(path: str, state_dim: int):
+    """Load a CMA-PPO checkpoint (agent-track E4/D9 reuse, R158 loader)."""
+    return _d6.load_agent(str(path), int(state_dim))
+
+
+def eval_agent(agent, scenario: str, distribution: str, phi: float,
+               stagger: bool, use_features: bool, seed: int = 42,
+               num_runs: int = 3, eval_sf: int = 300):
+    """Deterministic bs_decoded agent-track eval (R158/D6 eval_agent).
+
+    seed is the first-run seed; run r uses seed + r (matches D6/D7-B
+    eval protocol).  eval-only; env rebuilt per run inside the probe."""
+    return _d6.eval_agent(agent, scenario, distribution, phi, stagger,
+                          use_features, seed, num_runs, eval_sf)
+
+
 __all__ = [
     "MixedFlowGenerator", "PeriodicMixedFlowGenerator", "PERIOD_TO_TYPE",
     "SLOT_BY_PERIOD", "R157_GB", "R157_GB_PHI0", "R157_SRP_GB",
     "R157_SRP_RECOVERY", "periodic_schedule_config", "reserved_gb_factory",
     "run_static_cell", "recovery_pct", "identity_check",
     "build_mixed_sim", "build_agent_env", "expected_periodic_on_cg",
+    "load_agent", "eval_agent",
 ]
