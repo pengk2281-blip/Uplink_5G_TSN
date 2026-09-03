@@ -240,7 +240,7 @@ flowchart LR
 | E2 | 机制上界（D5 SRp 组合扫描） | stagger×realloc×partition 恢复率矩阵 | 已完成 |
 | E3 | 策略增强（D6 重训 + 对照） | D6-agent vs static vs 生产 agent 恢复率 | 已完成（300ep 双场景 story-confirmed） |
 | E4 | 消融：φ 扫描 × 场景矩阵 | 混合比例 → e2e 成功流数 | 已完成（R162，φ∈{0,.25,.5,.75,1}×2 场景×6 列） |
-| E5 | 合并分集原型（遮挡下） | 遮挡 dB → 成功率（带/不带分集） | 计划 |
+| E5 | 合并分集原型（遮挡下） | 遮挡 dB → 成功率（带/不带分集） | Smoke/α 已跑：identity PASS，H1/H2 FAIL（R164/R165） |
 | E6 | verify 锚点复核 | 与原论文 4 锚点对比 | 已完成（R163，pkl 逐位 0.00pp） |
 
 ---

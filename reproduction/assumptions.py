@@ -5363,3 +5363,56 @@ R163_E6_VERIFY_ANCHORS_RECHECK: Dict[str, Any] = {
     "impact": "eval_only_no_production_change (新 tools/perturb_e6_verify_anchors.py + logs/perturb_E6_verify_anchors.json)",
     "resolution": "e6_verify_anchors_static_recheck_bitwise_2026_09_03",
 }
+
+# -- R164 (2026-09-03): E5 chase 合并 smoke 探针 — 实现 + identity 校验（D12 设计 §6） --
+R164_E5_CHASE_SMOKE_PROBE: Dict[str, Any] = {
+    "design": (
+        "docs/d12_merge_diversity_design.md 方案 B 模型 A (相干功率叠加) 评估侧探针; "
+        "工具 tools/perturb_e5_chase_combining.py (--smoke/--full/--alpha-sweep)。"
+    ),
+    "method": (
+        "纯事件 static 轨 (paper_public, bs_decoded, paired=True, 300sf x 1 run, seed_all 42) x "
+        "遮挡 dB in {0,3,6,9,12}; 遮挡 monkeypatch ChannelModel.calculate_path_loss (同 R154); "
+        "chase 注入于 GB full_sic SIC 循环的 SINR 失败点: SINR_chase=(P_gf+P_gb)/(N+I_gb) 重判一次; "
+        "P_gf 由探针侧 wrapper 缓存 GF 阶段最后尝试副本功率 (flow_id 键), 生产代码零改动。"
+    ),
+    "findings": (
+        "identity 4/4 逐位 PASS (0dB + chase off 与 logs/perturb_B_blockage.json 全字段一致; "
+        "hooked 实现 chase off 亦与生产逐位一致 -> 复制实现无漂移)。"
+        "chase on (alpha=1): heavy_beta 0dB GB 成功率 40.14%->55.31% (+15.2pp, rescue 782), "
+        "12dB 10.73%->16.21% (ratio 1.51x, rescue 283)。"
+    ),
+    "decision": (
+        "预注册判词: H2 (0dB 变化 <=|1|pp) FAIL (+15.2pp 越界); H1 (12dB >= 2x) FAIL (1.51x)。"
+        "探针基础设施 PASS 但模型 A 无遮挡下增益过冲、深遮挡下不足 -> 转 R165 α 敏感性。"
+    ),
+    "impact": "eval_only_no_production_change (tools/perturb_e5_chase_combining.py + logs/perturb_E5_chase_combining.json)",
+    "resolution": "e5_chase_smoke_probe_identity_pass_h1h2_fail_2026_09_03",
+}
+
+# -- R165 (2026-09-03): E5 α 敏感性 — 加权合并单参数无解 + 结构性限制判定 --
+R165_E5_CHASE_ALPHA_SWEEP: Dict[str, Any] = {
+    "design": (
+        "模型 A 泛化为 SINR=(alpha*P_gf+P_gb)/(N+I_gb), alpha in {0.25, 0.5, 0.75, 1.0} x "
+        "heavy_beta {0, 12}dB (R164 工具 --alpha-sweep), 找同时满足 H2 (0dB <=1pp) 与 "
+        "H1 方向 (12dB ratio 最大) 的工作点。"
+    ),
+    "method": "10 cells (off 0/12dB + on 4 alpha x 2 dB), 300sf x 1 run, seed_all 42; 证据 logs/perturb_E5_chase_alpha_sweep.json。",
+    "findings": (
+        "alpha=0.25/0.5/0.75/1.0: 0dB pp_delta +6.52/+10.65/+13.27/+15.17 (全 > 1pp 限); "
+        "12dB ratio 1.17/1.30/1.41/1.51 (全 < 2x)。identity PASS (off 0dB 与 R154 逐位)。"
+    ),
+    "decision": (
+        "单参数 α 无解: 守 0dB 1pp 限需 alpha<=~0.04 (12dB ratio ~1.0 无增益), 12dB 增益需大 "
+        "alpha (0dB 越界至 +15pp), 两目标冲突。结构性根因: 生产 gb_failure_filter=collision_only "
+        "(R68e) 使全部 GB 候选为碰撞失败 flow, '碰撞副本能量合并' 是功率域模型外推——0dB 干扰受限 "
+        "区产生强伪增益, 12dB 下 P_gf 同受遮挡压缩增益不足; 且 12dB 崩塌主体为 gf_sinr_failed "
+        "(heavy_beta 3829 vs collision 9948 候选外) 无 GB 资格直接掉线, chase 合并不触达。"
+        "E5 判词 FAIL 收口: 合并分集方向需改 GB 资格/合并口径 (触碰调度语义, 超出评估侧边界), "
+        "方向价值降级; 新方向候选 = 负载自适应重传门控 (SINR 失败入 GB 资格 + 动态容量, roadmap "
+        "§6.1 机制层)。主线维持 D7-B 周期感知调度不变 (roadmap §5.2)。"
+    ),
+    "impact": "eval_only_no_production_change (tools/perturb_e5_chase_combining.py --alpha-sweep 扩展 + logs/perturb_E5_chase_alpha_sweep.json)",
+    "resolution": "e5_chase_alpha_single_param_no_solution_scope_gate_2026_09_03",
+}
+
