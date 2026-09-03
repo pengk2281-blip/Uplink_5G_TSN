@@ -1,0 +1,40 @@
+{
+ "protocol": {
+  "phi": 0.75,
+  "stagger": false,
+  "seed": 42,
+  "eval_sf": 300,
+  "eval_runs": 3,
+  "obs_dim": 20,
+  "feature": false,
+  "model_source": "R136 production (calibration)"
+ },
+ "cells": {
+  "heavy_beta": {
+   "ctrl_gb_mean": 3261.6666666666665,
+   "ctrl_gb_runs": [
+    3308.0,
+    3354.0,
+    3123.0
+   ],
+   "ctrl_recovery_pct": 12.389500883992923,
+   "gb_phi0": 5409,
+   "gb_base": 2958
+  },
+  "heavy_poisson": {
+   "ctrl_gb_mean": 3133.3333333333335,
+   "ctrl_gb_runs": [
+    3037.0,
+    3341.0,
+    3022.0
+   ],
+   "ctrl_recovery_pct": 1.9227700654220556,
+   "gb_phi0": 7231,
+   "gb_base": 3053
+  }
+ },
+ "verdicts": {
+  "heavy_beta": "control-contaminated",
+  "heavy_poisson": "control-clean"
+ }
+}

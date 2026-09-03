@@ -1,0 +1,102 @@
+{
+ "protocol": {
+  "phi": 0.75,
+  "stagger": false,
+  "seed": 42,
+  "eval_sf": 300,
+  "eval_runs": 3,
+  "mech": "realloc-only (sRp lever, no partition)",
+  "baselines": {
+   "r155_phi0": {
+    "heavy_beta": 5409,
+    "heavy_poisson": 7231
+   },
+   "r155_base": {
+    "heavy_beta": 2958,
+    "heavy_poisson": 3053
+   }
+  }
+ },
+ "cells": {
+  "heavy_beta": {
+   "nomech_ctrl": {
+    "gb_mean": 3261.6666666666665,
+    "gb_runs": [
+     3308.0,
+     3354.0,
+     3123.0
+    ],
+    "recovery_pct": 12.389500883992923
+   },
+   "nomech_d6": {
+    "gb_mean": 4556.666666666667,
+    "gb_runs": [
+     4683.0,
+     4441.0,
+     4546.0
+    ],
+    "recovery_pct": 65.22507819937442
+   },
+   "realloc_ctrl": {
+    "gb_mean": 3261.6666666666665,
+    "gb_runs": [
+     3308.0,
+     3354.0,
+     3123.0
+    ],
+    "recovery_pct": 12.389500883992923
+   },
+   "realloc_d6": {
+    "gb_mean": 4556.666666666667,
+    "gb_runs": [
+     4683.0,
+     4441.0,
+     4546.0
+    ],
+    "recovery_pct": 65.22507819937442
+   }
+  },
+  "heavy_poisson": {
+   "nomech_ctrl": {
+    "gb_mean": 3133.3333333333335,
+    "gb_runs": [
+     3037.0,
+     3341.0,
+     3022.0
+    ],
+    "recovery_pct": 1.9227700654220556
+   },
+   "nomech_d6": {
+    "gb_mean": 4796.0,
+    "gb_runs": [
+     4964.0,
+     4611.0,
+     4813.0
+    ],
+    "recovery_pct": 41.718525610339874
+   },
+   "realloc_ctrl": {
+    "gb_mean": 3133.3333333333335,
+    "gb_runs": [
+     3037.0,
+     3341.0,
+     3022.0
+    ],
+    "recovery_pct": 1.9227700654220556
+   },
+   "realloc_d6": {
+    "gb_mean": 4796.0,
+    "gb_runs": [
+     4964.0,
+     4611.0,
+     4813.0
+    ],
+    "recovery_pct": 41.718525610339874
+   }
+  }
+ },
+ "verdicts": {
+  "heavy_beta": "combo-viable (mech + policy) (delta d6-over-ctrl=+52.8pp)",
+  "heavy_poisson": "combo-viable (mech + policy) (delta d6-over-ctrl=+39.8pp)"
+ }
+}

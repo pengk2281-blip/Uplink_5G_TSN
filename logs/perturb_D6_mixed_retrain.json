@@ -5,7 +5,7 @@
   "seed": 42,
   "train_sf": 1000,
   "eval_sf": 300,
-  "episodes": 40,
+  "episodes": 300,
   "eval_runs": 3,
   "state_dim": 21,
   "feature_dim": 1,
@@ -26,23 +26,44 @@
   "heavy_beta": {
    "tag": "heavy_beta_d6phi75",
    "model_path": "models\\cmappo_heavy_beta_d6phi75.pt",
-   "trained": true,
-   "save_path": "models\\cmappo_heavy_beta_d6phi75.pt",
-   "reward_first10_mean": 9318.7,
-   "reward_last10_mean": 12732.4,
-   "reward_late_vs_early": 3413.699999999999,
-   "d6_gb_mean": 4221.666666666667,
+   "d6_gb_mean": 4556.666666666667,
    "d6_gb_runs": [
-    4302.0,
-    4243.0,
-    4120.0
+    4683.0,
+    4441.0,
+    4546.0
    ],
-   "d6_recovery_pct": 51.55718754249967,
-   "d6_mech_capture": 0.638537982145865,
-   "ctrl_note": "production model missing: models\\cmappo_heavy_beta.pt (R136 .pt cleaned 2026-09-02; control skipped)"
+   "d6_recovery_pct": 65.22507819937442,
+   "d6_mech_capture": 0.8078153949806302,
+   "ctrl_gb_mean": 3261.6666666666665,
+   "ctrl_gb_runs": [
+    3308.0,
+    3354.0,
+    3123.0
+   ],
+   "ctrl_recovery_pct": 12.389500883992923
+  },
+  "heavy_poisson": {
+   "tag": "heavy_poisson_d6phi75",
+   "model_path": "models\\cmappo_heavy_poisson_d6phi75.pt",
+   "d6_gb_mean": 4796.0,
+   "d6_gb_runs": [
+    4964.0,
+    4611.0,
+    4813.0
+   ],
+   "d6_recovery_pct": 41.718525610339874,
+   "d6_mech_capture": 0.8355704697986577,
+   "ctrl_gb_mean": 3133.3333333333335,
+   "ctrl_gb_runs": [
+    3037.0,
+    3341.0,
+    3022.0
+   ],
+   "ctrl_recovery_pct": 1.9227700654220556
   }
  },
  "verdicts": {
-  "heavy_beta": "story-confirmed"
+  "heavy_beta": "story-confirmed",
+  "heavy_poisson": "story-confirmed"
  }
 }

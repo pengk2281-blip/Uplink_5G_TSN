@@ -5199,3 +5199,113 @@ R157_D5_MECHANISM_CEILING_PROBE: Dict[str, Any] = {
     "impact": "eval_only_no_production_change",
     "resolution": "d5_mechanism_ceiling_stagger_realloc_viable_2026_09_02",
 }
+
+# -- R158 (2026-09-03): D6 全量 300ep 混合流重训 — 正式判词（本机重跑，覆盖远程 40ep 探针 JSON） --
+R158_D6_FULL_RETRAIN_VERDICT: Dict[str, Any] = {
+    "design": (
+        "roadmap §5.2 D5-D8 的 D6 全量执行: 周期特征入观测 (20->21 维) + 混合流重训, "
+        "300ep x 1000sf, seed 42, calibration 配方 (tools/perturb_d6_mixed_retrain.py, "
+        "stagger=False 保持 R155 slot-0 集中最坏情形)。本地 8 核 CPU 实测 ~12-18s/ep, "
+        "双场景总耗时 ~4h (含 import/初始化)。40ep 远程探针 (R158 前身, 2026-09-02) 曾报 "
+        "heavy_beta +51.6% story-confirmed@ep40; 全量 300ep 复评。"
+    ),
+    "method": "训练 2 模型 (heavy_beta/heavy_poisson, phi=0.75) + bs_decoded 300sf x 3 runs eval + control (R136 生产 agent 同环境) eval。",
+    "findings": (
+        "(1) heavy_beta: d6_gb=4557 recovery=+65.2% (runs 4683/4441/4546), 远超阈值 40.4% "
+        "与 40ep 探针 51.6%; control +12.4% (gb 3262)。(2) heavy_poisson: d6_gb=4796 "
+        "recovery=+41.7% (runs 4964/4611/4813), 远超阈值 25.0%; control +1.9% (gb 3133)。"
+        "(3) 双场景 story-confirmed (正式判词)。(4) 机制捕获率 = D6 rec / D5 SRp rec = "
+        "65.2/80.7=80.8% (beta), 41.7/49.9=83.6% (poisson) —— 策略逼近静态机制上界。"
+        "(5) control 恢复率 (12.4%/1.9%) ≈ R156 已知 agent 负载适配优势水平, 非周期结构 "
+        "自适应; D6 相对 control 净增益 +52.8pp/+39.8pp, 归因干净。"
+    ),
+    "decision": (
+        "RC3 训练故事正式确认 (双场景): 周期特征入观测 + 混合流重训可在无任何静态机制下 "
+        "单独恢复 R155 heavy 损失的 65.2%/41.7%, 捕获 D5 机制上界的 ~81-84%。论文主方案 "
+        "= D6 特征 agent; D5 SRp 静态配置作可解释机制对照/上界。"
+    ),
+    "impact": "eval_only_no_production_change (models/cmappo_*_d6phi75.pt 为 gitignore 新产物; 生产 pkl/models 未动)",
+    "resolution": "d6_full_300ep_story_confirmed_both_scenarios_2026_09_03",
+}
+# -- R159 (2026-09-03): D7-A 机制 x 策略叠加探针 — realloc 静态机制在 agent 轨不生效（负向/澄清结论） --
+R159_D7_MECH_POLICY_COMBO: Dict[str, Any] = {
+    "design": (
+        "roadmap §5.2 '机制+策略叠加验证': 在 agent 轨把 D5 机制 (realloc-only, sRp lever; "
+        "不加 partition——D5 负向约束) 与策略 (control / D6 300ep 特征 agent) 做 2x2 组合, "
+        "φ=0.75, stagger=False (D6 feature 语义要求), bs_decoded 300sf x 3 runs。"
+    ),
+    "method": "ReallocPeriodEnv: CMAEnvironment 子类, reset 后把 D5 _mechanism_config(realloc=True) 的 ctu_counts 写回 cg_configs (BUG#7 fix 使 reset 恢复默认配置, 故须 reset 后应用)。",
+    "findings": (
+        "(1) 机制通道不生效: realloc x ctrl ≡ nomech x ctrl 逐位一致 (3262/3133), "
+        "realloc x d6 ≡ nomech x d6 (4557/4796) —— 静态 ctu_count 从未被读取。"
+        "(2) 根因 (代码确认): GBEnhancedMCGGFNOMA.process_subframe 每子帧调用 "
+        "_update_cg_configs(action_dicts), agent 的 N_CTU 动作 (Eq.16a 投影 Σ=64) 逐子帧 "
+        "覆盖 cg_configs; 静态 realloc 与 N_CTU 动作空间本质冲突。(3) D6/control 自检与 "
+        "D6 JSON 逐位一致 (65.2%/12.4% 与 41.7%/1.9%), 探针机器零扰动。"
+    ),
+    "decision": (
+        "叠加叙事重构: (a) D5 realloc 上界 (64.0%/46.8%) 的价值 = static 轨可解释对照与 "
+        "机制层贡献; agent 轨的 N_CTU 动作空间天然实现逐子帧 realloc, D6 65.2%/41.7% 即 "
+        "策略自足的动态 realloc (无需叠加静态 realloc)。(b) '机制+策略'在 agent 轨的正确 "
+        "组合 = D5 SRp 的 stagger 通道 (flow generator 层, 不冲突) + 特征 agent, 但需 "
+        "stagger-aware 重训 (D7-B, 可选, ~2.5h/2 模型) 且 stagger 是场景属性而非 agent "
+        "决策——对论文主线增量有限, 列为可选后续。(c) 预注册 verdict 标签 'combo-viable' "
+        "在机制未生效下实为纯策略增益 (delta 52.8/39.8pp), 解读以此为准。"
+    ),
+    "impact": "eval_only_no_production_change",
+    "resolution": "d7a_realloc_channel_inactive_on_agent_track_policy_self_contained_2026_09_03",
+}
+
+# -- R160 (2026-09-03): D8 机制生产化 — reproduction/periodic_mechanism.py 正式模块落地 --
+R160_D8_MECHANISM_LANDING: Dict[str, Any] = {
+    "design": (
+        "roadmap §5.2 D5-D8 的 D8: 把周期感知 MCG 机制 (stagger+realloc) 从 tools/ 探针 "
+        "提升为正式可复现入口。新模块 reproduction/periodic_mechanism.py 是薄 API, 以 "
+        "R155/R157/R158/R159 探针实现为单一事实来源 (importlib 复用, 不复制逻辑), 供 "
+        "E4 phi 扫描与 D9-D12 全场景对比矩阵调用。"
+    ),
+    "method": "正式模块 API: PeriodicMixedFlowGenerator (stagger 能力) / periodic_schedule_config / reserved_gb_factory / run_static_cell / recovery_pct / identity_check / build_mixed_sim / build_agent_env / expected_periodic_on_cg。identity 验证: static 轨 heavy_beta+heavy_poisson @ phi=0.75 300sf, levers-off 必须复现 R155 基线 (2958/3053), SRp 必须复现 R157 上界 (4937/5139)。",
+    "findings": "双场景 identity 逐位 PASS (2958.0/3053.0 与 4937.0/5139.0) —— 正式模块与证据探针完全等价, 封装零逻辑改动。",
+    "decision": (
+        "机制使用约束 (固化, 供 E4/D9 脚本引用): (1) stagger = flow-generator 层杠杆, "
+        "static/agent 双轨可用, 不与 N_CTU 动作冲突 (R159); (2) realloc = static 轨杠杆, "
+        "agent 轨禁止静态 realloc (N_CTU 逐子帧覆盖, R159, 策略天然实现动态 realloc); "
+        "(3) partition = 预算对齐后负向 (R157 SRP 66.2%/45.1% < SRp 80.7%/49.9%), 不做。"
+        "E4/D9 矩阵默认列: 生产基线 (无机制) / D5 静态 SRp (机制上界) / D6 特征 agent "
+        "(无 stagger) / D7-B 特征 agent (stagger 训练, 待判词)。"
+    ),
+    "impact": "new_module_only_no_production_change (新增 reproduction/periodic_mechanism.py; 生产管线与探针未动)",
+    "resolution": "d8_mechanism_landing_identity_pass_2026_09_03",
+}
+
+# -- R161 (2026-09-03): D7-B stagger 机制 x 特征 agent 叠加 — 正式判词（双场景 story-confirmed） --
+R161_D7B_STAGGER_POLICY_COMBO: Dict[str, Any] = {
+    "design": (
+        "roadmap §5.2 D7 收口: D7-A (R159) 证明 realloc 静态机制在 agent 轨不生效; "
+        "唯一不冲突的机制通道是 stagger (flow-generator 层, 周期流按类错峰 ES/CL/LA -> "
+        "slot 0/1/2)。D7-B = stagger-aware 特征 agent 300ep x 2 重训 (tools/"
+        "perturb_d6_mixed_retrain.py --stagger), 评估同环境 stagger=True, 与 D6 无 "
+        "stagger (slot-0 集中最坏情形) 对比。统一标尺: recovery 相对 R155 损失 (beta "
+        "base 2958/phi0 5409; poisson 3053/7231)。"
+    ),
+    "method": "stagger=True 训练 + bs_decoded 300sf x 3 runs eval + control (R136 生产 agent 同 stagger 环境)。模型 cmappo_*_d6phi75_stg.pt; 证据 logs/perturb_D6_mixed_retrain_stg.json。",
+    "findings": (
+        "(1) heavy_beta (stagger): d6_gb=5524 recovery=+104.7% (runs 5782/5234/5555) "
+        "-- 绝对 gb 超过 R155 事件流基线 5409, 即机制+策略完整修复混合流损失且反超 "
+        "+2.1%; control (stagger 环境) gb=4478 recovery=+62.0%。(2) heavy_poisson "
+        "(stagger): d6_gb=5665 recovery=+62.5% (runs 5852/5308/5836); control gb=4210 "
+        "recovery=+27.7%。(3) 叠加分解: stagger 机制单独 (control 维度) 把 recovery 从 "
+        "无 stagger 的 12.4%/1.9% 抬到 62.0%/27.7% (机制主导修复); 特征 agent 在机制 "
+        "之上再增 +42.7pp/+34.8pp (策略显著增量)。(4) D7-B agent (5524/5665) 均超过 "
+        "D5 静态 SRp 上界 (4937/5139, +11.9%/+10.2%) -- 动态策略超越静态上界。"
+    ),
+    "decision": (
+        "D7 正式收口: 机制(stagger) x 策略(特征 agent) 叠加 combo-viable (对照 D7-A "
+        "realloc 通道负向)。最终主方案定型 = 周期错峰 (stagger) 场景前提 + 周期特征 "
+        "CMA-PPO; D6 无 stagger 的 65.2%/41.7% 保留为 'slot-0 最坏情形无机制鲁棒性' "
+        "证据 (论文 robustness 点)。论文三列对比: 生产基线 / D5 静态 SRp 上界 / D7-B "
+        "主方案 (agent), 加 control 对照。"
+    ),
+    "impact": "eval_only_no_production_change (新增 models/cmappo_*_d6phi75_stg.pt, gitignore; JSON 双版本留档: perturb_D6_mixed_retrain.json=无 stagger, perturb_D6_mixed_retrain_stg.json=stagger)",
+    "resolution": "d7b_stagger_policy_combo_story_confirmed_2026_09_03",
+}
