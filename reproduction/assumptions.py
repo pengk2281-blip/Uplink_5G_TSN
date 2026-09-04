@@ -6874,3 +6874,59 @@ R188_GB_RESCUE_AND_GATEWAY_EDF_ADJUDICATION: Dict[str, Any] = {
     ),
     "resolution": "r188_5g_selection_null_gateway_fedf_strong_2026_09_04",
 }
+
+# -- R189 (2026-09-04): f-EDF 采纳路径扩展门 — light 无害 + 1000sf 稳定 +
+#    ABP 叠加 composes (创新轨第二 bridge 机制采纳, 只读预注册探针) --
+R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
+    "design": (
+        "用户批准 R188 采纳路径后执行。架构决策: f-EDF 按 ABP 同款架构进入创新"
+        "轨 (eval 门+登记+正文 claim), 复现轨 _select_batch_unbiased 保持论文忠实"
+        "不动 (硬约束: 复现只用论文公开方法)。预注册探针 tools/perturb_fedf_"
+        "extension_gate.py (判据 S1-V1/S2-V1..V3/S3-V1..V4 全文在 docstring, 全量"
+        "运行前落盘), 三阶段: S1 light 无害性 (agent 轨 {PoL,BeL} x 300sf x seeds"
+        " 42..46); S3 ABP x f-EDF 叠加 (static 守恒轨 phi=0.75 x phase{slot0,"
+        "random,balance4} x gw{G0,G1} x 300sf — G1 经包裹 r142.e2e_replay 注入"
+        "run_static_e2e_cell, G0 与 R173/R182 已登记行逐位可比); S2 heavy 1000sf"
+        "稳定性 (agent 轨 seeds 42..46)。R188 探针 run_5g_stage 增加默认不变的"
+        "arms 子集参数 (R180/R181 对 run_static_e2e_cell 的同款扩展先例, A0-only"
+        " arrivals 与全臂调用逐位一致)。结果: docs/gb_edf_scheduling_R188.md §5。"
+    ),
+    "s1_light": (
+        "S1-V1 PASS 且超出无害预期: PoL +11.0 [8.4,13.6] retention 0.951->1.000;"
+        " BeL +64.4 [48.1,80.7] retention 0.797->0.983; 两场景 gb-stale 清零 —"
+        " R142 的 light 保留率压缩 (93.6%/81.2%) 被 f-EDF 完全关闭, imp_e2e"
+        " BeL 11.19->13.82% (论文 10.33) 反超。"
+    ),
+    "s2_stability": (
+        "S2-V1/V2/V3 全 PASS: PoH +2527.8 [2518,2538] (2.528/sf, vs R188 参考"
+        " 2.509 = 1.007x), BeH +1495.6 [1462,1529] (1.496/sf, 0.994x) — 1000sf"
+        " 每子帧增益与 300sf 偏差 <=0.7%; retention 0.182->0.334 / 0.180->0.301;"
+        " A0xG0 imp_e2e 落 R142 1000sf 注册值 (9.04/11.63) 邻域。"
+    ),
+    "s3_stacking": (
+        "S3-V1 无害 6/6 PASS; S3-V2 坍缩相增益 PASS (aligned 两场景显著正: "
+        "β +220.8 / P +205.8, stale ~100->0); S3-V3 叠加判定 composes 两场景:"
+        " balance4 之上 f-EDF 再 +701.8 [673,730] (β) / +695.6 [657,735] (P),"
+        " abp≈random 等价性在 G1 下保持 (+17.2/+3.0 CI 含 0, R182-2 语义不变);"
+        " S3-V4 审计全过 — G0 锚点与 R173/R182 已登记行逐位相等 (30/30) + ABP"
+        " 主效应 G0 复现 (β +1794.8 / P +1626.8)。互补性方向预测证伪 (诚实"
+        "登记, 预注册描述性判据): 增益 aligned < abp/random — 排序杠杆随网关"
+        "流入量 (5G 解码水平) 缩放而非随相位缩放; f-EDF 失败族 = '流入>桥容量'"
+        " freshness 死亡族 (任意相位高解码即存在), 与相位坍缩族正交 — ABP 修"
+        "解码坍缩 (5G 上行层), f-EDF 修 freshness 死亡 (网关层), 两层可加组合"
+        "(组合修复 e2e 5347/5381 vs 坍缩基线 2851/3059 = +87.6%/+76.0%)。"
+    ),
+    "adjudication": (
+        "f-EDF 通过全部预注册硬判据, 采纳为创新轨第二 bridge 机制 (与 ABP 并列:"
+        " ABP=到达层均衡, f-EDF=网关层 freshness 感知排序, 均零 RNG/零信令)。"
+        "正文/标准 C 系列 claim 集成 (建议 C8 'freshness-aware EDF bridge "
+        "injection': 需 §14.2/§15.3 登记 + G0 token 扩展 + 正文 §III/§V 块, "
+        "写作轮动作) 待用户决策。"
+    ),
+    "impact": (
+        "read_only_probe_no_production_change (tools/perturb_fedf_extension_gate."
+        "py + logs/perturb_fedf_extension_gate{,_smoke}.json + docs/gb_edf_"
+        "scheduling_R188.md §5 + run_5g_stage arms 参数扩展默认不变)"
+    ),
+    "resolution": "r189_fedf_adopted_innovation_track_composes_2026_09_04",
+}

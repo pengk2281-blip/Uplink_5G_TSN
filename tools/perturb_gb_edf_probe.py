@@ -148,7 +148,7 @@ def _gb_latency(flow, params) -> float:
 
 
 def run_5g_stage(distribution: str, scenario: str, num_subframes: int,
-                 seed: int) -> dict:
+                 seed: int, arms: tuple = ARMS_5G) -> dict:
     """Production-semantics 5G stage with per-arm GB selection overlay.
 
     Agent actions and observation history follow the A0 production arm
@@ -156,6 +156,12 @@ def run_5g_stage(distribution: str, scenario: str, num_subframes: int,
     trained agent). Per-subframe RNG restore per arm (r142 pattern) keeps GF
     realizations identical across arms; arms diverge only inside the GB
     retransmission step.
+
+    R189: optional arms subset (default ARMS_5G — behavior bitwise unchanged,
+    R188 evidence reproducibility preserved). With arms=("A0_polling",) the
+    A1/A2 overlay runs are skipped; arrivals for the kept arms are bitwise
+    identical to the full-arms call (A0 runs first and drives observations,
+    every arm restarts from rng_state_before).
     """
     from cmappo_v3 import CMAPPOAgent, PPOConfig
     import mcg_gf_noma_v3
@@ -279,7 +285,7 @@ def run_5g_stage(distribution: str, scenario: str, num_subframes: int,
                     out_of_window[key] += 1
 
         # A0 first (drives observation history), then A1/A2 overlays, then MCG
-        for arm in ARMS_5G:
+        for arm in arms:
             np.random.set_state(rng_state_before)
             state["arm"] = arm
             flows_copy = _clone_flows(flows)

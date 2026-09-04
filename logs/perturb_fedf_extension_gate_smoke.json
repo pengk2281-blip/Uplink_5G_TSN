@@ -1,0 +1,656 @@
+{
+ "generated_at": "2026-09-04T19:14:24",
+ "smoke": true,
+ "note": "R189 eval-only pre-registered extension gate; production config/code unchanged",
+ "protocol": {
+  "seeds": [
+   42
+  ],
+  "sf": {
+   "S1": 60,
+   "S3": 60,
+   "S2": 60
+  },
+  "s3_phi": 0.75,
+  "reference": {
+   "R188": "logs/perturb_gb_edf_probe.json",
+   "R173": "logs/perturb_static_e2e_gate_multiseed.json",
+   "R182": "logs/perturb_arrival_balance_gate.json",
+   "R142": "logs/r142_fig8_e2e_decomposition.json"
+  }
+ },
+ "S1": {
+  "sf": 60,
+  "seeds": [
+   42
+  ],
+  "cells_by_combo": {
+   "beta_light": [
+    {
+     "seed": 42,
+     "sf": 60,
+     "n5g": {
+      "A0_polling": 394,
+      "mcg_no_gb": 337
+     },
+     "binding": {
+      "calls": 34,
+      "binding": 0,
+      "eligible_mean": 2.176470588235294,
+      "eligible_max": 6
+     },
+     "stage_elapsed_s": 0.5160219669342041,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 334,
+       "arrived": 337,
+       "injected": 334,
+       "attempted": 334,
+       "discarded": 3,
+       "buckets": {
+        "stale ES gf 1-4": 2,
+        "stale CL gf 1-4": 1
+       },
+       "success_detail": {
+        "success ES gf 1-4": 111,
+        "success CL gf 1-4": 188,
+        "success LA gf 1-4": 33,
+        "success CL gf 5-8": 2
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 334,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 3
+      },
+      "A0_pollingxG0_hash": {
+       "success": 377,
+       "arrived": 394,
+       "injected": 377,
+       "attempted": 377,
+       "discarded": 17,
+       "buckets": {
+        "stale CL gb 9-12": 4,
+        "stale ES gf 1-4": 4,
+        "stale CL gb 5-8": 3,
+        "stale CL gf 1-4": 5,
+        "stale LA gb 9-12": 1
+       },
+       "success_detail": {
+        "success ES gf 1-4": 109,
+        "success CL gf 1-4": 184,
+        "success LA gf 1-4": 33,
+        "success CL gb 9-12": 29,
+        "success CL gb 5-8": 15,
+        "success LA gb 5-8": 2,
+        "success CL gf 5-8": 2,
+        "success LA gb 9-12": 3
+       },
+       "imp_5g_pct": 16.913946587537094,
+       "imp_e2e_pct": 12.874251497005988,
+       "retention": 0.76116188675281,
+       "stage_success_split": {
+        "gf": 328,
+        "gb": 49
+       },
+       "stale_gb_stage": 8,
+       "stale_total": 17
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 337,
+       "arrived": 337,
+       "injected": 337,
+       "attempted": 337,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success ES gf 1-4": 113,
+        "success CL gf 1-4": 189,
+        "success LA gf 1-4": 33,
+        "success CL gf 5-8": 2
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 337,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 393,
+       "arrived": 394,
+       "injected": 393,
+       "attempted": 393,
+       "discarded": 1,
+       "buckets": {
+        "stale CL gf 1-4": 1
+       },
+       "success_detail": {
+        "success ES gf 1-4": 113,
+        "success CL gf 1-4": 188,
+        "success LA gf 1-4": 33,
+        "success CL gb 9-12": 33,
+        "success CL gb 5-8": 18,
+        "success LA gb 5-8": 2,
+        "success CL gf 5-8": 2,
+        "success LA gb 9-12": 4
+       },
+       "imp_5g_pct": 16.913946587537094,
+       "imp_e2e_pct": 16.61721068249258,
+       "retention": 0.982456140350877,
+       "stage_success_split": {
+        "gf": 336,
+        "gb": 57
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 1
+      }
+     },
+     "cqf_anchor": {
+      "success": 377,
+      "equals-aos": true
+     }
+    }
+   ]
+  }
+ },
+ "S3": {
+  "sf": 60,
+  "phi": 0.75,
+  "seeds": [
+   42
+  ],
+  "cells": [
+   {
+    "scenario": "heavy_beta",
+    "distribution": "beta",
+    "phi": 0.75,
+    "col": null,
+    "phase_mode": "slot0_r155",
+    "realloc": false,
+    "seed": 42,
+    "n_periodic": 60,
+    "audit": {
+     "sf_total": 60,
+     "periodic_total": 2298,
+     "event_total": 731,
+     "total": 3029,
+     "mean_per_sf": 50.483333333333334,
+     "std_per_sf": 21.020967471701383,
+     "sem_per_sf": 2.713795231302243,
+     "by_slot": {
+      "0": 2491,
+      "1": 192,
+      "2": 182,
+      "3": 164,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "periodic_mean_per_sf": 38.3,
+     "event_mean_per_sf": 12.183333333333334
+    },
+    "gb_total_5g": 593,
+    "n_arrivals_tsn": 593,
+    "zero_margin": 0,
+    "out_of_window": 0,
+    "e2e_success": {
+     "cqf": 546,
+     "aos_cqf": 546
+    },
+    "e2e_cqf_eq_aos": true,
+    "wall_s": 1.3,
+    "gw": {
+     "G0_e2e": 546,
+     "G1_e2e": 585,
+     "G0_stale_gb": 23,
+     "G1_stale_gb": 0,
+     "G0_stale_total": 47,
+     "G1_stale_total": 8,
+     "G1_injected": 585,
+     "G1_discarded": 8,
+     "cqf_eq_aos_G0": true
+    },
+    "label": "aligned"
+   },
+   {
+    "scenario": "heavy_beta",
+    "distribution": "beta",
+    "phi": 0.75,
+    "col": null,
+    "phase_mode": "random_per_device",
+    "realloc": false,
+    "seed": 42,
+    "n_periodic": 60,
+    "audit": {
+     "sf_total": 60,
+     "periodic_total": 2298,
+     "event_total": 731,
+     "total": 3029,
+     "mean_per_sf": 50.483333333333334,
+     "std_per_sf": 21.020967471701383,
+     "sem_per_sf": 2.713795231302243,
+     "by_slot": {
+      "0": 607,
+      "1": 606,
+      "2": 902,
+      "3": 914,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "periodic_mean_per_sf": 38.3,
+     "event_mean_per_sf": 12.183333333333334
+    },
+    "gb_total_5g": 1280,
+    "n_arrivals_tsn": 1279,
+    "zero_margin": 0,
+    "out_of_window": 1,
+    "e2e_success": {
+     "cqf": 890,
+     "aos_cqf": 890
+    },
+    "e2e_cqf_eq_aos": true,
+    "wall_s": 1.4,
+    "gw": {
+     "G0_e2e": 890,
+     "G1_e2e": 1039,
+     "G0_stale_gb": 218,
+     "G1_stale_gb": 76,
+     "G0_stale_total": 385,
+     "G1_stale_total": 231,
+     "G1_injected": 1039,
+     "G1_discarded": 240,
+     "cqf_eq_aos_G0": true
+    },
+    "label": "random"
+   },
+   {
+    "scenario": "heavy_beta",
+    "distribution": "beta",
+    "phi": 0.75,
+    "col": null,
+    "phase_mode": "balance4",
+    "realloc": false,
+    "seed": 42,
+    "n_periodic": 60,
+    "audit": {
+     "sf_total": 60,
+     "periodic_total": 2298,
+     "event_total": 731,
+     "total": 3029,
+     "mean_per_sf": 50.483333333333334,
+     "std_per_sf": 21.020967471701383,
+     "sem_per_sf": 2.713795231302243,
+     "by_slot": {
+      "0": 823,
+      "1": 714,
+      "2": 776,
+      "3": 716,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "periodic_mean_per_sf": 38.3,
+     "event_mean_per_sf": 12.183333333333334
+    },
+    "gb_total_5g": 1330,
+    "n_arrivals_tsn": 1330,
+    "zero_margin": 0,
+    "out_of_window": 0,
+    "e2e_success": {
+     "cqf": 941,
+     "aos_cqf": 941
+    },
+    "e2e_cqf_eq_aos": true,
+    "wall_s": 1.4,
+    "gw": {
+     "G0_e2e": 941,
+     "G1_e2e": 1083,
+     "G0_stale_gb": 205,
+     "G1_stale_gb": 60,
+     "G0_stale_total": 389,
+     "G1_stale_total": 247,
+     "G1_injected": 1083,
+     "G1_discarded": 247,
+     "cqf_eq_aos_G0": true
+    },
+    "label": "abp"
+   },
+   {
+    "scenario": "heavy_poisson",
+    "distribution": "poisson",
+    "phi": 0.75,
+    "col": null,
+    "phase_mode": "slot0_r155",
+    "realloc": false,
+    "seed": 42,
+    "n_periodic": 60,
+    "audit": {
+     "sf_total": 60,
+     "periodic_total": 2298,
+     "event_total": 754,
+     "total": 3052,
+     "mean_per_sf": 50.86666666666667,
+     "std_per_sf": 18.92936617942614,
+     "sem_per_sf": 2.443770665572645,
+     "by_slot": {
+      "0": 2491,
+      "1": 186,
+      "2": 184,
+      "3": 191,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "periodic_mean_per_sf": 38.3,
+     "event_mean_per_sf": 12.566666666666666
+    },
+    "gb_total_5g": 676,
+    "n_arrivals_tsn": 676,
+    "zero_margin": 0,
+    "out_of_window": 0,
+    "e2e_success": {
+     "cqf": 633,
+     "aos_cqf": 633
+    },
+    "e2e_cqf_eq_aos": true,
+    "wall_s": 1.2,
+    "gw": {
+     "G0_e2e": 633,
+     "G1_e2e": 666,
+     "G0_stale_gb": 15,
+     "G1_stale_gb": 0,
+     "G0_stale_total": 43,
+     "G1_stale_total": 10,
+     "G1_injected": 666,
+     "G1_discarded": 10,
+     "cqf_eq_aos_G0": true
+    },
+    "label": "aligned"
+   },
+   {
+    "scenario": "heavy_poisson",
+    "distribution": "poisson",
+    "phi": 0.75,
+    "col": null,
+    "phase_mode": "random_per_device",
+    "realloc": false,
+    "seed": 42,
+    "n_periodic": 60,
+    "audit": {
+     "sf_total": 60,
+     "periodic_total": 2298,
+     "event_total": 754,
+     "total": 3052,
+     "mean_per_sf": 50.86666666666667,
+     "std_per_sf": 18.92936617942614,
+     "sem_per_sf": 2.443770665572645,
+     "by_slot": {
+      "0": 607,
+      "1": 600,
+      "2": 904,
+      "3": 941,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "periodic_mean_per_sf": 38.3,
+     "event_mean_per_sf": 12.566666666666666
+    },
+    "gb_total_5g": 1339,
+    "n_arrivals_tsn": 1339,
+    "zero_margin": 0,
+    "out_of_window": 0,
+    "e2e_success": {
+     "cqf": 938,
+     "aos_cqf": 938
+    },
+    "e2e_cqf_eq_aos": true,
+    "wall_s": 1.4,
+    "gw": {
+     "G0_e2e": 938,
+     "G1_e2e": 1061,
+     "G0_stale_gb": 210,
+     "G1_stale_gb": 82,
+     "G0_stale_total": 400,
+     "G1_stale_total": 272,
+     "G1_injected": 1061,
+     "G1_discarded": 278,
+     "cqf_eq_aos_G0": true
+    },
+    "label": "random"
+   },
+   {
+    "scenario": "heavy_poisson",
+    "distribution": "poisson",
+    "phi": 0.75,
+    "col": null,
+    "phase_mode": "balance4",
+    "realloc": false,
+    "seed": 42,
+    "n_periodic": 60,
+    "audit": {
+     "sf_total": 60,
+     "periodic_total": 2298,
+     "event_total": 754,
+     "total": 3052,
+     "mean_per_sf": 50.86666666666667,
+     "std_per_sf": 18.92936617942614,
+     "sem_per_sf": 2.443770665572645,
+     "by_slot": {
+      "0": 823,
+      "1": 708,
+      "2": 778,
+      "3": 743,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+     },
+     "periodic_mean_per_sf": 38.3,
+     "event_mean_per_sf": 12.566666666666666
+    },
+    "gb_total_5g": 1314,
+    "n_arrivals_tsn": 1314,
+    "zero_margin": 0,
+    "out_of_window": 0,
+    "e2e_success": {
+     "cqf": 934,
+     "aos_cqf": 934
+    },
+    "e2e_cqf_eq_aos": true,
+    "wall_s": 1.4,
+    "gw": {
+     "G0_e2e": 934,
+     "G1_e2e": 1089,
+     "G0_stale_gb": 195,
+     "G1_stale_gb": 55,
+     "G0_stale_total": 380,
+     "G1_stale_total": 223,
+     "G1_injected": 1089,
+     "G1_discarded": 225,
+     "cqf_eq_aos_G0": true
+    },
+    "label": "abp"
+   }
+  ]
+ },
+ "S2": {
+  "sf": 60,
+  "seeds": [
+   42
+  ],
+  "cells_by_combo": {
+   "beta_heavy": [
+    {
+     "seed": 42,
+     "sf": 60,
+     "n5g": {
+      "A0_polling": 1114,
+      "mcg_no_gb": 650
+     },
+     "binding": {
+      "calls": 123,
+      "binding": 68,
+      "eligible_mean": 9.699186991869919,
+      "eligible_max": 24
+     },
+     "stage_elapsed_s": 0.9606096744537354,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 629,
+       "arrived": 650,
+       "injected": 629,
+       "attempted": 629,
+       "discarded": 21,
+       "buckets": {
+        "stale CL gf 1-4": 10,
+        "stale LA gf 1-4": 4,
+        "stale ES gf 1-4": 7
+       },
+       "success_detail": {
+        "success CL gf 1-4": 375,
+        "success LA gf 1-4": 55,
+        "success ES gf 1-4": 184,
+        "success CL gf 5-8": 9,
+        "success ES gf 5-8": 4,
+        "success LA gf 5-8": 2
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 629,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 21
+      },
+      "A0_pollingxG0_hash": {
+       "success": 721,
+       "arrived": 1114,
+       "injected": 721,
+       "attempted": 721,
+       "discarded": 393,
+       "buckets": {
+        "stale LA gb 5-8": 23,
+        "stale CL gb 5-8": 103,
+        "stale CL gf 1-4": 95,
+        "stale CL gb 9-12": 97,
+        "stale LA gf 1-4": 13,
+        "stale ES gf 1-4": 38,
+        "stale LA gb 9-12": 20,
+        "cap CL gf 1-4": 2,
+        "cap LA gf 1-4": 1,
+        "cap ES gf 1-4": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 288,
+        "success LA gf 1-4": 45,
+        "success ES gf 1-4": 152,
+        "success CL gb 9-12": 95,
+        "success CL gb 5-8": 95,
+        "success CL gf 5-8": 9,
+        "success LA gb 5-8": 15,
+        "success LA gb 9-12": 16,
+        "success ES gf 5-8": 4,
+        "success LA gf 5-8": 2
+       },
+       "imp_5g_pct": 71.38461538461539,
+       "imp_e2e_pct": 14.626391096979333,
+       "retention": 0.2048955649361329,
+       "stage_success_split": {
+        "gf": 500,
+        "gb": 221
+       },
+       "stale_gb_stage": 243,
+       "stale_total": 389
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 650,
+       "arrived": 650,
+       "injected": 650,
+       "attempted": 650,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 385,
+        "success LA gf 1-4": 59,
+        "success ES gf 1-4": 191,
+        "success CL gf 5-8": 9,
+        "success ES gf 5-8": 4,
+        "success LA gf 5-8": 2
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 650,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 806,
+       "arrived": 1114,
+       "injected": 806,
+       "attempted": 806,
+       "discarded": 308,
+       "buckets": {
+        "stale CL gf 1-4": 109,
+        "stale CL gb 9-12": 51,
+        "stale CL gb 5-8": 57,
+        "stale ES gf 1-4": 52,
+        "stale LA gf 1-4": 14,
+        "stale LA gb 9-12": 11,
+        "stale LA gb 5-8": 10,
+        "cap CL gf 1-4": 2,
+        "cap LA gf 1-4": 1,
+        "cap ES gf 1-4": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 274,
+        "success LA gf 1-4": 44,
+        "success ES gf 1-4": 138,
+        "success CL gb 9-12": 141,
+        "success LA gb 5-8": 28,
+        "success CL gb 5-8": 141,
+        "success CL gf 5-8": 9,
+        "success LA gb 9-12": 25,
+        "success ES gf 5-8": 4,
+        "success LA gf 5-8": 2
+       },
+       "imp_5g_pct": 71.38461538461539,
+       "imp_e2e_pct": 24.0,
+       "retention": 0.33620689655172414,
+       "stage_success_split": {
+        "gf": 471,
+        "gb": 335
+       },
+       "stale_gb_stage": 129,
+       "stale_total": 304
+      }
+     },
+     "cqf_anchor": {
+      "success": 721,
+      "equals-aos": true
+     }
+    }
+   ]
+  }
+ }
+}

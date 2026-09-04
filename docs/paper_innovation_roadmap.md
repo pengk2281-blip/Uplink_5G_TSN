@@ -141,6 +141,22 @@
 > O(P·K) 重索引），SRp 残差 = 率域 census 组合必然（P6，1.94x vs ≤1.01x，
 > token 已在 §III-F/§I-E 登记）；防审稿人把标题级 claim 降格为单一 mod 规则；
 > 无新数字 token，G0 仍 325 tokens 0 diffs；标准 §15.3 检查 1 追记同步。
+> rev18 同日十二度追记（R189 f-EDF 采纳路径扩展门全过 + ABP 叠加 composes，
+> 版本号不升）：用户批准 R188 采纳路径后执行。架构决策：f-EDF 按 ABP 同款
+> 架构进入创新轨（复现轨 _select_batch_unbiased 保持论文忠实）。预注册探针
+> tools/perturb_fedf_extension_gate.py → logs/perturb_fedf_extension_gate.json
+> （wall 401s）。判词全 PASS：S1 light 无害且正向（PoL +11.0、BeL +64.4，
+> retention 0.951→1.000/0.797→0.983，gb-stale 清零——R142 light 压缩完全
+> 关闭）；S2 heavy 1000sf 稳定（每子帧增益 2.528/1.496 vs R188 参考 1.007x/
+> 0.994x，偏差 ≤0.7%；retention 0.334/0.301）；S3 ABP×f-EDF 叠加判定
+> **composes 两场景**（balance4 之上再 +701.8/+695.6，abp≈random 等价性
+> 保持，G0 锚点与 R173/R182 逐位 30/30，ABP 主效应复现）。机制修正（诚实
+> 证伪互补性方向预测）：排序杠杆随网关流入量（5G 解码水平）缩放而非随相位
+> 缩放——f-EDF 失败族 = "流入>桥容量" freshness 死亡族，与相位坍缩族正交；
+> ABP（到达层）× f-EDF（网关层）两层可加组合，组合修复 vs 坍缩基线
+> +87.6%/+76.0%。机制文档 docs/gb_edf_scheduling_R188.md §5；assumptions
+> R189 登记；正文/标准 C8 集成（"freshness-aware EDF bridge injection"）
+> 为写作轮事项待用户决策。
 > rev18 同日十一度追记（R188 网关 f-EDF 注入机制强验证，版本号不升）：执行 R187
 > 裁决建议（5G GB 救援 EDF）+ 补测 R187 未覆盖的网关"服务顺序"自由度。预注册探针
 > tools/perturb_gb_edf_probe.py → logs/perturb_gb_edf_probe.json（{PoH,BeH}×
@@ -417,7 +433,9 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
   R153-R156（扰动 D 跨规模无信号关闭 / B 遮挡悬崖 / C 混合流失配 + agent 归因，
   详见 §4.1/§4.2/§4.4 已执行标注）、R187（网关 WCTT 界证伪 + freshness-cap 弱
   形式精确验证，C7/路径1 关闭）、R188（5G GB 救援选择证伪 + 网关 f-EDF 注入
-  强验证——bridge 机制候选，采纳门待决策，docs/gb_edf_scheduling_R188.md）。
+  强验证——bridge 机制候选，采纳门待决策，docs/gb_edf_scheduling_R188.md）、
+  R189（f-EDF 采纳路径扩展门全过：light 无害且正向 / 1000sf 稳定 ≤0.7% / ABP
+  叠加 composes——创新轨第二 bridge 机制采纳，正文/标准 C8 集成待写作轮）。
 
 ### 1.3 关键文件索引
 
