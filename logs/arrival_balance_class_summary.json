@@ -1,0 +1,439 @@
+{
+ "protocol": {
+  "source": "logs/perturb_arrival_balance_class_gate.json (R182c) vs R173/R182 rows; logs/perturb_arrival_ordering_probe.json",
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "sf": 300,
+  "metric": "e2e_success[aos_cqf], mean(95% CI)",
+  "tool": "tools/paper_arrival_balance_class_summary.py"
+ },
+ "rows": {
+  "heavy_beta@0.5": {
+   "balance_class": [
+    4532.8,
+    106.6
+   ],
+   "srp": [
+    3784.6,
+    90.3
+   ],
+   "random_base": [
+    4519.4,
+    136.7
+   ],
+   "balance4_abp": [
+    4545.2,
+    87.0
+   ],
+   "bc_minus_srp": [
+    748.2,
+    103.6
+   ],
+   "bc_minus_random": [
+    13.4,
+    46.8
+   ],
+   "bc_minus_balance4": [
+    -12.4,
+    45.4
+   ]
+  },
+  "heavy_beta@0.75": {
+   "balance_class": [
+    4639.4,
+    93.0
+   ],
+   "srp": [
+    3524.2,
+    56.7
+   ],
+   "random_base": [
+    4632.8,
+    136.2
+   ],
+   "balance4_abp": [
+    4645.4,
+    83.2
+   ],
+   "bc_minus_srp": [
+    1115.2,
+    48.5
+   ],
+   "bc_minus_random": [
+    6.6,
+    65.0
+   ],
+   "bc_minus_balance4": [
+    -6,
+    49.1
+   ]
+  },
+  "heavy_beta@1": {
+   "balance_class": [
+    4493.4,
+    169.4
+   ],
+   "srp": [
+    2978.2,
+    115.8
+   ],
+   "random_base": [
+    4537.8,
+    120.5
+   ],
+   "balance4_abp": [
+    4523.2,
+    99.7
+   ],
+   "bc_minus_srp": [
+    1515.2,
+    98.6
+   ],
+   "bc_minus_random": [
+    -44.4,
+    160.6
+   ],
+   "bc_minus_balance4": [
+    -29.8,
+    94.0
+   ]
+  },
+  "heavy_poisson@0.5": {
+   "balance_class": [
+    4741.8,
+    65.6
+   ],
+   "srp": [
+    4183,
+    21.1
+   ],
+   "random_base": [
+    4704.8,
+    107.1
+   ],
+   "balance4_abp": [
+    4758.2,
+    32.3
+   ],
+   "bc_minus_srp": [
+    558.8,
+    57.7
+   ],
+   "bc_minus_random": [
+    37,
+    45.6
+   ],
+   "bc_minus_balance4": [
+    -16.4,
+    51.6
+   ]
+  },
+  "heavy_poisson@0.75": {
+   "balance_class": [
+    4690.6,
+    98.3
+   ],
+   "srp": [
+    3698.2,
+    90.8
+   ],
+   "random_base": [
+    4677,
+    153.3
+   ],
+   "balance4_abp": [
+    4685.8,
+    79.0
+   ],
+   "bc_minus_srp": [
+    992.4,
+    57.4
+   ],
+   "bc_minus_random": [
+    13.6,
+    73.3
+   ],
+   "bc_minus_balance4": [
+    4.8,
+    70.4
+   ]
+  },
+  "heavy_poisson@1": {
+   "balance_class": [
+    4520.2,
+    153.1
+   ],
+   "srp": [
+    3007.4,
+    116.3
+   ],
+   "random_base": [
+    4528.8,
+    137.2
+   ],
+   "balance4_abp": [
+    4513.6,
+    132.4
+   ],
+   "bc_minus_srp": [
+    1512.8,
+    59.7
+   ],
+   "bc_minus_random": [
+    -8.6,
+    87.8
+   ],
+   "bc_minus_balance4": [
+    6.6,
+    61.5
+   ]
+  }
+ },
+ "structure": {
+  "orderings": [
+   "random",
+   "grouped",
+   "residue"
+  ],
+  "rows": [
+   {
+    "order": "random",
+    "mode": "balance4",
+    "per_class_maxdev": {
+     "1": 4,
+     "2": 4,
+     "5": 2
+    },
+    "total_per_slot": [
+     21,
+     20,
+     20,
+     20
+    ],
+    "total_maxdev": 1
+   },
+   {
+    "order": "random",
+    "mode": "balance_class",
+    "per_class_maxdev": {
+     "1": 1,
+     "2": 1,
+     "5": 1
+    },
+    "total_per_slot": [
+     22,
+     21,
+     19,
+     19
+    ],
+    "total_maxdev": 3
+   },
+   {
+    "order": "grouped",
+    "mode": "balance4",
+    "per_class_maxdev": {
+     "1": 1,
+     "2": 1,
+     "5": 1
+    },
+    "total_per_slot": [
+     21,
+     20,
+     20,
+     20
+    ],
+    "total_maxdev": 1
+   },
+   {
+    "order": "grouped",
+    "mode": "balance_class",
+    "per_class_maxdev": {
+     "1": 1,
+     "2": 1,
+     "5": 1
+    },
+    "total_per_slot": [
+     22,
+     21,
+     19,
+     19
+    ],
+    "total_maxdev": 3
+   },
+   {
+    "order": "residue",
+    "mode": "balance4",
+    "per_class_maxdev": {
+     "1": 19,
+     "2": 21,
+     "5": 9
+    },
+    "total_per_slot": [
+     21,
+     20,
+     20,
+     20
+    ],
+    "total_maxdev": 1
+   },
+   {
+    "order": "residue",
+    "mode": "balance_class",
+    "per_class_maxdev": {
+     "1": 1,
+     "2": 1,
+     "5": 1
+    },
+    "total_per_slot": [
+     22,
+     21,
+     19,
+     19
+    ],
+    "total_maxdev": 3
+   }
+  ],
+  "s1_balance_class_maxdev_le1_all_orders": true
+ },
+ "ordering_probe": {
+  "heavy_beta@0.75": {
+   "residue_balance4": [
+    4613,
+    65.8
+   ],
+   "residue_balance_class": [
+    4629.4,
+    96.3
+   ],
+   "random_balance4_abp": [
+    4645.4,
+    83.2
+   ],
+   "random_balance_class": [
+    4639.4,
+    93.0
+   ],
+   "p1_residue_bc_minus_b4": [
+    16.4,
+    70.6
+   ],
+   "p2_residue_bc_minus_random_bc": [
+    -10,
+    79.0
+   ],
+   "p3_residue_b4_minus_random_b4": [
+    -32.4,
+    52.9
+   ]
+  },
+  "heavy_beta@1": {
+   "residue_balance4": [
+    4420,
+    79.8
+   ],
+   "residue_balance_class": [
+    4487,
+    174.6
+   ],
+   "random_balance4_abp": [
+    4523.2,
+    99.7
+   ],
+   "random_balance_class": [
+    4493.4,
+    169.4
+   ],
+   "p1_residue_bc_minus_b4": [
+    67,
+    212.5
+   ],
+   "p2_residue_bc_minus_random_bc": [
+    -6.4,
+    62.0
+   ],
+   "p3_residue_b4_minus_random_b4": [
+    -103.2,
+    169.5
+   ]
+  },
+  "heavy_poisson@0.75": {
+   "residue_balance4": [
+    4630.2,
+    51.3
+   ],
+   "residue_balance_class": [
+    4691.8,
+    83.2
+   ],
+   "random_balance4_abp": [
+    4685.8,
+    79.0
+   ],
+   "random_balance_class": [
+    4690.6,
+    98.3
+   ],
+   "p1_residue_bc_minus_b4": [
+    61.6,
+    49.2
+   ],
+   "p2_residue_bc_minus_random_bc": [
+    1.2,
+    107.2
+   ],
+   "p3_residue_b4_minus_random_b4": [
+    -55.6,
+    46.9
+   ]
+  },
+  "heavy_poisson@1": {
+   "residue_balance4": [
+    4422.2,
+    22.4
+   ],
+   "residue_balance_class": [
+    4498,
+    155.1
+   ],
+   "random_balance4_abp": [
+    4513.6,
+    132.4
+   ],
+   "random_balance_class": [
+    4520.2,
+    153.1
+   ],
+   "p1_residue_bc_minus_b4": [
+    75.8,
+    165.5
+   ],
+   "p2_residue_bc_minus_random_bc": [
+    -22.2,
+    54.4
+   ],
+   "p3_residue_b4_minus_random_b4": [
+    -91.4,
+    144.5
+   ]
+  },
+  "meta": {
+   "p1_cells_bc_gt_b4_possig": [
+    "heavy_poisson@0.75"
+   ],
+   "p2_bc_order_invariant_all_4": true
+  }
+ },
+ "meta": {
+  "u1_bc_gt_srp_all_6": true,
+  "u2_bc_eq_random_all_6": true,
+  "u3_bc_eq_balance4_all_6": true,
+  "u4_audit_identity": true,
+  "s1_structure_maxdev_le1": true
+ },
+ "generated": "2026-09-04T13:06:05"
+}

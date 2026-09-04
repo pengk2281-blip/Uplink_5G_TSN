@@ -1,0 +1,207 @@
+{
+ "protocol": {
+  "probe": "R180 load-dimension conserved e2e gate",
+  "sf": 40,
+  "seeds": [
+   42
+  ],
+  "generator": "budget_constant (R170)",
+  "loads": {
+   "light": 10000,
+   "mid": 25000
+  },
+  "metric": "gb_total_5g / e2e_success[aos_cqf]",
+  "tool": "tools/perturb_load_dimension_gate.py",
+  "smoke": true
+ },
+ "cells": [
+  {
+   "scenario": "light_beta",
+   "distribution": "beta",
+   "phi": 0.75,
+   "col": "base_slot0",
+   "phase_mode": "slot0_r155",
+   "realloc": false,
+   "seed": 42,
+   "n_periodic": 12,
+   "audit": {
+    "sf_total": 40,
+    "periodic_total": 308,
+    "event_total": 92,
+    "total": 400,
+    "mean_per_sf": 10.0,
+    "std_per_sf": 4.019184762342502,
+    "sem_per_sf": 0.6354889093022426,
+    "by_slot": {
+     "0": 333,
+     "1": 22,
+     "2": 22,
+     "3": 23,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    },
+    "periodic_mean_per_sf": 7.7,
+    "event_mean_per_sf": 2.3
+   },
+   "gb_total_5g": 252,
+   "n_arrivals_tsn": 252,
+   "zero_margin": 0,
+   "out_of_window": 0,
+   "e2e_success": {
+    "cqf": 249,
+    "aos_cqf": 249
+   },
+   "e2e_cqf_eq_aos": true,
+   "wall_s": 0.4,
+   "num_devices": 10000
+  },
+  {
+   "scenario": "light_beta",
+   "distribution": "beta",
+   "phi": 0.75,
+   "col": "srp",
+   "phase_mode": "stagger",
+   "realloc": true,
+   "seed": 42,
+   "n_periodic": 12,
+   "audit": {
+    "sf_total": 40,
+    "periodic_total": 308,
+    "event_total": 92,
+    "total": 400,
+    "mean_per_sf": 10.0,
+    "std_per_sf": 4.019184762342502,
+    "sem_per_sf": 0.6354889093022426,
+    "by_slot": {
+     "0": 185,
+     "1": 162,
+     "2": 30,
+     "3": 23,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    },
+    "periodic_mean_per_sf": 7.7,
+    "event_mean_per_sf": 2.3
+   },
+   "gb_total_5g": 304,
+   "n_arrivals_tsn": 304,
+   "zero_margin": 0,
+   "out_of_window": 0,
+   "e2e_success": {
+    "cqf": 300,
+    "aos_cqf": 300
+   },
+   "e2e_cqf_eq_aos": true,
+   "wall_s": 0.2,
+   "num_devices": 10000
+  },
+  {
+   "scenario": "light_beta",
+   "distribution": "beta",
+   "phi": 0.75,
+   "col": "random_base",
+   "phase_mode": "random_per_device",
+   "realloc": false,
+   "seed": 42,
+   "n_periodic": 12,
+   "audit": {
+    "sf_total": 40,
+    "periodic_total": 308,
+    "event_total": 92,
+    "total": 400,
+    "mean_per_sf": 10.0,
+    "std_per_sf": 4.019184762342502,
+    "sem_per_sf": 0.6354889093022426,
+    "by_slot": {
+     "0": 93,
+     "1": 62,
+     "2": 162,
+     "3": 83,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    },
+    "periodic_mean_per_sf": 7.7,
+    "event_mean_per_sf": 2.3
+   },
+   "gb_total_5g": 280,
+   "n_arrivals_tsn": 280,
+   "zero_margin": 0,
+   "out_of_window": 0,
+   "e2e_success": {
+    "cqf": 280,
+    "aos_cqf": 280
+   },
+   "e2e_cqf_eq_aos": true,
+   "wall_s": 0.2,
+   "num_devices": 10000
+  }
+ ],
+ "summary": {
+  "light_beta": {
+   "0.75": {
+    "base_slot0": {
+     "e2e": {
+      "n": 1,
+      "mean": 249.0,
+      "std": 0.0,
+      "ci95": 0.0,
+      "lo": 249.0,
+      "hi": 249.0
+     },
+     "gb": {
+      "n": 1,
+      "mean": 252.0,
+      "std": 0.0,
+      "ci95": 0.0,
+      "lo": 252.0,
+      "hi": 252.0
+     }
+    },
+    "srp": {
+     "e2e": {
+      "n": 1,
+      "mean": 300.0,
+      "std": 0.0,
+      "ci95": 0.0,
+      "lo": 300.0,
+      "hi": 300.0
+     },
+     "gb": {
+      "n": 1,
+      "mean": 304.0,
+      "std": 0.0,
+      "ci95": 0.0,
+      "lo": 304.0,
+      "hi": 304.0
+     }
+    },
+    "random_base": {
+     "e2e": {
+      "n": 1,
+      "mean": 280.0,
+      "std": 0.0,
+      "ci95": 0.0,
+      "lo": 280.0,
+      "hi": 280.0
+     },
+     "gb": {
+      "n": 1,
+      "mean": 280.0,
+      "std": 0.0,
+      "ci95": 0.0,
+      "lo": 280.0,
+      "hi": 280.0
+     }
+    }
+   }
+  }
+ },
+ "verdicts": {},
+ "wall_total_s": 0.8
+}

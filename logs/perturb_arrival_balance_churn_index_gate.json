@@ -1,0 +1,231 @@
+{
+ "protocol": {
+  "probe": "R185 membership-change maintenance via the O(P*K) DBP census index (on-demand slots, no O(N) table rewrite)",
+  "streams": "10 x k in {4,8} x 300 random-position ops (residue ordering, real_heavy {1,2,5}) + scale end-of-list scenario N~=30000 x 200 ops",
+  "helpers": "dbp_index_from_counts / dbp_slot_of in tools/perturb_load_phase_control.py (R185, additive; defaults reproduce the R182e/R184 behaviour)"
+ },
+ "streams": [
+  {
+   "k": 4,
+   "seq": 0,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 138066,
+   "changed_max_per_op": 2387,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 1,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 131138,
+   "changed_max_per_op": 2260,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 2,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 140819,
+   "changed_max_per_op": 2378,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 3,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 136080,
+   "changed_max_per_op": 2411,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 4,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 128113,
+   "changed_max_per_op": 2411,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 5,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 155968,
+   "changed_max_per_op": 2372,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 6,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 128503,
+   "changed_max_per_op": 2364,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 7,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 124615,
+   "changed_max_per_op": 2473,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 8,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 142537,
+   "changed_max_per_op": 2255,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 4,
+   "seq": 9,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 161325,
+   "changed_max_per_op": 2522,
+   "idx_entries_max": 12
+  },
+  {
+   "k": 8,
+   "seq": 0,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 139263,
+   "changed_max_per_op": 2371,
+   "idx_entries_max": 23
+  },
+  {
+   "k": 8,
+   "seq": 1,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 126216,
+   "changed_max_per_op": 2347,
+   "idx_entries_max": 24
+  },
+  {
+   "k": 8,
+   "seq": 2,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 146422,
+   "changed_max_per_op": 2309,
+   "idx_entries_max": 22
+  },
+  {
+   "k": 8,
+   "seq": 3,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 143036,
+   "changed_max_per_op": 2317,
+   "idx_entries_max": 24
+  },
+  {
+   "k": 8,
+   "seq": 4,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 151001,
+   "changed_max_per_op": 2343,
+   "idx_entries_max": 20
+  },
+  {
+   "k": 8,
+   "seq": 5,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 139225,
+   "changed_max_per_op": 2196,
+   "idx_entries_max": 21
+  },
+  {
+   "k": 8,
+   "seq": 6,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 135839,
+   "changed_max_per_op": 2417,
+   "idx_entries_max": 21
+  },
+  {
+   "k": 8,
+   "seq": 7,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 138692,
+   "changed_max_per_op": 2343,
+   "idx_entries_max": 22
+  },
+  {
+   "k": 8,
+   "seq": 8,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 142119,
+   "changed_max_per_op": 2289,
+   "idx_entries_max": 23
+  },
+  {
+   "k": 8,
+   "seq": 9,
+   "kind": "residue-arbitrary",
+   "ok": true,
+   "ops": 300,
+   "changed_total": 118109,
+   "changed_max_per_op": 2394,
+   "idx_entries_max": 23
+  }
+ ],
+ "scale": [
+  {
+   "kind": "scale-end-of-list",
+   "k": 4,
+   "N_final": 30006,
+   "ops": 200,
+   "ok": true,
+   "reason": "",
+   "changed_total": 532,
+   "changed_max_per_op": 7,
+   "idx_entries_max": 12,
+   "changed_max_ratio": 0.000233
+  }
+ ],
+ "gates": {
+  "V1_ondemand_identity_all_ops": true,
+  "V2_F1F2_after_every_op": true,
+  "V3_index_entries_within_P_K_bound": true,
+  "V4_scale_no_rewrite_changed_lt_1pct": true
+ },
+ "wall_total_s": 36.3,
+ "generated": "09/04/2026 15:15:34"
+}

@@ -7,6 +7,18 @@
 > - **会话交接**: `docs/handoff_*.md`
 > 生产配置/代码/结果的任何改动必须先登记；默认不直接提交 git（等用户确认）。
 
+> **新论文线状态（2026-09-04，模板 B 机理/边界论文）**: 投稿门禁与验收单 =
+> `docs/TCCN_positive_contribution_standard.md`（v0.16，§15.5 十项：9 ☑ / 1 ☐
+> 人类盲测）；正文工作台 = `docs/paper_manuscript_draft.md`（v3.7，含 §III-F
+> 命题块 P1-P6 + R184 泛化门/R185 成员变更维护/R186 率域类分组惩罚与 §V-C
+> R183 执行稳健性）；证据与判词路线图 = `docs/paper_innovation_roadmap.md`
+> （rev18，R186）。正文数字对表（G0）= `python tools/verify_manuscript_numbers.py`
+> （325 tokens 0 diffs）。一键复现整链 = `python tools/run_templateB_repro.py
+> --fast`（33 步 PASS，含 r184-r186 门，smoke 自动备份/恢复官方 logs；`--list`
+> 查看步骤）；复现时长表 = `python tools/repro_time_table.py` →
+> `logs/repro_time_table.md`（25 行）。
+> 运行环境版本锁见 `requirements.txt`。
+
 ## 论文信息
 
 **标题**: A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in Industrial Internet of Things Systems

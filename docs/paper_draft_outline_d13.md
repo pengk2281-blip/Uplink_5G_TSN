@@ -1,3 +1,31 @@
+<!--
+STATUS v3（2026-09-04，分支裁决后）：§1 贡献声明 C1-C4 与全部数字按 legacy 口径
+（R155-R168），已被守恒审计 R170-R175 推翻（负载漂移 + slot-0 相位伪影）。主目标
+切换为模板 B（机理/边界研究），v3 声明与门禁判词见 docs/TCCN_positive_contribution_
+standard.md v0.8 §14（C1' 对齐坍缩机理、C2' 对齐域 SRp 修复边界、C3' 学习层
+ablative、C4' 守恒审计方法学）。本文件 §1 贡献声明与 §4 图表清单待按 v3 重写。
+同日追记（R182 系机制主线，正文 v3.7 + 标准 v0.16）：C2' 已从"SRp 类错峰"升级为
+确定性到达均衡机制族——ABP（balance4，index-mod 总量均衡）/balance_class（每类
+均衡）/balance_dual（DBP，双均衡支配成员，F1∧F2 任意编号可达，R182/R182c/R182e）；
+执行覆盖率闭环 R183：DBP 半部署（c*=0.5）即超全量 SRp，族性质下 ABP 同地板。
+标题级 claim 现为 "Deterministic Arrival-Balanced Repair"；§1 贡献声明应以标准
+v0.16 §14.2 C1'-C5' 与正文 §I-E 为准。
+同日九度追记（R184，2026-09-04）：正文 §III-F 理论块升级为可引用命题
+P1-P5（index-mod 总量恒等 / 类内排名每类恒等 / DBP 双均衡可达 O(P·K+N) /
+类处理阶无关 / 成员变更 O(P) 重排），R184 结构门（5120 格：任意 K∈{2..32}×5
+周期族×4 人口形态×4 编号×N≤40000，worst DBP 1/1、churn 6000 ops、desc 360 格
+全过）为"任意 K/任意编号"声明提供计数证据，e2e 锚定 K=4 不变；G0 323 tokens
+0 diffs。§1 贡献声明与 §III-F 写作以此为准。
+同日十度追记（R185，2026-09-04）：P5/§VII-D 的"成员变更只需 census 重索引、
+无需 O(N) 相位表重写"升级为已实现 + 逐位验证的维护设计——DBP 每设备相位 =
+O(1) 按需函数（类, 类内排名 + 每类残差元组），成员变更只更新 O(P·K) census
+索引（tools/perturb_load_phase_control.py dbp_index_from_counts/dbp_slot_of）；
+R185 门禁 20 streams×300 ops=6000 ops + 1 scale 200 ops（wall 36.3s，V1-V4
+全过：逐位一致/F1∧F2/索引 ≤P·(1+K)/无 O(N) 重写，obs max 24@k8、scale 单 op
+≤7 相位、比 0.00023）；正文 §III-F P5/F2 与 §VII-D 已精确化（无新数字 token，
+G0 323 不变）；assumptions R185 登记；主链 32 主步（--list 33）、时长表 24 行。
+-->
+
 # D13 论文初稿框架（自包含执行文档）
 
 > 状态：v0.1（2026-09-03，主线 D7-B 收尾起点）。适用对象：本仓库后续任何会话/新接手者，

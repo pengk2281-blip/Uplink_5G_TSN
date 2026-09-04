@@ -25,6 +25,15 @@ results/*.pid
 # only; the *.pkl rule above already covers the pkl files)
 results/backup_*/
 
+# Transient pre-run backups made by tools/run_templateB_repro.py before it
+# re-runs a probe (regenerable by the chain itself; hundreds of timestamped
+# dirs otherwise pollute the tree)
+logs/backup_repro_*/
+
+# R168 p1b budget-retrain model artifacts (on-disk only, same policy as
+# models/*.pt backups)
+models_budget_p1b/
+
 # NOTE: logs/ is intentionally NOT ignored — the diagnosis JSON/TXT evidence
 # files there are referenced by docs/dual_track_statement.md §7 (data
 # provenance) and are tracked in version control.  Bulky *.log run logs are

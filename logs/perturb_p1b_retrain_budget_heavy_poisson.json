@@ -1,0 +1,128 @@
+{
+ "protocol": {
+  "probe": "R175 P1b budget-load D7-B aligned retrain",
+  "scenario": "heavy_poisson",
+  "distribution": "poisson",
+  "train_phi": 0.75,
+  "train_episodes": 300,
+  "train_sf": 1000,
+  "seed": 42,
+  "generator": "budget_constant (R170) phase=stagger",
+  "eval_sf": 300,
+  "eval_runs": 3,
+  "model_path": "models_budget_p1b\\cmappo_heavy_poisson_d6phi75_stg_budget.pt"
+ },
+ "eval": {
+  "phi0_anchor": {
+   "phi": 0.0,
+   "phase_mode": "stagger",
+   "gb_5g_mean": 6501.666666666667,
+   "gb_5g_runs": [
+    6475.0,
+    6540.0,
+    6490.0
+   ],
+   "e2e_aos_mean": 4084.6666666666665,
+   "e2e_aos_runs": [
+    4084,
+    4097,
+    4073
+   ]
+  },
+  "phi0.75_aligned": {
+   "phi": 0.75,
+   "phase_mode": "stagger",
+   "gb_5g_mean": 5526.666666666667,
+   "gb_5g_runs": [
+    5582.0,
+    5233.0,
+    5765.0
+   ],
+   "e2e_aos_mean": 3765.6666666666665,
+   "e2e_aos_runs": [
+    3752,
+    3719,
+    3826
+   ]
+  },
+  "phi0.75_random": {
+   "phi": 0.75,
+   "phase_mode": "random_per_device",
+   "gb_5g_mean": 5708.666666666667,
+   "gb_5g_runs": [
+    5319.0,
+    5572.0,
+    6235.0
+   ],
+   "e2e_aos_mean": 3858.3333333333335,
+   "e2e_aos_runs": [
+    3780,
+    3859,
+    3936
+   ]
+  },
+  "phi1_aligned": {
+   "phi": 1.0,
+   "phase_mode": "stagger",
+   "gb_5g_mean": 3331.6666666666665,
+   "gb_5g_runs": [
+    3334.0,
+    3415.0,
+    3246.0
+   ],
+   "e2e_aos_mean": 2625.3333333333335,
+   "e2e_aos_runs": [
+    2616,
+    2623,
+    2637
+   ]
+  },
+  "phi1_random": {
+   "phi": 1.0,
+   "phase_mode": "random_per_device",
+   "gb_5g_mean": 5524.0,
+   "gb_5g_runs": [
+    5383.0,
+    5387.0,
+    5802.0
+   ],
+   "e2e_aos_mean": 3833.6666666666665,
+   "e2e_aos_runs": [
+    3796,
+    3824,
+    3881
+   ]
+  }
+ },
+ "verdicts": {
+  "adjudicated": true,
+  "rows": {
+   "0.75": {
+    "retrained_aligned_e2e": 3765.6666666666665,
+    "retrained_aligned_gb": 5526.666666666667,
+    "retrained_random_e2e": 3858.3333333333335,
+    "legacy_d7b_aligned_e2e": 3676.0,
+    "legacy_d7b_aligned_gb": 5433.666666666667,
+    "static_srp_e2e": 3672.0,
+    "retrained_minus_srp_e2e": 93.66666666666652,
+    "retrained_minus_legacy_e2e": 89.66666666666652,
+    "retrained_gt_srp_e2e": true,
+    "retrained_gt_legacy_e2e": true
+   },
+   "1.0": {
+    "retrained_aligned_e2e": 2625.3333333333335,
+    "retrained_aligned_gb": 3331.6666666666665,
+    "retrained_random_e2e": 3833.6666666666665,
+    "legacy_d7b_aligned_e2e": 2966.6666666666665,
+    "legacy_d7b_aligned_gb": 4180.0,
+    "static_srp_e2e": 2998.0,
+    "retrained_minus_srp_e2e": -372.6666666666665,
+    "retrained_minus_legacy_e2e": -341.33333333333303,
+    "retrained_gt_srp_e2e": false,
+    "retrained_gt_legacy_e2e": false
+   }
+  },
+  "phi0_anchor_e2e": 4084.6666666666665,
+  "phi0_anchor_gb": 6501.666666666667
+ }
+}

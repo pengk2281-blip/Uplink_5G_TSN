@@ -1,0 +1,177 @@
+{
+ "protocol": {
+  "probe": "G5 template-B paired evidence: SRp vs aligned ctrl @phi0.75",
+  "sf": 300,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "metric": "e2e aos_cqf",
+  "ctrl_model": "models/cmappo_{scenario}.pt (production, 20-dim)",
+  "static_src": "R173 multiseed JSON",
+  "tool": "tools/paper_g5_ctrl_aligned_ci.py"
+ },
+ "rows": {
+  "heavy_beta": {
+   "cells": [
+    {
+     "seed": 42,
+     "ctrl_e2e": 2909,
+     "srp_e2e": 3510,
+     "base_e2e": 2801,
+     "phi0_e2e": 3505
+    },
+    {
+     "seed": 43,
+     "ctrl_e2e": 3014,
+     "srp_e2e": 3471,
+     "base_e2e": 2860,
+     "phi0_e2e": 3566
+    },
+    {
+     "seed": 44,
+     "ctrl_e2e": 2928,
+     "srp_e2e": 3523,
+     "base_e2e": 2854,
+     "phi0_e2e": 3542
+    },
+    {
+     "seed": 45,
+     "ctrl_e2e": 2998,
+     "srp_e2e": 3597,
+     "base_e2e": 2902,
+     "phi0_e2e": 3529
+    },
+    {
+     "seed": 46,
+     "ctrl_e2e": 2984,
+     "srp_e2e": 3520,
+     "base_e2e": 2836,
+     "phi0_e2e": 3548
+    }
+   ],
+   "means": {
+    "ctrl": [
+     2966.6,
+     56.69839839148897
+    ],
+    "srp": [
+     3524.2,
+     56.72421640745687
+    ],
+    "base": [
+     2850.6,
+     45.6784874285478
+    ]
+   },
+   "paired_diffs": {
+    "srp_minus_ctrl": [
+     557.6,
+     77.487702844774
+    ],
+    "base_minus_ctrl": [
+     -116.0,
+     42.53716169186656
+    ],
+    "srp_minus_base": [
+     673.6,
+     47.10701052879496
+    ],
+    "ctrl_minus_phi0": [
+     -571.4,
+     41.56219931813041
+    ],
+    "srp_minus_phi0": [
+     -13.8,
+     73.09582797834634
+    ]
+   },
+   "rel_pct": {
+    "srp_vs_ctrl_pct": 18.8,
+    "ctrl_vs_phi0_pct": -16.2
+   }
+  },
+  "heavy_poisson": {
+   "cells": [
+    {
+     "seed": 42,
+     "ctrl_e2e": 3148,
+     "srp_e2e": 3730,
+     "base_e2e": 3062,
+     "phi0_e2e": 4756
+    },
+    {
+     "seed": 43,
+     "ctrl_e2e": 3157,
+     "srp_e2e": 3576,
+     "base_e2e": 3059,
+     "phi0_e2e": 4794
+    },
+    {
+     "seed": 44,
+     "ctrl_e2e": 2965,
+     "srp_e2e": 3710,
+     "base_e2e": 2996,
+     "phi0_e2e": 4797
+    },
+    {
+     "seed": 45,
+     "ctrl_e2e": 3034,
+     "srp_e2e": 3771,
+     "base_e2e": 3044,
+     "phi0_e2e": 4809
+    },
+    {
+     "seed": 46,
+     "ctrl_e2e": 3187,
+     "srp_e2e": 3704,
+     "base_e2e": 3134,
+     "phi0_e2e": 4775
+    }
+   ],
+   "means": {
+    "ctrl": [
+     3098.2,
+     117.2622619764773
+    ],
+    "srp": [
+     3698.2,
+     90.84096822381407
+    ],
+    "base": [
+     3059.0,
+     61.537101706206464
+    ]
+   },
+   "paired_diffs": {
+    "srp_minus_ctrl": [
+     600.0,
+     175.31489485608458
+    ],
+    "base_minus_ctrl": [
+     -39.2,
+     71.28106399205892
+    ],
+    "srp_minus_base": [
+     639.2,
+     114.21275043636764
+    ],
+    "ctrl_minus_phi0": [
+     -1688.0,
+     135.0089556022118
+    ],
+    "srp_minus_phi0": [
+     -1088.0,
+     95.22529758000233
+    ]
+   },
+   "rel_pct": {
+    "srp_vs_ctrl_pct": 19.4,
+    "ctrl_vs_phi0_pct": -35.3
+   }
+  }
+ }
+}
