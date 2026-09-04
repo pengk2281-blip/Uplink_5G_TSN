@@ -6914,7 +6914,7 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
         "流入量 (5G 解码水平) 缩放而非随相位缩放; f-EDF 失败族 = '流入>桥容量'"
         " freshness 死亡族 (任意相位高解码即存在), 与相位坍缩族正交 — ABP 修"
         "解码坍缩 (5G 上行层), f-EDF 修 freshness 死亡 (网关层), 两层可加组合"
-        "(组合修复 e2e 5347/5381 vs 坍缩基线 2851/3059 = +87.6%/+76.0%)。"
+        "(组合修复 e2e 5347/5381 vs 坍缩基线 2851/3059 = +87.6%/+75.9%)。"
     ),
     "adjudication": (
         "f-EDF 通过全部预注册硬判据, 采纳为创新轨第二 bridge 机制 (与 ABP 并列:"
@@ -6933,4 +6933,51 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
         "scheduling_R188.md §5 + run_5g_stage arms 参数扩展默认不变)"
     ),
     "resolution": "r189_fedf_adopted_innovation_track_composes_2026_09_04",
+}
+
+# -- R190 (2026-09-04): f-EDF 桥模型最优性定理 + 40/40 逐位验证 + 容量证书
+#    (C8 升格为算法级贡献, 只读预注册验证) --
+R190_FEDF_BRIDGE_OPTIMALITY_THEOREM: Dict[str, Any] = {
+    "design": (
+        "用户要求创新点达到 TCCN 算法/机制级别。把 C8 从'经验验证的排序规则'升格为"
+        "可证明最优: docs/fedf_optimality_R190.md 给出模型归约(时隙批服务桥: 单位"
+        "作业 + release r_f + 有效到期 e_f=min(r_f+2, l_f); deadline_miss=0/purge~0"
+        "实证支持 freshness 窗先绑定 -> agreeable deadlines)、定理 1(交换论证: 每槽"
+        "服务 e_f 最小的 <=C 个可服务 pending 流, 对任意到达序列最大化按期服务数)、"
+        "推论 1(残差 = 到达 - 离线二部匹配最优, 策略无关容量证书, Hall/min-cut)、"
+        "推论 2(与 L 引理的逐层最优条件分解: 桥侧定理 1 + 到达轮廓侧均衡, 5G 解码层"
+        "随机竞争不作最优性声称)。非平凡性: 经典 EDF 最优性 ([RW33] Liu&Layland "
+        "1973 / [RW34] Dertouzos 1974) 为抢占式单处理器, 批服务槽同步模型需独立"
+        "交换论证; 双约束塌缩 + 过载 regime + 容量证书为本文新增。"
+    ),
+    "verification": (
+        "预注册探针 tools/r190_fedf_optimality_verify.py (判据 V1-V4 运行前落盘) "
+        "-> logs/r190_fedf_optimality_verify.json (40 格 = R189 S3 六格 x seeds "
+        "42..46 + R188 heavy agent 两场景 x seeds 42..46, 300sf, wall 167.4s; "
+        "离线最优 = scipy maximum_bipartite_matching, 流 x 槽副本 x C)。"
+    ),
+    "verdicts": (
+        "V1 PASS 40/40: 定理模型 EDF == 离线匹配最优逐位相等; V2 PASS 40/40: "
+        "生产 G1 (pending cap=24 + purge + aos 门) shortfall=0 — cap 丢弃只命中"
+        "本就不可服务的流; V3 PASS: G0 <= 最优全格 + static G0 与 R173/R182 登记"
+        "值逐位 crosscheck + G1-G0 与 R188/R189 排序增益同源; V4 证书: abp 工作"
+        "点 beta 1285 / P 1406 流/300sf, agent beta 1677 / P 2019, aligned "
+        "beta 62 / P 37 (欠载相趋零, 与 R187 W<=2 一致)。"
+    ),
+    "adjudication": (
+        "C8 升格为算法级贡献: 可证明最优 (定理 1) + 逐位验证 (40/40 gap=0) + "
+        "容量损失证书 (策略无关)。R189 的'残差 stale 为容量界核心'从经验陈述升格"
+        "为定理证书; Tables III.5/III.6 的排序增益 = 全部可恢复排序损失 (最优 - "
+        "G0, 逐位达到)。正文 v3.8 §III-G Theorem 1 块 + Abstract/§I-E C8 "
+        "provably-optimal 子句 + References [RW33][RW34] (32->34); G0 387->392 "
+        "tokens 0 diffs; 标准 §14.2 第 6 项/§15.3 第 4 项/§15.4 第 10 条同步。"
+        "剩余投稿包跟进项: S3 叠加 1000sf/phi 网格扩展 (P1), Fig.15 (P1), 红队"
+        "Q11/§VII-C 刷新 (P2), PNG 嵌入/模板/盲测 (P2)。"
+    ),
+    "impact": (
+        "read_only_probe_no_production_change (tools/r190_fedf_optimality_verify."
+        "py + logs/r190_fedf_optimality_verify{,_smoke}.json + docs/fedf_"
+        "optimality_R190.md + 正文/标准/G0 同步)"
+    ),
+    "resolution": "r190_fedf_provably_optimal_40of40_capacity_certificate_2026_09_04",
 }

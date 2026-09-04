@@ -123,8 +123,12 @@ bottleneck. The bridge carries a second, phase-independent failure family
 -- arbitrary injection order under inflow beyond service capacity -- which
 a freshness-aware EDF rule (zero signalling, gateway-local) repairs
 (+753+-16 / +451+-19 e2e on heavy cells; full 5G-gain retention on light
-cells) additively on top of ABP (+702+-28 / +696+-39), for a two-layer
-repair of +87.6% / +75.9% over the collapsed baseline. The operative
+cells); the rule is provably optimal for the slotted batch-service bridge
+model (exchange-argument theorem) and attains the offline matching optimum
+on every tested cell (gap = 0, 40/40), certifying the residual as the
+strategy-independent capacity bound. It composes additively on top of ABP
+(+702+-28 / +696+-39), for a two-layer repair of +87.6% / +75.9% over the
+collapsed baseline. The operative
 knowledge is the observable phase/regime
 configuration, not a learned policy: a rule over periodic share and
 placement selects among production agent, ABP, and spreading (Section V); a
@@ -326,14 +330,18 @@ References [RW1]-[RW32] 全部为真实条目；[RW9][RW14][RW17][RW20][RW23][RW
    effective expiry min(gateway-arrival+2, e2e-deadline) ascending
    (f-EDF, zero signalling, gateway-local) -- +753+-16 / +451+-19 e2e on
    the heavy production cells with the gain *pure ordering*
-   (zero late injections, zero purges), full 5G-gain retention on the
+   (zero late injections, zero purges), and the rule is *provably optimal*
+   for the slotted batch-service bridge model (Theorem 1, exchange
+   argument): it attains the offline bipartite-matching optimum bitwise on
+   every tested cell (gap = 0 in 40/40), certifying the residual loss as
+   the strategy-independent capacity bound; full 5G-gain retention on the
    light cells (0.797 -> 0.983 / 0.951 -> 1.000), per-subframe gain
    stable within 0.7% at 1000 sf, and additive composition with ABP
    (+702+-28 / +696+-39 on top of balance4, ABP-random equivalence
    preserved); the ordering lever scales with gateway inflow, not phase,
    proving the two mechanisms repair orthogonal layers (upstream decode
    collapse vs bridge freshness deaths) for a combined +87.6% / +75.9%
-   over the collapsed baseline [R188 + R189, Section III-G].
+   over the collapsed baseline [R188 + R189 + R190, Section III-G].
 4. **Bounded learning layer, C3' (ablative)**: a periodic-feature CMA-PPO and its
    conserved-load retrain add <=+4.3% e2e over SRp and degrade at phi=1 on
    Poisson; phase mismatch turns the feature agent's random-phase benefit into a
@@ -1017,6 +1025,42 @@ driven to zero -- the light compression disappears.  At 1000 sf the
 per-subframe gain is stable within 0.7% of the 300 sf reference
 (+2528+-10 Poisson, 2.53 flows/sf; +1496+-33 Beta, 1.50 flows/sf).
 
+**Optimality: f-EDF is the optimal bridge policy, not a heuristic (Theorem 1).**
+The bridge is a slotted batch server: unit jobs, release slot r_f (gateway
+arrival), service capacity C per slot, and a single hard *effective expiry*
+e_f = min(r_f + W, l_f) -- the freshness window (W = 2) and the e2e deadline
+collapse into one expiry because the window binds first for essentially every
+flow (the measured late injections and purges above are zero).  Classical
+EDF optimality [RW33], [RW34] addresses preemptive uniprocessors; the
+batch-slotted model needs its own exchange argument:
+
+> **Theorem 1.** For any arrival sequence, the policy that each slot serves
+> the C servable pending flows with the smallest effective expiry maximizes
+> the number of on-time services.
+>
+> *Proof sketch.*  Exchange argument on the first slot where the policy and
+> an optimal schedule differ: swapping a served later-expiry flow for an
+> unserved earlier-expiry one keeps every subsequent service feasible (the
+> swapped-in flow's expiry is no earlier than the slot at which the
+> swapped-out flow was originally served).  Induction over differing slots.
+> Full proof in the reproducibility package {R190}.
+
+The verification is bitwise, not statistical: on all 40 cells of the
+R188/R189 grids, the theorem-model simulation, the offline bipartite-matching
+optimum (flows x slots, capacity C), and the production f-EDF replay agree
+exactly -- gap = 0 in 40/40 cells, and the pending-cap discipline discards
+only flows that were already unservable (production shortfall = 0 in every
+cell).  Two consequences follow.  (i) The ordering gains of Tables III.5 and
+III.6 are the *entire* recoverable ordering loss: optimum minus the
+production hash rule equals +753 / +451 on the agent heavy cells and
++221..+702 on the factorial cells, attained to the last flow.  (ii) The
+residual under f-EDF is a *capacity certificate* -- arrivals minus the
+matching optimum, strategy-independent by Hall's condition: 1285/1406 total
+flows at the phi=0.75 working point (of which the gb-stage share is the
+~340-380 above), concentrated in overload windows where arrivals exceed
+C x window.  No ordering, admission or learning policy operating at the
+bridge can recover any part of it.
+
 **Composition with ABP (two orthogonal layers).**  Table III.6 crosses the
 three phases of Table III.4 with the two injection policies at phi=0.75
 (static track, 300 sf, seeds 42..46; G0 cells bitwise-identical to the
@@ -1043,8 +1087,9 @@ to the "inflow exceeds bridge capacity" family, which is exactly why it
 composes with ABP: ABP repairs the upstream decode collapse, f-EDF repairs
 the bridge freshness deaths, and on top of balance4 f-EDF still adds
 +702+-28 / +696+-39 with the ABP-random equivalence preserved under the
-new policy.  Second, the residual ~340-380 stale flows under f-EDF at the
-working point are the capacity-bound core that no ordering can recover.
+new policy.  Second, the residual under f-EDF at the working point — the
+~340-380 gb-stage stale flows, 1285/1406 across all stages — is the
+certified capacity bound of Theorem 1, not an ordering artifact.
 The combined two-layer repair reaches 5347+-106 / 5381+-113 e2e against
 the collapsed baseline 2851 / 3059 -- +87.6% / +75.9% -- and is the
 deployable reading of Table V.1's last row.
@@ -1736,3 +1781,10 @@ Communications Magazine, vol. 56, no. 2, pp. 22-27, 2018.
 scheduling scheme for the uplink of 5G-TSN in industrial Internet of Things
 systems," IEEE Transactions on Cognitive Communications and Networking,
 vol. 12, 2026, doi: 10.1109/TCCN.2025.3583193.
+
+[RW33] C. L. Liu and J. W. Layland, "Scheduling algorithms for
+multiprogramming in a hard-real-time environment," Journal of the ACM,
+vol. 20, no. 1, pp. 46-61, 1973.
+
+[RW34] M. L. Dertouzos, "Control robotics: The procedural control of
+physical processes," in Proc. IFIP Congress, 1974, pp. 807-813.

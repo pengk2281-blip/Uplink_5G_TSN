@@ -139,6 +139,23 @@
 > 增第 4 项（C8 一句话 claim）、§15.4 增第 9 条源登记；G0 对表扩展
 > （verify_manuscript_numbers.py 325→387 tokens 0 diffs）；assumptions
 > R187/R188/R189 登记；roadmap rev18 十二度追记。
+> 同日十三度追记（R190 C8 升格为算法级——可证明最优 + 40/40 逐位验证 +
+> 容量证书，版本号不升）：定理 1（交换论证）——时隙批服务桥模型（单位作业 +
+> release + 有效到期 = freshness×deadline 塌缩，deadline_miss=0/purge≈0 实证
+> 支持归约）下 f-EDF 对任意到达序列最大化按期服务数；推论 = 残差为策略无关
+> 容量证书（Hall/min-cut）。验证探针 tools/r190_fedf_optimality_verify.py →
+> logs/r190_fedf_optimality_verify.json（40 格：R189 S3 六格 × 5 seeds +
+> R188 heavy agent × 5 seeds，wall 167.4s）——V1 定理模型 EDF == 离线匹配
+> 最优 40/40 逐位、V2 生产 G1 shortfall=0 40/40（cap 丢弃只命中本就不可服务
+> 的流）、V3 G0 crosscheck 与 R173/R182 逐位、V4 证书 abp β 1285/P 1406、
+> agent β 1677/P 2019、aligned β 62/P 37（欠载相趋零，与 R187 一致）。
+> 正文 v3.8 §III-G 增 Theorem 1 块 + 定位句（[RW33] Liu&Layland 1973 /
+> [RW34] Dertouzos 1974 经典 EDF 为抢占式单处理器，批服务槽同步模型需独立
+> 交换论证；References 32→34 全被引用）；Abstract/§I-E C8 增"provably
+> optimal + 40/40 + capacity certificate"子句；G0 387→392 tokens 0 diffs；
+> §14.2 第 6 项/§15.3 第 4 项/§15.4 第 10 条同步；assumptions R190 登记；
+> roadmap rev18 十四度追记。理论文档 docs/fedf_optimality_R190.md（模型+
+> 定理+证明+推论 2 逐层最优分解）。
 > 版本：v0.15（2026-09-04；v0.15 = R180 负载维度适用域边界闭环（阶段 B item 4）：
 > light(10k)/mid(25k) 与 heavy(50k) 在同一守恒生成器/相位对照/5-seed 配对 CI 下
 > 合成负载×φ 边界——坍缩 onset 随人口左移（β：10k φ*=1.0 → 25k/50k φ*=0.75；
@@ -865,7 +882,8 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
    规则按周期占比在生产 agent / SRp / 相位扩散之间选择（正文 Table V.1）；学习层
    边界（C3'）是"regime 可观测处学习增量小"的实证句，C5'+C3' 共同构成 TCCN 认知
    要素（Abstract 末段 + §I-E 第 6 项）。
-6. 桥层 freshness 感知排序（C8，第二机制正贡献，正文 v3.8 增补）：到达均衡关闭
+6. 桥层 freshness 感知排序（C8，第二机制正贡献，正文 v3.8 增补；R190 升格为
+   算法级——可证明最优）：到达均衡关闭
    相位坍缩族后，bridge 残余失败族是**注入顺序**而非准入（R149/R150：AoS 门 0/31k、
    注入门控 +0.02%）且非 5G 救援层（R188 预注册证伪：GB polling 容量绑定 22.2%/
    55.7% 但 eligible 池重排 A1 EDF/A2 SAVE 均 null，±6 流噪声级）。修复 =
@@ -875,13 +893,19 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
    基线同步 +6.7%/+4.6%）；light 无害且正向（retention 0.797→0.983/0.951→
    1.000，stale 清零，R189 S1）；1000sf 每子帧增益稳定 ≤0.7%（R189 S2）；与
    ABP 叠加 **composes**（balance4 之上 +702±28/+696±39，abp≈random 等价保持，
-   G0 锚点与 R173/R182 逐位 30/30，R189 S3）。机制结论：排序杠杆随网关流入量
-   （5G 解码水平）缩放而非随相位——f-EDF 失败族（"流入>桥容量" freshness 死亡）
-   与相位坍缩族正交，两层可加组合（组合修复 vs 坍缩基线 +87.6%/+75.9%）；论文
-   L168-170 "order inconsequential" 被定量为仅容量内成立。正文 §III-G（Table
-   III.5/III.6）+ Abstract/§I-E 第 3 项/§V（Table V.1 ABP+f-EDF 行、V-B 两层
-   部署解读）/§VII-D 复杂度条目；编号承接已关闭候选 C6（AoS 索引准入）/C7
-   （WCTT 界）。
+   G0 锚点与 R173/R182 逐位 30/30，R189 S3）。**R190 定理 1（交换论证）：该策略
+   在时隙批服务桥模型（单位作业 + release + 有效到期 = freshness×deadline 塌缩）
+   下对任意到达序列最大化按期服务数——40/40 格定理模型 EDF == 离线二部匹配最优
+   == 生产 G1 逐位相等（gap=0、shortfall=0），残差升格为策略无关容量证书
+   （abp 工作点 β 1285/P 1406 流/300sf，Hall/min-cut 界）**；经典 EDF 最优性
+   （[RW33] Liu&Layland 1973 / [RW34] Dertouzos 1974，抢占式单处理器）不覆盖
+   批服务槽同步模型，非平凡性 = 双约束塌缩 + 过载 regime + 容量证书。机制结论：
+   排序杠杆随网关流入量（5G 解码水平）缩放而非随相位——f-EDF 失败族（"流入>桥
+   容量" freshness 死亡）与相位坍缩族正交，两层可加组合（组合修复 vs 坍缩基线
+   +87.6%/+75.9%）；论文 L168-170 "order inconsequential" 被定量为仅容量内
+   成立。正文 §III-G（Theorem 1 块 + Table III.5/III.6）+ Abstract/§I-E 第 3
+   项/§V（Table V.1 ABP+f-EDF 行、V-B 两层部署解读）/§VII-D 复杂度条目；
+   编号承接已关闭候选 C6（AoS 索引准入）/C7（WCTT 界）。
 
 ### 14.3 G 门禁口径重定（§2 按此自检；模板 A 专用条款不再适用）
 
@@ -998,14 +1022,19 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
    Fig.12/13 作为上界对照呈现；
 3. 遮挡负结果（§IV-B）只占主文 ≤1 页 + 附录/补充材料，防止审稿人把"两 FAIL"当
    成本文主体。
-4. C8（正文 v3.8，第二机制正贡献，非 title-level）：一句话 claim = "bridge 的
-   第二失败族是注入顺序而非准入/5G 救援选择——freshness-aware EDF 注入（零信令、
-   网关本地）在 heavy 生产格恢复 +753±16/+451±19 e2e（纯排序：late-injection=0、
-   purge=0），light 无害且正向，1000sf 稳定 ≤0.7%，且与 ABP 正交可加（+702±28/
-   +696±39 on top，组合修复 vs 坍缩基线 +87.6%/+75.9%）"。authority 数据已落盘
-   （logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json），
-   正文 §III-G/Abstract/§I-E 第 3 项/§V 已同步；标题级 claim 仍为 C2'（ABP
-   机制族），C8 为其自然第二层（网关侧），两机制共同构成"两层确定性修复"叙事。
+4. C8（正文 v3.8，第二机制正贡献；R190 起为算法级 claim，非 title-level）：
+   一句话 claim = "bridge 的第二失败族是注入顺序而非准入/5G 救援选择——
+   freshness-aware EDF 注入（零信令、网关本地）在 heavy 生产格恢复 +753±16/
+   +451±19 e2e（纯排序：late-injection=0、purge=0），light 无害且正向，1000sf
+   稳定 ≤0.7%，与 ABP 正交可加（+702±28/+696±39 on top，组合修复 vs 坍缩基线
+   +87.6%/+75.9%）；且该策略在时隙批服务桥模型下**可证明最优**（定理 1 交换
+   论证），40/40 格逐位达到离线匹配最优，残差为策略无关容量证书（1285/1406）"。
+   authority 数据已落盘（logs/perturb_gb_edf_probe.json +
+   logs/perturb_fedf_extension_gate.json + logs/r190_fedf_optimality_verify.json
+   + docs/fedf_optimality_R190.md），正文 §III-G（Theorem 1 块）/Abstract/
+   §I-E 第 3 项/§V/[RW33][RW34] 已同步；标题级 claim 仍为 C2'（ABP 机制族），
+   C8 为其自然第二层（网关侧），两机制共同构成"两层确定性修复、逐层可证最优"
+   叙事。
 
 ### 15.4 数字源唯一性（G0 的写作期强化）
 
@@ -1051,6 +1080,13 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
    R173/R182 已登记行逐位相等 30/30——Table III.6 的 G0 列与 Table III.1/
    III.4 同源同值，不另开数字源）。Abstract/§I-E C8/§III-G/§V/V-B 引用同一
    源；若正文随后加任何 R188/R189 数值 token 必须同步扩 G0。
+10. R190（C8 最优性定理）数字唯一源 = logs/r190_fedf_optimality_verify.json
+   （40 格：R189 S3 六格 × seeds 42..46 + R188 heavy agent × seeds 42..46，
+   300sf，wall 167.4s；V1 gap=0 40/40、V2 shortfall=0 40/40、V3 crosscheck
+   全过、V4 容量证书 abp β 1285/P 1406、agent β 1677/P 2019、aligned β 62/
+   P 37）；正文 §III-G Theorem 1 块的 40/40 与 1285/1406 token 已由 G0 登记
+   到该源（392 tokens 0 diffs）；定理证明全文 = docs/fedf_optimality_R190.md；
+   若正文随后加任何 R190 数值 token 必须同步扩 G0。
 
 ### 15.5 一页纸投稿验收单（T-1 周打印张贴）
 
@@ -1061,8 +1097,8 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
 | 3 | 三句话叙事盲测通过（§15.1） | ☐ | 材料就绪：docs/paper_blindtest_sheet.md（模板/指令/记录表/历轮记录）+ docs/paper_blindtest_reader_packet.md（仅摘要读者包，2026-09-04）；≥2/3 复述出 2/3/3 为人类执行后勾选 |
 | 4 | TCCN 认知要素卡位（§15.2） | ☑ | 正文 v3.6：Abstract 认知句 + §I-E C5'（相位/regime 为可观测配置，规则选择非策略网络）+ Table V.1 决策表 + §V-C Table V.2 对齐域部署规则（阈值=实测坍缩 onset，R173/R176/R180） |
 | 5 | 正贡献净额 ≥1 标题级 claim（§15.3） | ☑ | 正文 v3.6 标题含 "Deterministic Slot-Stagger Repair"（C2' 机制级）+ §I-E C2' 标注 title-level claim（+18.8%/+19.4%、β 全恢复、P 残差边界） |
-| 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 387 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-9，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json） |
-| 7 | 引用 ≥25 且占位全替换（G10） | ☑ | References [RW1]-[RW32] 全真实、32/32 被正文引用 |
+| 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 392 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-10，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json，R190 → logs/r190_fedf_optimality_verify.json） |
+| 7 | 引用 ≥25 且占位全替换（G10） | ☑ | References [RW1]-[RW34] 全真实、34/34 被正文引用（R190 增 [RW33] Liu&Layland 1973 / [RW34] Dertouzos 1974） |
 | 8 | 图全部带 CI + φ1/light 不留白（§10.2） | ☑ | figures/paper_d13/（Fig.12 regime + Fig.13 工作点 + Fig.14 负载×φ 边界，均含 5-seed CI；Fig.14 = tools/paper_load_dimension_summary.py 再生，R180） |
 | 9 | 一键复现整链 --fast 冒烟 PASS（G9） | ☑ | run_templateB_repro（PASS 33/0/0，455s，33 步，含 r184/r185/r186/sum-r183/timetable） |
 | 10 | 复现时长表 + requirements 版本锁（G9） | ☑ | logs/repro_time_table.md（R170-R186 已填，25 行；R186 = 460 cells/8.2s） |

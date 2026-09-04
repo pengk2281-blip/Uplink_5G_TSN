@@ -154,9 +154,22 @@
 > 证伪互补性方向预测）：排序杠杆随网关流入量（5G 解码水平）缩放而非随相位
 > 缩放——f-EDF 失败族 = "流入>桥容量" freshness 死亡族，与相位坍缩族正交；
 > ABP（到达层）× f-EDF（网关层）两层可加组合，组合修复 vs 坍缩基线
-> +87.6%/+76.0%。机制文档 docs/gb_edf_scheduling_R188.md §5；assumptions
+> +87.6%/+75.9%。机制文档 docs/gb_edf_scheduling_R188.md §5；assumptions
 > R189 登记；正文/标准 C8 集成（"freshness-aware EDF bridge injection"）
 > 为写作轮事项待用户决策。
+> rev18 同日十四度追记（R190 C8 升格算法级——可证明最优定理 + 40/40 逐位
+> 验证 + 容量证书，版本号不升）：把 f-EDF 从"经验规则"升格为可证明最优。
+> docs/fedf_optimality_R190.md：模型归约（时隙批服务桥，freshness×deadline
+> 塌缩为单一有效到期）+ 定理 1（交换论证，任意到达序列下最大化按期服务数，
+> 经典 EDF [RW33][RW34] 不覆盖批服务槽同步模型）+ 推论（残差 = 策略无关容量
+> 证书；与 L 引理构成逐层最优条件分解）。验证探针 tools/r190_fedf_optimality_
+> verify.py → logs/r190_fedf_optimality_verify.json（40 格，wall 167.4s）：
+> V1 定理模型 EDF == 离线匹配最优 40/40 逐位、V2 生产 G1 shortfall=0 40/40、
+> V3 G0 crosscheck 逐位、V4 证书 abp β 1285/P 1406、agent β 1677/P 2019、
+> aligned β 62/P 37。正文 v3.8 §III-G Theorem 1 块 + Abstract/§I-E C8
+> provably-optimal 子句 + References 32→34；G0 387→392 tokens 0 diffs；
+> assumptions R190 登记。剩余投稿包项：S3 1000sf/φ 网格（P1）、Fig.15（P1）、
+> 红队 Q11 刷新（P2）、PNG/模板/盲测（P2）。
 > rev18 同日十三度追记（C8 写作轮集成完成，版本号不升）：用户批准后执行——
 > 正文 v3.8 新增 §III-G（第二 bridge 失败族 = 注入顺序 freshness 死亡；
 > Table III.5 heavy 生产格 + Table III.6 相位×顺序 2×3 因子 + 两层正交
@@ -447,7 +460,9 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
   形式精确验证，C7/路径1 关闭）、R188（5G GB 救援选择证伪 + 网关 f-EDF 注入
   强验证——bridge 机制候选，采纳门待决策，docs/gb_edf_scheduling_R188.md）、
   R189（f-EDF 采纳路径扩展门全过：light 无害且正向 / 1000sf 稳定 ≤0.7% / ABP
-  叠加 composes——创新轨第二 bridge 机制采纳，正文/标准 C8 集成待写作轮）。
+  叠加 composes——创新轨第二 bridge 机制采纳，正文/标准 C8 集成待写作轮）、
+  R190（f-EDF 桥模型最优性定理 + 40/40 逐位验证 + 容量证书——C8 升格为算法级
+  贡献，"两层确定性修复、逐层可证最优"叙事成型，docs/fedf_optimality_R190.md）。
 
 ### 1.3 关键文件索引
 

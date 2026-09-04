@@ -733,6 +733,27 @@ def main() -> int:
     need("+%.1f%% / +%.1f%%" % (comb["heavy_beta"], comb["heavy_poisson"]),
          "III-G/Abstract combined two-layer repair")
 
+    # ---------------- R190 optimality-theorem tokens (Sec.III-G Thm 1) ----
+    # Source (standard Sec.15.4 item 10): logs/r190_fedf_optimality_verify.
+    # json (40 cells: R189 S3 factorial + R188 heavy agent, 300 sf, seeds
+    # 42..46).  Tokens: the 40/40 bitwise gap=0 verification and the
+    # certified capacity loss at the phi=0.75 ABP working point.
+    r190 = _load("logs/r190_fedf_optimality_verify.json")
+    rc = r190["cells"]
+    chk(len(rc) == 40, "R190 cell count: got %d want 40" % len(rc))
+    chk(all(c["gap_theorem"] == 0 for c in rc),
+        "R190 theorem gap nonzero in some cell")
+    chk(all(c["prod_g1_shortfall"] == 0 for c in rc),
+        "R190 production shortfall nonzero in some cell")
+    need("40/40", "III-G Theorem 1 verification (40/40 gap = 0)")
+    caploss = {}
+    for scen in ("heavy_beta", "heavy_poisson"):
+        vals = [c["certified_capacity_loss"] for c in rc
+                if c["scenario"] == scen and c["label"] == "abp"]
+        caploss[scen] = _r(np.mean(vals))
+    need("%d/%d" % (caploss["heavy_beta"], caploss["heavy_poisson"]),
+         "III-G certified capacity loss at the working point")
+
     print("checked %d tokens" % checks)
     if fails:
         for f in fails:
