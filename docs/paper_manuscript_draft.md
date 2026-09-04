@@ -77,11 +77,11 @@ ratecost_gate.json）；assumptions R186 登记；主链 32→33 主步（--list
 时长表 24→25 行（R186=460 cells/8.2s）；整链 --fast 复跑 PASS=33/0/0（455s）。
 -->
 
-# Manuscript Draft v3.7 — Phase-Alignment Collapse and Its Deterministic Arrival-
+# Manuscript Draft v3.8 — Phase-Alignment Collapse and Its Deterministic Arrival-
 # Balanced Repair: An Audited Regime Boundary for Mixed-Traffic Grant-Free 5G-TSN
 # Uplinks
 
-> 状态：v3.7（2026-09-04；模板 B：守恒审计 + 对齐坍缩机理/修复边界（含负载维度
+> 状态：v3.8（2026-09-04；模板 B：守恒审计 + 对齐坍缩机理/修复边界（含负载维度
 > 适用域边界，R180/Fig.14）+ 确定性到达均衡机制族（ABP/balance_class/DBP，
 > F1/F2/L + 命题块 P1-P5，R182-R184）+ 学习层 ablative + 确定性专用授权上界
 > （R179，III-E）+ 完整写作骨架（§IV-IX、Related Work、References）；正文与

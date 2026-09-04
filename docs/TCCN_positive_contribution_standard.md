@@ -1128,8 +1128,8 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
 | 1 | G0-G10 全 PASS（§2/§12 状态一致） | ☑ | §2 表（G9/G10 2026-09-04 闭环） |
 | 2 | 红队 13 问逐条有数据回答（§11） | ☑ | docs/paper_redteam_qa.md（13/13，每问引 {Rxxx}+logs+正文节；Q11 于 C8/R190 后刷新、Q13 EDF 定位新增，2026-09-04；投稿包嵌入附录） |
 | 3 | 三句话叙事盲测通过（§15.1） | ☐ | 材料就绪：docs/paper_blindtest_sheet.md（模板/指令/记录表/历轮记录）+ docs/paper_blindtest_reader_packet.md（仅摘要读者包，2026-09-04）；≥2/3 复述出 2/3/3 为人类执行后勾选 |
-| 4 | TCCN 认知要素卡位（§15.2） | ☑ | 正文 v3.6：Abstract 认知句 + §I-E C5'（相位/regime 为可观测配置，规则选择非策略网络）+ Table V.1 决策表 + §V-C Table V.2 对齐域部署规则（阈值=实测坍缩 onset，R173/R176/R180） |
-| 5 | 正贡献净额 ≥1 标题级 claim（§15.3） | ☑ | 正文 v3.6 标题含 "Deterministic Slot-Stagger Repair"（C2' 机制级）+ §I-E C2' 标注 title-level claim（+18.8%/+19.4%、β 全恢复、P 残差边界） |
+| 4 | TCCN 认知要素卡位（§15.2） | ☑ | 正文 v3.8：Abstract 认知句 + §I-E 第 6 项 C5'（相位/regime 为可观测配置，规则选择非策略网络）+ Table V.1 决策表（含 ABP+f-EDF 两层行）+ §V-C Table V.2 对齐域部署规则（阈值=实测坍缩 onset，R173/R176/R180） |
+| 5 | 正贡献净额 ≥1 标题级 claim（§15.3） | ☑ | 正文 v3.8 标题 "Deterministic Arrival-Balanced Repair"（C2' 机制级，title-level）+ §I-E 第 2 项 C2'（ABP 达随机扩散上界 6/6、ABP−SRp 6/6 排除 0、φ1 超专用授权上界）；第二机制正贡献 C8（§I-E 第 3 项：可证明最优 + 40/40 逐位 + 容量证书，R190/R191） |
 | 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 404 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-11，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json，R190 → logs/r190_fedf_optimality_verify.json，R191 → logs/r191_fedf_stacking_fullgrid.json） |
 | 7 | 引用 ≥25 且占位全替换（G10） | ☑ | References [RW1]-[RW34] 全真实、34/34 被正文引用（R190 增 [RW33] Liu&Layland 1973 / [RW34] Dertouzos 1974） |
 | 8 | 图全部带 CI + φ1/light 不留白（§10.2） | ☑ | figures/paper_d13/（Fig.12 regime + Fig.13 工作点 + Fig.14 负载×φ 边界 + Fig.15 两层修复瀑布/φ 网格，均含 5-seed CI；Fig.14 = tools/paper_load_dimension_summary.py、Fig.15 = tools/paper_fedf_fig15.py 再生，R180/R191） |
