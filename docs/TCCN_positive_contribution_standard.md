@@ -156,6 +156,24 @@
 > §14.2 第 6 项/§15.3 第 4 项/§15.4 第 10 条同步；assumptions R190 登记；
 > roadmap rev18 十四度追记。理论文档 docs/fedf_optimality_R190.md（模型+
 > 定理+证明+推论 2 逐层最优分解）。
+> 同日十五度追记（R191 叠加证据全网格升级 + Fig.15 + 红队 13 问，版本号
+> 不升）：关闭 R190 登记的 P1 缺口——预注册探针 tools/r191_fedf_stacking_
+> fullgrid.py → logs/r191_fedf_stacking_fullgrid.json（Stage A static 90 格
+> {β,P}×φ{0.5,0.75,1.0}×{aligned,random,abp}×5 seeds @1000sf + Stage B light
+> agent 10 格）。判词：V1 composes@1000sf PASS 且超出预注册——12/12 scenario×
+> φ 格 CI 排除 0（@φ0.75 +2310±175/+2258±125、@φ1.0 +2010±139/+2011±125、
+> @φ0.5 +2252±192/+2472±87）；V2 无害判据口径 FAIL 但实质最强成立（90/90
+> 格级配对差全 ≥0，FAIL 仅 2 欠载格 CI 含 0 且 per-seed +8..+113 全正）；
+> V5 定理扩展 90/90 逐位（gap=0、shortfall=0）；V6 证书 φ-单调诚实证伪 →
+> 流入量缩放律确认（corr 0.94，守恒负载下流入量/证书对 φ 平坦：β 4348-4380、
+> P 4321-4915 流/1000sf）；V7 锚点与 R177/R182b 逐位 90/90；V8 light 1000sf
+> 无害且正向（β +190.8±14.5/P +30.0±6.0）。正文 §III-G 追加 1000sf φ 网格段
+> + Fig.15（tools/paper_fedf_fig15.py：两层修复瀑布 + φ 网格叠加，图不带
+> token）；红队 Q11 刷新（桥服务顺序 = 真实杠杆）+ Q13 新增（EDF 教科书定位）
+> ——§11 问题清单 12→13、§15.5 第 2 项 13/13；G0 392→404 tokens 0 diffs
+> （§15.4 第 11 条源登记）；一键复现链 +r187a/r187b/r188/r189/r190/r191/
+> fig15（33→40 步）；复现时长表 +6 行；assumptions R191 登记；roadmap rev18
+> 十五度追记。
 > 版本：v0.15（2026-09-04；v0.15 = R180 负载维度适用域边界闭环（阶段 B item 4）：
 > light(10k)/mid(25k) 与 heavy(50k) 在同一守恒生成器/相位对照/5-seed 配对 CI 下
 > 合成负载×φ 边界——坍缩 onset 随人口左移（β：10k φ*=1.0 → 25k/50k φ*=0.75；
@@ -737,8 +755,14 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 10. light 场景为什么只在 φ≥0.75..1.0 才失配、坍缩深度为何随人口加深？"工业
     上行"声称的负载上限如何界定？——R180：φ* 随人口左移（β 10k φ1/25k·50k
     φ0.75；P 10k φ0.75/25k·50k φ0.5）；25k 在 φ0.75 工作点已等同 50k。
-11. AoS 门 0/31k 空转下，本文 e2e 结果与 CQF 有何区别？标题是否过强？
+11. AoS 门 0/31k 空转下，本文 e2e 结果与 CQF 有何区别？桥上是否有
+    主动策略？——刷新（C8/R190 后）：AoS 准入空转但桥的**服务顺序**
+    是真实杠杆（f-EDF 可证明最优 + 容量证书）。
 12. 复杂度与信令增量是多少？相对原方案的实际部署代价？
+13. f-EDF 是不是教科书 EDF 的直接套用？——新增（R190）：不同模型
+    （时隙批服务 + 双约束塌缩）、独立交换论证最优性（40/40 逐位）、
+    经典理论不含的容量证书；被复现论文 "order inconsequential" 仅
+    容量内成立的定量边界。
 
 ---
 
@@ -1087,21 +1111,30 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
    P 37）；正文 §III-G Theorem 1 块的 40/40 与 1285/1406 token 已由 G0 登记
    到该源（392 tokens 0 diffs）；定理证明全文 = docs/fedf_optimality_R190.md；
    若正文随后加任何 R190 数值 token 必须同步扩 G0。
+11. R191（叠加全网格升级）数字唯一源 = logs/r191_fedf_stacking_fullgrid.json
+   （Stage A static 90 格：{β,P}_heavy × φ{0.5,0.75,1.0} × {aligned,random,
+   abp} × seeds 42..46 @1000sf，G0 锚点与 R177/R182b 逐位 90/90；Stage B
+   light agent 10 格 @1000sf）；正文 §III-G 1000sf φ 网格段 token（+2310±175/
+   +2258±125、+2010±139/+2011±125、+2252±192/+2472±87、90/90、all 90 ≥ 0、
+   +8..+113、4348-4380、4321-4915、0.94）已由 G0 登记到该源（404 tokens
+   0 diffs）；Fig.15（figures/paper_d13/fig15_fedf_two_layer.png）数字 token
+   不取自图（tools/paper_fedf_fig15.py 再生， plotted 值存 logs/fedf_fig15_
+   summary.json 仅供溯源）；若正文随后加任何 R191 数值 token 必须同步扩 G0。
 
 ### 15.5 一页纸投稿验收单（T-1 周打印张贴）
 
 | # | 项目 | 判定 | 证据位置 |
 | --- | --- | --- | --- |
 | 1 | G0-G10 全 PASS（§2/§12 状态一致） | ☑ | §2 表（G9/G10 2026-09-04 闭环） |
-| 2 | 红队 12 问逐条有数据回答（§11） | ☑ | docs/paper_redteam_qa.md（12/12，每问引 {Rxxx}+logs+正文节，2026-09-04；投稿包嵌入附录） |
+| 2 | 红队 13 问逐条有数据回答（§11） | ☑ | docs/paper_redteam_qa.md（13/13，每问引 {Rxxx}+logs+正文节；Q11 于 C8/R190 后刷新、Q13 EDF 定位新增，2026-09-04；投稿包嵌入附录） |
 | 3 | 三句话叙事盲测通过（§15.1） | ☐ | 材料就绪：docs/paper_blindtest_sheet.md（模板/指令/记录表/历轮记录）+ docs/paper_blindtest_reader_packet.md（仅摘要读者包，2026-09-04）；≥2/3 复述出 2/3/3 为人类执行后勾选 |
 | 4 | TCCN 认知要素卡位（§15.2） | ☑ | 正文 v3.6：Abstract 认知句 + §I-E C5'（相位/regime 为可观测配置，规则选择非策略网络）+ Table V.1 决策表 + §V-C Table V.2 对齐域部署规则（阈值=实测坍缩 onset，R173/R176/R180） |
 | 5 | 正贡献净额 ≥1 标题级 claim（§15.3） | ☑ | 正文 v3.6 标题含 "Deterministic Slot-Stagger Repair"（C2' 机制级）+ §I-E C2' 标注 title-level claim（+18.8%/+19.4%、β 全恢复、P 残差边界） |
-| 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 392 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-10，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json，R190 → logs/r190_fedf_optimality_verify.json） |
+| 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 404 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-11，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json，R190 → logs/r190_fedf_optimality_verify.json，R191 → logs/r191_fedf_stacking_fullgrid.json） |
 | 7 | 引用 ≥25 且占位全替换（G10） | ☑ | References [RW1]-[RW34] 全真实、34/34 被正文引用（R190 增 [RW33] Liu&Layland 1973 / [RW34] Dertouzos 1974） |
-| 8 | 图全部带 CI + φ1/light 不留白（§10.2） | ☑ | figures/paper_d13/（Fig.12 regime + Fig.13 工作点 + Fig.14 负载×φ 边界，均含 5-seed CI；Fig.14 = tools/paper_load_dimension_summary.py 再生，R180） |
-| 9 | 一键复现整链 --fast 冒烟 PASS（G9） | ☑ | run_templateB_repro（PASS 33/0/0，455s，33 步，含 r184/r185/r186/sum-r183/timetable） |
-| 10 | 复现时长表 + requirements 版本锁（G9） | ☑ | logs/repro_time_table.md（R170-R186 已填，25 行；R186 = 460 cells/8.2s） |
+| 8 | 图全部带 CI + φ1/light 不留白（§10.2） | ☑ | figures/paper_d13/（Fig.12 regime + Fig.13 工作点 + Fig.14 负载×φ 边界 + Fig.15 两层修复瀑布/φ 网格，均含 5-seed CI；Fig.14 = tools/paper_load_dimension_summary.py、Fig.15 = tools/paper_fedf_fig15.py 再生，R180/R191） |
+| 9 | 一键复现整链 --fast 冒烟 PASS（G9） | ☑ | run_templateB_repro（40 步，含 r187a/r187b/r188/r189/r190/r191/fig15；R191 后复跑结果见 logs/r191_chain_fast_smoke.log） |
+| 10 | 复现时长表 + requirements 版本锁（G9） | ☑ | logs/repro_time_table.md（R170-R191 已填，31 行；R191 = 100 cells/~13 min） |
 
 --- 投稿截止前，10 项全 ☑ 且无遗留 FAIL 才允许创建投稿包。
 

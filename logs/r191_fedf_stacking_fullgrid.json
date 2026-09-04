@@ -1,0 +1,3399 @@
+{
+ "generated_at": "2026-09-04T22:21:48",
+ "sf": 1000,
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "smoke": false,
+ "note": "R191 read-only pre-registered stacking upgrade; production config/code unchanged",
+ "reference": {
+  "R177": "logs/perturb_static_e2e_gate_1000sf.json",
+  "R182b": "logs/perturb_arrival_balance_gate_1000sf.json",
+  "R189": "logs/perturb_fedf_extension_gate.json",
+  "R190": "logs/r190_fedf_optimality_verify.json"
+ },
+ "stage_a": {
+  "sf": 1000,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "cells": [
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 42,
+    "gb5g": 14960,
+    "arrived": 14960,
+    "G0_e2e": 11898,
+    "G1_e2e": 13393,
+    "G0_stale_gb": 1595,
+    "G1_stale_gb": 157,
+    "G1_cap_discard": 0,
+    "offline_optimum": 13393,
+    "theorem_edf": 13393,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1567,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 43,
+    "gb5g": 15025,
+    "arrived": 15025,
+    "G0_e2e": 11915,
+    "G1_e2e": 13360,
+    "G0_stale_gb": 1491,
+    "G1_stale_gb": 149,
+    "G1_cap_discard": 0,
+    "offline_optimum": 13360,
+    "theorem_edf": 13360,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1665,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 44,
+    "gb5g": 14898,
+    "arrived": 14898,
+    "G0_e2e": 11837,
+    "G1_e2e": 13378,
+    "G0_stale_gb": 1566,
+    "G1_stale_gb": 194,
+    "G1_cap_discard": 1,
+    "offline_optimum": 13378,
+    "theorem_edf": 13378,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1520,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 45,
+    "gb5g": 15326,
+    "arrived": 15326,
+    "G0_e2e": 12035,
+    "G1_e2e": 13613,
+    "G0_stale_gb": 1663,
+    "G1_stale_gb": 184,
+    "G1_cap_discard": 5,
+    "offline_optimum": 13613,
+    "theorem_edf": 13613,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1713,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 46,
+    "gb5g": 14874,
+    "arrived": 14874,
+    "G0_e2e": 11845,
+    "G1_e2e": 13336,
+    "G0_stale_gb": 1474,
+    "G1_stale_gb": 141,
+    "G1_cap_discard": 3,
+    "offline_optimum": 13336,
+    "theorem_edf": 13336,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1538,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 42,
+    "gb5g": 20705,
+    "arrived": 20705,
+    "G0_e2e": 14929,
+    "G1_e2e": 16946,
+    "G0_stale_gb": 3137,
+    "G1_stale_gb": 879,
+    "G1_cap_discard": 50,
+    "offline_optimum": 16946,
+    "theorem_edf": 16946,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3759,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 43,
+    "gb5g": 20137,
+    "arrived": 20137,
+    "G0_e2e": 14543,
+    "G1_e2e": 16623,
+    "G0_stale_gb": 2944,
+    "G1_stale_gb": 790,
+    "G1_cap_discard": 34,
+    "offline_optimum": 16623,
+    "theorem_edf": 16623,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3514,
+    "wall_s": 5.7
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 44,
+    "gb5g": 22040,
+    "arrived": 22040,
+    "G0_e2e": 15614,
+    "G1_e2e": 17975,
+    "G0_stale_gb": 3106,
+    "G1_stale_gb": 742,
+    "G1_cap_discard": 27,
+    "offline_optimum": 17975,
+    "theorem_edf": 17975,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4065,
+    "wall_s": 6.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 45,
+    "gb5g": 23539,
+    "arrived": 23539,
+    "G0_e2e": 15460,
+    "G1_e2e": 17988,
+    "G0_stale_gb": 4299,
+    "G1_stale_gb": 1647,
+    "G1_cap_discard": 173,
+    "offline_optimum": 17988,
+    "theorem_edf": 17988,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5551,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 46,
+    "gb5g": 20295,
+    "arrived": 20294,
+    "G0_e2e": 14658,
+    "G1_e2e": 16662,
+    "G0_stale_gb": 3129,
+    "G1_stale_gb": 946,
+    "G1_cap_discard": 34,
+    "offline_optimum": 16662,
+    "theorem_edf": 16662,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3632,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 42,
+    "gb5g": 21344,
+    "arrived": 21344,
+    "G0_e2e": 15165,
+    "G1_e2e": 17314,
+    "G0_stale_gb": 3206,
+    "G1_stale_gb": 884,
+    "G1_cap_discard": 43,
+    "offline_optimum": 17314,
+    "theorem_edf": 17314,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4030,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 43,
+    "gb5g": 21346,
+    "arrived": 21346,
+    "G0_e2e": 14922,
+    "G1_e2e": 17063,
+    "G0_stale_gb": 3577,
+    "G1_stale_gb": 1379,
+    "G1_cap_discard": 80,
+    "offline_optimum": 17063,
+    "theorem_edf": 17063,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4283,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 44,
+    "gb5g": 22751,
+    "arrived": 22751,
+    "G0_e2e": 15473,
+    "G1_e2e": 17945,
+    "G0_stale_gb": 3819,
+    "G1_stale_gb": 1217,
+    "G1_cap_discard": 76,
+    "offline_optimum": 17945,
+    "theorem_edf": 17945,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4806,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 45,
+    "gb5g": 23017,
+    "arrived": 23017,
+    "G0_e2e": 15371,
+    "G1_e2e": 17730,
+    "G0_stale_gb": 3991,
+    "G1_stale_gb": 1463,
+    "G1_cap_discard": 138,
+    "offline_optimum": 17730,
+    "theorem_edf": 17730,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5287,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 46,
+    "gb5g": 20415,
+    "arrived": 20415,
+    "G0_e2e": 14783,
+    "G1_e2e": 16922,
+    "G0_stale_gb": 2998,
+    "G1_stale_gb": 791,
+    "G1_cap_discard": 26,
+    "offline_optimum": 16922,
+    "theorem_edf": 16922,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3493,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 42,
+    "gb5g": 10345,
+    "arrived": 10345,
+    "G0_e2e": 9401,
+    "G1_e2e": 10113,
+    "G0_stale_gb": 399,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10113,
+    "theorem_edf": 10113,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 232,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 43,
+    "gb5g": 10678,
+    "arrived": 10678,
+    "G0_e2e": 9616,
+    "G1_e2e": 10402,
+    "G0_stale_gb": 402,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10402,
+    "theorem_edf": 10402,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 276,
+    "wall_s": 5.0
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 44,
+    "gb5g": 10043,
+    "arrived": 10043,
+    "G0_e2e": 9220,
+    "G1_e2e": 9876,
+    "G0_stale_gb": 393,
+    "G1_stale_gb": 2,
+    "G1_cap_discard": 0,
+    "offline_optimum": 9876,
+    "theorem_edf": 9876,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 167,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 45,
+    "gb5g": 10406,
+    "arrived": 10406,
+    "G0_e2e": 9437,
+    "G1_e2e": 10157,
+    "G0_stale_gb": 427,
+    "G1_stale_gb": 2,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10157,
+    "theorem_edf": 10157,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 249,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 46,
+    "gb5g": 10524,
+    "arrived": 10524,
+    "G0_e2e": 9604,
+    "G1_e2e": 10335,
+    "G0_stale_gb": 401,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10335,
+    "theorem_edf": 10335,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 189,
+    "wall_s": 5.0
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 42,
+    "gb5g": 21672,
+    "arrived": 21672,
+    "G0_e2e": 15405,
+    "G1_e2e": 17816,
+    "G0_stale_gb": 3236,
+    "G1_stale_gb": 1085,
+    "G1_cap_discard": 40,
+    "offline_optimum": 17816,
+    "theorem_edf": 17816,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3856,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 43,
+    "gb5g": 19923,
+    "arrived": 19923,
+    "G0_e2e": 14971,
+    "G1_e2e": 17204,
+    "G0_stale_gb": 2401,
+    "G1_stale_gb": 482,
+    "G1_cap_discard": 22,
+    "offline_optimum": 17204,
+    "theorem_edf": 17204,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 2719,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 44,
+    "gb5g": 22330,
+    "arrived": 22330,
+    "G0_e2e": 15763,
+    "G1_e2e": 18225,
+    "G0_stale_gb": 3255,
+    "G1_stale_gb": 948,
+    "G1_cap_discard": 27,
+    "offline_optimum": 18225,
+    "theorem_edf": 18225,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4105,
+    "wall_s": 5.7
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 45,
+    "gb5g": 23533,
+    "arrived": 23533,
+    "G0_e2e": 15706,
+    "G1_e2e": 17977,
+    "G0_stale_gb": 4075,
+    "G1_stale_gb": 1587,
+    "G1_cap_discard": 132,
+    "offline_optimum": 17977,
+    "theorem_edf": 17977,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5556,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 46,
+    "gb5g": 21213,
+    "arrived": 21213,
+    "G0_e2e": 15268,
+    "G1_e2e": 17603,
+    "G0_stale_gb": 2904,
+    "G1_stale_gb": 732,
+    "G1_cap_discard": 35,
+    "offline_optimum": 17603,
+    "theorem_edf": 17603,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3610,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 42,
+    "gb5g": 21813,
+    "arrived": 21813,
+    "G0_e2e": 15433,
+    "G1_e2e": 17749,
+    "G0_stale_gb": 3189,
+    "G1_stale_gb": 873,
+    "G1_cap_discard": 40,
+    "offline_optimum": 17749,
+    "theorem_edf": 17749,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4064,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 43,
+    "gb5g": 21138,
+    "arrived": 21138,
+    "G0_e2e": 15110,
+    "G1_e2e": 17174,
+    "G0_stale_gb": 3408,
+    "G1_stale_gb": 1347,
+    "G1_cap_discard": 34,
+    "offline_optimum": 17174,
+    "theorem_edf": 17174,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3964,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 44,
+    "gb5g": 22384,
+    "arrived": 22384,
+    "G0_e2e": 15547,
+    "G1_e2e": 17933,
+    "G0_stale_gb": 3486,
+    "G1_stale_gb": 1072,
+    "G1_cap_discard": 21,
+    "offline_optimum": 17933,
+    "theorem_edf": 17933,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4451,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 45,
+    "gb5g": 23162,
+    "arrived": 23162,
+    "G0_e2e": 15437,
+    "G1_e2e": 17829,
+    "G0_stale_gb": 4003,
+    "G1_stale_gb": 1568,
+    "G1_cap_discard": 100,
+    "offline_optimum": 17829,
+    "theorem_edf": 17829,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5333,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 46,
+    "gb5g": 21823,
+    "arrived": 21823,
+    "G0_e2e": 15505,
+    "G1_e2e": 17897,
+    "G0_stale_gb": 3204,
+    "G1_stale_gb": 966,
+    "G1_cap_discard": 37,
+    "offline_optimum": 17897,
+    "theorem_edf": 17897,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3926,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 42,
+    "gb5g": 3453,
+    "arrived": 3453,
+    "G0_e2e": 3416,
+    "G1_e2e": 3436,
+    "G0_stale_gb": 8,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3436,
+    "theorem_edf": 3436,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 17,
+    "wall_s": 4.7
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 43,
+    "gb5g": 4265,
+    "arrived": 4265,
+    "G0_e2e": 4117,
+    "G1_e2e": 4230,
+    "G0_stale_gb": 50,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 4230,
+    "theorem_edf": 4230,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 35,
+    "wall_s": 4.8
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 44,
+    "gb5g": 3180,
+    "arrived": 3180,
+    "G0_e2e": 3165,
+    "G1_e2e": 3176,
+    "G0_stale_gb": 8,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3176,
+    "theorem_edf": 3176,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4,
+    "wall_s": 4.9
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 45,
+    "gb5g": 3798,
+    "arrived": 3798,
+    "G0_e2e": 3758,
+    "G1_e2e": 3789,
+    "G0_stale_gb": 14,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3789,
+    "theorem_edf": 3789,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 9,
+    "wall_s": 4.8
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 46,
+    "gb5g": 3667,
+    "arrived": 3667,
+    "G0_e2e": 3641,
+    "G1_e2e": 3661,
+    "G0_stale_gb": 13,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3661,
+    "theorem_edf": 3661,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 6,
+    "wall_s": 4.7
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 42,
+    "gb5g": 21809,
+    "arrived": 21809,
+    "G0_e2e": 15069,
+    "G1_e2e": 17211,
+    "G0_stale_gb": 3802,
+    "G1_stale_gb": 1766,
+    "G1_cap_discard": 15,
+    "offline_optimum": 17211,
+    "theorem_edf": 17211,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4598,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 43,
+    "gb5g": 20442,
+    "arrived": 20442,
+    "G0_e2e": 14762,
+    "G1_e2e": 16804,
+    "G0_stale_gb": 3456,
+    "G1_stale_gb": 1820,
+    "G1_cap_discard": 5,
+    "offline_optimum": 16804,
+    "theorem_edf": 16804,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3638,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 44,
+    "gb5g": 20828,
+    "arrived": 20828,
+    "G0_e2e": 15208,
+    "G1_e2e": 17218,
+    "G0_stale_gb": 2903,
+    "G1_stale_gb": 862,
+    "G1_cap_discard": 0,
+    "offline_optimum": 17218,
+    "theorem_edf": 17218,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3610,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 45,
+    "gb5g": 22660,
+    "arrived": 22660,
+    "G0_e2e": 15283,
+    "G1_e2e": 17407,
+    "G0_stale_gb": 4353,
+    "G1_stale_gb": 2472,
+    "G1_cap_discard": 48,
+    "offline_optimum": 17407,
+    "theorem_edf": 17407,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5253,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 46,
+    "gb5g": 20797,
+    "arrived": 20795,
+    "G0_e2e": 14938,
+    "G1_e2e": 16936,
+    "G0_stale_gb": 3382,
+    "G1_stale_gb": 1365,
+    "G1_cap_discard": 17,
+    "offline_optimum": 16936,
+    "theorem_edf": 16936,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3859,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 42,
+    "gb5g": 21564,
+    "arrived": 21564,
+    "G0_e2e": 15104,
+    "G1_e2e": 17188,
+    "G0_stale_gb": 3529,
+    "G1_stale_gb": 1436,
+    "G1_cap_discard": 18,
+    "offline_optimum": 17188,
+    "theorem_edf": 17188,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4376,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 43,
+    "gb5g": 20269,
+    "arrived": 20268,
+    "G0_e2e": 14751,
+    "G1_e2e": 16593,
+    "G0_stale_gb": 3675,
+    "G1_stale_gb": 2052,
+    "G1_cap_discard": 1,
+    "offline_optimum": 16593,
+    "theorem_edf": 16593,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3675,
+    "wall_s": 5.1
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 44,
+    "gb5g": 21839,
+    "arrived": 21838,
+    "G0_e2e": 15313,
+    "G1_e2e": 17297,
+    "G0_stale_gb": 3495,
+    "G1_stale_gb": 1427,
+    "G1_cap_discard": 30,
+    "offline_optimum": 17297,
+    "theorem_edf": 17297,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4541,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 45,
+    "gb5g": 22497,
+    "arrived": 22497,
+    "G0_e2e": 15196,
+    "G1_e2e": 17330,
+    "G0_stale_gb": 4278,
+    "G1_stale_gb": 2382,
+    "G1_cap_discard": 39,
+    "offline_optimum": 17330,
+    "theorem_edf": 17330,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5167,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_beta",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 46,
+    "gb5g": 21221,
+    "arrived": 21221,
+    "G0_e2e": 15186,
+    "G1_e2e": 17191,
+    "G0_stale_gb": 3405,
+    "G1_stale_gb": 1461,
+    "G1_cap_discard": 8,
+    "offline_optimum": 17191,
+    "theorem_edf": 17191,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4030,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 42,
+    "gb5g": 16820,
+    "arrived": 16820,
+    "G0_e2e": 13978,
+    "G1_e2e": 15878,
+    "G0_stale_gb": 1113,
+    "G1_stale_gb": 6,
+    "G1_cap_discard": 0,
+    "offline_optimum": 15878,
+    "theorem_edf": 15878,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 942,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 43,
+    "gb5g": 16441,
+    "arrived": 16441,
+    "G0_e2e": 13816,
+    "G1_e2e": 15557,
+    "G0_stale_gb": 989,
+    "G1_stale_gb": 4,
+    "G1_cap_discard": 0,
+    "offline_optimum": 15557,
+    "theorem_edf": 15557,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 884,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 44,
+    "gb5g": 16470,
+    "arrived": 16470,
+    "G0_e2e": 13951,
+    "G1_e2e": 15713,
+    "G0_stale_gb": 1103,
+    "G1_stale_gb": 6,
+    "G1_cap_discard": 0,
+    "offline_optimum": 15713,
+    "theorem_edf": 15713,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 757,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 45,
+    "gb5g": 16981,
+    "arrived": 16981,
+    "G0_e2e": 13978,
+    "G1_e2e": 15887,
+    "G0_stale_gb": 1288,
+    "G1_stale_gb": 11,
+    "G1_cap_discard": 0,
+    "offline_optimum": 15887,
+    "theorem_edf": 15887,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1094,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "aligned",
+    "seed": 46,
+    "gb5g": 16474,
+    "arrived": 16474,
+    "G0_e2e": 13910,
+    "G1_e2e": 15633,
+    "G0_stale_gb": 1035,
+    "G1_stale_gb": 6,
+    "G1_cap_discard": 0,
+    "offline_optimum": 15633,
+    "theorem_edf": 15633,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 841,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 42,
+    "gb5g": 22506,
+    "arrived": 22506,
+    "G0_e2e": 15777,
+    "G1_e2e": 18321,
+    "G0_stale_gb": 3284,
+    "G1_stale_gb": 662,
+    "G1_cap_discard": 5,
+    "offline_optimum": 18321,
+    "theorem_edf": 18321,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4185,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 43,
+    "gb5g": 21903,
+    "arrived": 21903,
+    "G0_e2e": 15381,
+    "G1_e2e": 18015,
+    "G0_stale_gb": 3022,
+    "G1_stale_gb": 491,
+    "G1_cap_discard": 8,
+    "offline_optimum": 18015,
+    "theorem_edf": 18015,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3888,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 44,
+    "gb5g": 23378,
+    "arrived": 23377,
+    "G0_e2e": 16106,
+    "G1_e2e": 18692,
+    "G0_stale_gb": 3170,
+    "G1_stale_gb": 427,
+    "G1_cap_discard": 0,
+    "offline_optimum": 18692,
+    "theorem_edf": 18692,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4685,
+    "wall_s": 5.7
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 45,
+    "gb5g": 24827,
+    "arrived": 24827,
+    "G0_e2e": 16006,
+    "G1_e2e": 18664,
+    "G0_stale_gb": 4433,
+    "G1_stale_gb": 1546,
+    "G1_cap_discard": 85,
+    "offline_optimum": 18664,
+    "theorem_edf": 18664,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 6163,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "random",
+    "seed": 46,
+    "gb5g": 21741,
+    "arrived": 21741,
+    "G0_e2e": 15498,
+    "G1_e2e": 17943,
+    "G0_stale_gb": 3120,
+    "G1_stale_gb": 693,
+    "G1_cap_discard": 6,
+    "offline_optimum": 17943,
+    "theorem_edf": 17943,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3798,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 42,
+    "gb5g": 22695,
+    "arrived": 22694,
+    "G0_e2e": 15850,
+    "G1_e2e": 18292,
+    "G0_stale_gb": 3198,
+    "G1_stale_gb": 613,
+    "G1_cap_discard": 7,
+    "offline_optimum": 18292,
+    "theorem_edf": 18292,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4402,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 43,
+    "gb5g": 23109,
+    "arrived": 23109,
+    "G0_e2e": 15762,
+    "G1_e2e": 18134,
+    "G0_stale_gb": 3837,
+    "G1_stale_gb": 1307,
+    "G1_cap_discard": 26,
+    "offline_optimum": 18134,
+    "theorem_edf": 18134,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4975,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 44,
+    "gb5g": 23825,
+    "arrived": 23825,
+    "G0_e2e": 16038,
+    "G1_e2e": 18597,
+    "G0_stale_gb": 3701,
+    "G1_stale_gb": 845,
+    "G1_cap_discard": 44,
+    "offline_optimum": 18597,
+    "theorem_edf": 18597,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5228,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 45,
+    "gb5g": 24504,
+    "arrived": 24504,
+    "G0_e2e": 15881,
+    "G1_e2e": 18363,
+    "G0_stale_gb": 4254,
+    "G1_stale_gb": 1370,
+    "G1_cap_discard": 65,
+    "offline_optimum": 18363,
+    "theorem_edf": 18363,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 6141,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.5,
+    "label": "abp",
+    "seed": 46,
+    "gb5g": 22007,
+    "arrived": 22006,
+    "G0_e2e": 15671,
+    "G1_e2e": 18178,
+    "G0_stale_gb": 3086,
+    "G1_stale_gb": 553,
+    "G1_cap_discard": 7,
+    "offline_optimum": 18178,
+    "theorem_edf": 18178,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3828,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 42,
+    "gb5g": 10893,
+    "arrived": 10893,
+    "G0_e2e": 10176,
+    "G1_e2e": 10791,
+    "G0_stale_gb": 274,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10791,
+    "theorem_edf": 10791,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 102,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 43,
+    "gb5g": 11053,
+    "arrived": 11053,
+    "G0_e2e": 10218,
+    "G1_e2e": 10896,
+    "G0_stale_gb": 314,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10896,
+    "theorem_edf": 10896,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 157,
+    "wall_s": 5.1
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 44,
+    "gb5g": 10706,
+    "arrived": 10706,
+    "G0_e2e": 10102,
+    "G1_e2e": 10646,
+    "G0_stale_gb": 244,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10646,
+    "theorem_edf": 10646,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 60,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 45,
+    "gb5g": 10973,
+    "arrived": 10973,
+    "G0_e2e": 10271,
+    "G1_e2e": 10881,
+    "G0_stale_gb": 305,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10881,
+    "theorem_edf": 10881,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 92,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "aligned",
+    "seed": 46,
+    "gb5g": 10984,
+    "arrived": 10983,
+    "G0_e2e": 10224,
+    "G1_e2e": 10885,
+    "G0_stale_gb": 307,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 10885,
+    "theorem_edf": 10885,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 98,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 42,
+    "gb5g": 21915,
+    "arrived": 21915,
+    "G0_e2e": 15555,
+    "G1_e2e": 17950,
+    "G0_stale_gb": 3310,
+    "G1_stale_gb": 1034,
+    "G1_cap_discard": 4,
+    "offline_optimum": 17950,
+    "theorem_edf": 17950,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3965,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 43,
+    "gb5g": 20083,
+    "arrived": 20082,
+    "G0_e2e": 15118,
+    "G1_e2e": 17385,
+    "G0_stale_gb": 2368,
+    "G1_stale_gb": 337,
+    "G1_cap_discard": 1,
+    "offline_optimum": 17385,
+    "theorem_edf": 17385,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 2697,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 44,
+    "gb5g": 22663,
+    "arrived": 22662,
+    "G0_e2e": 15830,
+    "G1_e2e": 18239,
+    "G0_stale_gb": 3300,
+    "G1_stale_gb": 942,
+    "G1_cap_discard": 12,
+    "offline_optimum": 18239,
+    "theorem_edf": 18239,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4423,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 45,
+    "gb5g": 23920,
+    "arrived": 23920,
+    "G0_e2e": 15917,
+    "G1_e2e": 18298,
+    "G0_stale_gb": 4084,
+    "G1_stale_gb": 1742,
+    "G1_cap_discard": 102,
+    "offline_optimum": 18298,
+    "theorem_edf": 18298,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5622,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "random",
+    "seed": 46,
+    "gb5g": 21606,
+    "arrived": 21606,
+    "G0_e2e": 15422,
+    "G1_e2e": 17802,
+    "G0_stale_gb": 2989,
+    "G1_stale_gb": 785,
+    "G1_cap_discard": 7,
+    "offline_optimum": 17802,
+    "theorem_edf": 17802,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3804,
+    "wall_s": 5.7
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 42,
+    "gb5g": 21965,
+    "arrived": 21964,
+    "G0_e2e": 15631,
+    "G1_e2e": 17863,
+    "G0_stale_gb": 3101,
+    "G1_stale_gb": 835,
+    "G1_cap_discard": 9,
+    "offline_optimum": 17863,
+    "theorem_edf": 17863,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4101,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 43,
+    "gb5g": 21376,
+    "arrived": 21376,
+    "G0_e2e": 15269,
+    "G1_e2e": 17368,
+    "G0_stale_gb": 3357,
+    "G1_stale_gb": 1339,
+    "G1_cap_discard": 8,
+    "offline_optimum": 17368,
+    "theorem_edf": 17368,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4008,
+    "wall_s": 5.3
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 44,
+    "gb5g": 22553,
+    "arrived": 22553,
+    "G0_e2e": 15679,
+    "G1_e2e": 17983,
+    "G0_stale_gb": 3483,
+    "G1_stale_gb": 1122,
+    "G1_cap_discard": 20,
+    "offline_optimum": 17983,
+    "theorem_edf": 17983,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4570,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 45,
+    "gb5g": 23990,
+    "arrived": 23989,
+    "G0_e2e": 15855,
+    "G1_e2e": 18221,
+    "G0_stale_gb": 4207,
+    "G1_stale_gb": 1815,
+    "G1_cap_discard": 78,
+    "offline_optimum": 18221,
+    "theorem_edf": 18221,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5768,
+    "wall_s": 5.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 0.75,
+    "label": "abp",
+    "seed": 46,
+    "gb5g": 22091,
+    "arrived": 22091,
+    "G0_e2e": 15595,
+    "G1_e2e": 17884,
+    "G0_stale_gb": 3254,
+    "G1_stale_gb": 996,
+    "G1_cap_discard": 13,
+    "offline_optimum": 17884,
+    "theorem_edf": 17884,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4207,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 42,
+    "gb5g": 3536,
+    "arrived": 3536,
+    "G0_e2e": 3509,
+    "G1_e2e": 3531,
+    "G0_stale_gb": 9,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3531,
+    "theorem_edf": 3531,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5,
+    "wall_s": 4.9
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 43,
+    "gb5g": 4174,
+    "arrived": 4174,
+    "G0_e2e": 4049,
+    "G1_e2e": 4137,
+    "G0_stale_gb": 45,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 4137,
+    "theorem_edf": 4137,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 37,
+    "wall_s": 4.6
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 44,
+    "gb5g": 3203,
+    "arrived": 3203,
+    "G0_e2e": 3194,
+    "G1_e2e": 3202,
+    "G0_stale_gb": 2,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3202,
+    "theorem_edf": 3202,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 1,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 45,
+    "gb5g": 3777,
+    "arrived": 3777,
+    "G0_e2e": 3734,
+    "G1_e2e": 3763,
+    "G0_stale_gb": 19,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3763,
+    "theorem_edf": 3763,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 14,
+    "wall_s": 4.9
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "aligned",
+    "seed": 46,
+    "gb5g": 3697,
+    "arrived": 3697,
+    "G0_e2e": 3663,
+    "G1_e2e": 3693,
+    "G0_stale_gb": 10,
+    "G1_stale_gb": 0,
+    "G1_cap_discard": 0,
+    "offline_optimum": 3693,
+    "theorem_edf": 3693,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4,
+    "wall_s": 4.9
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 42,
+    "gb5g": 21754,
+    "arrived": 21754,
+    "G0_e2e": 15110,
+    "G1_e2e": 17163,
+    "G0_stale_gb": 3771,
+    "G1_stale_gb": 1745,
+    "G1_cap_discard": 21,
+    "offline_optimum": 17163,
+    "theorem_edf": 17163,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4591,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 43,
+    "gb5g": 20370,
+    "arrived": 20370,
+    "G0_e2e": 14610,
+    "G1_e2e": 16704,
+    "G0_stale_gb": 3645,
+    "G1_stale_gb": 1953,
+    "G1_cap_discard": 8,
+    "offline_optimum": 16704,
+    "theorem_edf": 16704,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3666,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 44,
+    "gb5g": 20972,
+    "arrived": 20972,
+    "G0_e2e": 15359,
+    "G1_e2e": 17363,
+    "G0_stale_gb": 2945,
+    "G1_stale_gb": 901,
+    "G1_cap_discard": 2,
+    "offline_optimum": 17363,
+    "theorem_edf": 17363,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3609,
+    "wall_s": 5.7
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 45,
+    "gb5g": 22653,
+    "arrived": 22653,
+    "G0_e2e": 15370,
+    "G1_e2e": 17370,
+    "G0_stale_gb": 4352,
+    "G1_stale_gb": 2438,
+    "G1_cap_discard": 74,
+    "offline_optimum": 17370,
+    "theorem_edf": 17370,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5283,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "random",
+    "seed": 46,
+    "gb5g": 20603,
+    "arrived": 20602,
+    "G0_e2e": 14803,
+    "G1_e2e": 16786,
+    "G0_stale_gb": 3276,
+    "G1_stale_gb": 1319,
+    "G1_cap_discard": 4,
+    "offline_optimum": 16786,
+    "theorem_edf": 16786,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3816,
+    "wall_s": 5.4
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 42,
+    "gb5g": 21256,
+    "arrived": 21255,
+    "G0_e2e": 14992,
+    "G1_e2e": 16994,
+    "G0_stale_gb": 3501,
+    "G1_stale_gb": 1434,
+    "G1_cap_discard": 24,
+    "offline_optimum": 16994,
+    "theorem_edf": 16994,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4261,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 43,
+    "gb5g": 19905,
+    "arrived": 19905,
+    "G0_e2e": 14539,
+    "G1_e2e": 16398,
+    "G0_stale_gb": 3549,
+    "G1_stale_gb": 2050,
+    "G1_cap_discard": 2,
+    "offline_optimum": 16398,
+    "theorem_edf": 16398,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 3507,
+    "wall_s": 5.2
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 44,
+    "gb5g": 21772,
+    "arrived": 21772,
+    "G0_e2e": 15206,
+    "G1_e2e": 17194,
+    "G0_stale_gb": 3579,
+    "G1_stale_gb": 1482,
+    "G1_cap_discard": 23,
+    "offline_optimum": 17194,
+    "theorem_edf": 17194,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4578,
+    "wall_s": 5.8
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 45,
+    "gb5g": 22671,
+    "arrived": 22670,
+    "G0_e2e": 15339,
+    "G1_e2e": 17445,
+    "G0_stale_gb": 4279,
+    "G1_stale_gb": 2336,
+    "G1_cap_discard": 46,
+    "offline_optimum": 17445,
+    "theorem_edf": 17445,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 5225,
+    "wall_s": 5.5
+   },
+   {
+    "scenario": "heavy_poisson",
+    "phi": 1.0,
+    "label": "abp",
+    "seed": 46,
+    "gb5g": 21285,
+    "arrived": 21285,
+    "G0_e2e": 15153,
+    "G1_e2e": 17252,
+    "G0_stale_gb": 3481,
+    "G1_stale_gb": 1523,
+    "G1_cap_discard": 2,
+    "offline_optimum": 17252,
+    "theorem_edf": 17252,
+    "gap_theorem": 0,
+    "prod_shortfall": 0,
+    "certified_capacity_loss": 4033,
+    "wall_s": 5.4
+   }
+  ],
+  "verdicts": {
+   "heavy_beta@0.5@aligned": {
+    "mean": 1510.0,
+    "ci_lo": 1446.6994871265051,
+    "ci_hi": 1573.3005128734949,
+    "n": 5
+   },
+   "heavy_beta@0.5@random": {
+    "mean": 2198.0,
+    "ci_lo": 1906.9429938207777,
+    "ci_hi": 2489.0570061792223,
+    "n": 5
+   },
+   "heavy_beta@0.5@abp": {
+    "mean": 2252.0,
+    "ci_lo": 2060.0956170518575,
+    "ci_hi": 2443.9043829481425,
+    "n": 5
+   },
+   "heavy_beta@0.75@aligned": {
+    "mean": 721.0,
+    "ci_lo": 663.3193947031457,
+    "ci_hi": 778.6806052968543,
+    "n": 5
+   },
+   "heavy_beta@0.75@random": {
+    "mean": 2342.4,
+    "ci_lo": 2224.3909576049036,
+    "ci_hi": 2460.4090423950965,
+    "n": 5
+   },
+   "heavy_beta@0.75@abp": {
+    "mean": 2310.0,
+    "ci_lo": 2134.6482026394406,
+    "ci_hi": 2485.3517973605594,
+    "n": 5
+   },
+   "heavy_beta@1@aligned": {
+    "mean": 39.0,
+    "ci_lo": -13.112920536397517,
+    "ci_hi": 91.11292053639752,
+    "n": 5
+   },
+   "heavy_beta@1@random": {
+    "mean": 2063.2,
+    "ci_lo": 1981.2200806992917,
+    "ci_hi": 2145.1799193007078,
+    "n": 5
+   },
+   "heavy_beta@1@abp": {
+    "mean": 2009.8,
+    "ci_lo": 1871.2879425818442,
+    "ci_hi": 2148.3120574181557,
+    "n": 5
+   },
+   "heavy_poisson@0.5@aligned": {
+    "mean": 1807.0,
+    "ci_lo": 1695.0951397957792,
+    "ci_hi": 1918.9048602042208,
+    "n": 5
+   },
+   "heavy_poisson@0.5@random": {
+    "mean": 2573.4,
+    "ci_lo": 2468.8875842240377,
+    "ci_hi": 2677.9124157759625,
+    "n": 5
+   },
+   "heavy_poisson@0.5@abp": {
+    "mean": 2472.4,
+    "ci_lo": 2385.0561965115357,
+    "ci_hi": 2559.7438034884644,
+    "n": 5
+   },
+   "heavy_poisson@0.75@aligned": {
+    "mean": 621.6,
+    "ci_lo": 556.6845996715174,
+    "ci_hi": 686.5154003284827,
+    "n": 5
+   },
+   "heavy_poisson@0.75@random": {
+    "mean": 2366.4,
+    "ci_lo": 2295.8564359430256,
+    "ci_hi": 2436.9435640569745,
+    "n": 5
+   },
+   "heavy_poisson@0.75@abp": {
+    "mean": 2258.0,
+    "ci_lo": 2132.754933672469,
+    "ci_hi": 2383.245066327531,
+    "n": 5
+   },
+   "heavy_poisson@1@aligned": {
+    "mean": 35.4,
+    "ci_lo": -2.7051286369855916,
+    "ci_hi": 73.50512863698559,
+    "n": 5
+   },
+   "heavy_poisson@1@random": {
+    "mean": 2026.8,
+    "ci_lo": 1970.039519878488,
+    "ci_hi": 2083.5604801215122,
+    "n": 5
+   },
+   "heavy_poisson@1@abp": {
+    "mean": 2010.8,
+    "ci_lo": 1885.886503558963,
+    "ci_hi": 2135.7134964410366,
+    "n": 5
+   },
+   "V1_composes_overload_domain": {
+    "cells": [
+     "heavy_beta@0.75@abp",
+     "heavy_beta@1@abp",
+     "heavy_poisson@0.75@abp",
+     "heavy_poisson@1@abp"
+    ],
+    "values": {
+     "heavy_beta@0.75@abp": {
+      "mean": 2310.0,
+      "ci_lo": 2134.6482026394406,
+      "ci_hi": 2485.3517973605594,
+      "n": 5
+     },
+     "heavy_beta@1@abp": {
+      "mean": 2009.8,
+      "ci_lo": 1871.2879425818442,
+      "ci_hi": 2148.3120574181557,
+      "n": 5
+     },
+     "heavy_poisson@0.75@abp": {
+      "mean": 2258.0,
+      "ci_lo": 2132.754933672469,
+      "ci_hi": 2383.245066327531,
+      "n": 5
+     },
+     "heavy_poisson@1@abp": {
+      "mean": 2010.8,
+      "ci_lo": 1885.886503558963,
+      "ci_hi": 2135.7134964410366,
+      "n": 5
+     }
+    },
+    "PASS": true
+   },
+   "V2_no_harm_all_static": {
+    "PASS": false
+   },
+   "V3_phi05_descriptive": {
+    "heavy_beta@0.5@abp": {
+     "mean": 2252.0,
+     "ci_lo": 2060.0956170518575,
+     "ci_hi": 2443.9043829481425,
+     "n": 5
+    },
+    "heavy_poisson@0.5@abp": {
+     "mean": 2472.4,
+     "ci_lo": 2385.0561965115357,
+     "ci_hi": 2559.7438034884644,
+     "n": 5
+    }
+   },
+   "V4_inflow_scaling": {
+    "PASS": true
+   },
+   "V5_theorem_all_cells": {
+    "gap_zero_all": true,
+    "shortfall_le_cap_all": true,
+    "PASS": true
+   },
+   "V6_certificate_scaling": {
+    "cert_by_phi": {
+     "heavy_beta": [
+      4379.8,
+      4347.6,
+      4357.8
+     ],
+     "heavy_poisson": [
+      4914.8,
+      4530.8,
+      4320.8
+     ]
+    },
+    "PASS": false
+   },
+   "V7_audit_bitwise": {
+    "issues": [],
+    "PASS": true
+   }
+  },
+  "wall_s": 1138.1
+ },
+ "stage_b": {
+  "sf": 1000,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "cells_by_combo": {
+   "beta_light": [
+    {
+     "seed": 42,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 6559,
+      "mcg_no_gb": 5791
+     },
+     "binding": {
+      "calls": 608,
+      "binding": 3,
+      "eligible_mean": 2.0213815789473686,
+      "eligible_max": 7
+     },
+     "stage_elapsed_s": 5.729716539382935,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 5746,
+       "arrived": 5791,
+       "injected": 5746,
+       "attempted": 5746,
+       "discarded": 45,
+       "buckets": {
+        "stale CL gf 1-4": 25,
+        "stale ES gf 1-4": 18,
+        "stale LA gf 1-4": 2
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1737,
+        "success CL gf 1-4": 3420,
+        "success LA gf 1-4": 545,
+        "success CL gf 5-8": 31,
+        "success ES gf 5-8": 7,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5746,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 45
+      },
+      "A0_pollingxG0_hash": {
+       "success": 6358,
+       "arrived": 6559,
+       "injected": 6358,
+       "attempted": 6358,
+       "discarded": 201,
+       "buckets": {
+        "stale CL gf 1-4": 67,
+        "stale CL gb 9-12": 38,
+        "stale CL gb 5-8": 34,
+        "stale ES gf 1-4": 42,
+        "stale LA gb 9-12": 6,
+        "stale LA gf 1-4": 11,
+        "stale LA gb 5-8": 3
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1713,
+        "success CL gf 1-4": 3378,
+        "success LA gf 1-4": 536,
+        "success CL gb 9-12": 358,
+        "success CL gf 5-8": 31,
+        "success LA gb 9-12": 42,
+        "success CL gb 5-8": 247,
+        "success LA gb 5-8": 40,
+        "success ES gf 5-8": 7,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 13.261958211017093,
+       "imp_e2e_pct": 10.650887573964498,
+       "retention": 0.80311575443787,
+       "stage_success_split": {
+        "gf": 5671,
+        "gb": 687
+       },
+       "stale_gb_stage": 81,
+       "stale_total": 201
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 5791,
+       "arrived": 5791,
+       "injected": 5791,
+       "attempted": 5791,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success ES gf 1-4": 1755,
+        "success CL gf 1-4": 3445,
+        "success LA gf 1-4": 547,
+        "success CL gf 5-8": 31,
+        "success ES gf 5-8": 7,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5791,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 6546,
+       "arrived": 6559,
+       "injected": 6546,
+       "attempted": 6546,
+       "discarded": 13,
+       "buckets": {
+        "stale CL gf 1-4": 6,
+        "stale ES gf 1-4": 5,
+        "stale LA gf 1-4": 2
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1750,
+        "success CL gf 1-4": 3439,
+        "success LA gf 1-4": 545,
+        "success CL gb 9-12": 396,
+        "success CL gf 5-8": 31,
+        "success LA gb 9-12": 48,
+        "success CL gb 5-8": 281,
+        "success LA gb 5-8": 43,
+        "success ES gf 5-8": 7,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 13.261958211017093,
+       "imp_e2e_pct": 13.037471939216024,
+       "retention": 0.9830729166666667,
+       "stage_success_split": {
+        "gf": 5778,
+        "gb": 768
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 13
+      }
+     },
+     "cqf_anchor": {
+      "success": 6358,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 43,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 6511,
+      "mcg_no_gb": 5730
+     },
+     "binding": {
+      "calls": 646,
+      "binding": 6,
+      "eligible_mean": 1.9752321981424148,
+      "eligible_max": 7
+     },
+     "stage_elapsed_s": 5.2383739948272705,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 5680,
+       "arrived": 5730,
+       "injected": 5680,
+       "attempted": 5680,
+       "discarded": 50,
+       "buckets": {
+        "stale ES gf 1-4": 17,
+        "stale CL gf 1-4": 31,
+        "stale LA gf 1-4": 2
+       },
+       "success_detail": {
+        "success LA gf 1-4": 565,
+        "success ES gf 1-4": 1648,
+        "success CL gf 1-4": 3421,
+        "success CL gf 5-8": 27,
+        "success LA gf 5-8": 8,
+        "success ES gf 5-8": 11
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5680,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 50
+      },
+      "A0_pollingxG0_hash": {
+       "success": 6306,
+       "arrived": 6511,
+       "injected": 6306,
+       "attempted": 6306,
+       "discarded": 205,
+       "buckets": {
+        "stale ES gf 1-4": 40,
+        "stale LA gf 1-4": 13,
+        "stale CL gf 1-4": 83,
+        "stale CL gb 5-8": 25,
+        "stale LA gb 5-8": 5,
+        "stale CL gb 9-12": 36,
+        "stale LA gb 9-12": 3
+       },
+       "success_detail": {
+        "success LA gf 1-4": 554,
+        "success ES gf 1-4": 1625,
+        "success CL gf 1-4": 3369,
+        "success LA gb 5-8": 55,
+        "success CL gf 5-8": 27,
+        "success LA gf 5-8": 8,
+        "success CL gb 9-12": 343,
+        "success CL gb 5-8": 251,
+        "success LA gb 9-12": 63,
+        "success ES gf 5-8": 11
+       },
+       "imp_5g_pct": 13.630017452006982,
+       "imp_e2e_pct": 11.02112676056338,
+       "retention": 0.8085922706533696,
+       "stage_success_split": {
+        "gf": 5594,
+        "gb": 712
+       },
+       "stale_gb_stage": 69,
+       "stale_total": 205
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 5724,
+       "arrived": 5730,
+       "injected": 5724,
+       "attempted": 5724,
+       "discarded": 6,
+       "buckets": {
+        "stale CL gf 1-4": 4,
+        "stale ES gf 1-4": 2
+       },
+       "success_detail": {
+        "success LA gf 1-4": 567,
+        "success ES gf 1-4": 1663,
+        "success CL gf 1-4": 3448,
+        "success CL gf 5-8": 27,
+        "success LA gf 5-8": 8,
+        "success ES gf 5-8": 11
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5724,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 6
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 6489,
+       "arrived": 6511,
+       "injected": 6489,
+       "attempted": 6489,
+       "discarded": 22,
+       "buckets": {
+        "stale CL gf 1-4": 17,
+        "stale ES gf 1-4": 4,
+        "stale LA gf 1-4": 1
+       },
+       "success_detail": {
+        "success LA gf 1-4": 566,
+        "success ES gf 1-4": 1661,
+        "success CL gf 1-4": 3435,
+        "success LA gb 5-8": 60,
+        "success CL gf 5-8": 27,
+        "success LA gf 5-8": 8,
+        "success CL gb 9-12": 379,
+        "success CL gb 5-8": 276,
+        "success LA gb 9-12": 66,
+        "success ES gf 5-8": 11
+       },
+       "imp_5g_pct": 13.630017452006982,
+       "imp_e2e_pct": 13.364779874213836,
+       "retention": 0.9805401879544849,
+       "stage_success_split": {
+        "gf": 5708,
+        "gb": 781
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 22
+      }
+     },
+     "cqf_anchor": {
+      "success": 6306,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 44,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 6565,
+      "mcg_no_gb": 5739
+     },
+     "binding": {
+      "calls": 647,
+      "binding": 3,
+      "eligible_mean": 1.9938176197836166,
+      "eligible_max": 8
+     },
+     "stage_elapsed_s": 5.196174144744873,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 5687,
+       "arrived": 5739,
+       "injected": 5687,
+       "attempted": 5687,
+       "discarded": 52,
+       "buckets": {
+        "stale ES gf 1-4": 17,
+        "stale CL gf 1-4": 30,
+        "stale LA gf 1-4": 5
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3450,
+        "success ES gf 1-4": 1683,
+        "success LA gf 1-4": 518,
+        "success CL gf 5-8": 25,
+        "success ES gf 5-8": 8,
+        "success LA gf 5-8": 3
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5687,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 52
+      },
+      "A0_pollingxG0_hash": {
+       "success": 6349,
+       "arrived": 6565,
+       "injected": 6349,
+       "attempted": 6349,
+       "discarded": 216,
+       "buckets": {
+        "stale LA gf 1-4": 17,
+        "stale CL gf 1-4": 87,
+        "stale ES gf 1-4": 34,
+        "stale CL gb 9-12": 42,
+        "stale LA gb 9-12": 5,
+        "stale CL gb 5-8": 26,
+        "stale LA gb 5-8": 5
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3393,
+        "success ES gf 1-4": 1666,
+        "success LA gf 1-4": 506,
+        "success CL gf 5-8": 25,
+        "success CL gb 9-12": 408,
+        "success CL gb 5-8": 242,
+        "success LA gb 9-12": 68,
+        "success ES gf 5-8": 8,
+        "success LA gb 5-8": 30,
+        "success LA gf 5-8": 3
+       },
+       "imp_5g_pct": 14.39275135040948,
+       "imp_e2e_pct": 11.640583787585722,
+       "retention": 0.80878099705756,
+       "stage_success_split": {
+        "gf": 5601,
+        "gb": 748
+       },
+       "stale_gb_stage": 78,
+       "stale_total": 216
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 5738,
+       "arrived": 5739,
+       "injected": 5738,
+       "attempted": 5738,
+       "discarded": 1,
+       "buckets": {
+        "stale CL gf 1-4": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3479,
+        "success ES gf 1-4": 1700,
+        "success LA gf 1-4": 523,
+        "success CL gf 5-8": 25,
+        "success ES gf 5-8": 8,
+        "success LA gf 5-8": 3
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5738,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 1
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 6556,
+       "arrived": 6565,
+       "injected": 6556,
+       "attempted": 6556,
+       "discarded": 9,
+       "buckets": {
+        "stale ES gf 1-4": 3,
+        "stale CL gf 1-4": 5,
+        "stale LA gf 1-4": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3475,
+        "success ES gf 1-4": 1697,
+        "success LA gf 1-4": 522,
+        "success CL gf 5-8": 25,
+        "success CL gb 9-12": 450,
+        "success CL gb 5-8": 268,
+        "success LA gb 9-12": 73,
+        "success ES gf 5-8": 8,
+        "success LA gb 5-8": 35,
+        "success LA gf 5-8": 3
+       },
+       "imp_5g_pct": 14.39275135040948,
+       "imp_e2e_pct": 14.255838271174625,
+       "retention": 0.9904873588168422,
+       "stage_success_split": {
+        "gf": 5730,
+        "gb": 826
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 9
+      }
+     },
+     "cqf_anchor": {
+      "success": 6349,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 45,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 6500,
+      "mcg_no_gb": 5770
+     },
+     "binding": {
+      "calls": 590,
+      "binding": 10,
+      "eligible_mean": 2.023728813559322,
+      "eligible_max": 7
+     },
+     "stage_elapsed_s": 5.241336107254028,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 5714,
+       "arrived": 5770,
+       "injected": 5714,
+       "attempted": 5714,
+       "discarded": 56,
+       "buckets": {
+        "stale LA gf 1-4": 3,
+        "stale CL gf 1-4": 33,
+        "stale ES gf 1-4": 20
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1718,
+        "success CL gf 1-4": 3365,
+        "success LA gf 1-4": 592,
+        "success LA gf 5-8": 4,
+        "success CL gf 5-8": 22,
+        "success ES gf 5-8": 13
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5714,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 56
+      },
+      "A0_pollingxG0_hash": {
+       "success": 6309,
+       "arrived": 6500,
+       "injected": 6309,
+       "attempted": 6309,
+       "discarded": 191,
+       "buckets": {
+        "stale CL gb 9-12": 27,
+        "stale CL gf 1-4": 75,
+        "stale LA gf 1-4": 15,
+        "stale LA gb 5-8": 8,
+        "stale CL gb 5-8": 16,
+        "stale ES gf 1-4": 47,
+        "stale LA gb 9-12": 3
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1691,
+        "success CL gf 1-4": 3323,
+        "success LA gf 1-4": 580,
+        "success LA gf 5-8": 4,
+        "success CL gb 9-12": 358,
+        "success CL gf 5-8": 22,
+        "success LA gb 9-12": 57,
+        "success CL gb 5-8": 227,
+        "success LA gb 5-8": 34,
+        "success ES gf 5-8": 13
+       },
+       "imp_5g_pct": 12.65164644714038,
+       "imp_e2e_pct": 10.413020651032552,
+       "retention": 0.8230565637870936,
+       "stage_success_split": {
+        "gf": 5633,
+        "gb": 676
+       },
+       "stale_gb_stage": 54,
+       "stale_total": 191
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 5768,
+       "arrived": 5770,
+       "injected": 5768,
+       "attempted": 5768,
+       "discarded": 2,
+       "buckets": {
+        "stale CL gf 1-4": 2
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1738,
+        "success CL gf 1-4": 3396,
+        "success LA gf 1-4": 595,
+        "success LA gf 5-8": 4,
+        "success CL gf 5-8": 22,
+        "success ES gf 5-8": 13
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5768,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 2
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 6487,
+       "arrived": 6500,
+       "injected": 6487,
+       "attempted": 6487,
+       "discarded": 13,
+       "buckets": {
+        "stale ES gf 1-4": 1,
+        "stale CL gf 1-4": 9,
+        "stale LA gf 1-4": 2,
+        "purge ES gf 1-4": 1
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1736,
+        "success CL gf 1-4": 3389,
+        "success LA gf 1-4": 593,
+        "success LA gf 5-8": 4,
+        "success CL gb 9-12": 385,
+        "success CL gf 5-8": 22,
+        "success LA gb 9-12": 60,
+        "success CL gb 5-8": 243,
+        "success LA gb 5-8": 42,
+        "success ES gf 5-8": 13
+       },
+       "imp_5g_pct": 12.65164644714038,
+       "imp_e2e_pct": 12.465325936199722,
+       "retention": 0.9852730226283891,
+       "stage_success_split": {
+        "gf": 5757,
+        "gb": 730
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 12
+      }
+     },
+     "cqf_anchor": {
+      "success": 6309,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 46,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 6549,
+      "mcg_no_gb": 5752
+     },
+     "binding": {
+      "calls": 605,
+      "binding": 3,
+      "eligible_mean": 1.9834710743801653,
+      "eligible_max": 9
+     },
+     "stage_elapsed_s": 5.384009838104248,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 5706,
+       "arrived": 5752,
+       "injected": 5706,
+       "attempted": 5706,
+       "discarded": 46,
+       "buckets": {
+        "stale CL gf 1-4": 31,
+        "stale ES gf 1-4": 12,
+        "stale LA gf 1-4": 3
+       },
+       "success_detail": {
+        "success LA gf 1-4": 581,
+        "success ES gf 1-4": 1660,
+        "success CL gf 1-4": 3425,
+        "success CL gf 5-8": 22,
+        "success ES gf 5-8": 14,
+        "success LA gf 5-8": 4
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5706,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 46
+      },
+      "A0_pollingxG0_hash": {
+       "success": 6334,
+       "arrived": 6549,
+       "injected": 6334,
+       "attempted": 6334,
+       "discarded": 215,
+       "buckets": {
+        "stale CL gb 5-8": 29,
+        "stale CL gf 1-4": 83,
+        "stale CL gb 9-12": 43,
+        "stale ES gf 1-4": 38,
+        "stale LA gf 1-4": 9,
+        "stale LA gb 9-12": 7,
+        "stale LA gb 5-8": 6
+       },
+       "success_detail": {
+        "success LA gf 1-4": 575,
+        "success ES gf 1-4": 1634,
+        "success CL gf 1-4": 3373,
+        "success CL gb 5-8": 265,
+        "success CL gb 9-12": 340,
+        "success LA gb 9-12": 59,
+        "success CL gf 5-8": 22,
+        "success LA gb 5-8": 48,
+        "success ES gf 5-8": 14,
+        "success LA gf 5-8": 4
+       },
+       "imp_5g_pct": 13.856050069541029,
+       "imp_e2e_pct": 11.005958640028041,
+       "retention": 0.7943070777596147,
+       "stage_success_split": {
+        "gf": 5622,
+        "gb": 712
+       },
+       "stale_gb_stage": 85,
+       "stale_total": 215
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 5752,
+       "arrived": 5752,
+       "injected": 5752,
+       "attempted": 5752,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success LA gf 1-4": 584,
+        "success ES gf 1-4": 1672,
+        "success CL gf 1-4": 3456,
+        "success CL gf 5-8": 22,
+        "success ES gf 5-8": 14,
+        "success LA gf 5-8": 4
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 5752,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 6532,
+       "arrived": 6549,
+       "injected": 6532,
+       "attempted": 6532,
+       "discarded": 17,
+       "buckets": {
+        "stale CL gf 1-4": 13,
+        "stale ES gf 1-4": 3,
+        "stale LA gf 1-4": 1
+       },
+       "success_detail": {
+        "success LA gf 1-4": 583,
+        "success ES gf 1-4": 1669,
+        "success CL gf 1-4": 3443,
+        "success CL gb 5-8": 294,
+        "success CL gb 9-12": 383,
+        "success LA gb 9-12": 66,
+        "success CL gf 5-8": 22,
+        "success LA gb 5-8": 54,
+        "success ES gf 5-8": 14,
+        "success LA gf 5-8": 4
+       },
+       "imp_5g_pct": 13.856050069541029,
+       "imp_e2e_pct": 13.56050069541029,
+       "retention": 0.9786700125470513,
+       "stage_success_split": {
+        "gf": 5735,
+        "gb": 797
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 17
+      }
+     },
+     "cqf_anchor": {
+      "success": 6334,
+      "equals-aos": true
+     }
+    }
+   ],
+   "poisson_light": [
+    {
+     "seed": 42,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 7187,
+      "mcg_no_gb": 6621
+     },
+     "binding": {
+      "calls": 498,
+      "binding": 2,
+      "eligible_mean": 1.7791164658634537,
+      "eligible_max": 6
+     },
+     "stage_elapsed_s": 6.062089204788208,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 6612,
+       "arrived": 6621,
+       "injected": 6612,
+       "attempted": 6612,
+       "discarded": 9,
+       "buckets": {
+        "stale CL gf 1-4": 8,
+        "stale LA gf 1-4": 1
+       },
+       "success_detail": {
+        "success LA gf 1-4": 625,
+        "success CL gf 1-4": 4022,
+        "success ES gf 1-4": 1870,
+        "success CL gf 5-8": 54,
+        "success ES gf 5-8": 29,
+        "success LA gf 5-8": 12
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6612,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 9
+      },
+      "A0_pollingxG0_hash": {
+       "success": 7160,
+       "arrived": 7187,
+       "injected": 7160,
+       "attempted": 7160,
+       "discarded": 27,
+       "buckets": {
+        "stale CL gf 1-4": 14,
+        "stale CL gb 9-12": 3,
+        "stale LA gf 1-4": 1,
+        "stale ES gf 1-4": 3,
+        "stale CL gb 5-8": 4,
+        "stale LA gb 9-12": 2
+       },
+       "success_detail": {
+        "success LA gf 1-4": 625,
+        "success CL gf 1-4": 4016,
+        "success ES gf 1-4": 1867,
+        "success CL gb 5-8": 209,
+        "success LA gb 9-12": 51,
+        "success CL gb 9-12": 257,
+        "success LA gb 5-8": 40,
+        "success CL gf 5-8": 54,
+        "success ES gf 5-8": 29,
+        "success LA gf 5-8": 12
+       },
+       "imp_5g_pct": 8.548557619694911,
+       "imp_e2e_pct": 8.287961282516637,
+       "retention": 0.9695157535608241,
+       "stage_success_split": {
+        "gf": 6603,
+        "gb": 557
+       },
+       "stale_gb_stage": 9,
+       "stale_total": 27
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 6621,
+       "arrived": 6621,
+       "injected": 6621,
+       "attempted": 6621,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success LA gf 1-4": 626,
+        "success CL gf 1-4": 4030,
+        "success ES gf 1-4": 1870,
+        "success CL gf 5-8": 54,
+        "success ES gf 5-8": 29,
+        "success LA gf 5-8": 12
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6621,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 7187,
+       "arrived": 7187,
+       "injected": 7187,
+       "attempted": 7187,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success LA gf 1-4": 626,
+        "success CL gf 1-4": 4030,
+        "success ES gf 1-4": 1870,
+        "success CL gb 5-8": 213,
+        "success LA gb 9-12": 53,
+        "success CL gb 9-12": 260,
+        "success LA gb 5-8": 40,
+        "success CL gf 5-8": 54,
+        "success ES gf 5-8": 29,
+        "success LA gf 5-8": 12
+       },
+       "imp_5g_pct": 8.548557619694911,
+       "imp_e2e_pct": 8.548557619694911,
+       "retention": 1.0,
+       "stage_success_split": {
+        "gf": 6621,
+        "gb": 566
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      }
+     },
+     "cqf_anchor": {
+      "success": 7160,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 43,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 7276,
+      "mcg_no_gb": 6630
+     },
+     "binding": {
+      "calls": 575,
+      "binding": 3,
+      "eligible_mean": 1.8139130434782609,
+      "eligible_max": 6
+     },
+     "stage_elapsed_s": 6.100223541259766,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 6622,
+       "arrived": 6630,
+       "injected": 6622,
+       "attempted": 6622,
+       "discarded": 8,
+       "buckets": {
+        "stale ES gf 1-4": 3,
+        "stale LA gf 1-4": 1,
+        "stale CL gf 1-4": 4
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1946,
+        "success CL gf 1-4": 3942,
+        "success LA gf 1-4": 640,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 27,
+        "success LA gf 5-8": 9
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6622,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 8
+      },
+      "A0_pollingxG0_hash": {
+       "success": 7238,
+       "arrived": 7276,
+       "injected": 7238,
+       "attempted": 7238,
+       "discarded": 38,
+       "buckets": {
+        "stale ES gf 1-4": 7,
+        "stale CL gf 1-4": 17,
+        "stale CL gb 9-12": 9,
+        "stale LA gf 1-4": 1,
+        "stale CL gb 5-8": 2,
+        "stale LA gb 5-8": 2
+       },
+       "success_detail": {
+        "success ES gf 1-4": 1942,
+        "success CL gf 1-4": 3929,
+        "success LA gf 1-4": 640,
+        "success CL gb 9-12": 299,
+        "success LA gb 9-12": 59,
+        "success CL gb 5-8": 248,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 27,
+        "success LA gb 5-8": 27,
+        "success LA gf 5-8": 9
+       },
+       "imp_5g_pct": 9.743589743589745,
+       "imp_e2e_pct": 9.30232558139535,
+       "retention": 0.9547123623011016,
+       "stage_success_split": {
+        "gf": 6605,
+        "gb": 633
+       },
+       "stale_gb_stage": 13,
+       "stale_total": 38
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 6630,
+       "arrived": 6630,
+       "injected": 6630,
+       "attempted": 6630,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success ES gf 1-4": 1949,
+        "success CL gf 1-4": 3946,
+        "success LA gf 1-4": 641,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 27,
+        "success LA gf 5-8": 9
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6630,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 7276,
+       "arrived": 7276,
+       "injected": 7276,
+       "attempted": 7276,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success ES gf 1-4": 1949,
+        "success CL gf 1-4": 3946,
+        "success LA gf 1-4": 641,
+        "success CL gb 9-12": 308,
+        "success LA gb 9-12": 59,
+        "success CL gb 5-8": 250,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 27,
+        "success LA gb 5-8": 29,
+        "success LA gf 5-8": 9
+       },
+       "imp_5g_pct": 9.743589743589745,
+       "imp_e2e_pct": 9.743589743589745,
+       "retention": 1.0,
+       "stage_success_split": {
+        "gf": 6630,
+        "gb": 646
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      }
+     },
+     "cqf_anchor": {
+      "success": 7238,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 44,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 7109,
+      "mcg_no_gb": 6569
+     },
+     "binding": {
+      "calls": 489,
+      "binding": 0,
+      "eligible_mean": 1.787321063394683,
+      "eligible_max": 6
+     },
+     "stage_elapsed_s": 6.436877489089966,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 6560,
+       "arrived": 6569,
+       "injected": 6560,
+       "attempted": 6560,
+       "discarded": 9,
+       "buckets": {
+        "stale CL gf 1-4": 7,
+        "stale ES gf 1-4": 2
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3877,
+        "success ES gf 1-4": 1950,
+        "success LA gf 1-4": 636,
+        "success CL gf 5-8": 53,
+        "success LA gf 5-8": 11,
+        "success ES gf 5-8": 33
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6560,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 9
+      },
+      "A0_pollingxG0_hash": {
+       "success": 7083,
+       "arrived": 7109,
+       "injected": 7083,
+       "attempted": 7083,
+       "discarded": 26,
+       "buckets": {
+        "stale CL gf 1-4": 14,
+        "stale CL gb 5-8": 3,
+        "stale CL gb 9-12": 3,
+        "stale ES gf 1-4": 5,
+        "stale LA gb 9-12": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3870,
+        "success ES gf 1-4": 1947,
+        "success CL gb 9-12": 250,
+        "success CL gb 5-8": 212,
+        "success LA gf 1-4": 636,
+        "success CL gf 5-8": 53,
+        "success LA gf 5-8": 11,
+        "success LA gb 9-12": 41,
+        "success ES gf 5-8": 33,
+        "success LA gb 5-8": 30
+       },
+       "imp_5g_pct": 8.220429289085097,
+       "imp_e2e_pct": 7.972560975609756,
+       "retention": 0.9698472786811202,
+       "stage_success_split": {
+        "gf": 6550,
+        "gb": 533
+       },
+       "stale_gb_stage": 7,
+       "stale_total": 26
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 6569,
+       "arrived": 6569,
+       "injected": 6569,
+       "attempted": 6569,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 3884,
+        "success ES gf 1-4": 1952,
+        "success LA gf 1-4": 636,
+        "success CL gf 5-8": 53,
+        "success LA gf 5-8": 11,
+        "success ES gf 5-8": 33
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6569,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 7109,
+       "arrived": 7109,
+       "injected": 7109,
+       "attempted": 7109,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 3884,
+        "success ES gf 1-4": 1952,
+        "success CL gb 9-12": 253,
+        "success CL gb 5-8": 215,
+        "success LA gf 1-4": 636,
+        "success CL gf 5-8": 53,
+        "success LA gf 5-8": 11,
+        "success LA gb 9-12": 42,
+        "success ES gf 5-8": 33,
+        "success LA gb 5-8": 30
+       },
+       "imp_5g_pct": 8.220429289085097,
+       "imp_e2e_pct": 8.220429289085097,
+       "retention": 1.0,
+       "stage_success_split": {
+        "gf": 6569,
+        "gb": 540
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      }
+     },
+     "cqf_anchor": {
+      "success": 7083,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 45,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 7296,
+      "mcg_no_gb": 6770
+     },
+     "binding": {
+      "calls": 491,
+      "binding": 3,
+      "eligible_mean": 1.7494908350305498,
+      "eligible_max": 6
+     },
+     "stage_elapsed_s": 6.37302303314209,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 6763,
+       "arrived": 6770,
+       "injected": 6763,
+       "attempted": 6763,
+       "discarded": 7,
+       "buckets": {
+        "stale ES gf 1-4": 5,
+        "stale CL gf 1-4": 1,
+        "stale LA gf 1-4": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3945,
+        "success ES gf 1-4": 2040,
+        "success LA gf 1-4": 679,
+        "success CL gf 5-8": 65,
+        "success ES gf 5-8": 28,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6763,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 7
+      },
+      "A0_pollingxG0_hash": {
+       "success": 7265,
+       "arrived": 7296,
+       "injected": 7265,
+       "attempted": 7265,
+       "discarded": 31,
+       "buckets": {
+        "stale LA gb 9-12": 4,
+        "stale CL gf 1-4": 9,
+        "stale ES gf 1-4": 11,
+        "stale CL gb 5-8": 3,
+        "stale LA gf 1-4": 3,
+        "stale CL gb 9-12": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3937,
+        "success ES gf 1-4": 2034,
+        "success LA gf 1-4": 677,
+        "success CL gf 5-8": 65,
+        "success CL gb 5-8": 179,
+        "success CL gb 9-12": 251,
+        "success ES gf 5-8": 28,
+        "success LA gb 5-8": 38,
+        "success LA gb 9-12": 50,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 7.7695716395864105,
+       "imp_e2e_pct": 7.42274138695845,
+       "retention": 0.9553604408689869,
+       "stage_success_split": {
+        "gf": 6747,
+        "gb": 518
+       },
+       "stale_gb_stage": 8,
+       "stale_total": 31
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 6770,
+       "arrived": 6770,
+       "injected": 6770,
+       "attempted": 6770,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 3946,
+        "success ES gf 1-4": 2045,
+        "success LA gf 1-4": 680,
+        "success CL gf 5-8": 65,
+        "success ES gf 5-8": 28,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6770,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 7296,
+       "arrived": 7296,
+       "injected": 7296,
+       "attempted": 7296,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 3946,
+        "success ES gf 1-4": 2045,
+        "success LA gf 1-4": 680,
+        "success CL gf 5-8": 65,
+        "success CL gb 5-8": 182,
+        "success CL gb 9-12": 252,
+        "success LA gb 9-12": 54,
+        "success ES gf 5-8": 28,
+        "success LA gb 5-8": 38,
+        "success LA gf 5-8": 6
+       },
+       "imp_5g_pct": 7.7695716395864105,
+       "imp_e2e_pct": 7.7695716395864105,
+       "retention": 1.0,
+       "stage_success_split": {
+        "gf": 6770,
+        "gb": 526
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      }
+     },
+     "cqf_anchor": {
+      "success": 7265,
+      "equals-aos": true
+     }
+    },
+    {
+     "seed": 46,
+     "sf": 1000,
+     "n5g": {
+      "A0_polling": 7372,
+      "mcg_no_gb": 6771
+     },
+     "binding": {
+      "calls": 542,
+      "binding": 1,
+      "eligible_mean": 1.7509225092250922,
+      "eligible_max": 5
+     },
+     "stage_elapsed_s": 6.222919940948486,
+     "e2e": {
+      "mcg_no_gbxG0_hash": {
+       "success": 6765,
+       "arrived": 6771,
+       "injected": 6765,
+       "attempted": 6765,
+       "discarded": 6,
+       "buckets": {
+        "stale CL gf 1-4": 5,
+        "stale LA gf 1-4": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3986,
+        "success ES gf 1-4": 2045,
+        "success LA gf 1-4": 646,
+        "success LA gf 5-8": 8,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 22
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6765,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 6
+      },
+      "A0_pollingxG0_hash": {
+       "success": 7344,
+       "arrived": 7372,
+       "injected": 7344,
+       "attempted": 7344,
+       "discarded": 28,
+       "buckets": {
+        "stale CL gf 1-4": 10,
+        "stale CL gb 9-12": 5,
+        "stale ES gf 1-4": 6,
+        "stale CL gb 5-8": 3,
+        "stale LA gf 1-4": 3,
+        "stale LA gb 9-12": 1
+       },
+       "success_detail": {
+        "success CL gf 1-4": 3981,
+        "success ES gf 1-4": 2039,
+        "success LA gf 1-4": 644,
+        "success CL gb 5-8": 217,
+        "success CL gb 9-12": 286,
+        "success LA gb 5-8": 37,
+        "success LA gb 9-12": 52,
+        "success LA gf 5-8": 8,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 22
+       },
+       "imp_5g_pct": 8.876089203958056,
+       "imp_e2e_pct": 8.558758314855876,
+       "retention": 0.9642487945073067,
+       "stage_success_split": {
+        "gf": 6752,
+        "gb": 592
+       },
+       "stale_gb_stage": 9,
+       "stale_total": 28
+      },
+      "mcg_no_gbxG1_fedf": {
+       "success": 6771,
+       "arrived": 6771,
+       "injected": 6771,
+       "attempted": 6771,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 3991,
+        "success ES gf 1-4": 2045,
+        "success LA gf 1-4": 647,
+        "success LA gf 5-8": 8,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 22
+       },
+       "imp_5g_pct": 0.0,
+       "imp_e2e_pct": 0.0,
+       "retention": 0.0,
+       "stage_success_split": {
+        "gf": 6771,
+        "gb": 0
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      },
+      "A0_pollingxG1_fedf": {
+       "success": 7372,
+       "arrived": 7372,
+       "injected": 7372,
+       "attempted": 7372,
+       "discarded": 0,
+       "buckets": {},
+       "success_detail": {
+        "success CL gf 1-4": 3991,
+        "success ES gf 1-4": 2045,
+        "success LA gf 1-4": 647,
+        "success CL gb 5-8": 220,
+        "success CL gb 9-12": 291,
+        "success LA gb 5-8": 37,
+        "success LA gb 9-12": 53,
+        "success LA gf 5-8": 8,
+        "success CL gf 5-8": 58,
+        "success ES gf 5-8": 22
+       },
+       "imp_5g_pct": 8.876089203958056,
+       "imp_e2e_pct": 8.876089203958056,
+       "retention": 1.0,
+       "stage_success_split": {
+        "gf": 6771,
+        "gb": 601
+       },
+       "stale_gb_stage": 0,
+       "stale_total": 0
+      }
+     },
+     "cqf_anchor": {
+      "success": 7344,
+      "equals-aos": true
+     }
+    }
+   ]
+  },
+  "verdicts": {
+   "beta_light": {
+    "G1_minus_G0_e2e": {
+     "mean": 190.8,
+     "ci_lo": 176.2826166089645,
+     "ci_hi": 205.31738339103552,
+     "n": 5
+    },
+    "PASS": true
+   },
+   "poisson_light": {
+    "G1_minus_G0_e2e": {
+     "mean": 30.0,
+     "ci_lo": 23.98081044622859,
+     "ci_hi": 36.01918955377141,
+     "n": 5
+    },
+    "PASS": true
+   },
+   "V8_light_1000sf_no_harm": {
+    "PASS": true
+   }
+  }
+ }
+}

@@ -6981,3 +6981,59 @@ R190_FEDF_BRIDGE_OPTIMALITY_THEOREM: Dict[str, Any] = {
     ),
     "resolution": "r190_fedf_provably_optimal_40of40_capacity_certificate_2026_09_04",
 }
+
+# -- R191 (2026-09-04): f-EDF 叠加证据升级 — 1000sf x phi 全网格 + 定理/证书
+#    扩展 + light 1000sf (composes 全轴成立, 证书流入量缩放律, 只读预注册) --
+R191_FEDF_STACKING_FULLGRID_UPGRADE: Dict[str, Any] = {
+    "design": (
+        "关闭 R190 裁决登记的 P1 缺口: composes 判定此前仅 300sf x phi0.75 单格"
+        "(自家 G3 标准要求主判词点 1000sf)。预注册探针 tools/r191_fedf_stacking_"
+        "fullgrid.py (判据 V1-V8 运行前落盘) -> logs/r191_fedf_stacking_fullgrid."
+        "json: Stage A static 守恒轨 90 格 ({beta,poisson}_heavy x phi{0.5,0.75,"
+        "1.0} x 相位{aligned,random,abp} x seeds 42..46, 1000sf; G0 经包裹重放与"
+        " G1 同格配对, 离线最优/定理 EDF/容量证书用 R190 机制); Stage B light "
+        "agent 1000sf 10 格 (R189 run_agent_cell)。G0 锚点与 R177 (base_slot0/"
+        "random_base) / R182b (balance4) 已登记 1000sf 行逐位审计。"
+    ),
+    "verdicts": (
+        "V1 composes@1000sf PASS: balance4 之上 f-EDF 增益 beta/P @phi0.75 = "
+        "+2310±175/+2258±125, @phi1.0 = +2010±139/+2011±125, @phi0.5 = +2252±192/"
+        "+2472±87 — 全部 12 个 scenario x phi 格 CI 排除 0 (叠加在整条 phi 轴与"
+        "稿件时长下成立, 超出预注册的过载域 4 格要求)。V2 无害判据口径 FAIL 但"
+        "实质以最强形式成立: 90/90 格级配对差全部 >= 0 (无一 seed 负差), FAIL 仅"
+        "来自 2 个欠载格 (aligned phi1.0 beta/P 均值 +39.0/+35.4, per-seed "
+        "+8..+113 全正, CI 含 0) — 预注册 CI 判据对零增益欠载格过严, 诚实登记。"
+        "V4 流入量缩放 PASS 6/6 (gain(abp)>gain(aligned))。V5 定理扩展 PASS 90/90:"
+        " gap=0 且 shortfall=0 全格。V6 证书 phi-单调 FAIL (诚实证伪): 守恒负载下"
+        "网关流入量对 phi 近乎平坦 (21.4-23.2k/1000sf), 证书随之平坦 (beta "
+        "4348-4380 / P 4321-4915 流/1000sf) 而非随 phi 单调; 证书-流入量相关 "
+        "corr=0.94 (18 static 格) — phi-单调预测被证伪, 流入量缩放律 (与 V4/R189"
+        " 机制修正一致) 被确认。V7 审计 PASS: G0 e2e 与 gb5g 与 R177/R182b 逐位"
+        "相等 90/90。V8 light 1000sf 无害且正向 PASS: beta +190.8±14.5 / P "
+        "+30.0±6.0。"
+    ),
+    "mechanism": (
+        "证书平坦性 = 第三层机制洞察: 守恒生成器下容量损失由流入突发结构 x "
+        "freshness 窗决定, 与 phi 无关 — 相位修复 (ABP) 与顺序修复 (f-EDF) 都不"
+        "能改变它; '两层修复各自最优、剩余为容量' 叙事完整闭环。证据: docs/"
+        "fedf_optimality_R190.md §6 (R191 扩展结果)。"
+    ),
+    "integration": (
+        "正文 §III-G 追加 1000sf phi 网格段 (12/12 CI 排除 0, 90/90 定理逐位, "
+        "all-90 无害, 证书平坦 + corr 0.94) + Fig.15 (两层修复瀑布 + phi 网格"
+        "叠加, tools/paper_fedf_fig15.py -> figures/paper_d13/fig15_fedf_two_"
+        "layer.png + logs/fedf_fig15_summary.json, 数字 token 不取自图); 红队 "
+        "Q11 刷新 (AoS 准入空转但桥服务顺序为真实杠杆) + Q13 新增 (EDF 教科书"
+        "定位: 不同模型/独立交换论证/容量证书); 标准 §11 问题清单 12->13 + "
+        "§15.4 第 11 条源登记 + §15.5 第 2/6 项更新; G0 verify_manuscript_"
+        "numbers.py 392->404 tokens 0 diffs; 一键复现链 +r187a/r187b/r188/r189/"
+        "r190/r191/fig15 七步 (33->40 步) + 复现时长表 +6 行 (R187-R191 + "
+        "fig15); roadmap rev18 十五度追记。"
+    ),
+    "impact": (
+        "read_only_probe_no_production_change (tools/r191_fedf_stacking_fullgrid."
+        "py + tools/paper_fedf_fig15.py + logs/r191_fedf_stacking_fullgrid{,_smoke}"
+        ".json + logs/fedf_fig15_summary.json + 链/时长表扩展 + 红队/标准/正文同步)"
+    ),
+    "resolution": "r191_composes_full_phi_axis_inflow_scaled_certificate_2026_09_04",
+}

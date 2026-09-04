@@ -1094,6 +1094,31 @@ The combined two-layer repair reaches 5347+-106 / 5381+-113 e2e against
 the collapsed baseline 2851 / 3059 -- +87.6% / +75.9% -- and is the
 deployable reading of Table V.1's last row.
 
+The stacking survives the full manuscript-scale grid {R191}.  At 1000 sf,
+on top of balance4, f-EDF adds +2310+-175 / +2258+-125 (Beta / Poisson,
+phi=0.75), +2010+-139 / +2011+-125 (phi=1.0) and +2252+-192 / +2472+-87
+(phi=0.5) -- the CI excludes zero in all twelve scenario x phi cells --
+and the theorem verification extends bitwise (gap = 0 in 90/90 cells).
+No cell-level paired difference is negative (all 90 >= 0; the only
+CI-containing-zero cells are the underloaded aligned
+phi=1.0 cells, whose diffs are all positive, +8..+113).  The capacity
+certificate is, under the conserved generator, flat in phi (Beta
+4348-4380, Poisson 4321-4915 flows / 1000 sf) and scales with gateway
+inflow (correlation 0.94 over the 18 static cells): the residual is set
+by the arrival-burst structure through the freshness window, not by the
+periodic share -- neither phase repair nor ordering repair can touch it,
+which is precisely the two-layer optimality story.  (Fig. 15 draws the
+working-point waterfall and the phi-grid stacking with CIs.)
+
+**Fig. 15 — The two-layer repair and its certified remainder (5-seed
+paired 95% CIs; e2e aos_cqf).**  (a) Working-point waterfall at phi=0.75,
+300 sf: collapsed baseline -> + ABP (arrival balance) -> + f-EDF (bridge
+ordering) -> certified capacity remainder, per scenario; sources
+R189/R190.  (b) 1000 sf phi-grid: on-top-of-ABP ordering gain (bars with
+CI whiskers) and certified capacity loss per scenario and phi; the gain
+is positive at every phi while the certificate stays flat, tracking
+gateway inflow (R191).
+
 <!-- NOTE: R188 evidence: logs/perturb_gb_edf_probe.json (V0-V8
 pre-registered; 5G-layer selection arms A1/A2 null, gateway arms G0/G1;
 G0 replay bitwise self-checked vs production simulate_tsn_scheduler).

@@ -157,6 +157,19 @@
 > +87.6%/+75.9%。机制文档 docs/gb_edf_scheduling_R188.md §5；assumptions
 > R189 登记；正文/标准 C8 集成（"freshness-aware EDF bridge injection"）
 > 为写作轮事项待用户决策。
+> rev18 同日十五度追记（R191 叠加证据全网格升级 + Fig.15 + 红队 13 问，版本号
+> 不升）：关闭 R190 登记的 P1 缺口。预注册探针 tools/r191_fedf_stacking_
+> fullgrid.py → logs/r191_fedf_stacking_fullgrid.json（static 90 格 @1000sf +
+> light agent 10 格，G0 锚点与 R177/R182b 逐位 90/90）。判词：V1 composes
+> **12/12 scenario×φ 格 CI 排除 0**（@φ0.75 +2310±175/+2258±125、@φ1.0
+> +2010±139/+2011±125、@φ0.5 +2252±192/+2472±87——超出预注册过载域要求）；
+> V2 无害判据口径 FAIL 但实质最强成立（90/90 格级配对差全 ≥0）；V5 定理扩展
+> 90/90 逐位；V6 证书 φ-单调诚实证伪 → **流入量缩放律确认**（corr 0.94，
+> 守恒负载下流入量/证书对 φ 平坦）；V8 light 1000sf 无害且正向。正文 §III-G
+> 追加 1000sf φ 网格段 + Fig.15（两层修复瀑布 + φ 网格叠加，
+> tools/paper_fedf_fig15.py）；红队 Q11 刷新 + Q13 新增（EDF 教科书定位）
+> ——问题清单 12→13；G0 392→404 tokens 0 diffs；一键链 +7 步（33→40）；
+> 时长表 +6 行；assumptions R191 登记。
 > rev18 同日十四度追记（R190 C8 升格算法级——可证明最优定理 + 40/40 逐位
 > 验证 + 容量证书，版本号不升）：把 f-EDF 从"经验规则"升格为可证明最优。
 > docs/fedf_optimality_R190.md：模型归约（时隙批服务桥，freshness×deadline

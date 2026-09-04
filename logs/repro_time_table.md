@@ -1,0 +1,31 @@
+# Reproduction time table (template-B evidence chain, machine: R175 budget train on this workstation, see note)
+
+| R# | probe | grid | load | total wall (s) | note |
+| --- | --- | --- | --- | --- | --- |
+| R170 | load+phase control probe | sf=300 | 18 cells | 93 |  |
+| R171 | static mechanism re-check (5G) | sf=300 | 34 cells | 168 |  |
+| R172 | static e2e gate grid (300sf) | sf=300 | 34 cells | 116 |  |
+| R173 | static e2e gate 5-seed CI (300sf) | sf=300 seeds=42,43,44,45,46 | 130 cells | 468 |  |
+| R174 | agent-track conserved re-gate (eval) | sf=300 | 32 cells | 83 |  |
+| R175 | conserved-load D7-B retrain (train) | - | 2 ckpt | 19376 | two models trained in parallel; per-model wall_s from .metadata.json |
+| R175 | conserved-load D7-B retrain (eval) | - | 10 cells | 140 | eval 300sf x 3 runs x seed42..44; measured 2026-09-04 --skip-train: heavy_beta 69 s + heavy_poisson 70 s (probe wall incl. imports) |
+| R176 | regime boundary re-check 0.375/0.875 | sf=300 phis=0.375,0.875 seeds=42,43,44,45,46 cols=base_slot0,srp,random_base | 60 cells | 108 | 60 cells; probe wall incl. import/init = 232 s |
+| R177 | 1000sf x 5-seed main-verdict upgrade | sf=1000 phis=0.0,0.5,0.75,1.0 seeds=42,43,44,45,46 cols=base_slot0,srp,random_base | 100 cells | 1107 |  |
+| R178 | external access-scheme gate (SCG/MCG no-GB) | sf=300 phis=0.0,0.5,0.75,1.0 seeds=42,43,44,45,46 | 210 cells | 682 | gb cells identity-checked vs R173; scheme summary in logs/external_scheme_summary.json |
+| R179 | B1 deterministic dedicated-grant gate | sf=300 phis=0.0,0.5,0.75,1.0 seeds=42,43,44,45,46 | 120 cells | 596 | three det modes bitwise-identical to the R173 phi0 anchor; paired summary in logs/dedicated_grant_summary.json |
+| R180 | load-dimension gate (light 10k / mid 25k) | sf=300 seeds=42,43,44,45,46 | 260 cells | 412 | 260 cells x 300 sf, wall 411.6 s (in-log wall_total_s); merged load x phi boundary summary + Fig.14 in logs/load_dimension_summary.json/md + figures/paper_d13/fig14_load_phi_boundary.png |
+| R181 | SRp stagger-coverage execution gate | sf=300 phi=0.75,1.0 seeds=42,43,44,45,46 covers=0.0,0.25,0.5,0.75,0.9,1.0 | 120 cells | 603 | 120 cells (2 scenarios x phi {0.75,1.0} x cover {0..1.0} x 5 seeds, 300 sf), sum of in-cell wall_s = 603 s, issues=0, identity all PASS; summary in logs/stagger_coverage_summary.json/md (Sec.V-C) |
+| R182 | deterministic arrival-balanced phase (ABP) gate | sf=300 | 40 cells | 227 | 40 cells (2 scenarios x phi {0,0.5,0.75,1.0} x 5 seeds, 300 sf), probe wall = 227 s, issues=0, identity all PASS (phi0 bitwise = R173 base_slot0; audit totals equal across phases); paired summary in logs/arrival_balance_summary.json/md (Sec.V / C2' upgrade) |
+| R182b | ABP 1000sf x 5-seed main-verdict upgrade (G3 parity) | sf=1000 seeds=42,43,44,45,46 | 30 cells | 551 | 30 cells (2 scenarios x phi {0.5,0.75,1.0} x 5 seeds, 1000 sf), in-log wall = 555 s, issues=0, U1-U3 PASS (paired vs R177 1000sf rows; audit totals equal R177); III-F 1000sf paragraph source |
+| R182c | per-class arrival-balanced phase gate (balance_class) | sf=300 | 30 cells | 176 | 30 cells (2 scenarios x phi {0.5,0.75,1.0} x 5 seeds, 300 sf), wall_total_s = 175.6 s, issues=0, U1-U4 + S1 PASS; summary in logs/arrival_balance_class_summary.json/md (Sec.III-F, ordering-robust constructive form of ABP) |
+| R182c | residue-ordering e2e probe | sf=300 | 40 cells | 226 | 40 cells (2 scenarios x phi {0.75,1.0} x 5 seeds x 2 modes, 300 sf, order_mode = residue), wall_total_s = 226.5 s, issues=0; P1/P2 verdicts in the same summary |
+| R182d | ABP on light/mid load frontier (R180 populations) | sf=300 | 40 cells | 101 | 40 cells (light 10k / mid 25k x beta/poisson x phi {0.75,1.0} x 5 seeds, 300 sf), wall_total_s = 100.9 s, issues=0; mid ABP > SRp 4/4 sig, light direction-positive 4/4, ABP ~= random 8/8 |
+| R182e | dual-balanced constructive phase gate (balance_dual) | sf=300 | 50 cells | 234 | 50 cells (grid A: 2 scenarios x phi {0.5,0.75,1.0} x 5 seeds random order; grid B: x phi {0.75,1.0} x 5 seeds residue order; 300 sf), wall_total_s = 233.8 s, issues=0, U1-U8 + S1/S2 PASS; summary in logs/arrival_balance_dual_summary.json/md (Sec.III-F, dominating member of the ABP/balance_class family) |
+| R183 | execution-coverage gate of ABP/DBP (balance_dual_cover/balance4_cover) | sf=300 phi=0.75,1.0 seeds=42,43,44,45,46 covers=0.0,0.25,0.5,0.75,0.9,1.0 | 240 cells | 1019 | 240 cells (2 scenarios x phi {0.75,1.0} x 2 modes x cover {0..1.0} x 5 seeds, 300 sf), sum of in-cell wall_s = 1020 s, issues=0, identity all PASS (cover=1.0 = R182e/R182 bitwise, cover=0 = R173 base_slot0); summary in logs/balance_coverage_summary.json/md (Sec.V-C Table V.3, coverage floor c*=0.5) |
+| R184 | K/period-universe/census/numbering structural gate (ksweep) | - | 0 | 102 | 5120 cells (k in {2..32} x 5 period universes x 4 census shapes x 4 numberings x 10 draws, N in 1..40000) + 6000 churn ops + 360 desc-order cells, in-log wall_total_s = 102.1 s, all 6 gates True (Sec.III-F propositional block P1-P5, R184) |
+| R185 | churn index-maintenance gate (O(P*K) census index) | - | 0 | 36 | 20 churn streams (k in {4,8} x 10 seq x 300 random-position join/leave ops = 6000 ops, residue numbering, real_heavy {1,2,5}) + 1 scale scenario (k=4, N~=30000, 200 end-of-list ops), in-log wall_total_s = 36.3 s, V1-V4 all True (Sec.III-F P5 / Sec.VII-D, no O(N) phase-table rewrite, R185) |
+| R186 | class-grouping skew -> forwarding-cost lower bound gate | - | 0 | 8 | 460 simulation-free cells (k in {2,3,4,8,16} x universes {1,2,5}/{1,2}/{2,5} x shapes real_heavy/uniform/dominant/rate_dominant x 10 draws, N in 40..40000), in-log wall_total_s = 8.2 s, V1-V4 all True (Sec.III-F P6 rate-domain class-grouping penalty, R186) |
+| fig | conserved regime summary + Fig.12 (regen) | - | 0 | n/a | tools/paper_conserved_regime_figs.py, ~2 s wall; PNG regenerable |
+| fig | load-dimension boundary summary + Fig.14 (regen) | - | 0 | n/a | tools/paper_load_dimension_summary.py, ~2 s wall; PNG regenerable |
+
+Hardware: single workstation; R175 training ran two models in parallel (~2.7 h each).  n/a rows must be measured (not estimated) before submission (standard G9).

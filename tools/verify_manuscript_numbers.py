@@ -754,6 +754,71 @@ def main() -> int:
     need("%d/%d" % (caploss["heavy_beta"], caploss["heavy_poisson"]),
          "III-G certified capacity loss at the working point")
 
+    # ---------------- R191 stacking full-grid tokens (Sec.III-G) ----------
+    # Source (standard Sec.15.4 item 11): logs/r191_fedf_stacking_fullgrid.
+    # json (Stage A static 90 cells: {beta,poisson}_heavy x phi{0.5,0.75,1.0}
+    # x phase{aligned,random,abp} x seeds 42..46, 1000 sf; Stage B light
+    # agent 1000 sf).  G0 anchors bitwise vs R177/R182b.
+    r191 = _load("logs/r191_fedf_stacking_fullgrid.json")
+    ca = r191["stage_a"]["cells"]
+    chk(len(ca) == 90, "R191 stage A cell count: got %d want 90" % len(ca))
+
+    def _r191_by():
+        m = {}
+        for c in ca:
+            m.setdefault((c["scenario"], float(c["phi"]), c["label"]),
+                         []).append(c)
+        return m
+
+    m191 = _r191_by()
+    for phi, tag in ((0.5, "0.5"), (0.75, "0.75"), (1.0, "1.0")):
+        toks = []
+        for scen in ("heavy_beta", "heavy_poisson"):
+            rows = m191[(scen, phi, "abp")]
+            toks.append(_pair_tok([r["G1_e2e"] for r in rows],
+                                  [r["G0_e2e"] for r in rows]))
+        need(" / ".join(toks), "III-G R191 on-top gain phi=%s" % tag)
+    # theorem extension: 90/90 gap = 0
+    chk(all(c["gap_theorem"] == 0 for c in ca),
+        "R191 theorem gap nonzero in some cell")
+    need("90/90", "III-G R191 theorem verification 90/90")
+    # no-harm: all 90 cell-level paired diffs >= 0 (hard check from data)
+    diffs_all = [c["G1_e2e"] - c["G0_e2e"] for c in ca]
+    chk(len(diffs_all) == 90 and min(diffs_all) >= 0,
+        "R191 paired diffs: %d cells, min %d" % (len(diffs_all),
+                                                 min(diffs_all)))
+    need("all 90 >= 0", "III-G R191 no-harm all-90 phrasing")
+    # the two CI-containing-0 cells: aligned phi=1.0 per-seed diff range
+    lo_hi = []
+    for scen in ("heavy_beta", "heavy_poisson"):
+        rows = m191[(scen, 1.0, "aligned")]
+        d = [r["G1_e2e"] - r["G0_e2e"] for r in rows]
+        lo_hi += [min(d), max(d)]
+    need("+%d..+%d" % (min(lo_hi), max(lo_hi)),
+         "III-G R191 underload aligned phi=1.0 diff range")
+    # certificate flat-in-phi ranges (abp) and inflow correlation
+    cert_rng = {}
+    inflow, certv = [], []
+    for scen in ("heavy_beta", "heavy_poisson"):
+        certs = [float(np.mean([r["certified_capacity_loss"] for r in
+                                m191[(scen, phi, "abp")]]))
+                 for phi in (0.5, 0.75, 1.0)]
+        cert_rng[scen] = certs
+        for phi in (0.5, 0.75, 1.0):
+            for lab in ("aligned", "random", "abp"):
+                rows = m191[(scen, phi, lab)]
+                inflow.append(float(np.mean([r["gb5g"] for r in rows])))
+                certv.append(float(np.mean(
+                    [r["certified_capacity_loss"] for r in rows])))
+    need("%d-%d" % (_r(min(cert_rng["heavy_beta"])),
+                    _r(max(cert_rng["heavy_beta"]))),
+         "III-G R191 Beta certificate flat range")
+    need("%d-%d" % (_r(min(cert_rng["heavy_poisson"])),
+                    _r(max(cert_rng["heavy_poisson"]))),
+         "III-G R191 Poisson certificate flat range")
+    corr = float(np.corrcoef(inflow, certv)[0, 1])
+    need("%.2f" % corr, "III-G R191 certificate-inflow correlation")
+
     print("checked %d tokens" % checks)
     if fails:
         for f in fails:
