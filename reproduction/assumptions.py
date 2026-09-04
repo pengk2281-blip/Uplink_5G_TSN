@@ -6919,9 +6919,13 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
     "adjudication": (
         "f-EDF 通过全部预注册硬判据, 采纳为创新轨第二 bridge 机制 (与 ABP 并列:"
         " ABP=到达层均衡, f-EDF=网关层 freshness 感知排序, 均零 RNG/零信令)。"
-        "正文/标准 C 系列 claim 集成 (建议 C8 'freshness-aware EDF bridge "
-        "injection': 需 §14.2/§15.3 登记 + G0 token 扩展 + 正文 §III/§V 块, "
-        "写作轮动作) 待用户决策。"
+        "写作轮集成已完成 (2026-09-04 同日, 用户批准): 正文 v3.8 新增 §III-G"
+        "(Table III.5/III.6) + Abstract/§I-E 第 3 项 C8('freshness-aware EDF "
+        "bridge injection', 编号承接已关闭候选 C6/C7)/§V(Table V.1 ABP+f-EDF 行、"
+        "V-B 两层部署解读)/§VII-D 复杂度条目; 标准 v0.16 §14.2 第 6 项 C8 + §15.3"
+        "第 4 项 + §15.4 第 9 条源登记; G0 对表 verify_manuscript_numbers.py 扩展"
+        "325->387 tokens 0 diffs。标题级 claim 仍为 C2' (ABP 机制族), C8 为第二"
+        "机制正贡献 (两层确定性修复叙事的网关侧)。"
     ),
     "impact": (
         "read_only_probe_no_production_change (tools/perturb_fedf_extension_gate."

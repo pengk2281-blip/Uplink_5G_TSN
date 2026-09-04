@@ -157,6 +157,18 @@
 > +87.6%/+76.0%。机制文档 docs/gb_edf_scheduling_R188.md §5；assumptions
 > R189 登记；正文/标准 C8 集成（"freshness-aware EDF bridge injection"）
 > 为写作轮事项待用户决策。
+> rev18 同日十三度追记（C8 写作轮集成完成，版本号不升）：用户批准后执行——
+> 正文 v3.8 新增 §III-G（第二 bridge 失败族 = 注入顺序 freshness 死亡；
+> Table III.5 heavy 生产格 + Table III.6 相位×顺序 2×3 因子 + 两层正交
+> 组合叙述），Abstract 增 f-EDF 句，§I-E 第 3 项 C8（编号顺延至 6 项），
+> §V Table V.1 增 ABP+f-EDF 行（5347±106/5381±113）+ V-B 两层部署解读
+> bullet，§VII-D 增 f-EDF 复杂度条目（O(n log n)/零信令/网关本地）；
+> 标准 v0.16 §14.2 第 6 项 C8 + §15.3 第 4 项（一句话 claim）+ §15.4
+> 第 9 条源登记（R188/R189 双 JSON 唯一源）+ §15.5 第 6 项 token 计数更新；
+> G0 对表 verify_manuscript_numbers.py 325→387 tokens 0 diffs（Table
+> III.5/III.6 全单元格 + prose tokens 全覆盖）；assumptions R189 裁决字段
+> 更新为"写作轮集成已完成"。标题级 claim 仍为 C2'（ABP 机制族），C8 为
+> 第二机制正贡献——"两层确定性修复"（到达层 ABP + 网关层 f-EDF）叙事成型。
 > rev18 同日十一度追记（R188 网关 f-EDF 注入机制强验证，版本号不升）：执行 R187
 > 裁决建议（5G GB 救援 EDF）+ 补测 R187 未覆盖的网关"服务顺序"自由度。预注册探针
 > tools/perturb_gb_edf_probe.py → logs/perturb_gb_edf_probe.json（{PoH,BeH}×
