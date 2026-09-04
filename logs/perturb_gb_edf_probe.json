@@ -1,0 +1,5134 @@
+{
+  "generated_at": "2026-09-04T18:17:47",
+  "subframes": 300,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "smoke": false,
+  "note": "R188 eval-only pre-registered probe; production config/code unchanged",
+  "results": {
+    "poisson_heavy": {
+      "cells": [
+        {
+          "seed": 42,
+          "n5g": {
+            "A0_polling": 7715,
+            "A1_edf": 7679,
+            "A2_save": 7695,
+            "mcg_no_gb": 4902
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5040,
+              "success": 2813
+            },
+            "A1_edf": {
+              "attempted": 5056,
+              "success": 2777
+            },
+            "A2_save": {
+              "attempted": 5056,
+              "success": 2793
+            }
+          },
+          "binding": {
+            "calls": 2589,
+            "binding": 564,
+            "eligible_mean": 5.8524526844341445,
+            "eligible_max": 16
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 7,
+            "A2_save": 7,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 9.086957216262817,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 4958,
+              "arrived": 7715,
+              "injected": 4958,
+              "attempted": 4958,
+              "discarded": 2757,
+              "buckets": {
+                "stale CL gb 9-12": 631,
+                "stale CL gb 5-8": 633,
+                "stale LA gb 5-8": 108,
+                "stale LA gb 9-12": 115,
+                "stale CL gf 1-4": 757,
+                "stale ES gf 1-4": 375,
+                "stale LA gf 1-4": 131,
+                "cap CL gf 1-4": 5,
+                "cap ES gf 1-4": 2
+              },
+              "success_detail": {
+                "success ES gf 1-4": 1033,
+                "success CL gf 1-4": 2162,
+                "success LA gf 1-4": 348,
+                "success CL gb 9-12": 573,
+                "success CL gb 5-8": 555,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success LA gb 9-12": 104,
+                "success LA gb 5-8": 94,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 57.384740922072616,
+              "imp_e2e_pct": 10.275800711743772,
+              "retention": 0.1790685214680696,
+              "stage_success_split": {
+                "gf": 3632,
+                "gb": 1326
+              },
+              "stale_total": 2750,
+              "stale_gb_stage": 1487,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 4944,
+              "arrived": 7672,
+              "injected": 4944,
+              "attempted": 4944,
+              "discarded": 2728,
+              "buckets": {
+                "stale CL gb 9-12": 671,
+                "stale CL gb 5-8": 623,
+                "stale LA gb 5-8": 109,
+                "stale CL gf 1-4": 732,
+                "stale ES gf 1-4": 376,
+                "stale LA gb 9-12": 72,
+                "stale LA gf 1-4": 136,
+                "cap CL gf 1-4": 5,
+                "cap ES gf 1-4": 3,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success ES gf 1-4": 1031,
+                "success CL gf 1-4": 2187,
+                "success LA gf 1-4": 342,
+                "success CL gb 9-12": 584,
+                "success CL gb 5-8": 571,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success LA gb 9-12": 67,
+                "success CL gf 5-8": 51,
+                "success LA gb 5-8": 73
+              },
+              "imp_5g_pct": 56.65034679722562,
+              "imp_e2e_pct": 9.9644128113879,
+              "retention": 0.17589323587116848,
+              "stage_success_split": {
+                "gf": 3649,
+                "gb": 1295
+              },
+              "stale_total": 2719,
+              "stale_gb_stage": 1475,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 4952,
+              "arrived": 7688,
+              "injected": 4952,
+              "attempted": 4952,
+              "discarded": 2736,
+              "buckets": {
+                "stale CL gb 9-12": 614,
+                "stale CL gb 5-8": 608,
+                "stale LA gb 5-8": 117,
+                "stale LA gb 9-12": 128,
+                "stale CL gf 1-4": 748,
+                "stale ES gf 1-4": 378,
+                "stale LA gf 1-4": 134,
+                "cap CL gf 1-4": 7,
+                "cap ES gf 1-4": 2
+              },
+              "success_detail": {
+                "success ES gf 1-4": 1030,
+                "success CL gf 1-4": 2169,
+                "success LA gf 1-4": 345,
+                "success CL gb 9-12": 544,
+                "success CL gb 5-8": 572,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success LA gb 9-12": 121,
+                "success LA gb 5-8": 82,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 56.97674418604651,
+              "imp_e2e_pct": 10.142348754448399,
+              "retention": 0.17800856997603312,
+              "stage_success_split": {
+                "gf": 3633,
+                "gb": 1319
+              },
+              "stale_total": 2727,
+              "stale_gb_stage": 1467,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 4496,
+              "arrived": 4902,
+              "injected": 4496,
+              "attempted": 4496,
+              "discarded": 406,
+              "buckets": {
+                "stale ES gf 1-4": 143,
+                "stale CL gf 1-4": 215,
+                "stale LA gf 1-4": 48
+              },
+              "success_detail": {
+                "success ES gf 1-4": 1267,
+                "success CL gf 1-4": 2709,
+                "success LA gf 1-4": 431,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4496,
+                "gb": 0
+              },
+              "stale_total": 406,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 5711,
+              "arrived": 7715,
+              "injected": 5711,
+              "attempted": 5711,
+              "discarded": 2004,
+              "buckets": {
+                "stale CL gb 5-8": 197,
+                "stale LA gb 9-12": 30,
+                "stale CL gb 9-12": 162,
+                "stale CL gf 1-4": 956,
+                "stale ES gf 1-4": 453,
+                "stale LA gf 1-4": 162,
+                "stale LA gb 5-8": 35,
+                "cap CL gf 1-4": 5,
+                "cap ES gf 1-4": 2,
+                "purge ES gf 1-4": 2
+              },
+              "success_detail": {
+                "success ES gf 1-4": 953,
+                "success CL gf 1-4": 1963,
+                "success LA gf 1-4": 317,
+                "success CL gb 9-12": 1042,
+                "success CL gb 5-8": 991,
+                "success LA gb 5-8": 167,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success LA gb 9-12": 189,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 57.384740922072616,
+              "imp_e2e_pct": 18.48547717842324,
+              "retention": 0.32213227560835667,
+              "stage_success_split": {
+                "gf": 3322,
+                "gb": 2389
+              },
+              "stale_total": 1995,
+              "stale_gb_stage": 424,
+              "deadline_miss": 0,
+              "purged": 2
+            },
+            "A1_edfxG1_fedf": {
+              "success": 5707,
+              "arrived": 7672,
+              "injected": 5707,
+              "attempted": 5707,
+              "discarded": 1965,
+              "buckets": {
+                "stale CL gb 5-8": 198,
+                "stale CL gb 9-12": 164,
+                "stale CL gf 1-4": 938,
+                "stale ES gf 1-4": 450,
+                "stale LA gf 1-4": 156,
+                "stale LA gb 9-12": 18,
+                "stale LA gb 5-8": 30,
+                "cap CL gf 1-4": 5,
+                "cap ES gf 1-4": 3,
+                "purge ES gf 1-4": 2,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success ES gf 1-4": 955,
+                "success CL gf 1-4": 1981,
+                "success LA gf 1-4": 322,
+                "success CL gb 9-12": 1091,
+                "success CL gb 5-8": 996,
+                "success LA gb 5-8": 152,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success LA gb 9-12": 121,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 56.65034679722562,
+              "imp_e2e_pct": 18.40248962655602,
+              "retention": 0.3248433710816622,
+              "stage_success_split": {
+                "gf": 3347,
+                "gb": 2360
+              },
+              "stale_total": 1954,
+              "stale_gb_stage": 410,
+              "deadline_miss": 0,
+              "purged": 2
+            },
+            "A2_savexG1_fedf": {
+              "success": 5710,
+              "arrived": 7688,
+              "injected": 5710,
+              "attempted": 5710,
+              "discarded": 1978,
+              "buckets": {
+                "stale CL gb 9-12": 148,
+                "stale CL gb 5-8": 191,
+                "stale LA gb 9-12": 38,
+                "stale CL gf 1-4": 949,
+                "stale ES gf 1-4": 449,
+                "stale LA gf 1-4": 160,
+                "stale LA gb 5-8": 32,
+                "cap CL gf 1-4": 7,
+                "cap ES gf 1-4": 2,
+                "purge ES gf 1-4": 2
+              },
+              "success_detail": {
+                "success ES gf 1-4": 957,
+                "success CL gf 1-4": 1968,
+                "success LA gf 1-4": 319,
+                "success CL gb 9-12": 1010,
+                "success CL gb 5-8": 989,
+                "success LA gb 5-8": 167,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success LA gb 9-12": 211,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 56.97674418604651,
+              "imp_e2e_pct": 18.464730290456433,
+              "retention": 0.3240748581590313,
+              "stage_success_split": {
+                "gf": 3333,
+                "gb": 2377
+              },
+              "stale_total": 1967,
+              "stale_gb_stage": 409,
+              "deadline_miss": 0,
+              "purged": 2
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 4820,
+              "arrived": 4902,
+              "injected": 4820,
+              "attempted": 4820,
+              "discarded": 82,
+              "buckets": {
+                "stale CL gf 1-4": 45,
+                "stale ES gf 1-4": 33,
+                "stale LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success ES gf 1-4": 1377,
+                "success CL gf 1-4": 2879,
+                "success LA gf 1-4": 475,
+                "success ES gf 5-8": 25,
+                "success LA gf 5-8": 13,
+                "success CL gf 5-8": 51
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4820,
+                "gb": 0
+              },
+              "stale_total": 82,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 4958,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 43,
+          "n5g": {
+            "A0_polling": 7696,
+            "A1_edf": 7672,
+            "A2_save": 7696,
+            "mcg_no_gb": 4816
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5232,
+              "success": 2880
+            },
+            "A1_edf": {
+              "attempted": 5251,
+              "success": 2856
+            },
+            "A2_save": {
+              "attempted": 5251,
+              "success": 2880
+            }
+          },
+          "binding": {
+            "calls": 2598,
+            "binding": 576,
+            "eligible_mean": 6.056197074672825,
+            "eligible_max": 18
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 1,
+            "A1_edf": 13,
+            "A2_save": 13,
+            "mcg_no_gb": 1
+          },
+          "stage_elapsed_s": 8.853403806686401,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 4951,
+              "arrived": 7695,
+              "injected": 4951,
+              "attempted": 4951,
+              "discarded": 2744,
+              "buckets": {
+                "stale CL gb 5-8": 670,
+                "stale LA gb 9-12": 116,
+                "stale CL gb 9-12": 616,
+                "stale CL gf 1-4": 711,
+                "stale LA gf 1-4": 122,
+                "stale ES gf 1-4": 372,
+                "stale LA gb 5-8": 120,
+                "cap CL gf 1-4": 7,
+                "cap ES gf 1-4": 8,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2101,
+                "success LA gf 1-4": 352,
+                "success ES gf 1-4": 1031,
+                "success CL gb 5-8": 579,
+                "success CL gb 9-12": 565,
+                "success LA gb 5-8": 118,
+                "success LA gb 9-12": 96,
+                "success CL gf 5-8": 69,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 59.800664451827245,
+              "imp_e2e_pct": 11.258426966292134,
+              "retention": 0.18826591760299624,
+              "stage_success_split": {
+                "gf": 3593,
+                "gb": 1358
+              },
+              "stale_total": 2727,
+              "stale_gb_stage": 1522,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 4948,
+              "arrived": 7659,
+              "injected": 4948,
+              "attempted": 4948,
+              "discarded": 2711,
+              "buckets": {
+                "stale CL gb 5-8": 671,
+                "stale CL gb 9-12": 650,
+                "stale LA gb 9-12": 84,
+                "stale CL gf 1-4": 706,
+                "stale LA gf 1-4": 125,
+                "stale ES gf 1-4": 360,
+                "stale LA gb 5-8": 94,
+                "cap CL gf 1-4": 13,
+                "cap ES gf 1-4": 6,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2100,
+                "success LA gf 1-4": 349,
+                "success ES gf 1-4": 1045,
+                "success CL gb 9-12": 569,
+                "success CL gb 5-8": 606,
+                "success LA gb 5-8": 100,
+                "success CL gf 5-8": 69,
+                "success LA gb 9-12": 70,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 59.30232558139535,
+              "imp_e2e_pct": 11.191011235955056,
+              "retention": 0.1887111698612029,
+              "stage_success_split": {
+                "gf": 3603,
+                "gb": 1345
+              },
+              "stale_total": 2690,
+              "stale_gb_stage": 1499,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 4949,
+              "arrived": 7683,
+              "injected": 4949,
+              "attempted": 4949,
+              "discarded": 2734,
+              "buckets": {
+                "stale CL gb 9-12": 625,
+                "stale CL gb 5-8": 675,
+                "stale LA gb 9-12": 122,
+                "stale CL gf 1-4": 707,
+                "stale LA gf 1-4": 126,
+                "stale ES gf 1-4": 361,
+                "stale LA gb 5-8": 97,
+                "cap CL gf 1-4": 12,
+                "cap ES gf 1-4": 5,
+                "cap LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2100,
+                "success LA gf 1-4": 346,
+                "success ES gf 1-4": 1045,
+                "success CL gb 5-8": 601,
+                "success CL gb 9-12": 534,
+                "success LA gb 5-8": 113,
+                "success CL gf 5-8": 69,
+                "success LA gb 9-12": 101,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 59.800664451827245,
+              "imp_e2e_pct": 11.213483146067416,
+              "retention": 0.18751435705368288,
+              "stage_success_split": {
+                "gf": 3600,
+                "gb": 1349
+              },
+              "stale_total": 2713,
+              "stale_gb_stage": 1519,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 4450,
+              "arrived": 4815,
+              "injected": 4450,
+              "attempted": 4450,
+              "discarded": 365,
+              "buckets": {
+                "stale ES gf 1-4": 119,
+                "stale CL gf 1-4": 203,
+                "stale LA gf 1-4": 43
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2616,
+                "success LA gf 1-4": 433,
+                "success ES gf 1-4": 1292,
+                "success CL gf 5-8": 69,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4450,
+                "gb": 0
+              },
+              "stale_total": 365,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 5716,
+              "arrived": 7695,
+              "injected": 5716,
+              "attempted": 5716,
+              "discarded": 1979,
+              "buckets": {
+                "stale LA gb 9-12": 35,
+                "stale CL gb 9-12": 169,
+                "stale CL gf 1-4": 893,
+                "stale LA gf 1-4": 152,
+                "stale ES gf 1-4": 472,
+                "stale CL gb 5-8": 196,
+                "purge ES gf 1-4": 3,
+                "stale LA gb 5-8": 42,
+                "cap CL gf 1-4": 7,
+                "cap ES gf 1-4": 8,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1919,
+                "success LA gf 1-4": 322,
+                "success ES gf 1-4": 928,
+                "success CL gb 5-8": 1053,
+                "success CL gb 9-12": 1012,
+                "success LA gb 9-12": 177,
+                "success LA gb 5-8": 196,
+                "success CL gf 5-8": 69,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 59.800664451827245,
+              "imp_e2e_pct": 20.794590025359255,
+              "retention": 0.3477317554240631,
+              "stage_success_split": {
+                "gf": 3278,
+                "gb": 2438
+              },
+              "stale_total": 1959,
+              "stale_gb_stage": 442,
+              "deadline_miss": 0,
+              "purged": 3
+            },
+            "A1_edfxG1_fedf": {
+              "success": 5720,
+              "arrived": 7659,
+              "injected": 5720,
+              "attempted": 5720,
+              "discarded": 1939,
+              "buckets": {
+                "stale LA gb 9-12": 24,
+                "stale CL gf 1-4": 879,
+                "stale LA gf 1-4": 146,
+                "stale ES gf 1-4": 466,
+                "stale CL gb 9-12": 170,
+                "stale LA gb 5-8": 32,
+                "stale CL gb 5-8": 198,
+                "purge ES gf 1-4": 3,
+                "cap CL gf 1-4": 13,
+                "cap ES gf 1-4": 6,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1927,
+                "success LA gf 1-4": 328,
+                "success ES gf 1-4": 936,
+                "success CL gb 5-8": 1079,
+                "success CL gb 9-12": 1049,
+                "success LA gb 9-12": 130,
+                "success LA gb 5-8": 162,
+                "success CL gf 5-8": 69,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 59.30232558139535,
+              "imp_e2e_pct": 20.87912087912088,
+              "retention": 0.3520792932557638,
+              "stage_success_split": {
+                "gf": 3300,
+                "gb": 2420
+              },
+              "stale_total": 1915,
+              "stale_gb_stage": 424,
+              "deadline_miss": 0,
+              "purged": 3
+            },
+            "A2_savexG1_fedf": {
+              "success": 5720,
+              "arrived": 7683,
+              "injected": 5720,
+              "attempted": 5720,
+              "discarded": 1963,
+              "buckets": {
+                "stale LA gb 9-12": 42,
+                "stale CL gf 1-4": 892,
+                "stale LA gf 1-4": 152,
+                "stale ES gf 1-4": 476,
+                "stale CL gb 5-8": 198,
+                "stale CL gb 9-12": 138,
+                "purge ES gf 1-4": 3,
+                "stale LA gb 5-8": 41,
+                "cap CL gf 1-4": 12,
+                "cap ES gf 1-4": 5,
+                "cap LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1915,
+                "success LA gf 1-4": 320,
+                "success ES gf 1-4": 927,
+                "success CL gb 5-8": 1078,
+                "success CL gb 9-12": 1021,
+                "success LA gb 9-12": 181,
+                "success LA gb 5-8": 169,
+                "success CL gf 5-8": 69,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 59.800664451827245,
+              "imp_e2e_pct": 20.87912087912088,
+              "retention": 0.3491452991452991,
+              "stage_success_split": {
+                "gf": 3271,
+                "gb": 2449
+              },
+              "stale_total": 1939,
+              "stale_gb_stage": 419,
+              "deadline_miss": 0,
+              "purged": 3
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 4732,
+              "arrived": 4815,
+              "injected": 4732,
+              "attempted": 4732,
+              "discarded": 83,
+              "buckets": {
+                "stale CL gf 1-4": 49,
+                "stale ES gf 1-4": 27,
+                "stale LA gf 1-4": 7
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2770,
+                "success LA gf 1-4": 469,
+                "success ES gf 1-4": 1384,
+                "success CL gf 5-8": 69,
+                "success ES gf 5-8": 35,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4732,
+                "gb": 0
+              },
+              "stale_total": 83,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 4951,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 44,
+          "n5g": {
+            "A0_polling": 7749,
+            "A1_edf": 7764,
+            "A2_save": 7716,
+            "mcg_no_gb": 4820
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5325,
+              "success": 2929
+            },
+            "A1_edf": {
+              "attempted": 5342,
+              "success": 2944
+            },
+            "A2_save": {
+              "attempted": 5342,
+              "success": 2896
+            }
+          },
+          "binding": {
+            "calls": 2586,
+            "binding": 587,
+            "eligible_mean": 6.190641918020108,
+            "eligible_max": 18
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 7,
+            "A2_save": 10,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 9.338609218597412,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 4972,
+              "arrived": 7749,
+              "injected": 4972,
+              "attempted": 4972,
+              "discarded": 2777,
+              "buckets": {
+                "stale CL gb 5-8": 683,
+                "stale CL gb 9-12": 674,
+                "stale CL gf 1-4": 697,
+                "stale LA gb 5-8": 99,
+                "stale ES gf 1-4": 373,
+                "stale LA gf 1-4": 125,
+                "stale LA gb 9-12": 112,
+                "cap CL gf 1-4": 6,
+                "cap ES gf 1-4": 5,
+                "cap LA gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2109,
+                "success LA gf 1-4": 356,
+                "success ES gf 1-4": 1049,
+                "success CL gb 5-8": 566,
+                "success CL gb 9-12": 619,
+                "success LA gb 9-12": 92,
+                "success CL gf 5-8": 58,
+                "success LA gb 5-8": 84,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 60.76763485477178,
+              "imp_e2e_pct": 11.730337078651685,
+              "retention": 0.19303593280676384,
+              "stage_success_split": {
+                "gf": 3611,
+                "gb": 1361
+              },
+              "stale_total": 2763,
+              "stale_gb_stage": 1568,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 4959,
+              "arrived": 7757,
+              "injected": 4959,
+              "attempted": 4959,
+              "discarded": 2798,
+              "buckets": {
+                "stale CL gb 9-12": 721,
+                "stale CL gb 5-8": 709,
+                "stale CL gf 1-4": 689,
+                "stale ES gf 1-4": 378,
+                "stale LA gf 1-4": 125,
+                "stale LA gb 9-12": 77,
+                "stale LA gb 5-8": 84,
+                "cap ES gf 1-4": 6,
+                "cap LA gf 1-4": 2,
+                "cap CL gf 1-4": 7
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2116,
+                "success LA gf 1-4": 357,
+                "success ES gf 1-4": 1043,
+                "success CL gb 5-8": 552,
+                "success CL gb 9-12": 636,
+                "success LA gb 9-12": 77,
+                "success CL gf 5-8": 58,
+                "success LA gb 5-8": 81,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 61.07883817427386,
+              "imp_e2e_pct": 11.438202247191011,
+              "retention": 0.1872694797264289,
+              "stage_success_split": {
+                "gf": 3613,
+                "gb": 1346
+              },
+              "stale_total": 2783,
+              "stale_gb_stage": 1591,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 4967,
+              "arrived": 7706,
+              "injected": 4967,
+              "attempted": 4967,
+              "discarded": 2739,
+              "buckets": {
+                "stale CL gb 9-12": 635,
+                "stale CL gb 5-8": 663,
+                "stale LA gb 9-12": 150,
+                "stale CL gf 1-4": 687,
+                "stale LA gb 5-8": 96,
+                "stale ES gf 1-4": 372,
+                "stale LA gf 1-4": 127,
+                "cap ES gf 1-4": 3,
+                "cap LA gf 1-4": 2,
+                "cap CL gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2121,
+                "success LA gf 1-4": 355,
+                "success ES gf 1-4": 1052,
+                "success CL gb 5-8": 551,
+                "success CL gb 9-12": 595,
+                "success CL gf 5-8": 58,
+                "success LA gb 5-8": 85,
+                "success LA gb 9-12": 111,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 60.08298755186722,
+              "imp_e2e_pct": 11.617977528089888,
+              "retention": 0.1933655099633745,
+              "stage_success_split": {
+                "gf": 3625,
+                "gb": 1342
+              },
+              "stale_total": 2730,
+              "stale_gb_stage": 1544,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 4450,
+              "arrived": 4820,
+              "injected": 4450,
+              "attempted": 4450,
+              "discarded": 370,
+              "buckets": {
+                "stale ES gf 1-4": 133,
+                "stale CL gf 1-4": 205,
+                "stale LA gf 1-4": 32
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2607,
+                "success LA gf 1-4": 452,
+                "success ES gf 1-4": 1294,
+                "success CL gf 5-8": 58,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4450,
+                "gb": 0
+              },
+              "stale_total": 370,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 5736,
+              "arrived": 7749,
+              "injected": 5736,
+              "attempted": 5736,
+              "discarded": 2013,
+              "buckets": {
+                "stale CL gf 1-4": 874,
+                "stale ES gf 1-4": 458,
+                "stale CL gb 5-8": 213,
+                "stale CL gb 9-12": 234,
+                "stale LA gb 5-8": 32,
+                "stale LA gf 1-4": 156,
+                "stale LA gb 9-12": 30,
+                "cap CL gf 1-4": 6,
+                "cap ES gf 1-4": 5,
+                "cap LA gf 1-4": 3,
+                "purge ES gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1932,
+                "success LA gf 1-4": 325,
+                "success ES gf 1-4": 962,
+                "success CL gb 5-8": 1036,
+                "success CL gb 9-12": 1059,
+                "success LA gb 9-12": 174,
+                "success CL gf 5-8": 58,
+                "success LA gb 5-8": 151,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 60.76763485477178,
+              "imp_e2e_pct": 20.605550883095038,
+              "retention": 0.33908759049681836,
+              "stage_success_split": {
+                "gf": 3316,
+                "gb": 2420
+              },
+              "stale_total": 1997,
+              "stale_gb_stage": 509,
+              "deadline_miss": 0,
+              "purged": 2
+            },
+            "A1_edfxG1_fedf": {
+              "success": 5738,
+              "arrived": 7757,
+              "injected": 5738,
+              "attempted": 5738,
+              "discarded": 2019,
+              "buckets": {
+                "stale LA gb 9-12": 28,
+                "stale CL gb 5-8": 245,
+                "stale CL gb 9-12": 230,
+                "stale CL gf 1-4": 842,
+                "stale ES gf 1-4": 471,
+                "stale LA gb 5-8": 28,
+                "stale LA gf 1-4": 159,
+                "cap ES gf 1-4": 6,
+                "purge ES gf 1-4": 1,
+                "cap LA gf 1-4": 2,
+                "cap CL gf 1-4": 7
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1963,
+                "success LA gf 1-4": 323,
+                "success ES gf 1-4": 949,
+                "success CL gb 5-8": 1016,
+                "success CL gb 9-12": 1127,
+                "success CL gf 5-8": 58,
+                "success LA gb 9-12": 126,
+                "success LA gb 5-8": 137,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 61.07883817427386,
+              "imp_e2e_pct": 20.647603027754418,
+              "retention": 0.3380483919625553,
+              "stage_success_split": {
+                "gf": 3332,
+                "gb": 2406
+              },
+              "stale_total": 2003,
+              "stale_gb_stage": 531,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A2_savexG1_fedf": {
+              "success": 5734,
+              "arrived": 7706,
+              "injected": 5734,
+              "attempted": 5734,
+              "discarded": 1972,
+              "buckets": {
+                "stale CL gb 9-12": 180,
+                "stale CL gb 5-8": 239,
+                "stale CL gf 1-4": 844,
+                "stale ES gf 1-4": 470,
+                "stale LA gb 5-8": 30,
+                "stale LA gf 1-4": 155,
+                "stale LA gb 9-12": 43,
+                "cap ES gf 1-4": 3,
+                "cap LA gf 1-4": 2,
+                "purge ES gf 1-4": 2,
+                "cap CL gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1964,
+                "success LA gf 1-4": 327,
+                "success ES gf 1-4": 952,
+                "success CL gb 5-8": 975,
+                "success CL gb 9-12": 1050,
+                "success LA gb 9-12": 218,
+                "success CL gf 5-8": 58,
+                "success LA gb 5-8": 151,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 60.08298755186722,
+              "imp_e2e_pct": 20.56349873843566,
+              "retention": 0.34225160193114595,
+              "stage_success_split": {
+                "gf": 3340,
+                "gb": 2394
+              },
+              "stale_total": 1961,
+              "stale_gb_stage": 492,
+              "deadline_miss": 0,
+              "purged": 2
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 4756,
+              "arrived": 4820,
+              "injected": 4756,
+              "attempted": 4756,
+              "discarded": 64,
+              "buckets": {
+                "stale CL gf 1-4": 39,
+                "stale ES gf 1-4": 21,
+                "stale LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2773,
+                "success LA gf 1-4": 480,
+                "success ES gf 1-4": 1406,
+                "success CL gf 5-8": 58,
+                "success ES gf 5-8": 33,
+                "success LA gf 5-8": 6
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4756,
+                "gb": 0
+              },
+              "stale_total": 64,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 4972,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 45,
+          "n5g": {
+            "A0_polling": 7752,
+            "A1_edf": 7748,
+            "A2_save": 7701,
+            "mcg_no_gb": 4866
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5283,
+              "success": 2886
+            },
+            "A1_edf": {
+              "attempted": 5309,
+              "success": 2882
+            },
+            "A2_save": {
+              "attempted": 5309,
+              "success": 2835
+            }
+          },
+          "binding": {
+            "calls": 2565,
+            "binding": 585,
+            "eligible_mean": 6.199220272904483,
+            "eligible_max": 19
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 13,
+            "A2_save": 14,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 9.344365119934082,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 4909,
+              "arrived": 7752,
+              "injected": 4909,
+              "attempted": 4909,
+              "discarded": 2843,
+              "buckets": {
+                "stale CL gb 9-12": 669,
+                "stale CL gb 5-8": 673,
+                "stale ES gf 1-4": 392,
+                "stale CL gf 1-4": 764,
+                "stale LA gb 9-12": 99,
+                "stale LA gb 5-8": 106,
+                "cap CL gf 1-4": 8,
+                "stale LA gf 1-4": 126,
+                "cap LA gf 1-4": 3,
+                "cap ES gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2087,
+                "success ES gf 1-4": 1047,
+                "success LA gf 1-4": 340,
+                "success CL gb 9-12": 585,
+                "success LA gb 5-8": 97,
+                "success CL gb 5-8": 568,
+                "success LA gb 9-12": 89,
+                "success CL gf 5-8": 63,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 59.3094944512947,
+              "imp_e2e_pct": 9.993278064082457,
+              "retention": 0.16849373201602647,
+              "stage_success_split": {
+                "gf": 3570,
+                "gb": 1339
+              },
+              "stale_total": 2829,
+              "stale_gb_stage": 1547,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 4897,
+              "arrived": 7735,
+              "injected": 4897,
+              "attempted": 4897,
+              "discarded": 2838,
+              "buckets": {
+                "stale CL gb 9-12": 712,
+                "stale CL gb 5-8": 666,
+                "stale ES gf 1-4": 376,
+                "stale CL gf 1-4": 780,
+                "stale LA gb 9-12": 70,
+                "stale LA gb 5-8": 94,
+                "stale LA gf 1-4": 128,
+                "cap CL gf 1-4": 6,
+                "cap LA gf 1-4": 2,
+                "cap ES gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2073,
+                "success ES gf 1-4": 1062,
+                "success LA gf 1-4": 339,
+                "success CL gb 9-12": 590,
+                "success LA gb 9-12": 77,
+                "success CL gb 5-8": 574,
+                "success CL gf 5-8": 63,
+                "success LA gb 5-8": 86,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 59.227291409782154,
+              "imp_e2e_pct": 9.724400627380685,
+              "retention": 0.16418783293835676,
+              "stage_success_split": {
+                "gf": 3570,
+                "gb": 1327
+              },
+              "stale_total": 2826,
+              "stale_gb_stage": 1542,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 4891,
+              "arrived": 7687,
+              "injected": 4891,
+              "attempted": 4891,
+              "discarded": 2796,
+              "buckets": {
+                "stale CL gb 9-12": 649,
+                "stale CL gb 5-8": 633,
+                "stale ES gf 1-4": 380,
+                "stale CL gf 1-4": 754,
+                "stale LA gb 9-12": 134,
+                "stale LA gb 5-8": 109,
+                "stale LA gf 1-4": 121,
+                "cap CL gf 1-4": 9,
+                "cap LA gf 1-4": 4,
+                "cap ES gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2096,
+                "success ES gf 1-4": 1059,
+                "success LA gf 1-4": 344,
+                "success CL gb 9-12": 565,
+                "success LA gb 5-8": 82,
+                "success CL gb 5-8": 536,
+                "success CL gf 5-8": 63,
+                "success LA gb 9-12": 113,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 58.26140567200987,
+              "imp_e2e_pct": 9.589961909029801,
+              "retention": 0.1646023091687443,
+              "stage_success_split": {
+                "gf": 3595,
+                "gb": 1296
+              },
+              "stale_total": 2780,
+              "stale_gb_stage": 1525,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 4463,
+              "arrived": 4866,
+              "injected": 4463,
+              "attempted": 4463,
+              "discarded": 403,
+              "buckets": {
+                "stale CL gf 1-4": 248,
+                "stale ES gf 1-4": 120,
+                "stale LA gf 1-4": 35
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2611,
+                "success ES gf 1-4": 1322,
+                "success LA gf 1-4": 434,
+                "success CL gf 5-8": 63,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4463,
+                "gb": 0
+              },
+              "stale_total": 403,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 5657,
+              "arrived": 7752,
+              "injected": 5657,
+              "attempted": 5657,
+              "discarded": 2095,
+              "buckets": {
+                "stale CL gb 5-8": 186,
+                "stale CL gb 9-12": 198,
+                "stale ES gf 1-4": 498,
+                "stale LA gf 1-4": 153,
+                "stale CL gf 1-4": 980,
+                "stale LA gb 9-12": 29,
+                "stale LA gb 5-8": 37,
+                "cap CL gf 1-4": 8,
+                "cap LA gf 1-4": 3,
+                "cap ES gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1871,
+                "success ES gf 1-4": 941,
+                "success LA gf 1-4": 313,
+                "success CL gb 9-12": 1056,
+                "success LA gb 5-8": 166,
+                "success CL gb 5-8": 1055,
+                "success LA gb 9-12": 159,
+                "success CL gf 5-8": 63,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 59.3094944512947,
+              "imp_e2e_pct": 18.76968297291623,
+              "retention": 0.31647012247474143,
+              "stage_success_split": {
+                "gf": 3221,
+                "gb": 2436
+              },
+              "stale_total": 2081,
+              "stale_gb_stage": 450,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG1_fedf": {
+              "success": 5649,
+              "arrived": 7735,
+              "injected": 5649,
+              "attempted": 5649,
+              "discarded": 2086,
+              "buckets": {
+                "stale CL gb 5-8": 205,
+                "stale CL gb 9-12": 175,
+                "stale LA gb 9-12": 19,
+                "stale ES gf 1-4": 483,
+                "stale LA gf 1-4": 156,
+                "stale CL gf 1-4": 1000,
+                "stale LA gb 5-8": 36,
+                "cap CL gf 1-4": 6,
+                "cap LA gf 1-4": 2,
+                "cap ES gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1853,
+                "success ES gf 1-4": 955,
+                "success LA gf 1-4": 311,
+                "success CL gb 9-12": 1127,
+                "success CL gb 5-8": 1035,
+                "success LA gb 9-12": 128,
+                "success CL gf 5-8": 63,
+                "success LA gb 5-8": 144,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 59.227291409782154,
+              "imp_e2e_pct": 18.601721604031074,
+              "retention": 0.3140734813505039,
+              "stage_success_split": {
+                "gf": 3215,
+                "gb": 2434
+              },
+              "stale_total": 2074,
+              "stale_gb_stage": 435,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG1_fedf": {
+              "success": 5651,
+              "arrived": 7687,
+              "injected": 5651,
+              "attempted": 5651,
+              "discarded": 2036,
+              "buckets": {
+                "stale LA gb 5-8": 34,
+                "stale CL gb 5-8": 187,
+                "stale CL gb 9-12": 143,
+                "stale ES gf 1-4": 480,
+                "stale LA gf 1-4": 152,
+                "stale CL gf 1-4": 980,
+                "cap CL gf 1-4": 9,
+                "cap LA gf 1-4": 4,
+                "stale LA gb 9-12": 44,
+                "cap ES gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1870,
+                "success ES gf 1-4": 959,
+                "success LA gf 1-4": 313,
+                "success CL gb 9-12": 1071,
+                "success CL gb 5-8": 982,
+                "success LA gb 9-12": 203,
+                "success CL gf 5-8": 63,
+                "success LA gb 5-8": 157,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 58.26140567200987,
+              "imp_e2e_pct": 18.64371194625236,
+              "retention": 0.32000106642138965,
+              "stage_success_split": {
+                "gf": 3238,
+                "gb": 2413
+              },
+              "stale_total": 2020,
+              "stale_gb_stage": 408,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 4763,
+              "arrived": 4866,
+              "injected": 4763,
+              "attempted": 4763,
+              "discarded": 103,
+              "buckets": {
+                "stale CL gf 1-4": 64,
+                "stale ES gf 1-4": 26,
+                "stale LA gf 1-4": 13
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2795,
+                "success ES gf 1-4": 1416,
+                "success LA gf 1-4": 456,
+                "success CL gf 5-8": 63,
+                "success ES gf 5-8": 23,
+                "success LA gf 5-8": 10
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4763,
+                "gb": 0
+              },
+              "stale_total": 103,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 4909,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 46,
+          "n5g": {
+            "A0_polling": 7719,
+            "A1_edf": 7817,
+            "A2_save": 7788,
+            "mcg_no_gb": 4854
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5188,
+              "success": 2865
+            },
+            "A1_edf": {
+              "attempted": 5207,
+              "success": 2963
+            },
+            "A2_save": {
+              "attempted": 5207,
+              "success": 2934
+            }
+          },
+          "binding": {
+            "calls": 2601,
+            "binding": 556,
+            "eligible_mean": 5.99846212995002,
+            "eligible_max": 18
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 10,
+            "A2_save": 11,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 8.941885948181152,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 4979,
+              "arrived": 7719,
+              "injected": 4979,
+              "attempted": 4979,
+              "discarded": 2740,
+              "buckets": {
+                "stale CL gb 5-8": 691,
+                "stale CL gb 9-12": 649,
+                "stale ES gf 1-4": 350,
+                "stale CL gf 1-4": 719,
+                "stale LA gf 1-4": 117,
+                "stale LA gb 5-8": 113,
+                "cap CL gf 1-4": 5,
+                "stale LA gb 9-12": 91,
+                "cap ES gf 1-4": 4,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2127,
+                "success ES gf 1-4": 1061,
+                "success LA gf 1-4": 366,
+                "success LA gf 5-8": 5,
+                "success CL gb 9-12": 590,
+                "success LA gb 5-8": 107,
+                "success CL gb 5-8": 530,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29,
+                "success LA gb 9-12": 94
+              },
+              "imp_5g_pct": 59.02348578491965,
+              "imp_e2e_pct": 10.595290981785872,
+              "retention": 0.17950974668617323,
+              "stage_success_split": {
+                "gf": 3658,
+                "gb": 1321
+              },
+              "stale_total": 2730,
+              "stale_gb_stage": 1544,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 4991,
+              "arrived": 7807,
+              "injected": 4991,
+              "attempted": 4991,
+              "discarded": 2816,
+              "buckets": {
+                "stale CL gb 9-12": 687,
+                "stale CL gb 5-8": 737,
+                "stale ES gf 1-4": 341,
+                "stale CL gf 1-4": 740,
+                "stale LA gf 1-4": 117,
+                "stale LA gb 5-8": 119,
+                "stale LA gb 9-12": 66,
+                "cap CL gf 1-4": 5,
+                "cap LA gf 1-4": 3,
+                "cap ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2106,
+                "success ES gf 1-4": 1073,
+                "success LA gf 1-4": 364,
+                "success LA gf 5-8": 5,
+                "success CL gb 5-8": 573,
+                "success CL gb 9-12": 604,
+                "success LA gb 5-8": 103,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29,
+                "success LA gb 9-12": 64
+              },
+              "imp_5g_pct": 61.04243922538113,
+              "imp_e2e_pct": 10.861839182585516,
+              "retention": 0.1779391407096527,
+              "stage_success_split": {
+                "gf": 3647,
+                "gb": 1344
+              },
+              "stale_total": 2807,
+              "stale_gb_stage": 1609,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 4980,
+              "arrived": 7777,
+              "injected": 4980,
+              "attempted": 4980,
+              "discarded": 2797,
+              "buckets": {
+                "stale CL gb 9-12": 642,
+                "stale CL gb 5-8": 704,
+                "stale ES gf 1-4": 343,
+                "stale CL gf 1-4": 749,
+                "stale LA gf 1-4": 117,
+                "stale LA gb 5-8": 122,
+                "stale LA gb 9-12": 110,
+                "cap CL gf 1-4": 7,
+                "cap ES gf 1-4": 2,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2095,
+                "success ES gf 1-4": 1070,
+                "success LA gf 1-4": 366,
+                "success LA gf 5-8": 5,
+                "success CL gb 5-8": 564,
+                "success CL gb 9-12": 577,
+                "success LA gb 5-8": 105,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29,
+                "success LA gb 9-12": 99
+              },
+              "imp_5g_pct": 60.44499381953028,
+              "imp_e2e_pct": 10.61750333185251,
+              "retention": 0.1756556277191959,
+              "stage_success_split": {
+                "gf": 3635,
+                "gb": 1345
+              },
+              "stale_total": 2787,
+              "stale_gb_stage": 1578,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 4502,
+              "arrived": 4854,
+              "injected": 4502,
+              "attempted": 4502,
+              "discarded": 352,
+              "buckets": {
+                "stale ES gf 1-4": 101,
+                "stale CL gf 1-4": 216,
+                "stale LA gf 1-4": 35
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2635,
+                "success ES gf 1-4": 1314,
+                "success LA gf 1-4": 449,
+                "success LA gf 5-8": 5,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4502,
+                "gb": 0
+              },
+              "stale_total": 352,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 5713,
+              "arrived": 7719,
+              "injected": 5713,
+              "attempted": 5713,
+              "discarded": 2006,
+              "buckets": {
+                "stale CL gb 9-12": 178,
+                "stale CL gb 5-8": 210,
+                "stale CL gf 1-4": 951,
+                "stale ES gf 1-4": 459,
+                "stale LA gf 1-4": 151,
+                "stale LA gb 5-8": 22,
+                "cap CL gf 1-4": 5,
+                "stale LA gb 9-12": 25,
+                "cap ES gf 1-4": 4,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1895,
+                "success LA gf 1-4": 332,
+                "success ES gf 1-4": 952,
+                "success LA gf 5-8": 5,
+                "success LA gb 5-8": 198,
+                "success CL gb 5-8": 1011,
+                "success CL gb 9-12": 1061,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29,
+                "success LA gb 9-12": 160
+              },
+              "imp_5g_pct": 59.02348578491965,
+              "imp_e2e_pct": 19.418896321070235,
+              "retention": 0.3290028717014832,
+              "stage_success_split": {
+                "gf": 3283,
+                "gb": 2430
+              },
+              "stale_total": 1996,
+              "stale_gb_stage": 435,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG1_fedf": {
+              "success": 5718,
+              "arrived": 7807,
+              "injected": 5718,
+              "attempted": 5718,
+              "discarded": 2089,
+              "buckets": {
+                "stale CL gb 9-12": 190,
+                "stale CL gb 5-8": 252,
+                "stale CL gf 1-4": 975,
+                "stale ES gf 1-4": 461,
+                "stale LA gf 1-4": 153,
+                "stale LA gb 5-8": 24,
+                "stale LA gb 9-12": 24,
+                "cap CL gf 1-4": 5,
+                "cap LA gf 1-4": 3,
+                "cap ES gf 1-4": 1,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1871,
+                "success LA gf 1-4": 328,
+                "success ES gf 1-4": 952,
+                "success LA gf 5-8": 5,
+                "success LA gb 5-8": 198,
+                "success CL gb 9-12": 1101,
+                "success CL gb 5-8": 1058,
+                "success CL gf 5-8": 70,
+                "success LA gb 9-12": 106,
+                "success ES gf 5-8": 29
+              },
+              "imp_5g_pct": 61.04243922538113,
+              "imp_e2e_pct": 19.523411371237458,
+              "retention": 0.3198334080188546,
+              "stage_success_split": {
+                "gf": 3255,
+                "gb": 2463
+              },
+              "stale_total": 2079,
+              "stale_gb_stage": 490,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A2_savexG1_fedf": {
+              "success": 5718,
+              "arrived": 7777,
+              "injected": 5718,
+              "attempted": 5718,
+              "discarded": 2059,
+              "buckets": {
+                "stale CL gb 9-12": 170,
+                "stale CL gb 5-8": 217,
+                "stale CL gf 1-4": 968,
+                "stale ES gf 1-4": 462,
+                "stale LA gf 1-4": 157,
+                "stale LA gb 5-8": 33,
+                "stale LA gb 9-12": 41,
+                "cap CL gf 1-4": 7,
+                "cap ES gf 1-4": 2,
+                "cap LA gf 1-4": 1,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1876,
+                "success LA gf 1-4": 326,
+                "success ES gf 1-4": 950,
+                "success LA gf 5-8": 5,
+                "success LA gb 5-8": 194,
+                "success CL gb 9-12": 1049,
+                "success CL gb 5-8": 1051,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29,
+                "success LA gb 9-12": 168
+              },
+              "imp_5g_pct": 60.44499381953028,
+              "imp_e2e_pct": 19.523411371237458,
+              "retention": 0.32299467892292644,
+              "stage_success_split": {
+                "gf": 3256,
+                "gb": 2462
+              },
+              "stale_total": 2048,
+              "stale_gb_stage": 461,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 4784,
+              "arrived": 4854,
+              "injected": 4784,
+              "attempted": 4784,
+              "discarded": 70,
+              "buckets": {
+                "stale CL gf 1-4": 38,
+                "stale ES gf 1-4": 22,
+                "stale LA gf 1-4": 9,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2813,
+                "success LA gf 1-4": 475,
+                "success ES gf 1-4": 1392,
+                "success LA gf 5-8": 5,
+                "success CL gf 5-8": 70,
+                "success ES gf 5-8": 29
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 4784,
+                "gb": 0
+              },
+              "stale_total": 69,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 1
+            }
+          },
+          "cqf_anchor": {
+            "success": 4979,
+            "equals-aos": true
+          }
+        }
+      ],
+      "aggregate": {
+        "cells": 5,
+        "metrics": {
+          "A0_pollingxG0_hash": {
+            "e2e_success": {
+              "mean": 4953.8,
+              "values": [
+                4958.0,
+                4951.0,
+                4972.0,
+                4909.0,
+                4979.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 59.257204092977204,
+              "values": [
+                57.384740922072616,
+                59.800664451827245,
+                60.76763485477178,
+                59.3094944512947,
+                59.02348578491965
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 10.770626760511185,
+              "values": [
+                10.275800711743772,
+                11.258426966292134,
+                11.730337078651685,
+                9.993278064082457,
+                10.595290981785872
+              ]
+            },
+            "retention": {
+              "mean": 0.18167477011600588,
+              "values": [
+                0.1790685214680696,
+                0.18826591760299624,
+                0.19303593280676384,
+                0.16849373201602647,
+                0.17950974668617323
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 1533.6,
+              "values": [
+                1487.0,
+                1522.0,
+                1568.0,
+                1547.0,
+                1544.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3612.8,
+              "values": [
+                3632.0,
+                3593.0,
+                3611.0,
+                3570.0,
+                3658.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1341.0,
+              "values": [
+                1326.0,
+                1358.0,
+                1361.0,
+                1339.0,
+                1321.0
+              ]
+            }
+          },
+          "A1_edfxG0_hash": {
+            "e2e_success": {
+              "mean": 4947.8,
+              "values": [
+                4944.0,
+                4948.0,
+                4959.0,
+                4897.0,
+                4991.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 59.46024823761163,
+              "values": [
+                56.65034679722562,
+                59.30232558139535,
+                61.07883817427386,
+                59.227291409782154,
+                61.04243922538113
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 10.635973220900032,
+              "values": [
+                9.9644128113879,
+                11.191011235955056,
+                11.438202247191011,
+                9.724400627380685,
+                10.861839182585516
+              ]
+            },
+            "retention": {
+              "mean": 0.17880017182136196,
+              "values": [
+                0.17589323587116848,
+                0.1887111698612029,
+                0.1872694797264289,
+                0.16418783293835676,
+                0.1779391407096527
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 1543.2,
+              "values": [
+                1475.0,
+                1499.0,
+                1591.0,
+                1542.0,
+                1609.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3616.4,
+              "values": [
+                3649.0,
+                3603.0,
+                3613.0,
+                3570.0,
+                3647.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1331.4,
+              "values": [
+                1295.0,
+                1345.0,
+                1346.0,
+                1327.0,
+                1344.0
+              ]
+            }
+          },
+          "A2_savexG0_hash": {
+            "e2e_success": {
+              "mean": 4947.8,
+              "values": [
+                4952.0,
+                4949.0,
+                4967.0,
+                4891.0,
+                4980.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 59.11335913625622,
+              "values": [
+                56.97674418604651,
+                59.800664451827245,
+                60.08298755186722,
+                58.26140567200987,
+                60.44499381953028
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 10.636254933897604,
+              "values": [
+                10.142348754448399,
+                11.213483146067416,
+                11.617977528089888,
+                9.589961909029801,
+                10.61750333185251
+              ]
+            },
+            "retention": {
+              "mean": 0.17982927477620617,
+              "values": [
+                0.17800856997603312,
+                0.18751435705368288,
+                0.1933655099633745,
+                0.1646023091687443,
+                0.1756556277191959
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 1526.6,
+              "values": [
+                1467.0,
+                1519.0,
+                1544.0,
+                1525.0,
+                1578.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3617.6,
+              "values": [
+                3633.0,
+                3600.0,
+                3625.0,
+                3595.0,
+                3635.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1330.2,
+              "values": [
+                1319.0,
+                1349.0,
+                1342.0,
+                1296.0,
+                1345.0
+              ]
+            }
+          },
+          "mcg_no_gbxG0_hash": {
+            "e2e_success": {
+              "mean": 4472.2,
+              "values": [
+                4496.0,
+                4450.0,
+                4450.0,
+                4463.0,
+                4502.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "retention": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gf_success": {
+              "mean": 4472.2,
+              "values": [
+                4496.0,
+                4450.0,
+                4450.0,
+                4463.0,
+                4502.0
+              ]
+            },
+            "gb_success": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "A0_pollingxG1_fedf": {
+            "e2e_success": {
+              "mean": 5706.6,
+              "values": [
+                5711.0,
+                5716.0,
+                5736.0,
+                5657.0,
+                5713.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 59.257204092977204,
+              "values": [
+                57.384740922072616,
+                59.800664451827245,
+                60.76763485477178,
+                59.3094944512947,
+                59.02348578491965
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 19.614839476172797,
+              "values": [
+                18.48547717842324,
+                20.794590025359255,
+                20.605550883095038,
+                18.76968297291623,
+                19.418896321070235
+              ]
+            },
+            "retention": {
+              "mean": 0.3308849231410925,
+              "values": [
+                0.32213227560835667,
+                0.3477317554240631,
+                0.33908759049681836,
+                0.31647012247474143,
+                0.3290028717014832
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 452.0,
+              "values": [
+                424.0,
+                442.0,
+                509.0,
+                450.0,
+                435.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3284.0,
+              "values": [
+                3322.0,
+                3278.0,
+                3316.0,
+                3221.0,
+                3283.0
+              ]
+            },
+            "gb_success": {
+              "mean": 2422.6,
+              "values": [
+                2389.0,
+                2438.0,
+                2420.0,
+                2436.0,
+                2430.0
+              ]
+            }
+          },
+          "A1_edfxG1_fedf": {
+            "e2e_success": {
+              "mean": 5706.4,
+              "values": [
+                5707.0,
+                5720.0,
+                5738.0,
+                5649.0,
+                5718.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 59.46024823761163,
+              "values": [
+                56.65034679722562,
+                59.30232558139535,
+                61.07883817427386,
+                59.227291409782154,
+                61.04243922538113
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 19.610869301739967,
+              "values": [
+                18.40248962655602,
+                20.87912087912088,
+                20.647603027754418,
+                18.601721604031074,
+                19.523411371237458
+              ]
+            },
+            "retention": {
+              "mean": 0.32977558913386795,
+              "values": [
+                0.3248433710816622,
+                0.3520792932557638,
+                0.3380483919625553,
+                0.3140734813505039,
+                0.3198334080188546
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 458.0,
+              "values": [
+                410.0,
+                424.0,
+                531.0,
+                435.0,
+                490.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3289.8,
+              "values": [
+                3347.0,
+                3300.0,
+                3332.0,
+                3215.0,
+                3255.0
+              ]
+            },
+            "gb_success": {
+              "mean": 2416.6,
+              "values": [
+                2360.0,
+                2420.0,
+                2406.0,
+                2434.0,
+                2463.0
+              ]
+            }
+          },
+          "A2_savexG1_fedf": {
+            "e2e_success": {
+              "mean": 5706.6,
+              "values": [
+                5710.0,
+                5720.0,
+                5734.0,
+                5651.0,
+                5718.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 59.11335913625622,
+              "values": [
+                56.97674418604651,
+                59.800664451827245,
+                60.08298755186722,
+                58.26140567200987,
+                60.44499381953028
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 19.614894645100556,
+              "values": [
+                18.464730290456433,
+                20.87912087912088,
+                20.56349873843566,
+                18.64371194625236,
+                19.523411371237458
+              ]
+            },
+            "retention": {
+              "mean": 0.3316935009159585,
+              "values": [
+                0.3240748581590313,
+                0.3491452991452991,
+                0.34225160193114595,
+                0.32000106642138965,
+                0.32299467892292644
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 437.8,
+              "values": [
+                409.0,
+                419.0,
+                492.0,
+                408.0,
+                461.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3287.6,
+              "values": [
+                3333.0,
+                3271.0,
+                3340.0,
+                3238.0,
+                3256.0
+              ]
+            },
+            "gb_success": {
+              "mean": 2419.0,
+              "values": [
+                2377.0,
+                2449.0,
+                2394.0,
+                2413.0,
+                2462.0
+              ]
+            }
+          },
+          "mcg_no_gbxG1_fedf": {
+            "e2e_success": {
+              "mean": 4771.0,
+              "values": [
+                4820.0,
+                4732.0,
+                4756.0,
+                4763.0,
+                4784.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "retention": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gf_success": {
+              "mean": 4771.0,
+              "values": [
+                4820.0,
+                4732.0,
+                4756.0,
+                4763.0,
+                4784.0
+              ]
+            },
+            "gb_success": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "diffs": {
+          "V1_A2-A0_e2e": {
+            "mean": -6.0,
+            "ci_lo": -14.996710395075315,
+            "ci_hi": 2.996710395075315,
+            "n": 5
+          },
+          "V2_A1-A0_e2e": {
+            "mean": -6.0,
+            "ci_lo": -19.63005513101325,
+            "ci_hi": 7.630055131013249,
+            "n": 5
+          },
+          "V2_A1-A2_e2e": {
+            "mean": 0.0,
+            "ci_lo": -10.4992217872149,
+            "ci_hi": 10.4992217872149,
+            "n": 5
+          },
+          "V3_A2-A0_stale_gb": {
+            "mean": -7.0,
+            "ci_lo": -37.287440354692194,
+            "ci_hi": 23.287440354692198,
+            "n": 5
+          },
+          "V4_A2-A0_gf_success": {
+            "mean": 4.8,
+            "ci_lo": -17.45316854743694,
+            "ci_hi": 27.05316854743694,
+            "n": 5
+          },
+          "V5_G1-G0_e2e": {
+            "mean": 752.8,
+            "ci_lo": 736.9620901910122,
+            "ci_hi": 768.6379098089877,
+            "n": 5
+          },
+          "V6_G1-G0_stale_gb": {
+            "mean": -1081.6,
+            "ci_lo": -1108.2827786392693,
+            "ci_hi": -1054.9172213607305,
+            "n": 5
+          },
+          "V7_stack-A0_e2e": {
+            "mean": 752.8,
+            "ci_lo": 736.9134926241773,
+            "ci_hi": 768.6865073758227,
+            "n": 5
+          },
+          "V7_stack-A2_e2e": {
+            "mean": 758.8,
+            "ci_lo": 742.9620901910122,
+            "ci_hi": 774.6379098089877,
+            "n": 5
+          },
+          "V7_stack-G1_e2e": {
+            "mean": 0.0,
+            "ci_lo": -5.621872857947325,
+            "ci_hi": 5.621872857947325,
+            "n": 5
+          }
+        },
+        "binding": {
+          "calls": 12939,
+          "binding": 2868,
+          "frac": 0.22165546023649432
+        },
+        "anchors": {
+          "cqf_equals-aos_all": true,
+          "imp_e2e_A0xG0_mean": 10.770626760511185
+        }
+      },
+      "verdicts": {
+        "V0_binding_premise": {
+          "frac": 0.22165546023649432,
+          "PASS": true
+        },
+        "V1_A2_improves_e2e": {
+          "diff": {
+            "mean": -6.0,
+            "ci_lo": -14.996710395075315,
+            "ci_hi": 2.996710395075315,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V2_A1_not_beyond_A2": {
+          "A1-A2": {
+            "mean": 0.0,
+            "ci_lo": -10.4992217872149,
+            "ci_hi": 10.4992217872149,
+            "n": 5
+          },
+          "PASS": true
+        },
+        "V3_A2_reduces_gb_stale": {
+          "diff": {
+            "mean": -7.0,
+            "ci_lo": -37.287440354692194,
+            "ci_hi": 23.287440354692198,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V4_A2_no_gf_harm": {
+          "diff": {
+            "mean": 4.8,
+            "ci_lo": -17.45316854743694,
+            "ci_hi": 27.05316854743694,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V5_G1_improves_e2e": {
+          "diff": {
+            "mean": 752.8,
+            "ci_lo": 736.9620901910122,
+            "ci_hi": 768.6379098089877,
+            "n": 5
+          },
+          "PASS": true
+        },
+        "V6_G1_reduces_gb_stale": {
+          "diff": {
+            "mean": -1081.6,
+            "ci_lo": -1108.2827786392693,
+            "ci_hi": -1054.9172213607305,
+            "n": 5
+          },
+          "PASS": true
+        },
+        "V7_stack_additive": {
+          "stack-A0": {
+            "mean": 752.8,
+            "ci_lo": 736.9134926241773,
+            "ci_hi": 768.6865073758227,
+            "n": 5
+          },
+          "stack-A2": {
+            "mean": 758.8,
+            "ci_lo": 742.9620901910122,
+            "ci_hi": 774.6379098089877,
+            "n": 5
+          },
+          "stack-G1": {
+            "mean": 0.0,
+            "ci_lo": -5.621872857947325,
+            "ci_hi": 5.621872857947325,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V8_audit": {
+          "cqf_equals-aos": true,
+          "imp_e2e_A0xG0_mean": 10.770626760511185,
+          "PASS": true
+        }
+      }
+    },
+    "beta_heavy": {
+      "cells": [
+        {
+          "seed": 42,
+          "n5g": {
+            "A0_polling": 5844,
+            "A1_edf": 5831,
+            "A2_save": 5832,
+            "mcg_no_gb": 3515
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5782,
+              "success": 2329
+            },
+            "A1_edf": {
+              "attempted": 5782,
+              "success": 2316
+            },
+            "A2_save": {
+              "attempted": 5782,
+              "success": 2317
+            }
+          },
+          "binding": {
+            "calls": 1818,
+            "binding": 1002,
+            "eligible_mean": 9.541254125412541,
+            "eligible_max": 30
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 8.18889856338501,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 3711,
+              "arrived": 5844,
+              "injected": 3711,
+              "attempted": 3711,
+              "discarded": 2133,
+              "buckets": {
+                "stale LA gf 1-4": 101,
+                "stale LA gb 9-12": 99,
+                "stale CL gf 1-4": 466,
+                "stale ES gf 1-4": 255,
+                "stale CL gb 9-12": 582,
+                "stale CL gb 5-8": 526,
+                "stale LA gb 5-8": 82,
+                "cap CL gf 1-4": 18,
+                "cap LA gf 1-4": 1,
+                "cap ES gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1558,
+                "success ES gf 1-4": 821,
+                "success CL gb 9-12": 470,
+                "success LA gf 1-4": 225,
+                "success LA gb 9-12": 83,
+                "success CL gb 5-8": 432,
+                "success LA gb 5-8": 55,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 66.25889046941678,
+              "imp_e2e_pct": 11.374549819927973,
+              "retention": 0.17166828088040714,
+              "stage_success_split": {
+                "gf": 2671,
+                "gb": 1040
+              },
+              "stale_total": 2111,
+              "stale_gb_stage": 1289,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 3701,
+              "arrived": 5831,
+              "injected": 3701,
+              "attempted": 3701,
+              "discarded": 2130,
+              "buckets": {
+                "stale CL gb 9-12": 637,
+                "stale LA gf 1-4": 99,
+                "stale CL gf 1-4": 469,
+                "stale LA gb 9-12": 27,
+                "stale ES gf 1-4": 254,
+                "stale CL gb 5-8": 573,
+                "stale LA gb 5-8": 48,
+                "cap CL gf 1-4": 14,
+                "cap ES gf 1-4": 6,
+                "cap LA gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1559,
+                "success ES gf 1-4": 819,
+                "success CL gb 9-12": 515,
+                "success LA gf 1-4": 225,
+                "success LA gb 5-8": 28,
+                "success CL gb 5-8": 460,
+                "success LA gb 9-12": 28,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 65.88904694167852,
+              "imp_e2e_pct": 11.074429771908763,
+              "retention": 0.16807694580422844,
+              "stage_success_split": {
+                "gf": 2670,
+                "gb": 1031
+              },
+              "stale_total": 2107,
+              "stale_gb_stage": 1285,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 3708,
+              "arrived": 5832,
+              "injected": 3708,
+              "attempted": 3708,
+              "discarded": 2124,
+              "buckets": {
+                "stale LA gf 1-4": 99,
+                "stale CL gf 1-4": 484,
+                "stale CL gb 9-12": 485,
+                "stale ES gf 1-4": 252,
+                "stale CL gb 5-8": 503,
+                "stale LA gb 9-12": 174,
+                "stale LA gb 5-8": 112,
+                "cap CL gf 1-4": 12,
+                "cap ES gf 1-4": 2,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1546,
+                "success ES gf 1-4": 825,
+                "success CL gb 9-12": 430,
+                "success LA gf 1-4": 227,
+                "success LA gb 5-8": 75,
+                "success CL gb 5-8": 408,
+                "success LA gb 9-12": 130,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 65.91749644381223,
+              "imp_e2e_pct": 11.28451380552221,
+              "retention": 0.17119148047652383,
+              "stage_success_split": {
+                "gf": 2665,
+                "gb": 1043
+              },
+              "stale_total": 2109,
+              "stale_gb_stage": 1274,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 3332,
+              "arrived": 3515,
+              "injected": 3332,
+              "attempted": 3332,
+              "discarded": 183,
+              "buckets": {
+                "stale LA gf 1-4": 28,
+                "stale CL gf 1-4": 106,
+                "stale ES gf 1-4": 49
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1936,
+                "success ES gf 1-4": 1030,
+                "success LA gf 1-4": 299,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3332,
+                "gb": 0
+              },
+              "stale_total": 183,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 4156,
+              "arrived": 5844,
+              "injected": 4156,
+              "attempted": 4156,
+              "discarded": 1688,
+              "buckets": {
+                "stale CL gb 5-8": 253,
+                "stale ES gf 1-4": 305,
+                "stale LA gf 1-4": 103,
+                "stale CL gf 1-4": 592,
+                "stale LA gb 5-8": 37,
+                "stale CL gb 9-12": 317,
+                "stale LA gb 9-12": 59,
+                "cap CL gf 1-4": 18,
+                "cap LA gf 1-4": 1,
+                "cap ES gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1432,
+                "success ES gf 1-4": 771,
+                "success CL gb 9-12": 735,
+                "success LA gb 9-12": 123,
+                "success CL gb 5-8": 705,
+                "success LA gf 1-4": 223,
+                "success LA gb 5-8": 100,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 66.25889046941678,
+              "imp_e2e_pct": 19.528329019269485,
+              "retention": 0.294727679273217,
+              "stage_success_split": {
+                "gf": 2493,
+                "gb": 1663
+              },
+              "stale_total": 1666,
+              "stale_gb_stage": 666,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG1_fedf": {
+              "success": 4144,
+              "arrived": 5831,
+              "injected": 4144,
+              "attempted": 4144,
+              "discarded": 1687,
+              "buckets": {
+                "stale CL gb 5-8": 366,
+                "stale ES gf 1-4": 304,
+                "stale LA gf 1-4": 99,
+                "stale CL gf 1-4": 593,
+                "stale LA gb 9-12": 10,
+                "stale CL gb 9-12": 272,
+                "stale LA gb 5-8": 19,
+                "cap CL gf 1-4": 14,
+                "cap ES gf 1-4": 6,
+                "cap LA gf 1-4": 3,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1435,
+                "success ES gf 1-4": 768,
+                "success CL gb 9-12": 880,
+                "success LA gf 1-4": 225,
+                "success LA gb 5-8": 57,
+                "success CL gb 5-8": 667,
+                "success LA gb 9-12": 45,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 65.88904694167852,
+              "imp_e2e_pct": 19.18320391141789,
+              "retention": 0.2911440490010099,
+              "stage_success_split": {
+                "gf": 2495,
+                "gb": 1649
+              },
+              "stale_total": 1663,
+              "stale_gb_stage": 667,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A2_savexG1_fedf": {
+              "success": 4146,
+              "arrived": 5832,
+              "injected": 4146,
+              "attempted": 4146,
+              "discarded": 1686,
+              "buckets": {
+                "stale CL gb 9-12": 180,
+                "stale CL gb 5-8": 261,
+                "stale ES gf 1-4": 302,
+                "stale LA gf 1-4": 99,
+                "stale CL gf 1-4": 604,
+                "stale LA gb 9-12": 132,
+                "stale LA gb 5-8": 92,
+                "cap CL gf 1-4": 12,
+                "cap ES gf 1-4": 2,
+                "cap LA gf 1-4": 1,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1426,
+                "success ES gf 1-4": 774,
+                "success CL gb 9-12": 735,
+                "success LA gf 1-4": 227,
+                "success LA gb 5-8": 95,
+                "success CL gb 5-8": 650,
+                "success LA gb 9-12": 172,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 65.91749644381223,
+              "imp_e2e_pct": 19.240724762726487,
+              "retention": 0.29189101226147435,
+              "stage_success_split": {
+                "gf": 2494,
+                "gb": 1652
+              },
+              "stale_total": 1670,
+              "stale_gb_stage": 665,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 3477,
+              "arrived": 3515,
+              "injected": 3477,
+              "attempted": 3477,
+              "discarded": 38,
+              "buckets": {
+                "stale CL gf 1-4": 26,
+                "stale ES gf 1-4": 12
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2016,
+                "success ES gf 1-4": 1067,
+                "success LA gf 1-4": 327,
+                "success CL gf 5-8": 43,
+                "success ES gf 5-8": 19,
+                "success LA gf 5-8": 5
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3477,
+                "gb": 0
+              },
+              "stale_total": 38,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 3711,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 43,
+          "n5g": {
+            "A0_polling": 5845,
+            "A1_edf": 5863,
+            "A2_save": 5879,
+            "mcg_no_gb": 3517
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5944,
+              "success": 2328
+            },
+            "A1_edf": {
+              "attempted": 5944,
+              "success": 2346
+            },
+            "A2_save": {
+              "attempted": 5944,
+              "success": 2362
+            }
+          },
+          "binding": {
+            "calls": 1842,
+            "binding": 1023,
+            "eligible_mean": 9.680781758957655,
+            "eligible_max": 24
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 8.394696950912476,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 3724,
+              "arrived": 5845,
+              "injected": 3724,
+              "attempted": 3724,
+              "discarded": 2121,
+              "buckets": {
+                "stale CL gf 1-4": 462,
+                "stale LA gb 5-8": 84,
+                "stale CL gb 9-12": 574,
+                "stale LA gf 1-4": 88,
+                "stale ES gf 1-4": 249,
+                "stale CL gb 5-8": 534,
+                "stale LA gb 9-12": 92,
+                "cap CL gf 1-4": 18,
+                "cap ES gf 1-4": 15,
+                "cap LA gf 1-4": 5
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1621,
+                "success ES gf 1-4": 764,
+                "success LA gb 9-12": 85,
+                "success LA gf 1-4": 230,
+                "success CL gb 9-12": 473,
+                "success LA gb 5-8": 78,
+                "success CL gb 5-8": 408,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 66.1927779357407,
+              "imp_e2e_pct": 11.932672076946197,
+              "retention": 0.18027151071572067,
+              "stage_success_split": {
+                "gf": 2680,
+                "gb": 1044
+              },
+              "stale_total": 2083,
+              "stale_gb_stage": 1284,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 3715,
+              "arrived": 5863,
+              "injected": 3715,
+              "attempted": 3715,
+              "discarded": 2148,
+              "buckets": {
+                "stale CL gf 1-4": 458,
+                "stale CL gb 9-12": 637,
+                "stale LA gf 1-4": 85,
+                "stale ES gf 1-4": 250,
+                "stale CL gb 5-8": 604,
+                "stale LA gb 5-8": 45,
+                "stale LA gb 9-12": 31,
+                "cap CL gf 1-4": 22,
+                "cap ES gf 1-4": 14,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1621,
+                "success ES gf 1-4": 764,
+                "success LA gb 9-12": 28,
+                "success LA gf 1-4": 236,
+                "success CL gb 5-8": 440,
+                "success LA gb 5-8": 26,
+                "success CL gb 9-12": 535,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 66.70457776514075,
+              "imp_e2e_pct": 11.662158100390743,
+              "retention": 0.17483294986817663,
+              "stage_success_split": {
+                "gf": 2686,
+                "gb": 1029
+              },
+              "stale_total": 2110,
+              "stale_gb_stage": 1317,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 3722,
+              "arrived": 5879,
+              "injected": 3722,
+              "attempted": 3722,
+              "discarded": 2157,
+              "buckets": {
+                "stale LA gb 5-8": 128,
+                "stale CL gf 1-4": 464,
+                "stale CL gb 9-12": 505,
+                "stale LA gf 1-4": 82,
+                "stale ES gf 1-4": 252,
+                "stale CL gb 5-8": 509,
+                "stale LA gb 9-12": 174,
+                "cap CL gf 1-4": 23,
+                "cap ES gf 1-4": 17,
+                "cap LA gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1614,
+                "success ES gf 1-4": 759,
+                "success LA gb 9-12": 127,
+                "success LA gf 1-4": 238,
+                "success CL gb 5-8": 416,
+                "success LA gb 5-8": 84,
+                "success CL gb 9-12": 419,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 67.15951094682968,
+              "imp_e2e_pct": 11.872557859933874,
+              "retention": 0.1767814817670933,
+              "stage_success_split": {
+                "gf": 2676,
+                "gb": 1046
+              },
+              "stale_total": 2114,
+              "stale_gb_stage": 1316,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 3327,
+              "arrived": 3517,
+              "injected": 3327,
+              "attempted": 3327,
+              "discarded": 190,
+              "buckets": {
+                "stale CL gf 1-4": 122,
+                "stale ES gf 1-4": 52,
+                "stale LA gf 1-4": 16
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1979,
+                "success ES gf 1-4": 976,
+                "success LA gf 1-4": 307,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3327,
+                "gb": 0
+              },
+              "stale_total": 190,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 4157,
+              "arrived": 5845,
+              "injected": 4157,
+              "attempted": 4157,
+              "discarded": 1688,
+              "buckets": {
+                "stale LA gf 1-4": 97,
+                "stale ES gf 1-4": 304,
+                "stale CL gf 1-4": 591,
+                "stale CL gb 5-8": 265,
+                "stale CL gb 9-12": 312,
+                "stale LA gb 5-8": 35,
+                "stale LA gb 9-12": 46,
+                "cap CL gf 1-4": 18,
+                "cap ES gf 1-4": 15,
+                "cap LA gf 1-4": 5
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1492,
+                "success ES gf 1-4": 709,
+                "success LA gb 9-12": 131,
+                "success LA gf 1-4": 221,
+                "success CL gb 9-12": 735,
+                "success LA gb 5-8": 127,
+                "success CL gb 5-8": 677,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 66.1927779357407,
+              "imp_e2e_pct": 19.45402298850575,
+              "retention": 0.2938994795986886,
+              "stage_success_split": {
+                "gf": 2487,
+                "gb": 1670
+              },
+              "stale_total": 1650,
+              "stale_gb_stage": 658,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG1_fedf": {
+              "success": 4169,
+              "arrived": 5863,
+              "injected": 4169,
+              "attempted": 4169,
+              "discarded": 1694,
+              "buckets": {
+                "stale LA gf 1-4": 98,
+                "stale ES gf 1-4": 298,
+                "stale CL gf 1-4": 577,
+                "stale LA gb 5-8": 13,
+                "stale CL gb 5-8": 374,
+                "stale CL gb 9-12": 285,
+                "stale LA gb 9-12": 11,
+                "cap CL gf 1-4": 22,
+                "cap ES gf 1-4": 14,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1502,
+                "success ES gf 1-4": 716,
+                "success LA gb 9-12": 48,
+                "success LA gf 1-4": 223,
+                "success CL gb 5-8": 670,
+                "success LA gb 5-8": 58,
+                "success CL gb 9-12": 887,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 66.70457776514075,
+              "imp_e2e_pct": 19.79885057471264,
+              "retention": 0.2968139704657474,
+              "stage_success_split": {
+                "gf": 2506,
+                "gb": 1663
+              },
+              "stale_total": 1656,
+              "stale_gb_stage": 683,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG1_fedf": {
+              "success": 4169,
+              "arrived": 5879,
+              "injected": 4169,
+              "attempted": 4169,
+              "discarded": 1710,
+              "buckets": {
+                "stale CL gf 1-4": 572,
+                "stale LA gf 1-4": 98,
+                "stale ES gf 1-4": 299,
+                "stale CL gb 5-8": 281,
+                "stale CL gb 9-12": 204,
+                "stale LA gb 5-8": 83,
+                "stale LA gb 9-12": 130,
+                "cap CL gf 1-4": 23,
+                "cap ES gf 1-4": 17,
+                "cap LA gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1506,
+                "success ES gf 1-4": 712,
+                "success LA gb 9-12": 171,
+                "success LA gf 1-4": 222,
+                "success LA gb 5-8": 129,
+                "success CL gb 5-8": 644,
+                "success CL gb 9-12": 720,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 67.15951094682968,
+              "imp_e2e_pct": 19.79885057471264,
+              "retention": 0.2948033762542945,
+              "stage_success_split": {
+                "gf": 2505,
+                "gb": 1664
+              },
+              "stale_total": 1667,
+              "stale_gb_stage": 698,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 3480,
+              "arrived": 3517,
+              "injected": 3480,
+              "attempted": 3480,
+              "discarded": 37,
+              "buckets": {
+                "stale CL gf 1-4": 18,
+                "stale ES gf 1-4": 13,
+                "stale LA gf 1-4": 6
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2083,
+                "success ES gf 1-4": 1015,
+                "success LA gf 1-4": 317,
+                "success CL gf 5-8": 37,
+                "success ES gf 5-8": 21,
+                "success LA gf 5-8": 7
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3480,
+                "gb": 0
+              },
+              "stale_total": 37,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 3724,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 44,
+          "n5g": {
+            "A0_polling": 5788,
+            "A1_edf": 5763,
+            "A2_save": 5799,
+            "mcg_no_gb": 3503
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5865,
+              "success": 2285
+            },
+            "A1_edf": {
+              "attempted": 5865,
+              "success": 2260
+            },
+            "A2_save": {
+              "attempted": 5865,
+              "success": 2296
+            }
+          },
+          "binding": {
+            "calls": 1806,
+            "binding": 1032,
+            "eligible_mean": 9.742524916943522,
+            "eligible_max": 27
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 8.256542205810547,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 3669,
+              "arrived": 5788,
+              "injected": 3669,
+              "attempted": 3669,
+              "discarded": 2119,
+              "buckets": {
+                "stale ES gf 1-4": 227,
+                "stale CL gb 9-12": 545,
+                "stale CL gf 1-4": 513,
+                "stale LA gf 1-4": 80,
+                "stale CL gb 5-8": 536,
+                "stale LA gb 9-12": 96,
+                "cap CL gf 1-4": 21,
+                "stale LA gb 5-8": 82,
+                "cap ES gf 1-4": 15,
+                "cap LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1558,
+                "success ES gf 1-4": 779,
+                "success CL gb 9-12": 456,
+                "success LA gf 1-4": 237,
+                "success CL gb 5-8": 429,
+                "success LA gb 9-12": 71,
+                "success LA gb 5-8": 70,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 65.22980302597773,
+              "imp_e2e_pct": 11.282984531392175,
+              "retention": 0.17297284382261177,
+              "stage_success_split": {
+                "gf": 2643,
+                "gb": 1026
+              },
+              "stale_total": 2079,
+              "stale_gb_stage": 1259,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 3668,
+              "arrived": 5763,
+              "injected": 3668,
+              "attempted": 3668,
+              "discarded": 2095,
+              "buckets": {
+                "stale CL gb 5-8": 557,
+                "stale ES gf 1-4": 230,
+                "stale CL gf 1-4": 515,
+                "stale CL gb 9-12": 615,
+                "stale LA gf 1-4": 84,
+                "stale LA gb 9-12": 25,
+                "stale LA gb 5-8": 27,
+                "cap CL gf 1-4": 20,
+                "cap ES gf 1-4": 18,
+                "cap LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1557,
+                "success ES gf 1-4": 773,
+                "success CL gb 9-12": 500,
+                "success LA gf 1-4": 233,
+                "success CL gb 5-8": 476,
+                "success LA gb 9-12": 20,
+                "success LA gb 5-8": 40,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 64.51612903225806,
+              "imp_e2e_pct": 11.252653927813164,
+              "retention": 0.17441613588110405,
+              "stage_success_split": {
+                "gf": 2632,
+                "gb": 1036
+              },
+              "stale_total": 2053,
+              "stale_gb_stage": 1224,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 3669,
+              "arrived": 5799,
+              "injected": 3669,
+              "attempted": 3669,
+              "discarded": 2130,
+              "buckets": {
+                "stale CL gb 5-8": 494,
+                "stale ES gf 1-4": 246,
+                "stale CL gf 1-4": 512,
+                "stale CL gb 9-12": 474,
+                "stale LA gf 1-4": 83,
+                "stale LA gb 9-12": 179,
+                "stale LA gb 5-8": 105,
+                "cap ES gf 1-4": 13,
+                "cap CL gf 1-4": 19,
+                "cap LA gf 1-4": 5
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1561,
+                "success ES gf 1-4": 762,
+                "success CL gb 9-12": 393,
+                "success LA gf 1-4": 233,
+                "success CL gb 5-8": 433,
+                "success LA gb 9-12": 128,
+                "success LA gb 5-8": 90,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 65.54381958321439,
+              "imp_e2e_pct": 11.282984531392175,
+              "retention": 0.17214414117363586,
+              "stage_success_split": {
+                "gf": 2625,
+                "gb": 1044
+              },
+              "stale_total": 2093,
+              "stale_gb_stage": 1252,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 3297,
+              "arrived": 3503,
+              "injected": 3297,
+              "attempted": 3297,
+              "discarded": 206,
+              "buckets": {
+                "stale ES gf 1-4": 64,
+                "stale CL gf 1-4": 123,
+                "stale LA gf 1-4": 19
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1969,
+                "success ES gf 1-4": 957,
+                "success LA gf 1-4": 302,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3297,
+                "gb": 0
+              },
+              "stale_total": 206,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 4125,
+              "arrived": 5788,
+              "injected": 4125,
+              "attempted": 4125,
+              "discarded": 1663,
+              "buckets": {
+                "stale ES gf 1-4": 286,
+                "stale CL gf 1-4": 602,
+                "stale LA gf 1-4": 87,
+                "stale CL gb 9-12": 282,
+                "stale CL gb 5-8": 291,
+                "cap CL gf 1-4": 21,
+                "stale LA gb 5-8": 34,
+                "stale LA gb 9-12": 40,
+                "purge ES gf 1-4": 1,
+                "cap ES gf 1-4": 15,
+                "cap LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1469,
+                "success ES gf 1-4": 719,
+                "success CL gb 9-12": 719,
+                "success LA gf 1-4": 230,
+                "success CL gb 5-8": 674,
+                "success LA gb 9-12": 127,
+                "success LA gb 5-8": 118,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 65.22980302597773,
+              "imp_e2e_pct": 19.185206587691418,
+              "retention": 0.29411719333340497,
+              "stage_success_split": {
+                "gf": 2487,
+                "gb": 1638
+              },
+              "stale_total": 1622,
+              "stale_gb_stage": 647,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A1_edfxG1_fedf": {
+              "success": 4121,
+              "arrived": 5763,
+              "injected": 4121,
+              "attempted": 4121,
+              "discarded": 1642,
+              "buckets": {
+                "stale ES gf 1-4": 276,
+                "stale CL gf 1-4": 600,
+                "stale LA gf 1-4": 91,
+                "stale CL gb 5-8": 349,
+                "stale CL gb 9-12": 261,
+                "stale LA gb 5-8": 16,
+                "stale LA gb 9-12": 6,
+                "purge ES gf 1-4": 1,
+                "cap CL gf 1-4": 20,
+                "cap ES gf 1-4": 18,
+                "cap LA gf 1-4": 4
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1472,
+                "success ES gf 1-4": 726,
+                "success CL gb 9-12": 854,
+                "success LA gf 1-4": 226,
+                "success CL gb 5-8": 684,
+                "success LA gb 5-8": 51,
+                "success LA gb 9-12": 39,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 64.51612903225806,
+              "imp_e2e_pct": 19.06963305403063,
+              "retention": 0.29557931233747475,
+              "stage_success_split": {
+                "gf": 2493,
+                "gb": 1628
+              },
+              "stale_total": 1599,
+              "stale_gb_stage": 632,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A2_savexG1_fedf": {
+              "success": 4122,
+              "arrived": 5799,
+              "injected": 4122,
+              "attempted": 4122,
+              "discarded": 1677,
+              "buckets": {
+                "stale ES gf 1-4": 282,
+                "stale CL gf 1-4": 604,
+                "stale LA gf 1-4": 89,
+                "stale CL gb 5-8": 272,
+                "stale CL gb 9-12": 174,
+                "stale LA gb 5-8": 86,
+                "stale LA gb 9-12": 132,
+                "purge ES gf 1-4": 1,
+                "cap ES gf 1-4": 13,
+                "cap CL gf 1-4": 19,
+                "cap LA gf 1-4": 5
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1469,
+                "success ES gf 1-4": 725,
+                "success CL gb 9-12": 693,
+                "success LA gf 1-4": 227,
+                "success CL gb 5-8": 655,
+                "success LA gb 9-12": 175,
+                "success LA gb 5-8": 109,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 65.54381958321439,
+              "imp_e2e_pct": 19.098526437445827,
+              "retention": 0.29138561894761644,
+              "stage_success_split": {
+                "gf": 2490,
+                "gb": 1632
+              },
+              "stale_total": 1639,
+              "stale_gb_stage": 664,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 3461,
+              "arrived": 3503,
+              "injected": 3461,
+              "attempted": 3461,
+              "discarded": 42,
+              "buckets": {
+                "stale CL gf 1-4": 23,
+                "stale LA gf 1-4": 5,
+                "stale ES gf 1-4": 14
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2069,
+                "success ES gf 1-4": 1007,
+                "success LA gf 1-4": 316,
+                "success LA gf 5-8": 10,
+                "success CL gf 5-8": 45,
+                "success ES gf 5-8": 14
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3461,
+                "gb": 0
+              },
+              "stale_total": 42,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 3669,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 45,
+          "n5g": {
+            "A0_polling": 5860,
+            "A1_edf": 5827,
+            "A2_save": 5837,
+            "mcg_no_gb": 3497
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5833,
+              "success": 2363
+            },
+            "A1_edf": {
+              "attempted": 5833,
+              "success": 2330
+            },
+            "A2_save": {
+              "attempted": 5833,
+              "success": 2340
+            }
+          },
+          "binding": {
+            "calls": 1845,
+            "binding": 1032,
+            "eligible_mean": 9.484552845528455,
+            "eligible_max": 30
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 8.077751636505127,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 3689,
+              "arrived": 5860,
+              "injected": 3689,
+              "attempted": 3689,
+              "discarded": 2171,
+              "buckets": {
+                "stale CL gb 5-8": 560,
+                "stale LA gb 9-12": 93,
+                "stale ES gf 1-4": 232,
+                "stale CL gf 1-4": 524,
+                "stale LA gb 5-8": 88,
+                "stale CL gb 9-12": 567,
+                "stale LA gf 1-4": 82,
+                "cap CL gf 1-4": 14,
+                "cap LA gf 1-4": 1,
+                "cap ES gf 1-4": 10
+              },
+              "success_detail": {
+                "success ES gf 1-4": 778,
+                "success CL gf 1-4": 1548,
+                "success CL gb 5-8": 441,
+                "success LA gf 1-4": 243,
+                "success CL gb 9-12": 479,
+                "success LA gb 5-8": 61,
+                "success LA gb 9-12": 74,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 67.57220474692593,
+              "imp_e2e_pct": 11.720169594185343,
+              "retention": 0.17344660630920924,
+              "stage_success_split": {
+                "gf": 2634,
+                "gb": 1055
+              },
+              "stale_total": 2146,
+              "stale_gb_stage": 1308,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 3686,
+              "arrived": 5827,
+              "injected": 3686,
+              "attempted": 3686,
+              "discarded": 2141,
+              "buckets": {
+                "stale CL gb 5-8": 577,
+                "stale CL gf 1-4": 529,
+                "stale LA gb 9-12": 26,
+                "stale ES gf 1-4": 236,
+                "stale CL gb 9-12": 643,
+                "stale LA gb 5-8": 26,
+                "stale LA gf 1-4": 82,
+                "cap CL gf 1-4": 12,
+                "cap LA gf 1-4": 2,
+                "cap ES gf 1-4": 8
+              },
+              "success_detail": {
+                "success ES gf 1-4": 776,
+                "success CL gf 1-4": 1545,
+                "success CL gb 5-8": 457,
+                "success LA gf 1-4": 242,
+                "success CL gb 9-12": 532,
+                "success LA gb 9-12": 28,
+                "success LA gb 5-8": 41,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 66.62853874749786,
+              "imp_e2e_pct": 11.629315566323442,
+              "retention": 0.17453955594606468,
+              "stage_success_split": {
+                "gf": 2628,
+                "gb": 1058
+              },
+              "stale_total": 2119,
+              "stale_gb_stage": 1272,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 3686,
+              "arrived": 5837,
+              "injected": 3686,
+              "attempted": 3686,
+              "discarded": 2151,
+              "buckets": {
+                "stale CL gb 5-8": 516,
+                "stale CL gf 1-4": 521,
+                "stale LA gb 9-12": 164,
+                "stale ES gf 1-4": 237,
+                "stale LA gb 5-8": 112,
+                "stale CL gb 9-12": 499,
+                "stale LA gf 1-4": 79,
+                "cap CL gf 1-4": 13,
+                "cap ES gf 1-4": 8,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success ES gf 1-4": 775,
+                "success CL gf 1-4": 1552,
+                "success CL gb 5-8": 417,
+                "success LA gf 1-4": 245,
+                "success CL gb 9-12": 415,
+                "success LA gb 5-8": 84,
+                "success LA gb 9-12": 133,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 66.91449814126395,
+              "imp_e2e_pct": 11.629315566323442,
+              "retention": 0.17379366040783364,
+              "stage_success_split": {
+                "gf": 2637,
+                "gb": 1049
+              },
+              "stale_total": 2128,
+              "stale_gb_stage": 1291,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 3302,
+              "arrived": 3497,
+              "injected": 3302,
+              "attempted": 3302,
+              "discarded": 195,
+              "buckets": {
+                "stale CL gf 1-4": 117,
+                "stale ES gf 1-4": 62,
+                "stale LA gf 1-4": 16
+              },
+              "success_detail": {
+                "success ES gf 1-4": 958,
+                "success CL gf 1-4": 1969,
+                "success LA gf 1-4": 310,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3302,
+                "gb": 0
+              },
+              "stale_total": 195,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 4164,
+              "arrived": 5860,
+              "injected": 4164,
+              "attempted": 4164,
+              "discarded": 1696,
+              "buckets": {
+                "stale CL gf 1-4": 628,
+                "stale LA gf 1-4": 103,
+                "stale ES gf 1-4": 278,
+                "stale CL gb 9-12": 285,
+                "stale CL gb 5-8": 282,
+                "stale LA gb 5-8": 44,
+                "cap CL gf 1-4": 14,
+                "stale LA gb 9-12": 50,
+                "cap LA gf 1-4": 1,
+                "cap ES gf 1-4": 10,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success ES gf 1-4": 731,
+                "success CL gf 1-4": 1444,
+                "success CL gb 5-8": 719,
+                "success LA gf 1-4": 222,
+                "success CL gb 9-12": 761,
+                "success LA gb 9-12": 117,
+                "success LA gb 5-8": 105,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 67.57220474692593,
+              "imp_e2e_pct": 20.207852193995382,
+              "retention": 0.29905568820313944,
+              "stage_success_split": {
+                "gf": 2462,
+                "gb": 1702
+              },
+              "stale_total": 1670,
+              "stale_gb_stage": 661,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A1_edfxG1_fedf": {
+              "success": 4162,
+              "arrived": 5827,
+              "injected": 4162,
+              "attempted": 4162,
+              "discarded": 1665,
+              "buckets": {
+                "stale CL gf 1-4": 622,
+                "stale ES gf 1-4": 280,
+                "stale LA gf 1-4": 101,
+                "stale CL gb 5-8": 363,
+                "stale CL gb 9-12": 254,
+                "stale LA gb 9-12": 10,
+                "stale LA gb 5-8": 12,
+                "cap CL gf 1-4": 12,
+                "cap LA gf 1-4": 2,
+                "cap ES gf 1-4": 8,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success ES gf 1-4": 731,
+                "success CL gf 1-4": 1452,
+                "success CL gb 5-8": 671,
+                "success LA gf 1-4": 223,
+                "success CL gb 9-12": 921,
+                "success LA gb 9-12": 44,
+                "success LA gb 5-8": 55,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 66.62853874749786,
+              "imp_e2e_pct": 20.150115473441108,
+              "retention": 0.3024246944661955,
+              "stage_success_split": {
+                "gf": 2471,
+                "gb": 1691
+              },
+              "stale_total": 1642,
+              "stale_gb_stage": 639,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "A2_savexG1_fedf": {
+              "success": 4167,
+              "arrived": 5837,
+              "injected": 4167,
+              "attempted": 4167,
+              "discarded": 1670,
+              "buckets": {
+                "stale CL gf 1-4": 625,
+                "stale LA gf 1-4": 103,
+                "stale ES gf 1-4": 279,
+                "stale CL gb 9-12": 155,
+                "stale CL gb 5-8": 257,
+                "stale LA gb 5-8": 83,
+                "stale LA gb 9-12": 144,
+                "cap CL gf 1-4": 13,
+                "cap ES gf 1-4": 8,
+                "cap LA gf 1-4": 2,
+                "purge ES gf 1-4": 1
+              },
+              "success_detail": {
+                "success ES gf 1-4": 732,
+                "success CL gf 1-4": 1448,
+                "success CL gb 5-8": 676,
+                "success LA gf 1-4": 221,
+                "success CL gb 9-12": 759,
+                "success LA gb 9-12": 153,
+                "success LA gb 5-8": 113,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 66.91449814126395,
+              "imp_e2e_pct": 20.29445727482679,
+              "retention": 0.30328938927380034,
+              "stage_success_split": {
+                "gf": 2466,
+                "gb": 1701
+              },
+              "stale_total": 1646,
+              "stale_gb_stage": 639,
+              "deadline_miss": 0,
+              "purged": 1
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 3464,
+              "arrived": 3497,
+              "injected": 3464,
+              "attempted": 3464,
+              "discarded": 33,
+              "buckets": {
+                "stale CL gf 1-4": 21,
+                "stale ES gf 1-4": 10,
+                "stale LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success ES gf 1-4": 1010,
+                "success CL gf 1-4": 2065,
+                "success LA gf 1-4": 324,
+                "success CL gf 5-8": 40,
+                "success LA gf 5-8": 8,
+                "success ES gf 5-8": 17
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3464,
+                "gb": 0
+              },
+              "stale_total": 33,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 3689,
+            "equals-aos": true
+          }
+        },
+        {
+          "seed": 46,
+          "n5g": {
+            "A0_polling": 5806,
+            "A1_edf": 5782,
+            "A2_save": 5769,
+            "mcg_no_gb": 3434
+          },
+          "gb_stats": {
+            "A0_polling": {
+              "attempted": 5942,
+              "success": 2372
+            },
+            "A1_edf": {
+              "attempted": 5942,
+              "success": 2348
+            },
+            "A2_save": {
+              "attempted": 5942,
+              "success": 2335
+            }
+          },
+          "binding": {
+            "calls": 1830,
+            "binding": 1002,
+            "eligible_mean": 9.740983606557377,
+            "eligible_max": 27
+          },
+          "zero_margin": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "out_of_window": {
+            "A0_polling": 0,
+            "A1_edf": 0,
+            "A2_save": 0,
+            "mcg_no_gb": 0
+          },
+          "stage_elapsed_s": 8.197103500366211,
+          "e2e": {
+            "A0_pollingxG0_hash": {
+              "success": 3710,
+              "arrived": 5806,
+              "injected": 3710,
+              "attempted": 3710,
+              "discarded": 2096,
+              "buckets": {
+                "stale CL gf 1-4": 472,
+                "stale ES gf 1-4": 242,
+                "stale CL gb 5-8": 518,
+                "stale LA gb 9-12": 88,
+                "stale CL gb 9-12": 599,
+                "stale LA gb 5-8": 83,
+                "stale LA gf 1-4": 67,
+                "cap CL gf 1-4": 14,
+                "cap ES gf 1-4": 12,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1545,
+                "success ES gf 1-4": 769,
+                "success LA gf 1-4": 258,
+                "success CL gb 5-8": 451,
+                "success LA gb 5-8": 69,
+                "success ES gf 5-8": 23,
+                "success LA gb 9-12": 70,
+                "success CL gb 9-12": 494,
+                "success CL gf 5-8": 28,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 69.07396622015143,
+              "imp_e2e_pct": 13.733905579399142,
+              "retention": 0.19882897031895722,
+              "stage_success_split": {
+                "gf": 2626,
+                "gb": 1084
+              },
+              "stale_total": 2069,
+              "stale_gb_stage": 1288,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG0_hash": {
+              "success": 3690,
+              "arrived": 5782,
+              "injected": 3690,
+              "attempted": 3690,
+              "discarded": 2092,
+              "buckets": {
+                "stale ES gf 1-4": 243,
+                "stale CL gb 5-8": 561,
+                "stale CL gf 1-4": 455,
+                "stale LA gb 9-12": 29,
+                "stale CL gb 9-12": 659,
+                "stale LA gb 5-8": 39,
+                "stale LA gf 1-4": 64,
+                "cap CL gf 1-4": 29,
+                "cap ES gf 1-4": 11,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1547,
+                "success ES gf 1-4": 769,
+                "success LA gf 1-4": 260,
+                "success CL gb 5-8": 482,
+                "success ES gf 5-8": 23,
+                "success CL gb 9-12": 535,
+                "success CL gf 5-8": 28,
+                "success LA gb 5-8": 22,
+                "success LA gb 9-12": 21,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 68.37507280139778,
+              "imp_e2e_pct": 13.120784794604537,
+              "retention": 0.19189427165533215,
+              "stage_success_split": {
+                "gf": 2630,
+                "gb": 1060
+              },
+              "stale_total": 2050,
+              "stale_gb_stage": 1288,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG0_hash": {
+              "success": 3692,
+              "arrived": 5769,
+              "injected": 3692,
+              "attempted": 3692,
+              "discarded": 2077,
+              "buckets": {
+                "stale ES gf 1-4": 244,
+                "stale CL gb 5-8": 526,
+                "stale CL gf 1-4": 466,
+                "stale LA gb 9-12": 187,
+                "stale CL gb 9-12": 480,
+                "stale LA gb 5-8": 89,
+                "stale LA gf 1-4": 63,
+                "cap LA gf 1-4": 3,
+                "cap ES gf 1-4": 8,
+                "cap CL gf 1-4": 11
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1554,
+                "success ES gf 1-4": 771,
+                "success LA gf 1-4": 260,
+                "success CL gb 5-8": 419,
+                "success LA gb 5-8": 84,
+                "success ES gf 5-8": 23,
+                "success CL gb 9-12": 421,
+                "success CL gf 5-8": 28,
+                "success LA gb 9-12": 129,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 67.99650553290624,
+              "imp_e2e_pct": 13.182096873083998,
+              "retention": 0.19386432831764644,
+              "stage_success_split": {
+                "gf": 2639,
+                "gb": 1053
+              },
+              "stale_total": 2055,
+              "stale_gb_stage": 1282,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG0_hash": {
+              "success": 3262,
+              "arrived": 3434,
+              "injected": 3262,
+              "attempted": 3262,
+              "discarded": 172,
+              "buckets": {
+                "stale ES gf 1-4": 55,
+                "stale CL gf 1-4": 101,
+                "stale LA gf 1-4": 16
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1930,
+                "success ES gf 1-4": 968,
+                "success LA gf 1-4": 310,
+                "success ES gf 5-8": 23,
+                "success CL gf 5-8": 28,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3262,
+                "gb": 0
+              },
+              "stale_total": 172,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A0_pollingxG1_fedf": {
+              "success": 4156,
+              "arrived": 5806,
+              "injected": 4156,
+              "attempted": 4156,
+              "discarded": 1650,
+              "buckets": {
+                "stale ES gf 1-4": 290,
+                "stale CL gf 1-4": 572,
+                "stale CL gb 5-8": 289,
+                "stale LA gf 1-4": 85,
+                "stale CL gb 9-12": 298,
+                "stale LA gb 9-12": 42,
+                "stale LA gb 5-8": 47,
+                "cap CL gf 1-4": 14,
+                "cap ES gf 1-4": 12,
+                "cap LA gf 1-4": 1
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1445,
+                "success ES gf 1-4": 721,
+                "success LA gf 1-4": 240,
+                "success CL gb 5-8": 680,
+                "success LA gb 5-8": 105,
+                "success ES gf 5-8": 23,
+                "success LA gb 9-12": 116,
+                "success CL gb 9-12": 795,
+                "success CL gf 5-8": 28,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 69.07396622015143,
+              "imp_e2e_pct": 22.307239552678045,
+              "retention": 0.32294713585116525,
+              "stage_success_split": {
+                "gf": 2460,
+                "gb": 1696
+              },
+              "stale_total": 1623,
+              "stale_gb_stage": 676,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A1_edfxG1_fedf": {
+              "success": 4147,
+              "arrived": 5782,
+              "injected": 4147,
+              "attempted": 4147,
+              "discarded": 1635,
+              "buckets": {
+                "stale ES gf 1-4": 288,
+                "stale CL gf 1-4": 548,
+                "stale CL gb 5-8": 383,
+                "stale LA gf 1-4": 85,
+                "stale CL gb 9-12": 265,
+                "cap CL gf 1-4": 29,
+                "stale LA gb 5-8": 20,
+                "cap ES gf 1-4": 11,
+                "stale LA gb 9-12": 4,
+                "cap LA gf 1-4": 2
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1454,
+                "success ES gf 1-4": 724,
+                "success LA gf 1-4": 239,
+                "success CL gb 5-8": 660,
+                "success ES gf 5-8": 23,
+                "success CL gb 9-12": 929,
+                "success LA gb 9-12": 46,
+                "success CL gf 5-8": 28,
+                "success LA gb 5-8": 41,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 68.37507280139778,
+              "imp_e2e_pct": 22.042377869334903,
+              "retention": 0.3223744702014313,
+              "stage_success_split": {
+                "gf": 2471,
+                "gb": 1676
+              },
+              "stale_total": 1593,
+              "stale_gb_stage": 672,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "A2_savexG1_fedf": {
+              "success": 4151,
+              "arrived": 5769,
+              "injected": 4151,
+              "attempted": 4151,
+              "discarded": 1618,
+              "buckets": {
+                "stale ES gf 1-4": 290,
+                "stale CL gf 1-4": 560,
+                "stale CL gb 5-8": 297,
+                "stale CL gb 9-12": 144,
+                "stale LA gf 1-4": 84,
+                "stale LA gb 9-12": 135,
+                "stale LA gb 5-8": 86,
+                "cap LA gf 1-4": 3,
+                "cap ES gf 1-4": 8,
+                "cap CL gf 1-4": 11
+              },
+              "success_detail": {
+                "success CL gf 1-4": 1460,
+                "success ES gf 1-4": 725,
+                "success LA gf 1-4": 239,
+                "success CL gb 5-8": 648,
+                "success LA gb 5-8": 87,
+                "success ES gf 5-8": 23,
+                "success CL gb 9-12": 757,
+                "success LA gb 9-12": 181,
+                "success CL gf 5-8": 28,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 67.99650553290624,
+              "imp_e2e_pct": 22.160094173042964,
+              "retention": 0.32590048561126134,
+              "stage_success_split": {
+                "gf": 2478,
+                "gb": 1673
+              },
+              "stale_total": 1596,
+              "stale_gb_stage": 662,
+              "deadline_miss": 0,
+              "purged": 0
+            },
+            "mcg_no_gbxG1_fedf": {
+              "success": 3398,
+              "arrived": 3434,
+              "injected": 3398,
+              "attempted": 3398,
+              "discarded": 36,
+              "buckets": {
+                "stale CL gf 1-4": 23,
+                "stale ES gf 1-4": 10,
+                "stale LA gf 1-4": 3
+              },
+              "success_detail": {
+                "success CL gf 1-4": 2008,
+                "success ES gf 1-4": 1013,
+                "success LA gf 1-4": 323,
+                "success ES gf 5-8": 23,
+                "success CL gf 5-8": 28,
+                "success LA gf 5-8": 3
+              },
+              "imp_5g_pct": 0.0,
+              "imp_e2e_pct": 0.0,
+              "retention": 0.0,
+              "stage_success_split": {
+                "gf": 3398,
+                "gb": 0
+              },
+              "stale_total": 36,
+              "stale_gb_stage": 0,
+              "deadline_miss": 0,
+              "purged": 0
+            }
+          },
+          "cqf_anchor": {
+            "success": 3710,
+            "equals-aos": true
+          }
+        }
+      ],
+      "aggregate": {
+        "cells": 5,
+        "metrics": {
+          "A0_pollingxG0_hash": {
+            "e2e_success": {
+              "mean": 3700.6,
+              "values": [
+                3711.0,
+                3724.0,
+                3669.0,
+                3689.0,
+                3710.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 66.8655284796425,
+              "values": [
+                66.25889046941678,
+                66.1927779357407,
+                65.22980302597773,
+                67.57220474692593,
+                69.07396622015143
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 12.008856320370166,
+              "values": [
+                11.374549819927973,
+                11.932672076946197,
+                11.282984531392175,
+                11.720169594185343,
+                13.733905579399142
+              ]
+            },
+            "retention": {
+              "mean": 0.1794376424093812,
+              "values": [
+                0.17166828088040714,
+                0.18027151071572067,
+                0.17297284382261177,
+                0.17344660630920924,
+                0.19882897031895722
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 1285.6,
+              "values": [
+                1289.0,
+                1284.0,
+                1259.0,
+                1308.0,
+                1288.0
+              ]
+            },
+            "gf_success": {
+              "mean": 2650.8,
+              "values": [
+                2671.0,
+                2680.0,
+                2643.0,
+                2634.0,
+                2626.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1049.8,
+              "values": [
+                1040.0,
+                1044.0,
+                1026.0,
+                1055.0,
+                1084.0
+              ]
+            }
+          },
+          "A1_edfxG0_hash": {
+            "e2e_success": {
+              "mean": 3692.0,
+              "values": [
+                3701.0,
+                3715.0,
+                3668.0,
+                3686.0,
+                3690.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 66.42267305759461,
+              "values": [
+                65.88904694167852,
+                66.70457776514075,
+                64.51612903225806,
+                66.62853874749786,
+                68.37507280139778
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 11.74786843220813,
+              "values": [
+                11.074429771908763,
+                11.662158100390743,
+                11.252653927813164,
+                11.629315566323442,
+                13.120784794604537
+              ]
+            },
+            "retention": {
+              "mean": 0.17675197183098118,
+              "values": [
+                0.16807694580422844,
+                0.17483294986817663,
+                0.17441613588110405,
+                0.17453955594606468,
+                0.19189427165533215
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 1277.2,
+              "values": [
+                1285.0,
+                1317.0,
+                1224.0,
+                1272.0,
+                1288.0
+              ]
+            },
+            "gf_success": {
+              "mean": 2649.2,
+              "values": [
+                2670.0,
+                2686.0,
+                2632.0,
+                2628.0,
+                2630.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1042.8,
+              "values": [
+                1031.0,
+                1029.0,
+                1036.0,
+                1058.0,
+                1060.0
+              ]
+            }
+          },
+          "A2_savexG0_hash": {
+            "e2e_success": {
+              "mean": 3695.4,
+              "values": [
+                3708.0,
+                3722.0,
+                3669.0,
+                3686.0,
+                3692.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 66.7063661296053,
+              "values": [
+                65.91749644381223,
+                67.15951094682968,
+                65.54381958321439,
+                66.91449814126395,
+                67.99650553290624
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 11.85029372725114,
+              "values": [
+                11.28451380552221,
+                11.872557859933874,
+                11.282984531392175,
+                11.629315566323442,
+                13.182096873083998
+              ]
+            },
+            "retention": {
+              "mean": 0.1775550184285466,
+              "values": [
+                0.17119148047652383,
+                0.1767814817670933,
+                0.17214414117363586,
+                0.17379366040783364,
+                0.19386432831764644
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 1283.0,
+              "values": [
+                1274.0,
+                1316.0,
+                1252.0,
+                1291.0,
+                1282.0
+              ]
+            },
+            "gf_success": {
+              "mean": 2648.4,
+              "values": [
+                2665.0,
+                2676.0,
+                2625.0,
+                2637.0,
+                2639.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1047.0,
+              "values": [
+                1043.0,
+                1046.0,
+                1044.0,
+                1049.0,
+                1053.0
+              ]
+            }
+          },
+          "mcg_no_gbxG0_hash": {
+            "e2e_success": {
+              "mean": 3304.0,
+              "values": [
+                3332.0,
+                3327.0,
+                3297.0,
+                3302.0,
+                3262.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "retention": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3304.0,
+              "values": [
+                3332.0,
+                3327.0,
+                3297.0,
+                3302.0,
+                3262.0
+              ]
+            },
+            "gb_success": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "A0_pollingxG1_fedf": {
+            "e2e_success": {
+              "mean": 4151.6,
+              "values": [
+                4156.0,
+                4157.0,
+                4125.0,
+                4164.0,
+                4156.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 66.8655284796425,
+              "values": [
+                66.25889046941678,
+                66.1927779357407,
+                65.22980302597773,
+                67.57220474692593,
+                69.07396622015143
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 20.136530068428016,
+              "values": [
+                19.528329019269485,
+                19.45402298850575,
+                19.185206587691418,
+                20.207852193995382,
+                22.307239552678045
+              ]
+            },
+            "retention": {
+              "mean": 0.3009494352519231,
+              "values": [
+                0.294727679273217,
+                0.2938994795986886,
+                0.29411719333340497,
+                0.29905568820313944,
+                0.32294713585116525
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 661.6,
+              "values": [
+                666.0,
+                658.0,
+                647.0,
+                661.0,
+                676.0
+              ]
+            },
+            "gf_success": {
+              "mean": 2477.8,
+              "values": [
+                2493.0,
+                2487.0,
+                2487.0,
+                2462.0,
+                2460.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1673.8,
+              "values": [
+                1663.0,
+                1670.0,
+                1638.0,
+                1702.0,
+                1696.0
+              ]
+            }
+          },
+          "A1_edfxG1_fedf": {
+            "e2e_success": {
+              "mean": 4148.6,
+              "values": [
+                4144.0,
+                4169.0,
+                4121.0,
+                4162.0,
+                4147.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 66.42267305759461,
+              "values": [
+                65.88904694167852,
+                66.70457776514075,
+                64.51612903225806,
+                66.62853874749786,
+                68.37507280139778
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 20.048836176587436,
+              "values": [
+                19.18320391141789,
+                19.79885057471264,
+                19.06963305403063,
+                20.150115473441108,
+                22.042377869334903
+              ]
+            },
+            "retention": {
+              "mean": 0.30166729929437175,
+              "values": [
+                0.2911440490010099,
+                0.2968139704657474,
+                0.29557931233747475,
+                0.3024246944661955,
+                0.3223744702014313
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 658.6,
+              "values": [
+                667.0,
+                683.0,
+                632.0,
+                639.0,
+                672.0
+              ]
+            },
+            "gf_success": {
+              "mean": 2487.2,
+              "values": [
+                2495.0,
+                2506.0,
+                2493.0,
+                2471.0,
+                2471.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1661.4,
+              "values": [
+                1649.0,
+                1663.0,
+                1628.0,
+                1691.0,
+                1676.0
+              ]
+            }
+          },
+          "A2_savexG1_fedf": {
+            "e2e_success": {
+              "mean": 4151.0,
+              "values": [
+                4146.0,
+                4169.0,
+                4122.0,
+                4167.0,
+                4151.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 66.7063661296053,
+              "values": [
+                65.91749644381223,
+                67.15951094682968,
+                65.54381958321439,
+                66.91449814126395,
+                67.99650553290624
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 20.118530644550944,
+              "values": [
+                19.240724762726487,
+                19.79885057471264,
+                19.098526437445827,
+                20.29445727482679,
+                22.160094173042964
+              ]
+            },
+            "retention": {
+              "mean": 0.30145397646968936,
+              "values": [
+                0.29189101226147435,
+                0.2948033762542945,
+                0.29138561894761644,
+                0.30328938927380034,
+                0.32590048561126134
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 665.6,
+              "values": [
+                665.0,
+                698.0,
+                664.0,
+                639.0,
+                662.0
+              ]
+            },
+            "gf_success": {
+              "mean": 2486.6,
+              "values": [
+                2494.0,
+                2505.0,
+                2490.0,
+                2466.0,
+                2478.0
+              ]
+            },
+            "gb_success": {
+              "mean": 1664.4,
+              "values": [
+                1652.0,
+                1664.0,
+                1632.0,
+                1701.0,
+                1673.0
+              ]
+            }
+          },
+          "mcg_no_gbxG1_fedf": {
+            "e2e_success": {
+              "mean": 3456.0,
+              "values": [
+                3477.0,
+                3480.0,
+                3461.0,
+                3464.0,
+                3398.0
+              ]
+            },
+            "imp_5g_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "imp_e2e_pct": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "retention": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stale_gb_stage": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gf_success": {
+              "mean": 3456.0,
+              "values": [
+                3477.0,
+                3480.0,
+                3461.0,
+                3464.0,
+                3398.0
+              ]
+            },
+            "gb_success": {
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "diffs": {
+          "V1_A2-A0_e2e": {
+            "mean": -5.2,
+            "ci_lo": -14.213830696753924,
+            "ci_hi": 3.813830696753924,
+            "n": 5
+          },
+          "V2_A1-A0_e2e": {
+            "mean": -8.6,
+            "ci_lo": -17.833506402731047,
+            "ci_hi": 0.6335064027310473,
+            "n": 5
+          },
+          "V2_A1-A2_e2e": {
+            "mean": -3.4,
+            "ci_lo": -7.5739122144721165,
+            "ci_hi": 0.7739122144721171,
+            "n": 5
+          },
+          "V3_A2-A0_stale_gb": {
+            "mean": -2.6,
+            "ci_lo": -27.34932573154605,
+            "ci_hi": 22.149325731546046,
+            "n": 5
+          },
+          "V4_A2-A0_gf_success": {
+            "mean": -2.4,
+            "ci_lo": -16.62775742365473,
+            "ci_hi": 11.827757423654733,
+            "n": 5
+          },
+          "V5_G1-G0_e2e": {
+            "mean": 451.0,
+            "ci_lo": 431.50547979781715,
+            "ci_hi": 470.49452020218285,
+            "n": 5
+          },
+          "V6_G1-G0_stale_gb": {
+            "mean": -624.0,
+            "ci_lo": -641.7995901371763,
+            "ci_hi": -606.2004098628237,
+            "n": 5
+          },
+          "V7_stack-A0_e2e": {
+            "mean": 450.4,
+            "ci_lo": 429.5933270504521,
+            "ci_hi": 471.20667294954785,
+            "n": 5
+          },
+          "V7_stack-A2_e2e": {
+            "mean": 455.6,
+            "ci_lo": 435.5095848966435,
+            "ci_hi": 475.69041510335654,
+            "n": 5
+          },
+          "V7_stack-G1_e2e": {
+            "mean": -0.6,
+            "ci_lo": -11.08452727786241,
+            "ci_hi": 9.88452727786241,
+            "n": 5
+          }
+        },
+        "binding": {
+          "calls": 9141,
+          "binding": 5091,
+          "frac": 0.5569412536921562
+        },
+        "anchors": {
+          "cqf_equals-aos_all": true,
+          "imp_e2e_A0xG0_mean": 12.008856320370166
+        }
+      },
+      "verdicts": {
+        "V0_binding_premise": {
+          "frac": 0.5569412536921562,
+          "PASS": true
+        },
+        "V1_A2_improves_e2e": {
+          "diff": {
+            "mean": -5.2,
+            "ci_lo": -14.213830696753924,
+            "ci_hi": 3.813830696753924,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V2_A1_not_beyond_A2": {
+          "A1-A2": {
+            "mean": -3.4,
+            "ci_lo": -7.5739122144721165,
+            "ci_hi": 0.7739122144721171,
+            "n": 5
+          },
+          "PASS": true
+        },
+        "V3_A2_reduces_gb_stale": {
+          "diff": {
+            "mean": -2.6,
+            "ci_lo": -27.34932573154605,
+            "ci_hi": 22.149325731546046,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V4_A2_no_gf_harm": {
+          "diff": {
+            "mean": -2.4,
+            "ci_lo": -16.62775742365473,
+            "ci_hi": 11.827757423654733,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V5_G1_improves_e2e": {
+          "diff": {
+            "mean": 451.0,
+            "ci_lo": 431.50547979781715,
+            "ci_hi": 470.49452020218285,
+            "n": 5
+          },
+          "PASS": true
+        },
+        "V6_G1_reduces_gb_stale": {
+          "diff": {
+            "mean": -624.0,
+            "ci_lo": -641.7995901371763,
+            "ci_hi": -606.2004098628237,
+            "n": 5
+          },
+          "PASS": true
+        },
+        "V7_stack_additive": {
+          "stack-A0": {
+            "mean": 450.4,
+            "ci_lo": 429.5933270504521,
+            "ci_hi": 471.20667294954785,
+            "n": 5
+          },
+          "stack-A2": {
+            "mean": 455.6,
+            "ci_lo": 435.5095848966435,
+            "ci_hi": 475.69041510335654,
+            "n": 5
+          },
+          "stack-G1": {
+            "mean": -0.6,
+            "ci_lo": -11.08452727786241,
+            "ci_hi": 9.88452727786241,
+            "n": 5
+          },
+          "PASS": false
+        },
+        "V8_audit": {
+          "cqf_equals-aos": true,
+          "imp_e2e_A0xG0_mean": 12.008856320370166,
+          "PASS": true
+        }
+      }
+    }
+  }
+}

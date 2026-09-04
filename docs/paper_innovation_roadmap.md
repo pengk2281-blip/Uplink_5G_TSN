@@ -1,5 +1,342 @@
 # 5G-TSN 上行复现项目 → 新论文创新路线图（自包含方案书）
 
+> rev18（2026-09-04）：**R182 确定性到达均衡相位（ABP）机制门闭环 + R182c 构造均衡升级——C2' 升级为
+> 机制级 title-level claim（正文待同步；标准 v0.16）**。审稿最大炮火（"随机相位免费
+> 且优于 SRp，机制不必要"，R171/R173/R177）被正面机制结果关闭：ABP =
+> slot(device) = device_idx mod mcg_ctu_slots（零 RNG/授权/per-CG 预算/信令，
+> tools/perturb_load_phase_control.py 扩展模式 balance4，不进 R170 官方网格），
+> 40 格 heavy×{β,P}×φ{0,0.5,0.75,1.0}×seeds 42..46@300sf 配对落盘
+> （tools/perturb_arrival_balance_gate.py → logs/perturb_arrival_balance_gate.json，
+> wall 227s/issues=0/φ0 身份逐位= R173 base_slot0/audit 守恒全过；summary
+> tools/paper_arrival_balance_summary.py → logs/arrival_balance_summary.json/md）。
+> 判词全 PASS：R182-1 ABP−SRp 6/6 显著为正（β +761±112/+1121±42/+1545±58 @
+> φ0.5/0.75/1.0，P +575±30/+988±36/+1506±55）；R182-2 ABP−random 6/6 CI 含 0
+> （确定性规则=随机扩散上界）；R182-3a φ1 ABP−det_hi_bal（R179 专用授权上界）
+> +1135±56/+1133±73（专用授权 15162 流全进 TSN、ABP 竞争解码 ~6420 流 2.36x，
+> TSN cap 下 5G 解码盈余冗余）；R182-3b φ0.75 双轨差 ≤±160（≤1.2% e2e）；
+> R182-4 identity/守恒全过。机制结论：坍缩修复杠杆 = 子帧级到达均衡；SRp 降格为
+> 周期类分组（60% p=2 挤 slot1）的不均衡特例（解释 P φ0.75 −22.7% 残差与 φ1
+> 大残差）；§VII-F 外部"随机不可部署"论证被"无需随机化"正面结果取代。标准
+> v0.16（§14.2 C2'/C5'、§15.3）、assumptions R182 登记、正文 C2'/Table V.1/
+> 决策表改写、repro_time_table 追加、1000sf 主格点与 light/mid 扩展为下一轮。
+> rev17 同日追记（正文 v3.7 + R182b 1000sf 主格点，版本号不升）：R182b 落盘
+> logs/perturb_arrival_balance_gate_1000sf.json（30 格/1000sf/5-seed/wall
+> 549.7s/0 issues，U1-U3 全 PASS）；正文 v3.7 标题级 claim 改写为 Deterministic
+> Arrival-Balanced Repair（ABP），Abstract/§I/§I-E C2'/§III-F（Table III.4）/
+> §V（Table V.1/V-B/Table V.2）/§VI/§VII-F 同步，SRp 保留为不均衡次优实例 +
+> 工作点证据；G0 268 tokens 0 diffs（verify v2）。剩余投稿前项：1000sf 图化/
+> PNG 嵌入、light/mid ABP 人口扩展（可选）、盲测执行。
+> rev17 同日二度追记（R182c 构造均衡，版本号不升）：C2' 的到达均衡升级为对
+> 编号方式无假设的构造保证——balance_class（类内排名 mod K，零 RNG/信令）在
+> random/grouped/residue 三种编号下每类每槽偏差恒 ≤1（balance4 在残基对抗编号
+> 下 9-21）；e2e 等价验证：R182c gate 30 格/300sf/175.6s/0 issues，U1 BC−SRp
+> 6/6 显著、U2 BC≈random 6/6、U3 BC≈balance4 6/6（代价为零的强化）；residue
+> 探针 40 格/226.5s 显示对抗编号确实压低 balance4（P1 4/4 正、Poisson φ0.75
+> +62±49 显著）而 balance_class e2e 对编号不变（P2 4/4）。正文 §III-F/I-E、
+> 标准 changelog、assumptions R182c、G0 271 tokens、主链 25 步、时长表 19 行同步。
+> rev18 同日追记（R182d light/mid 前伸，版本号不升）：ABP 机制行补齐负载边界
+> 三人口（40 格/100.9s/0 issues）：mid 4/4 显著优于 SRp、light 4/4 正方向、
+> ABP≈random 8/8——修复在深坍缩人口显著、浅坍缩 light 无劣化；正文 C2'/§VI
+> 同步，assumptions R182d，主链 26 步，时长表 20 行。
+> rev18 同日三度追记（C2' 理论锚，版本号不升）：手稿 §III-F 新增"Two
+> combinatorial facts and the reachability argument"块——F1（index-mod 总量
+> 均衡是组合恒等式：每槽 ceil/floor(N/K)，任意编号成立）、F2（balance_class
+> 每类每槽 ceil/floor(n_c/K)，任意编号-类别配对成立，总偏差 ≤K-1）、可达性
+> 论证（随机相位=同一轮廓的期望版，均衡相位为确定性零方差版，且与随机上界
+> 统计不可区分 R182-2/R182c U2/R182d，故达到可达扩散界、无需随机化、无随机
+> 流量假设）。C2' 由"实验构造"升格为"组合证明 + 构造 + 仿真验证"。G0 271
+> tokens 0 diffs 保持（理论块无新数字 token）。
+> rev18 同日四度追记（理论锚深化，版本号不升）：§III-F 理论块补 L（容量上界
+> 引理）：鸽笼原理 → max_s a_s ≥ ceil(A/K)、均衡表达到下界；min(·,C) 凹性 →
+> 槽饱和是桥侧丢流的充分条件、均衡移除之（A≤KC 时 S=A、A>KC 时平衡最大化
+> 服务份额）——S(a)=Σmin(a_s,C) 明确定位为转发容量成分（AoS age 只减不增）；
+> 数值对照 R179 slot0 饱和 2700 与同无线电 offset 的 688/681 纯 TSN 增益 +
+> R182 φ1 4523±100/4514±132。F2 增补成员变更论述：join/leave 只改变配对与
+> 类内排名，F2 对任意配对成立 → 重配前后及中间状态均均衡，gNB 仅需 O(P)
+> 重排、无在线随机化/预算重配。C2' 现含 F1/F2/L 三层可引用命题 + churn 论述。
+> rev18 同日五度追记（R182e 双均衡机制族统一，版本号不升）：把 C2' 从"两条
+> 单边规则"统一为机制族支配成员——ABP 保总量每槽 ≤1（每类混合仅期望级）、
+> balance_class 保每类每槽 ≤1（总量可偏 ≤K-1），balance_dual（DBP，每类满轮
+> 填满 K 槽 + 余数设备最小负载贪心，O(P·K+N)/零 RNG/零信令）在任意编号下
+> 同时满足每类每槽 ≤1 与总量每槽 ≤1（F1/F2 由同一张表可达，L 无损条件 A≤KC
+> 不再需类混合假设）。证据：R182e gate 50 格/300sf/233.8s/0 issues（grid A
+> random 30 格：U1 DBP−SRp 6/6 排除 0（+747±105..+1524±83）、U2≈random 6/6、
+> U3≈balance4 6/6、U4≈balance_class 6/6；grid B residue 20 格：U5 DBP−B4 4/4
+> 为正（P φ0.75 +53±49 显著）、U6≈residue BC 4/4、U7≈random 4/4；U8 守恒全过；
+> S1 真实人口三排序每类+总量 ≤1、S2 人口 1..400 worst ≤1）。正文 §III-F/I-E、
+> 标准 changelog、assumptions R182e、G0 271→276 tokens、主链 +r182e/sum-r182e
+> （26→28 主步）、时长表 20→21 行同步。
+> rev18 同日六度追记（R183 平衡机制执行覆盖率闭环，版本号不升）：把 C2'/C5'
+> 的部署声称从"全执行"升级为"执行稳健 + 覆盖率地板"——R181 对 SRp 测的执行
+> 保真度（部分部署/重配延迟/设备搅动）在到达均衡机制族上复测（R183：
+> tools/perturb_balance_coverage_gate.py，balance_dual_cover/balance4_cover，
+> heavy×φ{0.75,1.0}×cover{0..1.0}×5-seed×300sf=240 格/1020s/0 issues；
+> cover=1.0 逐位=R182e/R182、cover=0 逐位=R173 base_slot0；summary
+> logs/balance_coverage_summary.json/md）。判词：V2 修复显著且随覆盖度单调
+> （DBP 修复幅度 ~3x SRp：span 1630-3425 vs 528-1212）；V3 捕获饱和
+> （c=0.25 达 0.62-0.68、c=0.5 达 0.82-0.87）；V4b 覆盖地板 c*=0.5——DBP
+> 半部署配对超全量 SRp（+757±242/+694±191/+927±328/+924±305，四块 CI 全
+> 排除 0），φ0.75 对齐域四分之一部署已显著超同部署 SRp（+415±285/+367±282）；
+> V5 ABP≈DBP 覆盖率下全等价（24 对 CI 全含 0，执行层稳健是族性质）。诚实
+> 边界：φ1.0 末段保真 0.9-vs-1.0 小惩罚 ~1.8%（-81±67/-87±66），φ0.75 在
+> 噪声内；φ1.0 四分之一部署 vs SRp 同部署不显著。正文 §V-C（Table V.3）、
+> assumptions R183、G0 276→317 tokens 0 diffs、主链 +r183/sum-r183（28→30
+> 主步，--list 31 含 timetable）、时长表 21→22 行、标准 changelog R183 同步。
+> rev18 同日七度追记（R184 K/周期族/人口/编号泛化结构门，版本号不升）：C2'
+> 的 F1/F2/L 声明原本"对任意 K≥2/任意编号"书写，但仿真证据只锚在 K=4
+> （mcg_ctu_slots）与周期族 {1,2,5}——审稿人会问"K=4 之外呢"。R184 用
+> simulation-free 结构门补上该 gap（tools/perturb_arrival_balance_ksweep_gate.py，
+> 直接计数生产构造函数 balance4/balance_class/_dual_balanced_slots；后者新增
+> universe/class_order 两参数，默认逐位=R182e）：k∈{2,3,4,5,6,8,16,32}×5 周期
+> 全集（{1,2}/{1,2,5}/{2,5}/{2,5,11}/{1,2,5,11,20}）×4 人口形态（uniform/
+> real_heavy/dominant/residual-adversarial）×4 编号（random/grouped/residue/
+> blocked）×10 draws×N∈1..40000=5120 格/wall 102.1s/0 issues。判词 V1-V5 全
+> PASS：DBP 全格 F1∧F2（worst 总量 1/每类 1，N 最大实测 39998）；对照每 k 均
+> 存在反例——index-mod 每类偏差 worst 19796（F2 依赖编号）、rank 规则总量偏差
+> worst 5（F1 弱意义），两种方向 exists_ge2 全过；churn 20 序列×300
+> join/leave=6000 ops 每 op 后 DBP 重算 F1∧F2 全过；desc 类序扫描 360 格全过
+> （贪心阶无关）。正文 §III-F 理论块命题化（P1 总量恒等/P2 每类恒等/P3 双均衡
+> 可达/P4 阶无关/P5 成员变更 + F1/F2/L 保留为展开）+ R184 覆盖段 + §I-E C2'
+> 交叉引用句；G0 317→323 tokens 0 diffs（5 新数字 token 唯一源
+> logs/perturb_arrival_balance_ksweep_gate.json）；assumptions R184 登记；主链
+> +r184（30→31 主步，--list 31→32 含 timetable）；时长表 22→23 行（R184=5120
+> 格/102.1s）；标准 changelog R184。
+> rev18 同日八度追记（R185 成员变更 O(P·K) 索引维护闭环，版本号不升）：P5/
+> §VII-D 的"成员变更只需 census 重索引、无需 O(N) 相位表重写"从渐近叙述升级为
+> 已实现 + 逐位验证的维护设计——tools/perturb_load_phase_control.py 增两个
+> additive helper（dbp_index_from_counts/dbp_slot_of，默认逐位=R182e/R184）：
+> DBP 每设备相位是 (类, 类内排名) 加每类残差选择元组的 O(1) 按需函数，残差只
+> 依赖每类 census，故成员变更只更新 O(P·K) 索引条目而非 O(N) 设备表。门禁
+> tools/perturb_arrival_balance_churn_index_gate.py →
+> logs/perturb_arrival_balance_churn_index_gate.json（20 streams：k∈{4,8}×10
+> 序列×300 random-position join/leave=6000 ops，N≈3000，residue 编号，
+> real_heavy {1,2,5}；+1 scale：k=4、N≈30006、200 end-of-list ops；wall
+> 36.3s）。V1-V4 全过：V1 按需求值==全量重算逐位一致（6200 ops）；V2 每 op
+> 后 F1∧F2；V3 索引 ≤ P·(1+K)（k8 obs max 24、k4 scale 12）；V4 scale 单 op
+> 变更 ≤7 设备相位、变更比 0.00023——避免 O(N) 重写；random-position 移除可
+> 移整类 2522 相位（N≈3000），正是按需索引吸收的场景。正文 §III-F（P5/F2/
+> DBP 段）与 §VII-D 精确化为 O(P·K) census re-index + O(1) 按需求值（无新数字
+> token，G0 仍 323 tokens 0 diffs；数字唯一源 logs/perturb_arrival_balance_
+> churn_index_gate.json 仅入登记/追记）；assumptions R185 登记；主链 +r185
+> （31→32 主步，--list 33 含 timetable）；时长表 23→24 行（R185=6200
+> ops/36.3s）；整链 --fast 复跑 PASS=32/0/0（430s）。
+> rev18 同日九度追记（R186 类分组偏态→转发成本下界，版本号不升）：把 SRp
+> 残差（P φ0.75 −22.7%、纯周期族 −15.8%/−37.2%）从经验数字升级为 census 的
+> 组合必然——率域重述（w_c=n_c/p_c、守恒 A、均衡均值 μ=A/K；SRp 整类单槽
+> σ:{1,2,5}→{0,1,2}）：单类冲量峰 ≥max_c w_c，转发容量亏空
+> D(t;m)=Σ max(a_s−mμ,0) 在容量裕量区间内 SRp 必丢而 DBP 零丢。门
+> tools/perturb_arrival_balance_ratecost_gate.py → logs/perturb_arrival_
+> balance_ratecost_gate.json（460 cells：k∈{2,3,4,8,16}×universes
+> {1,2,5}/{1,2}/{2,5}×shapes real_heavy/uniform/dominant/rate_dominant×10
+> draws×N∈40..40000，wall 8.2s）。V1-V4 全过：守恒 100%、单类冲量 100%、
+> 损失区间 100%（real census gap>0.05）、真实 census 峰比 ∈(1,K)——k=4
+> 中位 1.9436（range 1.9349-1.9808）vs slot0 基线 K=4.0、DBP 率峰 ≤1.0088×μ。
+> 正文 §III-F 增 P6 块（1.94x/1.01x 两 token 唯一源 R186 log，G0 323→325
+> tokens 0 diffs）；assumptions R186 登记；主链 +r186（32→33 主步，--list
+> 34 含 timetable）；时长表 24→25 行（R186=460 cells/8.2s）；整链 --fast
+> 复跑 PASS=33/0/0（455s）。
+> rev18 同日十度追记（摘要/贡献机制族化，版本号不升）：Abstract（250 词）
+> 与 §I-E 第 2 项同步为机制族语言——ABP = 构造族最简单成员（到随机扩散上界、
+> 超专用授权上限），DBP = 双均衡支配成员（任意编号/槽数、P1-P6、成员变更仅
+> O(P·K) 重索引），SRp 残差 = 率域 census 组合必然（P6，1.94x vs ≤1.01x，
+> token 已在 §III-F/§I-E 登记）；防审稿人把标题级 claim 降格为单一 mod 规则；
+> 无新数字 token，G0 仍 325 tokens 0 diffs；标准 §15.3 检查 1 追记同步。
+> rev18 同日十一度追记（R188 网关 f-EDF 注入机制强验证，版本号不升）：执行 R187
+> 裁决建议（5G GB 救援 EDF）+ 补测 R187 未覆盖的网关"服务顺序"自由度。预注册探针
+> tools/perturb_gb_edf_probe.py → logs/perturb_gb_edf_probe.json（{PoH,BeH}×
+> seeds 42..46×300sf，5G 层臂 A0/A1/A2 + 网关层臂 G0/G1 + 叠加，G0 逐位自检，
+> V0-V8 预注册判据）。裁决：R187 建议的 5G 层选择（EDF/SAVE）**诚实证伪**
+> （V1 差 −6.0/−5.2 流，噪声级，尽管容量绑定 22%/56%）；**网关 freshness-aware
+> EDF 注入（f-EDF）强 PASS**——e2e +752.8 [737.0,768.6]（PoH，+15.2% 绝对）/
+> +451.0 [431.5,470.5]（BeH，+12.2%），gb-stale −71%/−49%，保留率 0.18→
+> 0.33/0.30，imp_e2e 10.8→19.6%/12.0→20.1%（Fig.8 heavy e2e 缺口关闭 67%/82%），
+> MCG 基线同步 +6.7%/+4.6%——系统级 bridge 机制候选（与 ABP 并列），论文
+> L168-170 "order inconsequential" 仅容量内成立的定量反例。机制文档
+> docs/gb_edf_scheduling_R188.md；assumptions R188 登记；采纳门（生产集成/
+> light+1000sf/ABP 叠加）待用户决策。
+> rev16（2026-09-04）：**R180 负载维度适用域边界闭环 + Fig.14（正文 v3.6；标准 v0.15）**。
+> light(10k)/mid(25k) 在 heavy(50k) 同款守恒生成器/相位对照/seeds 42..46/300sf 下
+> 补齐（tools/perturb_load_dimension_gate.py → logs/perturb_load_dimension_gate.json，
+> 260 格/wall 411.6s/0 issues）；合并 R173/R176 heavy 成负载×φ 边界数据集
+> （tools/paper_load_dimension_summary.py → logs/load_dimension_summary.json/md +
+> figures/paper_d13/fig14_load_phi_boundary.png，全 5-seed 配对 t-95% CI）。判词：
+> 坍缩不是 heavy-only——onset φ* 随人口左移（β 10k φ*=1.0（-16.6%±9.1）/25k·50k
+> φ*=0.75（-18.7/-19.4%）；P 10k φ*=0.75（-11.9%±1.6）/25k·50k φ*=0.5（-16.9/
+> -13.1%））；φ0.75 工作点 25k 已等同 50k（β -18.7 vs -19.4、P -35.9 vs -36.1）；
+> light 仅在 φ<=0.5 无坍缩、φ>=0.75..1.0 出现同机制但更浅（正文 §I-C/II-A/III-A
+> （Fig.14）/VI/VIII/IX 措辞同步，原"light 无坍缩"句全部替换）；SRp 修复只在坍缩
+> 格内且仍有界。正文 v3.6、标准 v0.15（G0 199 tokens 0 diffs；§15.5 验收单第 8 项
+> ☑；§4.3/§10.2/§10.3/§11 Q10 同步）、R180 登记册、复现时长表（14 行）已同步。
+> rev16 同日追记（§15 故事性门补强，版本号不升）：红队 12 问数据化 Q&A 附录
+> docs/paper_redteam_qa.md（12/12，每问引 {Rxxx}+logs+正文节）；正文 v3.6 标题
+> 改为机制前置（Phase-Alignment Collapse and Its Deterministic Slot-Stagger
+> Repair，C2' title-level）+ Abstract 末段认知句（规则选择非策略网络）+ §I-E C5'
+> （认知卡位）——§15.5 验收单第 2/4/5 项转 ☑；盲测材料 docs/paper_blindtest_sheet.md
+> 已就绪（§15.5 第 3 项仍 ☐，执行是人类动作）；G9 整链 --fast 重跑（含 r180/
+> sum-load 两步）PASS=17/SKIP=0/FAIL=0（295s，17 步）。剩余投稿包动作：PNG 嵌入、
+> 按期刊模板排版、§15.1 三句话叙事盲测执行。同日二度追记：正文新增 §VII-F
+> （结构盲扩散不可部署论证，回应标准 §15.3.2 与审稿"随机相位免费"追问），
+> 盲测读者包 docs/paper_blindtest_reader_packet.md 与评分表"历轮记录"节就绪，
+> README 顶部补标准/一键复现入口。
+> rev16 同日三度追记（R181 执行稳健性，版本号不升）：正文 §V-C 新增"部署规则 +
+> 执行稳健性"（Table V.2 对齐域部署规则 + R181 覆盖率网格 120 格/300sf/5-seed/
+> 603s/0 issues/identity 全 PASS，数据 logs/perturb_stagger_coverage_gate.json →
+> logs/stagger_coverage_summary.json/md；修复由 stagger 驱动（c=0 2947±184/
+> 3171±195 无机制水平 vs 全 SRp 3524±57/3698±91）、c=0.25 捕获 0.90-0.94、
+> c=0.5 达 1.07-1.17、c=0.9 无显著惩罚、错选方案 -558±77/-600±175 为贵失败
+> 模式）——C5'/红队 Q4 升级为数据（红队 Q4 增补段）；标准 v0.15（G0 210 tokens
+> 0 diffs；§15.4 条目 5；§15.5 第 4/6/9/10 项；§14.4 第 8 项）、R181 登记册、
+> G9 整链 --fast 19 步 PASS=19/0/0（446s，含 r181/sum-r181）、复现时长表 15 行
+> （R181 = 120 格/603s）已同步。
+> rev15（2026-09-04）：**G10 引用占位清零 + 数字源唯一性收口（标准 v0.14 §15；正文 v3.5）**。
+> References [RW1]-[RW32] 全部真实：7 条占位（[RW9][RW14][RW17][RW20][RW23][RW26]
+> [RW27]）替换为 2022-2024 同主题文献（元数据取自 paper.md 参考列表），新增 [RW32]
+> 被复现论文自引并补正文引用点（I-A/§I-D）；§VI-A R177 引用修正（1000sf β φ1
+> −68.1%→−69.5%）；§III 表 NOTE 更新（R177 闭环为独立确认段，300sf 表值保持唯一源）。
+> G0 对表复跑 185 tokens 0 diffs；G9 整链 --fast 冒烟 2026-09-04 实测 PASS=15/
+SKIP=0/FAIL=0（291s，logs 备份/恢复无损）。剩余（模板 B 写作/图集）：§10.2
+图集扩充（主结果 CI 柱状图/外部方案对比图/light 场景边界图，目前正文仅 Fig.12
+一张带图注）；§15.1 三句话叙事盲测与 §15.2 认知点题句为投稿前人类动作。
+> rev14（2026-09-04）：**正文写作骨架闭环（§IV-IX），G7/G8 PASS、G10 部分（标准 v0.13）**。
+> 正文 v3.5：§IV（学习层 ablative：R175 守恒重训 ≤+4.3% 且 P φ1 −12.4% 转负；遮挡负
+> 结果 R154/R165/R166 结构根因）、§V（工作点部署解读：Table V.1 决策表 + 三轨排序）、
+> §VI（φ1 纯周期边界专节：TSN 到峰 2700±0 饱和与 det_hi_bal 3388/3381 的 688/681 流
+> gap 隔离 5G/TSN 侧）、§VII（G8 实现映射/复杂度/信令：CG Type1/2 偏移、周期表=配置
+> 事实、AoS 门=802.1Qch 队列丢规、O(P) 复杂度、确定性授权边界回答）、§VIII（局限
+> 清单）、§IX（结论）；I-D Related work（6 类 + 每类增量句，References [RW1]-[RW31]
+> = 24 真实 + 7 占位）；Fig.12 图注写入；G0 对表 185 tokens 0 diffs。标准 v0.13
+> （G0/G7/G8/G10/12/14.4）、R179 登记册已同步。
+> rev13（2026-09-04）：**R179 B1 确定性配置授权上界闭环，G6 B1 项 PASS（标准 v0.12）**。
+> tools/perturb_dedicated_grant_gate.py → logs/perturb_dedicated_grant_gate.json
+> （2 场景 x φ{0,0.5,0.75,1.0} x 模式{det_lo_align,det_hi_align,det_hi_bal} x 5 seed
+> x 300sf，120 格，wall 596s，0 issues；φ0 三模式与 R173 base_slot0 逐位 identity
+> 全过；logs/dedicated_grant_summary.json 汇总配对 CI）。判词（预注册 B1-1~B1-4）：
+> (1) 消除周期 5G 丢包后 φ1 对齐 e2e 仍显著低于 φ0（β −838±28 / P −2086±26）——
+> 残差归因 TSN slot-0 到峰（两场景 φ1 slot0 全到峰 e2e 饱和 2700±0）；(2) 仅专用
+> 授权不足：det_hi_bal ≈φ0（β φ1 −150±96 含 0、P φ0.75 −42±85 含 0），P φ1 仍有
+> −1405±83 TSN 侧残差；(3) 确定性错峰 ≥ SRp 且显著（β +969±46@0.75 / +410±76@1.0；
+> P +1046±47 / +374±81）——定义对齐域 SRp 族的确定性上界；(4) carve-out 事件侧
+> 收益 φ0.75 β +242±28 / P +405±29、φ1 为 0。审稿问题 3（为何不用确定性配置授权）
+> 已有量化回答：知周期表必要但不充分，需搭配确定性错峰，且 P φ1 仍有 TSN 侧残差。
+> 标准 v0.12（G6/5.2/8.3/12/14.4）、正文 v3.4 §III-E、R179 登记册已同步。
+> rev12（2026-09-04）：**R178 外部接入方案基线闭环，G6 部分 PASS（标准 v0.11）**。
+> tools/perturb_external_scheme_gate.py → logs/perturb_external_scheme_gate.json
+> （2 场景 x φ{0,0.5,0.75,1.0} x scheme{scg,mcg_no_gb,gb_enhanced} x phase
+> {aligned,random} x 5 seed x 300sf，210 格，wall 682s；gb 列与 R173 逐位 identity
+> 全过，--reprocess 后 0 issues；logs/external_scheme_summary.json 汇总配对 CI）。
+> 判词：(1) 对齐坍缩非 gb 特有——mcg_no_gb φ0.75 aligned β −811±40 / P −1859±114，
+> φ1 坍至 φ0 的 22%/14%；(2) SCG 相位不敏感（aligned−random 仅 +108~+160）但
+> 绝对水平低（φ0 e2e 约为 gb 的 50–60%）；(3) SRp 对齐域显著优于两套外部方案
+> （srp−scg β +1856±209 / P +1929±258；srp−mcg β +1205±97 / P +1166±165 @φ0.75；
+> φ1 +2300±240 / +2379±267）。G6 部分 PASS（外部对比 ≥2 已按同守恒生成器/seed/e2e
+> 口径落盘）；剩余 B1 确定性配置授权建模（新协议模型）、B3 同环境 DRL 变体（模板 B
+> 下可选）。标准 v0.11（G6/5.2/12/14.4）、正文 v3.3 §III-D、R178 登记册已同步。
+> rev11（2026-09-04）：**R177 主判词点 1000sf x 5run 闭环，G3 PASS（标准 v0.10）**。
+> tools/perturb_static_e2e_gate_1000sf.py → logs/perturb_static_e2e_gate_1000sf.json
+> （100 格，wall 1107s，hard issues=0；--reprocess 落盘期望级守恒 + 判词表）。
+> 判词与 300sf（R173/R176）全数复现（相对差 ≤1pp）：β φ0.75 base −20.2%
+> （−2400±215）/SRp ≈0（−11±268 全恢复）/rnd +30.1%；P φ0.75 base −36.2%
+> （−5791±110）/SRp −22.9%（−3654±202）/rnd ≈0（−420±355）；φ1 SRp 残差 β −16.7%/P −37.9%；
+> srp<random 主格点 6/6 CI 排除 0。守恒改期望级裁决（5-seed 均值偏差 β 高 φ ≤+2.2%、
+> P ≤+1.5%，CI 含 0，±3% envelope PASS）；单 seed ±6% 结构带降为信息项（R173@300sf
+> 同款 ±6~11% 散布原本未被 ±6% 捕获，R177 显式化）。G1/G3 判 PASS；标准 v0.10、
+> 正文 v3.2 §III-A、R177 登记册同步。剩余主线 = G6 外部基线、φ1 专节、G8 映射小节、
+> G9 一键脚本、G10 Related Work/CI 图。
+> rev10（2026-09-04）：**R176 边界复核闭环，G7 PASS（标准 v0.9）**。
+> tools/perturb_static_e2e_gate_boundary.py → logs/perturb_static_e2e_gate_
+> boundary_0375_0875.json（φ0.375/φ0.875 x 2 场景 x 3 列 x 5 seed x 300sf，
+> 232s/60 格）；守恒 regime 汇总/图（Fig.12）合并 R173+R176 重生成（7 点
+> 5-seed 配对 CI）。边界判定：β 坍缩仅自 φ∈(0.5,0.75] 起（φ0.375 +6.0%、
+> φ0.5 +0.3% 无坍缩；φ0.875 base −39.4%（−1393±68））；P 自 φ0.25 单调
+> （φ0.375 −7.3%、φ0.875 −54.5%（−2608±89））；SRp 修复残差 β φ0.875 −7.0%
+> （−248±93）、P φ0.875 −29.3%（−1400±96）；随机相位恒 ≈φ0。φ1 专节（正文
+> 写作项）为 G7 唯一剩余。R177（1000sf x 5run 主判词点升级，tools/perturb_
+> static_e2e_gate_1000sf.py，φ{0,0.5,0.75,1.0} x 2 场景 x 5 seed x 3 列）已启动
+> ——G3 唯一剩余实验项。标准 v0.9 与正文 v3.1 同步。
+> rev9（2026-09-04）：**分支裁决——模板 B 选定（标准 v0.8，§14）**。R170-R175
+> 证据链后按标准 §13 裁决：模板 A（结构感知学习 e2e 正增益）关闭；P2（相位不可
+> 自由随机化的系统级论证）降级为写作期可选小节（仓库内无外部文献证据，不构成
+> 当前主声称独立支撑）；模板 B（机理/边界研究：守恒审计 + 对齐坍缩机理 + 扩散
+> 修复边界 + 学习层 ablative）选定为主目标——必备证据（负载匹配 R170/R173、
+> 随机相位对照 R171/R173/R174/R175、归因消融 R174/R175、regime 图）已齐。
+> 守恒 regime 证据落盘：logs/conserved_regime_summary.json +
+> figures/paper_d13/fig12_conserved_regime.png（tools/paper_conserved_regime_
+> figs.py 可再生；5-seed 配对 CI；β 坍缩自 φ~0.6-0.75（φ0.5 base≈φ0 +0.3%、
+> φ0.75 −19.4%）、P 自 φ0.25 单调（−3.3%→−77.3%）；SRp 对齐域修复上限 β φ0.75
+> 完全（−0.4%±73）/P φ0.75 −22.7%）。G2/G4/G5 按模板 B 判词 PASS；正文 v3 声明
+> 按标准 §14.2 重写（对齐域对照系；legacy 数字仅作审计前对照）。下一步 =
+> §14.4 清单：外部基线 B1/B3（G6）、φ1 专节、复杂度/映射小节（G8）、1000sf
+> 主格点（G3）、Related Work ≥25（G10）、v3 正文重写。
+> rev8（2026-09-04）：**R175 守恒重训——P1b 实验关闭，模板 A 守恒口径最终不成立**。
+> 守恒负载（budget_constant，R170 生成器）phi0.75 aligned/stagger 重训 D7-B 特征
+> agent 两场景（300ep x 1000sf x seed42；checkpoint models_budget_p1b/，并行壁钟
+> ~2.7h/模型）。判定（300sf x 3run seed42..44，e2e aos_cqf）：对齐区 vs 静态 SRp =
+> beta phi0.75 +152（+4.3%）/ phi1 +47（+1.6%）、poisson phi0.75 +94（+2.6%）/
+> phi1 -373（-12.4%，且低于 legacy d7b 341 流）——训练工作点学习层增量 <=~4%，
+> phi1 纯周期对齐迁移为负（poisson）；随机相位在重训 agent 轨仍全面占优（aligned
+> vs random：beta +6.6%/+30.3%、poisson +2.5%/+46.0%），但特征 agent 的 random
+> 获益仍低于静态 random（4580/4530/4650/4528）15-18%（相位特征失配，同 R174）。
+> phi0 锚：beta gb 4937 ≈ legacy d7b 4907（+0.6%）；poisson gb 6502 vs 5682
+> （+14.4%，训练收敛差异；phi0 环境 identity 成立因 budget==legacy）。
+> **P1b 关闭**；剩余唯一正贡献路径 = P2（对齐/等时部署约束论证，成立则主声称改以
+> 对齐区对照系重写）或按标准 §13 转模板 B/C。证据
+> logs/perturb_p1b_retrain_budget_heavy_{beta,poisson}.json（R175）；标准 v0.7
+> G4/G5/§4.2/§12/§13 已同步。
+> rev7b（2026-09-04，R175 在途）：P1b 守恒重训已按场景并行启动
+> （heavy_beta / heavy_poisson，300ep x 1000sf，phi=0.75 aligned/budget，
+> seed42，输出 models_budget_p1b/cmappo_<scen>_d6phi75_stg_budget.pt +
+> logs/perturb_p1b_retrain_budget_<scen>.json；工具
+> tools/perturb_p1b_retrain_budget.py，--skip-train 可单独重跑评估）。
+> 续跑检查：确认 models_budget_p1b/ 两个 .pt + .metadata.json 与两个 log
+> JSON 就绪（身份：phi0 锚 vs legacy d7b 4907/5682）；判定句 =
+> retrained_aligned_e2e vs static SRp（R173 seeds42..44）与 legacy d7b
+> （R174）——预期重训无法翻越随机相位对照（模板 A 仍不成立），结果将
+> 关闭 P1b 实验并固化"转 P2/模板 B/C"分支。
+> 
+> rev7（2026-09-04）：**R174 agent 轨守恒重测——学习层贡献在守恒口径无支撑**。
+> 既有 legacy 训练 agent（ctrl/d7b/d7b50/ctrl_stg）在 budget_constant 生成器
+> 上按 phase {aligned, random} 重测（300sf x 3run seed42..44，φ0 锚逐位
+> PASS）。对齐区 e2e：d7b ≈ 静态 SRp（beta φ0.75/φ1 +32/+57、poisson
+> +4/-31，相对 -1.0~+1.9%）——**学习层机制外 e2e 增量 <=~2%**；ctrl_stg ≈
+> SRp（-1~-0.7%）→ e2e 恢复由 stagger 机制承担。随机相位在无特征 agent 轨
+> 仍免费（ctrl/ctrl_stg random e2e ≈ 静态 random，高 4-5%），特征 agent d7b
+> 因相位特征失配 random 获益减半甚至转负（poisson φ0.75 -5.3%）。
+> **模板 A（结构感知学习 e2e 正增益）在守恒口径无支撑；P1b 重训（R175）
+> 上限 ≈ SRp±2%，降级为可选补强**。剩余分支：P2（对齐/等时部署约束论证，
+> 成立则主声称改以对齐区对照系重写——注意仅 beta 对齐可完全修复，poisson
+> 高 φ 残差 -23~-37%）；P2 不成立 → 按标准 §13 转模板 B/C。证据
+> logs/perturb_p1b_agent_budget_regate.json（R174）；标准 v0.6
+> G2/G4/G5/§4.2/§12/§13 已同步。
+> 
+> rev6（2026-09-04）：**R173 多 seed CI——静态轨判词闭环（G3 主判词点）**。
+> R171/R172 的 "srp 不敌随机相位" 升级 5 seed（42..46）同 seed 配对 t-95%
+> CI（130 格 identity 全 PASS：seed42 对 R172 逐位一致 5G+e2e 双字段、
+> 块内 audit parity、守恒带 ±15%）。主判词点 φ0.5/0.75/1.0 在 5G+e2e
+> 双轨 6/6 srp<random 且 CI 排除 0（e2e diff -522~-1560；5G -709~-2571）；
+> 守恒 5-seed 均值 beta -0.2~+2.4% / poisson -0.6~+1.3%（CI 全含 0——
+> 期望级守恒成立，±1% 点估计需 1000sf 收窄）。随机相位对 φ0 e2e：
+> beta +28~+31%（CI 下界 >+23%）、poisson -2~-5%（φ1 CI 显著为负但仍
+> 大幅优于 SRp）。**C 主线静态轨（5G+e2e、单/多 seed）判词闭环：机制普遍性
+> 声称不成立，仅剩 P1b（agent 轨守恒重训，检验学习层在对齐区的 e2e 增量）
+> 与 P2（对齐/等时部署约束论证）两条 rescue**。证据
+> logs/perturb_static_e2e_gate_multiseed.json（R173）；标准 v0.5
+> G1/G2/G3/§4.2/§12/§13 已同步。皆败即按标准 §13 转模板 B/C 或放弃 C 选题。
+> 
+> rev5（2026-09-04）：**C 主线生成器卫生判定链（R170-R172）——主线数字须
+> 按守恒口径重做**。审稿级审计发现 R155 混合生成器两处混淆：① n_periodic
+> 用 E[p]=2.0 而非 E[1/p]=0.62，负载随 φ 漂移实测 +6.4~+25.0%（R170）；
+> ② 周期流全固定 slot-0 人为最坏。R170 守恒修正（n=φ·λ0/0.62）后，负载
+> 匹配 + 随机相位下 static 成功率 ≈ φ0，"结构盲损失 45-58%"基本消失；
+> R171 静态 5G：SRp 恢复 46-117% 但免知识随机相位恢复 75-1667%（16/16 格
+> srp<random）；R172 静态 e2e：随机相位经 TSN 漏斗仍免费（16/16 格
+> srp_e2e<random_e2e，-3.8~-33.5%），对齐损失在 φ0.5 被漏斗部分抹平、
+> φ0.75/1.0 仍真实（β e2e -20.1%/-70.4%）。**C 主线机制普遍性声称不成立**
+> （证据 logs/perturb_load_phase_control.json / perturb_load_phase_mech_
+> recheck.json / perturb_static_e2e_gate.json；登记 R170/R171/R172）。
+> 后续二选一：P1b = agent 轨守恒负载重训重测（约 6-8 模型小时，检验学习层
+> 在对齐区对 SRp/随机相位的 e2e 增量）；P2 = 对齐/等时部署约束论证（随机
+> 相位不可部署的系统级理由 + e2e 延迟证据）。皆败 → 按 docs/TCCN_positive_
+> contribution_standard.md §13 里程碑判定转模板 B/C 或放弃 C 选题。
 > rev4（2026-09-03）：E5 系遮挡修复负结果收口（chase R164/R165 + 资格扩展 R166 双 FAIL），
 > 第二贡献转 robustness/discussion；主线收尾 D13 见 docs/paper_draft_outline_d13.md。
 > 编写日期：2026-09-02（rev3：去除导师汇报环节绑定——叙事逻辑通用于组会汇报与论文写作；
@@ -78,7 +415,9 @@ B 遮挡（R154）链路层悬崖（12 dB 掉 ~71%）；C 混合周期+事件流
   AoS≡CQF 零差距收口：准入门 0/31k 淘汰 + 注入门控语义复测 + 全矩阵，只读已登
   记）、R152（项目精简清理：archive 无引用目录 + 旧轮次备份 + 死代码）、
   R153-R156（扰动 D 跨规模无信号关闭 / B 遮挡悬崖 / C 混合流失配 + agent 归因，
-  详见 §4.1/§4.2/§4.4 已执行标注）。
+  详见 §4.1/§4.2/§4.4 已执行标注）、R187（网关 WCTT 界证伪 + freshness-cap 弱
+  形式精确验证，C7/路径1 关闭）、R188（5G GB 救援选择证伪 + 网关 f-EDF 注入
+  强验证——bridge 机制候选，采纳门待决策，docs/gb_edf_scheduling_R188.md）。
 
 ### 1.3 关键文件索引
 
