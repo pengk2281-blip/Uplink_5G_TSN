@@ -1,5 +1,10 @@
 # D12/E5 方案 B：跨阶段 chase 合并分集 — 预注册设计（自包含）
 
+> ⚠️ 当前指引（2026-09-10）：本设计的 chase-combining / GB 资格扩展两条修复经
+> identity 全 PASS 但判词 **FAIL（结构性负结果）**，最终作为"遮挡鲁棒性负结果"
+> 并入 `paper_manuscript_draft.md` v4.0 §VI-E（future work：资格口径/LLR 软合并）。
+> 本文件保留预注册设计与判词过程，勿作为正向机制引用。
+
 > 状态：设计稿 v0.2（2026-09-03）——smoke + α 敏感性已执行，判词 FAIL 收口（§8）。
 > 登记：R164（实现+smoke）/ R165（α 敏感性+结构性判定），见 reproduction/assumptions.py。
 > 关联：骨架 RC4/KQ3/E5（§4.2/§4.3/§5.3）、roadmap §5.2 D12、R154（遮挡悬崖）。

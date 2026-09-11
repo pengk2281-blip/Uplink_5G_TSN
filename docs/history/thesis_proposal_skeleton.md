@@ -1,5 +1,14 @@
 # 研究生学位论文开题报告（骨架稿 v1）
 
+> ⚠️ **本 v1 已作废（2026-09-10），仅作历史留档，请勿用于开题/答辩。**
+> 原因：本稿写于 R170 负载守恒审计之前，其主线"周期特征 CMA-PPO 为第三创新点
+> （D6 恢复 65.2%/41.7%、D7-B 104.7%/62.5%）"及 45–58%、80.7/49.9 等数字均为
+> 旧生成器（audit-before，含 +6.4%~+25% 负载漂移）结果；守恒重测后学习层增量
+> ≤+4.3%、纯周期 Poisson 转负 −12.4%，已降级为消融项。
+> **请改用 `thesis_proposal_skeleton_v2.md`（最终叙事版）**；旧→新逐条映射见
+> `proposal_material_consistency_checklist.md`，外部新颖性论证见
+> `novelty_delta_literature_map.md`。
+
 > **性质**：骨架 + 素材索引稿。核心叙事与数据以
 > `docs/paper_innovation_roadmap.md`（rev3, 2026-09-02）为纲，配套复现项目
 > （IEEE TCCN 2026 论文复现 + 扰动实验 R153-R161 / D5-D8）为证据。

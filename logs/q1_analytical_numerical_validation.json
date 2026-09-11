@@ -1,0 +1,203 @@
+{
+  "status": "ALL_PILLARS_VALIDATED_V3_REINFORCED",
+  "description": "Exhaustive validation results for Pillars 1-5 supporting top-tier Q1 journal submissions (JSAC/TWC/TCOM/TII/IoT-J) including SNC, Rayleigh Fading, PCE, and Cross-Layer Pareto Analysis",
+  "pillar1_collision": [
+    {
+      "Lambda": 20,
+      "align_weighted_theory": 0.5021602634196407,
+      "align_weighted_sim": 0.50034765625,
+      "abp_theory": 0.22119921692859512,
+      "abp_sim": 0.2301,
+      "jensen_reduction_pp": 28.096104649104557
+    },
+    {
+      "Lambda": 40,
+      "align_weighted_theory": 0.7158288871376068,
+      "align_weighted_sim": 0.7146826171875,
+      "abp_theory": 0.430217175269077,
+      "abp_sim": 0.44345,
+      "jensen_reduction_pp": 28.561171186852985
+    },
+    {
+      "Lambda": 60,
+      "align_weighted_theory": 0.8010201506634418,
+      "align_weighted_sim": 0.808046875,
+      "abp_theory": 0.5831379803214916,
+      "abp_sim": 0.5945333333333334,
+      "jensen_reduction_pp": 21.78821703419502
+    },
+    {
+      "Lambda": 80,
+      "align_weighted_theory": 0.8390933965770151,
+      "align_weighted_sim": 0.8422562499999999,
+      "abp_theory": 0.6950172312889407,
+      "abp_sim": 0.70775,
+      "jensen_reduction_pp": 14.407616528807443
+    },
+    {
+      "Lambda": 100,
+      "align_weighted_theory": 0.8595591098475236,
+      "align_weighted_sim": 0.8589060570987656,
+      "abp_theory": 0.7768698398515702,
+      "abp_sim": 0.78642,
+      "jensen_reduction_pp": 8.268926999595339
+    }
+  ],
+  "wctt_theoretical_bound_ms": 3.05,
+  "backlog_verdicts": [
+    {
+      "load": 40,
+      "b_align": 40,
+      "overflow_align": true,
+      "b_abp": 10,
+      "overflow_abp": false,
+      "wctt_bound_ms": 3.05
+    },
+    {
+      "load": 60,
+      "b_align": 60,
+      "overflow_align": true,
+      "b_abp": 15,
+      "overflow_abp": false,
+      "wctt_bound_ms": 3.05
+    },
+    {
+      "load": 80,
+      "b_align": 80,
+      "overflow_align": true,
+      "b_abp": 20,
+      "overflow_abp": false,
+      "wctt_bound_ms": 3.05
+    }
+  ],
+  "pillar2_snc_validation": [
+    {
+      "load": 30,
+      "p_coll_align": 0.767981344752729,
+      "p_coll_abp": 0.3338563892965122,
+      "d_eff_align_999_ms": 4.05,
+      "d_eff_abp_999_ms": 4.05,
+      "d_eff_align_9999_ms": 4.05,
+      "d_eff_abp_9999_ms": 4.05,
+      "violation_rate_align_3_5ms": 0.5893,
+      "violation_rate_abp_3_5ms": 0.1098
+    },
+    {
+      "load": 50,
+      "p_coll_align": 0.91596841173043,
+      "p_coll_abp": 0.5126389232863808,
+      "d_eff_align_999_ms": 4.05,
+      "d_eff_abp_999_ms": 4.05,
+      "d_eff_align_9999_ms": 4.05,
+      "d_eff_abp_9999_ms": 4.05,
+      "violation_rate_align_3_5ms": 0.838,
+      "violation_rate_abp_3_5ms": 0.261
+    },
+    {
+      "load": 70,
+      "p_coll_align": 0.9695657755641198,
+      "p_coll_abp": 0.6434390193360531,
+      "d_eff_align_999_ms": 4.05,
+      "d_eff_abp_999_ms": 4.05,
+      "d_eff_align_9999_ms": 4.05,
+      "d_eff_abp_9999_ms": 4.05,
+      "violation_rate_align_3_5ms": 0.9414,
+      "violation_rate_abp_3_5ms": 0.41405
+    }
+  ],
+  "pillar3_duality": [
+    {
+      "scenario": "欠载平稳",
+      "total_inflow": 201,
+      "served": 201,
+      "stale_dropped": 0,
+      "theoretical_max": 201,
+      "capacity_loss": 0
+    },
+    {
+      "scenario": "临界负载",
+      "total_inflow": 278,
+      "served": 268,
+      "stale_dropped": 10,
+      "theoretical_max": 278,
+      "capacity_loss": 10
+    },
+    {
+      "scenario": "重度过载",
+      "total_inflow": 494,
+      "served": 300,
+      "stale_dropped": 186,
+      "theoretical_max": 300,
+      "capacity_loss": 194
+    }
+  ],
+  "pillar4_sic_imperfection": [
+    {
+      "chi": 0.0,
+      "align_success_rate": 0.7605500734830989,
+      "abp_success_rate": 0.9957868127238255,
+      "gain_pp": 23.523673924072664
+    },
+    {
+      "chi": 0.02,
+      "align_success_rate": 0.7173525089229478,
+      "abp_success_rate": 0.9848325258057721,
+      "gain_pp": 26.74800168828243
+    },
+    {
+      "chi": 0.05,
+      "align_success_rate": 0.6552068024354398,
+      "abp_success_rate": 0.9732462607962924,
+      "gain_pp": 31.803945836085255
+    },
+    {
+      "chi": 0.1,
+      "align_success_rate": 0.5836132689481419,
+      "abp_success_rate": 0.9467031809563935,
+      "gain_pp": 36.30899120082516
+    }
+  ],
+  "pillar4_compound_fading_pce": [
+    {
+      "sigma_pce_db": 0.0,
+      "chi": 0.05,
+      "align_compound_success_rate": 0.6717112922002328,
+      "abp_compound_success_rate": 0.9709595959595959,
+      "gain_pp": 29.924830375936306
+    },
+    {
+      "sigma_pce_db": 1.5,
+      "chi": 0.05,
+      "align_compound_success_rate": 0.6847285427029315,
+      "abp_compound_success_rate": 0.9673821548821548,
+      "gain_pp": 28.265361217922337
+    },
+    {
+      "sigma_pce_db": 3.0,
+      "chi": 0.05,
+      "align_compound_success_rate": 0.6894909514234311,
+      "abp_compound_success_rate": 0.961489898989899,
+      "gain_pp": 27.199894756646792
+    }
+  ],
+  "pillar5_cross_layer_pareto": [
+    {
+      "weight_scheme": "均衡型",
+      "cost_align": 0.78675,
+      "cost_abp": 0.49774999999999997,
+      "cost_reduction_percent": 36.733396885923106
+    },
+    {
+      "weight_scheme": "接入优先",
+      "cost_align": 0.76945,
+      "cost_abp": 0.47685,
+      "cost_reduction_percent": 38.027162258756256
+    },
+    {
+      "weight_scheme": "低时延优先",
+      "cost_align": 0.8127,
+      "cost_abp": 0.5291,
+      "cost_reduction_percent": 34.89602559370001
+    }
+  ]
+}

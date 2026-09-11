@@ -157,6 +157,23 @@ ENTRIES = [
      "cells; V1 composes 12/12 CI excludes 0, V5 theorem 90/90 bitwise, "
      "V7 anchors bitwise vs R177/R182b, certificate flat-in-phi / "
      "inflow-scaled corr 0.94 (Sec.III-G)"),
+    ("R192", "input-free dominance closure + online phi/phase estimator gate",
+     ["logs/perturb_phi_estimator_gate.json"], [],
+     "Stage A 54 cells (light/mid phi {0.25,0.5} + heavy 0.25 closure cells "
+     "+ 4 phi=0 anchors, 300 sf, 5 seeds) assembled into the 24-block "
+     "dominance grid over R173/R180/R182/R182d references (21 SIG+ / 3 ns / "
+     "0 SIG-, threshold-free rule) + Stage B 150 estimator replays (W in "
+     "{30,100,300}, 0 FP/0 FN, phi error 0.0) + Stage C counterfactual "
+     "table; probe wall 165 s (Sec.V-C Table V.2, Sec.VII-B)"),
+    ("R193", "estimator observation-corruption robustness gate",
+     ["logs/perturb_phi_estimator_robustness_gate.json"], [],
+     "the same 150 R192 Stage-B replays x 8 corruption arms (clean / "
+     "drop{.05,.10,.20} / stamp{.05,.10,.20} / offset+1), exact + tolerant "
+     "classifiers at W in {100,300}; W1/W5 hard gates PASS, exact-form "
+     "brittleness confirmed (recall 0.297/0.333 at 5% drop/stamp), tolerant "
+     "envelope with the stamp-0.20 small-population boundary honestly "
+     "registered (W=300 window-extension guidance); ABP table identity "
+     "under all census sources = zero decision cost (Sec.VII-B)"),
     ("fig", "f-EDF two-layer Fig.15 (regen)",
      [], [],
      "tools/paper_fedf_fig15.py, ~2 s wall; PNG regenerable"),
@@ -195,7 +212,7 @@ def _scan(obj, acc):
 def _grid_summary(d: dict) -> str:
     p = d.get("protocol", {})
     parts = []
-    for k in ("phis", "phi", "seeds", "cols", "covers"):
+    for k in ("phis", "phi", "seeds", "cols", "covers", "windows"):
         v = p.get(k)
         if isinstance(v, list):
             parts.append("%s=%s" % (k, ",".join(str(x) for x in v)))

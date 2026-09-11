@@ -1,4 +1,4 @@
-"""G9 one-click reproduction driver for the template-B evidence chain (R170-R186).
+"""G9 one-click reproduction driver for the template-B evidence chain (R170-R193).
 
 Standard G9 (docs/TCCN_positive_contribution_standard.md): a run_all-style new
 protocol chain  data generation -> (optional training) -> e2e -> figures ->
@@ -18,6 +18,11 @@ Policy:
   - R175 training is off by default; when the two budget checkpoints exist the
     step degrades to a metadata/model-presence verification, otherwise it
     reports SKIP with a clear message.
+  - Model-dependent steps (MODEL_DEPS below: the agent-track CMA-PPO
+    checkpoints are not part of the git distribution) degrade to verify-only
+    when any listed checkpoint is absent: the archived evidence log (which IS
+    distributed) is validated instead of re-running, and the step reports
+    PASS (verify-only).  With the checkpoints present the steps run normally.
   - --with-r175-train retrains BOTH budget models in parallel (full episodes,
     wall ~2.7 h/model observed, total ~5.4-6 h incl. the built-in eval).  It
     is rejected together with --fast because a smoke retrain would overwrite
@@ -32,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import shutil
 import subprocess
 import sys
@@ -46,6 +52,34 @@ R175_CKPTS = [
     "models_budget_p1b/cmappo_heavy_beta_d6phi75_stg_budget.pt.metadata.json",
     "models_budget_p1b/cmappo_heavy_poisson_d6phi75_stg_budget.pt.metadata.json",
 ]
+
+# Model checkpoints required to RE-RUN each agent-track step (ctrl production
+# 20-dim + d6phi75_stg/d6phi50_stg 21-dim feature models for r174; calibration
+# models for the f-EDF chain r188-r191; ctrl models for the G5 figure).  When
+# any is missing the step degrades to verify-only (archived-log validation).
+_MODEL_BASE_HEAVY = ["models/cmappo_heavy_beta.pt",
+                     "models/cmappo_heavy_poisson.pt"]
+_MODEL_BASE_ALL = _MODEL_BASE_HEAVY + ["models/cmappo_light_beta.pt",
+                                       "models/cmappo_light_poisson.pt"]
+MODEL_DEPS = {
+    "r174": _MODEL_BASE_HEAVY + [
+        "models/cmappo_heavy_beta_d6phi75_stg.pt",
+        "models/cmappo_heavy_poisson_d6phi75_stg.pt",
+        "models/cmappo_heavy_beta_d6phi50_stg.pt",
+        "models/cmappo_heavy_poisson_d6phi50_stg.pt"],
+    "r188": list(_MODEL_BASE_HEAVY),
+    "r189": list(_MODEL_BASE_ALL),
+    "r190": list(_MODEL_BASE_HEAVY),
+    "r191": list(_MODEL_BASE_ALL),
+    "fig-g5": list(_MODEL_BASE_HEAVY),
+}
+
+# Verify-only size floors (bytes).  The 4096 default rejects trivially-small
+# or smoke-leftover logs for every current step; fig-g5's official paired-CI
+# table is a compact-but-complete 3077 B (protocol + 2 scenarios x 5 seed
+# cells + paired diffs), while its --smoke mini-grid (sf=40, seeds=[42]) is
+# ~2.0 KB, so its floor is calibrated between the two.
+VERIFY_MIN_BYTES = {"fig-g5": 2500}
 
 # id -> (label, tool, extra-args(fast)->list, outputs, prereq-fn or None)
 def _smoke_flag(fast: bool, flag: str = "--smoke") -> list:
@@ -173,6 +207,12 @@ STEPS = [
     ("r191", "R191 stacking full-grid upgrade (1000sf x phi, certificate)",
      "r191_fedf_stacking_fullgrid.py", _smoke_flag,
      ["logs/r191_fedf_stacking_fullgrid.json"], None),
+    ("r192", "R192 input-free dominance closure + online phi/phase estimator",
+     "perturb_phi_estimator_gate.py", _smoke_flag,
+     ["logs/perturb_phi_estimator_gate.json"], None),
+    ("r193", "R193 estimator observation-corruption robustness",
+     "perturb_phi_estimator_robustness_gate.py", _smoke_flag,
+     ["logs/perturb_phi_estimator_robustness_gate.json"], None),
     ("sum-load", "load-dimension boundary summary + Fig.14 (R180)",
      "paper_load_dimension_summary.py", _no,
      ["logs/load_dimension_summary.json", "logs/load_dimension_summary.md",
@@ -211,6 +251,35 @@ def _restore(outputs: list[str], stamp: str) -> None:
             shutil.copy2(bak, src)
 
 
+def _verify_only(outputs: list[str], min_bytes: int = 4096) -> tuple[bool, str]:
+    """Verify-only fallback: validate an archived evidence log.
+
+    The agent-track models are not part of the git distribution but the
+    evidence logs are; a missing-model step therefore checks that its
+    authoritative log exists, parses, is not a smoke artifact and is not
+    trivially small -- the numbers the paper cites remain machine-checked
+    (G0 cross-checks them against the manuscript separately).
+    """
+    if not outputs:
+        return False, "no evidence log declared for this step"
+    rel = outputs[0]
+    p = ROOT / rel
+    if not p.exists():
+        return False, rel + " missing"
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return False, "%s unparseable (%s)" % (rel, e)
+    if d.get("smoke") is True:
+        return False, rel + " is a smoke artifact"
+    size = p.stat().st_size
+    if size < min_bytes:
+        return False, "%s too small (%d B < %d B floor) for a full evidence log" % (
+            rel, size, min_bytes)
+    return True, "%s valid (%d B, top-level keys: %s)" % (
+        rel, size, ", ".join(list(d)[:5]))
+
+
 def run_step(step_id: str, fast: bool, with_train: bool,
              smoke_restore: bool) -> tuple[str, float]:
     for sid, label, tool, args_f, outputs, prereq in STEPS:
@@ -226,6 +295,22 @@ def run_step(step_id: str, fast: bool, with_train: bool,
             print(f"[PASS] {sid} {label}: checkpoints present "
                   f"({len(R175_CKPTS)} metadata files)", flush=True)
             return "PASS", 0.0
+        deps = MODEL_DEPS.get(step_id)
+        if deps:
+            missing = [m for m in deps if not _has(m)]
+            if missing:
+                ok, why = _verify_only(outputs, VERIFY_MIN_BYTES.get(step_id, 4096))
+                if ok:
+                    print(f"[PASS] {sid} {label}: verify-only "
+                          f"({len(missing)}/{len(deps)} model checkpoints "
+                          f"absent, first missing: {missing[0]}); archived "
+                          f"evidence log validated ({why})", flush=True)
+                    return "PASS", 0.0
+                print(f"[SKIP] {sid} {label}: model checkpoints absent "
+                      f"({missing[0]}, ...) and evidence log not verifiable "
+                      f"({why}); restore models/ or retrain to re-run",
+                      flush=True)
+                return "SKIP", 0.0
         argv = args_f(fast)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         _backup(outputs, stamp)

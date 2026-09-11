@@ -7037,3 +7037,133 @@ R191_FEDF_STACKING_FULLGRID_UPGRADE: Dict[str, Any] = {
     ),
     "resolution": "r191_composes_full_phi_axis_inflow_scaled_certificate_2026_09_04",
 }
+
+# -- R192 (2026-09-06): ABP 一致支配闭合 + φ/相位在线估计器（输入无关规则 +
+#    认知层态势感知, 只读预注册） ------------------------------------------
+# 红队 Q4 把在线 φ 估计器定位为 "optional extension"; 同时 R173/R182 数据显示
+# ABP-base 在全部已测格非负 (φ=0 逐位相等)。R192 用一个探针同时关闭两点:
+# (1) Stage A 支配闭合: 补测缺失边界格 (heavy φ0.25; mid/light φ{0.25,0.5})
+# 50 格 + 4 个 φ=0 逐位锚点, 与 R173(base, heavy)/R180(base, mid-light)/
+# R182(ABP, heavy)/R182d(ABP, mid-light) 拼成完整 24 块网格
+# {light,mid,heavy}x{beta,poisson}xφ{0.25,0.5,0.75,1.0};
+# (2) Stage B 估计器: gNB 本地、竞争侧 (解码前) 到达过程的逐设备格点分类器
+# (精确格点 + 紧致密度 |n-W/p|<=1, 周期全集 {1,2,5}sf), 纯生成器重放 150 格
+# (无 5G 仿真), 窗口 W∈{30,100,300}; (3) Stage C 决策后悔: 旧阈值规则
+# (Table V.2) 机会损失反事实表 vs 无阈值规则后悔恒 0。
+R192_INPUT_FREE_DOMINANCE_AND_ESTIMATOR: Dict[str, Any] = {
+    "design": (
+        "用户要求创新点继续突破并完美达到 TCCN 标准。预注册探针 tools/"
+        "perturb_phi_estimator_gate.py (判词 A1-A3/B1-B5/C1 运行前落盘) -> "
+        "logs/perturb_phi_estimator_gate.json: Stage A 54 格 300sf 5-seed "
+        "(balance4, realloc=False, R173/R180/R182/R182d 同驱动; A2=φ0 锚点与 "
+        "R180 base 逐位; A3=audit 与同 (tier,law,φ,seed) base 参考行守恒); "
+        "Stage B 估计器网格 {beta,poisson}x{light,mid,heavy}xφ{0,0.25,0.5,"
+        "0.75,1.0}x seeds 42..46, W∈{30,100,300} 同一重放前缀估计 + B5 相位"
+        "模式不变性 (slot0 vs balance4 子帧集逐位); Stage C 由 A 块 + 旧阈值"
+        "表计算, 无新格。wall 165s, issues=0, all_pass=True (硬校验 A2/A3)。"
+    ),
+    "verdicts": (
+        "A1 PASS: 24/24 块无一 CI 显著负 (21 SIG+ + 3 ns: light_beta@0.25 "
+        "+18.4+-39.7 / light_poisson@0.25 -17.2+-50.3 / light_poisson@0.5 "
+        "+81.8+-85.6); 严格式 23/24 均值>=0, 唯一例外 -17.2+-50.3 (相对 "
+        "-0.8%, CI 含 0, 噪声级)。A2 PASS: 4 个 φ0 锚点 (light/mid x 两律) "
+        "gb/e2e 与 R180 base 逐位相等 — '永远 ABP' 在 φ=0 是精确 no-op 对全部"
+        "负载档成立。A3 PASS: 50/50 audit 守恒。B1-B5 全 PASS 且为精确形式: "
+        "150 次重放 0 FP/0 FN (P=R=1.0), |φ_hat-φ_arrival_true| = 0.0000 "
+        "(W=100 与 W=300 最大误差均为 0), 周期/相位普查 0 失配, 相位模式不"
+        "变性逐位 (子帧集相同, census 与两张相位表分别一致)。窗口收敛 (诚实"
+        "登记): W=100 两律均收敛到系综份额 (beta 偏差均值 +0.008/max 0.044; "
+        "poisson -0.008/0.051); W=30 对平稳律 (poisson) 已精确, 但对突发律 "
+        "(beta) 读到局部份额 (前 30sf 事件流安静, 均值 +0.35) — 运行指南: "
+        "100 子帧 (100ms) 观测窗在两律下均足够; |φ_arrival_true-φ_param| "
+        "max 0.051 为生成器抽样噪声 (n_periodic 取整 + 周期多重集方差), 报告"
+        "不门禁。C1: 旧阈值规则 δ=0 机会损失表 10 格 (max +997 heavy_beta@"
+        "0.5, 含 mid_beta@0.5 +583.2, heavy_poisson@0.5 +600.4 等), |δ|<=0.2 "
+        "翻转最大 +631.4 (mid_poisson@0.5, δ=-0.2); 无阈值规则后悔恒 0。"
+    ),
+    "mechanism": (
+        "两条机制洞察: (1) ABP 的输入集 = {设备索引, K} — 不含 φ、不含相位、"
+        "不含 census; 支配性 (A1) + φ0 no-op (A2) 使静态轨部署规则退化为无"
+        "阈值形式 '永远 ABP', 估计误差的决策成本按构造为 0 — 机制层输入无关;"
+        "(2) 认知层的价值重定位: φ/相位在线估计 (竞争侧 PHY 可观、格点分类"
+        "精确、100ms 窗) 服务态势感知/regime 监控/成员变更重索引触发 (P5), "
+        "而非控制门控 — 'cognition informs, the mechanism does not depend "
+        "on it' 是对 TCCN 认知要素最干净的回答。"
+    ),
+    "integration": (
+        "正文 §V-C Table V.2 改写为无阈值规则 + 增益带 (R192) + 估计器段; "
+        "§VII-B 从 'configuration fact' 升级为已测在线估计器 (格点分类器, "
+        "W=100, 精确); §I-E C5' 增输入无关/态势感知句; Abstract 增支配+估计"
+        "器子句; 红队 Q4 刷新 (估计器从 optional extension 升格为已测机制); "
+        "标准 §15.2 第 3 项 (可选补强) 完成转 ☑ + §15.4/§15.5 同步; G0 扩展"
+        "与复跑; roadmap changelog R192。"
+    ),
+    "impact": (
+        "read_only_probe_no_production_change (tools/perturb_phi_estimator_"
+        "gate.py + logs/perturb_phi_estimator_gate.json + 正文/红队/标准/"
+        "roadmap/G0 同步)"
+    ),
+    "resolution": "r192_input_free_dominance_exact_estimator_2026_09_06",
+}
+
+# -- R193 (2026-09-07): 在线 φ/相位估计器的观测损坏稳健性（诚实降级包络 +
+#    容错分类器 + 决策成本恒 0, 只读预注册） -------------------------------
+# 红队追问 R192 Stage-B 精确性 (0 FP/0 FN) 测于干净观测记录 — 审稿人会攻击
+# 这是仿真器伪影: 真实观测点会丢/错标到达。R193 重用 R192 Stage-B 的 150 格
+# 比特一致生成器重放, 在观测侧注入损坏 (生成过程不动):
+#   drop{0.05,0.10,0.20}  逐到达独立丢失 (解码侧不可见);
+#   stamp{0.05,0.10,0.20} 逐到达独立错标: 子帧 ±1 且槽内 ±1 (双粒度对抗包络);
+#   offset+1              全部子帧戳 +1 (可校准时钟偏移, 预测无害)。
+R193_ESTIMATOR_CORRUPTION_ROBUSTNESS: Dict[str, Any] = {
+    "design": (
+        "预注册探针 tools/perturb_phi_estimator_robustness_gate.py (判词 "
+        "W1-W5 运行前落盘于 docstring) -> logs/perturb_phi_estimator_"
+        "robustness_gate.json: 网格 = R192 Stage-B 逐位重放 {beta,poisson}x"
+        "{light,mid,heavy}xφ{0,0.25,0.5,0.75,1.0}xseeds 42..46 = 150 格; "
+        "臂 = clean/drop{.05,.10,.20}/stamp{.05,.10,.20}/offset+1 (损坏 RNG "
+        "确定性 per (seed,arm)); 分类器: exact (R192 逐字复用: 单例剩余 + "
+        "|n-W/p|<=1) 与 tolerant (预注册常数: 多数剩余 >=0.75n + 松密度 "
+        "[0.55,1.05]*W/p, 窗口 0<=s<W, 吸收至 ~45% 丢失); W=100 主 / W=300 "
+        "副; DBP census 敏感性用 R185 的 dbp_index_from_counts/dbp_slot_of "
+        "(in-class 设备索引 rank)。"
+    ),
+    "verdicts": (
+        "实测 (wall 197s; 判词跨三次复跑 208/222/197s 逐位一致): W1 PASS (clean 臂 150/150 逐位复现 R192-B1, 每格 "
+        "φ_hat 与 R192 日志相等)。W2 预测证实 (诚实负面): exact 形式 drop0.05 "
+        "recall=0.297 / stamp0.05 recall=0.333 (均 <0.5, 与形式预测一致: 两次"
+        "丢失破坏 ±1 密度, 一次错标破坏 p>=2 单例剩余); 全臂 precision=1.0 "
+        "(密度窗在任何损坏深度仍排除事件设备); 退化曲线 drop{.05,.10,.20}="
+        "{0.297,0.052,0.002}, stamp{.05,.10,.20}={0.333,0.289,0.279}。"
+        "W3 四子项三过一败 (诚实登记, 阈值不回撤): precision>=0.99 全臂 PASS "
+        "(1.0000); recall PASS (drop 全深度=1.0, stamp0.10=0.9924, stamp0.20 "
+        "描述性 0.863 落在预测 0.75-0.90 带内); drop 臂 φ 误差 PASS (比值不"
+        "变性精确: max=0.0000); stamp 臂 |err|<=0.10 FAIL — stamp0.20 在 "
+        "W=100 有 27/150 格超 0.10 (max 0.382, 全部为 light 层小种群: 每台"
+        "错分设备占分子 1/16, seed44 丢 7/16 台), W=300 恢复 (148/150 在 "
+        "0.10 内, max 0.143) — 运行指南: 高错标噪声下窗口延至 300sf。"
+        "W4 PASS (+1 子帧偏移: 分类集逐位不变, |Δφ_hat|max=0.005)。W5 PASS "
+        "(ABP 表在 truth/clean/corrupted 三源下 150 重放 x 8 臂恒等); DBP "
+        "census 敏感性 (信息项): stamp0.20 臂 mean 26.9% 真周期设备槽位改"
+        "变 (max 70.0%), stamp0.10 mean 4.6% — census 消费型成员的有界代价, "
+        "进一步支持无状态规则为部署选择。硬门 (W1/W5) 全过, exit 0。"
+    ),
+    "mechanism": (
+        "认知层稳健性三段论: (1) exact 形式对观测噪声脆弱 (W2 诚实负面, "
+        "审稿人攻击面收编为已测事实); (2) tolerant 形式以同一可观 (竞争侧到"
+        "达记录) 优雅降级 — precision 近似无损, recall/φ 误差有界, 100ms 窗"
+        "下 φ_hat 在丢失臂误差 <=0.02 (比值不变性); (3) 无论估计精度如何, "
+        "无阈值规则 '永远 ABP' 的决策成本按构造为 0 (W5) — 认知层的全部价值"
+        "在态势感知/regime 监控, 不在控制门控, 且该价值经损坏包络检验。"
+    ),
+    "integration": (
+        "正文 §VII-B 估计器段增损坏稳健性句 + §V-C 无阈值规则零决策成本句; "
+        "红队 Q4 增观测损坏攻防; 标准 §15.2 认知要素增稳健性证据 + §15.5 链"
+        "入 r193; G0 扩展 (若正文引用具体数字); roadmap changelog R193。"
+    ),
+    "impact": (
+        "read_only_probe_no_production_change (tools/perturb_phi_estimator_"
+        "robustness_gate.py + logs/perturb_phi_estimator_robustness_gate.json "
+        "+ 正文/红队/标准/roadmap 同步)"
+    ),
+    "resolution": "r193_estimator_corruption_robustness_2026_09_07",
+}

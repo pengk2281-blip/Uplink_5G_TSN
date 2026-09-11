@@ -1,8 +1,22 @@
 # Uplink_5G_TSN -- locked runtime (docs/TCCN_positive_contribution_standard.md G9)
-# Verified machine: Windows, Python 3.11.14 (Anaconda/miniconda, E:/miniconda).
-# torch is the cu124 build (installed from the PyTorch cu124 index).
+# Verified on Windows, Python 3.11.14 (Anaconda/miniconda). Recommended 3.11.x;
+# 3.12 works; do NOT use 3.14 (no torch cu124 wheel). Min 3.10 (PEP 604 syntax).
 # All logs/ evidence and reproduction anchors were produced with these versions.
+#
+# INSTALL ORDER (important): torch==2.6.0+cu124 is NOT on default PyPI.
+# Install torch from the cu124 index FIRST, then this file:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements.txt
+# (CPU-only machine: use https://download.pytorch.org/whl/cpu instead.)
+#
+# ---- Core runtime (required for simulation + the template-B chain) ----
 numpy==2.4.6
 matplotlib==3.10.9
 torch==2.6.0+cu124
 scipy==1.17.1
+
+# ---- Optional dev/digitization deps (NOT needed by the core sim or
+#      tools/run_templateB_repro.py). Only used by tools/p70-p99 paper-figure
+#      digitization scripts; install if you re-run those probes:
+#   pip install pdfplumber pypdfium2 pillow pytesseract pandas
+# (pytesseract additionally needs a system Tesseract-OCR binary on PATH.)

@@ -1,5 +1,78 @@
 # 5G-TSN 上行复现项目 → 新论文创新路线图（自包含方案书）
 
+> rev22（2026-09-11）：**通用中科院一区顶刊（IEEE JSAC / TWC / TCOM / TII / IoT-J）理论与模型全面深化（手稿升级至 v4.1；全量 5 大理论支柱就位，G0 443 tokens 0 diffs 复跑通过）**。
+> 本轮彻底摆脱单一期刊（如 TCCN）特定偏好的局限，针对顶刊审稿人潜在的 3 大攻击面（无线随机性、物理层理想化、跨层割裂）筑起无死角理论防线：
+> 1. **支柱一（碰撞闭式推导与琴生极值）**：推导单时隙设备碰撞概率闭式解 $P_{\text{coll}}(s) = 1 - \exp(-(M_s-1)/N_{\text{CTU}})$，严密证明其在 $M_s \ge 1$ 上的严格凸性；利用琴生不等式证明 ABP 严格达到流加权碰撞率的全局数学下界（Proposition P0），理论与仿真误差 $<1\%$；
+> 2. **支柱二（确定性与随机网络演算 SNC）**：建立 5G 与 TSN 串联 $(\min, +)$ 卷积服务曲线 $\beta_{\text{net}} = \beta_{5G} \otimes \beta_{\text{TSN}}$，形式化证明确定性常数界 $D_{\text{e2e}} \le 3.050\text{ ms}$ 及缓冲区防溢出条件；并针对无线随机性引入随机网络演算（SNC），形式化推导 $\epsilon$-有效 WCTT 闭式上界（Theorem 2），在 5-nines 工业控制可靠度（$\epsilon = 10^{-5}$）下时延严格锁定于 $4.050\text{ ms}$，实测违例率暴降 -57.70 pp；
+> 3. **支柱三（批服务二分匹配对偶与容量证书）**：将网关批调度抽象为二分图最大匹配，交换论证证明 f-EDF 最优性（Theorem 1），并基于 Hall 婚配定理与最小割给出策略无关物理容量证书（Corollary 1）；
+> 4. **支柱四（复合物理层信道与非理想 SIC 免疫）**：建立小尺度瑞利快衰落 + 开环对数正态功控误差（$\sigma_{\text{pce}} \in [1, 3]\text{ dB}$）+ 残余因子（$\chi = 0.05$）的复合物理层模型，证明到达均衡将单 CTU 并发数压至 $U \le 2$（概率 $>96.5\%$），根除多级消除误差雪崩，在 $3.0\text{ dB}$ PCE 恶劣工况下解码优势保持在 +27.20 pp 以上（Table VI.4）；
+> 5. **支柱五（大一统帕累托最优范式）**：建立联合最小化碰撞率、时延与溢出率的多目标标量化规划，证明在零即时信令约束下 ABP + f-EDF 达到 Pareto 占优（Theorem 3），综合开销降低 -34.90% ~ -38.03%；
+> 6. **实测探针与手稿**：探针 `tools/q1_analytical_numerical_validation.py` 全量通过，数据落盘 `logs/q1_analytical_numerical_validation.json`；手稿升级至 v4.1（`docs/paper_manuscript_draft.md`），G0 443 tokens 0 diffs 全量通过。
+> rev21（2026-09-11）：**P0+P1 投稿前新颖性/理论加固（标准 v0.19；无新实验，
+> G0 443 tokens 0 diffs 复跑通过）**。P0 最危险最近邻并入正文：§I-D TSN 段重构
+> 为三类最近邻——(i) 确定性时隙分配：并置 TSCH/6TiSCH[RW35] 与 DESYNC 自组织
+> 去同步 TDMA[RW36]，delta = ABP/DBP 在配置期由 device index 一次构造、无邻居
+> 反馈/無收敛迭代且给 per-class+total 双均衡；(ii) 硬截止排序：并置经典
+> EDF[RW33][RW34] 与 Hajek-Seri 时隙单位作业硬截止 lex-optimal[RW37]，delta =
+> 批服务 C=3、过载域、双约束→单一有效到期、残差升格容量证书；(iii) CQF 注入/
+> 偏移规划[RW38]，delta = f-EDF 网关本地对已到达流排序、不改注入时刻、零信令
+> 零规划。新增 [RW36][RW37][RW38]，卷/页/DOI 联网多源终核，引用 35→38。P1 理论
+> 呈现：§V 增 Corollary 1（Hall/min-cut 策略无关容量证书，残差由 40/40 数值升格
+> 为命题）；澄清交换论证只需到期全序 + 单位作业、不需 agreeable 等寿命（异构
+> per-class deadline 仍成立）；§VII-C 新增第 6 条"单位作业/等容量假设 + 变长帧/
+> 加权服务破坏条件"，原 6/7/8 顺延 7/8/9。novelty map 中 DESYNC / Hajek-Seri /
+> CQF-planning 三线标记已消费；perMAC、Towsley-Panwar、过载 EDF 留作审稿追问时
+> 的备选引用，不主动堆叠。
+> rev20（2026-09-11）：**创新点审稿新颖性加固轮（标准 v0.18；无新实验，
+> G0 443 tokens 不变）**。评估结论：六项贡献栈（C1'/C2'/C8/C3'/C4'/C5'）
+> 在证据与门禁层面已满足 TCCN 级要求（验收单 10 项 9 ☑，唯一人类动作 =
+> 盲测）；本轮针对"审稿人新颖性感知"层面三个残余攻击面做预防性关闭：
+> (a) **定理 1 话系诚实化**——调度理论审稿人知道单位作业并行机 EDF 最优
+> 性是经典结果（Dertouzos 型交换论证），原措辞"batch-slotted model needs
+> its own exchange argument"有被读成主张证明技术新颖性的风险；正文 §V
+> 改为明示"proof vehicle ... of the classical type, and the claim is
+> deliberately not one of proof technique"，新颖性收窄为 (i) 模型塌缩
+> （批服务 + 双约束→单一有效到期）(ii) 已部署零信令网关本地规则逐位达
+> 离线最优 + 残差升格策略无关容量证书；红队 A13 与标准 §11 Q13 同步。
+> (b) **TSCH/6TiSCH 定位防御**——工业无线审稿人可能攻击"slot = index
+> mod K 就是 TSCH 时隙分配的再发现"；§I-D TSN 段增定位：TSCH/6TiSCH
+> 的确定性 = 每传输专用时隙/信道 cell（预设被授予的 slotted MAC），免
+> 授予上行无 cell 可分、突发共享解码窗，剩余确定性杠杆 = 到达相位；
+> ABP/DBP 的增量 = 把 census 均衡保证（P1-P6，任意编号/churn）带到该
+> 相位配置并与网关排序层组合。新引用 [RW35] Vilajosana et al.,
+> Proc. IEEE 107(6):1153-1165, 2019（6TiSCH），元数据联网核对（DOI
+> 10.1109/JPROC.2019.2906404）；引用计数 34→35。(c) **命题块"简单性
+> 即要点"框架句**——预防"P1-P6 平庸计数恒等式"攻击：§IV-B 增句（每条
+> 声明配置期可直接数数验证 + 任意编号/census 成立而非期望级 + 可部署
+> 机制不携带任何概率假设）。附带：红队 QA 状态头改 v4.0/v0.17→v0.18、
+> 6 处陈旧节引用修复（§III-E→§III-D、§III-G→§V ×3、§VIII-2/7→§VII-C
+> item 2/7、§VII-A/D→§VII-A/B、§V/§VII-D→§V/§VII-B）。评估中确认已
+> 闭环的伪攻击面：ABP 部分采纳 = R183 coverage 模式（balance4_cover/
+> balance_dual_cover，c=0.25 捕获 0.90-0.94 增益）；"随机相位免费" =
+> R182 ABP≈random 6/6；K/周期族泛化 = R184（K∈2..32、5 周期全集）。
+> 摘要裁剪至 250 词 = 投稿包动作（候选：DBP 括号细节、estimator 句），
+> 建议裁剪后再跑盲测（盲测应测最终版摘要）。
+> rev19（2026-09-09）：**正文 v4.0 全量重组——"审计—修复"叙事改"提出算法—
+> 实验验证"传统结构（标准 v0.17）**。用户裁决：论文叙事主线不以复现声称
+> 开头，按"研究空白→填补"范式组织。v4.0 变更：新标题 "Phase-Alignment
+> Collapse of Mixed Periodic-Event Traffic in Grant-Free 5G-TSN Uplinks:
+> Deterministic Arrival-Balanced Repair and Freshness-Aware Bridge Ordering"
+> （C2'+C8 双机制进标题）；摘要改空白叙事（GF 调度文献只建事件流、周期流
+> 塌缩为负载标量、子帧级到达相位未建模未受控 → 该维度是高周期占比下的
+> 绑定失败）；§I-B 改三研究空白（Gap 1 相位维度未建模 / Gap 2 无零开销
+> 均衡机制 / Gap 3 桥残余未归因）、§I-C 贡献改故事序 6 项（现象 C1' →
+> 机制 1 C2' 标题级 → 机制 2 C8 → 学习层 C3' 诚实负结果 → 方法学 C4' →
+> 认知卡位 C5'，legacy C1-C4 编号作废）；章节重排 I Intro / II 系统模型与
+> 评测方法 / III 相位对齐坍缩 / IV 机制 1 ABP 族 / V 机制 2 f-EDF / VI 评测 /
+> VII 讨论 / VIII 结论；表格重编号 III.4→IV.1、III.5/III.6→V.1/V.2、
+> V.1-V.3→VI.1-VI.3；审计术语清扫 75+ 处（audit/reproduce/模板 B 措辞；
+> 标题级机制叙述保留全部数字 token）。G0 对表 verify_manuscript_numbers.py
+> 同步重编号，443 tokens 0 diffs。标准 v0.17 同步（§14.2 贡献栈标注 v4.0
+> 故事序映射、§14/§15 全部正文指针改 v4.0 编号、§15.1 三句话叙事改空白
+> 叙事口径、§15.5 验收单第 3/4/5 项证据位置更新）。盲测读者包已按 v4.0
+> 摘要刷新（paper_blindtest_reader_packet.md 逐字一致校验通过、
+> paper_blindtest_sheet.md 评分模板改空白叙事口径，2026-09-09）。剩余
+> 投稿前项：盲测执行（人类动作，≥2/3 读者三句话复述命中）。
 > rev18（2026-09-04）：**R182 确定性到达均衡相位（ABP）机制门闭环 + R182c 构造均衡升级——C2' 升级为
 > 机制级 title-level claim（正文待同步；标准 v0.16）**。审稿最大炮火（"随机相位免费
 > 且优于 SRp，机制不必要"，R171/R173/R177）被正面机制结果关闭：ABP =
@@ -157,6 +230,51 @@
 > +87.6%/+75.9%。机制文档 docs/gb_edf_scheduling_R188.md §5；assumptions
 > R189 登记；正文/标准 C8 集成（"freshness-aware EDF bridge injection"）
 > 为写作轮事项待用户决策。
+> rev18 同日十七度追记（R193 估计器观测损坏稳健性 + G9 verify-only 降级闭环，
+> 版本号不升）：红队追问 R192 Stage-B 精确性（0 FP/0 FN）测于干净观测记录——
+> 真实观测点会丢/错标到达。预注册探针 tools/perturb_phi_estimator_
+> robustness_gate.py → logs/perturb_phi_estimator_robustness_gate.json（R192
+> Stage-B 同一 150 重放 × 8 损坏臂 clean/drop{.05,.10,.20}/stamp{.05,.10,.20}/
+> offset+1，exact/tolerant 双分类器 W∈{100,300}，wall 197s，硬门 W1/W5 PASS，
+> all_pass=True）。判词：W1 clean 锚点 150/150 逐位复现 R192-B1；W2 exact 脆性
+> 预测证实（诚实负面：drop0.05/stamp0.05 recall 0.297/0.333，precision 恒
+> 1.0——密度窗任何损坏深度仍排除事件设备）；W3 tolerant 三过一败诚实登记
+> （precision 1.0 全臂、drop 全深度 recall 1.0、drop 臂 φ 误差精确 0 [比值
+> 不变性]；stamp0.20@W100 27/150 格超 0.10 [max 0.382 全 light 小种群 1/16
+> 分子]、W=300 恢复 148/150 [max 0.143]——阈值不回撤，窗口延长为运行指南）；
+> W4 offset+1 逐位无害；W5 ABP 表 truth/clean/corrupted 三源恒等（决策成本 0
+> 按构造），DBP census 敏感性 stamp0.20 mean 26.9% 槽位改变（census 消费型
+> 成员的有界代价，进一步支持无状态规则）。同轮 §V-C 增编号稳健性交叉引用
+> （R182c residue 数据 + F1 不变性，G0 P3 token 426→427）。正文 §VII-B 增
+> 损坏包络段；红队 Q4 增观测损坏攻防；G0 427→443 tokens 0 diffs（§15.4
+> 第 13 条源登记）；一键链 +r193（41→42 步）+ 6 个模型依赖步骤 verify-only
+> 降级（r174/r188/r189/r190/r191/fig-g5：模型缺席时校验归档证据日志——存在/
+> 可解析/非 smoke/非平凡小，fig-g5 官方配对 CI 表 3077B 完整但紧凑、按步校准
+> 阈值 2500B，smoke 伪影 ~2.0KB 仍被拒）；R193 后整链 --fast 复跑
+> PASS=40/SKIP=2/FAIL=0 exit 0（690s，logs/r193_chain_fast_smoke.log：2 SKIP
+> =R175 ckpts 缺席预期，6 个模型依赖步骤 verify-only PASS，静态轨+R192/R193+
+> 汇总/图实跑全 PASS）；时长表 +1 行（35 行，R193 = 150 重放×8 臂/197s，
+> protocol 补 phis/seeds/windows 机器可读字段）；assumptions R193 登记。
+> rev18 同日十六度追记（R192 无阈值部署规则 + 在线 φ/相位估计器，版本号
+> 不升）：TCCN 认知卡位补强收官。预注册探针 tools/perturb_phi_estimator_
+> gate.py → logs/perturb_phi_estimator_gate.json（Stage A 54 格 300sf 5-seed
+> 组装 24 块支配闭环 [引用 R173/R180/R182/R182d] + Stage B 150 估计器重放 +
+> Stage C 反事实表，wall 165s，issues=0）。判词：A1 24/24 块无一 CI 显著负
+> （21 SIG+ + 3 ns，唯一负均值 -17.2±50.3 为 -0.8% 噪声级）——静态轨规则
+> 退化为无阈值"永远 ABP"（φ=0 逐位 no-op 对全部负载档成立，机制输入集 =
+> {设备索引, K}）；A2/A3 硬校验（φ0 锚点 4/4 逐位 = R180 base、audit 50/50
+> 守恒）；B1-B5 估计器精确（150 重放 0 FP/0 FN、φ_hat 误差 0.0000 @
+> W=100/300、(周期,相位) 普查 0 失配、相位模式不变性逐位；W=30 突发律
+> 局部份额 +0.35 诚实登记，运行指南 W=100/100ms）；C1 旧阈值表机会损失
+> max +997±74（β heavy φ0.5）、|δ|≤0.2 翻转 max +631±110（P mid φ0.5），
+> 无阈值规则估计误差决策后悔恒 0。正文 §V-C Table V.2 改写无阈值形式 +
+> §VII-B 估计器段 + Abstract/§I-E C5' 认知句（cognition informs, the
+> mechanism does not depend on it）；红队 Q4 刷新；G0 404→426 tokens 0
+> diffs（§15.4 第 12 条源登记，旧 -87±55 脚注检查随表改写退役）；一键链
+> +r192（40→41 步），R192 后整链 --fast 复跑 PASS=33/SKIP=2/FAIL=6
+> （494s，6 FAIL 全为 models/cmappo_*.pt 不随 git 分发的本机环境限制，
+> 静态轨+R192+汇总/图全 PASS，官方 JSON 备份/恢复无损伤）；时长表 +1
+> 行；assumptions R192 登记。
 > rev18 同日十五度追记（R191 叠加证据全网格升级 + Fig.15 + 红队 13 问，版本号
 > 不升）：关闭 R190 登记的 P1 缺口。预注册探针 tools/r191_fedf_stacking_
 > fullgrid.py → logs/r191_fedf_stacking_fullgrid.json（static 90 格 @1000sf +

@@ -1,7 +1,12 @@
 # Appendix Q&A — Red-team questions answered with data (standard §11)
 
-> Status: 2026-09-04 (manuscript v3.8 / standard v0.16; Q11 refreshed and Q13
-> added after C8/R190).  Each answer cites the
+> Status: 2026-09-11 (manuscript v4.0 / standard v0.17; Q11 refreshed and Q13
+> added after C8/R190; Q4 refreshed after R192 — threshold-free rule + measured
+> online estimator — and after R193 — observation-corruption robustness;
+> 2026-09-11 v4.0 同步：全部正文节引用改 v4.0 编号，Q13 增话系诚实条款——交换
+> 论证技术属经典类型，新颖性主张在模型塌缩 + 逐位达优 + 容量证书，非证明技术
+> 本身).
+> Each answer cites the
 > registered probe {Rxxx}, the manuscript section and the authoritative log.
 > Convention: e2e = `e2e_success[aos_cqf]`, paired t-95% CI over seeds 42..46,
 > 300 sf unless stated; "aligned base" = gb enhanced slot-0 levers-off;
@@ -63,25 +68,52 @@ adds at most +4.3% e2e over static SRp at its training point (R175: Beta
 phi=0.75 +152 flows/+4.3%, Poisson phi=0.75 +94/+2.6%) and turns negative at
 Poisson phi=1.0 (-373 flows, -12.4%); versus the production aligned agent the
 deterministic SRp row gains +18.8%/+19.4% {g5}.  Sources: R179 /
-`logs/dedicated_grant_summary.json`, R175, manuscript §III-E/IV-A/V.
+`logs/dedicated_grant_summary.json`, R175, manuscript §III-D/IV-A/IV.
 
 ## Q4. phi 在部署中如何获得？估计误差 0.1 时方案性能如何？阈值 0.5 两侧是否悬崖？
 
-**A4 (phi is a configuration fact under template B; the cliff is
+**A4 (phi is a configuration fact under template B; the online estimator is
+now measured and the rule no longer needs it; the cliff is
 quantified).**  The mechanism's input is the periodic class table, which the
-gNB owns (CG Type 1 RRC / Type 2 DCI) or can detect from per-device arrival
-history; no online phi estimator is assumed (§VII-B).  The regime boundary is
-therefore a *function of a configurable share*: on Beta (heavy 50k) the
-aligned loss is not significant at phi=0.5 (+0.3%) and collapses by phi=0.75
-(-19.4%); on Poisson the aligned loss is already significant at phi=0.25
-(-3.3%) and grows monotonically (-13.1% at phi=0.5) — so the "cliff" is
-real only on Beta and sits inside (0.5, 0.75], while Poisson degrades
+gNB owns (CG Type 1 RRC / Type 2 DCI) or can recover from per-device arrival
+history — and that recovery is itself a measured result (R192, §VII-B): a
+per-device lattice classifier on the contention-side (pre-decode) arrival
+process classifies every device exactly (0 FP / 0 FN over 150 replays, both
+laws x three tiers x phi 0..1), the estimated periodic arrival share has
+error 0.0000 at both W=100 and W=300, and the (period, slot) census is exact;
+a 100-subframe (100 ms) window recovers the ensemble share under both laws
+(30-subframe windows read the local share under the bursty Beta law, mean
++0.35 — honest operating guidance).  The reading is invariant to the deployed
+phase table.  Observation corruption is measured, not assumed away (R193):
+under independent per-arrival drops or +-1 mis-stamps the exact rule is
+brittle exactly as its form predicts (device recall 0.297 / 0.333 at a 5%
+drop / mis-stamp rate; precision 1.0 under every arm — the density window
+keeps excluding event devices), while a tolerant form of the same observable
+(modal residue >= 0.75n, density window [0.55, 1.05] W/p) keeps precision
+1.0 and recall 1.0 up to 20% drops, recall >= 0.99 up to 10% mis-stamps, and
+a drop-arm phi error of exactly 0.000 (uniform loss cancels in the share
+ratio); its honest boundary is registered — at 20% mis-stamps the
+100-subframe reading fails for small populations (27/150 replays exceed
+0.10, worst 0.382 at the light tier) and recovers with the window (300
+subframes: 148/150 within 0.10, worst 0.143) — and a systematic
++1-subframe clock offset is bitwise harmless.  Moreover, under the R192 dominance closure the static-track
+rule is threshold-free — ABP is never significantly worse than the aligned
+base on the full 24-block (law x tier x phi) grid (21 SIG+, 3 ns, 0 SIG-;
+only negative mean -17.2+-50.3, noise-level) and a bitwise no-op at phi=0 at
+every tier — so the mechanism consumes no phi at all and estimation error has
+zero decision cost by construction; the old threshold table's counterfactual
+cost is quantified (up to +997+-74 foregone at Beta heavy phi=0.5; a +-0.2
+error near a threshold flips up to +631+-110, Poisson mid phi=0.5).  The
+regime boundary remains a *function of a configurable share*: on Beta (heavy
+50k) the aligned loss is not significant at phi=0.5 (+0.3%) and collapses by
+phi=0.75 (-19.4%); on Poisson the aligned loss is already significant at
+phi=0.25 (-3.3%) and grows monotonically (-13.1% at phi=0.5) — so the "cliff"
+is real only on Beta and sits inside (0.5, 0.75], while Poisson degrades
 continuously (R173/R176 7-point grid, Fig.12).  The load frontier (R180,
 Fig.14) shifts the Beta onset to phi=1.0 at 10k devices and phi=0.75 at
 25k/50k; Poisson onset shifts to phi=0.75 at 10k and phi=0.5 at 25k/50k.  A
 phi-placement rule (production agent / SRp / spreading) is exercised at the
-working point in Table V.1.  A dedicated online estimator remains an optional
-extension, not a claim of this paper (§15.2).  Execution robustness of an
+working point in Table V.1.  Execution robustness of an
 already-chosen SRp is quantified by R181 (manuscript Table V.2): at c=0.9
 coverage the rule is never significantly worse than perfect execution (paired
 differences exclude 0 only in the positive direction in three of four cells),
@@ -169,10 +201,10 @@ at 0 dB (+2.3..+6.9 pp) because SINR-failed copies are individually weak
 (6.1-7.5% vs 16.7-18.6% single-copy success).  These cells are flagged as
 audit-before (legacy-generator) controls and are orthogonal to the conserved
 traffic claims.  The SINR-threshold abstraction is listed as a limitation
-(§VIII-2): LLR/soft-combining would change absolute link numbers, which is
+(§VII-C item 2): LLR/soft-combining would change absolute link numbers, which is
 why no mechanism claim is made on absolute blockage performance; the
 mixed-traffic alignment claims are phase/load effects on the reproduced
-physical layer and are stated as specific to its parameter set (§VIII-7).
+physical layer and are stated as specific to its parameter set (§VII-C item 7).
 
 ## Q10. light 场景为什么只在 φ>=0.75..1.0 才失配、坍缩深度为何随人口加深？
 
@@ -214,8 +246,8 @@ ordering), is provably optimal for the slotted batch-service bridge model
 bitwise (40/40 cells, {R190}); the residual is a strategy-independent
 capacity certificate.  The title leads with the audited collapse and its
 deterministic arrival-balanced repair; the bridge-ordering result is the
-second named mechanism (§III-G), each with quantified boundary and
-complexity (§V/§VII-D) — no overclaim of an AoS/CQF admission gain.
+second named mechanism (§V), each with quantified boundary and
+complexity (§V/§VII-B) — no overclaim of an AoS/CQF admission gain.
 
 ## Q12. 复杂度与信令增量是多少？相对原方案的实际部署代价？
 
@@ -223,7 +255,7 @@ complexity (§V/§VII-D) — no overclaim of an AoS/CQF admission gain.
 signalling).**  SRp = one periodic-class placement computed on membership
 change, O(P) in the number of periodic devices, plus a gNB-side demand-aware
 per-CG budget split (no UE change); signalling is one RRC (CG Type 1) or DCI
-(CG Type 2) offset at set-up, no per-burst grants (§VII-A/D).  The agent track
+(CG Type 2) offset at set-up, no per-burst grants (§VII-A/B).  The agent track
 is ablative: one 2-hidden-layer MLP forward pass per device per subframe if
 deployed, training ~1.2 h/model (R161) or ~2.7 h/model for the budget
 retrains (R175), not required for the mechanism claim.  The full evidence
@@ -245,17 +277,19 @@ and the e2e deadline — which collapse into a single effective expiry only
 because the window binds first for essentially every flow (measured
 deadline-miss = 0 and purge ~ 0, {R188/R189}).  Three things are new
 relative to the textbook: (i) the model reduction itself (batch-slotted,
-dual-constraint, agreeable deadlines — §III-G); (ii) an exchange-argument
-optimality proof for that model, verified bitwise against the offline
+dual-constraint, agreeable deadlines — §V); (ii) an exchange-argument
+optimality proof for that model — the exchange technique is of the
+classical type and is claimed as such; the increment is the model it runs
+on and the bitwise attainment, verified against the offline
 bipartite-matching optimum on 40/40 cells — including the *overload* regime
-the classical theory excludes ({R190}); (iii) a capacity-loss certificate
+the classical feasibility assumption excludes ({R190}); (iii) a capacity-loss certificate
 (arrivals minus matching optimum, Hall/min-cut) that turns the residual into
 a strategy-independent bound: no ordering, admission or learning policy at
 the bridge can recover any part of it (1285/1406 flows at the phi=0.75
 working point).  The reproduced paper's own claim that queue order is
 "inconsequential" (L168-170) is true only at capacity; the paper quantifies
 exactly where it stops being true.  Sources: `docs/fedf_optimality_R190.md`,
-`logs/r190_fedf_optimality_verify.json`, manuscript §III-G.
+`logs/r190_fedf_optimality_verify.json`, manuscript §V.
 
 ---
 

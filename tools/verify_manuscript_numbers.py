@@ -14,7 +14,10 @@ Coverage v2:
   - Table III.3 all cells and the Sec.III-E verdict tokens (source:
     dedicated_grant_summary.json, R179);
   - the paired-difference and percentage tokens of the Sec.III-A/III-B/III-C/
-    III-D facts and of the R177 1000sf confirmation paragraph.
+    III-D facts and of the R177 1000sf confirmation paragraph;
+  - Table VI.2 gain bands + the VI-F/VII-B threshold-free-rule and estimator
+    tokens (source: perturb_phi_estimator_gate.json, R192; the old
+    switch-line mild-band footnote was retired by that rewrite).
 
 Any mismatch or missing token is reported and the exit code is nonzero until
 the manuscript and the logs agree on every covered number.
@@ -227,7 +230,7 @@ def main() -> int:
         d7b_r = src["d7b@0.75|random_per_device"]["e2e_aos_mean"]
         need("~%d" % _r(ctrl_r), "IV-A %s ctrl random 0.75" % tag)
         need(str(_r(d7b_r)), "IV-A %s d7b random 0.75" % tag)
-    # V-A table tokens (Table V.1; cells pair Beta/Poisson as "B/P")
+    # VI-A table tokens (Table VI.1; cells pair Beta/Poisson as "B/P")
     cb = r174["results"]["heavy_beta"]["ctrl@0.75|slot0_r155"]
     cp = r174["results"]["heavy_poisson"]["ctrl@0.75|slot0_r155"]
     need("%d/%d" % (_r(cb["gb_5g_mean"]), _r(cp["gb_5g_mean"])),
@@ -369,17 +372,15 @@ def main() -> int:
     neg_sig = sum(1 for v in penal.values() if v["mean"] + v["hw95"] < 0.0)
     chk(pos_sig == 3 and neg_sig == 0,
         "V-C c=0.9-vs-1.0: 3/4 positive-significant, none negative-significant")
-    # Table V.2 mild-band footnote tokens (heavy Poisson 0.375, R173/R176 grid)
-    hp0375 = conserve["heavy_poisson"]["0.375"]["paired_diffs"] \
-        ["srp_minus_base"]["e2e"]
-    need(_tok(hp0375[0], hp0375[1]),
-         "V-C Table V.2 heavy Poisson mild band SRp-minus-base")
+    # (old Table V.2 mild-band footnote retired by the R192 threshold-free
+    # rewrite: the -87+-55 SRp@0.375 token is no longer in the manuscript and
+    # the closure blocks supersede the switch-line justification)
     need("%.1f%%" % conserve["heavy_poisson"]["0.25"] \
          ["rel_phi0_pct"]["base"],
-         "V-C Table V.2 heavy Poisson 0.25 no-cliff loss pct")
+         "Sec.III-A heavy Poisson 0.25 monotone-degradation loss pct")
 
     # ---------------- Sec.III-F / C2' ABP tokens (R182/R182b) ---------------
-    # Table III.4 (300 sf 5-seed, source arrival_balance_summary.json) and the
+    # Table IV.1 (300 sf 5-seed, source arrival_balance_summary.json) and the
     # prose tokens of Abstract/Sec.I/Sec.III-F/Sec.V-B/Sec.VII-F; the 1000 sf
     # rows come from logs/perturb_arrival_balance_gate_1000sf.json.
     abp_rows = _load("logs/arrival_balance_summary.json")["rows"]
@@ -400,7 +401,7 @@ def main() -> int:
                _tok(r["base_slot0"][0], r["base_slot0"][1])]
         got = [abp, srp, rnd, base]
         for want, gotv, name in zip(exp, got, ("ABP", "SRp", "random", "base")):
-            chk(gotv == want, "III.4 %s %s: got '%s' want '%s'"
+            chk(gotv == want, "IV.1 %s %s: got '%s' want '%s'"
                 % (key, name, gotv, want))
     # paired prose tokens (300 sf): ABP - SRp and ABP - random at each phi
     for key, tag in (("heavy_beta@0.5", "Beta 0.5"), ("heavy_beta@0.75", "Beta 0.75"),
@@ -591,10 +592,10 @@ def main() -> int:
     need("%.2fx" % rcs["r_dbp_real_max"],
          "R186 DBP rate-peak ceiling across real-census cells")
 
-    # ---------------- R188/R189 f-EDF tokens (Sec.III-G / C8) --------------
+    # ---------------- R188/R189 f-EDF tokens (Sec.V) -----------------------
     # Sources (standard Sec.15.4 item 9): logs/perturb_gb_edf_probe.json
-    # (Table III.5 + heavy prose, R188, 300 sf 5-seed paired) and
-    # logs/perturb_fedf_extension_gate.json (Table III.6 + light / 1000 sf /
+    # (Table V.1 + heavy prose, R188, 300 sf 5-seed paired) and
+    # logs/perturb_fedf_extension_gate.json (Table V.2 + light / 1000 sf /
     # stacking prose, R189 S1/S2/S3).  S3 G0 columns are bitwise-identical
     # to the registered R173/R182 rows and therefore share those sources.
     TCRIT5 = 2.7764451051977934
@@ -612,7 +613,7 @@ def main() -> int:
     r188 = _load("logs/perturb_gb_edf_probe.json")["results"]
     r189 = _load("logs/perturb_fedf_extension_gate.json")
 
-    # ---- Table III.5 (heavy production cells, agent track, 300 sf) ----
+    # ---- Table V.1 (heavy production cells, agent track, 300 sf) ----
     t35 = {}
     for combo in ("beta_heavy", "poisson_heavy"):
         m = r188[combo]["aggregate"]["metrics"]
@@ -631,23 +632,23 @@ def main() -> int:
     rows35, _ = _parse_table(lines, "| cell | production order (G0) |")
     want35 = [("Beta heavy", "beta_heavy"), ("Poisson heavy", "poisson_heavy")]
     if len(rows35) != 2:
-        fails.append("Table III.5: expected 2 rows, got %d" % len(rows35))
+        fails.append("Table V.1: expected 2 rows, got %d" % len(rows35))
     for row, (name, combo) in zip(rows35, want35):
         e = t35[combo]
         got = [row[1], row[2], row[3], row[4], row[5]] if len(row) >= 6 else row[1:]
         exp = [e["g0"], e["g1"], e["diff"], e["stale"], e["ret"]]
         for gv, ev, col in zip(got, exp, ("G0", "G1", "diff", "stale", "ret")):
-            chk(gv == ev, "III.5 %s %s: got '%s' want '%s'"
+            chk(gv == ev, "V.1 %s %s: got '%s' want '%s'"
                 % (name, col, gv, ev))
-    # heavy prose tokens (III-G / Abstract / I-E C8)
-    need(t35["poisson_heavy"]["diff"], "III-G/Abstract Poisson heavy f-EDF diff")
-    need(t35["beta_heavy"]["diff"], "III-G/Abstract Beta heavy f-EDF diff")
+    # heavy prose tokens (Sec.V / Abstract)
+    need(t35["poisson_heavy"]["diff"], "V/Abstract Poisson heavy f-EDF diff")
+    need(t35["beta_heavy"]["diff"], "V/Abstract Beta heavy f-EDF diff")
     for combo, tag in (("poisson_heavy", "Poisson"), ("beta_heavy", "Beta")):
         b = r188[combo]["aggregate"]["binding"]
-        need("%.1f%%" % (b["frac"] * 100), "III-G %s GB capacity binding" % tag)
+        need("%.1f%%" % (b["frac"] * 100), "V %s GB capacity binding" % tag)
     for combo, tag in (("poisson_heavy", "Poisson"), ("beta_heavy", "Beta")):
         v = r188[combo]["aggregate"]["diffs"]["V1_A2-A0_e2e"]["mean"]
-        need("%.1f" % v, "III-G %s 5G-layer selection null" % tag)
+        need("%.1f" % v, "V %s 5G-layer selection null" % tag)
     mcg = {}
     for combo in ("poisson_heavy", "beta_heavy"):
         m = r188[combo]["aggregate"]["metrics"]
@@ -682,7 +683,7 @@ def main() -> int:
     worst = max(abs(persf[c] / ref[c] - 1.0) for c in ref)
     need("%.1f%%" % (worst * 100), "III-G 1000sf stability bound")
 
-    # ---- Table III.6 (phase x injection-order factorial, phi=0.75) ----
+    # ---- Table V.2 (phase x injection-order factorial, phi=0.75) ----
     s3cells = {}
     for c in r189["S3"]["cells"]:
         s3cells.setdefault((c["scenario"], c["label"]), []).append(c)
@@ -707,15 +708,15 @@ def main() -> int:
                "Poisson, aligned base", "Poisson, random per-device",
                "Poisson, ABP")
     if len(rows36) != 6:
-        fails.append("Table III.6: expected 6 rows, got %d" % len(rows36))
+        fails.append("Table V.2: expected 6 rows, got %d" % len(rows36))
     for row, name, key in zip(rows36, names36, order):
         e = t36[key]
         got = row[1:6] if len(row) >= 6 else row[1:]
         exp = [e["gb"], e["g0"], e["g1"], e["diff"], e["stale"]]
         for gv, ev, col in zip(got, exp, ("gb", "G0", "G1", "diff", "stale")):
-            chk(gv == ev, "III.6 %s %s: got '%s' want '%s'"
+            chk(gv == ev, "V.2 %s %s: got '%s' want '%s'"
                 % (name, col, gv, ev))
-    # stacking / composition prose + Table V.1 two-layer row
+    # stacking / composition prose + Table VI.1 two-layer row
     need(t36[("heavy_beta", "abp")]["diff"], "III-G/Abstract/V-B Beta on-top gain")
     need(t36[("heavy_poisson", "abp")]["diff"],
          "III-G/Abstract/V-B Poisson on-top gain")
@@ -818,6 +819,132 @@ def main() -> int:
          "III-G R191 Poisson certificate flat range")
     corr = float(np.corrcoef(inflow, certv)[0, 1])
     need("%.2f" % corr, "III-G R191 certificate-inflow correlation")
+
+    # ---------------- R192 threshold-free rule + estimator tokens ----------
+    # Source (standard Sec.15.4 item 12): logs/perturb_phi_estimator_gate.
+    # json (Stage A 54 cells 300 sf 5 seeds + the assembled 24-block dominance
+    # closure over R173/R180/R182/R182d references; Stage B 150 estimator
+    # replays W in {30,100,300}; Stage C counterfactual table).  Tokens:
+    # Table VI.2 gain bands, the VI-F dominance prose, the C1 counterfactual
+    # costs and the VII-B estimator facts.
+    r192 = _load("logs/perturb_phi_estimator_gate.json")
+    chk(len(r192["stage_a_cells"]) == 54, "R192 stage A cell count != 54")
+    chk(not r192["stage_a_issues"], "R192 stage A issues nonempty")
+    a1 = r192["stage_a"]["a1_uniform_dominance"]
+    chk(a1["n_blocks"] == 24 and a1["n_sig_positive"] == 21
+        and not a1["significantly_negative"],
+        "R192 A1 dominance shape changed")
+    anchors = [c for c in r192["stage_a_cells"] if float(c["phi"]) == 0.0]
+    chk(len(anchors) == 4 and all(c["n_periodic"] == 0 for c in anchors),
+        "R192 A2 phi=0 anchors: %d found" % len(anchors))
+    need("21 blocks are significantly positive", "V-C A1 dominance prose")
+    need("-17.2+-50.3", "V-C the only negative-mean block")
+    lp = r192["stage_a"]["blocks"]["light_poisson@0.25"]
+    need("%.1f%%" % abs(lp["abp_minus_base"][0] / lp["base"][0] * 100.0),
+         "V-C relative dip of the negative cell")
+
+    # Table VI.2 gain bands: every entry vs the 24 blocks (ns = CI covers 0)
+    rows52, st52 = _parse_table(lines, "| traffic law | population |")
+    if st52 is None:
+        fails.append("Table VI.2 header not found")
+        rows52 = []
+    phi_key = {0.25: "0.25", 0.5: "0.5", 0.75: "0.75", 1.0: "1"}
+    phi_lbl = {0.25: "0.25", 0.5: "0.5", 0.75: "0.75", 1.0: "1.0"}
+    for row in rows52:
+        law = row[0].strip().lower()
+        tier = row[1].split()[0]
+        parts = []
+        for phi in (0.25, 0.5, 0.75, 1.0):
+            m, hw = r192["stage_a"]["blocks"][
+                "%s_%s@%s" % (tier, law, phi_key[phi])]["abp_minus_base"]
+            ns = " ns" if m - hw <= 0.0 <= m + hw else ""
+            parts.append("%+d%s (%s)" % (_r(m), ns, phi_lbl[phi]))
+        exp = "; ".join(parts)
+        got = row[2]
+        chk(got == exp, "VI.2 %s %s: got '%s' want '%s'" % (law, tier, got, exp))
+
+    # C1 counterfactual costs of the old switch-line table
+    sc192 = r192["stage_c"]
+    chk(sc192["max_static_foregone"]["gain"] == 997
+        and sc192["max_static_foregone"]["at"] == "heavy_beta@0.5",
+        "R192 C1 max foregone changed")
+    chk(abs(sc192["max_error_induced_foregone"]["gain"] - 631.4) < 1e-9,
+        "R192 C1 max error-induced foregone changed")
+    hb = r192["stage_a"]["blocks"]["heavy_beta@0.5"]["abp_minus_base"]
+    mp = r192["stage_a"]["blocks"]["mid_poisson@0.5"]["abp_minus_base"]
+    need("+%d+-%d" % (_r(hb[0]), _r(hb[1])), "V-C C1 max foregone cost")
+    need("+%d+-%d" % (_r(mp[0]), _r(mp[1])), "V-C C1 error-flip cost")
+
+    # VII-B estimator facts (B1/B2 exactness, 150 replays, W=30 bias)
+    sb = r192["stage_b"]
+    b1v = r192["stage_b_verdicts"]["b1_exact_classification_w100"]
+    b2v = r192["stage_b_verdicts"]["b2_phi_accuracy"]
+    chk(len(sb["replays"]) == 150, "R192 replay count != 150")
+    chk(b1v["total_fp"] == 0 and b1v["total_fn"] == 0
+        and b1v["min_precision"] == 1.0 and b1v["min_recall"] == 1.0,
+        "R192 B1 classification not exact")
+    chk(b2v["max_err_w100"] == 0.0 and b2v["max_err_w300"] == 0.0,
+        "R192 B2 phi accuracy not exact")
+    chk(r192["stage_b_verdicts"]["b5_phase_mode_invariance"]["pass"],
+        "R192 B5 phase-mode invariance failed")
+    need("0 false positives, 0 false negatives over 150 replays",
+         "VII-B estimator exactness")
+    bias = [r["w"]["w30"]["phi_arrival_true"] -
+            r["w"]["w300"]["phi_arrival_true"]
+            for k, r in sb["replays"].items()
+            if "beta" in k and 0.0 < r["w"]["w300"]["phi_arrival_true"] < 1.0]
+    need("+%.2f mean bias" % float(np.mean(bias)), "VII-B W=30 bias")
+
+    # ---------------- R193 estimator corruption-robustness tokens ----------
+    # Source: logs/perturb_phi_estimator_robustness_gate.json (the same 150
+    # R192 Stage-B replays x 8 observation-corruption arms; exact + tolerant
+    # classifiers, W in {100, 300}).  Tokens: the VII-B corruption-envelope
+    # paragraph (exact brittleness, tolerant envelope, honest stamp-0.20
+    # boundary + window recovery, DBP census cost).
+    r193 = _load("logs/perturb_phi_estimator_robustness_gate.json")
+    v193 = r193["verdicts"]
+    chk(len(r193["replays"]) == 150, "R193 replay count != 150")
+    chk(v193["w1_clean_anchor"]["pass"], "R193 W1 clean anchor failed")
+    chk(v193["w2_exact_brittleness"]["prediction_confirmed"],
+        "R193 W2 exact-brittleness prediction not confirmed")
+    w2 = v193["w2_exact_brittleness"]["aggregate"]
+    need("%.3f" % w2["drop0.05"]["recall"], "VII-B exact recall at drop 5%")
+    need("%.3f" % w2["stamp0.05"]["recall"], "VII-B exact recall at stamp 5%")
+    w3 = v193["w3_tolerant_graceful"]["aggregate"]
+    chk(w3["drop0.20"]["recall"] == 1.0 and w3["stamp0.10"]["recall"] >= 0.99,
+        "R193 W3 tolerant recall envelope changed")
+    chk(max(w3[k]["phi"]["max_w100"] for k in
+            ("drop0.05", "drop0.10", "drop0.20")) == 0.0,
+        "R193 W3 drop-arm phi ratio invariance changed")
+    s20 = [rec["arms"]["stamp0.20"]["tolerant_w100"]["abs_err"]
+           for rec in r193["replays"].values()]
+    s20w3 = [rec["arms"]["stamp0.20"]["tolerant_w300_phi"]["abs_err"]
+             for rec in r193["replays"].values()]
+    chk(sum(1 for e in s20 if e > 0.10) == 27,
+        "R193 stamp0.20 W100 exceedance count changed")
+    chk(sum(1 for e in s20w3 if e > 0.10) == 2,
+        "R193 stamp0.20 W300 exceedance count changed")
+    need("27/150 replays exceed 0.10", "VII-B stamp0.20 W100 boundary")
+    need("%.3f" % max(s20), "VII-B stamp0.20 W100 worst error")
+    need("148/150 within 0.10", "VII-B stamp0.20 W300 recovery")
+    need("%.3f" % max(s20w3), "VII-B stamp0.20 W300 worst error")
+    chk(v193["w4_offset_control"]["pass"], "R193 W4 offset control failed")
+    chk(v193["w5_zero_decision_cost"]["abp_identity_all_replays_all_arms"],
+        "R193 W5 ABP identity failed")
+    dbp = v193["w5_zero_decision_cost"]["dbp_census_sensitivity_informational"]
+    need("%.1f%%" % (dbp["stamp0.20"]["mean_frac_changed"] * 100.0),
+         "VII-B DBP census cost at stamp 20%")
+
+    # ---------------- V-C numbering-robustness cross-reference -------------
+    # Source: logs/perturb_arrival_ordering_probe.json (R182c residue probe)
+    # p3 = ABP under the adversarial residue numbering minus ABP under a
+    # random numbering, heavy 4 blocks, 300sf x 5-seed paired.  Tokens: the
+    # V-C paragraph added after the threshold-free rule (all four CIs cover
+    # 0, so the "always ABP" closure does not depend on the numbering).
+    p3toks = [ _tok(*probe["verdicts"][k]["p3_residue_b4_minus_random_b4"])
+               for k in ("heavy_beta@0.75", "heavy_beta@1",
+                         "heavy_poisson@0.75", "heavy_poisson@1") ]
+    need(" / ".join(p3toks), "V-C ABP residue-vs-random numbering")
 
     print("checked %d tokens" % checks)
     if fails:

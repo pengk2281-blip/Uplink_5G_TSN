@@ -15,31 +15,46 @@ Do not copy sentences verbatim.
 
 ## Abstract
 
-Industrial 5G-TSN uplinks mix periodic process-control streams with
-event-driven traffic, yet grant-free (GF) NOMA scheduling research—including
-the reproduced baseline—treats traffic as near-pure event and was claimed to
-lose 45-58% of successful flows when 75% of devices are periodic.  We re-run
-that claim under a conserved-load generator and controlled phase placement,
-and show the headline loss is an artifact of two confounds: (i) a load drift
-(+6.4~+25.0%) in the original mixed-traffic generator, and (ii) the artificial
-alignment of all periodic bursts on one subframe slot.  Under conserved load
-the true effect is a phase-alignment phenomenon with a clean regime boundary:
-slot-aligned periodic bursts collapse the GB-enhanced MCG only at high
-periodic share on Beta traffic (phi>=0.6-0.75) and monotonically on Poisson
-traffic, losing up to 68-77% of end-to-end (e2e) success at pure periodicity,
-while any phase spreading—a structure-blind random per-device offset or a
-class-staggered placement—largely restores performance.  In the deployable
-aligned domain the class-stagger plus demand-aware budget mechanism (SRp)
-raises e2e success over the production CMA-PPO agent by +18.8%/+19.4%
-(Beta/Poisson at phi=0.75, same-seed 95% CI excluding 0), recovering Beta
-fully to the event-only level and leaving a -22.7% Poisson residual;
-pure-periodic residual (-15.8%/-37.2%) marks the applicability boundary.  The
-operative knowledge is the observable phase/regime configuration — a rule over
-the periodic share and placement selects among the production policy, SRp, and
-spreading — not a learned state representation (Section V).  A periodic-feature
-CMA-PPO, including a conserved-load retrain, adds at most +4.3% e2e over SRp
-and turns negative at pure periodicity on Poisson (-12.4%): the learning layer
-is an ablative component, not a positive claim.  The whole chain is supported
-by a pre-registered audit protocol (identity, load conservation, paired
-five-seed confidence intervals, end-to-end accounting), and two pre-registered
-blockage-robustness fixes are reported as structural negative results.
+Grant-free (GF) NOMA is a candidate uplink for industrial 5G-TSN, yet GF
+scheduling research models (near-)pure event traffic: the periodic
+process-control streams that dominate real cells are reduced to a load
+scalar, and their subframe-level arrival phase is neither modeled nor
+controlled. We show this unmodelled dimension is the binding failure at
+high periodic share: when periodic bursts share one subframe slot — the
+aligned configuration that streams locked to a common TSN gate cycle
+produce — end-to-end (e2e) success collapses past a sharp regime boundary
+(up to -68.1% Beta / -77.3% Poisson at pure periodicity), with the onset
+moving left as the device population grows. Under a conserved-load,
+phase-controlled protocol, we characterize this (burstiness, population,
+periodic-share) frontier and locate the repair lever: subframe-level
+arrival balance, not class semantics, randomisation, or dedicated grants.
+We propose a deterministic zero-signalling phase family that attains that
+balance by construction: its simplest member (ABP: slot = device index mod
+K) reaches the random-spreading upper bound on every tested cell (five-seed
+CI containing zero at 300 and 1000 sf) and strictly dominates the
+class-stagger SRp (+1121+-42 / +988+-36 e2e at phi=0.75; +3562+-206 /
++3271+-38 at 1000 sf); its dual-balanced member (DBP) keeps per-class and
+per-slot balance in one zero-signalling table for any numbering and slot
+count (propositions P1-P6, verified by counting; membership changes need
+only an O(P.K) re-index); SRp is the unbalanced class-grouped special case
+whose -22.7% Poisson residual is a combinatorial census consequence (P6).
+ABP also exceeds the dedicated-grant ceiling at pure periodicity
+(+1135+-56 / +1133+-73), where a 2.3x 5G decode surplus is redundant at
+the TSN bottleneck. We further identify a second, phase-independent failure
+family at the TSN bridge — freshness deaths under arbitrary injection order
+beyond service capacity — and repair it with a freshness-aware EDF rule
+(zero signalling, gateway-local; +753+-16 / +451+-19 e2e on heavy cells,
+full 5G-gain retention on light cells); the rule is provably optimal for
+the slotted batch-service bridge model (exchange-argument theorem) and
+attains the offline matching optimum on every tested cell (gap = 0, 40/40),
+certifying the residual as the strategy-independent capacity bound. It
+composes additively on top of ABP (+702+-28 / +696+-39), for a two-layer
+repair of +87.6% / +75.9% over the collapsed baseline. The operative
+knowledge is the observable phase/regime configuration, not a learned
+policy: ABP is input-free on the static track (never significantly worse
+than the aligned baseline on any tested cell, a bitwise no-op at zero
+periodic share), a contention-side lattice estimator recovers the periodic
+share and the per-device phase census exactly within a 100 ms window —
+positioning cognition as monitoring rather than control — and a
+periodic-feature CMA-PPO adds at most +4.3% e2e, turning negative on
+pure-periodic Poisson (ablative).

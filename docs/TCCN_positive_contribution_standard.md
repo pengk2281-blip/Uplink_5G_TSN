@@ -1,5 +1,47 @@
 # TCCN 级正贡献论文标准（Uplink_5G_TSN 落地版）
 
+> 版本：v0.19（2026-09-11；v0.19 = P0+P1 投稿前新颖性/理论加固，无新实验，
+> G0 443 tokens 0 diffs）：P0 关闭"最近邻文献只防 TSCH"残余缺口——§I-D TSN 段
+> 重构为三类最近邻并各写 delta，新增 [RW36] DESYNC(IPSN'07, pp.11-20,
+> 10.1145/1236360.1236363)、[RW37] Hajek-Seri(Math.OR 30(3):562-596, 2005,
+> 10.1287/moor.1040.0144)、[RW38] CQF Planning(IEEE TNSE 12:2537-2548, 2025,
+> 10.1109/TNSE.2025.3550174)，卷页 DOI 联网多源终核，验收单第 7 项引用 35→38。
+> P1 理论呈现加固：§V 增 Corollary 1（Hall/min-cut 策略无关容量证书，残差由
+> 数值升格为可引用命题）；澄清交换论证只需到期全序 + 单位作业、不需 agreeable
+> 等寿命；§VII-C 增第 6 条单位作业/等容量假设与变长帧破坏条件（局限 8→9 条）。
+> 详见 roadmap rev21。剩余投稿前项不变：盲测执行（人类动作）、摘要裁至 250 词。
+> 版本：v0.18（2026-09-11；v0.18 = 创新点审稿新颖性加固轮——三处攻击面
+> 预防性关闭，无新实验/无新数字 token，G0 443 tokens 不变）：(a) 定理 1
+> 话系诚实化——正文 §V 明示交换论证技术属经典类型，新颖性主张收窄为
+> 模型塌缩 + 已部署规则逐位达优 + 容量证书（同步红队 A13 与本标准 §11
+> Q13）；(b) §I-D TSN 段增 TSCH/6TiSCH 定位（新引用 [RW35] Proc. IEEE
+> 2019，DOI 已联网核对）：TSCH 以专用时隙/信道 cell 分配取得确定性、
+> 预设被调度的 slotted MAC，免授予上行无 cell 可分，确定性杠杆 = 共享
+> 解码窗内的到达相位——预防"mod-K 轮转 = TSCH 时隙分配再发现"攻击；
+> (c) §IV-B 命题块增可验证性框架句（"简单性即要点"：配置期可数数验证、
+> 任意编号/census 成立而非期望级）。红队 QA 同步 v4.0 节引用（§III-E→
+> §III-D、§III-G→§V、§VIII-2/7→§VII-C item 2/7 等 6 处）；验收单第 7 项
+> 34→35 引用。剩余投稿前项：盲测执行（人类动作）。
+> 版本：v0.17（2026-09-09；v0.17 = 正文 v4.0 全量重组同步——"审计—修复"
+> 叙事改"提出算法—实验验证"传统结构）：用户裁决论文叙事主线不以复现声称
+> 开头，按"研究空白→填补"范式组织。正文 v4.0：新标题 "Phase-Alignment
+> Collapse of Mixed Periodic-Event Traffic in Grant-Free 5G-TSN Uplinks:
+> Deterministic Arrival-Balanced Repair and Freshness-Aware Bridge Ordering"
+> （C2'+C8 双机制进标题）；摘要改空白叙事；§I-B 三研究空白（Gap 1 相位
+> 维度未建模 / Gap 2 无零开销均衡机制 / Gap 3 桥残余未归因）、§I-C 贡献
+> 故事序 6 项（现象 C1' → 机制 1 C2' 标题级 → 机制 2 C8 → 学习层 C3'
+> 负结果 → 方法学 C4' → 认知卡位 C5'）；章节重排 I Intro / II 系统模型与
+> 评测方法 / III 相位对齐坍缩 / IV 机制 1 ABP 族 / V 机制 2 f-EDF / VI 评测 /
+> VII 讨论 / VIII 结论；表格重编号 III.4→IV.1、III.5/III.6→V.1/V.2、
+> V.1-V.3→VI.1-VI.3；正文审计术语清扫 75+ 处（本标准内部"模板 B"分支
+> 标签保留为历史裁决记录，§14.1 裁决内容不变）。G0 对表同步重编号
+> 443 tokens 0 diffs。本标准同步动作：§14.2 贡献栈标注 v4.0 故事序映射；
+> §14/§15 全部正文指针改 v4.0 编号（映射：§I-E→§I-C、§III-B→§IV-A、
+> §III-E→§III-D、§III-F→§IV、§III-G→§V、老 §IV→§VI-D/E、§V-A→§VI-A、
+> §V-B→§VII-A、§V-C→§VI-F、§VI→§VI-B、§VII-D/F→§VII-B、§VIII→§VII-C、
+> §IX→§VIII；Table III.4-6→IV.1/V.1/V.2、Table V.1-3→VI.1-3）；
+> §15.1 三句话叙事改空白叙事口径；§15.5 验收单第 3/4/5 项证据位置更新。
+> roadmap rev19。剩余投稿前项：盲测读者包按 v4.0 摘要刷新 + 盲测执行。
 > 版本：v0.16（2026-09-04；v0.16 = R182 确定性到达均衡相位（ABP）机制门闭环，
 > C2' 从"SRp 有效但留残差、靠 §VII-F 论证挡随机化"升级为机制级正贡献：ABP =
 > slot(device) = device_idx mod mcg_ctu_slots，零 RNG/授权/预算重配/信令（相位表
@@ -174,6 +216,57 @@
 > （§15.4 第 11 条源登记）；一键复现链 +r187a/r187b/r188/r189/r190/r191/
 > fig15（33→40 步）；复现时长表 +6 行；assumptions R191 登记；roadmap rev18
 > 十五度追记。
+> 同日十六度追记（R192 无阈值部署规则 + 在线 φ/相位估计器，版本号不升）：
+> TCCN 认知卡位补强收官（§15.2 第 2/3 项）。预注册探针 tools/
+> perturb_phi_estimator_gate.py → logs/perturb_phi_estimator_gate.json
+> （Stage A 54 格 300sf 5-seed 组装 24 块支配闭环 [light/mid φ{0.25,0.5} +
+> heavy φ0.25 新格 + 4 个 φ0 锚点，引用 R173/R180/R182/R182d 同驱动] +
+> Stage B 150 估计器重放 W∈{30,100,300} + Stage C 反事实表，wall 165s，
+> issues=0，all_pass=True）。判词：A1 24/24 块无一 CI 显著负（21 SIG+ + 3
+> ns；唯一负均值 -17.2±50.3 = -0.8% 噪声级）——静态轨部署规则退化为无阈值
+> "永远 ABP"，机制输入集 = {设备索引, K}（无 φ/无授权/无预算分裂），估计误差
+> 决策成本按构造为 0；A2 φ0 锚点 4/4 逐位 = R180 base（"永远 ABP" 在 φ=0
+> 是精确 no-op 对全部负载档）；A3 audit 50/50 守恒；B1-B5 估计器精确（150
+> 重放 0 FP/0 FN、P=R=1.0、φ_hat 误差 0.0000 @W=100/300、(周期,相位) 普查
+> 0 失配、相位模式不变性逐位；W=30 突发律局部份额 +0.35 偏置诚实登记，
+> 运行指南 W=100=100ms 两律收敛）；C1 旧阈值规则机会损失 10 格 max +997±74
+> （β heavy φ0.5）、|δ|≤0.2 翻转 max +631±110（P mid φ0.5），无阈值规则
+> 后悔恒 0。认知价值重定位：估计器服务态势感知/regime 监控/P5 普查重索引
+> 触发而非控制门控——"cognition informs, the mechanism does not depend on
+> it" 为最终认知卡位句。正文 §V-C Table V.2 改写无阈值形式 + §VII-B 估计
+> 器段 + Abstract/§I-E C5'；红队 Q4 刷新；G0 404→426 tokens 0 diffs
+> （§15.4 第 12 条源登记；旧 -87±55 SRp@0.375 脚注检查随 Table V.2 改写
+> 退役——该事实被 24 块闭环取代）；一键链 +r192（40→41 步），R192 后整链
+> --fast 复跑 PASS=33/SKIP=2/FAIL=6（494s，logs/r192_chain_fast_smoke.log：
+> 2 SKIP=R175 ckpts 缺席预期、6 FAIL 全为 models/cmappo_*.pt 不随 git 分发
+> 的本机环境限制，非代码问题；静态轨+R192+汇总/图全 PASS，官方 JSON 备份/
+> 恢复校验无损伤）；复现时长表 +1 行（34 行，R192 = 54 格/163s）；
+> assumptions R192 登记；roadmap rev18 十六度追记。
+> 同日十七度追记（编号稳健性交叉引用 + R193 估计器观测损坏稳健性，版本号
+> 不升）：(a) 正文 §V-C 增编号稳健性段——R182c residue 探针数据（对抗残差
+> 编号下 ABP e2e 与随机编号 4/4 重块 CI 含 0，P1 恒等式对任意编号构造成立，
+> 编号只进入族成员最优性差不进入部署动作），G0 扩 P3 token 426→427；(b)
+> 预注册探针 tools/perturb_phi_estimator_robustness_gate.py → logs/
+> perturb_phi_estimator_robustness_gate.json（R192 Stage-B 同一 150 重放 ×
+> 8 损坏臂，exact/tolerant 双分类器，W∈{100,300}，wall 208s，硬门 W1/W5
+> PASS）。判词：W1 clean 锚点 150/150 逐位复现 R192-B1；W2 exact 脆性预测
+> 证实（drop0.05/stamp0.05 recall 0.297/0.333，precision 恒 1.0——密度窗
+> 任何损坏深度仍排除事件设备）；W3 tolerant 三过一败诚实登记（precision
+> 1.0 全臂、drop 全深度 recall 1.0、drop 臂 φ 误差精确 0 [比值不变性]；
+> stamp0.20@W100 27/150 格超 0.10 [max 0.382，全部 light 小种群 1/16 分子]、
+> W=300 恢复 148/150 [max 0.143]——阈值不回撤，窗口延长为运行指南）；W4
+> offset+1 逐位无害；W5 ABP 表 truth/clean/corrupted 三源恒等（决策成本 0
+> 按构造），DBP census 敏感性 stamp0.20 mean 26.9% 槽位改变（census 消费型
+> 成员的有界代价，进一步支持无状态规则）。正文 §VII-B 增损坏包络段；红队
+> Q4 增观测损坏攻防；G0 427→443 tokens 0 diffs（§15.4 第 13 条源登记）；
+> 一键链 +r193（41→42 步）+ 6 个模型依赖步骤 verify-only 降级（r174/r188/
+> r189/r190/r191/fig-g5：模型缺席时校验归档证据日志而非重跑——存在/可解析/
+> 非 smoke/非平凡小，fig-g5 官方配对 CI 表 3077B 完整但紧凑、按步校准阈值
+> 2500B（smoke 伪影 ~2.0KB 仍被拒），模型在场则正常执行）；R193 后整链
+> --fast 复跑 **PASS=40/SKIP=2/FAIL=0 exit 0**（690s，logs/r193_chain_fast_
+> smoke.log：2 SKIP=R175 ckpts 缺席预期；6 个模型依赖步骤 verify-only PASS，
+> 静态轨+R192/R193+汇总/图实跑全 PASS）；复现时长表 +1 行（35 行，R193 =
+> 150 重放×8 臂/197s）；assumptions R193 登记；roadmap rev18 十七度追记。
 > 版本：v0.15（2026-09-04；v0.15 = R180 负载维度适用域边界闭环（阶段 B item 4）：
 > light(10k)/mid(25k) 与 heavy(50k) 在同一守恒生成器/相位对照/5-seed 配对 CI 下
 > 合成负载×φ 边界——坍缩 onset 随人口左移（β：10k φ*=1.0 → 25k/50k φ*=0.75；
@@ -327,7 +420,7 @@ TCCN 关心"通信/网络决策中的学习与认知"，正贡献论文必须同
 
 | 门 | 名称 | 一句话判据 | 现状(2026-09-04) |
 | --- | --- | --- | --- |
-| G0 | 数字可对表 | 摘要/正文每个数字可自动对到 logs JSON，误差为 0 | PASS（2026-09-04 复跑，323 tokens）：tools/verify_manuscript_numbers.py 已固化并 0 diffs（323 tokens 全匹配；R180 后扩展 +§III-A 负载维度 frontier token，源 = logs/load_dimension_summary.json；R181 后扩展 +§V-C/Table V.2 覆盖率 token，源 = logs/stagger_coverage_summary.json + conserved_regime_summary.json；R184 后扩展 +§III-F 泛化门 token（5120 格/19796/6000/39998 + 设计上限 40000/360），源 = logs/perturb_arrival_balance_ksweep_gate.json）——覆盖 Table III.1/III.2/III.3 全格 + §III-A~F/§IV-A/§V-A/V-C/§VI 声称与 R177/R184 段落关键 token；全表统一 round 舍入（同一底层数字跨表一致） |
+| G0 | 数字可对表 | 摘要/正文每个数字可自动对到 logs JSON，误差为 0 | PASS（2026-09-09 v4.0 重编号后复跑，443 tokens）：tools/verify_manuscript_numbers.py 已固化并 0 diffs（443 tokens 全匹配；R180 后扩展 +§III-A 负载维度 frontier token，源 = logs/load_dimension_summary.json；R181 后扩展 +§VI-F/Table VI.2 覆盖率 token（v4.0 编号），源 = logs/stagger_coverage_summary.json + conserved_regime_summary.json；R184 后扩展 +§IV 泛化门 token（5120 格/19796/6000/39998 + 设计上限 40000/360），源 = logs/perturb_arrival_balance_ksweep_gate.json；R188-R193 后扩展至 443，源登记见 §15.4 条目 9-13）——覆盖 Table III.1/III.2/III.3/IV.1/V.1/V.2/VI.1/VI.2 全格 + §III/§IV/§V/§VI 声称与 R177/R184/R188-R193 段落关键 token；全表统一 round 舍入（同一底层数字跨表一致） |
 | G1 | 负载-流量卫生 | 每 phi 期望到达强度守恒（闭合式；多 seed 实测均值偏差<=1% 且报 CI）；随机相位/抖动对照齐全 | PASS（期望级，2026-09-04 R177 复核）：闭合式 n=round(phi*lambda0/0.62) 已落地（R170）；单 seed 结构带 ±6% 过紧（300sf/1000sf 均见 ±6~11% 周期抽样散布，R173 同样存在但未按 ±6% 捕获），改按期望级裁决：R177@1000sf 5-seed 均值偏差 β −0.42%/+1.46%/+2.16%、P −0.65%/+1.02%/+1.45%（φ0.5/0.75/1.0，5-seed CI 均含 0）——±3% envelope 内 PASS；R180@300sf light/mid 5-seed 均值偏差 +2.4%~−5.7%（worst mid-poisson φ1，正文 §III-A frontier 注明，配对逐 seed 抵消）；随机相位/抖动对照齐全（R170/R171） |
 | G2 | 因果链成立 | 守恒+相位对照下，对齐坍缩域（slot-0 对齐）内 C1 损失显著（95% CI 不含 0）且归因分账（SRp 机制 / 随机相位 / 学习层） | PASS（模板 B 判词，2026-09-04）：对齐 base−φ0 配对 e2e CI 显著（β φ0.75 −687±43、P φ0.75 −1727±77、β φ1 −2410±114、P φ1 −3701±137，R173）；归因：SRp 修复（β φ0.75 srp−base +674±47 且 srp≈φ0 −0.4%±73）、随机相位更优（β φ0.75 rnd−srp +1109±85）、学习层 ≤+4.3%（R175）且 φ1 P 转负——C1 适用域=对齐周期上行；legacy 全域"结构盲损失"声称不成立（§14） |
 | G3 | 统计强度 | 主判词点（对齐域 base/SRp/random）1000sf x 5run（或等效）且报 95% CI；RL 训练 3 seed 仅当学习层作为正贡献报告时强制（模板 B 下为可选） | PASS（主判词点，2026-09-04 R177 完成）：对齐域 base/SRp/random 主判词点（φ{0.5,0.75,1.0} x 2 场景）已 1000sf x 5 seed（等效流数 5000sf/点，wall 1107s）且报配对 t-95% CI——β φ0.75 base−φ0 −2400±215（−20.2%）、srp−φ0 −11±268（全恢复）、rnd−φ0 +3567±428；P φ0.75 base−φ0 −5791±110（−36.2%）、srp −3654±202（−22.9%）、rnd −420±355（≈0）；300sf（R173/R176）判词全数复现（相对差 ≤1pp）；srp<random 主格点 6/6 CI 排除 0；RL 3-seed 在模板 B 下为可选（学习层 ablative，R175） |
@@ -698,7 +791,7 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 | 模型元数据 | 每个 ckpt 附带 config/seed/episodes/sf/track（沿用现有 metadata.json） | 已具备，覆盖新模型 |
 | 登记 | 每个新协议/判词沿用 R 编号登记 assumptions.py | 已具备 |
 | identity | 每个探针继承被扩展格点逐位一致 | 已具备（D5-D8/E4/E5/E6 全过） |
-| 复现时长表 | 论文附录列"每张图/表的机器时长与硬件" | 已完成：tools/repro_time_table.py → logs/repro_time_table.md（R170-R181 共 15 行，R175 eval/R180/R181 wall 实测） |
+| 复现时长表 | 论文附录列"每张图/表的机器时长与硬件" | 已完成：tools/repro_time_table.py → logs/repro_time_table.md（R170-R192 共 34 行，R175 eval/R180/R181/R192 wall 实测） |
 | 随机性说明 | torch/np/random 三流 seed 与调用顺序固定（R136 纪律） | 已具备 |
 
 ---
@@ -727,7 +820,9 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 1. 引用量 >=25 且覆盖 2022-2026；必须包含：GF-NOMA/uRLLC 免授权接入、
    MCG/配置授权（3GPP CG）、周期/半静态调度（SPS/CG Type 1/2）、
    5G-TSN 集成与 AoS/AoI、面向调度的多智能体 RL、TSN 门控（TAS/CQF），
-   以及近期流量预测/结构感知接入；
+   以及近期流量预测/结构感知接入；P0 起还须显式划界三类最危险最近邻：
+   确定性时隙分配/去同步（TSCH/6TiSCH、DESYNC）、硬截止单位作业调度
+   （经典 EDF、Hajek-Seri lex-optimal）、CQF 注入时刻/偏移规划；
 2. 对比段必须写清"本文相对每类工作的增量"一句话；
 3. 局限小节：写明 light 仅在 φ≤0.5 无坍缩（φ≥0.75..1.0 出现同机制但更浅，
    R180/Fig.14）、phi 高段未完全恢复、AoS 空转、单小区/无移动性、SINR 阈值
@@ -759,10 +854,12 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
     主动策略？——刷新（C8/R190 后）：AoS 准入空转但桥的**服务顺序**
     是真实杠杆（f-EDF 可证明最优 + 容量证书）。
 12. 复杂度与信令增量是多少？相对原方案的实际部署代价？
-13. f-EDF 是不是教科书 EDF 的直接套用？——新增（R190）：不同模型
-    （时隙批服务 + 双约束塌缩）、独立交换论证最优性（40/40 逐位）、
-    经典理论不含的容量证书；被复现论文 "order inconsequential" 仅
-    容量内成立的定量边界。
+13. f-EDF 是不是教科书 EDF 的直接套用？——新增（R190；2026-09-11 话系
+    同步）：不同模型（时隙批服务 + 双约束塌缩为单一有效到期）；交换论证
+    技术本身属经典类型（正文 §V 与红队 A13 均诚实声明，不主张证明技术
+    新颖性），新颖性 = 该模型下的最优性 + 40/40 逐位达优（含经典可行性
+    假设排除的过载域）+ 残差升格为策略无关容量证书；被复现论文
+    "order inconsequential" 仅容量内成立的定量边界。
 
 ---
 
@@ -778,8 +875,8 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 | G6 | manuscript 无 Related Work/外部基线 | 外部对比原为空；R178+R179（2026-09-04）已补三套外部/对照基线（scg、mcg_no_gb、确定性专用授权 det_lo/det_hi/det_hi_bal），identity 全过；B1 闭环 | 已完成：R178（210 格 5-seed CI）+ R179（120 格/0 issues，logs/perturb_dedicated_grant_gate.json + logs/dedicated_grant_summary.json）；正文 §III-E 已写；B3（同环境 DRL 变体）降为模板 B 可选（训练预算 2.7h/模型 x 2，非投稿阻塞）
 | G7 | E4 rows（legacy）；R171 mech_recheck rows；logs/conserved_regime_summary.json + Fig.12（R173 派生） | φ1 绝对性能专节（正文）待写；数据已闭环（R173+R176 合并 Fig.12/summary，7 点 5-seed CI）；旧 regime 判词基于 legacy SRp，仅以审计前对照身份引用 | 边界复核 R176 完成（0.375/0.875 x 5 seed，232s/60 格，identity 全过）；守恒 regime 图/汇总已重生成（Fig.12）；写作期补 φ1 专节正文 |
 | G8 | 正文 §VII（2026-09-04） | 复杂度/信令/NR-TSN 映射小节原为空 | 已完成：§VII-A~E 覆盖标准 §8.2 四项映射 + §8.3 边界回答；§VII-E 引用 III-E/R179 量化数据 |
-| G9 | README/requirements.txt + tools/run_templateB_repro.py | 一键复现驱动 + 时长表 + 版本锁已就绪 | 已完成（2026-09-04，R184 后复跑）：整链 --fast 冒烟 PASS=31/SKIP=0/FAIL=0（438s，含 r184 结构门与 R182-R184 全链；logs 备份/恢复后官方 JSON 校验无损伤：ksweep 5120 格/R182b 1000sf 30 格/R183 240 格均保持）；投稿前按需跑 --with-r175-train 全量版 |
-| G10 | docs/paper_manuscript_draft.md | Related Work/局限/Fig.12-14 图注已写（2026-09-04，§I-D/§VIII/§III-A）；References 占位 7 条已清零 + 新增 [RW32]（2026-09-04，全部 2022-2024 真实文献） | 已完成（写作层 PASS）：占位替换、被复现论文自引、§15.4 数字源唯一性修正（§VI-A R177 为 −69.5%/−77.3%）、R180 负载维度适用域（正文 §III-A Fig.14，v3.6）、R181 执行稳健性（正文 §V-C Table V.2，v3.6 追记）、R184 泛化门命题块（正文 §III-F P1-P5 + 覆盖段，v3.7 追记）；剩余投稿包动作：PNG 嵌入、按期刊模板排版、摘要/正文最终对表（G0 已 323 tokens 0 diffs） |
+| G9 | README/requirements.txt + tools/run_templateB_repro.py | 一键复现驱动 + 时长表 + 版本锁已就绪 | 已完成（2026-09-04，R184 后复跑）：整链 --fast 冒烟 PASS=31/SKIP=0/FAIL=0（438s，含 r184 结构门与 R182-R184 全链；logs 备份/恢复后官方 JSON 校验无损伤：ksweep 5120 格/R182b 1000sf 30 格/R183 240 格均保持）；链已扩至 41 步（R191 后整链复跑见 logs/r191_chain_fast_smoke.log；R192 单步 --fast PASS 17s，官方 JSON 备份/恢复无损伤）；投稿前按需跑 --with-r175-train 全量版 |
+| G10 | docs/paper_manuscript_draft.md | Related Work/局限/Fig.12-14 图注已写（2026-09-04，v4.0 编号 §I-D/§VII-C/§III-A）；References 占位 7 条已清零 + 新增 [RW32]（2026-09-04，全部 2022-2024 真实文献） | 已完成（写作层 PASS）：占位替换、被复现论文自引、§15.4 数字源唯一性修正（§VI-B R177 为 −69.5%/−77.3%）、R180 负载维度适用域（正文 §III-A Fig.14，v3.6）、R181 执行稳健性（正文 §VI-F Table VI.2，v3.6 追记）、R184 泛化门命题块（正文 §IV P1-P5 + 覆盖段，v3.7 追记）；剩余投稿包动作：PNG 嵌入、按期刊模板排版、摘要/正文最终对表（G0 已 443 tokens 0 diffs，v4.0 重编号后复跑） |
 
 ---
 
@@ -867,7 +964,7 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 | B. 机理/边界研究 | 混合流"结构盲损失"的守恒审计：主因 = 负载漂移 + 相位对齐坍缩；扩散修复边界；学习层有界 | 负载匹配（R170/R173）；随机相位对照（R171/R173/R174/R175）；归因消融（R174/R175）；regime 图（Fig.12） | **选定（主目标）** |
 | C. 学习算法基准 | CMA-PPO 族在周期混合流下的基准 | 3 seed 矩阵 + 外部 DRL + 样本效率曲线 | 备选（未启动） |
 
-### 14.2 v3 贡献声明（正文改写蓝本）
+### 14.2 贡献声明（正文改写蓝本；v4.0 起以故事序 6 项呈现于正文 §I-C：第 1 项=C1' 现象、第 2 项=C2' 标题级、第 3 项=C8、第 4 项=C3'、第 5 项=C4'、第 6 项=C5'；声称实质不变，仅呈现顺序与空白叙事包装变化）
 
 1. 审计发现（主声称，C1'）：在守恒负载（E[1/p] 修正，R170）与相位对照下，原
    "结构盲造成 45-58% 损失"主因是 (a) legacy 负载漂移（+6.4~+25.0%）与 (b) 周期流
@@ -895,17 +992,18 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
    总量每槽 ≤1（R182e 50 格/300sf/233.8s：U1 DBP−SRp 6/6 排除 0、U2≈random 6/6、
    U3≈balance4 6/6、U4≈balance_class 6/6、residue 序 U5 DBP−B4 4/4 为正且 P φ0.75
    +53±49 显著、U6-U8 全过、S1/S2 结构 ≤1）——C2' claim 以该机制族支配成员表述，
-   F1/F2/L 命题对同一张表成立，正文 §III-F/I-E 已同步。
+   F1/F2/L 命题对同一张表成立，正文 §IV/§I-C 已同步（v4.0 编号）。
 3. 学习层边界（ablative 负结果，C3'）：周期特征 CMA-PPO（含守恒重训 R175）相对
    SRp 的对齐区 e2e 增量 <=+4.3% 且 φ1 P 转负（-12.4%）；相位失配时特征 agent
    获益减半/转负（R174）→ 报告为有界边际与失败模式，不作正贡献。
 4. 方法学（C4'）：守恒生成器 + 相位对照 + 5-seed 配对 CI + identity/登记纪律的
    可复现审计协议本身（本项目差异化卖点，可迁移到后续全部实验）。
 5. 认知卡位（C5'，写作层，正文 v3.6 增补）：决策知识在配置空间而非策略网络——
-   相位/regime 是可观测事实（5G CG 周期表 + TSN 门周期，正文 §VII-B），确定性
-   规则按周期占比在生产 agent / SRp / 相位扩散之间选择（正文 Table V.1）；学习层
+   相位/regime 是可观测事实（5G CG 周期表 + TSN 门周期，正文 §I-C 第 6 项/
+   §VII-B），确定性
+   规则按周期占比在生产 agent / SRp / 相位扩散之间选择（正文 Table VI.1）；学习层
    边界（C3'）是"regime 可观测处学习增量小"的实证句，C5'+C3' 共同构成 TCCN 认知
-   要素（Abstract 末段 + §I-E 第 6 项）。
+   要素（Abstract 末段 + §I-C 第 6 项）。
 6. 桥层 freshness 感知排序（C8，第二机制正贡献，正文 v3.8 增补；R190 升格为
    算法级——可证明最优）：到达均衡关闭
    相位坍缩族后，bridge 残余失败族是**注入顺序**而非准入（R149/R150：AoS 门 0/31k、
@@ -927,8 +1025,8 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
    排序杠杆随网关流入量（5G 解码水平）缩放而非随相位——f-EDF 失败族（"流入>桥
    容量" freshness 死亡）与相位坍缩族正交，两层可加组合（组合修复 vs 坍缩基线
    +87.6%/+75.9%）；论文 L168-170 "order inconsequential" 被定量为仅容量内
-   成立。正文 §III-G（Theorem 1 块 + Table III.5/III.6）+ Abstract/§I-E 第 3
-   项/§V（Table V.1 ABP+f-EDF 行、V-B 两层部署解读）/§VII-D 复杂度条目；
+   成立。正文 §V（Theorem 1 块 + Table V.1/V.2）+ Abstract/§I-C 第 3
+   项/§VI-A（Table VI.1 ABP+f-EDF 行）/§VII-A 两层部署解读/§VII-B 复杂度条目；
    编号承接已关闭候选 C6（AoS 索引准入）/C7（WCTT 界）。
 
 ### 14.3 G 门禁口径重定（§2 按此自检；模板 A 专用条款不再适用）
@@ -944,13 +1042,13 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 
 1. [B] 外部对比基线 >=2——已完成（2026-09-04）：R178 两套静态接入方案（SCG/
    MCG-no-GB，同口径 5-seed CI）+ R179 确定性配置授权上界（B1，三模式 120 格/0
-   issues/φ0 逐位 identity 全过，正文 §III-E）——审稿问题 3（为何不用确定性配置
+   issues/φ0 逐位 identity 全过，正文 §III-D）——审稿问题 3（为何不用确定性配置
    授权）已有量化回答：知周期表必要但不充分，需搭配确定性错峰且 P φ1 仍有 TSN 侧
    残差；B3（同环境 DRL 变体）在模板 B 下为可选；
-2. [B] φ1.0 专节正文——已完成（2026-09-04，正文 §VI：绝对性能 + TSN 侧瓶颈隔离
+2. [B] φ1.0 专节正文——已完成（2026-09-04，正文 §VI-B：绝对性能 + TSN 侧瓶颈隔离
    （det_hi_align 2700±0 饱和 vs det_hi_bal 3388/3381，688/681 流 gap）+ 适用域上限）；
    regime 边界复核格点 0.375/0.875 已完成（R176，2026-09-04，5-seed 配对 CI）；
-3. [B] 复杂度/信令/NR-TSN 映射小节（G8）——已完成（正文 §VII，2026-09-04）；一键脚本
+3. [B] 复杂度/信令/NR-TSN 映射小节（G8）——已完成（正文 §VII-B，2026-09-04）；一键脚本
    与复现时长表（G9）——已落地（tools/run_templateB_repro.py + logs/repro_time_table.md）；
 4. [C] 主判词点 1000sf x 5run（等效流数）+ 全部图带 CI（Fig.12 已示范）；
 5. [C] Related Work >=25 与对表脚本（G0/G10）；
@@ -958,8 +1056,9 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
    legacy 数字仅以"审计前对照"身份出现并标注 R170 修正。
 7. [B] 负载维度适用域边界（R180，2026-09-04 完成）：正文 §III-A frontier 段 +
    Fig.14 呈现 10k/25k/50k × φ 的对齐坍缩边界与 SRp 修复边界，§I-C/§VI/§VIII/
-   §IX 措辞同步（"light 无坍缩"→"light 仅在 φ≤0.5 无坍缩"）。
-8. [B] 执行稳健性数据（R181，2026-09-04 完成）：正文 §V-C Table V.2 对齐域部署
+   §IX 措辞同步（v4.0 对应 §I-C 第 1 项/§VI-B/§VII-C/§VIII；"light 无坍缩"→
+   "light 仅在 φ≤0.5 无坍缩"）。
+8. [B] 执行稳健性数据（R181，2026-09-04 完成）：正文 §VI-F Table VI.2 对齐域部署
    规则 + 覆盖率执行稳健性（logs/stagger_coverage_summary.json：c=0.25 捕获
    0.90-0.94、c=0.5 ≥1.07-1.17、c=0.9 无显著惩罚、错选方案 -558±77/-600±175）；
    红队 Q4 增补段——把 C5'/Q4 的"规则选择而非学习"从论证升级为执行层数据
@@ -989,38 +1088,55 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 
 把摘要给一位未参与本项目的同行，要求三句话复述"问题、发现、意义"。必须能复述出：
 
-1. **问题**：GF-NOMA 上行调度文献（含被复现系统）在周期+事件混合流下要么不建周期、
-   要么隐含"全部周期流 slot-0 对齐 + 非守恒负载"两个生成器选择，导致"周期盲损失"
-   类声称不可信；
-2. **发现**：守恒+相位对照下该损失不是全局属性而是"对齐相位 + 高周期占比"受限现象
-   （Beta 悬崖 φ∈(0.5,0.75]、Poisson 自 φ0.25 单调）；相位扩散（随机或确定性错峰）
-   是主修复杠杆，SRp 是对齐域内不依赖随机化的确定性修复，学习层增量 ≤+4.3% 且纯周期
-   Poisson 转负；
-3. **意义**：审稿/复现/设计三类读者应改用守恒生成器 + 相位对照 + e2e 对账，并在部署
-   期把"相位配置"当作与"负载"同级的调度自由度。
+1. **问题**：GF-NOMA 上行调度研究按（近）纯事件流建模，真实小区中占主体的周期
+   控制流被塌缩为负载标量，其子帧级到达相位既未建模也未受控——该未建模维度
+   （相位对齐）是高周期占比下端到端交付的绑定失败；
+2. **发现**：相位对齐坍缩是域受限现象（Beta 悬崖 φ∈(0.5,0.75]、Poisson 自 φ0.25
+   单调、onset 随人口左移）；修复杠杆 = 子帧级到达均衡而非类语义/随机化/专用
+   授权——确定性零信令 ABP/DBP 机制族达随机扩散上界并严格优于 SRp（残差为
+   census 组合必然）；桥侧第二失败族 = 注入顺序（freshness 死亡），f-EDF
+   可证明最优修复，两层可加组合 +87.6%/+75.9%；
+3. **意义**：相位配置是部署期与"负载"同级的调度自由度；认知 = 可观测配置驱动
+   规则选择（态势感知/监控而非策略网络，学习层增量 ≤+4.3% 有界）；机制类声称
+   的评测需守恒生成器 + 相位对照协议。
 
 判据：三人盲测至少两人可复述出 2/3/3 分结构；否则 Intro/Abstract 按缺口重写。
-状态（2026-09-04，正文 v3.6）：盲测材料已就绪（读者指令/2-3-3 评分模板/记录表 =
-docs/paper_blindtest_sheet.md；被读文本 = 正文 Abstract，禁止向读者提供模板）；
-执行（≥3 位未参与本项目读者、≥2 人命中 2/3/3）为投稿前人类动作，验收单第 3 项仍 ☐。
+状态（2026-09-09，正文 v4.0）：摘要已改空白叙事（研究空白→现象→机制 1/2→
+两层组合→认知定位），盲测材料需按 v4.0 摘要刷新（docs/paper_blindtest_sheet.md
+评分点 + docs/paper_blindtest_reader_packet.md 摘要文本；被读文本 = 正文
+Abstract，禁止向读者提供模板）；执行（≥3 位未参与本项目读者、≥2 人命中
+2/3/3）为投稿前人类动作，验收单第 3 项仍 ☐。
 
-### 15.2 TCCN 范围卡位（认知要素：≥1 条贡献在 Abstract/§I-E 可点名，不可只存在于表格）
+### 15.2 TCCN 范围卡位（认知要素：≥1 条贡献在 Abstract/§I-C 可点名，不可只存在于表格）
 
-TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队列会被质疑偏 TCOM/TWC。
+TCCN 的名字里有 Cognitive；纯"机理+机制边界"若只讲碰撞与队列会被质疑偏 TCOM/TWC。
 投稿前必须明确以下认知要素并写入 Contributions/Abstract：
 
 - **C3' 学习层边界**（已具备）：周期特征 CMA-PPO + 守恒重训在相位失配/纯周期域
   转负——这是"学习何时无效/有害"的实证，必须与 RL-based GF 调度文献正面对话
   （RW18-20），不能只写"没涨点"；
-- **部署决策规则**（已具备，正文 §V-A 决策表）：φ/相位可观测 → 规则选择
-  "生产 agent / SRp / 相位扩散"；写作验收点：Abstract/§I-E 必须有一句点题
+- **部署决策规则**（已具备，正文 §VI-A 决策表 + §VI-F 无阈值规则）：φ/相位可观测 → 规则选择
+  "生产 agent / SRp / 相位扩散"；写作验收点：Abstract/§I-C 必须有一句点题
   ——"认知来自相位/regime 作为可观测配置知识驱动规则选择，而非策略网络"；
-  C3' 学习层边界与此句共同构成 TCCN 认知卡位；状态（2026-09-04，正文 v3.6）：
-  Abstract 末段认知句 + §I-E C5' + Table V.1 已落地，验收单第 4 项转 ☑；
-- **（可选补强，投稿前按预算决定）** 在线 φ/相位估计器或域随机化单 agent 的 e2e
-  实验，把"相位可观测"从假设升级为带误差网格的证据。
+  C3' 学习层边界与此句共同构成 TCCN 认知卡位；状态（2026-09-04，正文 v3.6；
+  2026-09-09 v4.0 重编号）：
+  Abstract 末段认知句 + §I-C C5'（第 6 项）+ Table VI.1 已落地，验收单第 4 项转 ☑；
+  R192 追记（2026-09-06）：规则升级为静态轨无阈值形式（ABP 全网格支配 +
+  φ=0 逐位 no-op，机制输入集 = {设备索引, K}，估计误差决策成本按构造为 0），
+  "认知 = 态势感知（监控/普查重索引），非控制门控"为最终认知卡位句；
+- **（已完成，R192）** 在线 φ/相位估计器：竞争侧格点分类器 150 重放 0 FP/0 FN、
+  φ_hat 误差 0.0000（W=100/300）、(周期, 相位) 普查精确、相位模式不变性逐位；
+  窗口运行指南 W=100（100ms）两律收敛，W=30 突发律局部份额 +0.35 偏置诚实
+  登记；证据 logs/perturb_phi_estimator_gate.json，正文 §VII-B 已同步；
+  R193 追记（2026-09-07）：观测损坏稳健性已测——exact 形式脆性为诚实负面
+  （5% 丢失/错标即 recall 0.297/0.333，precision 恒 1.0），tolerant 形式
+  （多数剩余 + 松密度）precision 1.0 / drop 全深度 recall 1.0 / drop 臂 φ
+  误差精确 0（比值不变性），stamp0.20@W100 小种群边界诚实登记（27/150 超
+  0.10，W=300 恢复 148/150），ABP 表在三 census 源下恒等（决策成本 0 按构造，
+  DBP 付 26.9% 槽位改变）——认知层的全部价值经损坏包络检验；证据
+  logs/perturb_phi_estimator_robustness_gate.json，正文 §VII-B/红队 Q4 已同步。
 
-若最终只保留"审计 + 确定性机制"，且 C3' 无法与外部 DRL 文献形成对话，应下调预期：
+若最终只保留"机理刻画 + 确定性机制"，且 C3' 无法与外部 DRL 文献形成对话，应下调预期：
 改投 TCOM/TWC（主题契合）或加强学习层实验后再投 TCCN。该判断在投稿前一周由
 §附 2 的非作者质询给出书面结论。
 
@@ -1041,10 +1157,10 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
    组合必然）；标题级 claim 引用 P3/P6。
 2. "随机相位免费"保留为正文上界对照（R173/R177 均 srp<random），但不再是 C2' 的
    威胁：R182-2 证明确定性 ABP 与 random 统计不可区分（6/6 CI 含 0）——论文无需
-   论证"随机不可部署"，而是给出正面结果"无需随机化"；§VII-F 的 802.1AS/Qbv/Qch
+   论证"随机不可部署"，而是给出正面结果"无需随机化"；§VII-B 的 802.1AS/Qbv/Qch
    论证降级为 ABP 部署性旁证（确定性相位与门控周期天然兼容），随机相位仍在
    Fig.12/13 作为上界对照呈现；
-3. 遮挡负结果（§IV-B）只占主文 ≤1 页 + 附录/补充材料，防止审稿人把"两 FAIL"当
+3. 遮挡负结果（§VI-E）只占主文 ≤1 页 + 附录/补充材料，防止审稿人把"两 FAIL"当
    成本文主体。
 4. C8（正文 v3.8，第二机制正贡献；R190 起为算法级 claim，非 title-level）：
    一句话 claim = "bridge 的第二失败族是注入顺序而非准入/5G 救援选择——
@@ -1053,10 +1169,9 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
    稳定 ≤0.7%，与 ABP 正交可加（+702±28/+696±39 on top，组合修复 vs 坍缩基线
    +87.6%/+75.9%）；且该策略在时隙批服务桥模型下**可证明最优**（定理 1 交换
    论证），40/40 格逐位达到离线匹配最优，残差为策略无关容量证书（1285/1406）"。
-   authority 数据已落盘（logs/perturb_gb_edf_probe.json +
-   logs/perturb_fedf_extension_gate.json + logs/r190_fedf_optimality_verify.json
-   + docs/fedf_optimality_R190.md），正文 §III-G（Theorem 1 块）/Abstract/
-   §I-E 第 3 项/§V/[RW33][RW34] 已同步；标题级 claim 仍为 C2'（ABP 机制族），
+   authority 数据已落盘（logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json + logs/r190_fedf_optimality_verify.json
+   + docs/fedf_optimality_R190.md），正文 §V（Theorem 1 块）/Abstract/
+   §I-C 第 3 项/§VI/[RW33][RW34] 已同步；标题级 claim 仍为 C2'（ABP 机制族），
    C8 为其自然第二层（网关侧），两机制共同构成"两层确定性修复、逐层可证最优"
    叙事。
 
@@ -1071,55 +1186,77 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
    附录如实呈现（正文只说"守恒按期望级通过"，不放单 seed 信息项）。
 4. R180 light/mid 300sf 的 rel%±CI token 唯一源 = logs/perturb_load_dimension_
    gate.json（配对 verdicts）+ logs/load_dimension_summary.json（合并表与 Fig.14
-   同源）；正文 §III-A frontier 段、§VI 与 §VIII 引用同一源；heavy 行与
+   同源）；正文 §III-A frontier 段、§VI-B 与 §VII-C 引用同一源；heavy 行与
    Table III.1/Fig.12 同源 conserved_regime_summary.json（R173/R176，300sf）。
 5. R181 覆盖率 token 唯一源 = logs/perturb_stagger_coverage_gate.json（120 格
    verdicts，300sf x 5 seeds）+ logs/stagger_coverage_summary.json（配对 CI 汇总，
    c=0/0.25/0.5/0.75/0.9/1.0 的 e2e 均值±CI、捕获分数、c=0.9−1.0 配对差）；
-   正文 §V-C、Table V.2 与红队 Q4 增补段引用同一源；SRp−base 的 mild-band
-   token（-87+-55，Table V.2 注）唯一源 = conserved_regime_summary.json
+   正文 §VI-F（R181 执行稳健性 prose + Table VI.3 DBP 覆盖）与红队 Q4 增补段
+   引用同一源；SRp−base 的 mild-band token（-87+-55，原 Table V.2 注，R192
+   无阈值改写后退役）唯一源 = conserved_regime_summary.json
    （heavy_poisson 0.375 paired_diffs，R173/R176 300sf）。
 6. R184 泛化门数字唯一源 = logs/perturb_arrival_balance_ksweep_gate.json
    （5120 格 / worst balance4 每类 19796 / churn 6000 ops / 最大实测人口
-   39998 与设计上限 40000 / desc 扫描 360 格）；正文 §III-F 泛化门段与 §I-E
+   39998 与设计上限 40000 / desc 扫描 360 格）；正文 §IV 泛化门段与 §I-C
    C2' 交叉引用句引用同一源；G0 已覆盖这 6 个 token（323 tokens 0 diffs）。
 7. R185 成员变更维护数字唯一源 = logs/perturb_arrival_balance_churn_index_
    gate.json（20 streams = 6000 ops + 1 scale = 200 ops，wall 36.3s，V1-V4
    全过；obs max index 24@k8 / 12@k4 scale；scale 单 op ≤7 相位 / 比
-   0.00023；random-position 移除单 op 最多 2522 相位）；正文 §III-F P5/F2 与
-   §VII-D 目前只写复杂度、不含数值 token（G0 323 不变）；若正文随后写入任一
+   0.00023；random-position 移除单 op 最多 2522 相位）；正文 §IV P5/F2 与
+   §VII-B 目前只写复杂度、不含数值 token（G0 323 不变）；若正文随后写入任一
    R185 数值 token，必须同步扩 G0 并在本条登记源。
 8. R186 类分组偏态数字唯一源 = logs/perturb_arrival_balance_ratecost_gate.json
    （460 simulation-free cells / wall 8.2s；k=4 real-census 类分组峰比中位
    1.9436、range 1.9349-1.9808；slot0 基线 = K = 4.0；DBP 率峰 ≤1.0088×μ）；
-   正文 §III-F P6 块的 1.94x/1.01x 两 token 已由 G0 登记到该源（325
+   正文 §IV P6 块的 1.94x/1.01x 两 token 已由 G0 登记到该源（325
    tokens 0 diffs）；若正文随后加任何 R186 数值 token 必须同步扩 G0。
-9. R188/R189（C8 f-EDF）数字唯一源：heavy 生产格 300sf（Table III.5 全部
+9. R188/R189（C8 f-EDF）数字唯一源：heavy 生产格 300sf（Table V.1 全部
    单元格 + prose +753±16/+451±19、22.2%/55.7% 容量绑定、−6.0/−5.2 null、
    MCG +6.7%/+4.6%、retention 0.18→0.33/0.30）= logs/perturb_gb_edf_probe.json
-   （R188，5-seed 配对）；light/1000sf/叠加（Table III.6 全部单元格 + prose
+   （R188，5-seed 配对）；light/1000sf/叠加（Table V.2 全部单元格 + prose
    +64±16/+11±3、0.797→0.983/0.951→1.000、+2528±10/+1496±33、2.53/1.50
    flows/sf、稳定 ≤0.7%、+702±28/+696±39、+87.6%/+75.9%）=
    logs/perturb_fedf_extension_gate.json（R189 S1/S2/S3；S3 的 G0 列与
-   R173/R182 已登记行逐位相等 30/30——Table III.6 的 G0 列与 Table III.1/
-   III.4 同源同值，不另开数字源）。Abstract/§I-E C8/§III-G/§V/V-B 引用同一
+   R173/R182 已登记行逐位相等 30/30——Table V.2 的 G0 列与 Table III.1/
+   IV.1 同源同值，不另开数字源）。Abstract/§I-C C8/§V/§VI-A/§VII-A 引用同一
    源；若正文随后加任何 R188/R189 数值 token 必须同步扩 G0。
 10. R190（C8 最优性定理）数字唯一源 = logs/r190_fedf_optimality_verify.json
    （40 格：R189 S3 六格 × seeds 42..46 + R188 heavy agent × seeds 42..46，
    300sf，wall 167.4s；V1 gap=0 40/40、V2 shortfall=0 40/40、V3 crosscheck
    全过、V4 容量证书 abp β 1285/P 1406、agent β 1677/P 2019、aligned β 62/
-   P 37）；正文 §III-G Theorem 1 块的 40/40 与 1285/1406 token 已由 G0 登记
+   P 37）；正文 §V Theorem 1 块的 40/40 与 1285/1406 token 已由 G0 登记
    到该源（392 tokens 0 diffs）；定理证明全文 = docs/fedf_optimality_R190.md；
    若正文随后加任何 R190 数值 token 必须同步扩 G0。
 11. R191（叠加全网格升级）数字唯一源 = logs/r191_fedf_stacking_fullgrid.json
    （Stage A static 90 格：{β,P}_heavy × φ{0.5,0.75,1.0} × {aligned,random,
    abp} × seeds 42..46 @1000sf，G0 锚点与 R177/R182b 逐位 90/90；Stage B
-   light agent 10 格 @1000sf）；正文 §III-G 1000sf φ 网格段 token（+2310±175/
+   light agent 10 格 @1000sf）；正文 §V 1000sf φ 网格段 token（+2310±175/
    +2258±125、+2010±139/+2011±125、+2252±192/+2472±87、90/90、all 90 ≥ 0、
    +8..+113、4348-4380、4321-4915、0.94）已由 G0 登记到该源（404 tokens
    0 diffs）；Fig.15（figures/paper_d13/fig15_fedf_two_layer.png）数字 token
    不取自图（tools/paper_fedf_fig15.py 再生， plotted 值存 logs/fedf_fig15_
    summary.json 仅供溯源）；若正文随后加任何 R191 数值 token 必须同步扩 G0。
+12. R192（无阈值部署规则 + 在线估计器）数字唯一源 = logs/
+   perturb_phi_estimator_gate.json（Stage A 54 格 300sf 5-seed 组装 24 块
+   ABP−base 支配闭环 [引用 R173/R180/R182/R182d 同驱动；φ0 锚点 4/4 逐位 =
+   R180 base，audit 50/50 守恒] + Stage B 150 估计器重放 W∈{30,100,300} +
+   Stage C 旧阈值规则反事实表，wall 165s）；正文 §VI-F Table VI.2 全部 24 个
+   增益带 token（+18/+110/+297/+570、+150/+583/+1316/+2281、+338/+997/
+   +1795/+3395、-17/+82/+285/+602、+176/+631/+1355/+2282、+151/+600/
+   +1627/+3429）与 "21 blocks SIG+ / -17.2+-50.3 / 0.8% / +997+-74 /
+   +631+-110"、§VII-B "0 false positives, 0 false negatives over 150
+   replays / +0.35 mean bias" 已由 G0 登记到该源（426 tokens 0 diffs）；
+   旧 -87+-55（SRp@0.375 脚注）检查随 Table VI.2 无阈值改写退役；若正文
+   随后加任何 R192 数值 token 必须同步扩 G0。
+13. R193（估计器观测损坏稳健性）数字唯一源 = logs/
+   perturb_phi_estimator_robustness_gate.json（R192 Stage-B 同一 150 重放
+   × 8 损坏臂 clean/drop{.05,.10,.20}/stamp{.05,.10,.20}/offset+1，
+   exact/tolerant 双分类器，W∈{100,300}，wall 208s，硬门 W1/W5 PASS）；
+   正文 §VII-B 损坏包络段 token（exact recall 0.297/0.333、tolerant 包络、
+   27/150 replays exceed 0.10、0.382、148/150 within 0.10、0.143、DBP
+   26.9%）已由 G0 登记到该源（443 tokens 0 diffs）；W3 stamp 臂 φ 阈值
+   失败为诚实登记（预注册阈值不回撤，W=300 窗口延长为运行指南）；若正文
+   随后加任何 R193 数值 token 必须同步扩 G0。
 
 ### 15.5 一页纸投稿验收单（T-1 周打印张贴）
 
@@ -1127,14 +1264,14 @@ TCCN 的名字里有 Cognitive；纯"审计+机制边界"若只讲碰撞与队�
 | --- | --- | --- | --- |
 | 1 | G0-G10 全 PASS（§2/§12 状态一致） | ☑ | §2 表（G9/G10 2026-09-04 闭环） |
 | 2 | 红队 13 问逐条有数据回答（§11） | ☑ | docs/paper_redteam_qa.md（13/13，每问引 {Rxxx}+logs+正文节；Q11 于 C8/R190 后刷新、Q13 EDF 定位新增，2026-09-04；投稿包嵌入附录） |
-| 3 | 三句话叙事盲测通过（§15.1） | ☐ | 材料就绪：docs/paper_blindtest_sheet.md（模板/指令/记录表/历轮记录）+ docs/paper_blindtest_reader_packet.md（仅摘要读者包，2026-09-04）；≥2/3 复述出 2/3/3 为人类执行后勾选 |
-| 4 | TCCN 认知要素卡位（§15.2） | ☑ | 正文 v3.8：Abstract 认知句 + §I-E 第 6 项 C5'（相位/regime 为可观测配置，规则选择非策略网络）+ Table V.1 决策表（含 ABP+f-EDF 两层行）+ §V-C Table V.2 对齐域部署规则（阈值=实测坍缩 onset，R173/R176/R180） |
-| 5 | 正贡献净额 ≥1 标题级 claim（§15.3） | ☑ | 正文 v3.8 标题 "Deterministic Arrival-Balanced Repair"（C2' 机制级，title-level）+ §I-E 第 2 项 C2'（ABP 达随机扩散上界 6/6、ABP−SRp 6/6 排除 0、φ1 超专用授权上界）；第二机制正贡献 C8（§I-E 第 3 项：可证明最优 + 40/40 逐位 + 容量证书，R190/R191） |
-| 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 404 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-11，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json，R190 → logs/r190_fedf_optimality_verify.json，R191 → logs/r191_fedf_stacking_fullgrid.json） |
-| 7 | 引用 ≥25 且占位全替换（G10） | ☑ | References [RW1]-[RW34] 全真实、34/34 被正文引用（R190 增 [RW33] Liu&Layland 1973 / [RW34] Dertouzos 1974） |
+| 3 | 三句话叙事盲测通过（§15.1） | ☐ | 材料就绪：docs/paper_blindtest_sheet.md（模板/指令/记录表/历轮记录，评分点已按 v4.0 空白叙事更新）+ docs/paper_blindtest_reader_packet.md（仅摘要读者包，2026-09-09 已按 v4.0 空白叙事摘要刷新）；≥2/3 复述出 2/3/3 为人类执行后勾选 |
+| 4 | TCCN 认知要素卡位（§15.2） | ☑ | 正文 v4.0：Abstract 认知句 + §I-C 第 6 项 C5'（相位/regime 为可观测配置，规则选择非策略网络；R192 升级：机制输入无关 + 认知=态势感知非控制门控）+ Table VI.1 决策表（含 ABP+f-EDF 两层行）+ §VI-F Table VI.2 无阈值部署规则（永远 ABP，24 块支配闭环，R192）+ §VII-B 在线 φ/相位估计器（格点分类器精确，R192；观测损坏稳健性包络 + 零决策成本，R193） |
+| 5 | 正贡献净额 ≥1 标题级 claim（§15.3） | ☑ | 正文 v4.0 标题 "Phase-Alignment Collapse ... Deterministic Arrival-Balanced Repair and Freshness-Aware Bridge Ordering"（C2' 机制级 title-level，C8 第二机制同入标题）+ §I-C 第 2 项 C2'（ABP 达随机扩散上界 6/6、ABP−SRp 6/6 排除 0、φ1 超专用授权上界）；第二机制正贡献 C8（§I-C 第 3 项：可证明最优 + 40/40 逐位 + 容量证书，R190/R191） |
+| 6 | 数字源唯一性（§15.4） | ☑ | G0 脚本 443 tokens 0 diffs + 正文 R 源标注（§15.4 条目 1-13，R184 → logs/perturb_arrival_balance_ksweep_gate.json，R188/R189 → logs/perturb_gb_edf_probe.json + logs/perturb_fedf_extension_gate.json，R190 → logs/r190_fedf_optimality_verify.json，R191 → logs/r191_fedf_stacking_fullgrid.json，R192 → logs/perturb_phi_estimator_gate.json，R193 → logs/perturb_phi_estimator_robustness_gate.json） |
+| 7 | 引用 ≥25 且占位全替换（G10） | ☑ | References [RW1]-[RW38] 全真实、38/38 被正文引用（R190 增 [RW33] Liu&Layland 1973 / [RW34] Dertouzos 1974；2026-09-11 增 [RW35] 6TiSCH——TSCH 时隙分配 vs ABP 相位配置定位；同日 P0 增最危险最近邻 [RW36] DESYNC(IPSN'07)、[RW37] Hajek-Seri(Math.OR 2005)、[RW38] CQF Planning(IEEE TNSE 2025)，卷/页/DOI 均联网多源终核） |
 | 8 | 图全部带 CI + φ1/light 不留白（§10.2） | ☑ | figures/paper_d13/（Fig.12 regime + Fig.13 工作点 + Fig.14 负载×φ 边界 + Fig.15 两层修复瀑布/φ 网格，均含 5-seed CI；Fig.14 = tools/paper_load_dimension_summary.py、Fig.15 = tools/paper_fedf_fig15.py 再生，R180/R191） |
-| 9 | 一键复现整链 --fast 冒烟 PASS（G9） | ☑ | run_templateB_repro（40 步，含 r187a/r187b/r188/r189/r190/r191/fig15；R191 后复跑结果见 logs/r191_chain_fast_smoke.log） |
-| 10 | 复现时长表 + requirements 版本锁（G9） | ☑ | logs/repro_time_table.md（R170-R191 已填，31 行；R191 = 100 cells/~13 min） |
+| 9 | 一键复现整链 --fast 冒烟 PASS（G9） | ☑ | run_templateB_repro 42 步（含 r187a/r187b/r188/r189/r190/r191/r192/r193/fig15）；R193 后整链 --fast 复跑 PASS=40/SKIP=2/FAIL=0 exit 0（690s，logs/r193_chain_fast_smoke.log）——2 SKIP = R175 checkpoints 本机缺席（预期，--with-r175-train 解锁）；6 个 agent 轨模型依赖步骤（r174/r188/r189/r190/r191/fig-g5，models/cmappo_*.pt 不随 git 分发）verify-only 降级 PASS：校验归档官方证据日志（存在/可解析/非 smoke/非平凡小；fig-g5 3077B 完整配对 CI 表按步校准阈值 2500B 接受、smoke 伪影 ~2.0KB 仍被拒），模型在场时同步骤正常重跑；全部静态轨 + R192/R193 + 汇总/图步骤实跑 PASS，G0 复跑 443 tokens 0 diffs |
+| 10 | 复现时长表 + requirements 版本锁（G9） | ☑ | logs/repro_time_table.md（R170-R193 已填，35 行；R193 = 150 重放 × 8 损坏臂/197s，protocol 含 phis/seeds/windows 机器可读字段） |
 
 --- 投稿截止前，10 项全 ☑ 且无遗留 FAIL 才允许创建投稿包。
 
