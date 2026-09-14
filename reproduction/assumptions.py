@@ -7980,3 +7980,40 @@ R211_UNIFIED_DESIGN_ENVELOPE_AND_CHURN: Dict[str, Any] = {
     ),
     "resolution": "r211_unified_design_envelope_and_churn_2026_09_14",
 }
+
+# -- R212 (2026-09-14): onset 律的留出预测检验（优化清单第 3 项） ---------------
+# 触发: 用户要求做 (c) 留出验证——把 onset 从"拟合好"变成"能预测"。
+R212_ONSET_HELD_OUT_PREDICTION_TEST: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_onset_prediction_test.py -> "
+        "logs/onset_prediction_test.json/md。R196 闭式**零拟合常数**，此前仅与 3 个阈值"
+        "（0.05/0.10/0.20）比较过。本探针预测**整条 onset 曲线**（19 个阈值），"
+        "并把它分成**复现点**（此前比过）与**留出点**（从未比过）；模型常数按登记值取用、"
+        "**不再调参**，故每个留出点都是真预测。模型是 5G 解码层模型（R196 自述），"
+        "故主比较对 gb gap 曲线，e2e 曲线作次要有向偏移比较。"
+    ),
+    "verdicts": (
+        "**复现 3 点、留出 26 点**（2 律 × 13 阈值）。"
+        "**留出最大误差 0.0663、中位 0.013**；复现最大误差 0.0598。"
+        "**关键：留出误差与复现误差基本相等（0.0663 vs 0.0598）=> 样本外无退化**，"
+        "这正是\"会预测而非只会拟合\"的判据。全部留出点误差 <=0.10（<=0.05 未全满足）。"
+        "预测在两律上均对阈值单调。"
+    ),
+    "mechanism": (
+        "为何这是 (c) 能给的最强证据：零参数模型**没有参数过拟合通道**，"
+        "所以常规的\"同数据拟合+验证\"质疑在此不以其通常形式成立；但反过来，"
+        "原来只比 3 个阈值也太薄。本轮把 26 个从未比过的阈值纳入，且**留出误差不劣于"
+        "复现误差**，说明模型抓的是曲线的形状而非三点巧合。"
+        "**诚实边界**：留出阈值是从**同一条**实测曲线上插值得到的，故它们是新的"
+        "**比较点**而不是新的**实验**；真正的对外检验仍需 L3/L4。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md §III-A P-ONSET 补一句留出预测结果；"
+        "tools/derive_onset_prediction_test.py + logs/onset_prediction_test.json/md；"
+        "verify_manuscript_numbers.py 新增 R212 门禁块。"
+    ),
+    "impact": (
+        "theory_plus_probe_plus_one_sentence; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r212_onset_held_out_prediction_test_2026_09_14",
+}

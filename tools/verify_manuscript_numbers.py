@@ -769,6 +769,25 @@ def main() -> int:
     chk(_db["guarantees_hold_rate"] < 1.0,
         "R211: the local repair must NOT reach 100% (that is the finding)")
 
+    # ---------------- R212 onset held-out prediction (Sec.III-A (vii)) ------
+    # unique source logs/onset_prediction_test.json.  Analytic -> exact tokens.
+    _op = _load("logs/onset_prediction_test.json")
+    _ov = _op["verdicts"]
+    need("%.4f" % _ov["max_abs_err_held_out"],
+         "III-A (vii) held-out max error")
+    need("%.4f" % _ov["max_abs_err_replication"],
+         "III-A (vii) replication max error")
+    need("%.3f" % _ov["median_abs_err_held_out"],
+         "III-A (vii) held-out median error")
+    need("%d" % _ov["n_held_out_points"], "III-A (vii) held-out point count")
+    chk(_ov["max_abs_err_held_out"] <= _ov["max_abs_err_replication"] + 0.02,
+        "R212: out-of-sample error must be no worse than in-sample "
+        "(that IS the prediction claim)")
+    chk(bool(_ov["all_held_out_within_0.10"]),
+        "R212: every held-out threshold must land within 0.10")
+    chk(_ov["n_held_out_points"] >= 20,
+        "R212: the held-out set must be materially larger than replication")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).

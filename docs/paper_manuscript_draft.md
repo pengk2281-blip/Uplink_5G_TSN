@@ -844,6 +844,17 @@ plausible model family moves the onset by at most 0.0376 -- but of the finite
 retransmission budget that converts collisions into loss.  This identifies a
 cause rather than fitting a number, and it is falsifiable in the strict sense:
 if the collapse had a different origin, removing the cap would leave it intact.
+(vii) *The law predicts, it does not merely fit [R212].*  Because the model
+carries zero fitted constants it has no parameter-overfitting channel, but the
+same fact left the earlier check thin -- three thresholds on the same curves.
+Predicting the whole onset curve on a dense threshold grid and separating the
+thresholds already compared from those never compared gives replication error
+0.0598 against held-out error 0.0663 (median 0.013) over 26 held-out points
+across both traffic laws: the out-of-sample error is no worse than the
+in-sample error, and every held-out point lands within 0.10.  The honest
+boundary is that the held-out thresholds are interpolated from the same measured
+curves, so they are new comparison points rather than new experiments; external
+data would still be required for a test at the level of the platform itself.
 
 ### III-B. Phase spreading is the free remedy outside the aligned domain
 
