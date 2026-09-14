@@ -834,6 +834,22 @@ def main() -> int:
     chk(bool(_dbv["dbp_attains_the_minimum_everywhere"]),
         "DE-2: the minimax-optimality claim behind rule 2 must hold")
 
+    # ---------------- R217 distributed self-selection (Sec.IV-B P3b) --------
+    _dss = _load("logs/distributed_self_selection.json")
+    _dssv = _dss["verdicts"]
+    need("%.6f" % _dssv["max_gap_vs_jensen_bound"],
+         "IV-B P3b largest gap to the Jensen bound")
+    need("%d" % _dssv["max_moves"], "IV-B P3b convergence move count")
+    need("%d" % _dssv["n_cells"], "IV-B P3b cell count")
+    chk(bool(_dssv["phi_monotone_everywhere"]),
+        "R217: the potential must be monotone non-increasing in every cell")
+    chk(bool(_dssv["reaches_a_nash_point_everywhere"]),
+        "R217: every run must reach a Nash point")
+    chk(bool(_dssv["final_deviation_le_1_everywhere"]),
+        "R217: the equilibrium deviation must be <= 1 (the minimax value)")
+    chk(bool(_dssv["all_inside_convex_window"]),
+        "R217: every cell must stay inside the convex window")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).

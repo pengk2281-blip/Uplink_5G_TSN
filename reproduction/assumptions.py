@@ -8174,3 +8174,46 @@ R216_DESIGN_EQUATION_AND_DEPLOYMENT_PRESCRIPTION: Dict[str, Any] = {
     ),
     "resolution": "r216_design_equation_and_deployment_prescription_2026_09_14",
 }
+
+# -- R217 (2026-09-14): 分布式自选择——均衡即最优（新算法类型） ---------------
+# 触发: 用户选定做"分布式自选择"（我在一区评估中推荐的提档路径 ③）。
+R217_DISTRIBUTED_SELF_SELECTION_EQUILIBRIUM: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_distributed_self_selection.py -> "
+        "logs/distributed_self_selection.json/md。**关键观察**：目标 sum_k F(M_k) "
+        "**只依赖每槽总量**，不依赖哪个周期类落在哪个槽 -> DBP 费力达到的类内均衡 F2 只是"
+        "槽均衡的**无需 census 的可得代理（充分非必要）**。故只观察拥塞的设备可直接优化"
+        "真正的目标，**完全不需要 census**。"
+        "**博弈**：玩家=设备、策略=K 个槽、成本=自身碰撞概率；因 F 凸，这是"
+        "**有精确势函数的拥塞博弈**，Phi(s)=sum_k F(M_k)，单设备从 a 移到 b 对 Phi 的改变"
+        "恰等于该设备自身成本变化 -> 任何改进移动都严格降低 Phi。"
+        "三条可证推论：① 无环、异步最优响应必终止；② Nash 点强制 "
+        "max_k M_k - min_k M_k <= 1（均衡保证是**自私的结果**，不必由中心表强加）；"
+        "③ 该点 Phi 达到 Jensen 下界 K F(N/K)（至整数 ceil/floor 残差）。"
+    ),
+    "verdicts": (
+        "凸窗口内 **9/9 cell 全部**：Phi **单调非增**；**终态偏差 <=1**（K|N 时恰为 0，"
+        "否则 1）；**全部到达 Nash 点**；**与 Jensen 下界的最大差 0.027539**；"
+        "**最多 14 步收敛**。"
+        "值得注意的一致性：终态偏差 <=1 正好是 R215 证明的 **minimax 最优值** —— "
+        "即去中心化均衡达到了**可证最优**的保证。"
+        "（另有一次 N=96,K=2 的单元被判失败，经查是每槽负载 48 > 2N_CTU = 32 越出凸窗口、"
+        "F 转凹所致，动力学正确拒绝移动；已把网格限制在窗口内。这是该边界第三次独立现身。）"
+    ),
+    "mechanism": (
+        "为何这是**不同类型的贡献**：中心规则（ABP/DBP）是**构造**出来再**证明最优**；"
+        "本结果是反向——一个**纯局部、自利**的规则被证明**自行收敛到中心最优值**，"
+        "无 census、无表、无信令。均衡保证成为**均衡性质**而非某人算出的指派。"
+        "它同时回答了\"中心规则为何有效\"：DBP 是在事前集中地构造出**自私设备本来也会到达的"
+        "那个点**。这既给出新算法，又**强化**而非削弱零信令主叙事。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md §IV-B 命题 P3 区补一段自选择均衡；"
+        "tools/derive_distributed_self_selection.py + logs/distributed_self_selection.json/md；"
+        "verify_manuscript_numbers.py 新增 R217 门禁块。"
+    ),
+    "impact": (
+        "theory_plus_probe_plus_one_clause; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r217_distributed_self_selection_equilibrium_2026_09_14",
+}

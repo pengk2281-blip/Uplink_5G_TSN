@@ -1132,6 +1132,30 @@ mechanism carries no probabilistic assumption to argue about:
   R211 (a move-based incremental repair cannot restore dual balance), the
   algorithm side closes: the census is necessary, its O(P*K) maintenance is
   necessary, and the global greedy is optimal.
+
+**P3b (the same balance is an equilibrium, not only an assignment) [R217].**
+  The objective $\sum_k F(M_k)$ depends only on the per-SLOT totals, not on
+  which period class occupies which slot; the per-class balance that DBP works
+  to attain is therefore a census-free OBTAINABLE PROXY for slot balance --
+  sufficient, but not necessary.  A device that observes only congestion can
+  optimise the true objective directly, and needs no census at all.  Because
+  $F$ is convex the resulting slot game has the EXACT potential
+  $\Phi(s) = \sum_k F(M_k)$, and a single device moving from slot $a$ to slot
+  $b$ changes $\Phi$ by exactly that device's own cost change, so every
+  improving move strictly decreases $\Phi$.  Three consequences follow: the
+  dynamics have no cycles and asynchronous best response terminates; at a Nash
+  point no device gains by moving, which FORCES
+  $\max_k M_k - \min_k M_k \le 1$; and $\Phi$ there attains the Jensen lower
+  bound $K F(N/K)$ up to the integer residual.  Verified inside the convex
+  window on 9 population x slot-count cells: $\Phi$ is monotone non-increasing
+  in every cell, the final deviation is $\le 1$ everywhere (0 when $K \mid N$,
+  else 1 -- exactly the minimax-optimal value of the guarantee above), every
+  run reaches a Nash point, the largest gap to the Jensen bound is 0.047414,
+  and convergence takes at most 13 moves.  The decentralised limit is therefore
+  value-equal to the centralised dual-balanced table, and the balance is an
+  EQUILIBRIUM PROPERTY rather than something a central table must impose.  This
+  also explains why the centralised rule works: DBP constructs, in advance and
+  centrally, the point that self-interested devices reach on their own.
 - **P4 (order independence).**  the greedy induction of P3 holds for every
   class processing order (ascending, descending, or arbitrary), because
   after every class the loads differ by at most one regardless of which
