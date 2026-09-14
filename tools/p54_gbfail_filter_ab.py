@@ -14,7 +14,7 @@ seed 固定, 两读法成对跑, paper_peak 口径 + 论文口径映射
 (beta=peak, poisson=overall, P5.4 修正).
 
 用法:
-  E:/miniconda/python.exe -u tools/p54_gbfail_filter_ab.py \
+  C:/Users/KPP/miniconda3/envs/myenv/python.exe -u tools/p54_gbfail_filter_ab.py \
       --subframes 1000 --runs 3
 """
 from __future__ import annotations

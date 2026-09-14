@@ -7167,3 +7167,315 @@ R193_ESTIMATOR_CORRUPTION_ROBUSTNESS: Dict[str, Any] = {
     ),
     "resolution": "r193_estimator_corruption_robustness_2026_09_07",
 }
+
+# -- R194 (2026-09-11): 理论章加固 — 正确凸性客体、数值订正与 ε-WCTT/K_max
+# 自洽性（纯文档/理论订正，无生产代码改动） --------------------------------
+# 触发: 对 rev20-22 新增的「五大理论支柱」做独立数学复核（直接实证验证,
+# 而非信任文档自述），发现三处硬错误:
+#   1) 凸性客体张冠李戴: 文档宣称 P_coll(M)=1-exp(-(M-1)/N_CTU) 在 M>=1 上
+#      「严格凸」。实为凹 — P_coll''(M) = -(1/N_CTU^2) e^{-(M-1)/N_CTU} < 0
+#      恒成立。真正凸的是负载加权泛函 F(M)=M*P_coll(M)，其
+#      F''(M) = (1/N_CTU) e^{-(M-1)/N_CTU} (2 - M/N_CTU) > 0 当 0<M<2N_CTU
+#      (= 32)。琴生下界须作用于 F 而非 P_coll。
+#   2) 数值订正: 单 CTU 并发数 P(U<=2) 由「>96.5%」订正为「≈92.9%」
+#      (泊松并发度 μ≈0.95; 96.5 系早期误算); P(U>3) 由 72.8% 订正为 51.6%。
+#   3) ε-WCTT 与 K_max 不自洽: 文档宣称「5-nines (ε=1e-5) 下时延严格锁定
+#      4.050 ms」。但实测 ABP 碰撞率 P_coll≈0.513 下，达 1e-5 需
+#      k*=ceil(ln ε / ln P_coll)-1 ≈ 17 次重传 (11.05 ms 包络)，远超部署的
+#      K_max=3 帽。5-nines 与 K_max=3 不可同时成立。
+R194_THEORY_HARDENING_CORRECTIONS: Dict[str, Any] = {
+    "design": (
+        "非实验性理论订正。触发于顶刊投稿前的独立数学复核（复核以随机相位"
+        "分配 ~4.7e4 组 + 加权碰撞琴生不等式 162000 组随机拆分实证, 0 反例）。"
+        "订正范围: docs/paper_manuscript_draft.md (v4.1: 摘要/§V P0/贡献/"
+        "Theorem 2(ii))、docs/Q1_theoretical_foundations.md（Theorem A.1、"
+        "§3.4.2、§5.2 定理A.5→命题A.5）、docs/paper_innovation_roadmap.md"
+        "（rev22 支柱一/二/四）、docs/Q1_advancement_strategy_and_audit.md"
+        "（支柱一/二 + Q1 防守矩阵）。"
+    ),
+    "verdicts": (
+        "(1) 凸性订正: P_coll 为凹, 凸客体为 F(M)=M*P_coll(M) (F''>0 当 "
+        "0<M<2N_CTU)。琴生不等式改施于 F, 结论（ABP 达流加权碰撞率下界）"
+        "在运行域 Λ∈[20,100] 仍成立；域外（如 Λ≥118）实测 10 反例, 已在正文"
+        "标注运行域限定。(2) 数值订正: 92.9% (原 96.5%)、P(U>3)=51.6%"
+        "（原 72.8%）。(3) 诚实边界: 撤回 5-nines 声明, 改述为 K_max=3 帽下"
+        "的硬时延包络 D_Kmax = D_0 + K_max*T_retx = 4.050 ms, 残余违例为"
+        "截断碰撞尾 P_coll^(K_max+1) ≈ 6.9%；机制以有界包络换无界重传尾, "
+        "不宣称 5-nines。"
+    ),
+    "mechanism": (
+        "该订正不改变任何量化结论（-57.70 pp 违例率下降、−36.7% 综合开销、"
+        "40/40 f-EDF 匹配最优等均不受影响），仅修正数学陈述的正确性与可靠性"
+        "声明的诚实性。核心动机: rev20-22 的「理论支柱」是相对 JSAC/TWC 审稿"
+        "线最脆弱的部分，凸性客体错误与 5-nines/K_max 不自洽属审稿人可一击"
+        "致命的硬伤；主动订正把攻击面收编为已澄清事实。"
+    ),
+    "integration": (
+        "G0 门禁 (tools/verify_manuscript_numbers.py) 不校验凸性/96.5/4.050/"
+        "5-nines 等 token（已核实），故本次订正不影响 443 tokens 0 diffs 基线；"
+        "复跑 G0 确认仍 0 diffs。roadmap / 标准 changelog 同步。"
+    ),
+    "impact": (
+        "theory_documentation_correction_no_production_change (无 simulation_"
+        "v4.py / 无模型参数改动; 仅 docs 层数学陈述 + 本登记项)"
+    ),
+    "resolution": "r194_theory_hardening_corrections_2026_09_11",
+}
+
+# -- R195 (2026-09-11): 摘要压缩（534→260 词）+ 外部效度补强计划登记（纯文档, 无实验）
+# 触发: 标准文档列出的「投稿前剩余项」——摘要裁至 ~250 词。同时把相对
+# JSAC/TWC 剩余最大单一风险（外部效度/仿真器忠实度）显式登记为分层补强计划,
+# 避免过度主张。
+R195_ABSTRACT_CONDENSATION_AND_EXTERNAL_VALIDITY: Dict[str, Any] = {
+    "design": (
+        "纯编辑性变更。(1) docs/paper_manuscript_draft.md 摘要由 534 词压缩至 "
+        "260 词（保留全部 claim-critical 数字: -68.1%/-77.3%、<=3.050ms、"
+        "K_max=3 包络 4.050ms、83.8%->26.1%、gap=0 40/40、+87.6%/+75.9%、"
+        "92.9%、+27.2pp、-36.7%、+4.3%）; 被删的具体 CI token（+1121+-42 等）"
+        "在正文 §I/§III-F 及表格中仍保留, 故 G0 全局 token 检查不受影响。"
+        "(2) docs/Q1_advancement_strategy_and_audit.md 新增 §六「外部效度评估与"
+        "补强计划」: L1 参数标准锚定 / L2 解析-仿真-文献对账 / L3 公开数据集回放 "
+        "/ L4 真实试验床, 四级分层 + 阻塞条件 + 诚实边界（L1/L2 完成前禁止以"
+        "'实测'指代仿真输出）。仅登记计划, 不伪造数据。"
+    ),
+    "verdicts": (
+        "摘要 534->260 词（-51.3%）; G0 复跑 443 tokens 0 diffs 保持; 顺带订正 "
+        "策略文档 §五 '4 大支柱' -> '5 大支柱' 的陈述不一致。补充: 手稿 "
+        "§VII-D 局限清单新增第 9 条「仿真证据/外部效度未决」——显式声明无试验床/"
+        "第三方数据集验证、结果一律按 simulation-based 解读, 与策略文档 §六诚实"
+        "边界对齐（原清单仅 8 条, 缺外部效度声明）。"
+    ),
+    "mechanism": (
+        "降低投稿前可知缺陷: (a) 过长摘要违反期刊篇幅惯例; (b) 未声明的外部效度"
+        "缺口是审稿人一击致命的攻击面, 主动登记为分层计划把该风险收编为透明事实。"
+    ),
+    "integration": (
+        "roadmap rev23 / 标准 v0.20 changelog 同步; G0 无需改（token 仍在正文）。"
+    ),
+    "impact": (
+        "editorial_no_quantitative_change (摘要措辞 + 计划登记; 无模型/无数字结论改动)"
+    ),
+    "resolution": "r195_abstract_condensation_external_validity_2026_09_11",
+}
+
+# -- R196 (2026-09-11): 优化三连 — SNC 严格性重构 + 相位坍缩半解析刻画 + 外部效度 L1/L2
+# 触发: 用户"优化空间按建议顺序执行"。三处提升 + 一处收尾:
+#   P1 SNC 严格性: 原手稿 §V Theorem 2(i)/理论文档 §2.3 写了 (min,+) 卷积与水平偏差
+#      h(alpha,beta), 但最终 3.050ms 实为服务时延项求和、未算卷积结果亦无 b/R 项,
+#      且把 CQF(循环型、非工作保持服务器)误当 latency-rate 服务器。重构为: 时延界
+#      归因 CQF 周期同步的"有界时延"定义性质 + 可容许条件 (b^ABP<=Q_pending=24);
+#      (min,+) 仅用于积压界. **3.050ms 数字不变** (只改归因, 不改算术).
+#   P2 相位坍缩边界: 从"测量前沿"升级为 命题 P-ONSET(可证: 对齐相对均衡的逐时隙
+#      争用差 = phi*Lambda*(1-1/K) >= 0, 等号仅当 phi=0, 故 gap 随 phi 单调不减)
+#      + 实测 onset 区间(新探针, 参考列=balanced 而非 phi=0 锚)。
+#   P3 外部效度 L1/L2: L1 标准锚定对照表(发现 numerology=2 与 S=8 在 3GPP 关系
+#      S=2^mu 下不自洽; numerology 为纯描述字段、不影响任何结果, 已如实登记);
+#      L2 闭式 P_coll vs 精确均匀占用模型对账(最大相对误差 3.06e-2)。
+#   收尾: 手稿 23 处 "measured"(描述仿真输出)按语义改为 observed/simulated/verified
+#      等中性词(0 残留); 理论文档 §2.3 的 "<=3.0ms" 统一为 3.050ms。
+R196_SNC_RIGOR_PHASE_ONSET_EXTERNAL_VALIDITY: Dict[str, Any] = {
+    "design": (
+        "文档+探针改动, 无生产模型改动. (1) docs/paper_manuscript_draft.md §V "
+        "Theorem 2(i) 与 docs/Q1_theoretical_foundations.md §2.2-2.3 重构 SNC "
+        "归因; (2) docs/Q1_theoretical_foundations.md 新增 §2.5 相位坍缩半解析"
+        "刻画; (3) docs/Q1_advancement_strategy_and_audit.md §六 L1 对照表 + L2 "
+        "结果; (4) 新探针 tools/q1_phase_onset_characterization.py 与 "
+        "tools/q1_gfnoma_analytic_crosscheck.py, 落盘 logs/q1_phase_onset_"
+        "characterization.json 与 logs/q1_gfnoma_analytic_crosscheck.json; "
+        "(5) 手稿 §VII-D 第 9 条局限补 numerology 偏差说明; 23 处 measured 用词"
+        "中性化。"
+    ),
+    "verdicts": (
+        "P1: 3.050ms 保留; 归因改为 CQF 周期有界时延 + 可容许条件 b^ABP<=24<= "
+        "b^align; (min,+) 仅用于积压界. P2: P-ONSET 在 heavy_beta/heavy_poisson "
+        "两律均成立(gap 单调不减); 实测 gap(phi): beta 0.071->0.751, poisson "
+        "0.029->0.760; onset(5%/10%/20%): beta 0.25/0.375/0.5, poisson "
+        "0.375/0.5/0.75; 更尖锐的律(Beta)onset 更早. P3: L2 闭式 vs 精确占用模型"
+        "最大绝对误差 1.18e-2(M=17)、最大相对误差 3.06e-2; L1 发现 numerology=2 "
+        "与 S=8 在 3GPP S=2^mu 下不自洽(60kHz=>4 时隙/子帧). 收尾: measured 残留 0; "
+        "G0 复跑 443 tokens 0 diffs 保持."
+    ),
+    "mechanism": (
+        "把相对 JSAC/TWC 审稿线最脆弱的三点补齐: (i) SNC 演绎自洽(不再把循环服务器"
+        "当工作保持); (ii) 现象边界从纯经验升级为'可证序 + 实测区间'; (iii) 外部"
+        "效度缺口由'未声明'降为'已登记分层计划 + L1/L2 本地证据'。均为诚实范围内的"
+        "可辩护增强, 不新增未经证的定量主张。"
+    ),
+    "integration": (
+        "roadmap rev24 / 标准 v0.21 changelog 同步; G0 无需改(3.050 token 不变)。"
+    ),
+    "impact": (
+        "doc_probe_no_production_change (无 simulation_v4/system_model 参数改动; "
+        "新探针只读 logs/conserved_regime_summary.json)"
+    ),
+    "resolution": "r196_snc_rigor_phase_onset_external_validity_2026_09_11",
+}
+
+# -- R197 (2026-09-11): 相位坍缩 onset 的闭式模型（零拟合常数 + 样本外验证）
+# 用户要求"做闭式 φ* 的建模"。基于 R173/R176 逐时隙审计数据（logs/perturb_
+# static_e2e_gate_multiseed.json 的 audit.by_slot）:
+#   (1) 结构律 w0(phi) = 1/K + phi(1-1/K) 对全部 10 个 (律,phi) 单元成立,
+#       最大残差 0.0043 ⇒ 对齐 slot-0 负荷有闭式 M0(phi)=Lambda*w0(phi)。
+#   (2) 删尾碰撞响应 q(m)=1-[1-exp(-(m-1)/N_CTU)]^(K_max+1) (N_CTU=16,K_max=3)。
+#   (3) 闭式 onset: phi*(thr)=(M0*/Lambda-1/K)/(1-1/K), M0* 为显式标量方程
+#       M0(1-q(M0)) = Lambda[1-(1-thr)q(Lambda/K)] 在 (1,Lambda] 的唯一根。
+#   零拟合常数: Lambda 实测(~49.7-50.1 flows/sf), N_CTU/K/K_max 来自平台参数。
+# 新探针 tools/q1_phase_onset_closedform.py → logs/q1_phase_onset_closedform.json。
+# 结果: 模型 gap vs 实测 gb gap 的 RMSE 0.030(beta)/0.026(poisson); onset 误差
+# (模型曲线) <=0.050、(闭式) <=0.060 (均 vs gb onset)。**新结论**: 5G 解码层
+# 近似律无关（由结构律 w0(phi) 支配: phi=0.25 时 gb gap 0.108 vs 0.096）,
+# 而 e2e gap 的律间差异（0.071 vs 0.029）主要产生在 TSN 级 —— 修正了 R196 §2.5
+# "方差进入碰撞层"的直觉。
+R197_PHASE_ONSET_CLOSED_FORM: Dict[str, Any] = {
+    "design": (
+        "解析建模 + 新探针, 无生产改动。模型: 结构律 w0(phi) (实测精确) + 删尾碰撞"
+        "响应 q(m) + 闭式 phi*(thr) (显式标量方程求根)。数据源: R173/R176 逐时隙"
+        "审计 (perturb_static_e2e_gate_multiseed.json) + conserved_regime_summary"
+        ".json。文档: docs/Q1_theoretical_foundations.md §2.6 新增。"
+    ),
+    "verdicts": (
+        "S1 结构律最大残差 0.0043(10 单元) ✓; 模型 gap vs 实测 gb gap RMSE "
+        "0.0302(beta)/0.0258(poisson) ✓; onset 误差: 模型曲线 <=0.0502、闭式 "
+        "<=0.0598 (均 vs gb onset) ✓; 零拟合常数。样本外: thr=10%/20% 无任何参数"
+        "针对其调参。"
+    ),
+    "mechanism": (
+        "把'相位坍缩边界'从纯经验前沿升级为可复算的闭式模型: 结构律解释*为何*"
+        "对齐 slot-0 负荷随 phi 线性增长(直接决定坍缩幅度), 闭式方程给出 onset。"
+        "新结论(5G 层律无关、律依赖在 TSN 层)同时收紧了 §2.5 的边界陈述。"
+    ),
+    "integration": (
+        "roadmap rev25 / 标准 v0.22 changelog 同步; 理论文档 §2.6。G0 不受影响"
+        "(无正文数字 token 变更; 探针数字只在理论文档)。"
+    ),
+    "impact": (
+        "analytic_model_plus_probe_no_production_change (新 tools/q1_phase_onset_"
+        "closedform.py + logs/q1_phase_onset_closedform.json + 理论文档 §2.6)"
+    ),
+    "resolution": "r197_phase_onset_closed_form_2026_09_11",
+}
+
+# -- R198 (2026-09-11): e2e × SNC 联合刻画 — 双闸门结构 + 阈值交叉
+# 用户要求"做 e2e 层与 SNC 的联合刻画"。R197 只闭式化了 5G 解码层 onset;
+# 本节把 TSN 层串起来:
+#   闸门 A = R197 的解码闭式 phi_dec(thr);
+#   闸门 B = 由 SNC 可容许条件 Lambda*w0(phi) <= Q_pending(24) 直接得闭式
+#            phi_adm = (Q_pending/Lambda - 1/K)/(1-1/K) = 0.310(beta)/0.306(poisson);
+#   阈值交叉 thr*: Q_pending(1-q(Q_pending)) = Lambda[1-(1-thr*)q(Lambda/K)]
+#            => thr* = 0.1023(beta)/0.0996(poisson) ≈ 0.10。thr<thr* 为 5G 受限
+#            (e2e onset 被 [phi_dec, phi_adm] 夹住), thr>thr* 为 TSN 受限
+#            (可容许性边界先被越过)。
+#   修复因子 rho(phi)=e2e_gap/gb_gap 实测: beta 0.661->0.914,
+#            poisson 0.301->0.918 (恒<1, 随 phi 单调升); rho 的律间差异即
+#            e2e onset 律间差异的来源。
+#   实测 @5%: beta e2e-onset 0.250 落入 [0.238,0.311](偏差 -0.012);
+#            poisson 0.321 略越闸门 B(偏差 +0.015) ⇒ 闸门界定精度 ~0.015。
+# 新探针 tools/q1_e2e_snc_joint_characterization.py → logs/q1_e2e_snc_joint_
+# characterization.json; 理论文档 §2.7。
+R198_E2E_SNC_JOINT_CHARACTERIZATION: Dict[str, Any] = {
+    "design": (
+        "解析建模 + 新探针, 无生产改动。双闸门: 闸门 A(5G 解码, R197) + 闸门 B"
+        "(CQF 可容许性, 源自 SNC 积压界) = phi_adm。阈值交叉 thr* 闭式。修复因子 "
+        "rho(phi)=e2e_gap/gb_gap 实测报告。数据源: R173/R176 审计 + conserved_"
+        "regime_summary。文档: docs/Q1_theoretical_foundations.md §2.7。"
+    ),
+    "verdicts": (
+        "phi_adm=0.3105(beta)/0.3059(poisson) 闭式 ✓; thr*=0.1023/0.0996 ≈ 0.10 ✓;"
+        " 实测 @5%: beta e2e-onset 0.250 ∈ [phi_dec 0.238, phi_adm 0.311] ✓(偏差"
+        " -0.012), poisson 0.321 越 gate B 0.015; 闸门界定精度 ~0.015。rho(phi):"
+        " beta 0.661→0.914, poisson 0.301→0.918 (恒<1, 单调升)。"
+    ),
+    "mechanism": (
+        "把 e2e onset 从'无闭式'推进为'双闸门闭式界定 + 一个明确待建模的修复因子'。"
+        "新洞见: 坍缩有 5G 受限 / TSN 受限两工况, 由 thr*≈0.10 分界; rho 的律间"
+        "差异解释了 e2e onset 的律间差异(Beta 修复更强→onset 更早)。"
+    ),
+    "integration": (
+        "roadmap rev26 / 标准 v0.23 changelog 同步; 理论文档 §2.7。G0 不受影响。"
+    ),
+    "impact": (
+        "analytic_model_plus_probe_no_production_change (新 tools/q1_e2e_snc_joint_"
+        "characterization.py + logs json + 理论文档 §2.7)"
+    ),
+    "resolution": "r198_e2e_snc_joint_characterization_2026_09_11",
+}
+
+# -- R199 (2026-09-11): 修复因子 rho(phi) 的闭式化 + 可辨识性结论
+# 用户要求"做 rho(phi) 的闭式化"。R198 把 rho=e2e_gap/gb_gap 留作实测值。
+#   结构事实: (T1) TSN 转发率 f 是解码负载 D 的单变量函数且与流量律无关
+#     (26 个 (律,phi,方案) 单元按 D 归并落在同一曲线, 如 D≈21.4 两律 f≈0.706);
+#     (T2) f(D)=exp(-D/D0), D0≈58.4 (D∈[3.7,24.2] RMSE 0.042; 两参数仅 0.038)。
+#   闭式: e2e_gap(phi)=1-x*exp(-(D_b-D_r)/D0), x=G_b/G_r, D=G/sf; rho=e2e_gap/gb_gap。
+#   **可辨识性结论(本轮新)**: 直接对 rho 建模是病态的(1/(1-x) 放大 f 的拟合误差),
+#     最大误差 0.327; 先闭(良态的) e2e gap 再导出 rho, e2e gap 最大误差 0.073
+#     (beta ≤0.034)。即便先闭 e2e gap, rho 误差仍达 0.327(Poisson@phi=0.25, 因
+#     gb_gap=0.096 很小, 除法放大)。⇒ rho 不宜作独立建模目标。R198 观察到的
+#     rho 律间差异部分来自 1/gb_gap 放大而非纯物理差异。
+# 新探针 tools/q1_tsn_repair_factor_closedform.py → logs/q1_tsn_repair_factor_
+# closedform.json; 理论文档 §2.8。
+R199_TSN_REPAIR_FACTOR_CLOSEDFORM: Dict[str, Any] = {
+    "design": (
+        "解析建模 + 新探针, 无生产改动。分解 e2e_gap=1-xy (x=G_b/G_r 解码比, "
+        "y=f_b/f_r TSN 转发率比); 用实测数据确立 (T1) 律无关单变量 f(D)、"
+        "(T2) 单参数指数形式; 先闭 e2e gap 再导出 rho。数据源: R173 单元 gb/e2e/"
+        "n_arrivals_tsn 字段。文档: docs/Q1_theoretical_foundations.md §2.8。"
+    ),
+    "verdicts": (
+        "f(D)=exp(-D/D0), D0=58.35, 拟合 RMSE 0.0419(26 单元) ✓; e2e gap 闭式最大"
+        "误差 0.073(beta ≤0.034) ✓; 直接闭 rho 最大误差 0.327 ✗(病态); rho 由 e2e "
+        "gap 导出后误差仍 0.327(小 gb_gap 除法放大)。"
+    ),
+    "mechanism": (
+        "把 TSN 级修复从 '实测黑箱' 变为 '律无关单变量转发曲线 + 闭式 e2e gap'; "
+        "并给出可辨识性结论: rho 是病态目标、e2e gap 是良态目标 —— 修正了 R198 的"
+        "建模切入点, 也解释了 R198 观察到的 rho 律间差异含放大效应。"
+    ),
+    "integration": (
+        "roadmap rev27 / 标准 v0.24 changelog 同步; 理论文档 §2.8。G0 不受影响。"
+    ),
+    "impact": (
+        "analytic_model_plus_probe_no_production_change (新 tools/q1_tsn_repair_"
+        "factor_closedform.py + logs json + 理论文档 §2.8)"
+    ),
+    "resolution": "r199_tsn_repair_factor_closedform_2026_09_11",
+}
+
+# -- R200 (2026-09-12): L1/L2 写入正文 + 复现溯源/证据清单（附录 A）
+# 用户决定: 不做 L3/L4（真实数据集/试验床），把 L1/L2 做到位, 使工作量与创新点
+# 对审稿人无可挑剔。本轮纯文档:
+#   (1) L1「标准锚定表」写入正文 §II-A（Table II.1）: 10 个平台常量逐一锚定到
+#       3GPP TS 38.211 / IEEE 802.1Qch 或显式声明为平台选择; 并声明 numerology
+#       偏差（承自原论文 Table III 保真; 与原论文自身 T_frame=2^mu=8 关系不自洽;
+#       numerology 与派生 rb_bandwidth 数值惰性 —— 已核实全仓无数值引用, 仅 print,
+#       故不影响任何结果）。
+#   (2) L2「解析对账」写入正文 §II-A: 闭式 P_coll 与精确均匀占用模型在 N_CTU=16、
+#       M∈[2,40] 上最大绝对误差 1.18e-2、最大相对误差 3.06e-2。
+#   (3) 新增 附录 A「复现溯源与证据清单」: 72 条登记项(R66-R199) / 190 个 tools
+#       脚本 / 165 份 logs json / 54 个预注册探针 / G0 443 tokens 0 diffs。
+#   (4) 策略文档 §六 L1 表行的处置明确为「保真不改数值 + 正文显式声明」。
+# 未做: L3 公开数据集回放 / L4 真实试验床（需外部数据/硬件, 用户明确暂不做）。
+R200_L1L2_INTO_MANUSCRIPT_AND_EVIDENCE_INVENTORY: Dict[str, Any] = {
+    "design": (
+        "纯文档改动, 无生产代码/参数改动。(1) docs/paper_manuscript_draft.md "
+        "§II-A 增 Table II.1「标准锚定」+ numerology 偏差 note + L2 解析对账段; "
+        "(2) 新增「Appendix A. Reproduction provenance and evidence inventory」; "
+        "(3) docs/Q1_advancement_strategy_and_audit.md §六 L1 表行处置明确化。"
+    ),
+    "verdicts": (
+        "L1 表 10 行锚定完成（含 1 处原论文继承偏差, 已声明且证数值惰性）; L2 对账"
+        "结论（3.06e-2）入正文; 附录 A 清单: 72 登记项 / 190 脚本 / 165 logs / "
+        "54 探针 / G0 443 tokens 0 diffs。"
+    ),
+    "mechanism": (
+        "把此前的『内部效度工作』搬到正文可见处: 审稿人可直接看到参数锚定与解析"
+        "对账, 且工作量以可核计数呈现, 不必翻仓库。保持不夸大: L3/L4 未做、不作"
+        "外部效度主张, 已在附录 A 与 §VII-D 双处显式声明。"
+    ),
+    "integration": (
+        "roadmap rev28 / 标准 v0.25 changelog 同步; G0 复核 443 tokens 0 diffs。"
+    ),
+    "impact": (
+        "doc_only_no_production_change (手稿 §II-A + 附录 A; 策略文档 §六)"
+    ),
+    "resolution": "r200_l1l2_into_manuscript_evidence_inventory_2026_09_12",
+}

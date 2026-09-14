@@ -1,0 +1,135 @@
+{
+  "probe": "tools/q1_tsn_repair_factor_closedform.py",
+  "fit": {
+    "n_points": 26,
+    "D_range": [
+      3.67,
+      24.18
+    ],
+    "exp1": {
+      "f": "exp(-D/D0)",
+      "D0": 58.352,
+      "RMSE": 0.0419
+    },
+    "two_param": {
+      "f": "1-(D/(D+c))^n",
+      "c": 11.061,
+      "n": 2.775,
+      "RMSE": 0.038
+    }
+  },
+  "closed_form": "e2e_gap = 1 - x*exp(-(D_b-D_r)/D0); rho = e2e_gap/gb_gap",
+  "laws": {
+    "heavy_beta": {
+      "rows": [
+        {
+          "phi": 0.25,
+          "gb_gap": 0.1081,
+          "e2e_gap_measured": 0.0714,
+          "e2e_gap_predicted": 0.0739,
+          "err_e2e_gap": 0.0025,
+          "rho_measured": 0.6607,
+          "rho_from_e2e_gap": 0.6834,
+          "rho_modelled_directly": 0.6834,
+          "err_rho_from_e2e": 0.0227,
+          "err_rho_direct": 0.0227
+        },
+        {
+          "phi": 0.5,
+          "gb_gap": 0.3085,
+          "e2e_gap_measured": 0.2149,
+          "e2e_gap_predicted": 0.2249,
+          "err_e2e_gap": 0.01,
+          "rho_measured": 0.6965,
+          "rho_from_e2e_gap": 0.7289,
+          "rho_modelled_directly": 0.7289,
+          "err_rho_from_e2e": 0.0324,
+          "err_rho_direct": 0.0324
+        },
+        {
+          "phi": 0.75,
+          "gb_gap": 0.5212,
+          "e2e_gap_measured": 0.3847,
+          "e2e_gap_predicted": 0.4182,
+          "err_e2e_gap": 0.0335,
+          "rho_measured": 0.7381,
+          "rho_from_e2e_gap": 0.8024,
+          "rho_modelled_directly": 0.8024,
+          "err_rho_from_e2e": 0.0643,
+          "err_rho_direct": 0.0643
+        },
+        {
+          "phi": 1.0,
+          "gb_gap": 0.822,
+          "e2e_gap_measured": 0.7515,
+          "e2e_gap_predicted": 0.7592,
+          "err_e2e_gap": 0.0077,
+          "rho_measured": 0.9142,
+          "rho_from_e2e_gap": 0.9237,
+          "rho_modelled_directly": 0.9237,
+          "err_rho_from_e2e": 0.0094,
+          "err_rho_direct": 0.0094
+        }
+      ]
+    },
+    "heavy_poisson": {
+      "rows": [
+        {
+          "phi": 0.25,
+          "gb_gap": 0.0963,
+          "e2e_gap_measured": 0.029,
+          "e2e_gap_predicted": 0.0605,
+          "err_e2e_gap": 0.0315,
+          "rho_measured": 0.3011,
+          "rho_from_e2e_gap": 0.6284,
+          "rho_modelled_directly": 0.6284,
+          "err_rho_from_e2e": 0.3274,
+          "err_rho_direct": 0.3274
+        },
+        {
+          "phi": 0.5,
+          "gb_gap": 0.271,
+          "e2e_gap_measured": 0.1163,
+          "e2e_gap_predicted": 0.1896,
+          "err_e2e_gap": 0.0733,
+          "rho_measured": 0.4291,
+          "rho_from_e2e_gap": 0.6996,
+          "rho_modelled_directly": 0.6996,
+          "err_rho_from_e2e": 0.2706,
+          "err_rho_direct": 0.2706
+        },
+        {
+          "phi": 0.75,
+          "gb_gap": 0.5004,
+          "e2e_gap_measured": 0.3459,
+          "e2e_gap_predicted": 0.3965,
+          "err_e2e_gap": 0.0506,
+          "rho_measured": 0.6913,
+          "rho_from_e2e_gap": 0.7924,
+          "rho_modelled_directly": 0.7924,
+          "err_rho_from_e2e": 0.101,
+          "err_rho_direct": 0.101
+        },
+        {
+          "phi": 1.0,
+          "gb_gap": 0.8282,
+          "e2e_gap_measured": 0.7604,
+          "e2e_gap_predicted": 0.7674,
+          "err_e2e_gap": 0.007,
+          "rho_measured": 0.9181,
+          "rho_from_e2e_gap": 0.9266,
+          "rho_modelled_directly": 0.9266,
+          "err_rho_from_e2e": 0.0084,
+          "err_rho_direct": 0.0084
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "e2e_gap_max_abs_error": 0.0733,
+    "rho_from_e2e_gap_max_abs_error": 0.3274,
+    "rho_modelled_directly_max_abs_error": 0.3274,
+    "D0": 58.352,
+    "note": "rho(phi) is closed in form as rho = (1 - x f(D_b)/f(D_r))/(1-x) with f(D)=exp(-D/D0), D0~58 (fitted, RMSE 0.042 over 26 cells). BUT the direct closure is ill-conditioned: the factor 1/(1-x) amplifies the f fit error whenever the decode gap is small (x -> 1), and at phi=0.25 Poisson the error reaches 0.33. The well-conditioned route is to close the E2E GAP first -- e2e_gap = 1 - x f(D_b)/f(D_r) -- and derive rho = e2e_gap/gb_gap from it; this cuts the max error to the reported value. The remaining residual is the f(D) fit error plus the law-independence approximation in (T1)."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "probe": "tools/q1_e2e_snc_joint_characterization.py",
+  "gates": {
+    "A_decode": "phi_dec = (M0*/Lambda-1/K)/(1-1/K)",
+    "B_admissibility": "phi_adm = (Q_pending/Lambda-1/K)/(1-1/K)",
+    "Q_pending": 24,
+    "K": 4,
+    "K_MAX": 3,
+    "N_CTU": 16
+  },
+  "laws": {
+    "heavy_beta": {
+      "Lambda": 49.702,
+      "phi_adm": 0.3105,
+      "thr_crossover_gateA_eq_gateB": 0.1023,
+      "gb_gap": {
+        "0.25": 0.1081,
+        "0.5": 0.3085,
+        "0.75": 0.5212,
+        "1.0": 0.822
+      },
+      "e2e_gap": {
+        "0.25": 0.0714,
+        "0.375": 0.1492,
+        "0.5": 0.2149,
+        "0.75": 0.3847,
+        "0.875": 0.5315,
+        "1.0": 0.7515
+      },
+      "repair_factor_rho": {
+        "0.25": 0.6607,
+        "0.5": 0.6965,
+        "0.75": 0.7381,
+        "1.0": 0.9142
+      },
+      "gates": [
+        {
+          "thr": 0.05,
+          "phi_dec_gateA": 0.2381,
+          "phi_adm_gateB": 0.3105,
+          "e2e_onset_measured": 0.25,
+          "gb_onset_measured": 0.25,
+          "e2e_onset_in_bracket": true,
+          "bracket_deviation": -0.0119
+        },
+        {
+          "thr": 0.1,
+          "phi_dec_gateA": 0.3075,
+          "phi_adm_gateB": 0.3105,
+          "e2e_onset_measured": 0.2959,
+          "gb_onset_measured": 0.25,
+          "e2e_onset_in_bracket": false,
+          "bracket_deviation": 0.0116
+        },
+        {
+          "thr": 0.2,
+          "phi_dec_gateA": 0.4244,
+          "phi_adm_gateB": 0.3105,
+          "e2e_onset_measured": 0.4716,
+          "gb_onset_measured": 0.3646,
+          "e2e_onset_in_bracket": false,
+          "bracket_deviation": 0.1611
+        }
+      ]
+    },
+    "heavy_poisson": {
+      "Lambda": 50.061,
+      "phi_adm": 0.3059,
+      "thr_crossover_gateA_eq_gateB": 0.0996,
+      "gb_gap": {
+        "0.25": 0.0963,
+        "0.5": 0.271,
+        "0.75": 0.5004,
+        "1.0": 0.8282
+      },
+      "e2e_gap": {
+        "0.25": 0.029,
+        "0.375": 0.0662,
+        "0.5": 0.1163,
+        "0.75": 0.3459,
+        "0.875": 0.5265,
+        "1.0": 0.7604
+      },
+      "repair_factor_rho": {
+        "0.25": 0.3011,
+        "0.5": 0.4291,
+        "0.75": 0.6913,
+        "1.0": 0.9181
+      },
+      "gates": [
+        {
+          "thr": 0.05,
+          "phi_dec_gateA": 0.2376,
+          "phi_adm_gateB": 0.3059,
+          "e2e_onset_measured": 0.3205,
+          "gb_onset_measured": 0.25,
+          "e2e_onset_in_bracket": false,
+          "bracket_deviation": 0.0146
+        },
+        {
+          "thr": 0.1,
+          "phi_dec_gateA": 0.3064,
+          "phi_adm_gateB": 0.3059,
+          "e2e_onset_measured": 0.4594,
+          "gb_onset_measured": 0.2553,
+          "e2e_onset_in_bracket": false,
+          "bracket_deviation": 0.1535
+        },
+        {
+          "thr": 0.2,
+          "phi_dec_gateA": 0.4225,
+          "phi_adm_gateB": 0.3059,
+          "e2e_onset_measured": 0.5911,
+          "gb_onset_measured": 0.3984,
+          "e2e_onset_in_bracket": false,
+          "bracket_deviation": 0.2853
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "bracket_deviation_at_5pct": {
+      "heavy_beta": -0.0119,
+      "heavy_poisson": 0.0146
+    },
+    "bracket_max_deviation_all_thr": 0.2853,
+    "thr_crossover_by_law": {
+      "heavy_beta": 0.1023,
+      "heavy_poisson": 0.0996
+    },
+    "note": "Two explicit gates bound the e2e onset. Gate A (5G collision, R197 closed form) predicts the gb (5G-decode) onset to <=0.06. Gate B (CQF admissibility, from the SNC backlog bound; NEW closed form phi_adm = (Q_pending/Lambda-1/K)/(1-1/K) = 0.31) is where the bridge starts overflowing. Measured: at the incipient threshold the e2e onset sits inside [phi_dec, phi_adm] for Beta (0.250 in [0.238, 0.311]) and 0.015 above gate B for Poisson (0.321 vs 0.306) -- i.e. the bracket holds to ~0.015 at the 5% level. The two gates CROSS at a computable threshold thr* (report thr_crossover_by_law, ~0.10): below thr* the collapse is 5G-decode-limited and the decoded onset is the lower bound; above thr* the admissibility boundary is crossed first and the collapse is TSN-overflow-limited. The interior transfer is the TSN repair factor rho(phi)=e2e_gap/gb_gap, reported empirically (0.30-0.92, rising with phi). A fully closed e2e form would still model rho; its residual is cross-subframe CQF/AoS carry-over."
+  }
+}

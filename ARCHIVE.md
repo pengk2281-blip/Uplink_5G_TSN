@@ -20,6 +20,10 @@
 - `paper_v6.md`, `paper_analysis.md`, `paper_analysis_source.md`, `uplink_paper_converted.md`
 - `A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems.pdf`
 
+> **2026-09-14 更正**：该 PDF 此前误置于项目根目录，导致约 40 个数字化脚本
+> （`tools/p70_*` / `p71_*` / `p99_*`，均按 `ROOT/archive/paper_versions/…pdf` 定位）
+> 全部无法运行。已移回本目录，引用全部修复（实测 40/40 可解析）。
+
 ## 当前项目根目录保留的核心文件
 
 ```
@@ -58,3 +62,25 @@
 - `archive/scripts/` 新收 7 个历史一次性 bat：`run_b4_diagnosis.bat`、`run_r67_diagnosis.bat`、`run_r67_fig8_rerun.bat`、`run_r67c2_pipeline.bat`、`run_scg_v1_decode_parity.bat`、`run_r67c_fig678_rerun.bat`、`run_r67c_fig910_rerun.bat`（dual_track_statement §5/§7 引用已同步更新）。
 - `archive/docs/` 新收 `Uplink_5G_TSN_复现评估报告_第2次修订_2026-08-06.md`（历史快照，已被 R67c→R73 演进超越；该目录已于 2026-09-02 清理，原文可在 git 历史查看）。
 - 被推翻结论一览见 `docs/memory_hygiene.md`。
+
+## 2026-09-14 增补（项目结构精简）
+
+- `archive/paper_versions/` **收回归位的 PDF**：该 PDF 此前遗留在项目根目录，
+  已移回本目录（详见上方 §paper_versions 的更正说明）。
+  **根目录重复副本已于同日清除，根目录现无任何 `.pdf` 文件。**
+- `docs/history/` 新收 2 个过期开题版本：
+  - `thesis_proposal_skeleton_v2.md`（v2，被 v3 取代）
+  - `thesis_proposal_v3.md`（v3，被 v4 取代）
+  - 与既有的 `thesis_proposal_skeleton.md`（v1）合流。**当前有效版仅
+    `docs/thesis_proposal_v4_student_voice.md` 一份。**
+  - 同步更新的引用：`README.md`、`docs/proposal_material_consistency_checklist.md`、
+    `docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md`，以及 v1/v2/v3 三份文件各自的
+    版本说明头（均已标注"已归档/请改用 v4"）。
+- `tools/README.md` 重写第三、四节：为 52 个取证脚本建立完整索引
+  （32 个逆向工程 + 20 个历史探针），并修掉原文因 `\x0b`/`\x0c` 控制字符导致的
+  `verify_`→`erify_`、`figures`→`igures` 等损坏。
+
+> **未采纳**：将 `tools/` 下 52 个取证脚本物理迁入 `tools/forensics/`。
+> 原因：45 个脚本用 `ROOT = Path(__file__).resolve().parents[1]` 定位项目根，
+> 移动一层会使全部失效；且 39 个脚本的路径已被 `reproduction/assumptions.py`
+> 登记为证据溯源。**改为在 `tools/README.md` 建立索引，物理位置保持不变。**

@@ -4,6 +4,22 @@
 > 重复文件/编码/TODO 扫描、依赖与环境核对、文档一致性扫描）。所有结论带证据；
 > 区分【已验证事实】【建议】【待你决策】。本报告不改动任何仿真逻辑与证据数字。
 
+> **⚠️ 更正（2026-09-11）：P1-2「运行环境无法在新机器上一键重建」的结论被推翻，实为误判。**
+> 原因：本报告只按字面路径检测 `Test-Path E:\miniconda = False`，但 `E:\miniconda` 是
+> **项目初始开发机**的 conda 路径——`logs/full_repro_r66/orchestrator.log` 中的
+> `E:\miniconda\python.exe` 与 `C:\Users\Administrator\Desktop\test\Uplink_5G_TSN\...` 表明
+> 项目最初在另一台机器（Administrator 用户）上开发，该路径被写进了文档。
+>
+> **当前本机环境健在**：`C:\Users\KPP\miniconda3\envs\myenv\python.exe`
+> （Python 3.10.20 / numpy 2.2.6 / scipy 1.15.3 / matplotlib 3.10.9 / torch 2.13.0+cpu）。
+> 证据：`logs/r192_chain_fast_smoke.log` 内直接出现 `C:\Users\KPP\miniconda3\envs\myenv\
+> ...\torch\serialization.py` 的回溯，证明本机确实用它跑过；且实测
+> `python tools/verify_manuscript_numbers.py` → `checked 443 tokens / 0 diffs`，退出码 0。
+>
+> 因此 P1-2 应降级为「文档中的解释器路径过期，需更正」，**不是环境缺失**，也不阻塞复跑。
+> 另：环境与 `requirements.txt` 锁文件存在差异（实际为 CPU 版 torch 2.13.0 与 py3.10，
+> 锁文件为 torch 2.6.0+cu124 与 py3.11），跨机器复现时需注意。以下 §1.P1-2 原文保留留档。
+
 ## 0. 总体结论
 
 研究内容与证据链非常扎实（239 个 Python 文件**全部语法编译通过、0 失败**；
@@ -14,6 +30,7 @@
 
 - **P1（建议尽快修，影响上手/复现/协作）**：① README 过时与失效命令；② 运行环境
   无法即建（E:/miniconda 已不存在 + torch cu124 安装坑 + 工具期依赖未声明）。
+  ——**⚠️ 更正（2026-09-11）：② 系误判，环境实为 `C:\Users\KPP\miniconda3\envs\myenv` 且健在，见顶部更正块。**
 - **P2（整洁度/防混淆，可批量处理）**：根目录一次性脚本、tools 无引用探索脚本、
   本地备份/错误日志残留、历史文档缺"被取代"指针、根目录历史 bat。
 - **P3（可选加强）**：核心算法独立单测、入口收敛。

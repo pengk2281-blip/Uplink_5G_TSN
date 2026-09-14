@@ -10,7 +10,7 @@
 > - **顶刊答辩与防御矩阵**：`docs/Q1_advancement_strategy_and_audit.md`（面向 JSAC/TWC/TII 的 Q&A 防守）
 > - **证据路线图 / 红队问答**：`docs/paper_innovation_roadmap.md`（rev22）、`docs/paper_redteam_qa.md`
 > - **工具脚本全景索引**：`tools/README.md`（180+ 工具脚本分类导航：核心生产、门禁、历史探针）
-> - **开题/组会汇报材料**：`docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md`、`docs/thesis_proposal_skeleton_v2.md`
+> - **开题/组会汇报材料**：`docs/thesis_proposal_v4_student_voice.md`（当前版）、`docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md`；旧版 v1/v2/v3 在 `docs/history/`
 >
 > 生产配置/代码/结果的任何改动必须先登记；默认不直接提交 git（等用户确认）。
 
@@ -115,9 +115,9 @@ Uplink_5G_TSN/
 │   ├── paper_manuscript_draft.md    # 【新主线投稿正文 v4.0】
 │   ├── TCCN_positive_contribution_standard.md  # 投稿门禁与贡献标准
 │   ├── paper_innovation_roadmap.md / paper_redteam_qa.md
-│   ├── thesis_proposal_skeleton_v2.md / 5G_TSN_开题…组会答辩报告.md
+│   ├── thesis_proposal_v4_student_voice.md  # 【开题报告·当前版】 + 5G_TSN_开题…组会答辩报告.md
 │   ├── novelty_delta_literature_map.md / proposal_material_consistency_checklist.md
-│   ├── dual_track_statement.md / handoff_*.md / history/
+│   ├── dual_track_statement.md / handoff_*.md / history/  # history/ 存 v1/v2/v3 等过期版本
 │
 ├── tests/                           # 单元测试（对已归档模块 skipUnless 优雅跳过）
 ├── tools/                           # 只读诊断/探针/一键链 (p*/r*/perturb_*/run_templateB_repro.py)
@@ -126,7 +126,7 @@ Uplink_5G_TSN/
 ├── results/                         # 仿真产物（gitignored，重跑生成）
 ├── figures/                         # 图表（gitignored）
 ├── logs/                            # 诊断 JSON/TXT 证据（tracked）；backup_repro_* 本地备份（ignored）
-├── paper.md / *.pdf                 # 论文原文（Markdown / PDF）
+├── paper.md / *.pdf                 # 【论文原文】复现对象全文（Markdown 提取稿 + 原始 PDF）
 └── archive/                         # 历史脚本 (archive/scripts) 与论文版本 (archive/paper_versions)
 ```
 
@@ -135,6 +135,13 @@ Uplink_5G_TSN/
 ## 运行说明
 
 ### 环境要求
+
+> **本机现成环境（2026-09-11 登记）**：本机直接可用
+> `C:\Users\KPP\miniconda3\envs\myenv\python.exe`（Python 3.10.20 / numpy 2.2.6 /
+> scipy 1.15.3 / matplotlib 3.10.9 / torch 2.13.0**+cpu**）。
+> 早期文档引用的 `E:/miniconda` 是**项目初始开发机**的路径，本机已不存在，勿照抄。
+> 注意 myenv 与 `requirements.txt` 锁文件存在差异（CPU 版 torch、py3.10 vs 锁定的
+> cu124/py3.11）——仅影响是否用 GPU，不影响本机门禁复跑。
 
 - **推荐 Python 3.11.x**（锁版本验证于 3.11.14）；3.12 可用；**不要用 3.14**（torch cu124 无对应 wheel）。
   代码使用 PEP 604 `X | None` 类型语法，故最低 3.10。
@@ -247,7 +254,7 @@ git pull --rebase         # 多机协作时先拉取
 | `docs/paper_innovation_roadmap.md` | 证据与判词路线图（rev 迭代记录） |
 | `docs/paper_redteam_qa.md` | 审稿人 Q&A 与反例预案 |
 | `docs/novelty_delta_literature_map.md` | ABP/f-EDF 外部最近邻文献与新颖性 delta（NX1–NX17） |
-| `docs/thesis_proposal_skeleton_v2.md` | 学位论文开题骨架（最终叙事版；旧 v1 已标作废） |
+| `docs/thesis_proposal_v4_student_voice.md` | **学位论文开题报告（当前唯一有效版 v4）**；v1/v2/v3 已归档至 `docs/history/` |
 | `docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md` | 组会 3 分钟讲稿/对比/Q&A（空白→机制叙事） |
 | `docs/proposal_material_consistency_checklist.md` | 开题材料旧→新一致性清单 |
 | `docs/project_health_review_20260910.md` | 工程健康排查与优化清单 |
@@ -255,5 +262,5 @@ git pull --rebase         # 多机协作时先拉取
 | `docs/handoff_*.md` | 会话交接（如 handoff_20260821.md） |
 | `docs/fedf_optimality_R190.md` / `gb_edf_scheduling_R188.md` / `wctt_bound_derivation_R187.md` | f-EDF 最优性 / GB-EDF 调度 / WCTT 界推导专题 |
 | `docs/history/` | README 历史正文：早期评估报告与版本日志（2026-05/06，已过时） |
-| `paper.md` / 根目录 `*.pdf` | 论文 Markdown / PDF 原文 |
+| `paper.md` / 根目录 `*.pdf` | **【论文原文】复现对象全文**（Markdown 提取稿 + 原始 PDF；非本项目手稿，勿与 `docs/paper_manuscript_draft.md` 混淆） |
 | `Table_III_参数表.md` / `.json` | 论文 Table III 完整参数文档/配置 |

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>《答辩知识分析报告》结构评审与优化建议</title>
+<style>
+  body { font-family:"Songti SC","SimSun",serif; font-size:15.5px; line-height:1.9;
+         max-width:900px; margin:0 auto; padding:40px 28px 100px; color:#1A2230; }
+  h1 { font-family:"Microsoft YaHei",sans-serif; font-size:26px; color:#0E3F8C; text-align:center; line-height:1.5; }
+  .meta { text-align:center; color:#5A6B80; font-size:13.5px; padding-bottom:20px;
+          border-bottom:3px solid #1E4FA8; margin-bottom:30px; }
+  h2 { font-family:"Microsoft YaHei",sans-serif; font-size:20px; color:#fff; background:#0E3F8C;
+       padding:9px 16px; border-radius:6px; margin:44px 0 18px; }
+  h3 { font-family:"Microsoft YaHei",sans-serif; font-size:17px; color:#0E3F8C;
+       margin:24px 0 10px; padding-left:11px; border-left:5px solid #3D7BD9; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px;
+          font-family:"Microsoft YaHei",sans-serif; }
+  th { background:#0E3F8C; color:#fff; padding:8px 10px; text-align:left; border:1px solid #0B2E63; }
+  td { padding:8px 10px; border:1px solid #DCE3EC; vertical-align:top; }
+  tbody tr:nth-child(even) { background:#F4F7FC; }
+  code { font-family:Consolas,monospace; font-size:13px; background:#EFF3F9; color:#0B3D91;
+         padding:1px 5px; border-radius:4px; border:1px solid #DCE6F2; }
+  .box { border:1px solid #DCE3EC; border-left:5px solid #3D7BD9; border-radius:6px;
+         padding:13px 18px; margin:16px 0; background:#F4F7FC; }
+  .box.ok { border-left-color:#1E8449; background:#F2F8F3; }
+  .box.warn { border-left-color:#B7791F; background:#FDF6E7; border-color:#F0E0BC; }
+  .box.bad { border-left-color:#C0392B; background:#FDF0EE; border-color:#F0D5D0; }
+  .box .t { font-family:"Microsoft YaHei",sans-serif; font-weight:700; display:block; margin-bottom:5px; color:#0E3F8C; }
+  .box.ok .t { color:#1E8449; } .box.warn .t { color:#B7791F; } .box.bad .t { color:#C0392B; }
+  .p1 { color:#C0392B; font-weight:700; } .p2 { color:#B7791F; font-weight:700; } .p3 { color:#1E8449; font-weight:700; }
+  ul,ol { padding-left:24px; } li { margin:5px 0; }
+  .score { text-align:center; font-family:"Microsoft YaHei",sans-serif; margin:22px 0; }
+  .score b { font-size:34px; color:#0E3F8C; }
+</style>
+</head>
+<body>
+
+<h1>《答辩知识分析报告》结构评审与优化建议</h1>
+<div class="meta">评审对象：开题汇报/答辩知识分析报告.html（10 章 · 33 节 · 5 图 · 18 表 · 23 问答 · 纯文本 25,910 字）</div>
+
+<div class="box ok" style="border-left-color:#1E8449;background:#F2F8F3;">
+<span class="t" style="color:#1E8449;">【已完成】本评审提出的修改已于 2026-09-13 全部实施</span>
+报告已从 10 章收敛为 <strong>9 章</strong>，问答从 23 个统一为 <strong>26 个（连续编号 1–26）</strong>，正文从 25,910 字扩充为 <strong>29,896 字</strong>。具体改动见文末「六、实施记录」。以下评审内容保留原文，作为决策依据存档。
+</div>
+
+<div class="score"><b>7.6 / 10</b><div style="color:#5A6B80;font-size:14px;margin-top:6px;">评审时的评分：内容扎实、骨架完整，但存在 3 处结构性问题与若干一致性瑕疵</div></div>
+
+<h2>一、总体判断</h2>
+
+<div class="box ok">
+<span class="t">结论先说：骨架是对的，问题在"章际边界"</span>
+报告的<b>主线逻辑链本身是清晰且环环相扣的</b>——从"舞台"（1章）→"工具"（2章）→"问题"（3章）→"复现建标尺"（4章）→"归因"（5章）→"修复"（6章）→"升格为理论+界定量化"（7章）→"边界与演练"（8章）→"论文叙事"（9章）→"速查"（附录）。
+<br><br>
+这是一条标准的<b>"是什么 → 为什么 → 怎么做 → 有什么用"</b>链条，作为小白读物是合格的。
+问题不在"章与章的先后"，而在<b>"章与章的职责划分"</b>：第九章、第八章、第三章三者存在职责重叠，导致同一件事被讲了三遍。
+</div>
+
+<h2>二、三个结构性问题（建议优先改）</h2>
+
+<h3>问题 1：第九章与第八章职责重叠，且插入位置破坏"章号 = 阅读顺序"</h3>
+
+<table>
+<tr><th>症状</th><th>证据</th></tr>
+<tr><td><b>章号与顺序不一致</b></td><td>目录呈现顺序是 …第八章 → <span class="p1">第九章</span> → 附录，但第九章的 HTML 锚点是 <code>c10</code>、附录是 <code>c9</code>。读者看不出问题，但<b>后续若要插入新章或调整，锚点会越来越乱</b>。</td></tr>
+<tr><td><b>与第八章 8.2 重叠</b></td><td>8.2「六个创新点」用一句话概括贡献；9.5「一句话版本」又用四段话概括同样的贡献。<b>同一份"价值主张"讲了两遍</b>，且两处措辞不完全一致（8.2 有"方法学"创新点⑥，9.5 的一句话说里没有对应项）。</td></tr>
+<tr><td><b>与第三章 3.1 重叠</b></td><td>3.1 已讲"三个研究空白"；9.2 又讲"证空白"（原方案缺口 + 替代方案代价）。<b>第三章已有"空白一/二/三"，第九章另起一套"层次一/层次二"</b>，两套划分维度不同、互相不对应，小白读者容易困惑"到底有几个空白"。</td></tr>
+<tr><td><b>与 8.3 问答重叠</b></td><td>9.6 的三个追问（"没人做过凭什么重要"、"方法太简单"、"不就是把随机化换成确定性"）与 8.3/8.4 的问答<b>同属"答辩问答"性质</b>，却被放在两章、两套编号体系里。最终全文问答 23 个，但标题一处写"20 问"、一处写"补充…共 20 问"，<span class="p2">实际数与标称数不符</span>。</td></tr>
+</table>
+
+<div class="box bad">
+<span class="t">改法建议（三选一）</span>
+<b>方案 A（推荐，改动最小）</b>：把第九章<b>并入第八章</b>，成为 8.7「论文叙事线」；9.6 的三个追问并入 8.4 问答；同时把 8.3/8.4 的问答<b>统一编号为 1–23</b>。这样"价值主张"集中在一章，"问答"集中在一处，章号=阅读顺序。
+<br><br>
+<b>方案 B（保留独立成章，但明确分工）</b>：第九章标题改为「论文叙事线：换一个视角看这份工作」，并在开头加一句显式定位——「第八章讲的是<b>这份工作做了什么</b>；本章讲的是<b>如果把它写成论文，评审人会怎么看</b>」。同时把 9.6 的追问合并进 8.4。
+<br><br>
+<b>方案 C（激进）</b>：把第九章<b>前移为第二章之后</b>，作为"先看全貌"的总纲，后面各章再展开细节。适合"读者想先知道这份工作值不值得读"的场景。
+</div>
+
+<h3>问题 2：「工作一 ~ 工作六」编号体系断裂，缺少总览</h3>
+
+<table>
+<tr><th>章</th><th>标题里的编号</th><th>问题</th></tr>
+<tr><td>第四章</td><td>工作一：复现原方案</td><td rowspan="5">标题里出现"工作一/二/三、四/五、六"共 4 个合并写法，但<b>全文没有一处集中说明"总共六个工作分别是什么"</b>。小白读到"工作三、四"会问"那三和四分别是什么"，必须自己从标题里拆。</td></tr>
+<tr><td>第五章</td><td>工作二：成因分析</td></tr>
+<tr><td>第六章</td><td>工作三、四：两条修复机制</td></tr>
+<tr><td>第七章</td><td>工作五、六：理论刻画与学习层</td></tr>
+<tr><td>（无）</td><td>—</td><td>没有"六个工作总览表"</td></tr>
+</table>
+
+<div class="box warn">
+<span class="t">改法建议</span>
+在<b>第一章末尾</b>（或第三章之后、第四章之前）加一节 <b>「1.4 本课题的六个工作一览」</b>，用一张六行表把"工作一~六 × 一句话职责 × 对应章节"列清楚。这样后面每章标题里的编号都有了索引，读者随时可以回查。<br>
+同时把第六章标题从"工作三、四"改为"<b>工作三与工作四</b>"，第七章改为"<b>工作五与工作六</b>"，避免"三、四"被误读成一个编号。
+</div>
+
+<h3>问题 3：第五章篇幅过薄，与它在逻辑链中的分量不匹配</h3>
+
+<table>
+<tr><th>章节</th><th>字符数</th><th>占正文</th><th>在逻辑链中的地位</th></tr>
+<tr><td>第五章 工作二（成因分析）</td><td class="p1">1,325</td><td class="p1">2.3%</td><td><b>全课题方法论的核心</b>——"把假象和真问题分开"是后面一切结论成立的前提</td></tr>
+<tr><td>第四章 工作一（复现）</td><td>1,866</td><td>3.3%</td><td>建标尺（基础性工作）</td></tr>
+<tr><td>第九章 论文叙事</td><td>10,615</td><td class="p2">18.5%</td><td>视角切换（补充性内容）</td></tr>
+</table>
+
+<div class="box warn">
+<span class="t">为什么这是个问题</span>
+第五章承担的是<b>"排除三种候选解释"的排他性论证</b>（周期类语义 / 随机化有效 / 需要专用授权），这是整份工作最漂亮、也最容易被评审人追问的部分。但它只有 1,325 字符，<b>比第九章的 1/8 还少</b>——这与"第九章是补充视角"的定位倒挂了。<br><br>
+答辩时，老师最可能深挖的恰恰是第五章：<b>"你凭什么说是相位的问题？"</b>。这里需要更充分的展开。
+<br><br>
+<b>改法建议</b>：
+<ul>
+<li>补一节 <b>5.3「为什么必须做三种模式的对照」</b>，解释"对齐/随机/抖动"三种模式各自排除了什么；</li>
+<li>把"Δ 同步偏差 ±3%、置信区间含 0"这个控制成功的证据讲得更透（现在只有一行）；</li>
+<li>补一句 5.4「这一章的结论如何支撑后面两条机制」的过渡，使"发现→修复"的衔接更硬。</li>
+</ul>
+</div>
+
+<h2>三、一致性问题清单（细节但影响观感）</h2>
+
+<table>
+<tr><th>#</th><th>问题</th><th>位置</th><th>建议</th></tr>
+<tr><td>1</td><td><span class="p1">问答实际数量与标称不符</span>：全文 23 个问答，但 8.3 标题写"20 问"、8.4 写"补充高频问题（接上，共 20 问）"</td><td>8.3 / 8.4 标题</td><td>若合并第九章的 3 个追问，则统一改为"共 26 问"并连续编号；或把标题改为"高频问题演练（按类别）"不写数字</td></tr>
+<tr><td>2</td><td>残留内部黑话 4 处：<code>口径</code>(4)、<code>闸门</code>(1)、<code>逐位</code>(1)、<code>退化</code>(12)</td><td>全文</td><td><code>度量口径</code>→"负载的计算方式"；<code>准入闸门</code>→"准入检查"；<code>逐位相同</code>→"完全一样"；<code>退化</code>→"性能下降"（此前 PPT/docx 轮次已统一，本报告漏改）</td></tr>
+<tr><td>3</td><td><code>增量</code>1 处："我们的增量在于…"</td><td>8.3 f-EDF 问答</td><td>→"我们的贡献在于…"</td></tr>
+<tr><td>4</td><td>交叉引用 <code>§8.3 第一问</code> 在前，但"12 分钟检查"标题里另有 10 条编号；补到 11 条后标题改为"12 分钟"但正文仍是 11 条</td><td>附录 A.3</td><td>统一标题与条目数（建议直接叫"答辩前检查清单"，不写分钟数）</td></tr>
+<tr><td>5</td><td>概念自查表引用章节号（§2.1/§6.2 等）与目录标题里的"第X章"体系不同轨</td><td>附录 A.2</td><td>保持现状可接受，但建议表头加注"章节号对应正文小节"</td></tr>
+</table>
+
+<h2>四、做得好、应保留的部分</h2>
+
+<div class="box ok">
+<span class="t">这些设计是对的，优化时不要动</span>
+<ul>
+<li><b>"打个比方"块（10 处）</b>——SIC/CTU/CQF/ABP/DBP/f-EDF/容量上界全部配了生活化类比，对"小白"定位极其有效；</li>
+<li><b>双色数字体系</b>——<code>.neg</code>（绿）表示性能下降、<code>.pos</code>（红）表示提升，符合中国习惯且全文一致；</li>
+<li><b>每章末尾"一句话记住这一章"</b>——给了读者可携带的结论，这是优秀教材的做法；</li>
+<li><b>主动声明四条边界</b>（第八章）——把评审人可能攻击的点提前变成"已想过"，是加分设计；</li>
+<li><b>附录的"15 个必记数字"+"概念自查表"+"检查清单"</b>——三件套的速查结构非常实用。</li>
+</ul>
+</div>
+
+<h2>五、优先级排序的修改清单</h2>
+
+<table>
+<tr><th>优先级</th><th>事项</th><th>工作量</th><th>收益</th></tr>
+<tr><td class="p1">P0</td><td>消除第九章 / 第八章 / 第三章的职责重叠（建议把第九章并入第八章成为 8.7）</td><td>中</td><td>结构立刻清晰，是本次优化最大的一块</td></tr>
+<tr><td class="p1">P0</td><td>统一问答编号（23 或 26 个），修正"20 问"标称</td><td>小</td><td>消除"数字对不上"的硬伤</td></tr>
+<tr><td class="p2">P1</td><td>第一章加"六个工作一览表"；第六章/第七章标题的顿号改"与"</td><td>小</td><td>解决编号体系断裂</td></tr>
+<tr><td class="p2">P1</td><td>扩充第五章（补 5.3 三种对照模式的必要性 + 控制成功证据）</td><td>中</td><td>补上逻辑链最薄弱的一环</td></tr>
+<tr><td class="p3">P2</td><td>清理 4 处残留黑话（口径/闸门/逐位/退化）+ 1 处"增量"</td><td>小</td><td>与前两轮改写标准保持一致</td></tr>
+<tr><td class="p3">P2</td><td>修正附录 A.3 标题与条目数</td><td>小</td><td>细节观感</td></tr>
+</table>
+
+<div class="box">
+<span class="t">一句话总结</span>
+这份报告的<b>内容质量高于结构质量</b>。信息是齐备的、举例是到位的、数字是核实过的；真正需要动手术的只有一件事——<b>第九章的加入没有和第八章重新划分职责</b>，导致"价值主张"和"答辩问答"各被讲了两遍。
+把第九章并入第八章、统一问答编号、给六个工作加一张总览表，这份报告就能从"资料汇编"变成"一本教科书"。
+</div>
+
+<h2>六、实施记录（2026-09-13）</h2>
+
+<p>上述 P0 / P1 / P2 全部完成，采用「方案 A」。逐项对照如下：</p>
+
+<table>
+<tr><th>原问题</th><th>实际改动</th><th>结果</th></tr>
+<tr>
+  <td class="p1">P0 第九章与第八章职责重叠；锚点 c10/c9 破坏"章号=阅读顺序"</td>
+  <td>第九章<b>整体并入第八章成为 §8.7</b>「换个视角：用论文的"空白 → 填补"框架再看一遍」；层级从 h2 降为 h3，内部编号 9.1–9.6 改为 h4/h5；删除已与 8.2 重复的"一句话版本"独立节，改写为 8.7 收尾的"四步串成一句话"；删除原 9.6 三个追问（移入问答）；新增一段显式说明 8.7 与第三章的分工；<code>&lt;h2 id="c10"&gt;</code> 锚点撤销</td>
+  <td class="p3">目录恢复 c1–c9 连续，章号=阅读顺序<br>第九章原 10,615 字并入第八章后，第八章 10,623 字，成为全书最厚的一章（价值主张 + 答辩演练集中一处）</td>
+</tr>
+<tr>
+  <td class="p1">P0 问答实际 23 个但标称"20 问"</td>
+  <td>8.3 = <b>第 1–23 问</b>（含从 9.6 移入的第 21–23 问），8.4 = <b>第 24–26 问</b>；所有问答统一加"第 N 问"前缀，去掉散落的"问："</td>
+  <td class="p3">连续编号 1–26，无重复、无缺号；校验脚本确认 26 个问答块与 26 个编号一一对应</td>
+</tr>
+<tr>
+  <td class="p2">P1 「工作一~六」编号体系断裂，缺总览</td>
+  <td>第一章末尾新增 <b>§1.4 本课题的六个工作一览</b>：六行表（工作号 × 一句话职责 × 对应章节）+ 依赖关系盒 + "三个工作为什么成对出现"盒</td>
+  <td class="p3">后续各章标题里的编号有了索引；第六章"工作三、四"→"<b>工作三与工作四</b>"，第七章"工作五、六"→"<b>工作五与工作六</b>"，目录同步</td>
+</tr>
+<tr>
+  <td class="p2">P1 第五章篇幅过薄（1,325 字 / 2.3%）</td>
+  <td>新增 <b>§5.3「为什么必须做三种模式的对照，而不是一种」</b>（逐模式说明各自排除什么、缺了会留下什么漏洞 + 类比）+ <b>"控制成功的证据：±3% 与含 0"</b>盒（把判据讲透）+ <b>§5.4「本章的结论如何支撑后面两条机制」</b>（四条结论 → 后续工作的映射表）</td>
+  <td class="p3">第五章 1,325 → <b>2,682 字</b>（2.3% → 10.4%），与第四/六/七章同一量级，补上逻辑链最薄弱的一环</td>
+</tr>
+<tr>
+  <td class="p3">P2 残留黑话：口径(4) / 闸门(1) / 逐位(1) / 退化(12) / 增量(1)</td>
+  <td>口径→"负载的计算方式"；准入闸门→"准入检查"；逐位相同→（删去赘语）；退化→"性能下降"；增量→"贡献"。图 5 内嵌 SVG 里的"口径"也一并改掉</td>
+  <td class="p3">校验脚本扫描：五词全部 <b>0 处</b></td>
+</tr>
+<tr>
+  <td class="p3">P2 附录 A.3 标题写"12 分钟"但条目数不符</td>
+  <td>标题改为 <b>「A.3 答辩前检查清单」</b>（去掉分钟数）；条目按新结构重排为 14 条，补入"六个工作""三种对照模式""8.7 四步叙事""被追问空白时怎么答"四条；"见 §8.3 第一问"→"见 §8.3 第 1 问"</td>
+  <td class="p3">标题与条目数不再矛盾；清单项与正文小节一一对应</td>
+</tr>
+<tr>
+  <td class="p3">P2 附录 A.2 概念自查表引用旧 §9.x</td>
+  <td>三行"立空白/证空白""设计约束反推""论文四步叙事"的章节号由 §9.1–9.2 / §9.3 / §9.5 改为 <b>§8.7</b></td>
+  <td class="p3">全表无失效引用</td>
+</tr>
+<tr>
+  <td class="p3">—— 连带修正（评审未提但必须改）</td>
+  <td>封面阅读建议改为"第 8 章讲创新点 + 论文叙事 + 26 个问答"；导读"20 个问题"→"<b>26 个问题</b>"、"第九章"→"<b>8.7 节</b>"；目录删除第九章条目；新增 <code>h5</code> 与 <code>.sis</code>（与第三章分工说明）两个样式</td>
+  <td class="p3">全文无"第九章"、无 <code>#c10</code>、无"§9." 残留</td>
+</tr>
+</table>
+
+<div class="box ok">
+<span class="t">验收校验（脚本自动检查，全部通过）</span>
+<b>①</b> HTML 标签配对：0 处错误，无未闭合残留；<br>
+<b>②</b> 锚点与目录 href：c1–c9 双向完全一致，无悬空引用、无孤立锚点；<br>
+<b>③</b> 问答编号：1–26 连续，无重复、无缺号，26 个问答块全部编号；<br>
+<b>④</b> 黑话扫描：口径 / 闸门 / 逐位 / 增量 / 退化 全部 0 处；<br>
+<b>⑤</b> 过时引用：#c10、"第九章"、"§9."、"共 20" 全部 0 处；<br>
+<b>⑥</b> 图号：图 1–图 5 顺序正确；<br>
+<b>⑦</b> 体量：HTML 119,317 字节 ｜ 纯文本 29,896 字（较评审时 +3,986 字）。
+</div>
+
+</body>
+</html>

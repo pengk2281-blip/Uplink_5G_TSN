@@ -1,7 +1,7 @@
 # 5G-TSN 工业混合流量上行：研究空白、确定性机制与组会答辩报告
 
 > **版本（2026-09-10，叙事统一版）**：本版按与投稿手稿 `paper_manuscript_draft.md`
-> v4.0、`thesis_proposal_skeleton_v2.md` 一致的**传统叙事主线**重写——
+> v4.0、`thesis_proposal_v4_student_voice.md` 一致的**传统叙事主线**重写——
 > **"研究空白 → 提出机制填补"**，不以"复现某论文、复现中发现问题"开场；
 > 高保真复现只作为**评测基线与可信度背书**（一句话、置于方法/可行性处）。
 > 数字均为 R170 负载守恒审计后的 e2e（aos_cqf）口径，5-seed 配对 95% CI，
@@ -255,6 +255,6 @@ CI、40/40 结构格与离线最优逐位核对、5120 结构格直接计数；(
 
 ---
 
-*本报告与 paper_manuscript_draft.md v4.0、thesis_proposal_skeleton_v2.md、
+*本报告与 paper_manuscript_draft.md v4.0、thesis_proposal_v4_student_voice.md、
 TCCN_positive_contribution_standard.md §14、paper_redteam_qa.md 同口径；
 数字更新先改 logs/assumptions 登记再回填。*

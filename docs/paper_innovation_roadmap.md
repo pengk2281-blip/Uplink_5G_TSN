@@ -1,11 +1,41 @@
 # 5G-TSN 上行复现项目 → 新论文创新路线图（自包含方案书）
 
+> rev28（2026-09-12）：**L1/L2 写入正文 + 复现溯源/证据清单（标准 v0.25；纯文档，无生产改动，G0 443 tokens 0 diffs）**。用户决定**不做 L3/L4**（真实数据集/试验床），把 L1/L2 做到位，使工作量与创新点对审稿人无可挑剔。
+> (1) **L1 标准锚定表入正文 §II-A（Table II.1）**：10 个平台常量逐一锚定 3GPP TS 38.211 / IEEE 802.1Qch 或显式声明为平台选择；并把 numerology 偏差**显式声明**（承自原论文 Table III 保真；与原论文自身 $T_{\text{frame}}=2^\mu=8$ 关系不自洽；`numerology` 与派生 `rb_bandwidth` 全仓无数值引用、仅 print ⇒ 不影响任何结果）。
+> (2) **L2 解析对账入正文 §II-A**：闭式 $P_{\text{coll}}$ vs 精确均匀占用模型，$N_{\text{CTU}}=16$、$M\in[2,40]$ 上最大绝对误差 $1.18\times10^{-2}$、最大相对误差 $3.06\times10^{-2}$。
+> (3) **新增附录 A「复现溯源与证据清单」**：72 条登记项（R66–R199）/ 190 个 tools 脚本 / 165 份 logs json / 54 个预注册探针 / G0 443 tokens 0 diffs —— 把工作量以**可核计数**呈现给审稿人。
+> (4) 策略文档 §六 L1 处置明确为「保真不改数值 + 正文显式声明」。L3/L4 仍未做、不作外部效度主张（附录 A + §VII-D 双处声明）。assumptions 登记 R200。
+> rev27（2026-09-11）：**修复因子 ρ 的闭式化 + 可辨识性结论（标准 v0.24；解析+探针，无生产改动，G0 443 tokens 0 diffs）**。新探针 `tools/q1_tsn_repair_factor_closedform.py` → `logs/q1_tsn_repair_factor_closedform.json`，理论文档新增 §2.8。
+> **结构事实**：(T1) TSN 转发率 $f$ 是解码负载 $D$ 的单变量函数且**与流量律无关**（26 个单元按 $D$ 归并落在同一曲线，如 $D\approx21.4$ 时两律同为 $f\approx0.706$）；(T2) $f(D)=e^{-D/D_0}$，$D_0\approx58.4$（RMSE 0.042；两参数仅 0.038）。
+> **闭式**：$\text{e2e\_gap}(\phi)=1-x\,e^{-(D_b-D_r)/D_0}$，$x=G_b/G_r$；$\rho=\text{e2e\_gap}/\text{gb\_gap}$。
+> **可辨识性结论（本轮新）**：直接对 ρ 建模是**病态**的（$1/(1-x)$ 放大 $f$ 的拟合误差），**最大误差 0.327**；先闭（良态的）e2e gap 再导出 ρ，**e2e gap 最大误差 0.073**（β ≤0.034）。⇒ **ρ 不宜作独立建模目标**；R198 观察到的 ρ 律间差异部分来自 $1/\text{gb\_gap}$ 的放大效应，而非纯物理差异。assumptions 登记 R199。
+> rev26（2026-09-11）：**e2e × SNC 联合刻画——双闸门结构 + 阈值交叉（标准 v0.23；解析+探针，无生产改动，G0 443 tokens 0 diffs）**。新探针 `tools/q1_e2e_snc_joint_characterization.py` → `logs/q1_e2e_snc_joint_characterization.json`，理论文档新增 §2.7。
+> **闸门 B（新闭式）**：由 SNC 可容许条件 $\Lambda w_0(\phi)\le Q_{\text{pending}}$ 直接得 $\phi_{\text{adm}}=(Q_{\text{pending}}/\Lambda-1/K)/(1-1/K)=0.310\,(\beta)/0.306\,(\text{Poisson})$。
+> **阈值交叉**：两闸门在 $\mathrm{thr}^*\approx 0.10$ 处相等（$Q_{\text{pending}}(1-q(Q_{\text{pending}}))=\Lambda[1-(1-\mathrm{thr}^*)q(\Lambda/K)]$）。$\mathrm{thr}<\mathrm{thr}^*$ ⇒ **5G 受限**（e2e onset 被 $[\phi_{\text{dec}},\phi_{\text{adm}}]$ 夹住：实测 @5% β 0.250 偏差 −0.012、Poisson 0.321 偏差 +0.015）；$\mathrm{thr}>\mathrm{thr}^*$ ⇒ **TSN 受限**（可容许性边界先被越过）。
+> **修复因子** $\rho(\phi)=\text{e2e\_gap}/\text{gb\_gap}$ 实测：β 0.661→0.914、Poisson 0.301→0.918（恒 <1、随 φ 单调升）；**$\rho$ 的律间差异即 e2e onset 律间差异的来源**。诚实边界：$\rho$ 仍非闭式（待刻画跨子帧 CQF/AoS 记忆）。assumptions 登记 R198。
+> rev25（2026-09-11）：**相位坍缩 onset 的闭式模型（标准 v0.22；解析+探针，无生产改动，G0 443 tokens 0 diffs）**。新探针 `tools/q1_phase_onset_closedform.py` → `logs/q1_phase_onset_closedform.json`，理论文档新增 §2.6。
+> (1) **结构律（实测精确）**：对齐 slot-0 承载占比 $w_0(\phi)=\frac{1}{K}+\phi\left(1-\frac{1}{K}\right)$ 对全部 10 个（流量律 × $\phi$）单元成立，**最大残差 0.0043**，故对齐 slot-0 负荷有闭式 $M_0(\phi)=\Lambda w_0(\phi)$。
+> (2) **闭式 onset**：$\phi^*(\mathrm{thr})=\dfrac{M_0^*/\Lambda-1/K}{1-1/K}$，$M_0^*$ 为显式标量方程 $M_0(1-q(M_0))=\Lambda[1-(1-\mathrm{thr})q(\Lambda/K)]$ 的唯一根，$q(m)=1-[1-e^{-(m-1)/N_{\text{CTU}}}]^{K_{\max}+1}$。**零拟合常数**（$\Lambda$ 实测；$N_{\text{CTU}}=16,K=4,K_{\max}=3$ 来自平台参数）。
+> (3) **验证**：模型 gap vs 实测 gb gap 的 RMSE 0.030(beta)/0.026(poisson)；onset 误差 ≤0.050（模型曲线）、≤0.060（闭式），均 vs gb onset。
+> **新结论**：5G 解码层近似**律无关**（由结构律支配），e2e gap 的律间差异主要产生在 **TSN 级**——修正了 §2.5"方差进入碰撞层"的直觉。assumptions 登记 R197。
+> rev24（2026-09-11）：**优化三连——SNC 严格性重构 + 相位坍缩半解析刻画 + 外部效度 L1/L2（标准 v0.21；docs+探针，无生产改动，G0 443 tokens 0 diffs 复跑通过）**。
+> **P1 SNC 严格性重构**：§V Theorem 2(i) 与理论文档 §2.2-2.3 原写 $(\min,+)$ 卷积与水平偏差 $h(\alpha,\beta)$，但 3.050 ms 实为服务时延项求和、未算卷积结果亦无 $b/R$ 项，且把 **CQF（循环型、非工作保持服务器）误当 latency-rate 服务器**。重构为：时延界归因 **CQF 周期同步的"有界时延"定义性质 + 可容许条件 $b^{\text{ABP}}\le Q_{\text{pending}}=24$**；$(\min,+)$ 仅用于积压界。**3.050 ms 数字不变**（只改归因，不改算术）。
+> **P2 相位坍缩边界半解析刻画**：新增**命题 P-ONSET**（可证：对齐相对均衡的逐时隙争用差 $=\phi\Lambda(1-1/K)\ge 0$，等号仅当 $\phi=0$，故 gap 随 $\phi$ 单调不减）+ 实测 onset 区间（新探针 `tools/q1_phase_onset_characterization.py` → `logs/q1_phase_onset_characterization.json`）。实测 gap($\phi$)：Beta 0.071→0.751、Poisson 0.029→0.760，两律单调 ✅；onset(5/10/20%)：Beta 0.25/0.375/0.5、Poisson 0.375/0.5/0.75；**更尖锐的 Beta onset 更早**（符合"峰值化到达对齐更差"）。诚实边界：**不给出闭式 $\phi^*$**。
+> **P3 外部效度 L1/L2**：L1 标准锚定对照表——**发现 numerology $\mu=2$ 与 $S=8$ 在 3GPP 关系 $S=2^\mu$ 下不自洽（60 kHz ⇒ 4 时隙/子帧）**；`numerology` 为纯描述字段、**不影响任何结果**，已如实登记。L2 闭式 vs 精确均匀占用模型对账（新探针 `tools/q1_gfnoma_analytic_crosscheck.py`）：最大绝对误差 1.18e-2、最大相对误差 3.06e-2。
+> 收尾：手稿 23 处 `measured`（描述仿真输出）中性化为 observed/simulated/verified（0 残留）；理论文档 §2.3 的 `≤3.0 ms` 统一为 3.050 ms；手稿 §VII-D 第 9 条局限补 numerology 偏差说明。assumptions 登记 R196。
+> rev23（2026-09-11）：**理论章硬错误订正（标准 v0.20；纯 docs 层数学订正，无新实验，G0 443 tokens 0 diffs 复跑通过）**。
+> 对 rev20-22 新增的「五大理论支柱」做独立数学复核（实证验证而非信任文档自述），订正三处硬错误：
+> (i) **凸性客体**：原述 $P_{\text{coll}}(M)$ 在 $M \ge 1$ 上严格凸——实为**凹**（$P_{\text{coll}}'' < 0$ 恒成立）；真正凸的客体是负载加权泛函 $F(M) = M P_{\text{coll}}(M)$（$F'' > 0$ 当 $0 < M < 2 N_{\text{CTU}}$），琴生下界改施于 $F$，结论（ABP 达流加权碰撞率下界）在运行域 $\Lambda \in [20, 100]$ 仍成立；
+> (ii) **数值**：单 CTU 并发数 $P(U \le 2)$ 由 $>96.5\%$ 订正为 $\approx 92.9\%$（泊松并发度 $\mu \approx 0.95$）；$P(U > 3)$ 由 $72.8\%$ 订正为 $51.6\%$；
+> (iii) **$\epsilon$-WCTT 与 $K_{\max}$ 自洽性**：撤回「5-nines（$\epsilon = 10^{-5}$）下时延严格锁定 4.050 ms」声明——实测 ABP 碰撞率 $P_{\text{coll}} \approx 0.513$ 下达 $10^{-5}$ 需 $k^* \approx 17$ 次重传（$11.05$ ms 包络），远超部署 $K_{\max}=3$ 帽；改述为 $K_{\max}=3$ 帽下硬时延包络 $D_{K_{\max}} = 4.050$ ms（残余碰撞尾 $\approx 6.9\%$），机制以有界包络换无界重传尾，**不宣称 5-nines**。
+> 订正范围含手稿 v4.1（摘要/§V P0/贡献/Theorem 2(ii)）、`Q1_theoretical_foundations.md`、本文件 rev22 支柱一/二/四、`Q1_advancement_strategy_and_audit.md`；assumptions 登记 R194。量化结论（-57.70 pp 违例率下降、-36.7% 综合开销、40/40 f-EDF 匹配最优）全部不受影响。
+> 同轮 R195（纯编辑，无实验）：手稿摘要 534 → 260 词（-51.3%；claim-critical 数字全保留，G0 443 tokens 0 diffs 不变）；`Q1_advancement_strategy_and_audit.md` 新增 §六「外部效度评估与补强计划」（L1 参数标准锚定 / L2 解析-仿真-文献对账 / L3 公开数据集回放 / L4 真实试验床；诚实边界：L1/L2 完成前禁止以“实测”指代仿真输出）。
 > rev22（2026-09-11）：**通用中科院一区顶刊（IEEE JSAC / TWC / TCOM / TII / IoT-J）理论与模型全面深化（手稿升级至 v4.1；全量 5 大理论支柱就位，G0 443 tokens 0 diffs 复跑通过）**。
 > 本轮彻底摆脱单一期刊（如 TCCN）特定偏好的局限，针对顶刊审稿人潜在的 3 大攻击面（无线随机性、物理层理想化、跨层割裂）筑起无死角理论防线：
-> 1. **支柱一（碰撞闭式推导与琴生极值）**：推导单时隙设备碰撞概率闭式解 $P_{\text{coll}}(s) = 1 - \exp(-(M_s-1)/N_{\text{CTU}})$，严密证明其在 $M_s \ge 1$ 上的严格凸性；利用琴生不等式证明 ABP 严格达到流加权碰撞率的全局数学下界（Proposition P0），理论与仿真误差 $<1\%$；
-> 2. **支柱二（确定性与随机网络演算 SNC）**：建立 5G 与 TSN 串联 $(\min, +)$ 卷积服务曲线 $\beta_{\text{net}} = \beta_{5G} \otimes \beta_{\text{TSN}}$，形式化证明确定性常数界 $D_{\text{e2e}} \le 3.050\text{ ms}$ 及缓冲区防溢出条件；并针对无线随机性引入随机网络演算（SNC），形式化推导 $\epsilon$-有效 WCTT 闭式上界（Theorem 2），在 5-nines 工业控制可靠度（$\epsilon = 10^{-5}$）下时延严格锁定于 $4.050\text{ ms}$，实测违例率暴降 -57.70 pp；
+> 1. **支柱一（碰撞闭式推导与琴生极值）**：推导单时隙设备碰撞概率闭式解 $P_{\text{coll}}(s) = 1 - \exp(-(M_s-1)/N_{\text{CTU}})$；注意到 $P_{\text{coll}}$ 本身为凹函数，真正凸的是**负载加权泛函** $F(M) = M \cdot P_{\text{coll}}(M)$，其 $F''(M) = \frac{1}{N_{\text{CTU}}} e^{-(M-1)/N_{\text{CTU}}} (2 - M/N_{\text{CTU}}) > 0$（当 $0 < M < 2N_{\text{CTU}}$）；对我方泛函 $F$ 施琴生不等式，证明 ABP 严格达到流加权碰撞率在运行域 $\Lambda \in [20, 100]$ 内的数学下界（Proposition P0），理论与仿真误差 $<1\%$；
+> 2. **支柱二（确定性与随机网络演算 SNC）**：建立 5G 与 TSN 串联 $(\min, +)$ 卷积服务曲线 $\beta_{\text{net}} = \beta_{5G} \otimes \beta_{\text{TSN}}$，形式化证明确定性常数界 $D_{\text{e2e}} \le 3.050\text{ ms}$ 及缓冲区防溢出条件；并针对无线随机性引入随机网络演算（SNC），形式化推导 $\epsilon$-有效 WCTT 闭式上界（Theorem 2）；诚实地声明：在实测 ABP 碰撞率 $P_{\text{coll}} \approx 0.513$ 下，5-nines 目标需 $k^* \approx 17$ 次重传（$11.05\text{ ms}$ 包络），远超部署的 $K_{\max}=3$ 重传帽，故本机制**不宣称达到 5-nines**，而是在 $K_{\max}=3$ 帽下将硬时延包络锁定于 $D_{K_{\max}} = D_0 + K_{\max} T_{\text{retx}} = 4.050\text{ ms}$（残余碰撞尾 $\approx 6.9\%$），以有界包络换取无界重传尾，实测违例率暴降 -57.70 pp；
 > 3. **支柱三（批服务二分匹配对偶与容量证书）**：将网关批调度抽象为二分图最大匹配，交换论证证明 f-EDF 最优性（Theorem 1），并基于 Hall 婚配定理与最小割给出策略无关物理容量证书（Corollary 1）；
-> 4. **支柱四（复合物理层信道与非理想 SIC 免疫）**：建立小尺度瑞利快衰落 + 开环对数正态功控误差（$\sigma_{\text{pce}} \in [1, 3]\text{ dB}$）+ 残余因子（$\chi = 0.05$）的复合物理层模型，证明到达均衡将单 CTU 并发数压至 $U \le 2$（概率 $>96.5\%$），根除多级消除误差雪崩，在 $3.0\text{ dB}$ PCE 恶劣工况下解码优势保持在 +27.20 pp 以上（Table VI.4）；
+> 4. **支柱四（复合物理层信道与非理想 SIC 免疫）**：建立小尺度瑞利快衰落 + 开环对数正态功控误差（$\sigma_{\text{pce}} \in [1, 3]\text{ dB}$）+ 残余因子（$\chi = 0.05$）的复合物理层模型，证明到达均衡将单 CTU 并发数压至 $U \le 2$（概率 $\approx 92.9\%$；泊松并发度 $\mu \approx 0.95$，见 Table VI.4），根除多级消除误差雪崩，在 $3.0\text{ dB}$ PCE 恶劣工况下解码优势保持在 +27.20 pp 以上（Table VI.4）；
 > 5. **支柱五（大一统帕累托最优范式）**：建立联合最小化碰撞率、时延与溢出率的多目标标量化规划，证明在零即时信令约束下 ABP + f-EDF 达到 Pareto 占优（Theorem 3），综合开销降低 -34.90% ~ -38.03%；
 > 6. **实测探针与手稿**：探针 `tools/q1_analytical_numerical_validation.py` 全量通过，数据落盘 `logs/q1_analytical_numerical_validation.json`；手稿升级至 v4.1（`docs/paper_manuscript_draft.md`），G0 443 tokens 0 diffs 全量通过。
 > rev21（2026-09-11）：**P0+P1 投稿前新颖性/理论加固（标准 v0.19；无新实验，

@@ -9,7 +9,7 @@
 
 用途: 定量确认"方法忠实与结果忠实不可兼得", 为双轨报告提供忠实轨基线。
 默认小规模 (80sf x 1run) 用于沙箱快速验证; 生产对照请在桌面运行:
-  E:/miniconda/python.exe tools/fidelity_track_control.py --subframes 1000 --runs 3
+  C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/fidelity_track_control.py --subframes 1000 --runs 3
 
 评估口径固定为 paper_peak (scoring.py 中最忠实口径), 禁用 oracle_improvement。
 

@@ -1,9 +1,13 @@
 # 开题材料一致性核对清单（旧 v1 → 最终叙事 v2 映射）
 
+> ⚠️ **历史快照（2026-09-14 注）**：本清单记录的是 **v1→v2** 那一轮核对，当前有效版已是
+> **`docs/thesis_proposal_v4_student_voice.md`**；v1/v2/v3 均已归档到 `docs/history/`。
+> 本清单的"叙事红线/措辞对照"内容仍有参考价值，但其中的版本号请自行上溯到 v4。
+
 > 一页纸，用于把开题阶段所有材料统一到手稿 v4.0 的最终叙事。
 > 生成 2026-09-10。**左列旧表述一律不得再出现在开题/答辩/PPT 中**；右列为
 > 替换后的守恒口径表述（均带 R 登记，可回溯 logs/）。配套：
-> `thesis_proposal_skeleton_v2.md`（新骨架）、`novelty_delta_literature_map.md`
+> `history/thesis_proposal_skeleton_v2.md`（新骨架，已归档）、`novelty_delta_literature_map.md`
 > （外部文献 delta）。
 
 ---
@@ -57,8 +61,8 @@
 
 | 材料 | 应处状态 | 核对 |
 |---|---|---|
-| `thesis_proposal_skeleton.md`（v1） | 头部已标作废、指向 v2 | [x] 2026-09-10 已标注 |
-| `thesis_proposal_skeleton_v2.md` | 最终叙事、守恒数字 | [x] 已生成 |
+| `history/thesis_proposal_skeleton.md`（v1） | 头部已标作废、指向 v2 | [x] 2026-09-10 已标注 |
+| `history/thesis_proposal_skeleton_v2.md` | 最终叙事、守恒数字 | [x] 已生成（**已过期**：v3→v4 取代，2026-09-14 归档） |
 | `5G_TSN_开题…组会答辩报告.md` | 已是 ABP/f-EDF 新叙事（模块一~五） | [x] 与 v2 一致，仍可直接用 |
 | `paper_manuscript_draft.md` v4.0 | 贡献 6 项、RL=ablative | [x] 权威来源 |
 | `paper_innovation_roadmap.md` | rev19（2026-09-09）已是 v4.0 六贡献故事序、legacy C1-C4 作废 | [x] 与 v2 一致（历史 rev 记录为正常 changelog，保留） |

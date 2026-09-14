@@ -30,7 +30,7 @@ VERDICT RULE (pre-registered here before B0' runs):
 Writes logs/p101c_fig8_fixed_harness_invariance.json. Reads/writes NO
 production files (models copied to logs/_p101c_models_oldstate/).
 
-Run:  E:/miniconda/python.exe tools/p101c_fig8_fixed_harness_invariance.py
+Run:  C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/p101c_fig8_fixed_harness_invariance.py
 """
 from __future__ import annotations
 

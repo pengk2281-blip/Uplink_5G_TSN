@@ -5,7 +5,7 @@
 > （D6 恢复 65.2%/41.7%、D7-B 104.7%/62.5%）"及 45–58%、80.7/49.9 等数字均为
 > 旧生成器（audit-before，含 +6.4%~+25% 负载漂移）结果；守恒重测后学习层增量
 > ≤+4.3%、纯周期 Poisson 转负 −12.4%，已降级为消融项。
-> **请改用 `thesis_proposal_skeleton_v2.md`（最终叙事版）**；旧→新逐条映射见
+> **请改用 `history/thesis_proposal_skeleton_v2.md`（最终叙事版）**；旧→新逐条映射见
 > `proposal_material_consistency_checklist.md`，外部新颖性论证见
 > `novelty_delta_literature_map.md`。
 

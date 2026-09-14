@@ -1,0 +1,126 @@
+{
+  "probe": "tools/q1_phase_onset_characterization.py",
+  "source": "logs/conserved_regime_summary.json",
+  "proposition": "P-ONSET: aligned-vs-balanced gap is monotone non-decreasing in phi",
+  "k_spread": 4,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "sf": 300,
+  "laws": {
+    "heavy_beta": {
+      "rows": [
+        {
+          "phi": 0.25,
+          "e2e_aligned": 3888.0,
+          "e2e_balanced": 4187.0,
+          "gap": 0.0714,
+          "base_minus_phi0_sig_upper": 495.99
+        },
+        {
+          "phi": 0.375,
+          "e2e_aligned": 3752.0,
+          "e2e_balanced": 4410.2,
+          "gap": 0.1492,
+          "base_minus_phi0_sig_upper": 328.42
+        },
+        {
+          "phi": 0.5,
+          "e2e_aligned": 3548.2,
+          "e2e_balanced": 4519.4,
+          "gap": 0.2149,
+          "base_minus_phi0_sig_upper": 57.96
+        },
+        {
+          "phi": 0.75,
+          "e2e_aligned": 2850.6,
+          "e2e_balanced": 4632.8,
+          "gap": 0.3847,
+          "base_minus_phi0_sig_upper": -644.06
+        },
+        {
+          "phi": 0.875,
+          "e2e_aligned": 2145.4,
+          "e2e_balanced": 4579.0,
+          "gap": 0.5315,
+          "base_minus_phi0_sig_upper": -1324.29
+        },
+        {
+          "phi": 1.0,
+          "e2e_aligned": 1127.8,
+          "e2e_balanced": 4537.8,
+          "gap": 0.7515,
+          "base_minus_phi0_sig_upper": -2295.94
+        }
+      ],
+      "gap_monotone_nondecreasing": true,
+      "onset_phi": {
+        "sig": 0.75,
+        "gap5": 0.25,
+        "gap10": 0.375,
+        "gap20": 0.5
+      }
+    },
+    "heavy_poisson": {
+      "rows": [
+        {
+          "phi": 0.25,
+          "e2e_aligned": 4627.2,
+          "e2e_balanced": 4765.4,
+          "gap": 0.029,
+          "base_minus_phi0_sig_upper": -131.74
+        },
+        {
+          "phi": 0.375,
+          "e2e_aligned": 4437.2,
+          "e2e_balanced": 4752.0,
+          "gap": 0.0662,
+          "base_minus_phi0_sig_upper": -280.26
+        },
+        {
+          "phi": 0.5,
+          "e2e_aligned": 4157.8,
+          "e2e_balanced": 4704.8,
+          "gap": 0.1163,
+          "base_minus_phi0_sig_upper": -571.84
+        },
+        {
+          "phi": 0.75,
+          "e2e_aligned": 3059.0,
+          "e2e_balanced": 4677.0,
+          "gap": 0.3459,
+          "base_minus_phi0_sig_upper": -1650.0
+        },
+        {
+          "phi": 0.875,
+          "e2e_aligned": 2178.0,
+          "e2e_balanced": 4600.2,
+          "gap": 0.5265,
+          "base_minus_phi0_sig_upper": -2519.4
+        },
+        {
+          "phi": 1.0,
+          "e2e_aligned": 1085.0,
+          "e2e_balanced": 4528.8,
+          "gap": 0.7604,
+          "base_minus_phi0_sig_upper": -3564.29
+        }
+      ],
+      "gap_monotone_nondecreasing": true,
+      "onset_phi": {
+        "sig": 0.25,
+        "gap5": 0.375,
+        "gap10": 0.5,
+        "gap20": 0.75
+      }
+    }
+  },
+  "verdict": {
+    "P_ONSET_holds_all_laws": true,
+    "note": "P-ONSET (monotone gap) holds for every measured traffic law; the onset phi* itself is traffic-law dependent and is reported as a measured interval (gap criteria), not a closed form. The 'sig' criterion is a different reference (aligned vs the phi=0 anchor, which is itself aligned) and is recorded for completeness only."
+  }
+}

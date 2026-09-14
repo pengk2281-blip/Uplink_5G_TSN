@@ -1,3 +1,27 @@
+<!-- ============================================================
+     【文件标识】原论文全文提取稿（复现对象 / 唯一权威来源）
+     ------------------------------------------------------------
+     这是什么：本课题复现的**原论文**正文全文，由同目录 PDF 直接提取，
+               未做任何改写、未加任何批注，请勿把它当作本项目的写作草稿。
+     论文信息：Jian Zhao, Tao Wang, Haonan Tong, Nuocheng Yang,
+               Changchuan Yin, Dusit Niyato,
+               "A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN
+               in Industrial Internet of Things Systems",
+               IEEE Transactions on Cognitive Communications and
+               Networking (TCCN), Vol. 12, 2026.
+     来源 PDF：A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_
+               Industrial_Internet_of_Things_Systems.pdf （同目录，3.8 MB）
+     提取信息：全文 2559 行 / 83,636 字符 / 含 40 处 "Fig." 引用 /
+               IEEE 版权页脚 "Authorized licensed use limited to:
+               SOUTH CHINA UNIVERSITY OF TECHNOLOGY"（可据此校验完整性）。
+     ⚠️ 不要与下面这份混淆：
+       docs/paper_manuscript_draft.md —— 这是**本项目自己的手稿草稿**（v4.x），
+       不是原论文。两者内容不同，用途不同：
+         · paper.md                        → 复现靶子（原论文说什么）
+         · docs/paper_manuscript_draft.md  → 自己的产出（我们写了什么）
+     完整性自检：`wc -l paper.md` 应为 2559；若显著偏小说明提取不完整。
+     ============================================================ -->
+
 IEEE TRANSACTIONS ON COGNITIVE COMMUNICATIONS AND NETWORKING, VOLUME 12, 2026
 
 2339

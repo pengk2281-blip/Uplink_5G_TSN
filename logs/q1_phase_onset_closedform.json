@@ -1,0 +1,194 @@
+{
+  "probe": "tools/q1_phase_onset_closedform.py",
+  "model": {
+    "concentration_law": "w0(phi) = 1/K + phi*(1-1/K)",
+    "censored_response": "q(m) = 1-[1-exp(-(m-1)/N_CTU)]^(K_max+1)",
+    "closed_form": "phi* = (M0*/Lambda - 1/K)/(1 - 1/K)",
+    "onset_equation": "M0*(1-q(M0*)) = Lambda[1-(1-thr)q(Lambda/K)]",
+    "K": 4,
+    "K_MAX": 3,
+    "N_CTU": 16,
+    "fitted_constants": 0
+  },
+  "s1_concentration_check": {
+    "max_abs_residual": 0.0043,
+    "n_cells": 10,
+    "detail": [
+      {
+        "law": "heavy_beta",
+        "phi": 0.0,
+        "obs_w0": 0.2482,
+        "pred_w0": 0.25
+      },
+      {
+        "law": "heavy_beta",
+        "phi": 0.25,
+        "obs_w0": 0.4367,
+        "pred_w0": 0.4375
+      },
+      {
+        "law": "heavy_beta",
+        "phi": 0.5,
+        "obs_w0": 0.624,
+        "pred_w0": 0.625
+      },
+      {
+        "law": "heavy_beta",
+        "phi": 0.75,
+        "obs_w0": 0.8143,
+        "pred_w0": 0.8125
+      },
+      {
+        "law": "heavy_beta",
+        "phi": 1.0,
+        "obs_w0": 1.0,
+        "pred_w0": 1.0
+      },
+      {
+        "law": "heavy_poisson",
+        "phi": 0.0,
+        "obs_w0": 0.2487,
+        "pred_w0": 0.25
+      },
+      {
+        "law": "heavy_poisson",
+        "phi": 0.25,
+        "obs_w0": 0.4345,
+        "pred_w0": 0.4375
+      },
+      {
+        "law": "heavy_poisson",
+        "phi": 0.5,
+        "obs_w0": 0.6207,
+        "pred_w0": 0.625
+      },
+      {
+        "law": "heavy_poisson",
+        "phi": 0.75,
+        "obs_w0": 0.8136,
+        "pred_w0": 0.8125
+      },
+      {
+        "law": "heavy_poisson",
+        "phi": 1.0,
+        "obs_w0": 1.0,
+        "pred_w0": 1.0
+      }
+    ]
+  },
+  "laws": {
+    "heavy_beta": {
+      "Lambda_flows_per_sf": 49.702,
+      "model_gap": {
+        "0.25": 0.0694,
+        "0.5": 0.2675,
+        "0.75": 0.5421,
+        "1.0": 0.8171
+      },
+      "measured_gap_e2e": {
+        "0.25": 0.0714,
+        "0.5": 0.2149,
+        "0.75": 0.3847,
+        "1.0": 0.7515
+      },
+      "measured_gap_gb": {
+        "0.25": 0.1081,
+        "0.5": 0.3085,
+        "0.75": 0.5212,
+        "1.0": 0.822
+      },
+      "gap_rmse_vs_e2e": 0.0892,
+      "gap_rmse_vs_gb": 0.0302,
+      "onsets": [
+        {
+          "thr": 0.05,
+          "phi_measured_e2e": 0.25,
+          "phi_measured_gb": 0.25,
+          "phi_model_curve": 0.25,
+          "phi_closed_form": 0.2381,
+          "abs_error_vs_gb": 0.0,
+          "abs_error_cf_vs_gb": 0.0119
+        },
+        {
+          "thr": 0.1,
+          "phi_measured_e2e": 0.2998,
+          "phi_measured_gb": 0.25,
+          "phi_model_curve": 0.2887,
+          "phi_closed_form": 0.3075,
+          "abs_error_vs_gb": 0.0387,
+          "abs_error_cf_vs_gb": 0.0575
+        },
+        {
+          "thr": 0.2,
+          "phi_measured_e2e": 0.474,
+          "phi_measured_gb": 0.3646,
+          "phi_model_curve": 0.4149,
+          "phi_closed_form": 0.4244,
+          "abs_error_vs_gb": 0.0502,
+          "abs_error_cf_vs_gb": 0.0598
+        }
+      ]
+    },
+    "heavy_poisson": {
+      "Lambda_flows_per_sf": 50.061,
+      "model_gap": {
+        "0.25": 0.0693,
+        "0.5": 0.266,
+        "0.75": 0.5427,
+        "1.0": 0.8171
+      },
+      "measured_gap_e2e": {
+        "0.25": 0.029,
+        "0.5": 0.1163,
+        "0.75": 0.3459,
+        "1.0": 0.7604
+      },
+      "measured_gap_gb": {
+        "0.25": 0.0963,
+        "0.5": 0.271,
+        "0.75": 0.5004,
+        "1.0": 0.8282
+      },
+      "gap_rmse_vs_e2e": 0.1284,
+      "gap_rmse_vs_gb": 0.0258,
+      "onsets": [
+        {
+          "thr": 0.05,
+          "phi_measured_e2e": 0.3102,
+          "phi_measured_gb": 0.25,
+          "phi_model_curve": 0.25,
+          "phi_closed_form": 0.2376,
+          "abs_error_vs_gb": 0.0,
+          "abs_error_cf_vs_gb": 0.0124
+        },
+        {
+          "thr": 0.1,
+          "phi_measured_e2e": 0.4534,
+          "phi_measured_gb": 0.2553,
+          "phi_model_curve": 0.289,
+          "phi_closed_form": 0.3064,
+          "abs_error_vs_gb": 0.0338,
+          "abs_error_cf_vs_gb": 0.0511
+        },
+        {
+          "thr": 0.2,
+          "phi_measured_e2e": 0.5911,
+          "phi_measured_gb": 0.3984,
+          "phi_model_curve": 0.4161,
+          "phi_closed_form": 0.4225,
+          "abs_error_vs_gb": 0.0177,
+          "abs_error_cf_vs_gb": 0.0241
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "S1_holds": true,
+    "S1_max_abs_residual": 0.0043,
+    "gap_rmse_vs_gb_max": 0.0302,
+    "onset_max_abs_error_vs_gb": 0.0502,
+    "closed_form_onset_max_abs_error_vs_gb": 0.0598,
+    "fitted_constants": 0,
+    "note": "First-principles closed-form onset model with ZERO fitted constants (Lambda measured; N_CTU=16, K=4, K_max=3 from platform parameters). S1 (concentration law) is verified to the measurement resolution. The model is a 5G-DECODE model, so it is validated against the measured gb (5G-decoded) gap; the measured e2e gap is smaller because the TSN stage repairs part of the decode loss. The residual versus the gb gap is the SIC partial recovery and traffic-law burstiness that the pure collision response omits."
+  }
+}

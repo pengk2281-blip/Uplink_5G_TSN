@@ -1,5 +1,41 @@
 # TCCN 级正贡献论文标准（Uplink_5G_TSN 落地版）
 
+> 版本：v0.25（2026-09-12；v0.25 = L1/L2 入正文 + 证据清单，纯文档，无生产改动，
+> G0 443 tokens 0 diffs）：§II-A 增 Table II.1 标准锚定表 + numerology 偏差声明 + L2 解析
+> 对账段；新增附录 A「复现溯源与证据清单」（72 登记项 / 190 脚本 / 165 logs / 54 探针 /
+> G0 443-0）。**L3/L4 未做、不作外部效度主张**（附录 A + §VII-D 双处声明）。assumptions
+> 登记 R200，详见 roadmap rev28。
+> 版本：v0.24（2026-09-11；v0.24 = 修复因子 ρ 闭式化 + 可辨识性结论，解析+探针，无生产
+> 改动，G0 443 tokens 0 diffs）：TSN 转发率 $f(D)=e^{-D/D_0}$ 与流量律无关（$D_0\approx58.4$，
+> RMSE 0.042）；闭式 $\text{e2e\_gap}=1-x\,e^{-(D_b-D_r)/D_0}$（最大误差 0.073）；直接闭 ρ 病态
+> （最大误差 0.327）⇒ **ρ 不宜作独立建模目标**。assumptions 登记 R199，详见 roadmap rev27。
+> 版本：v0.23（2026-09-11；v0.23 = e2e × SNC 联合刻画，解析+探针，无生产改动，G0 443
+> tokens 0 diffs）：闸门 B 闭式 $\phi_{\text{adm}}=(Q_{\text{pending}}/\Lambda-1/K)/(1-1/K)=0.31$；
+> 阈值交叉 $\mathrm{thr}^*\approx0.10$（低于为 5G 受限、高于为 TSN 受限）；修复因子
+> $\rho=\text{e2e\_gap}/\text{gb\_gap}$ 实测 0.30–0.92（非闭式，待刻画跨子帧 CQF/AoS 记忆）。
+> assumptions 登记 R198，详见 roadmap rev26。
+> 版本：v0.22（2026-09-11；v0.22 = 相位坍缩 onset 闭式模型，解析+探针，无生产改动，
+> G0 443 tokens 0 diffs）：结构律 $w_0(\phi)=\frac{1}{K}+\phi(1-\frac{1}{K})$ 实测精确
+> （最大残差 0.0043）⇒ 闭式 $\phi^*(\mathrm{thr})=\frac{M_0^*/\Lambda-1/K}{1-1/K}$，零拟合
+> 常数；模型 gap vs 实测 gb gap 的 RMSE 0.030/0.026，onset 误差 ≤0.06。新结论：5G 解码
+> 层律无关、律依赖在 TSN 层。assumptions 登记 R197，详见 roadmap rev25。
+> 版本：v0.21（2026-09-11；v0.21 = 优化三连，docs+探针，无生产改动，G0 443 tokens
+> 0 diffs）：P1 SNC 严格性重构（时延界归因 CQF 周期同步 + 可容许条件 $b^{\text{ABP}}\le 24$，
+> $(\min,+)$ 仅用于积压界；3.050 ms 不变）；P2 相位坍缩半解析刻画（命题 P-ONSET 可证
+> + 新探针；不给出闭式 $\phi^*$）；P3 外部效度 L1 标准锚定表（发现 numerology $\mu=2$
+> 与 $S=8$ 在 3GPP $S=2^\mu$ 下不自洽，纯描述字段不影响结果）+ L2 闭式 vs 精确占用模型
+> 对账（最大相对误差 3.06e-2）；23 处 measured 中性化。assumptions 登记 R196，详见 roadmap
+> rev24。
+> 版本：v0.20（2026-09-11；v0.20 = 理论章硬错误订正，纯 docs 层数学订正，无新实验/
+> 无新量化 token，G0 443 tokens 0 diffs）：独立数学复核 rev20-22「五大理论支柱」订正
+> 三处硬错误——(i) 凸性客体由 $P_{\text{coll}}$（实为凹）改为负载加权泛函
+> $F(M) = M P_{\text{coll}}(M)$（$F''>0$ 当 $0<M<2N_{\text{CTU}}$）；(ii) 单 CTU 并发数
+> $P(U \le 2)$ $96.5\% \to \approx 92.9\%$、$P(U>3)$ $72.8\% \to 51.6\%$；(iii) 撤回
+> 5-nines 声明，改述为 $K_{\max}=3$ 帽下硬时延包络 4.050 ms（残余碰撞尾 $\approx 6.9\%$）。
+> 量化结论不变。assumptions 登记 R194，详见 roadmap rev23。
+> 同轮 R195（纯编辑）：手稿摘要 534 → 260 词（claim-critical 数字全保留，G0 443
+> tokens 0 diffs 不变）；策略文档新增 §六「外部效度评估与补强计划」；手稿 §VII-D
+> 局限清单 8 → 9 条（新增第 9 条「仿真证据 / 外部效度未决」）。
 > 版本：v0.19（2026-09-11；v0.19 = P0+P1 投稿前新颖性/理论加固，无新实验，
 > G0 443 tokens 0 diffs）：P0 关闭"最近邻文献只防 TSCH"残余缺口——§I-D TSN 段
 > 重构为三类最近邻并各写 delta，新增 [RW36] DESYNC(IPSN'07, pp.11-20,
@@ -787,7 +823,7 @@ x 2 场景 x 3run（300sf），主格点升级 1000sf。
 | 工件 | 要求 | 现状 |
 | --- | --- | --- |
 | 一键复现 | run_all 新协议脚本：数据生成->训练->e2e->成图->对表，含 --fast 冒烟 | 已完成：tools/run_templateB_repro.py（--list 32 行含 r175train 与 timetable；--fast 冒烟 2026-09-04 复跑 PASS=31/0/0/438s（31 fast 步 = r170..r184 + sum-r181/sum-r182/sum-r182c/sum-r182e/sum-r183 + probe-r182c + fig-g5/fig-regime/sum-load/sum-ext/timetable），r175train 默认不跑；--with-r175-train 已接线=并行全量训练两模型约 5.4-6h（实测 2.7h/模型），与 --fast 组合会拒绝以保护官方 ckpt） |
-| 版本锁 | requirements 带版本 + Python/OS 说明（本机 E:/miniconda，py>=3.10） | 已完成：requirements.txt 版本锁 + README/环境说明（2026-09-04） |
+| 版本锁 | requirements 带版本 + Python/OS 说明（本机 `C:\Users\KPP\miniconda3\envs\myenv`，py>=3.10） | 已完成：requirements.txt 版本锁 + README/环境说明（2026-09-04）。环境路径更正 2026-09-11：早期写的 `E:/miniconda` 是初始开发机路径，已不存在；本机实为 myenv（Python 3.10.20 / torch 2.13.0+cpu，与锁文件 torch 2.6.0+cu124 存在 CPU/版本差异） |
 | 模型元数据 | 每个 ckpt 附带 config/seed/episodes/sf/track（沿用现有 metadata.json） | 已具备，覆盖新模型 |
 | 登记 | 每个新协议/判词沿用 R 编号登记 assumptions.py | 已具备 |
 | identity | 每个探针继承被扩展格点逐位一致 | 已具备（D5-D8/E4/E5/E6 全过） |

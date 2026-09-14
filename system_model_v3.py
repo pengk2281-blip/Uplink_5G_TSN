@@ -220,6 +220,12 @@ class SystemParameters:
     ctu_allocation_mode: str = "shared"                # "shared": 64 CTUs across MCG + reserved slots（与 paper_public profile 对齐）
     scg_effective_mcg_slots: int = 4                  # Round 7 fix: 论文未提 SCG 因控制开销而有效时隙减少 (L2129-2146 只提"等下一子帧"). 改为 4 = mcg_ctu_slots, 与 MCG 对齐. 之前 3 是工程假设.
 
+    # --- Q1 Top-Tier Advancement: Continuous Fading, PCE, & Imperfect SIC (Pillars 4/5) ---
+    enable_continuous_fading: bool = False             # 默认关闭保持 100% 现有基线对齐
+    pce_sigma_db: float = 0.0                          # 开环功控误差残差标准差 (典型 1.0 ~ 3.0 dB)
+    sic_residual_chi: float = 0.0                      # 非理想 SIC 消除残余系数 (典型 0.01 ~ 0.10)
+
+
     # Flow mix assumption for [emergency stop, closed-loop control, level alarm].
     # The paper states closed-loop control is the main aperiodic flow but does
     # not publish exact proportions, so keep the assumption explicit.
@@ -367,7 +373,16 @@ class ChannelModel:
         channel_gain_sq = np.abs(channel_gain) ** 2
         # 正确公式: P * |h|^2 * L_m
         received_power = transmit_power_mw * channel_gain_sq * path_loss_linear
+
+        # 物理层连续衰落与 PCE (开环功控误差)
+        if getattr(self.params, 'enable_continuous_fading', False):
+            sigma_pce = getattr(self.params, 'pce_sigma_db', 0.0)
+            if sigma_pce > 0.0:
+                pce_factor = 10.0 ** (np.random.normal(0, sigma_pce) / 10.0)
+                received_power *= pce_factor
+
         return received_power
+
 
     def calculate_sinr(self, signal_power: float,
                         interference_powers: List[float],
@@ -499,11 +514,14 @@ class SICDecoder:
         singleton_total_power = sum(c['received_power'] for c in sorted_singletons)
         decoded_singleton_power = 0.0
 
+        # Q1 非理想 SIC 残余干扰消除系数 chi (仅在 enable_continuous_fading 为 True 时生效)
+        sic_chi = getattr(self.params, 'sic_residual_chi', 0.0) if getattr(self.params, 'enable_continuous_fading', False) else 0.0
+
         for ctu in sorted_singletons:
             power = ctu['received_power']
-            # 公式(9): 干扰 = 未解码singleton功率 + 所有collision CTU功率
+            # 公式(9): 干扰 = 未解码singleton功率 + 所有collision CTU功率 + 前级非理想SIC残余
             undecoded_singleton_power = singleton_total_power - decoded_singleton_power - power
-            interference = undecoded_singleton_power + collision_total_power
+            interference = undecoded_singleton_power + collision_total_power + (sic_chi * decoded_singleton_power)
             sinr = self.channel_model.calculate_sinr(
                 signal_power=power,
                 interference_powers=[interference] if interference > 0 else [],
@@ -516,6 +534,7 @@ class SICDecoder:
                 # Algorithm 2: 失败后break，后续更弱singleton也失败
                 failed.append(ctu['device_id'])
                 break
+
 
         # break后剩余未处理singleton标记为failed
         decoded_set = set(decoded)

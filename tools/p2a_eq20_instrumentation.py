@@ -15,7 +15,7 @@ update_window=1 / batch_size=1 / n_epochs=1 / update_interval=1):
   2. arm A 的 ratio0 漂移无方向性 / 熵无下降 → 无学习
   3. arm B 曲线上升 → 环境本身可学习, 病灶在 Eq.20 读法
 
-运行: E:/miniconda/python.exe tools/p2a_eq20_instrumentation.py
+运行: C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/p2a_eq20_instrumentation.py
 输出: logs/p2a_eq20_instrumentation.json
 """
 from __future__ import annotations

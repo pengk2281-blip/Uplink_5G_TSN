@@ -15,7 +15,7 @@ light 侧过冲, NormL1≈静态) 在两种口径下均成立, 数值作为 R68e
 原样保留。
 
 用法:
-  E:/miniconda/python.exe tools/r68d_fig67_agent_track.py \
+  C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/r68d_fig67_agent_track.py \
       --subframes 1000 --runs 3
 """
 from __future__ import annotations

@@ -10,7 +10,7 @@ A/B 同规模对照 (除 advantage_mode 外全部相同, 忠实六键 per-step):
   2. rb 的 diag: adv_std>0, ratio 有方向性漂移, 熵下降
   3. 环境与更新管线不变 → 差异全部来自 Eq.20 读法
 
-运行: E:/miniconda/python.exe tools/p2b_eq20_rb_validation.py
+运行: C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/p2b_eq20_rb_validation.py
 输出: logs/p2b_eq20_rb_validation.json
 """
 from __future__ import annotations

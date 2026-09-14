@@ -28,8 +28,8 @@ Part B 单变量对照 (每个变体有明确论文依据标注, 非数值搜索
 RNG 对齐: 每个 combo 在变体循环前保存 RNG 状态, 每个变体运行前恢复 →
 各变体看到完全相同的流到达/信道/agent 决策序列, 差异仅来自被改变的单个参数.
 
-用法 (沙箱内冒烟): E:/miniconda/python.exe tools/b4_beh_gb_diagnosis.py --quick
-生产 (经 schtasks): E:/miniconda/python.exe tools/b4_beh_gb_diagnosis.py \
+用法 (沙箱内冒烟): C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/b4_beh_gb_diagnosis.py --quick
+生产 (经 schtasks): C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/b4_beh_gb_diagnosis.py \
     --subframes 1000 --runs 3 --out logs/b4_beh_diagnosis.json
 """
 

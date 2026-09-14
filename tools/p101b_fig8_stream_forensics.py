@@ -39,7 +39,7 @@ VERDICT RULE (pre-registered here before running):
 Writes logs/p101b_fig8_stream_forensics.json. Reads/writes NO
 production files (models copied to logs/_p101b_models_oldstate/).
 
-Run:  E:/miniconda/python.exe tools/p101b_fig8_stream_forensics.py
+Run:  C:/Users/KPP/miniconda3/envs/myenv/python.exe tools/p101b_fig8_stream_forensics.py
 """
 from __future__ import annotations
 

@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>5G-TSN 上行相位对齐坍缩与确定性协同调度 · 答辩知识分析报告</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root {
+    --ink:#1A2230; --muted:#5A6B80; --line:#DCE3EC;
+    --blue:#0E3F8C; --blue2:#1E4FA8; --blue3:#3D7BD9;
+    --bg:#F4F7FC; --bg2:#E8EFF8;
+    --red:#C0392B; --green:#1E8449; --amber:#B7791F;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background:#fff; color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;
+    font-size:15.5px; line-height:1.9;
+    max-width:900px; margin:0 auto; padding:40px 28px 100px;
+  }
+  h1 {
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:30px; color:var(--blue); text-align:center;
+    line-height:1.5; margin:0 0 8px; letter-spacing:.5px;
+  }
+  .subtitle { text-align:center; color:var(--muted); font-size:15px; margin-bottom:6px; }
+  .meta {
+    text-align:center; color:var(--muted); font-size:13.5px;
+    padding-bottom:22px; border-bottom:3px solid var(--blue2); margin-bottom:34px;
+  }
+  h2 {
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:23px; color:#fff; background:var(--blue);
+    padding:10px 18px; border-radius:6px;
+    margin:52px 0 22px; line-height:1.4;
+  }
+  h3 {
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:19px; color:var(--blue); margin:30px 0 12px;
+    padding-left:12px; border-left:5px solid var(--blue3); line-height:1.5;
+  }
+  h4 {
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:16.5px; color:var(--blue2); margin:22px 0 8px;
+  }
+  h5 {
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:15.5px; color:var(--blue2); margin:20px 0 6px;
+    padding-left:10px; border-left:3px solid #9BB0CC;
+  }
+  .sis { background:#F5F3FA; border:1px solid #DEDAEC; border-left:5px solid #7A6BB5;
+         border-radius:6px; padding:13px 18px; margin:16px 0; font-size:14.6px; }
+  p { margin:10px 0; text-align:justify; }
+  strong { color:#0B2E63; font-weight:700; }
+  em { font-style:normal; background:linear-gradient(transparent 62%, #CFE0F7 62%); padding:0 2px; }
+  code {
+    font-family:"Cascadia Mono",Consolas,monospace; font-size:13.5px;
+    background:#EFF3F9; color:#0B3D91; padding:1.5px 6px; border-radius:4px;
+    border:1px solid #DCE6F2;
+  }
+  ul, ol { margin:10px 0; padding-left:26px; }
+  li { margin:6px 0; }
+  table {
+    width:100%; border-collapse:collapse; margin:16px 0; font-size:14px;
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+  }
+  th { background:var(--blue); color:#fff; padding:9px 10px; text-align:left; font-weight:600; border:1px solid #0B2E63; }
+  td { padding:8px 10px; border:1px solid var(--line); vertical-align:top; }
+  tbody tr:nth-child(even) { background:var(--bg); }
+  .box { background:var(--bg); border:1px solid var(--line); border-left:5px solid var(--blue3); border-radius:6px; padding:14px 20px; margin:18px 0; }
+  .box.plain { border-left-color:#9BB0CC; }
+  .box.warn { background:#FDF6E7; border-left-color:var(--amber); border-color:#F0E0BC; }
+  .box.key { background:#EAF2FD; border-left-color:var(--blue); }
+  .box.danger { background:#FDF0EE; border-left-color:var(--red); border-color:#F0D5D0; }
+  .box .t { font-family:"Heiti SC","Microsoft YaHei",sans-serif; font-weight:700; color:var(--blue); display:block; margin-bottom:6px; font-size:15.5px; }
+  .box.warn .t { color:var(--amber); }
+  .box.danger .t { color:var(--red); }
+  .analogy { background:#F2F8F3; border:1px dashed #A8CDB0; border-radius:6px; padding:13px 18px; margin:14px 0; font-size:14.6px; }
+  .analogy .t { font-family:"Heiti SC","Microsoft YaHei",sans-serif; font-weight:700; color:var(--green); display:block; margin-bottom:5px; }
+  .qa { margin:18px 0; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .qa .q { background:var(--bg2); padding:10px 16px; font-weight:700; font-family:"Heiti SC","Microsoft YaHei",sans-serif; color:var(--blue); font-size:15.5px; border-bottom:1px solid var(--line); }
+  .qa .a { padding:12px 16px; }
+  .fig { margin:22px 0; text-align:center; }
+  .fig svg { max-width:100%; height:auto; }
+  .fig .cap { font-size:13.5px; color:var(--muted); margin-top:8px; font-family:"Heiti SC","Microsoft YaHei",sans-serif; }
+  .num { font-family:"Heiti SC","Microsoft YaHei",sans-serif; font-weight:700; color:var(--blue2); }
+  .pos { color:var(--red); font-weight:700; }
+  .neg { color:var(--green); font-weight:700; }
+  hr { border:none; border-top:1px solid var(--line); margin:40px 0; }
+  .toc { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:20px 28px; margin:0 0 34px; }
+  .toc h3 { margin:0 0 12px; border:none; padding:0; }
+  .toc ol { margin:0; padding-left:22px; }
+  .toc li { margin:7px 0; font-family:"Heiti SC","Microsoft YaHei",sans-serif; font-size:15px; }
+  .toc a { color:var(--ink); text-decoration:none; }
+  .toc a:hover { color:var(--blue2); text-decoration:underline; }
+  .cheat { background:#0E3F8C; color:#fff; border-radius:8px; padding:20px 26px; margin:20px 0; }
+  .cheat h3 { color:#fff; border-left-color:#8FB8F0; margin-top:0; }
+  .cheat code { background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.3); }
+  .cheat strong { color:#FFD98A; }
+  .cheat td, .cheat th { border-color:rgba(255,255,255,.25); }
+  .cheat th { background:rgba(255,255,255,.12); }
+  .cheat tbody tr:nth-child(even) { background:rgba(255,255,255,.06); }
+  .srcline { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>5G-TSN 上行相位对齐坍缩与确定性协同调度<br>答辩知识分析报告</h1>
+<div class="subtitle">从零基础到能对答如流 · 前置知识 → 方法剖析 → 难点通俗解读 → 答辩演练</div>
+<div class="meta">配套材料：开题报告.docx ｜ 开题汇报.pptx ｜ 本报告<br>阅读建议：第一次通读第 1–3 章建立直觉；第 4–7 章是硬核；第 8 章讲"创新点 + 论文叙事 + 26 个答辩问答"，留到答辩前一晚；附录是数字速查表</div>
+
+<div class="box key">
+<span class="t">这份报告想帮你解决什么</span>
+<p>你现在手上有开题报告和 PPT，但里面有很多词——<code>免授权 NOMA</code>、<code>SIC</code>、<code>CQF</code>、<code>相位对齐坍缩</code>、<code>ABP</code>、<code>f-EDF</code>、<code>有效到期</code>、<code>容量上界</code>——如果只是背下来，老师追问一句就露馅了。</p>
+<p>这份报告做三件事：<strong>第一</strong>，把每个术语背后的物理场景讲清楚，让你知道它<em>为什么存在</em>；<strong>第二</strong>，把这个课题做了什么、每一步为什么必须这么做，用一条逻辑线串起来；<strong>第三</strong>，把老师最可能问的 <strong>26 个问题</strong>连答案一起给你。</p>
+<p>另外，8.7 节单独提供一条<strong>论文叙事线</strong>——用学术论文惯用的"发现空白 → 提出方法 → 证明有效"框架把这份工作的价值重新讲一遍。当你需要回答"你这个工作有什么意义"这类问题时，那一节会是最直接的弹药。</p>
+<p>读完之后，你应该能做到：随便挑一个数字，你说得出它的含义、来源和它想证明什么。</p>
+</div>
+
+<div class="toc">
+<h3>目录</h3>
+<ol>
+<li><a href="#c1">第一章　先看懂舞台：5G-TSN 到底在干什么</a></li>
+<li><a href="#c2">第二章　入门必懂的 12 个术语（通俗版）</a></li>
+<li><a href="#c3">第三章　这个课题发现了什么问题</a></li>
+<li><a href="#c4">第四章　工作一：复现原方案——为什么必须先做这一步</a></li>
+<li><a href="#c5">第五章　工作二：相位对齐坍缩的成因分析</a></li>
+<li><a href="#c6">第六章　工作三与工作四：两条修复机制（本课题的核心）</a></li>
+<li><a href="#c7">第七章　工作五与工作六：理论刻画与学习层的定位</a></li>
+<li><a href="#c8">第八章　诚实边界、创新点与答辩演练</a></li>
+<li><a href="#c9">附录　数字速查表 + 概念自查表</a></li>
+</ol>
+</div>
+
+<h2 id="c1">第一章　先看懂舞台：5G-TSN 到底在干什么</h2>
+
+<h3>1.1 一个具体的工厂场景</h3>
+
+<p>想象一个现代化的汽车焊装车间。车间里有几千个传感器、执行器、机器人，它们需要互相通信。这件事有个硬性要求：<strong>迟到等于失败</strong>。</p>
+
+<p>比如一条"紧急停机"指令，如果 1 毫秒内没送到，机械臂可能已经把工人夹伤了；一个"闭环控制"的反馈信号，如果 2 毫秒内没回来，控制回路就会失稳。注意这里的关键词——不是"平均 1 毫秒"，而是<strong>每一条都必须 1 毫秒内到</strong>。这就是"硬实时"（hard real-time）的意思。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+这和看视频卡顿完全是两回事。看视频时偶尔卡一下，你只是皱下眉头；工业控制里"偶尔"晚一次，就是事故。<br>
+所以这类系统设计的不是"平均速度"，而是<strong>最坏情况下的保证</strong>——这也是为什么后面会出现"置信区间""上界""不可恢复"这种词：工程上要的不是"通常挺好"，而是"最坏也坏不到哪去"。
+</div>
+
+<p>传统上，这种高可靠通信靠<strong>有线网络</strong>实现，具体是工业以太网里的一套标准叫 <strong>TSN</strong>（Time-Sensitive Networking，时间敏感网络）。TSN 的厉害之处在于它给每条流安排好"时间表"，让数据在确定的时间到达，就像列车按时刻表发车。</p>
+
+<p>但工厂要无线化——机器人要移动、产线要重组、布线成本高。于是有了 <strong>5G-TSN 融合</strong>：用 5G 替掉"最后一根线"，让 5G 网络表现得像一根"看不见的网线"。</p>
+
+<div class="box key">
+<span class="t">5G-TSN 的一句话定义</span>
+把 5G 网络当成 TSN 网络里的一个<strong>透明的桥</strong>（transparent bridge）：对上层 TSN 来说，数据经过 5G 就像经过一段普通网线，看不出区别。3GPP R16/R17 就是干这件事的标准。
+</div>
+
+<div class="box warn">
+<span class="t">为什么这个"透明"很难做到</span>
+有线网络里，数据沿着一根线走，什么时候到是确定的。无线网络里，几十个设备对着同一段频谱发数据，会互相干扰、互相碰撞，谁成功谁失败带随机性。<br>
+<strong>一句话概括本课题的舞台</strong>：一边是要求"绝对准时"的工业业务，一边是"天生不确定"的无线信道，中间还要跨越两个不同节奏的网络（无线 1 毫秒一帧、有线更细的时隙）。这个落差就是所有问题的来源。
+</div>
+
+<div class="fig"><svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#5A6B80"/>
+    </marker>
+  </defs>
+  <rect x="12" y="24" width="132" height="240" rx="8" fill="#F4F7FC" stroke="#C9D6E8"/>
+  <text x="78" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3F8C">工业设备</text>
+  <text x="78" y="63" text-anchor="middle" font-size="11" fill="#5A6B80">10000–50000 台</text>
+  <rect x="26" y="76" width="104" height="34" rx="5" fill="#fff" stroke="#9BB0CC"/>
+  <text x="78" y="97" text-anchor="middle" font-size="11.5" fill="#1A2230">周期传感器</text>
+  <rect x="26" y="118" width="104" height="34" rx="5" fill="#fff" stroke="#9BB0CC"/>
+  <text x="78" y="139" text-anchor="middle" font-size="11.5" fill="#1A2230">报警触发器</text>
+  <text x="78" y="176" text-anchor="middle" font-size="10.5" fill="#8B97A8">周期 1 / 2 / 5 ms</text>
+  <text x="78" y="192" text-anchor="middle" font-size="10.5" fill="#8B97A8">截止 1 / 2 / 5 ms</text>
+  <line x1="148" y1="144" x2="190" y2="144" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="168" y="134" text-anchor="middle" font-size="10" fill="#5A6B80">空口</text>
+  <rect x="194" y="24" width="150" height="240" rx="8" fill="#EAF2FD" stroke="#8FB8F0" stroke-width="1.6"/>
+  <text x="269" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3F8C">5G 基站 gNB</text>
+  <rect x="208" y="60" width="122" height="40" rx="5" fill="#fff" stroke="#8FB8F0"/>
+  <text x="269" y="78" text-anchor="middle" font-size="11" fill="#1A2230">免授权竞争池</text>
+  <text x="269" y="93" text-anchor="middle" font-size="10" fill="#5A6B80">64 CTU / 4 起始时隙</text>
+  <rect x="208" y="108" width="122" height="40" rx="5" fill="#fff" stroke="#8FB8F0"/>
+  <text x="269" y="126" text-anchor="middle" font-size="11" fill="#1A2230">NOMA + SIC 解码</text>
+  <text x="269" y="141" text-anchor="middle" font-size="10" fill="#5A6B80">门限 −3 dB</text>
+  <rect x="208" y="156" width="122" height="40" rx="5" fill="#fff" stroke="#8FB8F0"/>
+  <text x="269" y="174" text-anchor="middle" font-size="11" fill="#1A2230">GB 失败重传</text>
+  <text x="269" y="189" text-anchor="middle" font-size="10" fill="#5A6B80">最多 3 次</text>
+  <text x="269" y="222" text-anchor="middle" font-size="10.5" fill="#B7791F">第 1 个瓶颈</text>
+  <text x="269" y="238" text-anchor="middle" font-size="10.5" fill="#B7791F">子帧级到达波形</text>
+  <line x1="344" y1="144" x2="386" y2="144" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="365" y="134" text-anchor="middle" font-size="10" fill="#5A6B80">突发</text>
+  <rect x="390" y="24" width="150" height="240" rx="8" fill="#FDF6E7" stroke="#E0C88A" stroke-width="1.6"/>
+  <text x="465" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#B7791F">TSN 转换网关</text>
+  <rect x="404" y="60" width="122" height="40" rx="5" fill="#fff" stroke="#E0C88A"/>
+  <text x="465" y="78" text-anchor="middle" font-size="11" fill="#1A2230">AoS 门控</text>
+  <text x="465" y="93" text-anchor="middle" font-size="10" fill="#5A6B80">准入判定</text>
+  <rect x="404" y="108" width="122" height="40" rx="5" fill="#fff" stroke="#E0C88A"/>
+  <text x="465" y="126" text-anchor="middle" font-size="11" fill="#1A2230">批服务队列</text>
+  <text x="465" y="141" text-anchor="middle" font-size="10" fill="#5A6B80">每时隙只能发 3 条</text>
+  <rect x="404" y="156" width="122" height="40" rx="5" fill="#fff" stroke="#E0C88A"/>
+  <text x="465" y="174" text-anchor="middle" font-size="11" fill="#1A2230">CQF 乒乓转发</text>
+  <text x="465" y="189" text-anchor="middle" font-size="10" fill="#5A6B80">鲜度窗口 2 个时隙</text>
+  <text x="465" y="222" text-anchor="middle" font-size="10.5" fill="#B7791F">第 2 个瓶颈</text>
+  <text x="465" y="238" text-anchor="middle" font-size="10.5" fill="#B7791F">时隙级服务顺序</text>
+  <line x1="540" y1="144" x2="582" y2="144" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar)"/>
+  <rect x="586" y="94" width="82" height="100" rx="8" fill="#F2F8F3" stroke="#A8CDB0"/>
+  <text x="627" y="126" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E8449">控制器</text>
+  <text x="627" y="146" text-anchor="middle" font-size="10" fill="#5A6B80">按期到达</text>
+  <text x="627" y="162" text-anchor="middle" font-size="10" fill="#5A6B80">= 成功</text>
+  <text x="340" y="304" text-anchor="middle" font-size="11.5" fill="#5A6B80">端到端成功数 = 一条业务从产生到被控制器收到、且没超时 —— 这就是全文的评分标准</text>
+</svg><div class="cap">图 1　本课题的系统全景：业务从工业设备出发，穿过 5G 空口，再由 TSN 网关转到控制器。两个环节各有一次"堵车"，本课题要处理的两个瓶颈分别在这里。</div></div>
+
+<h3>1.2 为什么会有"两个瓶颈"</h3>
+
+<p>看图 1 最下面的两行字，那是本课题最核心的观察之一：</p>
+
+<ul>
+<li><strong>第一个瓶颈在 5G 空口</strong>——设备什么时候发数据，决定了它们是否互相碰撞。如果几千台设备都在同一瞬间发，就会撞成一团，基站解码不出来。</li>
+<li><strong>第二个瓶颈在 TSN 网关</strong>——就算空口全解出来了，这些数据会<em>一批同时</em>涌进网关。网关每个时隙只能发 3 条（这是硬件决定的），单子太多就得排队，排太久就超时作废。</li>
+</ul>
+
+<p>关键在于：<strong>解决第一个瓶颈的做法，可能会加重第二个瓶颈。</strong>这是本课题反复强调的一句话——"空口无碰撞 ≠ 端到端最优"。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+想象高速路口有两个收费站，中间只有 100 米。<br>
+第一个收费站的策略是"让所有车错开时间通过"，结果车流被压得又扁又长；第二个收费站每次只能放 3 辆。<br>
+如果你为了"让第一站不堵"而把所有车都调成同一时间到，第一站确实顺畅了，但第二站门口立刻排起长队。<br>
+<strong>本课题的一层机制（ABP）做的就是把车流从"一坨"改成"均匀铺开"，让两个收费站都舒服。</strong>
+</div>
+
+<h3>1.3 两个必须知道的名字</h3>
+
+<p>后面会反复出现两个缩写，先把它们记住：</p>
+
+<table>
+<thead><tr><th>缩写</th><th>全名</th><th>它是什么</th><th>打个比方</th></tr></thead>
+<tbody>
+<tr><td>TSN</td><td>Time-Sensitive Networking</td><td>工业有线网络的一套确定性标准，含"时间表调度""守时转发"等机制</td><td>铁路时刻表</td></tr>
+<tr><td>5G-TSN 融合</td><td>5G as a TSN bridge</td><td>让 5G 充当 TSN 里的一个桥/交换机</td><td>给铁路网加一段"无线隧道"</td></tr>
+<tr><td>gNB</td><td>gNodeB</td><td>5G 基站（终端连的那个设备）</td><td>车站调度中心</td></tr>
+<tr><td>e2e</td><td>end-to-end</td><td>端到端——从业务产生到被最终接收的整条链路</td><td>从发货到收货的全过程</td></tr>
+</tbody>
+</table>
+
+<div class="box key">
+<span class="t">本课题的评分标准</span>
+全文所有结论都以 <strong>e2e 端到端成功数</strong> 为准：一条业务从产生、经空口、过网关、最后被控制器收到<strong>且没超时</strong>，才算 1 条成功。中间的指标（空口解码成功率、网关排队长度）都只是过程指标。<br>
+这一点很重要，因为老师很可能问："你为什么不看空口指标？"答案就是：端到端才是用户真正能感知到的东西，中间任何一段好都不代表整体好。
+</div>
+
+<h3>1.4 本课题的六个工作一览</h3>
+
+<p>本课题一共做了六件事，后面第四到第七章分别讲它们。先把总账摆在这里——<strong>读到后面任何一章，都可以回这张表对一下"这件事在整体里排第几、是为了什么"</strong>。</p>
+
+<table>
+<thead><tr><th>#</th><th>工作</th><th>一句话职责</th><th>在报告里的位置</th></tr></thead>
+<tbody>
+<tr><td>工作一</td><td><strong>复现原方案</strong></td><td>把起点论文（TCCN 2026）完整重现出来，拿到一把可信的标尺。这是后面所有"提升了多少"的比较基准，<em>本身不作为创新点</em></td><td>第四章</td></tr>
+<tr><td>工作二</td><td><strong>成因分析</strong></td><td>用"守恒 + 相位受控"对照实验，把"假象"和"真问题"分开，确认性能下降的根源是<em>到达相位扎堆</em>，而不是周期类语义、不是随机化、也不是缺专用授权</td><td>第五章</td></tr>
+<tr><td>工作三</td><td><strong>无线侧机制 ABP / DBP</strong></td><td>用一行取模（ABP）及其加强版（DBP）把设备均匀铺到 K 个起始时隙，削平 5G 竞争池的到达波形；证明每类每时隙偏差 ≤ 1</td><td>第六章 6.1</td></tr>
+<tr><td>工作四</td><td><strong>网关侧机制 f-EDF</strong></td><td>在 TSN 网关按"有效到期"排序发送，解决批量到达造成的排队超时；用交换论证证明它逐条达到离线最优</td><td>第六章 6.2</td></tr>
+<tr><td>工作五</td><td><strong>解析刻画</strong></td><td>把实验规律上升为不含拟合常数的闭式解——结构规律、坍缩起点、跨层双约束边界、网关转发率</td><td>第七章 7.1</td></tr>
+<tr><td>工作六</td><td><strong>学习层定位</strong></td><td>如实测出学习方案的增益有界，据此提出"数据面确定性执行 / 认知面态势感知"的分工架构</td><td>第七章 7.2</td></tr>
+</tbody>
+</table>
+
+<div class="box plain">
+<span class="t">这六个工作之间的依赖关系</span>
+后一个工作的存在理由，都由前一个的结果逼出来：<br>
+<strong>一 → 二</strong>：先有可信标尺，才能做干净的归因（没有基线，差异说不清是方法造成的还是平台造成的）；<br>
+<strong>二 → 三、四</strong>：归因指出"相位扎堆"是根源，才决定了要修的是"到达波形"，而且因为瓶颈有<em>两处</em>（空口 + 网关），所以需要两条分工的机制；<br>
+<strong>三、四 → 五</strong>：机制跑通、效果测出来了，才能问"能不能提前算出来"——于是有了公式；<br>
+<strong>五 → 六</strong>：公式给出了与策略无关的确定性边界，才能反过来界定"学习该放在哪一层"。<br>
+这条链子是整份开题报告的骨架。答辩时如果被问"你的工作之间是什么关系"，按这个顺序讲即可。
+</div>
+
+<div class="box key">
+<span class="t">三个工作为什么成对出现</span>
+第六章的"工作三与工作四"、第七章的"工作五与工作六"是两对：<br>
+<strong>工作三 + 工作四</strong>是"修复对"——分别守在无线侧和网关侧，修的不是同一个失败原因，所以效果可以叠加（+87.6% / +75.9%）；<br>
+<strong>工作五 + 工作六</strong>是"定位对"——一个说明"现象能被算出来"（升格为理论），一个说明"学习该放在哪一层"（界定适用边界）。<br>
+理解这个配对关系，答辩时就不会把"工作三、工作四"误当成一个编号。
+</div>
+
+<h2 id="c2">第二章　入门必懂的 12 个术语（通俗版）</h2>
+
+<p>这一章是工具箱。你不用背，但要理解每个词<em>为什么存在</em>。建议边看边对照图 1。</p>
+
+<h3>2.1 无线侧的四件套</h3>
+
+<h4>① 免授权（Grant-Free，GF）</h4>
+<p>正常的 4G/5G，设备要发数据得先"申请"：发个请求 → 基站批准 → 分配资源 → 才能发。这套流程叫"授权"（grant）。问题是申请本身要花时间，工业业务 1 毫秒就到期，来不及。</p>
+<p><strong>免授权就是"不用申请，直接发"</strong>：基站预先划出一片资源，设备想发就发。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+授权制 = 去医院挂号，挂完号才能看病。<br>
+免授权 = 直接冲进急诊室。快是快了，但如果十个人同时冲进去，医生就不知道该救谁——这就是"碰撞"。
+</div>
+
+<h4>② NOMA（非正交多址）与 SIC（串行干扰消除）</h4>
+<p>免授权解决了"快"的问题，但带来了"撞"的问题。NOMA 是缓解碰撞的技术，核心思想有点反直觉：<strong>干脆允许大家用同一份资源，但用不同的"音量"发</strong>。</p>
+<p>基站收到的是叠加在一起的信号。它先挑出最强的那路信号解出来，然后<strong>把这个信号从总信号里减掉</strong>（这就是 SIC，Successive Interference Cancellation），剩下的信号里就少了这一路干扰；再解次强的，再减掉……一层层剥。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+SIC 特别像<strong>听一场多人同时说话的房间</strong>。<br>
+你先把声音最大的那个人听清楚，在脑子里"扣除"他的声音；然后你就更容易听清第二大声的人；再扣除……<br>
+这就是为什么它能多解出几路——但前提是每一路的声音要比后面所有路加起来还明显（本课题里这个门槛是 −3 dB）。
+</div>
+
+<h4>③ CTU（竞争传输单元）</h4>
+<p>免授权不是"随便发"，而是：基站把资源切成很多小格子，设备随机挑一个格子发。一个格子叫一个 <strong>CTU</strong>。</p>
+<p>本课题里：每帧共 <span class="num">64</span> 个 CTU，分成 <span class="num">4</span> 个起始时隙，所以<strong>每个时隙里有 16 个 CTU</strong>。如果两台设备挑了同一个 CTU，就是碰撞，两个都挂。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+把 CTU 想成<strong>停车场里的车位</strong>。<br>
+车（数据包）想停就停，但如果两辆车抢同一个车位，谁也停不进去。<br>
+车位总数固定（16 个/时隙），所以"同一时间来多少辆车"直接决定成功率——这就是为什么"到达时刻的分布"这么关键。
+</div>
+
+<h4>④ GB（Grant-Based）重传</h4>
+<p>免授权发送失败（撞了）怎么办？不能无限重试，因为工业业务有时间底线。本课题用的方案是：失败之后，基站用一种"点名"的方式，给它一次（或几次）重传机会。这种"事后补一次正规授权"的机制就叫 <strong>GB 增强</strong>。</p>
+<p>后面的 <code>GB 重传</code> 就是指这件事。它的意义是：免授权负责"快"，GB 负责"补救"。</p>
+
+<h3>2.2 有线侧的三件套</h3>
+
+<h4>⑤ CQF（循环队列转发）</h4>
+<p>TSN 的确定性靠"守时"实现。CQF（IEEE 802.1Qch）的做法是把时间切成周期，用两个（或多个）队列<strong>乒乓交替</strong>：</p>
+<ul>
+<li>这个周期到达的数据，进队列 A；</li>
+<li>下一个周期，队列 A 里的数据<strong>统一</strong>转发出去，同时新数据进队列 B；</li>
+<li>再下一个周期，队列 B 转发……</li>
+</ul>
+<p>这样每条数据的时延都被限制在一个到两个周期之内，<strong>与它前面排了多少队无关</strong>——这就是 CQF 带来的"有界时延"。本课题里 CQF 的周期是 <span class="num">0.25 ms</span>，一跳最多等 <span class="num">2</span> 个周期。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+CQF 就像<strong>固定班次的班车</strong>。<br>
+不管你几点到站，你最多等到下一班车来就走，绝不会因为"前面的人太多"而无限等下去。<br>
+这个"最多等 N 分钟"的保证，正是工业网络最看重的。
+</div>
+
+<h4>⑥ AoS 门控（Admission of Stream）</h4>
+<p>数据进 CQF 队列前，有一道<strong>准入检查</strong>：看这条流是否还在"保鲜期"内。已经不新鲜的数据，与其占着资源不如直接扔掉。</p>
+<p>本课题的实验发现了一个有意思的结论：<strong>这道门实际上几乎没起作用</strong>（"一直空跑"）——因为数据在到达它之前，要么还没过期，要么已经在更早的地方被丢弃了。这是一个重要的"排除性证据"，后面第五章会讲它的用途。</p>
+
+<h4>⑦ 批服务（Batch Service）</h4>
+<p>网关不是"来一条发一条"，而是<strong>每个时隙从队列里挑出 3 条（C=3）一起发出去，这 3 条内部谁先谁后无所谓</strong>。这叫批服务。</p>
+<p>这个细节看着不起眼，但它是本课题机制二（f-EDF）能成立的关键前提——因为"经典 EDF 理论"假设的是单处理器、逐条处理，和这里不一样。老师如果问"你这不是教科书 EDF 吗"，答案就在这里。</p>
+
+<h3>2.3 本课题自己造的词</h3>
+
+<h4>⑧ 相位（Phase）与 φ（周期占比）</h4>
+<p>工业业务有两类：</p>
+<ul>
+<li><strong>周期业务</strong>：传感器每一固定时间报一次（比如每 1 ms 报一次），像心跳一样规律。这类业务<em>什么时候发</em>是可预测的。</li>
+<li><strong>事件业务</strong>：报警、突发指令，什么时候来不知道，是随机的。</li>
+</ul>
+<p>一个子帧（1 ms）里有 4 个可发送的时隙。周期业务如果不受干预，会自然而然地<strong>都落在第一个时隙 slot 0</strong>——因为大家的心跳是同步的，一起开始、一起发。</p>
+<p><strong>φ（读作 phi）就是"周期业务占总业务的比例"</strong>，从 0（全事件）到 1（全周期）。这是本课题最重要的一个自变量。</p>
+
+<h4>⑨ 相位对齐坍缩（Phase-Alignment Collapse）</h4>
+<p>这是本课题<strong>命名的现象</strong>。含义是：当周期业务的占比升高到一定程度，所有周期业务都挤在 slot 0，导致 slot 0 严重过载、其余时隙闲置，系统吞吐<strong>突然整体塌下来</strong>。</p>
+<p>"坍缩"这个词就是形容这种"不是慢慢变差，而是塌方式下降"的特征。第三章会详细讲它的边界在哪。</p>
+
+<h4>⑩ 守恒（Conservation）</h4>
+<p>做对照实验的基本要求：<strong>比较两种方案时，业务总量必须一样</strong>。不然"方案 A 比 B 好"可能只是因为 A 处理的数据少。</p>
+<p>本课题的"守恒生成器"保证：不管 φ 是多少，每帧的总业务量都对齐到同一个水平。这样才能确定差异真的来自"相位"，而不是"量"。</p>
+
+<div class="box warn">
+<span class="t">为什么"守恒"这件事花了大量篇幅</span>
+因为<strong>原方案早期报告的"性能下降 45–58%"里混入了假的成分</strong>。<br>
+原来的生成器把"平均周期"算成了 <code>1/E[T]</code>，而正确的应该是 <code>E[1/T]</code>。这两个数学上不相等，导致周期业务比例越高、实际生成的数据越多（多出 6.4%–25.0%）。<br>
+也就是说，那 45–58% 的下降里，有一部分是"数据变多了"而不是"排布不好了"。本课题把这个错误改掉，才发现真正的元凶是相位。
+</div>
+
+<h4>⑪ 到达均衡（Arrival Balancing）</h4>
+<p>把"什么时候到达"这件事<strong>主动安排均匀</strong>，而不是任其自然堆在一处。这是本课题两条机制共同的思想内核。</p>
+
+<h4>⑫ 确定性（Deterministic）</h4>
+<p>在这里特指：<strong>算法的输出只由输入的固定规则决定，不含随机数</strong>。同样的设备编号，任何时候算出来的都是同一个时隙。</p>
+<p>为什么强调这个？因为工业场景有两个要求：一是<strong>可复现</strong>（出问题了能查到原因），二是<strong>可证明</strong>（能数学上证明它一定满足某个性质）。随机算法做不到这两点。</p>
+
+<h2 id="c3">第三章　这个课题发现了什么问题</h2>
+
+<h3>3.1 原有研究的空白在哪</h3>
+
+<p>本课题的起点是一篇 2026 年发表在 IEEE TCCN 上的论文（Zhao 等人），它提出了一个很不错的免授权上行方案：MCG-GF-NOMA + GB 重传 + SIC + 强化学习配置参数 + TSN 侧 AoS/CQF。</p>
+
+<p>但它有一个隐含假设：<strong>它只建模了"事件业务"</strong>——也就是数据什么时候来是随机的。在这个假设下，数据天然分散，不会堆在一起，所以"什么时候发"这个问题根本不存在。</p>
+
+<p>而真实工厂里必然有大量<strong>周期业务</strong>（传感器心跳、控制回路）。加上这些业务后，情况完全变了。</p>
+
+<div class="box key">
+<span class="t">三个研究空白（这是开题报告的核心论点）</span>
+<p><strong>空白一：周期业务的"到达相位"从未被单独研究过。</strong>已有关于"混合流性能下降"的结论（比如下降 45–58%），把<em>负载统计误差</em>、<em>相位对齐</em>、<em>策略结构</em>三件事混在一起，谁也说不清到底是哪个在起决定作用。</p>
+<p><strong>空白二：缺少零开销、且带数学保证的相位放置方法。</strong>已有的思路各有代价：随机偏移牺牲确定性、逐突发授权随设备数爆炸、类分组启发式留有残差、学习调度器依赖观测和重新训练。</p>
+<p><strong>空白三：无线侧修好后，TSN 网关的残余失败没有被归因。</strong>已有 5G-TSN 工作多把网关当成一个"时延分布"，在空口就收工了，没人去查网关这边到底还卡在哪。</p>
+</div>
+
+<h3>3.2 现象：坍缩长什么样</h3>
+
+<p>本课题用"守恒 + 相位受控"的对照实验，把三件事干净地分开了。结论很清晰：</p>
+
+<div class="fig"><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <text x="120" y="20" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#C0392B">对齐时：全挤在 slot 0</text>
+  <text x="500" y="20" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E8449">均衡后：均匀铺开</text>
+  <g>
+    <text x="14" y="52" font-size="10.5" fill="#5A6B80">一个子帧（1 ms，含 4 个起始时隙）</text>
+    <rect x="14" y="58" width="60" height="46" rx="4" fill="#FBE9E7" stroke="#C0392B" stroke-width="1.6"/>
+    <rect x="74" y="58" width="60" height="46" rx="4" fill="#F4F7FC" stroke="#C9D6E8"/>
+    <rect x="134" y="58" width="60" height="46" rx="4" fill="#F4F7FC" stroke="#C9D6E8"/>
+    <rect x="194" y="58" width="60" height="46" rx="4" fill="#F4F7FC" stroke="#C9D6E8"/>
+    <text x="44" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="#C0392B">slot 0</text>
+    <text x="44" y="93" text-anchor="middle" font-size="10" fill="#C0392B">爆满</text>
+    <text x="104" y="80" text-anchor="middle" font-size="10" fill="#8B97A8">空</text>
+    <text x="164" y="80" text-anchor="middle" font-size="10" fill="#8B97A8">空</text>
+    <text x="224" y="80" text-anchor="middle" font-size="10" fill="#8B97A8">空</text>
+    <text x="134" y="124" text-anchor="middle" font-size="10.5" fill="#C0392B">大家抢同一批资源 → 互相碰撞 → 解码失败</text>
+    <text x="134" y="142" text-anchor="middle" font-size="10.5" fill="#C0392B">端到端损失 −68.1%（Beta）/ −77.3%（Poisson）</text>
+  </g>
+  <g>
+    <text x="380" y="52" font-size="10.5" fill="#5A6B80">同样多的业务，只是换了发送时刻</text>
+    <rect x="380" y="58" width="60" height="46" rx="4" fill="#E3F0E6" stroke="#1E8449"/>
+    <rect x="440" y="58" width="60" height="46" rx="4" fill="#E3F0E6" stroke="#1E8449"/>
+    <rect x="500" y="58" width="60" height="46" rx="4" fill="#E3F0E6" stroke="#1E8449"/>
+    <rect x="560" y="58" width="60" height="46" rx="4" fill="#E3F0E6" stroke="#1E8449"/>
+    <text x="410" y="80" text-anchor="middle" font-size="10" fill="#1E8449">1/4</text>
+    <text x="470" y="80" text-anchor="middle" font-size="10" fill="#1E8449">1/4</text>
+    <text x="530" y="80" text-anchor="middle" font-size="10" fill="#1E8449">1/4</text>
+    <text x="590" y="80" text-anchor="middle" font-size="10" fill="#1E8449">1/4</text>
+    <text x="500" y="124" text-anchor="middle" font-size="10.5" fill="#1E8449">每格人数相同 → 碰撞最少 → 全部解码成功</text>
+    <text x="500" y="142" text-anchor="middle" font-size="10.5" fill="#1E8449">端到端回到距纯事件流 −5.4% 以内</text>
+  </g>
+  <line x1="14" y1="170" x2="666" y2="170" stroke="#DCE3EC"/>
+  <text x="340" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#0E3F8C">关键：业务总量没变，变的是“到达相位”</text>
+  <text x="340" y="220" text-anchor="middle" font-size="11" fill="#5A6B80">所以修复的对象不是“业务类别”，而是“到达时刻的分布”</text>
+  <rect x="120" y="240" width="440" height="44" rx="6" fill="#EAF2FD" stroke="#8FB8F0"/>
+  <text x="340" y="258" text-anchor="middle" font-size="11" fill="#0B2E63">把总业务量固定不变、只改变相位 —— 这就是“守恒 + 相位受控对照”</text>
+  <text x="340" y="275" text-anchor="middle" font-size="11" fill="#0B2E63">只有这样，才能干净地把“相位”的作用单独摘出来</text>
+</svg><div class="cap">图 2　相位对齐坍缩的机制示意。左边是所有周期业务挤在 slot 0，右边是同量业务均匀铺开。两者的业务总量完全相同，只有到达时刻不同——性能却差了一大截。</div></div>
+
+<p>用数字说：在业务量完全相同的条件下，纯周期业务（φ=1）挤在 slot 0 时，端到端损失达到 <span class="neg">−68.1%</span>（Beta 到达）和 <span class="neg">−77.3%</span>（Poisson 到达）。而在 1000 子帧上复核，结果是 <span class="neg">−69.5%</span> 和 <span class="neg">−77.3%</span>，高度一致。</p>
+
+<div class="box plain">
+<span class="t">术语解释：Beta 到达 vs Poisson 到达</span>
+这是两种刻画"随机性"的数学分布，代表两类不同的业务特征：<br>
+<strong>Poisson（泊松）</strong>：事件之间完全独立、无记忆，最"均匀随机"的那类。适合建模纯报警。原文用的就是它。<br>
+<strong>Beta（贝塔）</strong>：分布更"尖锐"，事件倾向于成簇出现，比泊松更不均匀。本课题特意<strong>两种都测</strong>，是为了说明结论不依赖于某一种假设——这在答辩时是一个加分项。<br>
+经验规律：<strong>业务分布越"尖"（Beta），坍缩来得越早</strong>。
+</div>
+
+<h3>3.3 坍缩不是到处都发生——边界在哪里</h3>
+
+<p>这是本课题一个很"诚实"的地方：坍缩<strong>不是全局失效</strong>，它有明确的适用范围。老师如果问"是不是只要加周期业务就崩"，你要能立刻画出下面这张表。</p>
+
+<table>
+<thead><tr><th>到达类型</th><th>φ=0.25</th><th>φ=0.5</th><th>φ=0.75</th><th>φ=1.0</th><th>特征</th></tr></thead>
+<tbody>
+<tr><td>Beta</td><td>基本无影响</td><td>+0.3%（不明显）</td><td>开始坍缩 −19.4%</td><td><span class="neg">−68.1%</span></td><td>存在一个明显的"悬崖"，在 0.5–0.75 之间</td></tr>
+<tr><td>Poisson</td><td>−3.3%（已开始）</td><td>−13.1%</td><td>−36.1%</td><td><span class="neg">−77.3%</span></td><td>没有悬崖，一路持续变差</td></tr>
+</tbody>
+</table>
+
+<p>还有第二个维度：<strong>设备数量越多，坍缩来得越早</strong>（起点向左移动）。</p>
+
+<table>
+<thead><tr><th>到达类型</th><th>10k 设备</th><th>25k 设备</th><th>50k 设备</th></tr></thead>
+<tbody>
+<tr><td>Beta 的坍缩起点 φ*</td><td>1.0</td><td>0.75</td><td>0.75</td></tr>
+<tr><td>Poisson 的坍缩起点 φ*</td><td>0.75</td><td>0.5</td><td>0.5</td></tr>
+</tbody>
+</table>
+
+<div class="box plain">
+<span class="t">怎么理解"设备越多，坍缩越早"</span>
+设备多了，同一批资源要服务的人就多了，池子本来就更挤。这时候再把周期业务全塞进一个时隙，局部就更撑不住。<br>
+换句话说：<strong>坍缩是"拥挤程度"和"排布方式"共同的结果</strong>——池子越挤，排布方式的影响就越大。
+</div>
+
+<div class="box key">
+<span class="t">一句话记住这一章</span>
+真正的问题<strong>不是</strong>"周期业务本身有多坏"，而是"周期业务<strong>扎堆</strong>在同一时刻到达"。<br>
+证据：只要引入<em>任意的</em>相位扩散，端到端性能就能恢复到距纯事件业务 −5.4% 以内。<br>
+所以修复的对象是"到达相位"，而不是"业务类别"。——这也是第五章"改善效果的来源分析"要证明的核心。
+</div>
+
+<h2 id="c4">第四章　工作一：复现原方案 —— 为什么必须先做这一步</h2>
+
+<h3>4.1 复现不是"重复劳动"，是"造标尺"</h3>
+
+<p>开题报告里花了篇幅讲"我们完整复现了原论文的 Fig.5–12"。很多同学会问：复现不是抄作业吗，这能算工作？</p>
+
+<p>答案是：<strong>复现是为了拿到一把可信的标尺</strong>。你要主张"我们的机制更好"，就必须先证明：在同一套参数、同一套评测、同一个平台上，我们能把别人的结果<strong>一模一样地重现出来</strong>。否则你说"我更好"，老师第一句话就是"是不是你把别人的方案实现错了？"</p>
+
+<div class="box warn">
+<span class="t">复现的准确定位（务必理解，这是答辩高频追问点）</span>
+<strong>复现是本课题的工作基础，不作为创新点。</strong><br>
+它的作用有两个：一是<strong>可信度背书</strong>——证明我们的仿真平台忠实于原文；二是<strong>公平基线</strong>——后面所有"提升了多少"都是相对这个基线算的。
+</div>
+
+<h3>4.2 四个核对点与那一处偏差</h3>
+
+<p>复现的验证方式是：选四个有代表性的场景，把复现值与原论文报告值对比。</p>
+
+<table>
+<thead><tr><th>场景</th><th>指标</th><th>复现值</th><th>论文值</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>beta_light</td><td>峰值提升</td><td>13.09%</td><td>13.71%</td><td>通过</td></tr>
+<tr><td>beta_heavy</td><td>峰值提升</td><td>110.56%</td><td>约 100%（原文是定性描述）</td><td>通过</td></tr>
+<tr><td>poisson_light</td><td>总体提升</td><td>7.19%</td><td>8.68%</td><td>通过</td></tr>
+<tr><td>poisson_heavy</td><td>总体提升</td><td>47.29%</td><td>40.13%</td><td><span class="neg">偏差略大</span>（+7.16 个百分点）</td></tr>
+</tbody>
+</table>
+
+<p>前三个基本吻合。第四个差了 7 个多百分点，怎么处理？本课题的做法是<strong>主动查清并写在报告里</strong>：</p>
+
+<div class="box key">
+<span class="t">关于 poisson_heavy 那 +7.16 个百分点</span>
+排查后的结论是：<strong>我们实现的 GB 重传比原方案更有效</strong>，导致结果偏高。<br>
+这是一个"方向一致、程度不同"的偏差（我们和原文都观察到提升，只是幅度更大），<strong>不是复现错误</strong>，也不影响后续结论。<br>
+关键在于处理方式：<em>主动说明，不等着老师问</em>。答辩时如果你能主动讲这一点，印象分会明显不同——因为它展示了诚实的科研态度。
+</div>
+
+<h3>4.3 复现之外还建了什么</h3>
+
+<p>真正的准备工作是这一步：<strong>造出一个"守恒的混合业务生成器"</strong>。</p>
+
+<p>具体说，就是对每一个实验点，都根据公式 <code>n = round(φ · λ₀ / 0.62)</code> 计算需要生成多少条周期业务，从而保证：<strong>不管 φ 取什么值，每帧的总业务量都对齐到同样的水平</strong>。这是后面所有结论成立的地基。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+做菜实验：你想测"放糖多会不会更甜"。<br>
+错误的做法是：糖放得多的那锅，水也加得更多——那你到底在测糖还是测水量？<br>
+正确的做法是：<strong>其他所有配料严格相同，只改糖的量</strong>。<br>
+"守恒生成器"做的就是这件事：只改"排布方式"，其他一概不动。
+</div>
+
+<h2 id="c5">第五章　工作二：相位对齐坍缩的成因分析</h2>
+
+<h3>5.1 把"假象"和"真问题"分开</h3>
+
+<p>这一章是整个课题方法论最漂亮的部分，思路只有一句话：<strong>控制变量</strong>。</p>
+
+<p>本课题设计了三种相位模式做对照，三种模式下<strong>业务总数完全相同</strong>：</p>
+
+<ul>
+<li><strong>对齐（Aligned）</strong>：所有周期业务都放在 slot 0——这是原方案的自然配置。</li>
+<li><strong>随机（Random）</strong>：每台设备的相位随机打散。</li>
+<li><strong>抖动（Jitter）</strong>：每次发送时刻加一个小随机扰动。</li>
+</ul>
+
+<p>如果三者业务量一样、只有排布不同，那性能差异就<strong>只能</strong>归因于排布。同一种子下的配对偏差在 <span class="num">±3%</span> 以内、置信区间包含 0，说明这个控制是成功的。</p>
+
+<h3>5.2 关键结论：作用的是"相位"，不是"类别"</h3>
+
+<p>实验结果是：<strong>只要把相位打散，不管是随机还是抖动，端到端都能恢复到距纯事件业务 −5.4% 以内。</strong></p>
+
+<p>这句话的分量在于它的<em>排他性</em>。它一次性排除了三种候选解释：</p>
+
+<table>
+<thead><tr><th>候选解释</th><th>是否成立</th><th>证据</th></tr></thead>
+<tbody>
+<tr><td>"周期类语义"（周期业务天生更难处理）</td><td><span class="pos">排除</span></td><td>把周期业务打散后就恢复了，业务本身没变</td></tr>
+<tr><td>"随机化有效"（随机数带来了好处）</td><td><span class="pos">排除</span></td><td>后面会证明确定性的 ABP 也能达到同样的效果，甚至更好</td></tr>
+<tr><td>"需要专用授权"（得靠特殊资源才能救）</td><td><span class="pos">排除</span></td><td>专用无碰撞授权在网关处照样饱和（见下一章）</td></tr>
+<tr><td>"到达相位扎堆"</td><td><span class="pos">确认</span></td><td>所有证据都指向它</td></tr>
+</tbody>
+</table>
+
+<div class="box key">
+<span class="t">答辩金句（建议背下来）</span>
+"只要把相位分散开，端到端就能恢复到距事件流 −5.4% 以内。这说明起作用的是<strong>子帧级的到达均衡</strong>，而不是周期类语义、随机化或专用授权。"<br>
+—— 这句话同时回答了"问题是什么""不是由什么造成的""该怎么修"三个问题。
+</div>
+
+<h3>5.3 为什么必须做三种模式的对照，而不是一种</h3>
+
+<p>上面那张"排除表"看着简洁，但要让它成立，三种相位模式<strong>缺一不可</strong>。每种模式承担一个专门的排除任务，去掉任何一种，就有一条候选解释排不掉。这是本章方法论的核心，值得展开说清楚。</p>
+
+<table>
+<thead><tr><th>相位模式</th><th>它专门负责排除什么</th><th>假如没有它，会出现什么漏洞</th></tr></thead>
+<tbody>
+<tr><td><strong>对齐（Aligned）</strong></td><td>提供"问题确实存在"的基准——这是把周期业务全塞进 slot 0 时的最坏情形，其他两种模式都是相对它作比较</td><td>没有基准，就不知道"打散"到底改善了多少，"改善"这件事本身无从度量</td></tr>
+<tr><td><strong>随机（Random）</strong></td><td>排除"周期类语义"——证明只要把时刻打散、业务类型一个字没改，性能就能恢复</td><td>只剩对齐和抖动的话，老师会问："你把时刻抖动的同时是不是也改变了业务的成簇特性？"——那到底是相位在起作用还是别的？</td></tr>
+<tr><td><strong>抖动（Jitter）</strong></td><td>排除"随机化本身有效"——抖动只在原时刻上加一个小扰动，<em>不引入任何额外的随机分配机制</em>，如果它同样能恢复，就说明起作用的是"时刻被分散"这件事，而不是"用了随机数"</td><td>只剩对齐和随机的话，就无法区分"是打散有效"还是"是随机数这个工具有效"——而这两者的工程含义完全不同（后者意味着必须依赖随机数，前者意味着可以用确定性规则替代）</td></tr>
+</tbody>
+</table>
+
+<div class="analogy">
+<span class="t">打个比方：为什么要三个而不是两个</span>
+假设你想证明"考试成绩差是因为没睡好"，而不是因为"复习时间少"或"题目太难"。<br>
+你至少要组三组：<strong>照常组</strong>（基准，看问题存在不存在）、<strong>少睡组</strong>（只改睡眠，其他都不动）、<strong>对照组</strong>（不专门改，只打乱作息但复习时间也不变）。<br>
+只有"照常组 + 少睡组"，你没法排除"其实是那几天正好题目难"；只有"照常组 + 对照组"，你没法确认睡眠确实是原因。三个一起上，才能把话说死。<br>
+本课题的"对齐 / 随机 / 抖动"就是这三组——每一组都在排除一种"其实可能是别的原因"。
+</div>
+
+<p>而且这三种模式是<strong>严格的同量对照</strong>：三种模式下每帧生成的总业务量完全对齐（靠第四章那个守恒生成器保证），唯一的差别就是到达时刻的排布。<strong>这正是"控制变量"在工程实验里的标准做法。</strong></p>
+
+<div class="box key">
+<span class="t">控制成功的证据：±3% 与"含 0"（这一行要讲透）</span>
+对照实验是否成功的判据，不是"结果看起来合理"，而是一条可检验的硬标准：<br><br>
+<strong>第一，配对偏差在 ±3% 以内。</strong>做法是把同一批随机种子分别喂给三种模式，逐对比较。如果控制是干净的，那么"同一种子、不同相位模式"产生的<em>业务总数</em>应该几乎完全一致。实测同一个种子下两者的偏差都在 ±3% 以内——这说明"业务量"这个变量确实被锁死了。<br><br>
+<strong>第二，置信区间包含 0。</strong>这是更严格的判据。我们重复多次实验，得到"对齐 vs 打散"的差异分布，再算 95% 置信区间。如果区间包含 0，意味着我们<strong>无法排除</strong>"其实没有系统性差异、看到的波动只是随机"——换句话说，两种模式在<em>业务量</em>维度上确实没有可分辨的区别。<br><br>
+<strong>为什么这是好消息？</strong>因为这样一来，后面观察到的端到端性能差异就<strong>只可能来自到达时刻的排布</strong>。控制住了其他所有变量，剩下的那个变量就是原因。<br><br>
+<strong>答辩时怎么讲：</strong>老师如果质疑"你怎么知道你排除干净了"，答案就是这两条——"我们用同种子的配对检验，业务量差异在 ±3% 以内、置信区间包含 0；而端到端性能差异高达几十个百分点、置信区间不含 0。<em>等量的业务、完全不同的结果——差异只能归因于相位。</em>"
+</div>
+
+<div class="box warn">
+<span class="t">为什么在这一步上花这么多力气</span>
+因为这是整个课题<strong>唯一一次能"把原因钉死"的机会</strong>。<br>
+后面所有的机制设计（ABP/DBP、f-EDF）都建立在一个前提上："病根是到达相位扎堆"。如果这个前提站不住，那修得再好也只是"碰巧有用"，评审人一句"你怎么知道不是别的原因"就能问倒。<br>
+所以第五章虽然篇幅不长，但它是<strong>承重墙</strong>：前面第四章给了标尺，这里给了归因，后面第六、七章的两条机制和解析公式都挂在这面墙上。这也是为什么答辩时最该防的就是这一章——因为它一旦被动摇，后面的工作全部要重新解释。
+</div>
+
+<h3>5.4 本章的结论如何支撑后面两条机制</h3>
+
+<p>把这一章的结论和后面的工作接起来看，链条是这样的：</p>
+
+<table>
+<thead><tr><th>本章结论</th><th>它直接决定了后面什么</th></tr></thead>
+<tbody>
+<tr><td>病根是<strong>"到达相位扎堆"</strong>，不是业务类别</td><td>修复的对象就该是"到达时刻的分布"，而不是"业务类别"——这就是<strong>工作三（ABP/DBP）</strong>要削平的东西</td></tr>
+<tr><td>瓶颈有<strong>两处</strong>，且两处的失败原因不同</td><td>需要<strong>两条分工的机制</strong>而不是一条——于是有了<strong>工作四（f-EDF）</strong>守在网关侧</td></tr>
+<tr><td>把相位打散只能恢复到"距事件流 −5.4%"，仍有残差</td><td>这提示"空口修好 ≠ 端到端就好了"，必须继续追查网关侧——这正是<strong>第六章 6.2</strong>开头那段排除法要解决的问题</td></tr>
+<tr><td>"随机化有效"与"专用授权"都被排除</td><td>方法不必依赖随机数，也不必依赖额外信令——这给了<strong>零信令 + 确定性</strong>的设计方向（也就是 ABP 的基本形态）</td></tr>
+</tbody>
+</table>
+
+<div class="box plain">
+<span class="t">一句话衔接</span>
+第五章的结论可以压成一句话：<strong>"问题出在到达波形，而且有两个地方都在堵。"</strong><br>
+下一章要做的，就是<em>在两个堵点上各修一刀</em>——而且因为这两处的病因不同，所以这一刀只能各修各的，加起来才有效果。
+</div>
+
+<h2 id="c6">第六章　工作三与工作四：两条修复机制（本课题的核心）</h2>
+
+<p>找到问题之后就要解决问题。本课题有两条机制，分别守在两个瓶颈上。先看整体结构：</p>
+
+<div class="fig"><svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#5A6B80"/>
+    </marker>
+  </defs>
+  <rect x="70" y="16" width="540" height="62" rx="8" fill="#F0F5FC" stroke="#8FB8F0"/>
+  <text x="340" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3F8C">数据面（快 · 确定性 · 负责每一个包）</text>
+  <text x="340" y="60" text-anchor="middle" font-size="11" fill="#5A6B80">两条机制都在这里，全部不需要实时决策、不需要随机数</text>
+  <rect x="40" y="100" width="290" height="150" rx="8" fill="#EAF2FD" stroke="#1E4FA8" stroke-width="1.6"/>
+  <text x="185" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0E3F8C">机制一：ABP / DBP</text>
+  <text x="185" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：5G 基站侧（无线侧）</text>
+  <rect x="58" y="160" width="254" height="34" rx="5" fill="#fff" stroke="#8FB8F0"/>
+  <text x="185" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">slot(设备) = 设备编号 mod K</text>
+  <text x="185" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">就一行算术，把设备均匀分到 K 个时隙</text>
+  <text x="185" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：削平 5G 竞争池的到达波形</text>
+  <rect x="350" y="100" width="290" height="150" rx="8" fill="#FDF6E7" stroke="#B7791F" stroke-width="1.6"/>
+  <text x="495" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B7791F">机制二：f-EDF</text>
+  <text x="495" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：TSN 转换网关（有线侧）</text>
+  <rect x="368" y="160" width="254" height="34" rx="5" fill="#fff" stroke="#E0C88A"/>
+  <text x="495" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">有效到期 = min(到达+2, 截止)</text>
+  <text x="495" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">每时隙按这个键从小到大发 3 条</text>
+  <text x="495" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：过载时决定“先发谁”</text>
+  <line x1="185" y1="250" x2="185" y2="278" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <line x1="495" y1="250" x2="495" y2="278" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <rect x="70" y="282" width="540" height="48" rx="8" fill="#E3F0E6" stroke="#1E8449" stroke-width="1.6"/>
+  <text x="340" y="303" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E8449">两条机制修的失败原因不同，所以效果能叠加</text>
+  <text x="340" y="322" text-anchor="middle" font-size="11.5" fill="#1E8449">合起来相对坍缩基线修复 +87.6%（Beta）/ +75.9%（Poisson）</text>
+</svg><div class="cap">图 3　两条机制的配合关系。它们作用在不同位置、修复不同原因，所以效果可以叠加，而不是互相替代。</div></div>
+
+<h3>6.1 机制一：ABP —— 一行算术解决无线侧的扎堆</h3>
+
+<h4>机制本身</h4>
+<p>ABP（Arrival-Balanced Phase，到达均衡相位）的规则简单到让人意外：</p>
+
+<div class="box key" style="text-align:center;font-size:17px;padding:20px;">
+<code style="font-size:17px;">slot(设备) = 设备编号 mod K</code>
+</div>
+
+<p>就这么一行。设备编号是硬件固有的、基站本来就知道的。取模运算的结果就是一个 0 到 K−1 之间的数，正好对应到 K 个起始时隙之一。于是：</p>
+<ul>
+<li>编号 0、4、8、12…… 的设备 → slot 0</li>
+<li>编号 1、5、9、13…… 的设备 → slot 1</li>
+<li>以此类推，四组人数几乎完全相等</li>
+</ul>
+
+<div class="box key">
+<span class="t">为什么这个"简单"反而是优点</span>
+<p><strong>不需要信令</strong>：基站不用告诉设备该什么时候发，设备自己算就行。</p>
+<p><strong>不需要随机数</strong>：结果完全可复现，出了问题能查。</p>
+<p><strong>不需要收敛过程</strong>：一次成型，不像去同步协议那样要反复协商。</p>
+<p><strong>可以数学证明</strong>：因为规则是确定的，所以能证明它满足某个性质——这是后面 DBP 能给出"偏差不超过 1"这种硬结论的前提。</p>
+</div>
+
+<h4>效果（这组数字要记牢）</h4>
+
+<table>
+<thead><tr><th>对比对象</th><th>结果</th><th>这说明什么</th></tr></thead>
+<tbody>
+<tr><td>ABP 相对类分组方案 SRp</td><td><span class="pos">+1121±42</span> / <span class="pos">+988±36</span>（6 个场景置信区间均不含 0）</td><td>ABP 显著更好，不是偶然</td></tr>
+<tr><td>ABP 相对随机相位</td><td>6 个场景置信区间<strong>均含 0</strong></td><td>确定性规则<strong>已经达到随机扩散的上限</strong></td></tr>
+<tr><td>ABP 相对专用错峰授权（φ=1）</td><td><span class="pos">+1135±56</span> / <span class="pos">+1133±73</span></td><td>空口无碰撞 ≠ 端到端最优</td></tr>
+</tbody>
+</table>
+
+<div class="box plain">
+<span class="t">怎么读"±42"这个数字</span>
+这是 <strong>95% 置信区间</strong>。意思是：我们重复做了 5 次独立实验，得到的平均值是 +1121，波动范围是 ±42。<br>
+因为 <code>1121 − 42 = 1079 &gt; 0</code>，整个区间都在正数区，所以我们可以说"这个提升是统计上显著的，不是随机波动"。<br>
+反之，"置信区间含 0"意味着：我们<strong>无法排除</strong>"其实没差别、只是波动"这种可能。所以第二条结论的正确读法是"ABP 不比随机相位差，但也没更好"——这恰恰是我们要的：<em>用确定性规则免费拿到随机化的全部好处</em>。
+</div>
+
+<h4>加强版 DBP：同时管住两个层面</h4>
+
+<p>ABP 有一个细节问题：<code>编号 mod K</code> 保证了"总人数"均匀，但如果不同<em>类别</em>的设备（周期 1 ms 的和周期 5 ms 的）恰好都落在同一组编号上，那一组的构成就不均衡了。</p>
+
+<p><strong>DBP（Dual-Balanced Phase，双重均衡相位）</strong>解决的就是这个问题：用一张表同时满足两个条件——</p>
+<ul>
+<li><strong>每类设备</strong>在每个时隙的数量偏差 ≤ 1</li>
+<li><strong>所有设备总量</strong>在每个时隙的偏差 ≤ 1</li>
+</ul>
+<p>而且对任意设备编号、任意 K ≥ 2 都成立。这个性质叫命题 P1–P6，在 <span class="num">5120</span> 个组合上逐个直接数出来的（不是抽样验证，是<strong>穷举</strong>）。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+ABP 是"把 100 个人平均分到 4 个考场"——每个考场 25 人。<br>
+DBP 是"把 100 个人平均分到 4 个考场，而且保证每个考场里男生女生也差不多"——约束更强。<br>
+为什么需要更强的约束？因为不同类别的业务处理方式可能不同，如果某一类在某个时隙扎堆，还是会出问题。
+</div>
+
+<h3>6.2 机制二：f-EDF —— 网关过载时"先发谁"</h3>
+
+<h4>先找到真正的病根</h4>
+<p>无线侧修好之后，网关这边还有残余失败。本课题做了一件很严谨的事：<strong>先用排除法确定病根</strong>。</p>
+
+<table>
+<thead><tr><th>候选病根</th><th>排查结论</th></tr></thead>
+<tbody>
+<tr><td>准入控制有问题？</td><td>排除——AoS 门一直空跑（0/31k），根本没在拦东西</td></tr>
+<tr><td>注入时刻不对？</td><td>排除——调整注入时刻只带来 +0.02% 的改变</td></tr>
+<tr><td>5G 救援层不够？</td><td>排除——重排救援池的增益不显著</td></tr>
+<tr><td>"服务顺序"没管</td><td><span class="pos">确认——这才是杠杆</span></td></tr>
+</tbody>
+</table>
+
+<p>为什么"顺序"会变成问题？因为 <strong>5G 是一帧一批解出来的</strong>，这些数据会同时涌进网关。而网关每个时隙只能发 3 条。于是队列瞬间被塞满，排在后面的会一直等到超时。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+食堂只有一个窗口，每次只能打 3 份饭。<br>
+如果大家一窝蜂同时冲进来（5G 批量解码就是这个效果），队伍瞬间排到门外；排在后面的人等到饭菜都凉了（超时）还没打上。<br>
+如果<strong>按"谁最快要凉了"先给谁打</strong>，就能救回更多人——这就是 f-EDF。
+</div>
+
+<h4>机制：把两个截止时间合并成一个</h4>
+<p>网关这里的困难在于：一条业务其实受<strong>两个</strong>时间限制约束——</p>
+<ul>
+<li>CQF 的鲜度窗口：必须在网关到达后 2 个时隙内发出去（否则被丢弃）</li>
+<li>端到端截止：从产生到被控制器收到，总共不能超过 1/2/5 ms</li>
+</ul>
+<p>两个约束同时管着，处理起来很麻烦。本课题的关键简化是：<strong>把两个合并成一个</strong>——</p>
+
+<div class="box key" style="text-align:center;font-size:17px;padding:18px;">
+<code style="font-size:16px;">有效到期 e_f = min(网关到达 + 2, 端到端截止)</code>
+</div>
+
+<p>取两者的<em>较小值</em>，就是这条业务真正的"死线"。然后每时隙按这个死线升序服务（最早要到期的先发），到期时间相同就按等待时长排序。复杂度 <code>O(n log n)</code>——就是一个排序，网关本地就能做。</p>
+
+<div class="box plain">
+<span class="t">为什么这个"合并"是合理的（老师可能追问）</span>
+因为我们实测发现：<strong>对几乎每一条业务来说，都是 CQF 窗口先触发</strong>（实测"错过端到端截止"的数量是 0）。<br>
+也就是说，两个约束里总有一个先到，那不如直接取先到的那个作为唯一标准。这样既简化了算法，又没有任何损失。
+</div>
+
+<h4>效果与理论保证</h4>
+
+<table>
+<thead><tr><th>结论</th><th>数字</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>纯排序带来的增益</td><td><span class="pos">+753±16</span> / <span class="pos">+451±19</span></td><td>什么都不改，只是换个发送顺序</td></tr>
+<tr><td>彻底消除的损失</td><td>超时淘汰下降约 <span class="num">71%</span>；迟到注入和清除均为 0</td><td>这正是"无序注入"造成的那部分损失</td></tr>
+<tr><td>最优性（定理 1）</td><td>40 个场景<strong>全部</strong>与离线最优解完全相同（差距为 0）</td><td>不可能有比它更好的排序</td></tr>
+<tr><td>两条机制叠加</td><td>相对坍缩基线 <span class="pos">+87.6%</span> / <span class="pos">+75.9%</span></td><td>证明两者修的确实不是同一个问题</td></tr>
+</tbody>
+</table>
+
+<div class="box key">
+<span class="t">什么是"离线最优"和"定理 1"</span>
+<strong>离线最优</strong>指的是：假如我提前知道所有业务什么时候到、什么时候到期，用计算机暴力搜索出"理论上最多能救多少条"——这是天花板。<br>
+本课题的 f-EDF <strong>不需要预知未来</strong>，只用一条排序规则，结果与天花板<em>逐条完全相同</em>（40 个场景全部如此）。<br>
+证明方法叫<strong>交换论证</strong>：假设存在一个最优解在某个地方和 f-EDF 不一样，我们交换两条顺序，发现结果不会变差——反复交换就能把任意最优解变成 f-EDF，所以 f-EDF 就是最优的。<em>这是算法理论里的经典手法</em>。
+</div>
+
+<h4>还有一个"上限"要说清楚：容量上界</h4>
+<p>即使 f-EDF 做到了最优，仍然有残余损失。本课题用 <strong>Hall 定理 / 最小割</strong>（图论里的经典工具）证明：这些残余是<strong>与策略无关的硬上限</strong>——换任何排序、任何准入、任何学习算法，都救不回来。</p>
+<p>具体数字：每 300 个子帧有 <span class="num">1285</span>（Beta）/ <span class="num">1406</span>（Poisson）条业务无法按时完成。</p>
+
+<div class="analogy">
+<span class="t">打个比方</span>
+一栋楼有 100 个人要下楼，但只有一部电梯、每趟只能载 10 人、每小时只能跑 5 趟——那么一小时内最多只能送 50 人下来，剩下 50 人必然要等。<br>
+这个"50 人必然要等"不是管理不善造成的，而是<strong>物理条件决定的</strong>。换任何调度员都没用。<br>
+"容量上界"证明的就是这件事：<em>把"为什么修完还有残差"从一个"我们的锅"变成一个"可以证明的客观事实"</em>。
+</div>
+
+<h2 id="c7">第七章　工作五与工作六：理论刻画与学习层的定位</h2>
+
+<h3>7.1 把"测出来的规律"变成"能算的公式"</h3>
+
+<p>到目前为止，我们有了现象（坍缩）、有了修复方法（两条机制），但都还是"实验结论"。老师完全可能追问一句："<strong>你能提前算出来什么时候会坍缩吗？</strong>"</p>
+
+<p>如果答不上来，这个工作就只是"测了一堆实验"。所以这一章的目标是：把实验规律<strong>上升为解析公式</strong>——而且<em>不含任何拟合出来的常数</em>（这点极其重要，下面解释）。</p>
+
+<table>
+<thead><tr><th>结论</th><th>内容</th><th>精度</th></tr></thead>
+<tbody>
+<tr><td>① 结构规律</td><td>对齐时 slot 0 承担的业务占比满足 <code>w₀(φ) = 1/K + φ(1−1/K)</code></td><td>最大残差 0.0043</td></tr>
+<tr><td>② 坍缩起点的闭式解</td><td><code>φ*(thr) = (M₀*/Λ − 1/K)/(1 − 1/K)</code>，其中 M₀* 是某个标量方程的根</td><td>起点误差 ≤ 0.06</td></tr>
+<tr><td>③ 跨两级的双约束边界</td><td>第二道约束给出闭式 <code>φ_adm = 0.310</code>（Beta）/ <code>0.306</code>（Poisson）；两道约束在 <code>thr* ≈ 0.10</code> 处交叉</td><td>阈值交叉点约 0.10</td></tr>
+<tr><td>④ TSN 转发率闭式</td><td><code>f(D) = exp(−D/D₀)</code>，且 <code>D₀ ≈ 58.4</code> <strong>与业务分布无关</strong></td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="box key">
+<span class="t">"不含拟合常数"为什么是个大卖点</span>
+很多论文给出一个公式，但公式里的系数是"拿数据拟合出来的"——这等于把答案抄进了公式里，公式本身没有解释力。<br>
+本课题的公式里，每个量都来自<strong>平台已有的参数</strong>（N_CTU=16、K=4、K_max=3、实测的 Λ），没有一个是"调出来让它对上数据"的。<br>
+所以它不仅能描述<em>这次测到的</em>情况，还能<strong>预测没测过的情况</strong>——这才叫理论。
+</div>
+
+<p>这里面 ③ 值得单独说一下，因为它回答了一个跨层问题：</p>
+
+<div class="box plain">
+<strong>为什么会有"两道约束"？</strong><br>
+从 5G 侧看，业务太多会碰撞，所以 φ 不能太大——这是第一道约束。<br>
+从 TSN 侧看，涌进网关的业务太多会排队超时，所以 φ 也不能太大——这是第二道约束。<br>
+本课题算出两道约束各自的位置，发现它们在 <code>thr* ≈ 0.10</code> 处交叉：<em>要求严格时（阈值低），系统受限于 5G 侧；要求宽松时，受限于 TSN 侧</em>。<br>
+这句话的意思是：<strong>你优化哪一边，取决于你的实际需求</strong>——这就是"跨层设计"的具体含义。
+</div>
+
+<h3>7.2 学习层：一个"不讨好但正确"的结论</h3>
+
+<p>原方案用了强化学习（CMA-PPO）来配置参数。本课题做了一个对照实验，结果<strong>不太符合当下的潮流</strong>：</p>
+
+<table>
+<thead><tr><th>场景</th><th>学习相对静态方案的增益</th></tr></thead>
+<tbody>
+<tr><td>Beta，φ=0.75</td><td>+4.3%</td></tr>
+<tr><td>Poisson，φ=0.75</td><td>+2.6%</td></tr>
+<tr><td>Beta，φ=1</td><td>+1.6%</td></tr>
+<tr><td>Poisson，φ=1</td><td><span class="neg">−12.4%（转负）</span></td></tr>
+</tbody>
+</table>
+
+<p>也就是说：<strong>学习带来的增益很小，而且在相位失配的时候反而变成损失。</strong></p>
+
+<div class="box warn">
+<span class="t">答辩时怎么讲这个"负面结论"（很关键）</span>
+<p><strong>第一，不要慌。</strong>这不是"我没调好"，而是本课题主动去测、并如实报告的结果。</p>
+<p><strong>第二，措辞要限定。</strong>必须说"<em>在本平台的 CMA-PPO 实现下</em>增益有界"——不能说"强化学习没用"。这是审稿红线，也是学术诚信。</p>
+<p><strong>第三，把它转成正面价值。</strong>正因为测出学习增益有限，本课题才能提出那个架构主张：<strong>数据面用确定性机制（快、可证明），认知面用学习做态势感知（慢、只观测不控包）</strong>。</p>
+<p><strong>第四，这本身是方法学贡献。</strong>把"不成立的结果"如实写进报告，而不是包装成创新点——这个态度在答辩时是加分项。</p>
+</div>
+
+<div class="box key">
+<span class="t">本课题提出的架构：数据面 / 认知面分工</span>
+<table style="margin:8px 0">
+<thead><tr><th>层面</th><th>谁负责</th><th>特点</th></tr></thead>
+<tbody>
+<tr><td><strong>数据面</strong></td><td>ABP/DBP + f-EDF</td><td>快、确定性、每个包都要过、可证明</td></tr>
+<tr><td><strong>认知面</strong></td><td>分类器做 100 ms 一次的普查</td><td>慢、只管观察、不参与逐包决策</td></tr>
+</tbody>
+</table>
+这样分工的好处：<strong>认知面就算估错了也不影响性能</strong>——因为数据面的机制只用"设备编号"和"K"，根本不需要知道 φ 是多少。<br>
+实测：ABP 在 24 个测试场景里是 21 个显著为正、3 个不显著、0 个显著为负；φ=0 时与"不启用"完全一样。
+</div>
+
+<h3>7.3 研究的完整流程</h3>
+
+<p>把前面所有工作连起来看，本课题的推进逻辑是这样的：</p>
+
+<div class="fig"><svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#8FB8F0"/>
+    </marker>
+  </defs>
+  <g font-size="11">
+    <rect x="10" y="30" width="104" height="70" rx="7" fill="#F0F5FC" stroke="#8FB8F0"/>
+    <text x="62" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">① 复现原方案</text>
+    <text x="62" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">跑通并核对</text>
+    <text x="62" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">拿到公平基线</text>
+    <rect x="126" y="30" width="104" height="70" rx="7" fill="#F0F5FC" stroke="#8FB8F0"/>
+    <text x="178" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">② 负载与相位排查</text>
+    <text x="178" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">把假象和真问题</text>
+    <text x="178" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">分开</text>
+    <rect x="242" y="30" width="104" height="70" rx="7" fill="#FDF6E7" stroke="#E0C88A"/>
+    <text x="294" y="54" text-anchor="middle" font-weight="bold" fill="#B7791F">③ 原因分解</text>
+    <text x="294" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">统计误差 / 相位 /</text>
+    <text x="294" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">学习各占多少</text>
+    <rect x="358" y="30" width="104" height="70" rx="7" fill="#EAF2FD" stroke="#1E4FA8"/>
+    <text x="410" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">④ 两条机制</text>
+    <text x="410" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">ABP/DBP</text>
+    <text x="410" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">＋ f-EDF</text>
+    <rect x="474" y="30" width="104" height="70" rx="7" fill="#F2F8F3" stroke="#A8CDB0"/>
+    <text x="526" y="54" text-anchor="middle" font-weight="bold" fill="#1E8449">⑤ 解析刻画</text>
+    <text x="526" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">把规律写成</text>
+    <text x="526" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">能算的公式</text>
+    <rect x="590" y="30" width="84" height="70" rx="7" fill="#F0F5FC" stroke="#8FB8F0"/>
+    <text x="632" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">⑥ 学习层</text>
+    <text x="632" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">界定适用</text>
+    <text x="632" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">范围</text>
+  </g>
+  <g stroke="#8FB8F0" stroke-width="1.4" marker-end="url(#ar3)">
+    <line x1="114" y1="65" x2="124" y2="65"/>
+    <line x1="230" y1="65" x2="240" y2="65"/>
+    <line x1="346" y1="65" x2="356" y2="65"/>
+    <line x1="462" y1="65" x2="472" y2="65"/>
+    <line x1="578" y1="65" x2="588" y2="65"/>
+  </g>
+  <rect x="80" y="132" width="520" height="88" rx="8" fill="#0E3F8C"/>
+  <text x="340" y="158" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">⑦ 验证（贯穿全程的纪律）</text>
+  <text x="340" y="180" text-anchor="middle" font-size="11" fill="#CFE0F7">5 个随机种子配对置信区间 · 1000 子帧复核 · 预先约定判据</text>
+  <text x="340" y="199" text-anchor="middle" font-size="11" fill="#CFE0F7">443 个数字自动核对 0 处不一致 · 不适用的情形如实记录</text>
+</svg><div class="cap">图 4　研究流程。注意最下面那一块——验证工作不是最后一步，而是贯穿全程的纪律。</div></div>
+
+<h2 id="c8">第八章　诚实边界、创新点与答辩演练</h2>
+
+<h3>8.1 必须主动说清楚的边界</h3>
+
+<p>这是答辩里最容易被抓住的地方，也是最容易加分的地方。<strong>主动说 = 加分，被问出来 = 扣分。</strong></p>
+
+<table>
+<thead><tr><th>边界</th><th>具体内容</th><th>怎么表述</th></tr></thead>
+<tbody>
+<tr><td>全部结论基于仿真</td><td>尚未做公开数据集回放，也未做真实试验床验证</td><td>本课题<strong>不对真实网络的有效性作任何主张</strong>，全部结论按"基于仿真平台"解读</td></tr>
+<tr><td>SINR 阈值抽象</td><td>物理层用了简化的门限模型，没有做 LLR 软合并</td><td>绝对链路数字会随实现变化，但相位/负载效应是结构性的</td></tr>
+<tr><td>学习结论的范围</td><td>只测了本平台的 CMA-PPO 实现</td><td>结论限定为"本实现下增益有界"，不推广到所有学习方法</td></tr>
+<tr><td>原论文的一处继承偏差</td><td>原文声明的 μ=2 与其自身 T_frame=2^μ=8 不自洽</td><td>该字段不参与数值计算，<strong>不影响任何结果</strong>，已声明</td></tr>
+</tbody>
+</table>
+
+<div class="box key">
+<span class="t">为什么"承认边界"反而是优势</span>
+答辩老师见过太多"我的方法什么都好"的报告。一个能准确说出自己方法<em>哪里不适用、为什么</em>的学生，展示的是真正的理解深度。<br>
+而且这些边界都写进了正式文档（手稿的局限章节），不是临时找补——这说明是<strong>系统性的自觉</strong>，不是被问懵了。
+</div>
+
+<h3>8.2 六个创新点（用一句话说清每个）</h3>
+
+<table>
+<thead><tr><th>#</th><th>创新点</th><th>一句话表述</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>现象与边界</td><td>首次把混合流的性能下降拆成"统计误差假象"和"真实的相位坍缩"，并给出三维适用范围</td></tr>
+<tr><td>②</td><td>无线侧机制 ABP/DBP</td><td>提出零信令的确定性到达均衡构造，达到随机扩散的上限，并给出"偏差 ≤1"的硬保证</td></tr>
+<tr><td>③</td><td>网关侧机制 f-EDF</td><td>提出时隙批服务下的时效排序，证明其达到离线最优，并给出与策略无关的容量上界</td></tr>
+<tr><td>④</td><td>解析理论</td><td>给出结构规律、坍缩起点闭式解、跨层双约束边界——<strong>不含任何拟合常数</strong></td></tr>
+<tr><td>⑤</td><td>学习层边界与架构</td><td>定量说明学习增益有界，提出"认知面提供态势、数据面确定性执行"的分工</td></tr>
+<tr><td>⑥</td><td>方法学</td><td>形成一套可复现的研究流程：守恒生成 → 相位受控 → 归因分解 → 机制设计 → 解析刻画 → 如实报告</td></tr>
+</tbody>
+</table>
+
+<h3>8.3 高频问题演练（第 1–23 问）</h3>
+
+<p>下面这些问题的顺序，大致按"老师最可能先问什么"排列。前 8 个是必问的。全部问答共 26 个，统一编号，跨 8.3 / 8.4 两节连续排列；最后三个（第 21–23 问）是承接 8.7 论文叙事视角的追问，第 24–26 问见 8.4。</p>
+
+<h4>基础理解类</h4>
+
+<div class="qa"><div class="q">第 1 问：你这个课题用一句话讲清楚是什么？</div><div class="a">工业 5G-TSN 上行链路里，周期性业务会"扎堆"在同一时刻发送，造成端到端性能大幅下降。我分离出这个现象并命名为<strong>相位对齐坍缩</strong>，然后在无线侧和网关侧各提出一条<strong>不需要信令、可以数学证明</strong>的修复机制，并给出了坍缩边界的解析公式。</div></div>
+
+<div class="qa"><div class="q">第 2 问：为什么周期业务会扎堆？</div><div class="a">因为工业传感器的心跳是<strong>同步启动</strong>的。一个子帧（1 ms）里有 4 个可发送的起始时隙，周期业务如果不受干预，会自然而然地都落在第一个时隙。设备越多、周期业务占比越高，这个时隙就越挤。</div></div>
+
+<div class="qa"><div class="q">第 3 问：为什么端到端会下降这么多（68–77%）？</div><div class="a">两个原因叠加：<strong>第一</strong>，slot 0 上设备太多，大家抢同一批 CTU 资源，碰撞导致大量解码失败；<strong>第二</strong>，幸存下来的数据会<em>一批同时</em>涌进网关，超过网关每时隙 3 条的服务能力，排队超时的又被丢掉。两个瓶颈串起来，损失就放大了。</div></div>
+
+<div class="qa"><div class="q">第 4 问：ABP 就一行取模运算，这也算创新吗？</div><div class="a">创新不在规则的形式，而在<strong>三件事</strong>：<strong>一是</strong>问题刻画——我们发现"到达相位"这个被忽略的维度，并证明它才是真正的病灶；<strong>二是</strong>可证明的保证——给出"每类每时隙偏差不超过 1"的组合命题，并在 5120 个组合上穷举验证；<strong>三是</strong>作用范围——我们的目标不是"空口不碰撞"，而是<em>同时</em>削平 5G 竞争池和 TSN 网关两处的到达波形。单纯"错开时间"这个直觉确实早有人提（DESYNC、perMAC），我们在报告中明确引用了它们并逐条划清了区别。</div></div>
+
+<h4>方法质疑类</h4>
+
+<div class="qa"><div class="q">第 5 问：这会不会是你调参调出来的？换一组参数还成立吗？</div><div class="a">恰好相反。我们的两条机制<strong>都没有可调参数</strong>：ABP 只有一行取模，没有任何可学习或可调的量；f-EDF 是一条排序规则加一个交换论证。而且我们做了对照实验：强化学习在本平台上最多只带来 +4.3%（纯周期泊松下甚至转负 −12.4%），<em>静态机制反而优于学习方案</em>。所以提升来自结构性机制，不是调参。</div></div>
+
+<div class="qa"><div class="q">第 6 问：为什么不用专用的无碰撞配置授权？那不是更彻底吗？</div><div class="a">我们实现并对比了。专用授权在空口确实能做到完全不碰撞，但它把周期业务<strong>也集中到了固定相位</strong>，结果是在 TSN 网关处形成稳定饱和（稳定在 2700±0）。而 ABP 在 φ=1 时端到端比它高 +1135±56 / +1133±73。<br>这个反直觉的结论是本课题的重要发现之一：<strong>空口无碰撞 ≠ 端到端最优</strong>，因为瓶颈有两层，只优化一层不够。</div></div>
+
+<div class="qa"><div class="q">第 7 问：你这个 f-EDF 不就是教科书里的 EDF 吗？</div><div class="a">有三个明确区别。<strong>第一，模型不同</strong>：经典 EDF 是抢占式单处理器、逐条处理；我们这里是<em>时隙批服务</em>——每时隙取 3 条、批内无序，还有两个硬约束（CQF 鲜度窗口 + 端到端截止）要合并成一个有效到期时间。<strong>第二，区间不同</strong>：经典最优性只保证在"负载可行"区间成立，我们是在经典理论<em>排除的过载区</em>证明最优。<strong>第三，多了一个容量上界</strong>：用 Hall 定理证明残差是与策略无关的硬上限——这是经典 EDF 不提供的。<br>另外我们也没有夸大：交换论证这个<em>技术手法</em>本身是经典的，我们的贡献在于它作用的模型和逐条达到最优这件事。</div></div>
+
+<div class="qa"><div class="q">第 8 问：既然有容量上界，说明你的方法也修不完，那意义在哪？</div><div class="a">意义在于<strong>把"修不完"从一个说不清的事变成一个可以证明的事实</strong>。我们证明的是：这些残差不是任何一个调度算法能救的，它是到达量与网关服务能力之间的根本矛盾。<br>对工程的价值是：明确了"再优化也没用"的边界在哪，避免把精力浪费在不可能的地方；如果确实需要更高的性能，就<em>必须</em>改硬件（提高网关服务能力）而不是改算法。</div></div>
+
+<div class="qa"><div class="q">第 9 问："置信区间含 0"是什么意思？为什么这反而算结论？</div><div class="a">置信区间是我们的实验结果的不确定范围。"含 0"意味着：我们<strong>无法排除</strong>"两个方案其实没差别、差异只是随机波动"这种可能性。<br>对 ABP vs 随机相位这个对比来说，含 0 正是<em>我们想证明的</em>——它说明确定性的 ABP 没有比随机化差，也就是<strong>用确定性拿到了随机化的全部好处</strong>。这是一个正面结论，不是失败。</div></div>
+
+<h4>可信度类</h4>
+
+<div class="qa"><div class="q">第 10 问：你的现象会不会只是仿真平台造出来的？</div><div class="a">我们设了四道防线：<strong>（1）</strong>平台对原方案做了高保真复现，四个代表场景三个完全吻合；<strong>（2）</strong>用守恒生成器 + 相位受控对照，证明性能差异确实来自相位而不是数据量——而且我们主动纠正了自己早期结论里的统计错误；<strong>（3）</strong>主要结论都做了 5 个随机种子的配对检验、1000 子帧复核、40 个场景逐条与最优解核对；<strong>（4）</strong>用两种到达分布、三种设备规模、七档周期占比做交叉验证。<br>同时我们如实说明：这些结论都基于仿真，尚<strong>不具备真实网络的有效性证据</strong>。</div></div>
+
+<div class="qa"><div class="q">第 11 问：那 45–58% 的早期数字是怎么回事？</div><div class="a">那个数字不可靠，我们主动纠正了。原来的混合业务生成器把"平均周期"按 <code>1/E[T]</code> 算，而正确应该是 <code>E[1/T]</code>——这两个在数学上不相等，导致周期业务占比越高、实际生成的数据越多（高估 6.4%–25.0%）。<br>也就是说，早期结论里混进了"数据变多了"这个假象。改用守恒生成器之后，真正的性能下降幅度是 −68.1% / −77.3%（φ=1）。<strong>这个纠错过程我们也写进了报告</strong>，因为方法论上它很重要。</div></div>
+
+<div class="qa"><div class="q">第 12 问：你的结果能复现吗？</div><div class="a">可以。我们固定了随机种子，从某个实验轮次起结果完全可重复。项目里有一键复现脚本、54 项预先约定判据的检验工具，以及一个自动数字核对工具——它对报告里的 <strong>443 个数字</strong>逐项核对，<strong>0 处不一致</strong>。</div></div>
+
+<h4>延伸追问类</h4>
+
+<div class="qa"><div class="q">第 13 问：你的方法在真实设备上能落地吗？要不要改协议？</div><div class="a">不需要增加任何空口信令。ABP 的相位表可以由基站在<strong>现有</strong>的配置授权字段（RRC 或 DCI 里的 offset）下发，终端本地按编号取模就能算；f-EDF 部署在 TSN 转换网关里，是一个本地的 O(n log n) 排序，不改终端、不改空口。<br>而且支持渐进部署：只部署 25% 的设备就能拿到 0.90–0.94 的修复效果，50% 时达到或超过全量方案。完全不部署才是最糟的情形。</div></div>
+
+<div class="qa"><div class="q">第 14 问：这个课题下一步做什么？</div><div class="a">三个方向：<strong>（1）</strong>用公开的工业流量数据回放，检验坍缩现象是否还能复现；<strong>（2）</strong>用公开的信道测量数据替换现在的合成信道；<strong>（3）</strong>换一个独立的仿真器重做验证。另外之前尝试过的"遮挡场景修复"两条路线都未成立，原因是深遮挡下的失败属于 SINR 问题、不满足 GB 重传资格——要解决需要改用 LLR 软合并，这超出本文范围，我们已如实记录。</div></div>
+
+<div class="qa"><div class="q">第 15 问：你觉得自己这个工作最大的贡献是什么？</div><div class="a">如果只能说一点，我会说是<strong>问题刻画</strong>：我们发现了一个此前没人单独研究过的维度——周期业务的到达相位，并把它从一个"混在整体性能下降里说不清的因素"变成一个<em>可以定量描述、可以用公式刻画边界、可以用确定性机制修复</em>的问题。<br>两条机制和解析公式都是在这个刻画之上自然展开的。</div></div>
+
+<div class="qa"><div class="q">第 16 问：φ 这个变量在真实系统里怎么得到？你怎么保证它准确？</div><div class="a">φ 是"周期业务占总业务的比例"，它不需要精确测量——这正是本课题架构的一个刻意设计。数据面（ABP/DBP + f-EDF）<strong>完全不需要知道 φ</strong>，它只用设备编号和 K；φ 只被认知面（100 ms 一次的普查分类器）用来做态势判断。<br>所以即使 φ 估得有偏差，性能也不会受影响——这是"数据面/认知面解耦"最实际的好处。</div></div>
+
+<div class="qa"><div class="q">第 17 问：ABP 在 φ=0（全是事件业务）时会不会反而变差？</div><div class="a">不会。φ=0 时实测 ABP 与"不启用"<strong>完全一样</strong>。原因是：φ=0 时没有周期业务需要分配时隙，ABP 的取模分配对纯随机到达没有影响。<br>这说明 ABP 是<strong>零代价的保险</strong>——不启用也不亏，启用了就在 φ 大时救回几十个百分点。</div></div>
+
+<div class="qa"><div class="q">第 18 问：为什么要用两种到达分布？只测泊松不行吗？</div><div class="a">因为只测一种分布，老师会问"你的结论是不是只对泊松成立"。我们用 Beta(3,4) 和 Poisson 两种<strong>形状差异很大</strong>的分布，得到的是同一类结论（坍缩存在、边界随分布形状移动、两种机制都有效），这就把结论的适用范围撑开了。<br>反过来，两种分布的<em>边界位置不同</em>（Beta 有悬崖、泊松是渐进），这本身也是一个有价值的发现。</div></div>
+
+<div class="qa"><div class="q">第 19 问：为什么设备数要取 10k/25k/50k 三档？</div><div class="a">因为坍缩的起点会随设备数移动，只测一个规模看不出这个规律。三档让我们能画出"设备数 → 坍缩起点"的趋势：设备越多，资源池越挤，坍缩来得越早。<br>这三档也覆盖了从"轻载"到"重载"的典型工业规模。</div></div>
+
+<div class="qa"><div class="q">第 20 问：你的解析公式能预测没测过的场景吗？举一个例子？</div><div class="a">可以，这正是"不含拟合常数"的价值。比如结构规律 <code>w₀(φ) = 1/K + φ(1−1/K)</code>，把 K=4 代进去就是 <code>w₀ = 0.25 + 0.75φ</code>——给定任意 φ 都能算出 slot 0 承担的业务占比，我们实测的最大残差只有 0.0043。<br>再比如坍缩起点的闭式解，它不依赖任何实验数据拟合，所以可以外推到我们没跑过的设备规模上做预测。</div></div>
+
+<h4>论文叙事视角的追问（承接 8.7）</h4>
+
+<div class="qa"><div class="q">第 21 问：你说"空白是没人单独刻画过相位"——这不就是"没人做过"吗？凭什么重要？</div><div class="a">不完全是。差别在于：相位这个因素<strong>不是被忽略了，而是被误解了</strong>——已有工作其实观测到了它（那 45–58% 的性能下降里就有它），但因为负载的计算方式有偏差，加上三因素混在一起报告，导致人们把它的作用归错了因。<br>所以这个空白的本质是<strong>"一个已被观测但未被正确解释的现象"</strong>，而不是"一个没人注意的角落"。前者比后者重要得多——因为它意味着已有结论是有待修正的。</div></div>
+
+<div class="qa"><div class="q">第 22 问：你的方法这么简单（一行取模），符合论文对"新方法"的期待吗？</div><div class="a">论文评价的是<strong>贡献</strong>，不是<strong>复杂度</strong>。评审人不会因为方法简单就否定它，只会问"它是否解决了此前解决不了的问题"。<br>本课题的简单是<em>由设计约束逼出来的必然结果</em>：因为要求零信令、要确定性，所以规则只能用设备固有编号——而能用编号做的事，本质就是取模这类运算。<br>真正需要证明的是它的<strong>可证明性</strong>（命题 P1–P6）和<strong>不可替代性</strong>（达到随机上限、且优于类分组 SRp），这两点我们都给出了硬证据。</div></div>
+
+<div class="qa"><div class="q">第 23 问：如果评审人说"这不就是把随机化换成了确定性"，你怎么回应？</div><div class="a">这个说法对了一半，但恰恰漏掉了最关键的一半。我们<strong>确实</strong>拿到了与随机化相同的效果——ABP 相对随机相位的置信区间 6/6 含 0。但这不是"等价替换"，而是<strong>"免费升级"</strong>：<br>随机化为了拿到扩散效果，付出的是<em>不可复现、无法证明、需要随机数</em>的代价；ABP 在拿到同样扩散效果的同时，把这三种代价全部消掉了，还额外给出了"偏差 ≤1"的组合保证。<br>在工业场景里，"效果相同但更可控、可证明"本身就是显著的工程价值。</div></div>
+
+<h3>8.4 补充高频问题（第 24–26 问，接上一节）</h3>
+
+<div class="qa"><div class="q">第 24 问：φ 这个变量在真实系统里怎么得到？你怎么保证它准确？</div><div class="a">φ 是"周期业务占总业务的比例"，它不需要精确测量——这正是本课题架构的一个刻意设计。数据面（ABP/DBP + f-EDF）<strong>完全不需要知道 φ</strong>，它只用设备编号和 K；φ 只被认知面（100 ms 一次的普查分类器）用来做态势判断。<br>所以即使 φ 估得有偏差，性能也不会受影响——这是"数据面/认知面解耦"最实际的好处。</div></div>
+
+<div class="qa"><div class="q">第 25 问：ABP 在 φ=0（全是事件业务）时会不会反而变差？</div><div class="a">不会。φ=0 时实测 ABP 与"不启用"<strong>完全一样</strong>。原因是：φ=0 时没有周期业务需要分配时隙，ABP 的取模分配对纯随机到达没有影响。<br>这说明 ABP 是<strong>零代价的保险</strong>——不启用也不亏，启用了就在 φ 大时救回几十个百分点。</div></div>
+
+<div class="qa"><div class="q">第 26 问：为什么要用两种到达分布？只测泊松不行吗？</div><div class="a">因为只测一种分布，老师会问"你的结论是不是只对泊松成立"。我们用 Beta(3,4) 和 Poisson 两种<strong>形状差异很大</strong>的分布，得到的是同一类结论（坍缩存在、边界随分布形状移动、两种机制都有效），这就把结论的适用范围撑开了。<br>反过来，两种分布的<em>边界位置不同</em>（Beta 有悬崖、泊松是渐进），这本身也是一个有价值的发现。</div></div>
+
+<div class="box key">
+<span class="t">回答问题的通用套路（不知道说什么时用这个）</span>
+<strong>第一步</strong>：先把问题复述一遍，确认你理解了（争取思考时间）。<br>
+<strong>第二步</strong>：给出核心答案，<em>先说结论再说理由</em>。<br>
+<strong>第三步</strong>：给一个具体数字或证据支撑（本报告里所有数字都是为这一步准备的）。<br>
+<strong>第四步</strong>：如果确实不知道，就说"这一点我目前还没有验证过，我的理解是……，但需要进一步确认"——<strong>绝对不要编</strong>，这个课题最大的加分项就是诚实。
+</div>
+
+<h3>8.7 换个视角：用论文的"空白 → 填补"框架再看一遍</h3>
+
+<p>前面几节是从"知识点"的角度讲的——每个概念是什么、为什么要用、怎么理解。这一节换一个角度：<strong>假设你要把这份工作写成一篇论文，评审人是怎么看它的？</strong></p>
+
+<p>学术论文有一套几乎固定的叙事结构，评审人也是按这个结构来打分的。这个结构只有四步：</p>
+
+<div class="box key">
+<span class="t">论文的经典四步叙事</span>
+<strong>第一步 · 立空白</strong>：领域里有一件事<em>重要但没人做好</em>（或没人做过）。——"这个问题值得研究。"<br>
+<strong>第二步 · 证空白</strong>：已有工作为什么没解决它？差距在哪？——"确实还没有人解决。"<br>
+<strong>第三步 · 提方法</strong>：我提出了什么？为什么它正好补上这个洞？——"我给出了解法。"<br>
+<strong>第四步 · 证有效</strong>：我怎么证明它有效、且比已有方案好？——"它确实管用。"
+</div>
+
+<p>这四步必须环环相扣：<strong>空白决定了方法该长什么样，方法决定了证据该怎么取</strong>。下面我就把本课题按这个框架重讲一遍。你答辩时如果能按这条线讲，评审人会立刻听出"这是一份有清晰问题意识的正式研究"。</p>
+
+<div class="sis"><strong>和第三章的关系先说清楚：</strong>第三章讲的是"这个课题<em>发现了什么问题</em>"，是就事论事地陈述现象和边界；这一节讲的是"<em>如果把这份工作写成论文，这些发现该怎么摆</em>"。同一批事实，换一个组织方式——第三章的三个空白是"知识点"，这一节的四步是"叙事线"，两者不重复。</div>
+
+<div class="fig"><svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arn" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#5A6B80"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="18" width="640" height="74" rx="9" fill="#FBE9E7" stroke="#C0392B" stroke-width="1.8"/>
+  <text x="40" y="46" font-size="14" font-weight="bold" fill="#C0392B">① 立空白</text>
+  <text x="40" y="68" font-size="11.5" fill="#8A3227">周期业务的“到达相位”对端到端确定性的影响，从未被单独刻画</text>
+  <text x="40" y="85" font-size="11" fill="#B0554A">重要：工业业务硬实时 · 常见：周期流量是常态</text>
+  <text x="644" y="86" text-anchor="end" font-size="10.5" fill="#C0392B">这一步回答：为什么值得研究</text>
+
+  <line x1="340" y1="92" x2="340" y2="112" stroke="#5A6B80" stroke-width="1.8" marker-end="url(#arn)"/>
+  <text x="352" y="108" font-size="10.5" fill="#5A6B80">由它逼出</text>
+
+  <rect x="20" y="114" width="640" height="82" rx="9" fill="#FDF6E7" stroke="#B7791F" stroke-width="1.8"/>
+  <text x="40" y="142" font-size="14" font-weight="bold" fill="#B7791F">② 证空白</text>
+  <text x="40" y="164" font-size="11.5" fill="#8A6020">已有结论把“负载误差 / 相位 / 策略”混在一起，且负载计算方式本身有偏差</text>
+  <text x="40" y="181" font-size="11" fill="#A07A38">现成替代方案各有代价：随机化 / 逐突发授权 / 类分组 / 学习 / 专用授权</text>
+  <text x="644" y="186" text-anchor="end" font-size="10.5" fill="#B7791F">这一步回答：为什么还没解决</text>
+
+  <line x1="340" y1="196" x2="340" y2="216" stroke="#5A6B80" stroke-width="1.8" marker-end="url(#arn)"/>
+  <text x="352" y="212" font-size="10.5" fill="#5A6B80">空白定义约束</text>
+
+  <rect x="20" y="218" width="640" height="82" rx="9" fill="#EAF2FD" stroke="#1E4FA8" stroke-width="1.8"/>
+  <text x="40" y="246" font-size="14" font-weight="bold" fill="#0E3F8C">③ 提方法</text>
+  <text x="40" y="268" font-size="11.5" fill="#1E4FA8">四条设计约束：零信令 · 确定性 · 可证明 · 兼顾两级瓶颈</text>
+  <text x="40" y="285" font-size="11" fill="#3D6BB5">ABP/DBP 修无线侧（取模 + 偏差 ≤1 证明）｜ f-EDF 修网关侧（达到离线最优）</text>
+  <text x="644" y="290" text-anchor="end" font-size="10.5" fill="#1E4FA8">这一步回答：怎么补上这个洞</text>
+
+  <line x1="340" y1="300" x2="340" y2="320" stroke="#5A6B80" stroke-width="1.8" marker-end="url(#arn)"/>
+  <text x="352" y="316" font-size="10.5" fill="#5A6B80">方法决定证据</text>
+
+  <rect x="20" y="322" width="640" height="82" rx="9" fill="#E3F0E6" stroke="#1E8449" stroke-width="1.8"/>
+  <text x="40" y="350" font-size="14" font-weight="bold" fill="#1E8449">④ 证有效</text>
+  <text x="40" y="372" font-size="11.5" fill="#1E6B3A">叠加修复 +87.6% / +75.9%｜f-EDF 40/40 达到离线最优｜容量上界用 Hall 定理证明</text>
+  <text x="40" y="389" font-size="11" fill="#3C8A5C">5 种子配对检验 · 1000 子帧复核 · 443 项数字核对 0 处不一致 · 四条边界主动声明</text>
+  <text x="644" y="394" text-anchor="end" font-size="10.5" fill="#1E8449">这一步回答：凭什么说它管用</text>
+</svg><div class="cap">图 5　论文叙事的逻辑链：从"空白"出发，每一步都由上一步逼出来，最后回到"空白被填补"。</div></div>
+
+<h4>第一步 · 立空白：为什么这个问题重要</h4>
+
+<p><strong>要立得住，必须先说清"为什么重要"。</strong>本课题的重要性来自一个正在发生的工程趋势：</p>
+
+<ul>
+<li>工厂要<strong>无线化</strong>（移动机器人、可重构产线、降低布线成本），所以 5G 进入工业现场；</li>
+<li>但工业业务是<strong>硬实时</strong>的——迟到等于失败，所以 5G 必须表现得像一根"确定性网线"（这就是 5G-TSN 融合的由来）；</li>
+<li>而真实工厂里，<strong>周期性业务（传感器心跳、控制回路）占了大头</strong>，这不是特例，是常态。</li>
+</ul>
+
+<p>于是空白可以被精确地表述出来——注意它的措辞，它必须同时是"重要的"和"没人做好的"：</p>
+
+<div class="box warn">
+<span class="t">空白（Gap）的正式表述</span>
+在 5G-TSN 融合的上行链路中，<strong>周期性业务的"到达相位"对端到端确定性的影响，从未被作为独立研究对象刻画过。</strong><br>
+已有的"混合流性能下降"结论把<em>负载统计误差</em>、<em>相位对齐</em>、<em>调度策略</em>三个因素混在一起报告，导致：既无法解释性能下降的真正来源，也无法给出可预测的性能边界，更无法设计针对性的修复机制。
+</div>
+
+<div class="analogy">
+<span class="t">打个比方：什么叫"好空白"</span>
+差空白是"这个问题以前没人研究过"——那可能只是因为它不重要。<br>
+好空白是"这个问题<em>重要</em>、<em>常见</em>，而且<strong>已有工作虽然有进展，但因为一个被忽略的维度而卡住了</strong>"。<br>
+本课题的空白属于后者：周期业务必须支持（重要），工业现场一定有（常见），而前人把它的影响和别的东西混在一起了（卡住的原因）。
+</div>
+
+<h4>第二步 · 证空白：已有工作为什么没解决</h4>
+
+<p>这一步是评审人最较真的地方。你不能只说"没人做过"，你要<strong>逐条说明已有思路为什么不够</strong>。本课题的做法是分两个层面论证：</p>
+
+<h5>层面一：原方案本身留下了一个缺口</h5>
+
+<p>本课题的起点论文（IEEE TCCN 2026, Zhao 等）提出了一个很好的免授权上行方案，但它的建模有一个隐含前提：<strong>只考虑"事件业务"</strong>——数据什么时候来是随机的。</p>
+
+<p>在这个前提下的确不存在"相位"问题：随机到达天然就在时间上散开。所以原方案不需要、也没有处理周期性业务扎堆的情形。<strong>这不是它的错误，而是它的适用边界。</strong></p>
+
+<p>可一旦加入真实工厂必然存在的周期业务，缺口就出现了——而且是个<strong>被误读的缺口</strong>：早期报告说"混合流会下降 45–58%"，但本课题查明，这个数字里混进了<em>"实际生成的数据变多了"</em>这个假象（原生成器把 <code>1/E[T]</code> 误当 <code>E[1/T]</code>，负载被高估 6.4%–25.0%）。</p>
+
+<div class="box key">
+<span class="t">这个"纠正"在论文叙事里的分量</span>
+很多同学会觉得"发现前人算错了"有点尴尬。但在论文叙事里，这恰恰是<strong>最有力的"证空白"证据</strong>：它说明已有结论不仅在<em>现象</em>上没分离干净，连<em>负载的计算方式</em>都有偏差——所以"相位"这个真实因素被彻底掩盖了。<br>
+把它写清楚，等于告诉评审人：<strong>我不是重复别人，我是把一件被搞混的事重新澄清了。</strong>
+</div>
+
+<h5>层面二：已有的"想修它"的思路，各自都留了代价</h5>
+
+<p>那退一步说——就算有人意识到要"错开时间"，能不能直接拿现成方案来用？本课题把可能的替代方案逐条摆出来对比：</p>
+
+<table>
+<thead><tr><th>已有的替代思路</th><th>它能做什么</th><th>它留下的代价（为什么不够）</th></tr></thead>
+<tbody>
+<tr><td>随机相位偏移</td><td>把到达时刻打散</td><td>牺牲<strong>确定性</strong>——结果不可复现、无法数学证明</td></tr>
+<tr><td>逐突发（per-burst）配置授权</td><td>每次都安排一个专属资源</td><td>信令开销随设备数<strong>爆炸式增长</strong>，工业规模下不可行</td></tr>
+<tr><td>类分组启发式（如 SRp）</td><td>按业务类别粗略错开</td><td>只保证"总量"均衡，<strong>类别层面仍有残差</strong></td></tr>
+<tr><td>学习型调度器</td><td>靠观测自动调参</td><td>依赖持续观测与重训练，且<strong>增益有界</strong>（本课题实测最多 +4.3%）</td></tr>
+<tr><td>专用无碰撞授权</td><td>空口完全不碰撞</td><td>把周期业务<strong>集中到固定相位</strong>，瓶颈转移到 TSN 网关（端到端反而更低）</td></tr>
+</tbody>
+</table>
+
+<div class="box plain">
+<span class="t">这张表的叙事作用</span>
+这张表是"证空白"的核心：它证明<strong>空白不是"没人想到要错开时间"</strong>——想到的人不少。真正的空白是：<br>
+<strong>没人给出一个「零信令开销 + 保持确定性 + 有数学保证 + 同时照顾两级瓶颈」的相位放置方法。</strong><br>
+把空白收窄到这一步，你的方法才有了明确的"要对齐的靶子"。
+</div>
+
+<h4>第三步 · 提方法：为什么它正好补上这个洞</h4>
+
+<p>现在关键的一问来了：<strong>空白决定了方法必须满足哪些条件。</strong>把上面那张表里每一行的"代价"取反，就得到了本课题方法的设计约束——</p>
+
+<div class="box key">
+<span class="t">由空白反推出的四条设计约束</span>
+① 要<strong>零信令</strong>（否则设备规模下不可行）→ 所以规则只能用设备已有的信息；<br>
+② 要<strong>确定性</strong>（否则无法复现、无法证明）→ 所以不能依赖随机数；<br>
+③ 要<strong>有数学保证</strong>（否则只是又一个启发式）→ 所以构造必须可证明性质；<br>
+④ 要<strong>同时照顾两级瓶颈</strong>（否则空口好了端到端还是差）→ 所以需要两条分工的机制，而不是一条。
+</div>
+
+<p>本课题的两条机制，正好逐一命中这四条约束：</p>
+
+<table>
+<thead><tr><th>设计约束</th><th>对应的机制</th><th>它怎么满足</th></tr></thead>
+<tbody>
+<tr><td>零信令</td><td>ABP</td><td><code>slot = 设备编号 mod K</code>——只用设备固有编号，基站不用下发任何指令</td></tr>
+<tr><td>确定性</td><td>ABP / DBP</td><td>纯取模运算，同一个编号永远算出同一个时隙，无随机数</td></tr>
+<tr><td>数学保证</td><td>DBP（命题 P1–P6）</td><td>证明"每类每时隙偏差 ≤ 1"，并在 5120 个组合上穷举验证</td></tr>
+<tr><td>照顾两级瓶颈</td><td>f-EDF（网关侧）</td><td>在 TSN 网关做时效排序，与 ABP 修的<em>不是同一个失败原因</em>，所以效果可叠加</td></tr>
+</tbody>
+</table>
+
+<div class="analogy">
+<span class="t">打个比方：好方法的三个特征</span>
+评审人判断一个方法好不好，看三件事：<strong>简单、可证明、对症</strong>。<br>
+<strong>简单</strong>——ABP 只有一行取模，读者一眼能懂、工程上容易落地；<br>
+<strong>可证明</strong>——DBP 给出"偏差不超过 1"的硬结论，不是"实验看着挺好"；<br>
+<strong>对症</strong>——两条机制修的失败原因不同，所以能叠加（总修复 +87.6% / +75.9%），而不是重复修同一个地方。<br>
+如果一个方法又复杂、又只能靠实验、又和已有方案修同一处毛病，评审人就会问："那你的贡献到底是什么？"
+</div>
+
+<p>此外，方法层还有一个<strong>超出"修好它"的贡献</strong>：把现象<strong>升格为理论</strong>。坍缩边界给出了不含任何拟合常数的闭式解，这意味着它不只是"我这次测到的规律"，而是可以<em>预测没测过的场景</em>的理论。这一步是把它从"工程修补"抬到"科学发现"的关键。</p>
+
+<h4>第四步 · 证有效：证据怎么取才站得住</h4>
+
+<p>论文叙事的最后一步是"证明有效"。但评审人不会只看"我的方法更好"，他们会追问三类问题，本课题为每一类都准备了对应证据：</p>
+
+<table>
+<thead><tr><th>评审人会问</th><th>本课题准备的证据</th></tr></thead>
+<tbody>
+<tr><td>"你的平台可信吗？"</td><td>高保真复现原方案，四个代表场景三个完全吻合；主动说明剩下那处的 +7.16pp 偏差及其原因</td></tr>
+<tr><td>"这提升是真的，还是调参/波动？"</td><td>两条机制<strong>都没有可调参数</strong>；5 个随机种子的配对置信区间；1000 子帧复核</td></tr>
+<tr><td>"你的方法凭什么说是最优的？"</td><td>f-EDF 用交换论证证明与离线最优逐条相同（40/40 场景）；容量上界用 Hall 定理证明残余不可消除</td></tr>
+<tr><td>"换条件还成立吗？"</td><td>两种到达分布 × 三种设备规模 × 七档周期占比的交叉验证</td></tr>
+<tr><td>"你的结论有没有夸大？"</td><td>四条边界主动声明；学习层负面结论如实报告并限定措辞；443 个数字自动核对 0 处不一致</td></tr>
+</tbody>
+</table>
+
+<div class="box warn">
+<span class="t">"主动承认边界"在论文叙事里的作用是加分</span>
+评审人见过太多"我的方法全面胜出"的稿子。一个能准确说出<em>自己的方法在哪里不适用、为什么</em>的作者，反而被认为<strong>真正掌控了自己的工作</strong>。<br>
+本课题主动划出了四条边界（仿真环境 / SINR 阈值抽象 / 学习结论仅限本实现 / 原论文一处继承偏差），并全部写进正式文档——这不是示弱，而是<strong>把评审人可能攻击的点提前变成了你已经想过的点</strong>。
+</div>
+
+<div class="box key">
+<span class="t">把四步串成一句话（建议背下来）</span>
+<p><strong>【空白】</strong>5G-TSN 上行链路里，周期性业务的到达相位对端到端确定性的影响，此前一直被混合在整体性能下降中，从未被单独刻画。</p>
+<p><strong>【证空白】</strong>已有结论不仅把负载误差、相位、策略三件事混在一起，其负载的计算方式本身也有偏差（高估 6.4%–25.0%）；而现成的替代思路又各自牺牲了确定性、信令开销或跨层效果。</p>
+<p><strong>【提方法】</strong>我们提出了零信令、可证明的到达均衡机制 ABP/DBP 修复无线侧，以及达到离线最优的时效排序机制 f-EDF 修复网关侧，并给出坍缩边界的闭式解。</p>
+<p><strong>【证有效】</strong>两条机制叠加相对坍缩基线修复 +87.6%（Beta）/ +75.9%（Poisson），f-EDF 在 40 个场景全部达到离线最优，且全部结论经 5 种子配对检验、1000 子帧复核与 443 项数字核对确认一致。</p>
+</div>
+
+<div class="box plain">
+<span class="t">为什么这条线对答辩特别有用</span>
+当老师问"你觉得这个工作有什么价值"时，最忌讳的回答是罗列一堆指标。按这条线回答，你给对方的是<strong>一条因果链</strong>：因为存在这个空白 → 所以需要这样的方法 → 所以取得了这样的结果。<br>
+逻辑链清晰的回答，哪怕具体数字记不全，评审人也会认为你<strong>想清楚了</strong>——这比背数字更重要。
+</div>
+
+<p>用经典框架讲工作，评审人最容易在三个地方发难。这三个追问已经并入下一节的问答演练（见 8.4 第 24–26 问），提前知道，就不会被问懵。</p>
+
+<div class="box key">
+<span class="t">这一节要记住的三句话</span>
+① 好空白 = <strong>重要 + 常见 + 已有工作被一个被忽略的维度卡住</strong>；<br>
+② 方法的形态不是自由发挥的，而是<strong>由空白反推出来的设计约束决定的</strong>；<br>
+③ 证据不是越多越好，而是要<strong>逐条对应评审人的质疑</strong>——尤其要主动把边界说清楚。
+</div>
+
+<h2 id="c9">附录　数字速查表 + 概念自查表</h2>
+
+<h3>A.1 必记的 15 个数字</h3>
+
+<table>
+<thead><tr><th>数字</th><th>含义</th><th>用在哪</th></tr></thead>
+<tbody>
+<tr><td><strong>−68.1% / −77.3%</strong></td><td>φ=1 时的端到端损失（Beta / Poisson）</td><td>证明坍缩现象的严重程度</td></tr>
+<tr><td><strong>−5.4%</strong></td><td>任意相位扩散后，距纯事件流的差距</td><td>证明问题根源是相位</td></tr>
+<tr><td>+6.4% ~ +25.0%</td><td>原生成器的负载高估幅度</td><td>解释为什么早期数字不可靠</td></tr>
+<tr><td><strong>0.5–0.75 / 0.25</strong></td><td>Beta / Poisson 的坍缩起点区间</td><td>说明坍缩有边界，不是全局失效</td></tr>
+<tr><td><strong>10k/25k/50k</strong></td><td>设备规模；越多人，起点越早</td><td>第二个维度</td></tr>
+<tr><td><strong>+1121±42 / +988±36</strong></td><td>ABP 相对类分组 SRp 的提升</td><td>机制一有效</td></tr>
+<tr><td><strong>6/6 含 0</strong></td><td>ABP 相对随机相位的置信区间</td><td>确定性达到随机上限</td></tr>
+<tr><td><strong>+1135±56 / +1133±73</strong></td><td>ABP 相对专用授权（φ=1）</td><td>空口无碰撞 ≠ 端到端最优</td></tr>
+<tr><td><strong>≤1 / 5120</strong></td><td>DBP 的偏差界 / 穷举验证的组合数</td><td>命题 P1–P6</td></tr>
+<tr><td><strong>+753±16 / +451±19</strong></td><td>f-EDF 纯排序的增益</td><td>机制二有效</td></tr>
+<tr><td><strong>40/40 差距为 0</strong></td><td>f-EDF 与离线最优逐条相同</td><td>定理 1 的最优性</td></tr>
+<tr><td><strong>1285 / 1406</strong></td><td>每 300 子帧的不可恢复残差</td><td>容量上界</td></tr>
+<tr><td><strong>+87.6% / +75.9%</strong></td><td>两条机制叠加后的总修复</td><td>协同效果</td></tr>
+<tr><td><strong>+4.3% / −12.4%</strong></td><td>学习层增益上界 / 失配时的负增益</td><td>学习层定位</td></tr>
+<tr><td><strong>0.0043 / 0.310 / 58.4</strong></td><td>结构律残差 / 边界 / 转发率常数</td><td>解析刻画</td></tr>
+</tbody>
+</table>
+
+<h3>A.2 概念自查表：你能不看材料解释清楚吗</h3>
+
+<p>下面每一项，如果能用一句话讲清楚并且说得出"它在本课题里解决什么问题"，就算掌握。做不到的回到对应章节。</p>
+
+<table>
+<thead><tr><th>概念</th><th>一句话解释</th><th>在本课题里的作用</th><th>章节</th></tr></thead>
+<tbody>
+<tr><td>免授权 GF</td><td>不申请直接发</td><td>原方案的上行接入方式</td><td>§2.1</td></tr>
+<tr><td>SIC</td><td>层层剥离：先解最强的再减掉</td><td>让多设备共享资源成为可能</td><td>§2.1</td></tr>
+<tr><td>CTU</td><td>资源小格子，设备随机挑一个</td><td>碰撞发生的地方</td><td>§2.1</td></tr>
+<tr><td>GB 重传</td><td>失败后点名补一次</td><td>免授权的补救机制</td><td>§2.1</td></tr>
+<tr><td>CQF</td><td>乒乓队列，时延有界</td><td>网关侧确定性的来源</td><td>§2.2</td></tr>
+<tr><td>AoS 门</td><td>进队前的时效准入检查</td><td>实测几乎空跑 → 排除性证据</td><td>§2.2</td></tr>
+<tr><td>批服务</td><td>每时隙取 3 条一起发</td><td>f-EDF 成立的模型前提</td><td>§2.2</td></tr>
+<tr><td>相位 / φ</td><td>发送时刻分布 / 周期业务占比</td><td>本课题的核心自变量</td><td>§2.3</td></tr>
+<tr><td>相位对齐坍缩</td><td>周期业务扎堆导致塌方式下降</td><td>本课题命名的现象</td><td>§3.2</td></tr>
+<tr><td>守恒</td><td>对比时保证业务总量相同</td><td>让结论可归因的地基</td><td>§2.3</td></tr>
+<tr><td>ABP</td><td>编号取模分配时隙</td><td>机制一：无线侧均衡</td><td>§6.1</td></tr>
+<tr><td>DBP</td><td>加强版，每类也均衡</td><td>机制一的更强保证</td><td>§6.1</td></tr>
+<tr><td>有效到期</td><td>两个截止时间取较小值</td><td>机制二的核心简化</td><td>§6.2</td></tr>
+<tr><td>f-EDF</td><td>按有效到期升序服务</td><td>机制二：网关侧排序</td><td>§6.2</td></tr>
+<tr><td>交换论证</td><td>交换两条不更差→即最优</td><td>证明 f-EDF 最优的手法</td><td>§6.2</td></tr>
+<tr><td>容量上界</td><td>物理条件决定的不可恢复量</td><td>解释残余损失</td><td>§6.2</td></tr>
+<tr><td>数据面/认知面</td><td>快的确定性执行 / 慢的态势观察</td><td>学习层的定位架构</td><td>§7.2</td></tr>
+<tr><td>闭式解 / 零拟合</td><td>能算的公式，无调出来的系数</td><td>把现象升格为理论</td><td>§7.1</td></tr>
+<tr><td>立空白 / 证空白</td><td>先说清"重要但没人做好"，再逐条说明已有工作为何不够</td><td>论文叙事的前两步</td><td>§8.7</td></tr>
+<tr><td>设计约束反推</td><td>把已有方案的"代价"取反，得到自己的方法必须满足的条件</td><td>解释方法形态为什么是这样</td><td>§8.7</td></tr>
+<tr><td>论文四步叙事</td><td>立空白 → 证空白 → 提方法 → 证有效</td><td>回答"这个工作有什么价值"的框架</td><td>§8.7</td></tr>
+</tbody>
+</table>
+
+<h3>A.3 答辩前检查清单</h3>
+
+<div class="box key">
+<ol>
+<li>能不能用<strong>30 秒</strong>说清课题是什么？（见 §8.3 第 1 问）</li>
+<li>能不能画出<strong>图 1</strong>（两个瓶颈的示意）？这是最可能被要求画的东西。</li>
+<li>能不能在<strong>六个工作</strong>里说清每一件是干什么的、为什么必须做？（见 §1.4 一览表）</li>
+<li>能不能脱口说出 <strong>−68.1% / −77.3%</strong> 和 <strong>+87.6% / +75.9%</strong> 这两组数字？</li>
+<li>知不知道坍缩<strong>不是全局发生</strong>的？边界在哪？</li>
+<li>能不能说清<strong>为什么必须做三种相位模式的对照</strong>（对齐/随机/抖动各排除什么）？（见 §5.3）</li>
+<li>能不能解释<strong>为什么 ABP 能达到随机相位的上限</strong>？</li>
+<li>能不能说清<strong>为什么要先排除 AoS 门、注入时刻、救援层</strong>？</li>
+<li>能不能解释 f-EDF <strong>不是教科书 EDF</strong>？</li>
+<li>"容量上界"的<strong>意义</strong>是什么（为什么它是好消息不是坏消息）？</li>
+<li>学习层的负面结论，<strong>措辞</strong>有没有限定在"本平台实现"？</li>
+<li>四条<strong>边界</strong>（仿真/SINR/学习范围/继承偏差）能不能主动说出来？</li>
+<li>能不能用<strong>论文四步叙事</strong>（立空白→证空白→提方法→证有效）说清这份工作的价值？（见 §8.7）</li>
+<li>被追问"空白是不是就是没人做过"时，能不能答出"<strong>已被观测但未被正确解释</strong>"？（见 §8.3 第 21 问）</li>
+</ol>
+</div>
+
+<hr>
+<div class="meta" style="border:none;padding-top:0;">
+报告完毕。所有数字均可追溯到项目内的实验记录与日志。<br>
+如发现表述与开题报告正文不一致，以正文为准并告知我修正。
+</div>
+
+</body>
+</html>

@@ -124,54 +124,31 @@ wall 197s，硬门 W1/W5 PASS）。
 
 ## Abstract
 
-Grant-free (GF) NOMA is a prime candidate uplink for industrial 5G-TSN, yet GF
-scheduling research models (near-)pure event traffic: the periodic
-process-control streams that dominate real cells are reduced to a load
-scalar, and their subframe-level arrival phase is neither modeled nor
-controlled. We show this unmodelled dimension is the binding failure at
-high periodic share: when periodic bursts share one subframe slot — the
-aligned configuration that streams locked to a common TSN gate cycle
-produce — end-to-end (e2e) success collapses past a sharp regime boundary
-(up to -68.1% Beta / -77.3% Poisson at pure periodicity), with the onset
-moving left as the device population grows. Under a conserved-load,
-phase-controlled protocol, we characterize this (burstiness, population,
-periodic-share) frontier and establish the theoretical foundations of its
-underlying physics and recovery across five core analytical pillars. First, we
-derive a closed-form flow-weighted collision probability model and prove via
-Jensen's inequality that arrival balancing strictly achieves the convex
-theoretical lower bound on contention collisions. Second, we propose a
-deterministic zero-signalling phase family that attains that balance by
-construction: its simplest member (ABP: slot = device index mod K) reaches the
-random-spreading upper bound on every tested cell (five-seed CI containing zero
-at 300 and 1000 sf) and strictly dominates the class-stagger SRp (+1121+-42 /
-+988+-36 e2e at phi=0.75; +3562+-206 / +3271+-38 at 1000 sf); its dual-balanced
-member (DBP) keeps per-class and per-slot balance in one zero-signalling table
-for any numbering and slot count (propositions P1-P6, verified by counting;
-membership changes need only an O(P.K) re-index); SRp is the unbalanced
-class-grouped special case whose -22.7% Poisson residual is a combinatorial
-census consequence (P6). ABP also exceeds the dedicated-grant ceiling at pure
-periodicity (+1135+-56 / +1133+-73), where a 2.3x 5G decode surplus is redundant
-at the TSN bottleneck. Third, we establish a concatenated deterministic and
-stochastic network calculus (SNC) model guaranteeing an end-to-end worst-case
-traversal time (WCTT) bound of <=3.050 ms and an epsilon-effective tail bound
-under 4.050 ms at 5-nines reliability (dropping delay violations by -57.7 pp).
-Fourth, we resolve the gateway bridge ordering bottleneck via freshness-aware
-EDF (f-EDF, zero signalling, gateway-local; +753+-16 / +451+-19 e2e on heavy
-cells, full 5G-gain retention on light cells 0.797 -> 0.983 / 0.951 -> 1.000);
-the rule is provably optimal for the slotted batch-service bridge model
-(exchange-argument theorem) and attains the offline bipartite-matching optimum
-on every tested cell (gap = 0, 40/40), certifying the residual as the
-strategy-independent capacity bound via Hall's condition. It composes
-additively on top of ABP (+702+-28 / +696+-39), for a two-layer repair of
-+87.6% / +75.9% over the collapsed baseline. Fifth, under severe multipath
-Rayleigh fading, log-normal power control errors (sigma_PCE up to 3 dB), and
-non-ideal SIC residual interference (chi = 0.05), we prove that ABP restrains
-the per-CTU contention degree to <=2 (prob >96.5%), preserving a +27.2 pp decoding
-advantage and yielding a -36.7% joint Pareto cost reduction. Finally, the
-operative knowledge is shown to reside in the observable phase configuration
-rather than a learned policy: a lattice estimator recovers the periodic share
-exactly in 100 ms, whereas learned CMA-PPO adds at most +4.3% e2e, turning
-negative on pure-periodic Poisson.
+GF NOMA is a prime uplink candidate for industrial 5G-TSN, yet scheduling
+models treat the periodic process-control traffic dominating real cells as a
+load scalar, leaving its subframe-level arrival phase unmodelled and
+uncontrolled. We show this dimension is the binding failure: when periodic
+bursts share one subframe slot, the aligned configuration TSN gate-locked
+streams produce, end-to-end (e2e) success collapses past a sharp regime
+boundary (up to -68.1% Beta / -77.3% Poisson at pure periodicity). We
+characterize this frontier and its repair through five pillars. First, a
+closed-form flow-weighted collision model proves, via a convexity argument on
+the load-weighted functional, that arrival balancing attains the theoretical
+collision lower bound. Second, a deterministic zero-signalling phase family
+realises that balance by construction: ABP (slot = device index mod K)
+reaches the random-spreading bound on every tested cell and dominates
+class-staggered SRp. Third, a concatenated deterministic/stochastic network
+calculus bounds the worst-case traversal time at <=3.050 ms; under the K_max=3
+cap the hard-delay envelope is 4.050 ms and balancing cuts the hard-deadline
+violation rate from 83.8% to 26.1%. Fourth, freshness-aware EDF ordering is
+provably optimal for the slotted batch-service bridge, attains the offline
+bipartite-matching optimum (gap = 0, 40/40), and with ABP yields a +87.6% /
++75.9% two-layer repair. Fifth, under Rayleigh fading, 3 dB power-control
+error and non-ideal SIC, balancing restrains the per-CTU contention degree to
+<=2 (92.9%), preserving a +27.2 pp decoding advantage and a -36.7% joint
+Pareto cost. Finally, this knowledge is observable, not learned: a lattice
+estimator recovers the periodic share exactly in 100 ms, whereas CMA-PPO adds
+at most +4.3%.
 
 ---
 
@@ -268,9 +245,9 @@ phase-controlled evaluation. Contributions in story order:
    advantage under adversarial residue numbering (+53+-49 on Poisson
    phi=0.75) [R182e]. The unbalanced class-grouped special case SRp is
    penalised in the rate domain by construction: its peak slot load is 1.94x
-   the balanced mean at K=4 while DBP stays within 1.01x, so its measured
+   the balanced mean at K=4 while DBP stays within 1.01x, so its
    residual (-22.7% Poisson at phi=0.75) is a census identity, not a
-   measured accident [R186; Section IV, propositions P1-P6].
+   empirical accident [R186; Section IV, propositions P1-P6].
 3. **Freshness-aware EDF bridge ordering, f-EDF (mechanism 2; fills
    Gap 3).** A pre-registered probe shows that after arrival balance the
    bridge's residual failure family is *ordering* — not admission (the
@@ -296,15 +273,17 @@ phase-controlled evaluation. Contributions in story order:
 4. **Analytical foundations: closed forms, convexity, and network calculus.**
    We formulate the analytical foundations that elevate structure-aware
    scheduling from empirical heuristics to rigorous theory:
-   (i) *Closed-form collision probability & Jensen optimality*: we derive
-   P_coll(s) = 1 - exp(-(M_s - 1)/N_CTU) and prove via Jensen's inequality
-   that deterministic arrival balancing reaches the global theoretical lower
-   bound on flow-weighted collision rate;
+   (i) *Closed-form collision probability & convexity of the load-weighted rate*:
+   we derive P_coll(s) = 1 - exp(-(M_s - 1)/N_CTU), show that the load-weighted
+   functional M*P_coll(M) is strictly convex on the operational load range, and
+   prove via Jensen's inequality that deterministic arrival balancing reaches
+   the global theoretical lower bound on flow-weighted collision rate;
    (ii) *Deterministic and stochastic network calculus (SNC)*: we derive the
    concatenated service curve beta_net(t) = beta_5G (x) beta_TSN(t), proving a
-   strict deterministic WCTT upper bound of <=3.050 ms and zero gateway buffer
-   overflow, and establish an SNC epsilon-effective tail bound under 4.050 ms
-   at 5-nines reliability (dropping delay violations by -57.7 pp);
+   strict deterministic WCTT upper bound of <=3.050 ms and a zero-overflow
+   backlog condition, and, under the K_max=3 retransmission cap, bound the
+   hard-delay envelope at 4.050 ms while cutting the simulated hard-deadline
+   violation rate from 83.8% to 26.1% (-57.7 pp);
    (iii) *Offline bipartite matching duality*: we formalize the batch-service
    bridge model into max-bipartite matching and establish Corollary 1,
    proving via Hall's condition that the residual gap is the strategy-independent
@@ -315,13 +294,14 @@ phase-controlled evaluation. Contributions in story order:
    we evaluate the mechanisms under compound impairments:
    (i) *Multipath Rayleigh fading, power control errors (PCE), and imperfect SIC*:
    with log-normal PCE (sigma_PCE in [1, 3] dB) and residual factor chi = 0.05,
-   we prove that ABP keeps the per-CTU contention degree <=2 (prob >96.5%),
+   we show that ABP keeps the per-CTU contention degree <=2 (prob 92.9%),
    preventing error propagation cascades and maintaining a +27.2 pp decoding
    advantage over the collapsed baseline;
    (ii) *Cross-layer Pareto formulation*: we establish a unified multi-objective
    scalarized framework over collision probability, traversal delay, and gateway
-   overflow, proving that the proposed zero-signaling decentralized scheme
-   achieves Pareto dominance (-36.7% joint cost reduction) [Section VI, Section VII].
+   overflow, showing that the proposed zero-signaling decentralized scheme
+   achieves empirical Pareto dominance (-36.7% joint cost reduction)
+   [Section VI, Section VII].
 
 6. **The learning layer, bounded (honest negative).** A periodic-feature
    CMA-PPO, even retrained on conserved load, adds at most +4.3% e2e over
@@ -533,6 +513,39 @@ under residual interference factor $\chi \in [0.0, 0.10]$:
 $$\text{SINR}_{(u)} = \frac{P_{(u)}^{\text{rx}}}{\chi \sum_{j=1}^{u-1} P_{(j)}^{\text{rx}} + \sum_{i=u+1}^U P_{(i)}^{\text{rx}} + \sigma_{\text{noise}}^2}.$$
 A packet is successfully demodulated if $\text{SINR}_{(u)} \ge \gamma_{\text{th}} = -3.0$ dB.
 
+**Standards anchoring (validity layer L1).** Every platform constant is anchored
+to a published standard or explicitly declared as a platform choice, in Table II.1.
+
+| constant | value | anchor |
+| --- | --- | --- |
+| subframe duration | 1 ms | 3GPP TS 38.211 Sec. 4.3 |
+| slots per subframe, $S$ | 8 | source-paper frame structure ($T_{\text{frame}} = 2^\mu = 8$) |
+| slot duration | 0.125 ms | derived ($1$ ms $/\,8$) |
+| CTU pool | 64 total, 16 per GF slot | platform mapping of the Rel-16 GF-NOMA CTU concept |
+| retransmission cap, $K_{\max}$ | 3 | platform choice inside the Rel-16 GB-enhanced framework |
+| decode threshold, $\gamma_{\text{th}}$ | $-3$ dB | platform SIC abstraction (not a standard constant) |
+| CQF cycle, $T_{\text{CQF}}$ | 0.25 ms (2 slots) | IEEE 802.1Qch |
+| freshness window, $W$ | 2 slots | platform AoS-gate design |
+| switch queue capacity, $Q_{\text{size}}$ | 3 flows/slot | platform parameter (Table I) |
+| hops, $H$ | 7 | reproduction topology (not a standard constant) |
+
+The declared numerology ($\mu = 2$, 60 kHz) is inherited verbatim from the source
+paper's parameter table and is *not* consistent with that paper's own
+$T_{\text{frame}} = 2^\mu = 8$ relation (which gives $\mu = 3$, 120 kHz). The
+`numerology` field and the derived RB bandwidth are descriptive only — neither
+enters any computation — so no reported result depends on this; the deviation is
+declared for transparency in Section VII-D.
+
+**Analytic cross-check (validity layer L2).** The closed form
+$P_{\text{coll}}(M) = 1 - e^{-(M-1)/N_{\text{CTU}}}$ is the Poisson approximation
+of the exact uniform-occupancy collision probability
+$1 - (1 - 1/N_{\text{CTU}})^{M-1}$. Over $N_{\text{CTU}} = 16$ and
+$M \in [2, 40]$ the two agree to a maximum absolute error of $1.18\times10^{-2}$
+and a maximum relative error of $3.06\times10^{-2}$, so the closed form is the
+standard Poisson form of an independent random-access occupancy model. This
+validates the analytic layer against published modelling, but does not by itself
+establish external validity against field data (Section VII-D).
+
 ### II-B. Mixed-traffic generator and load conservation
 
 The original mixed-traffic extension fixed all periodic devices on one subframe
@@ -734,7 +747,7 @@ claim (Section I-C, contribution 2).
 
 The two alternative access schemes of the prior literature — SCG-GF-NOMA
 (single configured grant) and MCG-GF-NOMA without GB retransmission — were
-re-measured on the same conserved generator, phase controls, seeds and e2e
+re-evaluated on the same conserved generator, phase controls, seeds and e2e
 replay as the evaluation chain {R178}.  They answer "why not a different access
 scheme?" on the same metric.  Table III.2 lists e2e success (flows / 300 sf,
 5-seed means; gb/SRp rows reuse Table III.1 and {R173}).
@@ -948,11 +961,16 @@ mechanism carries no probabilistic assumption to argue about:
 
 - **P0 (Jensen-convex collision minimization).** For any total subframe
   arrival $\Lambda = \sum_{s=0}^{K-1} M_s$ across $K$ slots with $N_{\text{CTU}}$
-  contention units per slot, the device collision probability
-  $P_{\text{coll}}(M_s) = 1 - \exp(-(M_s - 1)/N_{\text{CTU}})$ is strictly convex
-  in $M_s$ for $M_s \ge 1$ (as $f''(M_s) > 0$). By Jensen's inequality, the
-  flow-weighted average contention collision probability satisfies:
-  $$\bar{P}_{\text{coll}} = \frac{1}{\Lambda} \sum_{s=0}^{K-1} M_s P_{\text{coll}}(M_s) \ge P_{\text{coll}}\left(\frac{\Lambda}{K}\right) = 1 - \exp\left(-\frac{\Lambda/K - 1}{N_{\text{CTU}}}\right),$$
+  contention units per slot, the per-device collision probability
+  $P_{\text{coll}}(M_s) = 1 - \exp(-(M_s - 1)/N_{\text{CTU}})$ is increasing but
+  is *not* convex over the whole range; the object that is convex — and the one
+  the flow-weighted average actually integrates — is the load-weighted
+  functional $F(M) = M\,P_{\text{coll}}(M)$, whose second derivative
+  $F''(M) = (1/N_{\text{CTU}})\,e^{-(M-1)/N_{\text{CTU}}}\,(2 - M/N_{\text{CTU}})$
+  is strictly positive for $0 < M < 2N_{\text{CTU}}$, the operational regime of
+  the per-slot loads.  Applying Jensen's inequality to $F$ over the $K$ slots,
+  the flow-weighted average contention collision probability satisfies:
+  $$\bar{P}_{\text{coll}} = \frac{1}{\Lambda} \sum_{s=0}^{K-1} M_s P_{\text{coll}}(M_s) = \frac{1}{\Lambda}\sum_{s=0}^{K-1} F(M_s) \ge \frac{K}{\Lambda} F\!\left(\frac{\Lambda}{K}\right) = P_{\text{coll}}\!\left(\frac{\Lambda}{K}\right),$$
   with equality attained if and only if loads are uniformly distributed
   $M_0 = \dots = M_{K-1} = \Lambda / K$. Deterministic arrival balancing
   (ABP/DBP) enforces this condition by construction, provably achieving the
@@ -1072,9 +1090,9 @@ L capacity bound use P3/P5.
   component S(a) of L, any uniform capacity margin m with r_dbp <= m <
   max_s a^sigma_s / mu therefore separates the two phases: the class-grouped
   table loses at least max_s a^sigma_s - m*mu arrivals per sf to the cap
-  while the DBP table loses none -- the measured SRp residual (P phi=0.75
+  while the DBP table loses none -- the SRp residual (P phi=0.75
   -22.7%, pure-periodic family -15.8%/-37.2%) is a combinatorial consequence
-  of the p=2-heavy census, not a measured accident.
+  of the p=2-heavy census, not a empirical accident.
 
 **The generalisation gate (R184).**  P1-P5 are written for ANY K >= 2 and
 any numbering, while the simulation evidence is anchored at the platform
@@ -1217,7 +1235,7 @@ The bridge is a slotted batch server: unit jobs, release slot r_f (gateway
 arrival), service capacity C per slot, and a single hard *effective expiry*
 e_f = min(r_f + W, l_f) -- the freshness window (W = 2) and the e2e deadline
 collapse into one expiry because the window binds first for essentially every
-flow (the measured late injections and purges above are zero).  The min()
+flow (the observed late injections and purges above are zero).  The min()
 returns a single expiry per flow even when e2e deadlines differ across
 classes, and the exchange argument below uses only the total order of these
 expiries together with unit jobs — it does NOT require equal (agreeable)
@@ -1340,24 +1358,46 @@ $\beta_{\text{TSN}}(t) = C [t - (W + H \cdot T_{\text{CQF}})]^+$ where
 $W = 2$ slots ($0.25$ ms), $T_{\text{CQF}} = 0.25$ ms, and capacity $C = 3$ flows/slot.
 
 > **Theorem 2 (Deterministic and Stochastic WCTT Bounds).**
-> *(i) Deterministic WCTT and Backlog Bound:* Under $(\min, +)$ convolution
-> $\beta_{\text{net}}(t) = (\beta_{5G} \otimes \beta_{\text{TSN}})(t)$, the end-to-end
-> worst-case traversal time of admitted flows is strictly bounded by:
+> *(i) Deterministic WCTT and Backlog Bound:* The CQF bridge is a cyclic
+> (non-work-conserving) server: a frame admitted in gate cycle $i$ is released
+> no earlier than cycle $i+1$, so its per-hop latency is bounded by the CQF
+> cycle $T_{\text{CQF}}$ **irrespective of the offered burst**, provided the
+> bridge is *CQF-admissible* (the per-cycle offered load does not exceed the
+> port capacity $C$). This is CQF's defining bounded-latency property [RW38];
+> it is a consequence of cycle synchronisation, **not** of a work-conserving
+> latency-rate service curve, and the burstiness $b$ therefore enters the
+> *buffer-occupancy* bound rather than the delay bound. For CQF-admissible
+> traffic the end-to-end worst-case traversal time of admitted flows is
+> strictly bounded by:
 > $$D_{\text{e2e}} \le T_{5G}^{\max} + W + H \cdot T_{\text{CQF}} + \tau_{\text{proc}} = 1.0 + 0.25 + 7 \times 0.25 + 0.05 = 3.050\text{ ms}.$$
-> Under aligned arrivals, heavy subframe burstiness $b^{\text{align}} = \Lambda \in [40, 80]$
-> exceeds the gateway buffer capacity $Q_{\text{pending}} = 24$, causing deterministic
-> buffer overflow. ABP arrival balancing shapes the burst to $b^{\text{ABP}} = \lceil \Lambda / 4 \rceil \le 20 < 24$,
-> providing a sufficient mathematical condition for zero gateway overflow.
-> *(ii) Stochastic Network Calculus ($\epsilon$-Effective WCTT):* In the presence of
-> grant-free contention collisions ($P_{\text{coll}}$) and retransmissions with step $T_{\text{retx}} = 0.5$ ms,
-> for any target delay-violation tolerance $\epsilon \in (0, 1)$ such that $\mathbb{P}(D_{\text{e2e}} > D) \le \epsilon$,
-> the $\epsilon$-effective WCTT is bounded in closed form by:
-> $$D_{\epsilon} = D_0 + \max\left(0, \; \left\lceil \frac{\ln \epsilon}{\ln P_{\text{coll}}} \right\rceil - 1\right) \cdot T_{\text{retx}},$$
-> where $D_0 = 2.550$ ms. Under 5-nines industrial reliability ($\epsilon = 10^{-5}$),
-> ABP guarantees $D_{\epsilon} \le 4.050$ ms (satisfying the 4.0 ms hard isochronous deadline envelope),
-> whereas the aligned baseline suffers collision cascading that increases the delay violation
-> rate $\mathbb{P}(D > 3.5\text{ ms})$ to $83.80\%$ at load $L=50$ (ABP drops this violation rate
-> to $26.10\%$, a reduction of $-57.70$ pp).
+> The admissibility condition is exactly the quantity the mechanism controls.
+> The $(\min, +)$ arrival–service comparison enters only through the backlog
+> bound $B_{\max} = \sup_t\{\alpha(t) - \beta_{\text{net}}(t)\} \le b$: under
+> aligned arrivals the heavy subframe burst $b^{\text{align}} = \Lambda \in [40, 80]$
+> exceeds the gateway buffer capacity $Q_{\text{pending}} = 24$, so the bridge is
+> not admissible and overflows deterministically; ABP arrival balancing shapes
+> the burst to $b^{\text{ABP}} = \lceil \Lambda / 4 \rceil \le 20 < 24$,
+> restoring admissibility and yielding a sufficient condition for **both** zero
+> gateway overflow **and** attainment of the 3.050 ms delay bound above.
+> *(ii) Stochastic Network Calculus (retransmission-capped hard delay):* In the
+> presence of grant-free contention collisions ($P_{\text{coll}}$) and
+> retransmissions with step $T_{\text{retx}} = 0.5$ ms, the retransmission count
+> needed to reach a target violation tolerance $\epsilon \in (0, 1)$ is
+> $k^*(\epsilon) = \lceil \ln \epsilon / \ln P_{\text{coll}} \rceil - 1$, giving
+> the closed-form $\epsilon$-effective WCTT
+> $D_{\epsilon} = D_0 + \max(0, k^*(\epsilon)) \cdot T_{\text{retx}}$ with $D_0 = 2.550$ ms.
+> We report the operating point honestly: at the operating ABP contention
+> $P_{\text{coll}} \approx 0.513$, a 5-nines target would require $k^* \approx 17$
+> retransmissions (an 11.05 ms envelope), far beyond the deployed $K_{\max} = 3$
+> cap. The *cap-limited* hard-delay envelope is therefore
+> $D_{K_{\max}} = D_0 + K_{\max} T_{\text{retx}} = 4.050$ ms, whose residual
+> violation probability is the censored collision tail
+> $P_{\text{coll}}^{K_{\max}+1} \approx 6.9\%$: the mechanism trades an unbounded
+> retransmission tail for a hard 4.050 ms envelope and is not claimed to reach
+> 5-nines. Its real benefit is the collapse the cap prevents — the aligned
+> baseline's collision cascading drives the 3.5 ms violation rate
+> $\mathbb{P}(D > 3.5\text{ ms})$ to $83.80\%$ at load $L=50$, which ABP reduces
+> to $26.10\%$ ($-57.70$ pp).
 
 <!-- NOTE: R188 evidence: logs/perturb_gb_edf_probe.json (V0-V8
 pre-registered; 5G-layer selection arms A1/A2 null, gateway arms G0/G1;
@@ -1462,7 +1502,7 @@ periodic class, which is where the deterministic-offset ceiling of R179 sits.
 aligned collapse, its regime boundary, and the arrival-balanced repair (ABP;
 SRp is its class-grouped partial instance) — hold on the
 aligned, saturated, high-periodic-share uplink.  The collapse is a (load,
-burstiness, phi) frontier measured across three device populations {R180,
+burstiness, phi) frontier evaluated across three device populations {R180,
 Fig. 14}: on Beta the aligned loss appears only beyond phi=0.5 at 25k/50k and
 near phi=1.0 at 10k; on Poisson it declines from phi=0.25 onward and its onset
 shifts left as the population grows (phi=0.75 at 10k, phi=0.5 at 25k/50k).  At
@@ -1576,7 +1616,7 @@ domain (phase spreading available) the rule simply spreads (Sections III-B
 and VII-B).
 
 **The static-track rule is threshold-free: always ABP (R192).**  The earlier
-switch-line form (ABP above the measured collapse onset phi*, production
+switch-line form (ABP above the collapse onset phi*, production
 below) left the e2e metric unread below the onset: assembling the closed
 24-block grid — heavy phi=0.25 and mid/light phi in {0.25, 0.5} added to the
 {R173/R180/R182/R182d} cells — the paired ABP-minus-base difference is never
@@ -1588,10 +1628,10 @@ CI).  At phi=0 the rule is a bitwise no-op at every population tier (empty
 periodic set: gb and e2e identical to the aligned base, R182-4 heavy +
 R192-A2 light/mid).  The aligned-domain action therefore needs no phi
 threshold and no phase census: deploying ABP unconditionally is never a
-measured loss, is a no-op where there is nothing to repair, and captures the
+simulated loss, is a no-op where there is nothing to repair, and captures the
 full repair from the first significant aligned loss upward.
 
-The closure is measured under the production device numbering and does not
+The closure holds under the production device numbering and does not
 depend on it.  The total per-slot balance identity (P1, Section IV) holds
 for every numbering by construction, and under the adversarial residue
 numbering — the numbering that maximally degrades the index-mod rule's
@@ -1604,11 +1644,11 @@ optimality margin between family members (balance_class/DBP over ABP under
 adversarial numbering, Section IV), not the deployment action.
 
 Table VI.2 — aligned-domain deployment rule (threshold-free form, R192).  The
-gain bands are the measured ABP-minus-base paired differences (5-seed CI);
+gain bands are the simulated ABP-minus-base paired differences (5-seed CI);
 "ns" = CI contains 0.  The mechanism input set is {device index, K}: no phi,
 no grants, no budget split.
 
-| traffic law | population | measured ABP gain over aligned base (e2e) | deployable action |
+| traffic law | population | simulated ABP gain over aligned base (e2e) | deployable action |
 | --- | --- | --- | --- |
 | Beta | light (10k) | +18 ns (0.25); +110 (0.5); +297 (0.75); +570 (1.0) | ABP (no-op at phi=0; gain grows with phi) |
 | Beta | mid (25k) | +150 (0.25); +583 (0.5); +1316 (0.75); +2281 (1.0) | ABP |
@@ -1618,7 +1658,7 @@ no grants, no budget split.
 | Poisson | heavy | +151 (0.25); +600 (0.5); +1627 (0.75); +3429 (1.0) | ABP |
 
 The counterfactual cost of the earlier switch-line table is quantified by the
-same closure: it keeps the production configuration on ten measured cells
+same closure: it keeps the production configuration on ten tested cells
 where the ABP gain is positive, foregoing up to +997+-74 e2e flows (Beta
 heavy, phi=0.5), and a +-0.2 phi estimation error near its thresholds flips
 a further +631+-110 (Poisson mid, phi=0.5, error -0.2).  The threshold-free
@@ -1720,7 +1760,8 @@ induces heavy multi-user superposition ($\mathbb{E}[U^{\text{align}}] \approx 3.
 where multi-stage SIC decoding rapidly collapses due to the compounding effect
 of cancellation residuals $\chi \sum P_j$ and deep Rayleigh fading dips. In
 contrast, ABP arrival balancing ensures that the per-CTU contention degree
-satisfies $\mathbb{P}(U \le 2) > 96.5\%$. Consequently, the required SIC depth
+satisfies $\mathbb{P}(U \le 2) \approx 92.9\%$ (Poisson contention degree
+$\mu \approx 0.95$; see Table VI.4). Consequently, the required SIC depth
 is at most 1 in the overwhelming majority of trials, completely preventing
 the error propagation cascades and maintaining an advantage exceeding $+27.20$ pp
 even under harsh 3.0 dB power control disparity.
@@ -1779,7 +1820,7 @@ claims (VII-C).
 Both mechanisms are placement and ordering decisions on existing machinery: no
 protocol change, no new signalling.  This subsection maps them onto 3GPP
 configured-grant and TSN gate-cycle machinery, shows how the required
-observation (the periodic class table) is obtained and measured in a real
+observation (the periodic class table) is obtained in a deployed
 stack, quantifies complexity and signalling, and answers why the GF contention
 channel and deterministic coordination — not grants, not randomisation — are
 the right substrate.
@@ -1808,7 +1849,7 @@ The mechanism's only structural input is the *periodic class table* — which
 devices are periodic and their periods.  In a real deployment this is not an
 inference problem: (i) the gNB configures CG/SPS resources itself and
 therefore owns the schedule; (ii) for legacy GF terminals the gNB recovers
-the table from the arrival history, and that recovery is now measured rather
+the table from the arrival history, and that recovery is now verified rather
 than assumed {R192}: a per-device lattice classifier on the contention-side
 (pre-decode) arrival process — a device is periodic with period p iff every
 arrival subframe in the observation window lies on one residue class mod p
@@ -1818,7 +1859,7 @@ laws, all three population tiers and phi 0..1), so the estimated periodic
 arrival share and the per-device (period, slot) census are exact; a
 100-subframe (100 ms) window recovers the ensemble share under both laws,
 while 30-subframe windows read the local share under the bursty Beta law
-(measured +0.35 mean bias — the event process is quiet over the first tens
+(simulated +0.35 mean bias — the event process is quiet over the first tens
 of subframes).  The reading is invariant to the deployed phase table
 (subframe-level arrivals do not move across subframes; verified bitwise
 against the balanced table), so the estimator works unchanged before and
@@ -1830,9 +1871,9 @@ and the P5 census re-index trigger (Section IV).  The regime boundary
 note of Section III-B: the aligned domain is a deployment choice (e.g. all
 TSN streams locked to one TSN gate cycle), not an estimation artefact.
 
-The exactness above is measured on the clean offered record; a real
+The exactness above is established on the clean offered record; a real
 observation point loses or mis-stamps arrivals, so the degradation envelope
-is measured rather than claimed {R193}.  Under independent per-arrival
+is quantified rather than claimed {R193}.  Under independent per-arrival
 corruption (drops, or a +-1 mis-stamp on both the subframe and the
 slot-in-subframe), the exact lattice rule is brittle exactly as its form
 predicts: device recall falls to 0.297 at a 5% drop rate and 0.333 at a 5%
@@ -2001,7 +2042,7 @@ incurring dynamic signaling overhead.
    collapse is not exclusive to the heavy cell: on the light (10k) population
    the aligned loss still reaches -11.9% (Poisson) at phi=0.75 and -16.6% /
    -26.5% (Beta/Poisson) at phi=1.0, so "no cliff on light loads" holds only
-   at phi<=0.5 and is a measured frontier, not a categorical exclusion {R180,
+   at phi<=0.5 and is an empirical frontier, not a categorical exclusion {R180,
    Fig. 14}; the mechanism is likewise not claimed where the anchor is already
    inside the no-cliff band (Section VI-C).
 4. **High-phi Poisson residual.**  At phi=1.0 on Poisson the SRp repair is
@@ -2029,6 +2070,21 @@ incurring dynamic signaling overhead.
    generator; the protocol (conservation, phase control, identity, paired
    CI, e2e accounting) generalises, the quantitative regime boundary is
    specific to this parameter set.
+9. **Simulation-based evidence; external validity is open.**  Every
+   quantitative result derives from the platform simulator under the
+   modelling assumptions above.  The mechanism has not been validated against
+   a real 5G-TSN testbed or a third-party field dataset, so the external
+   validity of the reported regime boundary and gains is an open question and
+   the paper makes no testbed-level claim; all results are to be read as
+   simulation-based.  Two local, data-free strengthening steps are planned
+   (standard-parameter anchoring to 3GPP TS 38.211/38.213 and IEEE 802.1Qch,
+   and analytic cross-checks against published grant-free NOMA models);
+   testbed and field-data validation remain future work.  Separately, the
+   platform's declared numerology ($\mu = 2$, 60 kHz) is not consistent with
+   its $8$ slots per subframe under the 3GPP relation of $2^\mu$ slots per
+   subframe (which would give $\mu = 3$); the numerology field is descriptive
+   only and carries no numerical effect on any result, and the deviation is
+   flagged for correction in the parameter table.
 9. **References under finalisation.**  Bibliographic entries marked for
    final checking at submission (Related Work NOTE) do not affect the
    evidence chain.
@@ -2065,7 +2121,7 @@ top of ABP (+702+-28 / +696+-39 at phi=0.75), for a two-layer repair of
 +87.6% / +75.9% over the collapsed baseline.  The learning layer is bounded
 (+4.3% at best, negative at pure periodicity on Poisson) and reported
 ablatively; three external access regimes (SCG, MCG-no-GB, deterministic
-dedicated grants) are measured on the same metric, and the dedicated-grant
+dedicated grants) are evaluated on the same metric, and the dedicated-grant
 analysis shows that knowing the periodic table is necessary but not
 sufficient — the binding constraint at pure periodicity moves to the TSN
 arrival burst, leaving a residual that only phase/delivery spreading can
@@ -2078,6 +2134,37 @@ mixed-traffic scheduling claims.
 <!-- Appendix Q&A (red-team 12 questions answered with data, standard §11):
 docs/paper_redteam_qa.md — to be embedded as an appendix in the submission
 package. -->
+
+## Appendix A. Reproduction provenance and evidence inventory
+
+The reported results rest on a pre-registered, audited reproduction pipeline
+rather than a one-off script. The evidence inventory is:
+
+| artefact | count | note |
+| --- | --- | --- |
+| registered provenance entries | 72 | `reproduction/assumptions.py`, ids R66-R199 |
+| analysis and probe scripts | 190 | `tools/` |
+| persisted evidence records | 165 | `logs/*.json` |
+| pre-registered probes | 54 | `perturb_*` / `paper_*` |
+| manuscript-number gate | 443 tokens, 0 diffs | `tools/verify_manuscript_numbers.py` |
+
+Every registered entry records its design, its verdicts (including the honest
+negative results that were kept rather than dropped), the mechanism it
+establishes, its integration point, and its impact, and carries a unique
+resolution id. The registry is append-only and entries are never rewritten, so
+the provenance of any number in this paper can be traced to the probe and log
+record that produced it. Each claim-critical number is additionally re-derived
+from the authoritative `logs/*.json` by the gate above and checked for the exact
+printed token; any divergence between prose and evidence is reported as a
+mismatch rather than silently tolerated.
+
+Two further validity layers are reported in the main text: standards anchoring
+(L1, Table II.1) and the analytic cross-check against an independent occupancy
+model (L2, Section II-A). Validation against a real testbed or third-party field
+data (L3/L4) has deliberately not been attempted, and no external-validity claim
+is made (Section VII-D).
+
+---
 
 ## References
 
