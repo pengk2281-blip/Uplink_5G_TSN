@@ -2420,6 +2420,28 @@ than merely explanatory:
    (P7), and at production loads the frame-level Jensen gap is non-positive and
    decays in saturation (R214) -- so no slot assignment can recover it.
 
+**DE-3 (collapse-free load certificate, and what makes it transferable) [R218].**
+A collapse onset exists only when $\mu = \Lambda/(K N_{\text{CTU}})$ exceeds
+$\mu_{\min}(K_{\max}, \mathrm{thr})$, so the largest collapse-FREE arrival is
+$$\Lambda_{\text{safe}} = \mu_{\min}(K_{\max}, \mathrm{thr}) \cdot K\,N_{\text{CTU}},
+\qquad \text{equivalently} \qquad
+(\Lambda/K)_{\text{safe}} = \mu_{\min}(K_{\max}, \mathrm{thr}) \cdot N_{\text{CTU}}$$
+arrivals per slot.  The per-slot form is the one to quote across systems, because
+per-slot arrival and contention units are physical in every such system whereas
+$\Lambda$ and $K$ are frame conventions.  The production configuration sits at
+$\mu = 0.7766$ against $\mu_{\min} = 0.20$, i.e. $\Lambda = 49.702$ against a
+certificate of 12.8 -- a factor of **3.883** -- and headroom alone would require
+$K N_{\text{CTU}}$ to grow by that same factor to escape the window.  The
+production collapse is therefore STRUCTURAL rather than incidental: no amount of
+parameter tidying removes it, which is precisely why the remedy has to be the
+spreading this paper proposes.  Because the criterion is stated in the system's
+own parameters, transfer is a CHECK rather than a claim: any system with an
+aligned time lattice, periodic arrivals, a shared contention pool and a finite
+retry cap evaluates one inequality, and every such prediction is falsifiable
+without this paper having measured any of them.  One degenerate case is recorded
+rather than glossed: $K = 1$ admits no phase spreading at all, so the onset
+notion does not apply, and it is reported as degenerate.
+
 Nothing in this list is a tuning choice or a rule of thumb; each line is forced
 by one of the results in this section, and each names the result.  This is the
 sense in which the family is *simple by design and optimal by proof*.

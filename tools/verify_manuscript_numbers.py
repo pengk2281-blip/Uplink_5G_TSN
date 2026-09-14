@@ -850,6 +850,21 @@ def main() -> int:
     chk(bool(_dssv["all_inside_convex_window"]),
         "R217: every cell must stay inside the convex window")
 
+    # ---------------- R218 collapse-free certificate (Sec.VII-B DE-3) -------
+    _cfc = _load("logs/collapse_free_certificate.json")
+    _cfv = _cfc["verdicts"]
+    need("%g" % _cfc["production"]["lambda_safe"],
+         "VII-B DE-3 certificate value")
+    need("%.3f" % _cfc["production"]["margin_over_certificate"],
+         "VII-B DE-3 production margin over the certificate")
+    need("%d" % _cfv["n_cells"], "VII-B DE-3 grid cell count")
+    chk(bool(_cfc["production"]["collapse_is_structural_at_this_load"]),
+        "DE-3: the production collapse must be structural at this load")
+    chk(bool(_cfv["every_k_ge_2_cell_has_a_finite_mu_min"]),
+        "R218: every K>=2 cell must have a finite mu_min")
+    chk(bool(_cfv["k1_is_degenerate_no_phase_freedom"]),
+        "R218: K=1 must be reported degenerate (no phase freedom)")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).

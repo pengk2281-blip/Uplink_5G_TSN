@@ -8217,3 +8217,46 @@ R217_DISTRIBUTED_SELF_SELECTION_EQUILIBRIUM: Dict[str, Any] = {
     ),
     "resolution": "r217_distributed_self_selection_equilibrium_2026_09_14",
 }
+
+# -- R218 (2026-09-14): 无坍塌负载证书 + 跨系统迁移判据 -----------------------
+# 触发: 用户选定做"跨系统落地"（一区评估推荐路径 ②）。
+R218_COLLAPSE_FREE_LOAD_CERTIFICATE: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_collapse_free_certificate.py -> "
+        "logs/collapse_free_certificate.json/md。把 R209-B 的 mu 窗口变成**一条不等式证书**："
+        "坍塌存在 当且仅当 mu = Lambda/(K*N_CTU) > mu_min(K_max, thr)，故**无坍塌负载**为 "
+        "Lambda_safe = mu_min(K_max, thr)*K*N_CTU；等价地（不需要帧约定）每槽形式 "
+        "(Lambda/K)_safe = mu_min(K_max, thr)*N_CTU。"
+        "**跨系统迁移的正确做法**：给出**判据**让别系统用**自己的参数**代入，"
+        "而**不**去编造别系统的数字；每槽形式尤其适合引用，因为每槽到达量与竞争单元"
+        "在各类系统中都是物理量，而 Lambda 与 K 是帧约定。"
+        "网格：K in 2^mu (NR numerology 1..16)、N_CTU in {8,16,32,64}、"
+        "K_max in {1,2,3,5,10}、thr in {0.05,0.10}，共 200 cell。"
+    ),
+    "verdicts": (
+        "**生产工况：mu = 0.7766 对 mu_min = 0.20**，故 Lambda_safe = **12.8** 而实测 "
+        "Lambda = 49.702 -> **超出证书 3.883 倍**，且**靠余量脱出窗口需要 K*N_CTU 增长 "
+        "3.883 倍**。=> **生产坍塌是结构性的、不是偶然的**，任何参数微调都去不掉它，"
+        "必须靠铺展（即本文机制）——这正是核心主张所需的定量支撑。"
+        "K>=2 的 cell **全部**有有限 mu_min；**K=1 退化**（只有一个槽，无相位自由度，"
+        "铺展无从谈起，故 onset 概念本身不适用）——已如实标注为退化而非静默崩溃。"
+        "mu_min 随 K_max 单调上升（重传帽换来负载容忍度）；Lambda_safe 对各旋钮单调。"
+    ),
+    "mechanism": (
+        "为何这是\"跨系统落地\"的诚实做法：不说\"这现象在别处也该发生\"，而是给出"
+        "**一条可用判据 + 一个量化余量**。两个后果：(1) 生产点的坍塌是**结构性**的"
+        "（超证书 3.9 倍），故机制不是可选优化而是必需；(2) 迁移成为**一次检查**而非"
+        "一项主张 —— 任何具备\"对齐时间格 + 周期到达 + 共享竞争池 + 有限重传帽\"的系统"
+        "用自己的 (Lambda/K) 与 N_CTU 代入一条不等式即可，**可逐系统证伪**，"
+        "而本文无需测量其中任何一个。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md §VII-B（DE-2 之后）补证书段；"
+        "tools/derive_collapse_free_certificate.py + logs/collapse_free_certificate.json/md；"
+        "verify_manuscript_numbers.py 新增 R218 门禁块。"
+    ),
+    "impact": (
+        "theory_plus_probe_plus_one_clause; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r218_collapse_free_load_certificate_2026_09_14",
+}
