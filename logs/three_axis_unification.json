@@ -1,0 +1,122 @@
+{
+ "protocol": {
+  "probe": "R214 three-axis unification of the repair envelopes",
+  "k": 4,
+  "n_ctu": 16.0,
+  "hypothesis": "P6/P8 are the slot-axis Jensen penalty and P7 is the frame-axis Jensen penalty of the SAME convexity",
+  "generated_at": "2026-09-14T22:11:56",
+  "wall_s": 0.02
+ },
+ "verdicts": {
+  "hypothesis_holds_ONLY_inside_the_convex_window": false,
+  "second_order_form_holds_inside_window": false,
+  "max_abs_dev_from_one": 0.7457,
+  "every_outside_window_gap_is_nonpositive": false,
+  "three_way_unification_REJECTED_at_population_scale": true
+ },
+ "arm_frame_axis": {
+  "rows": [
+   {
+    "N": 64,
+    "T": 10,
+    "frame_load_min": 24,
+    "frame_load_max": 64,
+    "max_mbar": 16.0,
+    "inside_convex_window": true,
+    "frame_var": 326.56,
+    "exact_frame_jensen_gap": 18.839042,
+    "second_order_estimate": 74.093754,
+    "ratio": 0.2543,
+    "gap_sign": "positive"
+   },
+   {
+    "N": 96,
+    "T": 10,
+    "frame_load_min": 23,
+    "frame_load_max": 96,
+    "max_mbar": 24.0,
+    "inside_convex_window": true,
+    "frame_var": 927.04,
+    "exact_frame_jensen_gap": 38.64715,
+    "second_order_estimate": 146.338016,
+    "ratio": 0.2641,
+    "gap_sign": "positive"
+   },
+   {
+    "N": 128,
+    "T": 10,
+    "frame_load_min": 38,
+    "frame_load_max": 128,
+    "max_mbar": 32.0,
+    "inside_convex_window": false,
+    "frame_var": 1409.96,
+    "exact_frame_jensen_gap": 29.90845,
+    "second_order_estimate": 107.546435,
+    "ratio": null,
+    "gap_sign": "positive"
+   },
+   {
+    "N": 600,
+    "T": 10,
+    "frame_load_min": 197,
+    "frame_load_max": 600,
+    "max_mbar": 150.0,
+    "inside_convex_window": false,
+    "frame_var": 31232.89,
+    "exact_frame_jensen_gap": -34.261567,
+    "second_order_estimate": -104.350133,
+    "ratio": null,
+    "gap_sign": "negative"
+   },
+   {
+    "N": 2400,
+    "T": 10,
+    "frame_load_min": 726,
+    "frame_load_max": 2400,
+    "max_mbar": 600.0,
+    "inside_convex_window": false,
+    "frame_var": 513794.25,
+    "exact_frame_jensen_gap": -0.03684,
+    "second_order_estimate": -0.000297,
+    "ratio": null,
+    "gap_sign": "negative"
+   },
+   {
+    "N": 38400,
+    "T": 10,
+    "frame_load_min": 11459,
+    "frame_load_max": 38400,
+    "max_mbar": 9600.0,
+    "inside_convex_window": false,
+    "frame_var": 135371423.56,
+    "exact_frame_jensen_gap": 0.0,
+    "second_order_estimate": -0.0,
+    "ratio": null,
+    "gap_sign": "zero"
+   }
+  ],
+  "n_inside_window": 2,
+  "max_abs_dev_from_one": 0.7457,
+  "second_order_form_holds_inside_window": false,
+  "all_outside_window_gaps_nonpositive": false,
+  "note": "inside the window the frame axis is the same second-order Jensen form; outside it F is concave, the exact gap goes negative and tends to zero in saturation, so the frame axis and the slot axis do NOT share a regime at population scale"
+ },
+ "arm_additivity": {
+  "axes": {
+   "P6_slot_coverage": {
+    "sum_d2": 192.0,
+    "rel_penalty": 0.016014
+   },
+   "P8_slot_jitter": {
+    "sum_d2": 13.0,
+    "rel_penalty": 0.001084
+   },
+   "P7_frame_census": {
+    "sum_d2": 768.0,
+    "rel_penalty": 0.064057
+   }
+  },
+  "additive_to_second_order": true,
+  "additivity_reading": "P6 and P8 act inside a frame so their second moments add on the slot axis; P7 acts across frames, so it adds as a separate term on the frame axis -- the combined second-order penalty is the sum of the three"
+ }
+}

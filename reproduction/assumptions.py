@@ -8055,3 +8055,43 @@ R213_UNIFIED_DESIGN_EQUATION: Dict[str, Any] = {
     ),
     "resolution": "r213_unified_design_equation_2026_09_14",
 }
+
+# -- R214 (2026-09-14): 三轴统一尝试——**否定结果** ---------------------------
+# 触发: 用户要求继续加强创新点；上一轮提出把 P7 并入统一式（猜想 P7 是同一个
+# Jensen 凸性作用在**帧轴**而非槽轴）。本轮实测**否决**该猜想，如实登记。
+R214_THREE_AXIS_UNIFICATION_REJECTED: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_three_axis_unification.py -> "
+        "logs/three_axis_unification.json/md。猜想：代价 sum_t sum_k F(L(t,k)) 对两个"
+        "下标各用一次 Jensen，故 P6/P8 是**槽轴**罚、P7 是**帧轴**罚，三者同一律。"
+        "检验：对生产周期全集 {1,2,5} 的真实 census 精确算帧级 Jensen 间隙 "
+        "sum_t K[F(L(t)/K) - F(Lbar/K)]，与二阶式 0.5*Fpp(Lbar/K)*Var_t[L]*T 比较；"
+        "窗口内（L/K < 2N_CTU = 32）与窗口外分别报告。"
+    ),
+    "verdicts": (
+        "**三轴统一在人口尺度被否决**（three_way_unification_REJECTED = True）。"
+        "窗口内（N=64/96）精确间隙为**正**（琴生成立，18.84 / 38.65），但二阶式"
+        "**偏大约 4 倍**（比值仅 0.254 / 0.264，而非 1）=> **帧轴并不服从槽轴那条"
+        "二阶式**。窗口外（N>=600）精确间隙转**负**（-34.26 / -0.037 / 0），"
+        "并在饱和区趋于 0。"
+        "机制：帧负载分布被**单个共现帧**（t 整除 lcm 处，全类重合）主导，该帧的 L"
+        "远离 Lbar，Taylor 前提失效——与 R211 中「不能用二次型归一化对齐态」是同一个坑。"
+        "=> P6 与 P8 保持统一（R211/R213）；**P7 不并入**。"
+    ),
+    "mechanism": (
+        "这是本轮最有价值的部分：**同一个凸窗口边界 2*N_CTU 被两条独立路线各自再次"
+        "撞上**——R206 在 PAP 最优性上撞到它，R214 在帧轴统一上又撞到它。两条互不"
+        "依赖的推导收敛到同一个定量边界，说明该边界是真实的，不是任一推导的产物。"
+        "同时它给出一个**对 P7 读法的精确约束**：P7 登记的偏差界 <= C(1-1/K) 是"
+        "**结构计数界**，**不是**那些负载下的 Jensen 罚——因为那里的 F 是凹的。"
+    ),
+    "integration": (
+        "tools/derive_three_axis_unification.py + logs/three_axis_unification.json/md。"
+        "**手稿未改**：P7 的正文陈述本就未主张 Jensen 罚，无需回退；本否定结果作为"
+        "内部证据登记，供写作时避免误并入。"
+    ),
+    "impact": (
+        "probe_only; 零仿真、零生产代码/配置/结果改动、零重跑、零手稿改动"
+    ),
+    "resolution": "r214_three_axis_unification_rejected_2026_09_14",
+}
