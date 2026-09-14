@@ -7888,3 +7888,95 @@ R209_CROSS_MODEL_ROBUSTNESS_AND_TRANSFER_LAW: Dict[str, Any] = {
     ),
     "resolution": "r209_cross_model_robustness_and_transfer_law_2026_09_14",
 }
+
+# -- R210 (2026-09-14): census 必要性——状态-均衡紧分离定理 -------------------
+# 触发: 用户要求继续加强创新点与算法新颖性。评估后判定"再加命题"边际收益已低，
+# 应改为补**不同种类**的结果：不可能性/分离定理。此即该方向第一项。
+R210_CENSUS_NECESSITY_SEPARATION_THEOREM: Dict[str, Any] = {
+    "design": (
+        "理论文档新增 §1.6 定理 A.3（两侧紧分离）。相位族两名成员只差一件事："
+        "ABP(index-mod) 只消费 (index, K)，DBP 还消费周期 census。"
+        "**下界侧（新）**：对任意 census-free 规则 s=f(i,K)，对抗者把槽值相同的全部"
+        "索引归入同一个周期类，由鸽巢原理该类规模 M>=ceil(N/K) 且整体落在单一槽内，"
+        "故每类偏差 = M(1-1/K) >= (N/K)(1-1/K) = Omega(N)。因对抗者对每个 census-free "
+        "规则都可用，无一幸免。**上界侧**：DBP 对任意 census 达每类偏差 <=1（P3/R182e）。"
+        "故对固定 K>=2，最优 census-free 规则在最坏 census 下是 Theta(N) 而 DBP 是 O(1)。"
+        "新探针 tools/derive_census_separation.py -> logs/census_separation.json/md。"
+    ),
+    "verdicts": (
+        "5 个 census-free 规则（index-mod / 连续块 / 步长 / 2 个随机固定）× "
+        "N in {1000..40000} 全部超界，且**偏差/N 恒为 0.25**（随机规则 0.2509-0.265）"
+        "——**比值不随 N 衰减**，这正是 Theta(N) 而非 O(1) 的判据；DBP 在同一批对抗 "
+        "census 上偏差 <=1（N=40000 时为 0/1）。N=40000,K=4 处 census-free 偏差 10000 "
+        "vs DBP 1，即约 10^4 倍分离。"
+    ),
+    "mechanism": (
+        "为何这是**不同种类**的加强：此前所有 R 项都是**存在性/构造性**陈述（我们有一个"
+        "规则且它最优）。定理 A.3 是**不可能性+速率分离**：任何不消费 census 的规则都逃"
+        "不掉 Theta(N)。这带来三个回报：(i) R184 实测的 index-mod 类内偏差 19796 由"
+        "**一次不利抽签**升格为**一条律的实例**（19796 甚至高于本定理下界 7500，因 index-mod "
+        "未必取到最有利的 M）；(ii) 为 R207 Table VII.1 的**状态列**提供理论依据——"
+        "census 不是实现便利而是 O(1) 均衡的**代价**；(iii) 与 R193 的 census 腐蚀结果"
+        "构成**同一枚硬币两面**：census 既是均衡质量来源，也是腐蚀入口。"
+    ),
+    "integration": (
+        "docs/Q1_theoretical_foundations.md §1.6（定理 A.3 + 数值表 + 意义）；"
+        "tools/derive_census_separation.py + logs/census_separation.json/md。"
+        "**手稿暂未改动**（候选落点：§III-F 命题区或 §VII-B Table VII.1 附注），"
+        "待用户决定是否入正文。"
+    ),
+    "impact": (
+        "theory_plus_probe_only; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r210_census_necessity_separation_theorem_2026_09_14",
+}
+
+# -- R211 (2026-09-14): 统一设计层——保留率闭式 + churn 局部更新 ---------------
+# 触发: 用户要求加强创新点与算法新颖性；按其选定顺序做 (a) 合并命题 (b) 算法紧性。
+# (a) 成功；(b) **仅半成功**，如实登记。
+R211_UNIFIED_DESIGN_ENVELOPE_AND_CHURN: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_design_envelope.py -> logs/design_envelope.json/md，两臂。"
+        "**ARM A（合并 P6/P8）**：R201/R202 的保留率包络在近二次区制（Mbar << N_CTU）有"
+        "精确闭式：覆盖偏差和 sum_k d_k^2 = (1-c)^2 N^2 (K-1)/K，故 R(c) = 1-(1-c)^2，"
+        "**与 N、K、N_CTU、流量律均无关**；并给出反演设计律 c = 1-sqrt(1-R)。"
+        "**ARM B（churn 紧性）**：真正的增量更新（join 只放新设备、leave 至多 1 次类内修复），"
+        "对照 O(P*K+N) 全量重算，测 F1/F2 是否保持与每事件移动设备数。"
+    ),
+    "verdicts": (
+        "**ARM A 成功**：在操作域 N<=2*N_CTU 上 285/285 cell 有限，闭式与精确评估的"
+        "**最大绝对误差 0.0829、典型 0.02-0.04**；且本探针的**精确**重算精确复现 R201 "
+        "报告值（c=1/4: 0.4035 vs 0.40；c=1/2: 0.7126 vs 0.71-0.74；c=3/4: 0.9203 vs "
+        "0.92-0.93）=> R201 三个数不再是三条独立测量，而是 1-(1-c)^2 的三次求值。"
+        "反演给出可直接引用的**设计律**：R=0.5->c=0.293、R=0.75->c=0.50、R=0.9->c=0.684、"
+        "R=0.95->c=0.776——其中 **c=0.50 恰是 Table VI.3 的 c* 地板**，即该地板等于闭式的"
+        "75% 捕获点（回溯解释了既有常数）。"
+        "**ARM B 为否定结果（如实登记，三轮加固后仍不成立）**："
+        "每事件移动设备数受 MAX_REPAIR=4 限制（mean 0.367），但 **F1/F2 保证只在 "
+        "366/400 = 91.5% 的事件后保持**。三轮回退分别测：① 单次类内修复 81.3%；"
+        "② 类内修复 + 向总负载最小槽 91.3%；③ 允许任意类修复 91.5%。"
+        "**结论：基于移动的局部修复无法恢复双均衡**——census 变化后 F1 与 F2 会"
+        "局部**互斥**（修 F2 破坏 F1、修 F1 破坏 F2），收敛到无法两者同时满足的状态；"
+        "恢复双均衡需要**全局重新贪心**（即 DBP 的 O(P*K+N) 重建）。"
+        "**这修正了对 R185 的读法**：R185 的 O(1) 是**每设备相位求值**的代价"
+        "（按 (类, 类内 rank) + 每类残差元组按需求值），**不是每事件表维护**的代价；"
+        "每事件维护的正确代价是 **O(P*K)**（重算残差元组，生产 P=3,K=4 时约 12 单位），"
+        "既不是 O(1) 次移动、也不是 O(N)。**故不得**主张 O(1) 增量更新。"
+    ),
+    "mechanism": (
+        "(a) 的意义是**把散落命题压成一行**：coverage 与 jitter 不是两条独立事实，而是"
+        "同一个二阶 Jensen 泛函 0.5*(F''/F)*(sum d^2)/K 的两次求值；闭式只依赖偏差的"
+        "二阶矩，故与平台参数无关。这正面回应了“创新点太散”的批评——用**简化**而非新增。"
+        "(b) 的半否定结果本身有价值：它说明 R185 的 O(1) 论断在 churn 下**需要前提**"
+        "（单次修复不够），这正是算法层目前最薄的一环，已列为后续项。"
+    ),
+    "integration": (
+        "tools/derive_design_envelope.py + logs/design_envelope.json/md。"
+        "**理论文档与手稿本轮均未改**（ARM A 已成熟可入 §VI-F/P6；ARM B 需先补齐），"
+        "待用户决定落点。"
+    ),
+    "impact": (
+        "probe_only; 零仿真、零生产代码/配置/结果改动、零重跑；G0 基线 511 不变"
+    ),
+    "resolution": "r211_unified_design_envelope_and_churn_2026_09_14",
+}

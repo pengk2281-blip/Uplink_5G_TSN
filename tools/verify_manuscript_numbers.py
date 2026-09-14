@@ -736,6 +736,39 @@ def main() -> int:
     chk(bool(_tf["verdicts"]["left_edge_is_monotone_in_kmax"]),
         "R209: the mu_min left edge must be monotone in K_max")
 
+    # ---------------- R211 closed-form retention envelope (Sec.IV-B P6) -----
+    # unique source logs/design_envelope.json.  Analytic values -> exact tokens
+    # are safe (unlike the R207 wall-clock block).
+    _de = _load("logs/design_envelope.json")
+    _da = _de["arm_a_retention_closed_form"]
+    need("%.4f" % _da["max_abs_err_all"],
+         "IV-B P6 closed-form max absolute error")
+    _q, _h, _t = (_da["at_c_quarter"], _da["at_c_half"],
+                  _da["at_c_three_quarter"])
+    need("%g, %g, %g" % (_q["closed_form"], _h["closed_form"],
+                         _t["closed_form"]),
+         "IV-B P6 closed-form triple")
+    need("%.4f, %.4f, %.4f" % (_q["exact"], _h["exact"], _t["exact"]),
+         "IV-B P6 exact triple")
+    for _R in ("0.5", "0.9", "0.95"):
+        need("%.3f" % float(_da["inversion"][_R]),
+             "IV-B P6 inversion R=%s" % _R)
+    chk(abs(float(_da["inversion"]["0.75"]) - 0.5) < 1e-9,
+        "R211: the closed form must place the c*=0.5 floor at R=0.75")
+    chk(max(r["abs_err"] for r in _da["rows"]) <= 0.09,
+        "R211: the closed form must stay within 0.09 of the exact envelope")
+    chk(all(r["exact"] >= -1e-9 and r["exact"] <= 1.0 + 1e-9
+            and r["abs_err"] >= 0.0 for r in _da["rows"]),
+        "R211: every envelope value must lie in [0, 1]")
+    _db = _de["arm_b_churn_local_update"]
+    need("%d" % _db["n_guarantees_hold"],
+         "VII-B churn events on which dual balance survived")
+    need("%d" % _db["n_events"], "VII-B churn event count")
+    need("%d" % _db["max_moved_per_event"],
+         "VII-B max class-internal repair moves per event")
+    chk(_db["guarantees_hold_rate"] < 1.0,
+        "R211: the local repair must NOT reach 100% (that is the finding)")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).

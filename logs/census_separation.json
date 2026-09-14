@@ -1,0 +1,563 @@
+{
+ "protocol": {
+  "probe": "R210 census-necessity separation theorem",
+  "k": 4,
+  "universe": [
+   1,
+   2,
+   5,
+   11,
+   20
+  ],
+  "rules_census_free": [
+   "index_mod",
+   "contiguous",
+   "stride",
+   "random_s0",
+   "random_s1"
+  ],
+  "generated_at": "2026-09-14T21:21:10",
+  "wall_s": 0.17
+ },
+ "verdicts": {
+  "every_census_free_rule_exceeds_the_bound": true,
+  "every_census_free_rule_hits_the_pigeonhole_M": true,
+  "dbp_stays_within_one_on_every_adversarial_census": true,
+  "theta_N_ratios": {
+   "index_mod": {
+    "min": 0.25,
+    "max": 0.25
+   },
+   "contiguous": {
+    "min": 0.25,
+    "max": 0.25
+   },
+   "stride": {
+    "min": 0.25,
+    "max": 0.25
+   },
+   "random_s0": {
+    "min": 0.2527,
+    "max": 0.258
+   },
+   "random_s1": {
+    "min": 0.2509,
+    "max": 0.265
+   }
+  },
+  "max_dbp_deviation": 1,
+  "min_free_deviation_over_N": 0.25
+ },
+ "rows": [
+  {
+   "n": 1000,
+   "rule": "index_mod",
+   "max_class_size_M": 250,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 250,
+   "lower_bound_NK_1m1_K": 187.5,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 1000,
+   "rule": "contiguous",
+   "max_class_size_M": 250,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 250,
+   "lower_bound_NK_1m1_K": 187.5,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 1000,
+   "rule": "stride",
+   "max_class_size_M": 250,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 250,
+   "lower_bound_NK_1m1_K": 187.5,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 1000,
+   "rule": "random_s0",
+   "max_class_size_M": 255,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 255,
+   "lower_bound_NK_1m1_K": 187.5,
+   "bound_holds": true,
+   "deviation_over_N": 0.255
+  },
+  {
+   "n": 1000,
+   "rule": "random_s1",
+   "max_class_size_M": 265,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 265,
+   "lower_bound_NK_1m1_K": 187.5,
+   "bound_holds": true,
+   "deviation_over_N": 0.265
+  },
+  {
+   "n": 1000,
+   "rule": "dbp_on_index_mod",
+   "max_class_size_M": 250,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 1000,
+   "rule": "dbp_on_contiguous",
+   "max_class_size_M": 250,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 1000,
+   "rule": "dbp_on_stride",
+   "max_class_size_M": 250,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 1000,
+   "rule": "dbp_on_random_s0",
+   "max_class_size_M": 255,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 1000,
+   "rule": "dbp_on_random_s1",
+   "max_class_size_M": 265,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 2000,
+   "rule": "index_mod",
+   "max_class_size_M": 500,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 500,
+   "lower_bound_NK_1m1_K": 375.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 2000,
+   "rule": "contiguous",
+   "max_class_size_M": 500,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 500,
+   "lower_bound_NK_1m1_K": 375.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 2000,
+   "rule": "stride",
+   "max_class_size_M": 500,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 500,
+   "lower_bound_NK_1m1_K": 375.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 2000,
+   "rule": "random_s0",
+   "max_class_size_M": 512,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 512,
+   "lower_bound_NK_1m1_K": 375.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.256
+  },
+  {
+   "n": 2000,
+   "rule": "random_s1",
+   "max_class_size_M": 525,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 525,
+   "lower_bound_NK_1m1_K": 375.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2625
+  },
+  {
+   "n": 2000,
+   "rule": "dbp_on_index_mod",
+   "max_class_size_M": 500,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 2000,
+   "rule": "dbp_on_contiguous",
+   "max_class_size_M": 500,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 2000,
+   "rule": "dbp_on_stride",
+   "max_class_size_M": 500,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 2000,
+   "rule": "dbp_on_random_s0",
+   "max_class_size_M": 512,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 2000,
+   "rule": "dbp_on_random_s1",
+   "max_class_size_M": 525,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 4000,
+   "rule": "index_mod",
+   "max_class_size_M": 1000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 1000,
+   "lower_bound_NK_1m1_K": 750.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 4000,
+   "rule": "contiguous",
+   "max_class_size_M": 1000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 1000,
+   "lower_bound_NK_1m1_K": 750.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 4000,
+   "rule": "stride",
+   "max_class_size_M": 1000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 1000,
+   "lower_bound_NK_1m1_K": 750.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 4000,
+   "rule": "random_s0",
+   "max_class_size_M": 1032,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 1032,
+   "lower_bound_NK_1m1_K": 750.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.258
+  },
+  {
+   "n": 4000,
+   "rule": "random_s1",
+   "max_class_size_M": 1021,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 1021,
+   "lower_bound_NK_1m1_K": 750.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2552
+  },
+  {
+   "n": 4000,
+   "rule": "dbp_on_index_mod",
+   "max_class_size_M": 1000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 4000,
+   "rule": "dbp_on_contiguous",
+   "max_class_size_M": 1000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 4000,
+   "rule": "dbp_on_stride",
+   "max_class_size_M": 1000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 4000,
+   "rule": "dbp_on_random_s0",
+   "max_class_size_M": 1032,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 4000,
+   "rule": "dbp_on_random_s1",
+   "max_class_size_M": 1021,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 8000,
+   "rule": "index_mod",
+   "max_class_size_M": 2000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 2000,
+   "lower_bound_NK_1m1_K": 1500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 8000,
+   "rule": "contiguous",
+   "max_class_size_M": 2000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 2000,
+   "lower_bound_NK_1m1_K": 1500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 8000,
+   "rule": "stride",
+   "max_class_size_M": 2000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 2000,
+   "lower_bound_NK_1m1_K": 1500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 8000,
+   "rule": "random_s0",
+   "max_class_size_M": 2028,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 2028,
+   "lower_bound_NK_1m1_K": 1500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2535
+  },
+  {
+   "n": 8000,
+   "rule": "random_s1",
+   "max_class_size_M": 2079,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 2079,
+   "lower_bound_NK_1m1_K": 1500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2599
+  },
+  {
+   "n": 8000,
+   "rule": "dbp_on_index_mod",
+   "max_class_size_M": 2000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 8000,
+   "rule": "dbp_on_contiguous",
+   "max_class_size_M": 2000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 8000,
+   "rule": "dbp_on_stride",
+   "max_class_size_M": 2000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 8000,
+   "rule": "dbp_on_random_s0",
+   "max_class_size_M": 2028,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 8000,
+   "rule": "dbp_on_random_s1",
+   "max_class_size_M": 2079,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 16000,
+   "rule": "index_mod",
+   "max_class_size_M": 4000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 4000,
+   "lower_bound_NK_1m1_K": 3000.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 16000,
+   "rule": "contiguous",
+   "max_class_size_M": 4000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 4000,
+   "lower_bound_NK_1m1_K": 3000.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 16000,
+   "rule": "stride",
+   "max_class_size_M": 4000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 4000,
+   "lower_bound_NK_1m1_K": 3000.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 16000,
+   "rule": "random_s0",
+   "max_class_size_M": 4074,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 4074,
+   "lower_bound_NK_1m1_K": 3000.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2546
+  },
+  {
+   "n": 16000,
+   "rule": "random_s1",
+   "max_class_size_M": 4064,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 4064,
+   "lower_bound_NK_1m1_K": 3000.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.254
+  },
+  {
+   "n": 16000,
+   "rule": "dbp_on_index_mod",
+   "max_class_size_M": 4000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 16000,
+   "rule": "dbp_on_contiguous",
+   "max_class_size_M": 4000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 16000,
+   "rule": "dbp_on_stride",
+   "max_class_size_M": 4000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 16000,
+   "rule": "dbp_on_random_s0",
+   "max_class_size_M": 4074,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 16000,
+   "rule": "dbp_on_random_s1",
+   "max_class_size_M": 4064,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 40000,
+   "rule": "index_mod",
+   "max_class_size_M": 10000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 10000,
+   "lower_bound_NK_1m1_K": 7500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 40000,
+   "rule": "contiguous",
+   "max_class_size_M": 10000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 10000,
+   "lower_bound_NK_1m1_K": 7500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 40000,
+   "rule": "stride",
+   "max_class_size_M": 10000,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 10000,
+   "lower_bound_NK_1m1_K": 7500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.25
+  },
+  {
+   "n": 40000,
+   "rule": "random_s0",
+   "max_class_size_M": 10108,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 10108,
+   "lower_bound_NK_1m1_K": 7500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2527
+  },
+  {
+   "n": 40000,
+   "rule": "random_s1",
+   "max_class_size_M": 10034,
+   "M_ge_ceil_N_over_K": true,
+   "class_deviation": 10034,
+   "lower_bound_NK_1m1_K": 7500.0,
+   "bound_holds": true,
+   "deviation_over_N": 0.2509
+  },
+  {
+   "n": 40000,
+   "rule": "dbp_on_index_mod",
+   "max_class_size_M": 10000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 40000,
+   "rule": "dbp_on_contiguous",
+   "max_class_size_M": 10000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 40000,
+   "rule": "dbp_on_stride",
+   "max_class_size_M": 10000,
+   "class_deviation": 0,
+   "is_dbp": true
+  },
+  {
+   "n": 40000,
+   "rule": "dbp_on_random_s0",
+   "max_class_size_M": 10108,
+   "class_deviation": 1,
+   "is_dbp": true
+  },
+  {
+   "n": 40000,
+   "rule": "dbp_on_random_s1",
+   "max_class_size_M": 10034,
+   "class_deviation": 1,
+   "is_dbp": true
+  }
+ ]
+}

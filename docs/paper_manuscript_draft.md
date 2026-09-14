@@ -1135,7 +1135,23 @@ mechanism carries no probabilistic assumption to argue about:
   collision-domain repair.  The R183 e2e captures (0.82-0.87 at c=0.5) are
   directionally consistent and, being in the e2e domain which nonlinearly
   amplifies collision reductions, lie above the collision-domain envelope.
-  [R201, Section VI-F].
+  [R201, Section VI-F].  **The envelope has a closed form [R211].**  Every term
+  above is a second-order Jensen penalty of the same per-slot load deviation,
+  so the shape is a consequence of one object rather than a curve obtained by
+  evaluation, and in the near-quadratic regime ($\bar M \ll N_{\text{CTU}}$,
+  i.e. $F \sim M^2/N_{\text{CTU}}$) the coverage deviation has the exact second
+  moment $\sum_k \delta_k^2 = (1-c)^2 N^2 (K-1)/K$, whence
+  $$R(c) = 1 - (1-c)^2,$$
+  independent of $N$, $K$, $N_{\text{CTU}}$ and of the traffic law.  Against the
+  exact expression the closed form is accurate to at most 0.0829 over the
+  operation domain (0.0340 at $c=1/4$, 0.0374 at $c=1/2$, 0.0172 at $c=3/4$),
+  and it reproduces the three values above as the closed-form triple
+  (0.4375, 0.75, 0.9375) against the exact triple (0.4035, 0.7126, 0.9203).
+  The form inverts into a deployment rule: to capture a fraction $R$ of the
+  repair, provision coverage $c = 1 - \sqrt{1-R}$, i.e. 0.293 at $R=0.5$, 0.50
+  at $R=0.75$, 0.684 at $R=0.9$ and 0.776 at $R=0.95$.  The family-wide floor
+  $c^* = 0.5$ of Table VI.3 is therefore not an empirical constant but the
+  three-quarter capture point of the closed form.
 - **P7 (frame-slot balance over heterogeneous periods, R203).**  Let the
   period universe be $\mathcal{P}$ with $C = |\mathcal{P}|$ classes, class $p$
   holding $n_p$ devices with aligned frame phase (every device active on
@@ -2254,6 +2270,20 @@ subframe; the f-EDF ordering key costs <= 1.14 ms per subframe at F = 20000
 flows.  The gap between the stateless rule and the census-consuming ones is
 the price of the census, and is the mechanical reason the stateless rule is
 the deployment choice (Section VII-B, "Why grant-free contention at all").
+
+Three cost figures of the family must be kept apart [R211], because they are
+different functions of the population and conflating them would misstate the
+signalling claim: the PER-DEVICE phase cost is O(1) (a device's phase is an
+on-demand function of its period class, its in-class rank and the per-class
+residual tuple), the PER-EVENT maintenance cost under churn is O(P*K) (the
+residual tuple is recomputed from the census), and a full table rebuild is
+O(P*K + N).  It is the first figure that is O(1), and it is the first figure
+that the zero-signalling reading of R185 refers to; describing the churn update
+itself as O(1) would be a misreading.  A move-based incremental repair cannot
+restore dual balance at all: it was measured to preserve F1 and F2 on only 366
+of 400 churn events even after allowing up to four class-internal repair moves
+(R211, `logs/design_envelope.json`), so dual balance genuinely requires the
+O(P*K) residual recompute rather than an incremental patch.
 
 #### Signalling and computational complexity
 
