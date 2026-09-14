@@ -1228,6 +1228,51 @@ mechanism carries no probabilistic assumption to argue about:
   (P7) are deliberately NOT folded in: they perturb the frame loads rather than
   the within-frame split, so they do not enter this second moment.
 
+**DE-1 (design equation: the repair envelopes are one convexity).**  The
+following consolidates P6 and P8 into a single citable statement.  *Object*: the
+per-slot load second moment $\sum_k \delta_k^2$ within a frame.  *Repair lost*:
+$\Delta\bar P = \frac{1}{N}\frac{1}{2}F''(\bar M)\sum_k \delta_k^2$,
+measured against the full-repair reference
+$\Delta = \bar P_{\text{aligned}} - \bar P_{\text{balanced}}$, which is a
+platform constant -- the aligned state must NOT be normalised by the quadratic
+form, since its load vector $(N,0,\dots,0)$ lies outside the convex regime.
+*Two sources, additive*:
+
+| source | $\sum_k \delta_k^2$ |
+| --- | --- |
+| partial coverage $c$ | $(1-c)^2 N^2 (K-1)/K$ |
+| one-slot jitter $q$ (rate $q/2$ each way) | $K\,n\,(2q - \tfrac{3}{2}q^2)$, $n = N/K$ |
+
+*Coverage closed form*: $R(c) = 1 - (1-c)^2$, independent of $N$, $K$,
+$N_{\text{CTU}}$ and of the traffic law, accurate to at most 0.0829 over the
+operation domain; it inverts to the deployment rule $c = 1 - \sqrt{1-R}$.
+*Additivity*: because both perturbations enter through the same object, the
+second-order penalty is their SUM rather than their product -- which is exactly
+why the combined form is legitimate and why multiplying two retentions would be
+wrong.  Verified against the registered envelopes: the jitter branch reproduces
+the P8 retentions to 0.00236 max (median 0.00043) over 16 population x jitter
+cells, and the coverage branch reproduces the R201 values to 0.0829.
+*Validity*: every per-slot load satisfies $\bar M < 2N_{\text{CTU}}$; outside
+that window $F$ is concave and the equation does not apply.
+
+**DE-1 scope (what is deliberately NOT an evaluation of it, and why).**  Two of
+the four propositions in this block are outside DE-1, and saying so is part of
+the statement:
+
+- **P7 is outside.**  The frame loads $L(t)$ are fixed by period arithmetic, so
+  P7 acts on the FRAME axis rather than the slot axis.  Measured (R214): inside
+  the convex window the second-order frame form is wrong by about a factor of
+  four, and outside it the frame-level Jensen gap is *negative* and decays to
+  zero in saturation.  P7's registered deviation bound $\le C(1-1/K)$ is
+  therefore a STRUCTURAL counting bound, **not** an evaluation of DE-1.
+- **P9 is outside.**  P9 is a census identity in the rate domain -- an exact
+  count of the class-grouped slot loads -- so it is not a second-order envelope
+  at all and is a different KIND of statement.
+
+What DE-1 does buy is that two of the four are provably the same equation rather
+than two independent propositions, and that the boundary of the merged part is
+stated rather than implied.
+
 The F1/F2 statements below restate P1/P2; the reachability argument and the
   L capacity bound use P3/P5.
 
@@ -2322,6 +2367,38 @@ restore dual balance at all: it was measured to preserve F1 and F2 on only 366
 of 400 churn events even after allowing up to four class-internal repair moves
 (R211, `logs/design_envelope.json`), so dual balance genuinely requires the
 O(P*K) residual recompute rather than an incremental patch.
+
+**DE-2 (deployment prescription).**  The propositions above compose into a
+sequence of design decisions in which every item is FORCED by a result rather
+than advised by experience -- which is what makes the theory load-bearing rather
+than merely explanatory:
+
+1. **Choose $K$ against the convex window.**  The collision-domain repair only
+   exists while every per-slot load satisfies $\bar M < 2N_{\text{CTU}}$; past
+   that ceiling $F$ turns concave and balancing stops helping.  The production
+   configuration satisfies this with margin (per-slot $\approx 12.5$ against a
+   ceiling of 32), but a larger $K$ or a denser census can leave it, and the
+   rule is stated here so the check is made rather than assumed.
+2. **Choose the rule against census TRUST, not against preference.**  DBP is
+   minimax-optimal with value 1 on both axes (R215) but consumes the census;
+   the stateless index-mod rule is $\Theta(N)$ worse in the worst census (R210)
+   yet consumes nothing -- and the census is also the corrosion entry point
+   (R193).  The choice is therefore a provable trade-off: pay $\Theta(N)$ worst-case
+   balance to remove the census dependency, or accept the dependency for $O(1)$.
+3. **Budget the repair as $1-(1-c)^2$** under coverage $c$ (DE-1), which inverts
+   to the provisioning rule $c = 1-\sqrt{1-R}$: 75% of the repair needs half the
+   devices balanced, and the family-wide floor $c^* = 0.5$ of Table VI.3 is
+   exactly that point.
+4. **Maintain the table by the $O(P K)$ residual recompute**, not by an
+   incremental repair: a move-based repair was measured to preserve dual balance
+   on only 366 of 400 churn events (R211).
+5. **Do not count on the frame axis.**  The frame loads are period arithmetic
+   (P7), and at production loads the frame-level Jensen gap is non-positive and
+   decays in saturation (R214) -- so no slot assignment can recover it.
+
+Nothing in this list is a tuning choice or a rule of thumb; each line is forced
+by one of the results in this section, and each names the result.  This is the
+sense in which the family is *simple by design and optimal by proof*.
 
 #### Signalling and computational complexity
 

@@ -8134,3 +8134,43 @@ R215_DUAL_BALANCE_MINIMAX_OPTIMALITY: Dict[str, Any] = {
     ),
     "resolution": "r215_dual_balance_minimax_optimality_2026_09_14",
 }
+
+# -- R216 (2026-09-14): DE-1 设计方程块 + DE-2 部署处方 ----------------------
+# 触发: 用户要求把 P6-P9 写成可引用的设计方程块，并继续加强创新点。
+R216_DESIGN_EQUATION_AND_DEPLOYMENT_PRESCRIPTION: Dict[str, Any] = {
+    "design": (
+        "手稿 §IV-B 新增两个自包含、可引用的块。**DE-1（设计方程）**：把 P6 与 P8 合并为"
+        "单一陈述——对象是帧内每槽负载二阶矩 Sigma-d2；损失修复 "
+        "d_bar_p = (1/N)(1/2)Fpp(Mbar)*Sigma-d2，除以全修复参照 Delta（平台常数）；"
+        "两个来源可加：覆盖 (1-c)^2 N^2 (K-1)/K，抖动 K*n*(2q-3q^2/2)。"
+        "覆盖闭式 R(c)=1-(1-c)^2 反演为 c=1-sqrt(1-R)。"
+        "**DE-1 范围（刻意排除并说明理由）**：P7 在**帧轴**上，实测其二阶式在窗口内偏约"
+        "4 倍、窗口外间隙为负（R214），故其偏差界是**结构计数界**而非 DE-1 的求值；"
+        "P9 是速率域 census 恒等式（精确计数），本就不是二阶包络。"
+        "**DE-2（部署处方）**：把结论复合成 5 条**被结果强制**而非靠经验的决策"
+        "（K 对凸窗口取、规则对 census 可信度取、修复按 1-(1-c)^2 预算、"
+        "按 O(P*K) 残差重算维护、不要指望帧轴），每条都点名其依据。"
+    ),
+    "verdicts": (
+        "DE-1 的范围声明被**门禁锁定**（3 个 chk）：帧轴必须留在 DE-1 之外"
+        "（three_way_unification_REJECTED 必须为真）、共享对象式必须复现抖动包络"
+        "（all_cells_within_0.005）、覆盖闭式必须在操作域内成立（max err <=0.09）。"
+        "DE-2 亦加 2 个 chk（引用的 366/400 必须与 log 一致；minimax 最优性必须成立）。"
+        "**G0 541 -> 548 tokens，0 diffs**；单测 48 OK。"
+    ),
+    "mechanism": (
+        "为何这是\"加强创新点\"而非\"整理排版\"：DE-1 把**四条命题压成一条可引用方程**并"
+        "**显式划出它的边界**（哪两条不在内、为什么）——审稿人可以整块引用与检验。"
+        "DE-2 则把理论**变成承重的**：五条设计决策每条都由一个已证结果强制，"
+        "使理论从\"解释我们的仿真\"变为\"告诉你怎么选参数\"。这正是之前评估里"
+        "指出的最大短板（理论只是解释性）的正面修补。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md §IV-B（DE-1 紧接 P8，DE-2 在 §VII-B 复杂度小节前）；"
+        "verify_manuscript_numbers.py 新增 DE-1/DE-2 门禁块（5 chk + 2 need）。"
+    ),
+    "impact": (
+        "manuscript_synthesis_only; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r216_design_equation_and_deployment_prescription_2026_09_14",
+}

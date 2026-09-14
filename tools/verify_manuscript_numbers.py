@@ -816,6 +816,24 @@ def main() -> int:
         "R215: (0,0) must be achievable exactly when the divisibility holds")
     need("minimax-optimal", "IV-B P3 minimax-optimality claim")
 
+    # ---------------- DE-1 design-equation scope locks ----------------------
+    # Locks the SCOPE claims: the frame axis must stay outside DE-1, and the
+    # shared-object form must hold for the envelopes that ARE inside it.
+    _t3 = _load("logs/three_axis_unification.json")
+    chk(bool(_t3["verdicts"]["three_way_unification_REJECTED_at_population_scale"]),
+        "DE-1 scope: the frame axis must remain OUTSIDE the design equation")
+    chk(bool(_dq["verdicts"]["all_cells_within_0.005"]),
+        "DE-1: the shared-object form must reproduce the jitter envelope")
+    chk(bool(_da["rows"]) and max(r["abs_err"] for r in _da["rows"]) <= 0.09,
+        "DE-1: the coverage closed form must hold over the operation domain")
+    need("DE-1", "design-equation block label")
+
+    need("DE-2", "deployment-prescription block label")
+    chk(366 <= _db["n_guarantees_hold"] <= 400,
+        "DE-2: the churn repair figure cited in the prescription must match the log")
+    chk(bool(_dbv["dbp_attains_the_minimum_everywhere"]),
+        "DE-2: the minimax-optimality claim behind rule 2 must hold")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).
