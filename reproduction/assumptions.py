@@ -8017,3 +8017,41 @@ R212_ONSET_HELD_OUT_PREDICTION_TEST: Dict[str, Any] = {
     ),
     "resolution": "r212_onset_held_out_prediction_test_2026_09_14",
 }
+
+# -- R213 (2026-09-14): 统一设计方程——coverage 与 jitter 同源可加 -------------
+# 触发: 用户要求按建议继续（把 P6/P8 合并收尾为单一设计方程）。
+R213_UNIFIED_DESIGN_EQUATION: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_design_equation.py -> logs/design_equation.json/md。"
+        "R211 已把覆盖一支并入 R(c)=1-(1-c)^2；本轮证明抖动一支走的是**同一个对象**。"
+        "统一对象 = 每槽负载二阶矩 Sigma-d2；二阶精度下损失修复为 "
+        "d_bar_p = (1/N)(1/2)Fpp(Mbar)*Sigma-d2，两个来源："
+        "覆盖 Sigma-d2=(1-c)^2 N^2 (K-1)/K；抖动 Sigma-d2=K*n*(2q-3q^2/2), n=N/K。"
+        "因二者都经 Sigma-d2 进入，**二阶下可加**，故合并式合法。"
+        "**关键归一化**：保留率须除以全修复参照 Delta（平台常数），"
+        "**不可**用二次型去归一化对齐态——对齐负载向量 (N,0,...,0) 远在二次区制之外。"
+    ),
+    "verdicts": (
+        "抖动支在 **16 个 cell**（N in {8,16,24,32} x q in {0.05,0.1,0.25,0.5}）"
+        "上复现 P8 登记值：**最大绝对误差 0.00236、中位 0.00043**，全部 <=0.005。"
+        "覆盖支此前已复现 R201 三值（R211，误差 <=0.083）。"
+        "=> P6 与 P8 **不再是两条独立命题，而是同一设计律的两次求值**。"
+    ),
+    "mechanism": (
+        "为何同源是实质而非措辞：两个扰动都**只**改变每槽负载的二阶矩，不改变别的——"
+        "覆盖改变 (1-c) 因子的方差，抖动改变逐设备正负一槽的方差。"
+        "因它们在同一泛函 0.5*(Fpp/F)*(Sigma-d2/K) 上叠加，故可加；"
+        "这正是合并式成立的理由，也是为什么不能简单把两个保留率相乘。"
+        "**未合并支（刻意）**：异构周期 P7 扰动的是帧负载而非帧内切分，"
+        "不进入同一个 Sigma-d2，故不强行并入，如实声明为剩余支。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md 命题 P8 补一段同源可加交叉引用；"
+        "tools/derive_design_equation.py + logs/design_equation.json/md；"
+        "verify_manuscript_numbers.py 新增 R213 门禁块。"
+    ),
+    "impact": (
+        "theory_plus_probe_plus_one_clause; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r213_unified_design_equation_2026_09_14",
+}

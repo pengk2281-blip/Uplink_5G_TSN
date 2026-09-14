@@ -788,6 +788,20 @@ def main() -> int:
     chk(_ov["n_held_out_points"] >= 20,
         "R212: the held-out set must be materially larger than replication")
 
+    # ---------------- R213 unified design equation (Sec.IV-B P8) ------------
+    # unique source logs/design_equation.json.  Analytic -> exact tokens.
+    _dq = _load("logs/design_equation.json")
+    _dv = _dq["verdicts"]
+    need("%.5f" % _dv["max_abs_err_rho"],
+         "IV-B P8 unified-equation max error")
+    need("%.5f" % _dv["median_abs_err_rho"],
+         "IV-B P8 unified-equation median error")
+    need("%d" % _dv["n_cells_checked"], "IV-B P8 unified-equation cell count")
+    chk(bool(_dv["all_cells_within_0.005"]),
+        "R213: the shared-object form must reproduce P8 within 0.005")
+    chk(_dv["n_cells_checked"] >= 16,
+        "R213: the check must span all registered populations and jitter levels")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).

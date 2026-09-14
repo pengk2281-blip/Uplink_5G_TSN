@@ -1199,7 +1199,19 @@ mechanism carries no probabilistic assumption to argue about:
   at $q = 0.5$ (half the devices misplaced by one slot); the second-order
   closed form matches the exact convolution to $\le 2.6\times10^{-4}$.  Phase
   error is therefore a second-order penalty on the repair, not a first-order
-  one.  [R202].
+  one.  [R202].  **P6 and P8 are the same equation [R213].**  Both perturbations
+  act only by changing the per-slot load second moment $\sum_k \delta_k^2$ --
+  coverage through $(1-c)^2 N^2 (K-1)/K$ and jitter through $K n (2q -
+  \tfrac{3}{2}q^2)$ with $n = N/K$ -- and the repair lost is
+  $\frac{1}{N}\frac{1}{2}F''(\bar M)\sum_k \delta_k^2$ in both cases, measured
+  against the same full-repair reference.  Because they enter through one
+  object, the two effects are **additive to second order** rather than
+  multiplicative, so the envelopes are two evaluations of a single design law
+  and not two independent propositions.  Recomputing the jitter branch from
+  that shared object reproduces the registered P8 retentions to within 0.00236
+  (median 0.00043) over 16 population x jitter cells.  Heterogeneous periods
+  (P7) are deliberately NOT folded in: they perturb the frame loads rather than
+  the within-frame split, so they do not enter this second moment.
 
 The F1/F2 statements below restate P1/P2; the reachability argument and the
   L capacity bound use P3/P5.
