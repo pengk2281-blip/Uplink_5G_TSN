@@ -1117,6 +1117,21 @@ mechanism carries no probabilistic assumption to argue about:
   census and numbering, computed in O(P*K + N) with no RNG, grant, budget or
   signalling (the greedy keeps per-slot loads within one device after every
   class, and its residual set has size sum_c (n_c mod K)).
+  **The guarantee pair is minimax-optimal, not merely attained [R215].**
+  For any placement and any class, the K per-slot counts are integers
+  summing to n_c, so if K does not divide n_c they cannot all be equal and
+  max - min >= 1; the same argument on the totals gives >= 1 whenever K does
+  not divide N.  Neither bound mentions the rule, so no rule -- randomised,
+  census-free, or otherwise -- can beat 1 on either axis once divisibility
+  fails, and DBP attains <= 1 on BOTH axes for every census.  The minimax
+  value is therefore exactly 1 on each axis and DBP attains it, in
+  O(P*K + N) with no RNG.  Verified by exhaustive enumeration of all K^N
+  placements on 6 censuses (N up to 9, K up to 4): the lower bound is tight
+  on both axes in every case, and (0,0) is achievable exactly when K | N and
+  K | n_c for every class.  With R210 (a census-free rule is Theta(N)) and
+  R211 (a move-based incremental repair cannot restore dual balance), the
+  algorithm side closes: the census is necessary, its O(P*K) maintenance is
+  necessary, and the global greedy is optimal.
 - **P4 (order independence).**  the greedy induction of P3 holds for every
   class processing order (ascending, descending, or arbitrary), because
   after every class the loads differ by at most one regardless of which

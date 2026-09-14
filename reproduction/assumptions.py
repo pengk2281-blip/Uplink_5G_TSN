@@ -8095,3 +8095,42 @@ R214_THREE_AXIS_UNIFICATION_REJECTED: Dict[str, Any] = {
     ),
     "resolution": "r214_three_axis_unification_rejected_2026_09_14",
 }
+
+# -- R215 (2026-09-14): DBP 对偶均衡保证的 minimax 最优性 ---------------------
+# 触发: 用户要求继续加强算法新颖性；上一轮提出补一个**正向算法最优性**结果，
+# 与 R210 的分离定理配对。
+R215_DUAL_BALANCE_MINIMAX_OPTIMALITY: Dict[str, Any] = {
+    "design": (
+        "新探针 tools/derive_dual_balance_optimality.py -> "
+        "logs/dual_balance_optimality.json/md。**下界（与规则无关）**：固定 census 与类 c，"
+        "任意指派下该类 K 个槽计数是和非负整数且和等于 n_c；若 K 不整除 n_c 则它们不可能"
+        "全相等，故 max-min >= 1。对总量用同一论证得 K 不整除 N 时 max-min >= 1。"
+        "两式**都不含规则**，故任何规则（含随机与无 census 的）在整除失败时都无法优于 1。"
+        "**上界**：DBP 对每个 census 在两轴上同时达到 <=1（P3/R182e），"
+        "O(P*K+N)、无 RNG、无信令。故 **minimax 值恰为 1，且 DBP 取到**。"
+        "检验方式：**穷举全部 K^N 个指派**，故\"没有规则能更好\"是被直接验证而非论证。"
+    ),
+    "verdicts": (
+        "6 个 case（N up to 9，K up to 4）全部：**下界在总量轴与类内轴都紧**"
+        "（lower_bound_tight_total/per = True）；**DBP 在每个 case 都取到穷举最小值**；"
+        "**(0,0) 可达当且仅当 K|N 且 K|n_c 对所有类成立**。"
+        "典型：N=7,K=2 下界 (1,1)、穷举最小 (1,1)、DBP (1,1)；"
+        "N=6,K=3 与 N=9,K=3 与 N=8,K=4 整除成立 → 下界 (0,0)、DBP (0,0) **精确最优**。"
+    ),
+    "mechanism": (
+        "为何这条把算法侧**闭合**：三条结果互锁——R210 无 census 规则在坏 census 下是 "
+        "Theta(N)；R211 基于移动的增量修复无法恢复双均衡，故 O(P*K) 残差维护确实必要；"
+        "R215 保证对 (<=1,<=1) 是 minimax 最优且 DBP 以线性时间无 RNG 取到。"
+        "=> census 必要、其维护代价必要、全局贪心最优 —— 部署规则由\"合理的工程选择\""
+        "升格为\"可证明的正确选择\"。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md 命题 P3 补一句 minimax 最优性；"
+        "tools/derive_dual_balance_optimality.py + logs/dual_balance_optimality.json/md；"
+        "verify_manuscript_numbers.py 新增 R215 门禁块。"
+    ),
+    "impact": (
+        "theory_plus_probe_plus_one_clause; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r215_dual_balance_minimax_optimality_2026_09_14",
+}

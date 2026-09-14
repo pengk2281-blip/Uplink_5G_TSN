@@ -802,6 +802,20 @@ def main() -> int:
     chk(_dv["n_cells_checked"] >= 16,
         "R213: the check must span all registered populations and jitter levels")
 
+    # ---------------- R215 dual-balance minimax optimality (Sec.IV-B P3) ----
+    # unique source logs/dual_balance_optimality.json.
+    _dbo = _load("logs/dual_balance_optimality.json")
+    _dbv = _dbo["verdicts"]
+    chk(bool(_dbv["lower_bound_tight_total_everywhere"]),
+        "R215: the total-axis lower bound must be tight on every census")
+    chk(bool(_dbv["lower_bound_tight_per_class_everywhere"]),
+        "R215: the per-class lower bound must be tight on every census")
+    chk(bool(_dbv["dbp_attains_the_minimum_everywhere"]),
+        "R215: DBP must attain the enumerated minimum in every case")
+    chk(bool(_dbv["0_0_achievable_only_when_divisible"]),
+        "R215: (0,0) must be achievable exactly when the divisibility holds")
+    need("minimax-optimal", "IV-B P3 minimax-optimality claim")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).
