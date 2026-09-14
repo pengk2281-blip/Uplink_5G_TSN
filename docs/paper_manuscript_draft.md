@@ -119,6 +119,45 @@ wall 197s，硬门 W1/W5 PASS）。
 > 与 Hall 最小割策略无关容量证书；(4) 瑞利快衰落 + 对数正态功控误差 (PCE) + 非理想残余干扰下的
 > 复合物理层 SIC 串行消除稀疏化免疫；(5) 零信令跨域多目标统一帕累托最优范式。G0 443 tokens
 > 全量兼容通过）。
+> 2026-09-14 追记（不升版，机制提纯）：到达均衡族新增标签级性质 **覆盖鲁棒
+> （coverage-robust, R181/R183）**——修复单调且饱和于部署覆盖率 c，族宽地板
+> c*=0.5，半部署 DBP(0.5) 即完胜全量 SRp(+757/+694/+927/+924 e2e)，ABP/DBP
+> 覆盖退化不可区分；已写入摘要第二支柱与 §I-C 贡献2（零新实验，G0 复核 443
+> 0 diffs）；再补 §IV-B 命题 **P6 覆盖饱和闭式包络（R201）**——操作域 M<=2N_CTU
+> 内 R(c)=[P(0)-P(c)]/[P(0)-P(1)] 单调非减且饱和（R(1/4)~0.40、R(1/2)~0.71-0.74、
+> R(3/4)~0.92-0.93），由 F(M)=M·P_coll 凸性保证，为 c*=0.5 提供饱和形状解释；
+> e2e 方向一致但系统偏高（e2e 非线性放大），如实只作方向性声明。
+> 2026-09-14 追记二（不升版，双命题）：§IV-B 再补 **P7 异构周期帧-槽均衡
+> （R203，hp-ABP 显式化）**——任意帧任意 slot 负载偏差 <C（类数）与 N 无关，
+> 生产 {1,2,5}ms 混合即 P7 实例（R182/R182e 证据，零新实验）；**P8 相位抖动
+> 保持率包络（R202）**——对称一格抖动为 Jensen 方差二阶惩罚，q=0.25 保持
+> ≥92.4%、q=0.5 ≥88.3%，精确卷积 vs 闭式误差 ≤2.6e-4。
+> 2026-09-14 追记三（不升版，P-ONSET 理论锚升格 + 部分部署两层组合 R204）：
+> §I-C 贡献1 末尾新增 **P-ONSET 理论锚声明**——边界不仅实测且零拟合闭式：
+> 结构律 w_0(phi)=1/K+phi(1-1/K)（残差 ≤0.0043 = 精确计数残差，K|n_p 时为 0，非噪声）+ 删失碰撞响应 onset 方程
+> （gap RMSE ≤0.030）+ 双闸门括号（phi_adm=0.310/0.306、thr*≈0.10、e2e onset
+> 偏差 ≤0.015）[R196-R198, §III-A P-ONSET]；§VI-F 新增 **Table VI.3a + 段落**
+> （R204，160-cell 预注册门，V1 恒等审计 0 issue）——部署域 c≥0.5 全部 24 cell
+> 网关增益显著为正（+448..+702）、增益随覆盖单调非减（8/8 块，在流缩放机制沿
+> 部署轴成立）、半部署两层捕获全量两层修复 0.76..0.89（中位，预注册地板 0.75）；
+> 两条诚实边界如实写入：phi=1.0 对齐下桥在流枯竭增益坍缩（+12/+11，Poisson
+> 不显著）、深层坍缩下排序层不替代到达层部署（V4 phi=1.0 均值 -87..-163）；
+> §I-C 贡献3 末尾补部署鲁棒子句（+R204）。
+> 2026-09-14 追记四（不升版，外部效度本地攻坚 + 陈旧状态更正 R209）：
+> (a) **更正陈旧承诺**——§VII-D 第 9 条原写"两步本地无数据强化为 planned"，实为
+> **已完成**（L1 标准锚定见 §II-A Table II.1、L2 解析对账见 §II-A），已改为
+> COMPLETE；顺带修 §VII-D 编号重号（原有两个 9.，后者改 10.）。
+> (b) §III-A P-ONSET 新增 **(vi) 重传帽是必要条件**（R209）：取消重传帽（q≡1）使
+> 坍塌**完全消失**（108 个 no-cap 变体无一有 onset），而有帽变体全部保留——这是
+> **因果识别**而非拟合数值；合理模型族内 onset 仅移动 ≤0.0376。
+> (c) **S1 残差升级（3 处口径同步）**：0.0043 由"测量分辨率"升级为**精确离散残差**
+> Σ((-n_p) mod K)/(KN) ≤ C(K-1)/(KN)，K|n_p 时恒为 0——§III-A P-ONSET(i)、Abstract、
+> 本版本注三处一并改口径；**Abstract 仅加括注、不改主张方向与字数**。
+> (d) §VII-D 第 9 条补入模型形稳健性（≤0.0376），把开放式"外部效度待验证"换成
+> **有边界**声明（BOUNDS without closing）。
+> **未入正文**：无量纲迁移律（μ=Λ/(K·N_CTU)，理论文档 §2.9.2）——评估后判定为
+> 唯一"全新材料"，稀释风险大于回报，暂留理论文档备用。
+> G0 复核 503→511 tokens 0 diffs（新增 R209 门禁块；解析量可精确门禁，非墙钟）。
 > 英文正文可直接读；`NOTE:` 前缀为中文工作注释；
 > 所有数字标 {Rxxx} 登记号或图/表索引，投稿前必须与 logs JSON 对表（G0）。
 
@@ -137,7 +176,10 @@ the load-weighted functional, that arrival balancing attains the theoretical
 collision lower bound. Second, a deterministic zero-signalling phase family
 realises that balance by construction: ABP (slot = device index mod K)
 reaches the random-spreading bound on every tested cell and dominates
-class-staggered SRp. Third, a concatenated deterministic/stochastic network
+class-staggered SRp. The family is coverage-robust: its advantage over SRp
+is monotone and saturating in the deployed fraction, so a half roll-out
+still beats the fully deployed incumbent (+757/+694/+927/+924 e2e), a
+family-wide floor at c*=0.5. Third, a concatenated deterministic/stochastic network
 calculus bounds the worst-case traversal time at <=3.050 ms; under the K_max=3
 cap the hard-delay envelope is 4.050 ms and balancing cuts the hard-deadline
 violation rate from 83.8% to 26.1%. Fourth, freshness-aware EDF ordering is
@@ -226,8 +268,19 @@ phase-controlled evaluation. Contributions in story order:
    the onset moves left as the device population grows (10k/25k/50k
    devices, Fig.14). Any phase spreading restores e2e to within -5.4%
    of event-only — locating the repair lever in subframe-level arrival
-   balance, not class semantics, randomisation, or dedicated grants
-   [R170-R173 + R176 + R180, Fig.12 + Fig.14, Section III].
+   balance, not class semantics, randomisation, or dedicated grants.
+   The frontier is also closed-form, not only measured: the aligned
+   slot-0 load obeys the concentration identity w_0(phi) = 1/K +
+   phi(1-1/K) (residual <= 0.0043, an exact counting residue that vanishes
+   when K divides every class size), and a censored collision response
+   turns it into a zero-fitted-constant onset equation phi*(thr) that
+   reproduces the measured decode gap to RMSE <= 0.030; the e2e onset
+   is bracketed by this decode gate and the SNC admissibility gate
+   phi_adm = 0.310 (Beta) / 0.306 (Poisson), with the threshold
+   crossover thr* ≈ 0.10 separating the 5G-limited from the
+   TSN-limited regime, pinning the measured e2e onset to <= 0.015
+   [R170-R173 + R176 + R180 + R196-R198, Fig.12 + Fig.14, Section III,
+   P-ONSET].
 2. **Deterministic arrival-balanced phase family, ABP/DBP (mechanism 1,
    title-level; fills Gap 2).** A zero-signalling constructive family: its
    simplest member ABP (slot(device) = device_idx mod mcg_ctu_slots; no RNG,
@@ -245,9 +298,21 @@ phase-controlled evaluation. Contributions in story order:
    advantage under adversarial residue numbering (+53+-49 on Poisson
    phi=0.75) [R182e]. The unbalanced class-grouped special case SRp is
    penalised in the rate domain by construction: its peak slot load is 1.94x
-   the balanced mean at K=4 while DBP stays within 1.01x, so its
-   residual (-22.7% Poisson at phi=0.75) is a census identity, not a
-   empirical accident [R186; Section IV, propositions P1-P6].
+   the balanced mean at K=4 while DBP stays within 1.01x, so its residual (-22.7% Poisson at phi=0.75) is a census identity, not an
+   empirical accident [R186; Section IV, propositions P1-P9]. The family is
+   *coverage-robust under partial deployment* (mechanism-level robustness):
+   its repair is monotone and saturating in the deployed fraction c, with a
+   family-wide floor at c*=0.5 — a half roll-out of the dual-balanced rule
+   already beats the *fully* deployed class-stagger incumbent (+757+-242 /
+   +694+-191 / +927+-328 / +924+-305 e2e, CIs excluding zero), ABP and DBP
+   degrade indistinguishably under coverage (family property), and the
+   static action is threshold-free (always ABP, R192), so no phi input or
+   execution fidelity between c>=0.25 and full matters to the choice
+   [R181 + R183, Section VI-F].  The family also covers heterogeneous period
+  mixes frame-by-frame (P7: per-slot deviation bounded by the class count on
+  every frame, the {1,2,5} ms production mix being an instance) and tolerates
+  one-slot phase-placement errors as a second-order penalty (P8: >=92%
+  capture retention at a 25% slip rate).
 3. **Freshness-aware EDF bridge ordering, f-EDF (mechanism 2; fills
    Gap 3).** A pre-registered probe shows that after arrival balance the
    bridge's residual failure family is *ordering* — not admission (the
@@ -268,7 +333,10 @@ phase-controlled evaluation. Contributions in story order:
    +87.6% / +75.9% over the collapsed baseline; the ordering lever
    scales with gateway inflow, not phase, so the two mechanisms repair
    orthogonal layers (upstream decode collapse vs bridge freshness
-   deaths) [R188 + R189 + R190, Section V].
+   deaths), and the composition is deployment-robust — a half roll-out
+   of the arrival layer retains 0.76..0.89 of the full two-layer repair
+   with the ordering gain significant at every deployed coverage
+   [R188 + R189 + R190 + R204, Section V + VI-F].
 
 4. **Analytical foundations: closed forms, convexity, and network calculus.**
    We formulate the analytical foundations that elevate structure-aware
@@ -419,7 +487,7 @@ each periodic burst's *arrival phase* inside that window.  ABP/DBP
 construct that phase once at configuration time from the device index —
 no feedback, no convergence loop — and carry census-balance guarantees
 (dual per-class and per-slot bounds for any numbering and any churn,
-propositions P1-P6) that an interleaved TDMA schedule does not assert.
+propositions P1-P9) that an interleaved TDMA schedule does not assert.
 *(ii) Hard-deadline ordering.*  Classical EDF is optimal on a preemptive
 uniprocessor [RW33][RW34], and lex-optimal online multiclass scheduling
 characterises throughput-optimal policies for unit-length jobs with hard
@@ -729,6 +797,54 @@ deviation stays within +-2.2% of the same-seed phi=0 anchor (CI containing
 0, +-3% envelope), confirming the expectation-level conservation claim of
 II-B {R177}.
 
+**P-ONSET (the boundary is closed-form, with zero fitted constants; R196,
+R197, R198).**  The frontier above is not only measured but analytically
+characterised.  (i) *Concentration law*: the aligned slot-0 load share is the
+identity $w_0(\varphi) = 1/K + \varphi(1-1/K)$, so the aligned slot-0 load is
+$M_0(\varphi) = \Lambda\,w_0(\varphi)$ with $\Lambda$ the conserved per-sf
+arrival budget (49.7/50.1 flows/sf, Beta/Poisson).  The identity is exact in
+the census the rule is keyed on: under rank-mod-$K$ placement the slot-0 count
+is $\sum_p \lceil n_p/K\rceil$, so the residual is the closed-form
+discretisation residue $\sum_p \big((-n_p)\bmod K\big)/(K N) \le C(K-1)/(K N)$
+-- at most 0.0043 over the 10-cell law x phi audit grid, and identically zero
+whenever $K \mid n_p$ for every class.  The residual is therefore a property of
+the counting rule rather than measurement noise.  (ii) *Monotone ordering*:
+the per-slot contention gap of aligned over balanced equals
+$\varphi\Lambda(1-1/K) \ge 0$ with equality only at $\varphi = 0$, so the
+collapse gap is monotone non-decreasing in $\varphi$ by construction.
+(iii) *Closed-form onset*: with the censored collision response
+$q(m) = 1-[1-e^{-(m-1)/N_{\text{CTU}}}]^{K_{\max}+1}$,
+$$\varphi^{*}(\text{thr}) = \frac{M_0^{*}/\Lambda - 1/K}{1-1/K},\qquad
+M_0^{*}\bigl(1-q(M_0^{*})\bigr) = \Lambda\bigl[1-(1-\text{thr})\,q(\Lambda/K)\bigr],$$
+a scalar equation with a unique root on $(1, \Lambda]$; every constant is a
+platform parameter ($N_{\text{CTU}}=16$, $K=4$, $K_{\max}=3$) or a measured
+load ($\Lambda$) — no fitted constants.  The model reproduces the measured
+5G-decode gap with RMSE 0.030 (Beta) / 0.026 (Poisson) and the gb onset to
+within 0.06.  (iv) *Two-gate e2e bracket*: the e2e onset is bracketed by the
+decode gate (iii) and the SNC admissibility gate
+$\varphi_{\text{adm}} = (Q_{\text{pending}}/\Lambda - 1/K)/(1-1/K) = 0.310$
+(Beta) / 0.306 (Poisson), with the threshold crossover $\text{thr}^{*} \approx
+0.10$ separating the 5G-limited from the TSN-limited regime; at the 5% level
+the measured e2e onset falls inside the bracket (deviation <= 0.015).
+(v) *Where the law dependence lives*: the 5G decode layer is nearly
+law-agnostic (governed by the concentration law; gb gap 0.108 vs 0.096 at
+phi=0.25), while the e2e gap difference between the laws (0.071 vs 0.029 at
+phi=0.25) is produced mostly at the TSN stage — the repair factor
+$\rho(\varphi) = \text{e2e\,gap}/\text{gb\,gap}$ rises monotonically
+(0.66->0.91 Beta; 0.30->0.92 Poisson), i.e. the sharper law (Beta) collapses
+earlier because its TSN-stage repair factor is larger, not because its radio
+collisions differ.
+(vi) *The retransmission cap is a necessary condition, not an implementation
+detail (R209).*  Re-running the same onset machinery with the cap removed
+($q \equiv 1$, i.e. unlimited retries) removes the collapse entirely: no onset
+exists at any phase for any of the 108 no-cap variants, whereas every bounded
+cap variant retains one, and the removal is complete rather than marginal.
+The collapse is consequently not a property of the collision statistics -- the
+plausible model family moves the onset by at most 0.0376 -- but of the finite
+retransmission budget that converts collisions into loss.  This identifies a
+cause rather than fitting a number, and it is falsifiable in the strict sense:
+if the collapse had a different origin, removing the cap would leave it intact.
+
 ### III-B. Phase spreading is the free remedy outside the aligned domain
 
 Structure-blind random per-device offsets keep e2e within -5.4% of event-only
@@ -855,10 +971,10 @@ The collapse of Section III leaves a precise repair target: restore arrival
 balance across slots without touching the load.  This section derives the
 mechanism family that does so deterministically — the class-grouped partial
 repair SRp (IV-A), then the zero-signalling arrival-balanced phase ABP and its
-balance-preserving generalisations, with the propositions P1-P6 fixing the
+balance-preserving generalisations, with the propositions P1-P9 fixing the
 conditions under which the balance holds (IV-B).
 
-<!-- NOTE: v4.0 重组：本节 = 提出机制 1。合并原 §III-B（SRp，对齐域内有界确定性修复，机制族的类分组特例）与原 §III-F（ABP/balance_class/DBP 确定性到达均衡机制族 + 命题 P1-P6，R182-R186）。-->
+<!-- NOTE: v4.0 重组：本节 = 提出机制 1。合并原 §III-B（SRp，对齐域内有界确定性修复，机制族的类分组特例）与原 §III-F（ABP/balance_class/DBP 确定性到达均衡机制族 + 命题 P1-P9，R182-R186）。-->
 
 ### IV-A. SRp: a bounded deterministic repair in the aligned domain
 
@@ -1003,8 +1119,63 @@ mechanism carries no probabilistic assumption to argue about:
   on-demand evaluation is bitwise identical to the full recompute on every
   churn operation of the Section IV streams (Section VII-B).
 
+- **P6 (coverage-saturating capture envelope, R201).**  Under partial
+  deployment -- a fraction c of periodic devices execute their balanced phase,
+  the rest stay slot-0 aligned -- the collision-domain captured-repair
+  fraction
+  $$R(c) = \frac{\bar P(0) - \bar P(c)}{\bar P(0) - \bar P(1)},\qquad
+  \bar P(c) = \frac{1}{N}\Big[\,F\!\Big((1-c)N + \tfrac{cN}{K}\Big) +
+  (K-1)\,F\!\Big(\tfrac{cN}{K}\Big)\Big],\quad F(M)=M\,P_{\text{coll}}(M),$$
+  is monotone non-decreasing and saturating in c on the operation domain
+  $M \le 2N_{\text{CTU}}$ (Jensen convexity of the load-weighted functional;
+  verified by direct evaluation at R201): $R(1/4)\approx 0.40$, $R(1/2)\approx
+  0.71$-$0.74$, $R(3/4)\approx 0.92$-$0.93$.  This gives the saturating shape
+  behind, rather than merely restating, the half-rollout floor c*=0.5 in
+  Table VI.3: past half coverage the family captures $\ge 71\%$ of its full
+  collision-domain repair.  The R183 e2e captures (0.82-0.87 at c=0.5) are
+  directionally consistent and, being in the e2e domain which nonlinearly
+  amplifies collision reductions, lie above the collision-domain envelope.
+  [R201, Section VI-F].
+- **P7 (frame-slot balance over heterogeneous periods, R203).**  Let the
+  period universe be $\mathcal{P}$ with $C = |\mathcal{P}|$ classes, class $p$
+  holding $n_p$ devices with aligned frame phase (every device active on
+  frames $t \equiv 0 \pmod p$ -- the worst case).  On frame $t$ the active
+  classes are $\mathcal{A}(t) = \{p \in \mathcal{P} : p \mid t\}$ with total
+  active load $L(t) = \sum_{p \in \mathcal{A}(t)} n_p$; this inter-frame
+  pattern is period arithmetic and cannot be altered by any slot assignment.
+  What the family controls is the INTRA-frame distribution: by P2/P3 each
+  active class places $n_p(k) \in \{\lfloor n_p/K \rfloor, \lceil n_p/K
+  \rceil\}$ devices on slot $k$, so for every frame $t$ and slot $k$
+  $$\Big|\,L(t,k) - \tfrac{L(t)}{K}\,\Big| \;\le\; \sum_{p \in \mathcal{A}(t)}
+  \Big(1 - \tfrac{1}{K}\Big) \;<\; C,$$
+  i.e. the per-slot deviation on ANY frame is bounded by the (small) class
+  count, independently of the population $N$; the aligned baseline deviates by
+  $(1-1/K)\,L(t) = \Theta(N)$ on the same frames.  By P0 the per-frame
+  collision load then drops from $F(L(t))$ to $K\,F(L(t)/K)$ up to the
+  $O(C)$ correction, including the worst frame $t \equiv 0 \pmod{\mathrm{lcm}
+  \,\mathcal{P}}$ on which all classes coincide.  The production mix used
+  throughout ($\mathcal{P} = \{1,2,5\}$ ms, proportions 0.3/0.6/0.1) is
+  exactly this heterogeneous-period case, so the R182/R182e PASS rows are
+  instances of P7, and the R184 combinatorial enumeration covers the full
+  period universe.
+- **P8 (phase-jitter retention envelope, R202).**  Under full-coverage
+  balanced placement, let each device slip by one slot with probability
+  $q/2$ in either direction (symmetric one-slot phase error).  The expected
+  per-slot load is invariant (symmetry), so the jitter penalty is a pure
+  Jensen variance term: with $n = N/K$ and
+  $\mathrm{Var}[M] = n\,(2q - \tfrac{3}{2}q^{2})$,
+  $$\bar P(q) \;=\; \bar P(0^{+}) \;+\; \tfrac{1}{2} F''(n)\,\mathrm{Var}[M]
+  \;+\; o(\mathrm{Var}[M]),$$
+  and exact trinomial convolution on the operation domain $N \le 2N_{\text{CTU}}$
+  gives the capture retention $\rho(q) = [\bar P(0) - \bar P(q)]/[\bar P(0) -
+  \bar P(0^{+})]$: $\rho \ge 92.4\%$ at $q = 0.25$ and $\rho \ge 88.3\%$ even
+  at $q = 0.5$ (half the devices misplaced by one slot); the second-order
+  closed form matches the exact convolution to $\le 2.6\times10^{-4}$.  Phase
+  error is therefore a second-order penalty on the repair, not a first-order
+  one.  [R202].
+
 The F1/F2 statements below restate P1/P2; the reachability argument and the
-L capacity bound use P3/P5.
+  L capacity bound use P3/P5.
 
 - **F1 (total balance is an identity of the index-mod rule).**  Under
   slot(device) = device_idx mod K, the K slots carry ceil(N/K) or
@@ -1071,7 +1242,7 @@ L capacity bound use P3/P5.
   saturation floor altogether and hold 4523+-100 / 4514+-132 at pure
   periodicity (R182, Table IV.1).
 
-- **P6 (the class-grouping penalty is a census identity in the rate
+- **P9 (the class-grouping penalty is a census identity in the rate
   domain, R186).**  The L bound concerns the SPREAD of the per-slot arrival
   vector; the class-grouped phase (SRp) fixes that spread by census alone.
   Let w_c = n_c / p_c be the class-c mean periodic arrival rate (conservation
@@ -1093,6 +1264,43 @@ L capacity bound use P3/P5.
   while the DBP table loses none -- the SRp residual (P phi=0.75
   -22.7%, pure-periodic family -15.8%/-37.2%) is a combinatorial consequence
   of the p=2-heavy census, not a empirical accident.
+
+- **Theorem 1 (PAP hardness, R206).**  The joint frame-phase / slot-phase
+  assignment problem (PAP) -- minimise $\sum_t \sum_k F(L(t,k))$ over the
+  frame phases $\varphi_i$ and the slot phases $s_i$ -- is strongly NP-hard,
+  and the hardness holds in each dimension *separately*: (a) with $K = 1$ and
+  all periods equal, so that only the frame phases are free, by reduction from
+  3-PARTITION (sizes in $(B/4, B/2)$ force exactly three items per frame;
+  Jensen equality is attained iff every frame load equals $B$; and
+  $N_{\text{CTU}} > mB/2$ keeps every load inside the convex window); and
+  (b) with the frame phases LOCKED to the production alignment
+  $\varphi_i \equiv 0$ and $K$ part of the input, by the same reduction --
+  the single free variable is then the slot assignment $s_i$, which is the
+  production decision itself.  The hardness therefore does not come from the
+  slot rule but from the two degrees of freedom that the production
+  configuration removes.
+- **P10 (production-domain asymptotic optimality, R206).**  In the production
+  configuration -- aligned frame phase $\varphi \equiv 0$, unit flow weights,
+  class = period class, so $C = 3$ for the {1,2,5} ms mix -- the frame loads
+  $L(t)$ are fixed by period arithmetic (P7) and PAP degenerates to a pure
+  slot assignment.  (i) If $K \mid n_p$ for every class, rank-mod-$K$ places
+  exactly $n_p/K$ devices of class $p$ in every slot, all deviations vanish,
+  and ABP/DBP attain the Jensen lower bound $K F(L(t)/K)$ EXACTLY -- the frame
+  optimum.  (ii) Otherwise, with the P7 deviation bound
+  $|L(t,k) - L(t)/K| \le \Delta = C(1 - 1/K)$, the Taylor expansion of $F$
+  about $\bar M = L(t)/K$ bounds the per-frame relative excess by
+  $\tfrac{1}{2}\Delta^2 F''(\bar M)/F(\bar M)$, which -- since
+  $F''/F \approx 2/\bar M^2$ -- scales as $O(C^2K^2/L(t)^2)$: it vanishes with
+  the frame load, and it is valid on the convex window $\bar M < 2N_{\text{CTU}}$
+  ($F''$'s zero).  Counting over the R184 census/ordering constructors
+  (R206, simulation-free) the worst relative gap is 2.84% for ABP and 1.23%
+  for DBP (medians 0.36% / 0.14%), with the Taylor bound violated on no cell,
+  the gap exactly zero on all 96 cells with $K \mid n_p$, and a population
+  sweep locating the ceiling 32 as the boundary at which the gap changes sign.
+  The two degrees of freedom that make PAP hard are exactly the two that the
+  production configuration removes: this is why the deployable rule is one
+  line, and why that line is provably the right one -- *simple by design,
+  optimal by proof*.
 
 **The generalisation gate (R184).**  P1-P5 are written for ANY K >= 2 and
 any numbering, while the simulation evidence is anchored at the platform
@@ -1737,6 +1945,49 @@ half the periodic population and the mechanism choice already dominates a
 fully executed SRp; below half coverage, execution fidelity -- not the
 scheme -- starts to cost {R183}.
 
+The gateway ordering layer composes with a *partially* deployed arrival
+layer the same way it composes with the fully deployed one (R204,
+Table VI.3a): wrapping the e2e replay with the freshness-first bridge
+ordering G1 (the R189 S3 machinery on deep-copied arrivals) along the
+coverage grid shows (i) the paired ordering gain is positive with CIs
+excluding zero at every deployed coverage — +448..+702 across the 24
+(block x coverage) cells with c >= 0.5; (ii) the gain is monotone
+non-decreasing in c in all eight blocks, i.e. the inflow scaling that
+Section V-B identified along the phase axis also holds along the
+deployment axis — the gateway lever tracks the surviving inflow, which
+the arrival layer controls; (iii) a half roll-out already retains most
+of the full two-layer repair: the per-seed capture ratio
+[G1(0.5)-G0(0)] / [G1(1.0)-G0(0)] medians 0.76..0.89 across blocks
+(pre-registered floor 0.75); and (iv) the ABP row tracks the DBP row
+within noise at every coverage under G1 (16/16 paired CIs containing
+zero), so the execution-layer robustness stays family-wide under the
+gateway layer.  Two honesty boundaries.  First, the ordering gain
+collapses where the bridge inflow collapses: at pure periodicity under
+alignment only 939..1295 flows reach the bridge over the whole 300-sf
+run, against 5949..6963 under full deployment, and the gain shrinks to
++12+-12 / +11+-18 (insignificant on Poisson) — there is nothing left to
+order.  Second, the ordering layer does not substitute
+for arrival-layer deployment at deep collapse: [DBP(0.5)+G1] -
+[DBP(1.0)+G0] is positive at the phi=0.75 working point (+207+-314 /
++299+-274, means positive in all four blocks) but its means turn
+negative at phi=1.0 (-87..-163), where the arrival-layer span
+(~3400 flows) dominates the ordering lever — a partial roll-out buys
+most of the repair, not a free pass on deployment.
+
+| block | c=0 (aligned) | c=0.5 | c=0.75 | c=1.0 (full) |
+| --- | --- | --- | --- | --- |
+| Beta, phi=0.75 | 2851+-46 -> 3071+-62 (+221+-36) | 4281+-283 -> 4861+-389 (+580+-110) | 4494+-252 -> 5149+-295 (+655+-46) | 4654+-86 -> 5349+-118 (+695+-58) |
+| Poisson, phi=0.75 | 3059+-62 -> 3265+-75 (+206+-31) | 4392+-264 -> 4988+-337 (+596+-81) | 4550+-225 -> 5207+-256 (+657+-37) | 4689+-75 -> 5387+-90 (+698+-39) |
+| Beta, phi=1.0 | 1128+-130 -> 1139+-141 (+12+-12) | 3906+-424 -> 4374+-596 (+468+-181) | 4248+-305 -> 4810+-393 (+562+-89) | 4502+-154 -> 5090+-171 (+588+-21) |
+| Poisson, phi=1.0 | 1085+-144 -> 1096+-158 (+11+-18) | 3931+-410 -> 4424+-595 (+493+-186) | 4237+-330 -> 4807+-417 (+571+-92) | 4510+-172 -> 5107+-185 (+596+-22) |
+
+Table VI.3a: Two-layer composition under partial arrival-layer
+deployment — DBP coverage c x gateway order (G0 = production hash,
+G1 = f-EDF), e2e aos_cqf mean +- 95% CI with the paired G1-G0 gain in
+parentheses (heavy population, 300 sf, seeds 42..46; R204).  The
+ordering gain tracks the bridge inflow along the coverage axis; ABP
+rows track DBP within noise at every coverage.
+
 ### VI-G. Compound physical-layer robustness: Rayleigh fading, power control errors, and non-ideal SIC
 
 To evaluate the proposed mechanisms under realistic, non-ideal wireless conditions,
@@ -1913,6 +2164,97 @@ The main e2e metric is the flow count that clears both the radio deadline and
 this bridge — i.e. the number of *usable* control flows, not the radio
 success count.
 
+#### Deployable algorithms
+
+<!-- NOTE: R207 (2026-09-14), direction D (algorithm-artefact layer).  Explicit
+pseudocode for the two phase-assignment routines and the bridge ordering, plus
+Table VII.1.  The determinism and scaling statements are measured by
+tools/derive_algo_cost_profile.py -> logs/algo_cost_profile.json, not asserted. -->
+
+The three deployable routines are stateless or census-only: none of them
+consumes a random draw, a channel measurement, a per-flow negotiation or an
+inter-gNB message, which is what licenses the *zero-signalling deterministic*
+description.  Their explicit forms are given here so that the signalling, state
+and complexity columns of Table VII.1 can be checked against the deployed code
+rather than taken on trust.
+
+**Algorithm 1 — ABP / balance4: stateless index-mod phase (P1).**
+
+```text
+Input : device indices 0..N-1 ; slot count K
+Output: phase s_i for every device
+ 1  for i in 0..N-1 do
+ 2      s_i <- i mod K            # no census, no table, no RNG
+ 3  return s                       # O(N), one vectorised pass
+```
+
+**Algorithm 2 — DBP: dual-balanced constructive phase (P3).**
+
+```text
+Input : period census {n_p} over the period universe P ; slot count K
+Output: phase s_i for every device
+ 1  load[k] <- 0 for every slot k
+ 2  for each class c in P (ascending) do
+ 3      q <- n_c div K ; r <- n_c mod K
+ 4      for t in 0..q-1 do                     # full rounds fill all K slots
+ 5          for k in 0..K-1 do assign one device of class c to slot k
+ 6      for j in 1..r do                        # residual: least-loaded slot
+ 7          k* <- argmin load[k] (ties -> smallest index)
+ 8          assign one device of class c to slot k* ; load[k*] += 1
+ 9  return s                     # O(P*K + N), no RNG ; F1 and F2 both hold
+```
+
+**Algorithm 3 — f-EDF bridge ordering (Scheme 2, Section V).**
+
+```text
+Input : flows pending at the CQF bridge with arrival a_f and deadline l_f ;
+        freshness window W (slots)
+Output: forwarding order
+ 1  for each pending flow f do
+ 2      d_f <- min(a_f + W, l_f)      # effective (freshness-aware) deadline
+ 3  sort pending flows by d_f          # ties -> earlier arrival, then flow id
+ 4  forward in that order ; the AoS gate drops any entry with age > W
+ 5  return order                        # O(F log F) per subframe, no RNG
+```
+
+Table VII.1 — signalling, persistent state and complexity of the deployable
+rules against the alternatives discussed in Section III-C.  "state" is what
+must survive across subframes on the gNB or the bridge; none of the rows
+needs a message, a random draw or a channel estimate at run time.
+
+| layer | rule | signalling | persistent state | RNG | time complexity |
+| --- | --- | --- | --- | --- | --- |
+| phase | aligned baseline (slot 0) | none | none | no | O(1) |
+| phase | ABP / balance4 (Alg. 1) | none | none (stateless) | no | O(N) |
+| phase | balance_class | none | P class counters | no | O(N) |
+| phase | DBP (Alg. 2) | none | P*K residuals | no | O(P*K + N) |
+| bridge | FCFS | none | arrival queue | no | O(F) |
+| bridge | strict priority (SP) | none | per-class queues | no | O(F log C) |
+| bridge | pure EDF | none | queue keyed by l_f | no | O(F log F) |
+| bridge | LLF | none | queue keyed by slack | no | O(F log F) |
+| bridge | f-EDF (Alg. 3) | none | queue keyed by d_f | no | O(F log F) |
+
+Two properties of this table are measured rather than asserted (R207,
+`tools/derive_algo_cost_profile.py` -> `logs/algo_cost_profile.json`).  First,
+**determinism**: all three phase constructors are bitwise identical across
+repeated runs on the same census, so two gNBs holding the same device list
+round the phase assignment identically -- the zero-RNG property is a
+measurement, not a claim about the code's intent.  Second, **scaling**: the
+log-log slope of construction time against N is 0.91 / 1.01 / 1.01 for
+index-mod / balance_class / DBP (K = 8; N from 2000 to 64000), i.e. the
+measured slopes sit at the registered O(N) / O(P*K + N) rather than above them
+(wall-clock on a single reference machine; what the reproduction gate asserts
+is determinism, linearity and the order of magnitude of the one-off cost,
+not the exact figure -- a gated millisecond value would not reproduce across
+machines).
+At the 40000-device design ceiling and K = 4 the one-off construction costs
+0.10 ms for the stateless index-mod rule against 11.8 ms (balance_class) and
+16.4 ms (DBP), all of which are paid once at census time rather than per
+subframe; the f-EDF ordering key costs <= 1.14 ms per subframe at F = 20000
+flows.  The gap between the stateless rule and the census-consuming ones is
+the price of the census, and is the mechanical reason the stateless rule is
+the deployment choice (Section VII-B, "Why grant-free contention at all").
+
 #### Signalling and computational complexity
 
 - **SRp (mechanism):** one periodic-class placement computed when the
@@ -2076,16 +2418,24 @@ incurring dynamic signaling overhead.
    a real 5G-TSN testbed or a third-party field dataset, so the external
    validity of the reported regime boundary and gains is an open question and
    the paper makes no testbed-level claim; all results are to be read as
-   simulation-based.  Two local, data-free strengthening steps are planned
-   (standard-parameter anchoring to 3GPP TS 38.211/38.213 and IEEE 802.1Qch,
-   and analytic cross-checks against published grant-free NOMA models);
-   testbed and field-data validation remain future work.  Separately, the
+   simulation-based.  The two local, data-free strengthening steps announced
+   for this layer are now COMPLETE rather than planned: standard-parameter
+   anchoring to 3GPP TS 38.211/38.213 and IEEE 802.1Qch is tabulated in
+   Section II-A (Table II.1), and the analytic cross-checks against published
+   grant-free NOMA models are reported there as well.  A third step has since
+   been added (R209): holding the platform at its production parameters and
+   perturbing only the modelling choices (collision statistics, retransmission
+   rule, SIC partial recovery) moves the collapse onset by at most 0.0376,
+   while removing the finite retransmission cap removes the collapse
+   altogether.  This BOUNDS the external-validity gap without closing it -- a
+   model that is stable under reformulation is still a model -- and testbed
+   and field-data validation remain future work.  Separately, the
    platform's declared numerology ($\mu = 2$, 60 kHz) is not consistent with
    its $8$ slots per subframe under the 3GPP relation of $2^\mu$ slots per
    subframe (which would give $\mu = 3$); the numerology field is descriptive
    only and carries no numerical effect on any result, and the deviation is
    flagged for correction in the parameter table.
-9. **References under finalisation.**  Bibliographic entries marked for
+10. **References under finalisation.**  Bibliographic entries marked for
    final checking at submission (Related Work NOTE) do not affect the
    evidence chain.
 

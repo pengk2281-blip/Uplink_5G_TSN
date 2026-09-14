@@ -29,6 +29,11 @@
    - **作用**：生成论文 Fig. 15（f-EDF 桥接两层修复瀑布图与容量证书图）。
 5. **repro_time_table.py**
    - **作用**：统计并生成全证据链各阶段机器复现耗时附录表（logs/repro_time_table.md）。
+6. **derive_pap_gap_envelope.py**（R206）
+   - **作用**：PAP（相位指派问题）间隙包络。**simulation-free 结构计数**，复用 R184 的
+     census/ordering/槽构造器，对每个 cell 计数比较 ABP/DBP 实际值 vs 琴生下界 vs
+     Taylor 包络，并**显式报告凸窗口 $\bar M<2N_{CTU}$ 内/外**（越界后 $F$ 转凹、下界变上界）。
+     数据落盘 `logs/pap_gap_envelope.json/md`。支撑理论文档 §1.5 与手稿 §IV-B 定理 1 + 命题 P10。
 
 ---
 

@@ -1,0 +1,286 @@
+{
+ "protocol": {
+  "probe": "R209-B dimensionless collapse window (transfer law)",
+  "dimensionless_group": "mu = Lambda / (K * N_CTU)",
+  "k": 4,
+  "n_ctu": 16,
+  "production_mu": 0.777,
+  "mu_grid": [
+   0.05,
+   60.0,
+   68
+  ],
+  "generated_at": "2026-09-14T21:03:06",
+  "wall_s": 0.16
+ },
+ "verdicts": {
+  "left_edge_exists_and_rises_with_kmax": true,
+  "production_inside_the_window": true,
+  "mu_min_by_kmax_and_thr05": {
+   "0": 0.05,
+   "1": 0.1,
+   "2": 0.15,
+   "3": 0.2,
+   "5": 0.25,
+   "10": 0.4
+  },
+  "high_mu_onsets_are_degenerate": true,
+  "right_edge_reached": false,
+  "left_edge_is_monotone_in_kmax": true,
+  "left_edge_first_value_is_grid_clipped": true,
+  "grid_mu_max": 60.0
+ },
+ "structural_conditions": {
+  "conditions": [
+   {
+    "id": "C1",
+    "name": "aligned phase",
+    "meaning": "all devices share one frame/slot phase origin",
+    "if_absent": "random phase = phi 0 (fully spread) => no onset"
+   },
+   {
+    "id": "C2",
+    "name": "periodic arrivals",
+    "meaning": "a common time lattice (hyperperiod) exists",
+    "if_absent": "arrivals have no frame structure to concentrate on"
+   },
+   {
+    "id": "C3",
+    "name": "shared contention pool",
+    "meaning": "K slots share N_CTU contention units",
+    "if_absent": "no cross-device interference => no collapse"
+   },
+   {
+    "id": "C4",
+    "name": "BOUNDED retransmission",
+    "meaning": "K_max finite, so collisions censor into loss",
+    "if_absent": "no_cap => q = 1 => collapse vanishes (R209-A)"
+   },
+   {
+    "id": "C5",
+    "name": "no clock randomisation",
+    "meaning": "phase is determined, not jittered",
+    "if_absent": "random phase = phi 0 => no onset"
+   }
+  ],
+  "note": "C4 is the one the model can falsify in-house: R209-A shows the collapse disappears for every no_cap variant, so the finite retransmission cap is a NECESSARY condition, not a detail."
+ },
+ "window_rows": [
+  {
+   "k_max": 0,
+   "thr": 0.05,
+   "window": {
+    "mu_min": 0.05,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 68,
+    "phi_star_at_mu_min": 0.5855,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 0,
+   "thr": 0.1,
+   "window": {
+    "mu_min": 0.05,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 68,
+    "phi_star_at_mu_min": 0.8678,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 0,
+   "thr": 0.2,
+   "window": {
+    "mu_min": 0.1,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 67,
+    "phi_star_at_mu_min": 0.8612,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 1,
+   "thr": 0.05,
+   "window": {
+    "mu_min": 0.1,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 67,
+    "phi_star_at_mu_min": 0.8099,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 1,
+   "thr": 0.1,
+   "window": {
+    "mu_min": 0.15,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 66,
+    "phi_star_at_mu_min": 0.7841,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 1,
+   "thr": 0.2,
+   "window": {
+    "mu_min": 0.2,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 65,
+    "phi_star_at_mu_min": 0.8762,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 2,
+   "thr": 0.05,
+   "window": {
+    "mu_min": 0.15,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 66,
+    "phi_star_at_mu_min": 0.8753,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 2,
+   "thr": 0.1,
+   "window": {
+    "mu_min": 0.2,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 65,
+    "phi_star_at_mu_min": 0.871,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 2,
+   "thr": 0.2,
+   "window": {
+    "mu_min": 0.25,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 64,
+    "phi_star_at_mu_min": 0.9561,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 3,
+   "thr": 0.05,
+   "window": {
+    "mu_min": 0.2,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 65,
+    "phi_star_at_mu_min": 0.877,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 3,
+   "thr": 0.1,
+   "window": {
+    "mu_min": 0.25,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 64,
+    "phi_star_at_mu_min": 0.8922,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 3,
+   "thr": 0.2,
+   "window": {
+    "mu_min": 0.3,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 63,
+    "phi_star_at_mu_min": 0.9778,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 5,
+   "thr": 0.05,
+   "window": {
+    "mu_min": 0.25,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 64,
+    "phi_star_at_mu_min": 0.9963,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 5,
+   "thr": 0.1,
+   "window": {
+    "mu_min": 0.35,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 62,
+    "phi_star_at_mu_min": 0.856,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 5,
+   "thr": 0.2,
+   "window": {
+    "mu_min": 0.4,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 61,
+    "phi_star_at_mu_min": 0.9449,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 10,
+   "thr": 0.05,
+   "window": {
+    "mu_min": 0.4,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 61,
+    "phi_star_at_mu_min": 0.9273,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 10,
+   "thr": 0.1,
+   "window": {
+    "mu_min": 0.45,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 60,
+    "phi_star_at_mu_min": 0.9571,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  },
+  {
+   "k_max": 10,
+   "thr": 0.2,
+   "window": {
+    "mu_min": 0.55,
+    "mu_max": 60.0,
+    "n_mu_with_onset": 58,
+    "phi_star_at_mu_min": 0.9319,
+    "phi_star_at_mu_max": 1.0,
+    "phi_star_at_production_mu": null
+   }
+  }
+ ]
+}

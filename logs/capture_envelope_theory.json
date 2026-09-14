@@ -1,0 +1,126 @@
+{
+  "script": "tools/derive_capture_envelope.py",
+  "params": {
+    "K": 4,
+    "N_CTU": 16.0,
+    "cs": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "op_N": [
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "envelope_operation_domain": {
+    "8": {
+      "0.25": 0.4215,
+      "0.5": 0.7352,
+      "0.75": 0.9317,
+      "0.9": 0.9889,
+      "monotone": true,
+      "r_at_c0p5": 0.7352
+    },
+    "16": {
+      "0.25": 0.4102,
+      "0.5": 0.7236,
+      "0.75": 0.9267,
+      "0.9": 0.9878,
+      "monotone": true,
+      "r_at_c0p5": 0.7236
+    },
+    "24": {
+      "0.25": 0.4042,
+      "0.5": 0.7158,
+      "0.75": 0.9227,
+      "0.9": 0.9869,
+      "monotone": true,
+      "r_at_c0p5": 0.7158
+    },
+    "32": {
+      "0.25": 0.4038,
+      "0.5": 0.7124,
+      "0.75": 0.92,
+      "0.9": 0.9862,
+      "monotone": true,
+      "r_at_c0p5": 0.7124
+    }
+  },
+  "envelope_out_of_domain": {
+    "64": {
+      "0.25": 0.4621,
+      "0.5": 0.7499,
+      "0.75": 0.9265,
+      "0.9": 0.9862
+    },
+    "128": {
+      "0.25": 0.89,
+      "0.5": 1.0815,
+      "0.75": 1.0357,
+      "0.9": 1.0048
+    },
+    "256": {
+      "0.25": 4.1533,
+      "0.5": 2.959,
+      "0.75": 1.5995,
+      "0.9": 1.1143
+    },
+    "512": {
+      "0.25": 91.9938,
+      "0.5": 23.3276,
+      "0.75": 4.4374,
+      "0.9": 1.5692
+    },
+    "768": {
+      "0.25": 2037.687,
+      "0.5": 183.9877,
+      "0.75": 12.4596,
+      "0.9": 2.3384
+    }
+  },
+  "empirical_r183_e2e": {
+    "c0.25": {
+      "mean": 0.6544,
+      "range": [
+        0.6172702,
+        0.67891
+      ]
+    },
+    "c0.5": {
+      "mean": 0.8469,
+      "range": [
+        0.8222621,
+        0.8667062
+      ]
+    },
+    "c0.75": {
+      "mean": 0.9393,
+      "range": [
+        0.9289872,
+        0.9502237
+      ]
+    }
+  },
+  "conclusion": {
+    "operation_domain_definition": "all per-slot loads M <= 2*N_CTU on c in [0,1]",
+    "operation_domain_max_N": 32,
+    "monotone_in_operation_domain": true,
+    "envelope_r0p5_over_N_op": [
+      0.7352,
+      0.7236,
+      0.7158,
+      0.7124
+    ],
+    "empiric_e2e_r0p5_mean": 0.8469,
+    "agreement": {
+      "type": "directional_only",
+      "statement": "collision-domain envelope R(c) is monotone-saturating (proved); R183 e2e capture_median is consistently higher because e2e nonlinearly amplifies collision reductions",
+      "e2e_bias": "optimistic_vs_collision_envelope"
+    },
+    "out_of_domain_breakdown": "N>2*N_CTU makes the c=0 aligned load exceed the convexity regime; the envelope ratio degenerates (documented in envelope_oob, not asserted)"
+  }
+}

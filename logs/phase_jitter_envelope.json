@@ -1,0 +1,192 @@
+{
+  "script": "tools/derive_phase_jitter_envelope.py",
+  "params": {
+    "K": 4,
+    "N_CTU": 16.0,
+    "qs": [
+      0.0,
+      0.05,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "Nvals": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "jitter_model": "each device slips +-1 slot w.p. q/2 each (symmetric)"
+  },
+  "results": {
+    "8": {
+      "n_per_slot": 2,
+      "bar_p_aligned": 0.3635,
+      "bar_p_balanced_q0": 0.0625,
+      "delta": 0.301,
+      "by_q": {
+        "0.0": {
+          "bar_p_exact": 0.0625,
+          "bar_p_taylor2": 0.0625,
+          "taylor_err": 0.0,
+          "rho_capture_retention": 1.0
+        },
+        "0.05": {
+          "bar_p_exact": 0.06795,
+          "bar_p_taylor2": 0.06795,
+          "taylor_err": 1e-06,
+          "rho_capture_retention": 0.98191
+        },
+        "0.1": {
+          "bar_p_exact": 0.07296,
+          "bar_p_taylor2": 0.07297,
+          "taylor_err": 1.2e-05,
+          "rho_capture_retention": 0.96525
+        },
+        "0.25": {
+          "bar_p_exact": 0.0854,
+          "bar_p_taylor2": 0.08549,
+          "taylor_err": 8.9e-05,
+          "rho_capture_retention": 0.92391
+        },
+        "0.5": {
+          "bar_p_exact": 0.09761,
+          "bar_p_taylor2": 0.09787,
+          "taylor_err": 0.000263,
+          "rho_capture_retention": 0.88335
+        }
+      }
+    },
+    "16": {
+      "n_per_slot": 4,
+      "bar_p_aligned": 0.62019,
+      "bar_p_balanced_q0": 0.17603,
+      "delta": 0.44416,
+      "by_q": {
+        "0.0": {
+          "bar_p_exact": 0.17603,
+          "bar_p_taylor2": 0.17603,
+          "taylor_err": 0.0,
+          "rho_capture_retention": 1.0
+        },
+        "0.05": {
+          "bar_p_exact": 0.18048,
+          "bar_p_taylor2": 0.18048,
+          "taylor_err": 1e-06,
+          "rho_capture_retention": 0.98996
+        },
+        "0.1": {
+          "bar_p_exact": 0.18459,
+          "bar_p_taylor2": 0.18459,
+          "taylor_err": 3e-06,
+          "rho_capture_retention": 0.98072
+        },
+        "0.25": {
+          "bar_p_exact": 0.1948,
+          "bar_p_taylor2": 0.19484,
+          "taylor_err": 4.1e-05,
+          "rho_capture_retention": 0.95773
+        },
+        "0.5": {
+          "bar_p_exact": 0.20483,
+          "bar_p_taylor2": 0.20497,
+          "taylor_err": 0.00014,
+          "rho_capture_retention": 0.93515
+        }
+      }
+    },
+    "24": {
+      "n_per_slot": 6,
+      "bar_p_aligned": 0.77336,
+      "bar_p_balanced_q0": 0.2758,
+      "delta": 0.49755,
+      "by_q": {
+        "0.0": {
+          "bar_p_exact": 0.2758,
+          "bar_p_taylor2": 0.2758,
+          "taylor_err": 0.0,
+          "rho_capture_retention": 1.0
+        },
+        "0.05": {
+          "bar_p_exact": 0.27943,
+          "bar_p_taylor2": 0.27943,
+          "taylor_err": 2e-06,
+          "rho_capture_retention": 0.9927
+        },
+        "0.1": {
+          "bar_p_exact": 0.28278,
+          "bar_p_taylor2": 0.28278,
+          "taylor_err": 3e-06,
+          "rho_capture_retention": 0.98598
+        },
+        "0.25": {
+          "bar_p_exact": 0.29111,
+          "bar_p_taylor2": 0.29111,
+          "taylor_err": 4e-06,
+          "rho_capture_retention": 0.96924
+        },
+        "0.5": {
+          "bar_p_exact": 0.29931,
+          "bar_p_taylor2": 0.29936,
+          "taylor_err": 4.8e-05,
+          "rho_capture_retention": 0.95275
+        }
+      }
+    },
+    "32": {
+      "n_per_slot": 8,
+      "bar_p_aligned": 0.86476,
+      "bar_p_balanced_q0": 0.3635,
+      "delta": 0.50126,
+      "by_q": {
+        "0.0": {
+          "bar_p_exact": 0.3635,
+          "bar_p_taylor2": 0.3635,
+          "taylor_err": 0.0,
+          "rho_capture_retention": 1.0
+        },
+        "0.05": {
+          "bar_p_exact": 0.36644,
+          "bar_p_taylor2": 0.36643,
+          "taylor_err": 3e-06,
+          "rho_capture_retention": 0.99414
+        },
+        "0.1": {
+          "bar_p_exact": 0.36915,
+          "bar_p_taylor2": 0.36914,
+          "taylor_err": 8e-06,
+          "rho_capture_retention": 0.98874
+        },
+        "0.25": {
+          "bar_p_exact": 0.3759,
+          "bar_p_taylor2": 0.37588,
+          "taylor_err": 2.2e-05,
+          "rho_capture_retention": 0.97526
+        },
+        "0.5": {
+          "bar_p_exact": 0.38257,
+          "bar_p_taylor2": 0.38255,
+          "taylor_err": 2e-05,
+          "rho_capture_retention": 0.96196
+        }
+      }
+    }
+  },
+  "conclusion": {
+    "rho_at_q0.25_over_domain": [
+      0.92391,
+      0.95773,
+      0.96924,
+      0.97526
+    ],
+    "rho_at_q0.5_over_domain": [
+      0.88335,
+      0.93515,
+      0.95275,
+      0.96196
+    ],
+    "worst_case_retention_q0.5": 0.8833,
+    "taylor2_max_err": 0.000263,
+    "statement": "collision-domain capture retention stays >= 0.883 even when half of the devices misplace by one slot (q=0.5); at the more realistic q=0.25 it stays >= 0.924. Phase jitter is a second-order (Jensen-variance) penalty, not a first-order one: the symmetric slip leaves expected slot loads invariant."
+  }
+}

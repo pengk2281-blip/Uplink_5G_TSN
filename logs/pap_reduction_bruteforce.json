@@ -1,0 +1,126 @@
+{
+ "protocol": {
+  "probe": "R208 brute-force audit of the PAP hardness reduction",
+  "gate": "Sec.1.5.7 G2 (two-sided equivalence, not restatement)",
+  "method": "exhaustive enumeration of all phi (K=1) / s (phi=0) maps",
+  "generated_at": "2026-09-14T20:07:59",
+  "wall_s": 0.49
+ },
+ "verdicts": {
+  "all_cases_verified": true,
+  "n_cases": 4,
+  "note": "equivalence_frame_dim_ok / equivalence_slot_dim_ok are the two-sided statement: PAP optimum == m*F(B) IFF 3-PARTITION solvable.  Both directions are covered because the brute force enumerates the true optimum and compares it to m*F(B) for SOLVABLE and UNSOLVABLE instances at the same (m, B)."
+ },
+ "cases": [
+  {
+   "m": 2,
+   "B": 100,
+   "items": [
+    33,
+    33,
+    34,
+    33,
+    33,
+    34
+   ],
+   "n_ctu": 101,
+   "convex_window_ok": true,
+   "items_in_open_quarter_half": true,
+   "sum_is_mB": true,
+   "three_partition_solvable": true,
+   "expect_solvable": true,
+   "solvability_agrees_with_expectation": true,
+   "target_mF_B": 124.95264256404836,
+   "pap_opt_frame_dim": 124.95264256404836,
+   "pap_opt_slot_dim": 124.95264256404836,
+   "frame_dim_hits_target": true,
+   "slot_dim_hits_target": true,
+   "equivalence_frame_dim_ok": true,
+   "equivalence_slot_dim_ok": true
+  },
+  {
+   "m": 2,
+   "B": 100,
+   "items": [
+    31,
+    31,
+    31,
+    31,
+    31,
+    45
+   ],
+   "n_ctu": 101,
+   "convex_window_ok": true,
+   "items_in_open_quarter_half": true,
+   "sum_is_mB": true,
+   "three_partition_solvable": false,
+   "expect_solvable": false,
+   "solvability_agrees_with_expectation": true,
+   "target_mF_B": 124.95264256404836,
+   "pap_opt_frame_dim": 125.1367099571319,
+   "pap_opt_slot_dim": 125.1367099571319,
+   "frame_dim_hits_target": false,
+   "slot_dim_hits_target": false,
+   "equivalence_frame_dim_ok": true,
+   "equivalence_slot_dim_ok": true
+  },
+  {
+   "m": 3,
+   "B": 100,
+   "items": [
+    33,
+    34,
+    33,
+    33,
+    34,
+    33,
+    33,
+    34,
+    33
+   ],
+   "n_ctu": 151,
+   "convex_window_ok": true,
+   "items_in_open_quarter_half": true,
+   "sum_is_mB": true,
+   "three_partition_solvable": true,
+   "expect_solvable": true,
+   "solvability_agrees_with_expectation": true,
+   "target_mF_B": 144.2653907791286,
+   "pap_opt_frame_dim": 144.2653907791286,
+   "pap_opt_slot_dim": 144.2653907791286,
+   "frame_dim_hits_target": true,
+   "slot_dim_hits_target": true,
+   "equivalence_frame_dim_ok": true,
+   "equivalence_slot_dim_ok": true
+  },
+  {
+   "m": 3,
+   "B": 100,
+   "items": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    36
+   ],
+   "n_ctu": 151,
+   "convex_window_ok": true,
+   "items_in_open_quarter_half": true,
+   "sum_is_mB": true,
+   "three_partition_solvable": false,
+   "expect_solvable": false,
+   "solvability_agrees_with_expectation": true,
+   "target_mF_B": 144.2653907791286,
+   "pap_opt_frame_dim": 144.2791348662711,
+   "pap_opt_slot_dim": 144.2791348662711,
+   "frame_dim_hits_target": false,
+   "slot_dim_hits_target": false,
+   "equivalence_frame_dim_ok": true,
+   "equivalence_slot_dim_ok": true
+  }
+ ]
+}

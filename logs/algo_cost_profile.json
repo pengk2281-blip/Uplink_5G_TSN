@@ -1,0 +1,449 @@
+{
+ "protocol": {
+  "probe": "R207 deployable-algorithm cost profile + determinism",
+  "universe": [
+   1,
+   2,
+   5
+  ],
+  "family": [
+   "index_mod",
+   "balance_class",
+   "dbp"
+  ],
+  "metric": "best-of-N wall time (ms); bitwise determinism across runs",
+  "generated_at": "2026-09-14T20:06:40",
+  "wall_s": 2.66
+ },
+ "verdicts": {
+  "all_constructors_deterministic": true,
+  "loglog_slope_vs_n": {
+   "index_mod": 0.906,
+   "balance_class": 1.007,
+   "dbp": 1.005
+  },
+  "slope_note": "expected ~1.0 for a single O(N) pass; DBP also carries the O(P*K) greedy, negligible at K<=32"
+ },
+ "arm_scale": [
+  {
+   "n": 1000,
+   "k": 2,
+   "index_mod_t_ms": 0.0037,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 1000,
+   "balance_class_t_ms": 0.297,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 1000,
+   "dbp_t_ms": 0.4444,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 1000,
+   "census_cells": 6
+  },
+  {
+   "n": 1000,
+   "k": 4,
+   "index_mod_t_ms": 0.0036,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 1000,
+   "balance_class_t_ms": 0.2897,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 1000,
+   "dbp_t_ms": 0.4086,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 1000,
+   "census_cells": 12
+  },
+  {
+   "n": 1000,
+   "k": 8,
+   "index_mod_t_ms": 0.0036,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 1000,
+   "balance_class_t_ms": 0.2792,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 1000,
+   "dbp_t_ms": 0.4077,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 1000,
+   "census_cells": 24
+  },
+  {
+   "n": 1000,
+   "k": 16,
+   "index_mod_t_ms": 0.0036,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 1000,
+   "balance_class_t_ms": 0.2788,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 1000,
+   "dbp_t_ms": 0.4165,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 1000,
+   "census_cells": 48
+  },
+  {
+   "n": 1000,
+   "k": 32,
+   "index_mod_t_ms": 0.0035,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 1000,
+   "balance_class_t_ms": 0.2806,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 1000,
+   "dbp_t_ms": 0.4182,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 1000,
+   "census_cells": 96
+  },
+  {
+   "n": 5000,
+   "k": 2,
+   "index_mod_t_ms": 0.0135,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 5000,
+   "balance_class_t_ms": 1.4617,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 5000,
+   "dbp_t_ms": 2.0913,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 5000,
+   "census_cells": 6
+  },
+  {
+   "n": 5000,
+   "k": 4,
+   "index_mod_t_ms": 0.0137,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 5000,
+   "balance_class_t_ms": 1.4804,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 5000,
+   "dbp_t_ms": 2.0767,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 5000,
+   "census_cells": 12
+  },
+  {
+   "n": 5000,
+   "k": 8,
+   "index_mod_t_ms": 0.0137,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 5000,
+   "balance_class_t_ms": 1.4971,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 5000,
+   "dbp_t_ms": 2.1057,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 5000,
+   "census_cells": 24
+  },
+  {
+   "n": 5000,
+   "k": 16,
+   "index_mod_t_ms": 0.0137,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 5000,
+   "balance_class_t_ms": 1.4512,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 5000,
+   "dbp_t_ms": 1.9773,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 5000,
+   "census_cells": 48
+  },
+  {
+   "n": 5000,
+   "k": 32,
+   "index_mod_t_ms": 0.0133,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 5000,
+   "balance_class_t_ms": 1.4781,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 5000,
+   "dbp_t_ms": 2.0588,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 5000,
+   "census_cells": 96
+  },
+  {
+   "n": 10000,
+   "k": 2,
+   "index_mod_t_ms": 0.0254,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 10000,
+   "balance_class_t_ms": 2.8676,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 10000,
+   "dbp_t_ms": 4.1496,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 10000,
+   "census_cells": 6
+  },
+  {
+   "n": 10000,
+   "k": 4,
+   "index_mod_t_ms": 0.0254,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 10000,
+   "balance_class_t_ms": 2.9751,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 10000,
+   "dbp_t_ms": 4.2121,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 10000,
+   "census_cells": 12
+  },
+  {
+   "n": 10000,
+   "k": 8,
+   "index_mod_t_ms": 0.0254,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 10000,
+   "balance_class_t_ms": 2.8631,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 10000,
+   "dbp_t_ms": 3.9627,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 10000,
+   "census_cells": 24
+  },
+  {
+   "n": 10000,
+   "k": 16,
+   "index_mod_t_ms": 0.0249,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 10000,
+   "balance_class_t_ms": 2.8323,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 10000,
+   "dbp_t_ms": 4.199,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 10000,
+   "census_cells": 48
+  },
+  {
+   "n": 10000,
+   "k": 32,
+   "index_mod_t_ms": 0.0301,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 10000,
+   "balance_class_t_ms": 2.8887,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 10000,
+   "dbp_t_ms": 4.1225,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 10000,
+   "census_cells": 96
+  },
+  {
+   "n": 20000,
+   "k": 2,
+   "index_mod_t_ms": 0.0494,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 20000,
+   "balance_class_t_ms": 5.7751,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 20000,
+   "dbp_t_ms": 8.1761,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 20000,
+   "census_cells": 6
+  },
+  {
+   "n": 20000,
+   "k": 4,
+   "index_mod_t_ms": 0.0494,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 20000,
+   "balance_class_t_ms": 5.7833,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 20000,
+   "dbp_t_ms": 8.1887,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 20000,
+   "census_cells": 12
+  },
+  {
+   "n": 20000,
+   "k": 8,
+   "index_mod_t_ms": 0.0494,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 20000,
+   "balance_class_t_ms": 5.8188,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 20000,
+   "dbp_t_ms": 8.0503,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 20000,
+   "census_cells": 24
+  },
+  {
+   "n": 20000,
+   "k": 16,
+   "index_mod_t_ms": 0.0583,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 20000,
+   "balance_class_t_ms": 6.0793,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 20000,
+   "dbp_t_ms": 8.3838,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 20000,
+   "census_cells": 48
+  },
+  {
+   "n": 20000,
+   "k": 32,
+   "index_mod_t_ms": 0.0535,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 20000,
+   "balance_class_t_ms": 5.6541,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 20000,
+   "dbp_t_ms": 8.2167,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 20000,
+   "census_cells": 96
+  },
+  {
+   "n": 40000,
+   "k": 2,
+   "index_mod_t_ms": 0.0957,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 40000,
+   "balance_class_t_ms": 11.8092,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 40000,
+   "dbp_t_ms": 17.2983,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 40000,
+   "census_cells": 6
+  },
+  {
+   "n": 40000,
+   "k": 4,
+   "index_mod_t_ms": 0.0999,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 40000,
+   "balance_class_t_ms": 11.8489,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 40000,
+   "dbp_t_ms": 16.4016,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 40000,
+   "census_cells": 12
+  },
+  {
+   "n": 40000,
+   "k": 8,
+   "index_mod_t_ms": 0.1117,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 40000,
+   "balance_class_t_ms": 11.4169,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 40000,
+   "dbp_t_ms": 16.9975,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 40000,
+   "census_cells": 24
+  },
+  {
+   "n": 40000,
+   "k": 16,
+   "index_mod_t_ms": 0.0976,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 40000,
+   "balance_class_t_ms": 11.7272,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 40000,
+   "dbp_t_ms": 16.6227,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 40000,
+   "census_cells": 48
+  },
+  {
+   "n": 40000,
+   "k": 32,
+   "index_mod_t_ms": 0.0978,
+   "index_mod_deterministic": true,
+   "index_mod_table_ints": 40000,
+   "balance_class_t_ms": 11.4615,
+   "balance_class_deterministic": true,
+   "balance_class_table_ints": 40000,
+   "dbp_t_ms": 16.3981,
+   "dbp_deterministic": true,
+   "dbp_table_ints": 40000,
+   "census_cells": 96
+  }
+ ],
+ "arm_scan": [
+  {
+   "n": 2000,
+   "k": 8,
+   "index_mod_t_ms": 0.0079,
+   "balance_class_t_ms": 0.5766,
+   "dbp_t_ms": 0.7989
+  },
+  {
+   "n": 4000,
+   "k": 8,
+   "index_mod_t_ms": 0.011,
+   "balance_class_t_ms": 1.1416,
+   "dbp_t_ms": 1.6364
+  },
+  {
+   "n": 8000,
+   "k": 8,
+   "index_mod_t_ms": 0.0211,
+   "balance_class_t_ms": 2.3229,
+   "dbp_t_ms": 3.3422
+  },
+  {
+   "n": 16000,
+   "k": 8,
+   "index_mod_t_ms": 0.0417,
+   "balance_class_t_ms": 4.6977,
+   "dbp_t_ms": 6.6318
+  },
+  {
+   "n": 32000,
+   "k": 8,
+   "index_mod_t_ms": 0.0799,
+   "balance_class_t_ms": 9.12,
+   "dbp_t_ms": 12.7236
+  },
+  {
+   "n": 64000,
+   "k": 8,
+   "index_mod_t_ms": 0.1699,
+   "balance_class_t_ms": 19.1019,
+   "dbp_t_ms": 26.7422
+  }
+ ],
+ "arm_fedf_microbench": {
+  "window_w_slots": 2.0,
+  "rows": [
+   {
+    "flows": 100,
+    "sort_t_ms": 0.0025,
+    "f_log_f": 664.4
+   },
+   {
+    "flows": 1000,
+    "sort_t_ms": 0.024,
+    "f_log_f": 9965.8
+   },
+   {
+    "flows": 5000,
+    "sort_t_ms": 0.2316,
+    "f_log_f": 61438.6
+   },
+   {
+    "flows": 20000,
+    "sort_t_ms": 1.1417,
+    "f_log_f": 285754.2
+   }
+  ],
+  "note": "ordering-key sort micro-benchmark only (O(F log F)); not a gateway simulation"
+ }
+}

@@ -7479,3 +7479,412 @@ R200_L1L2_INTO_MANUSCRIPT_AND_EVIDENCE_INVENTORY: Dict[str, Any] = {
     ),
     "resolution": "r200_l1l2_into_manuscript_evidence_inventory_2026_09_12",
 }
+
+# -- R201 (2026-09-14): 覆盖鲁棒到达均衡的闭式捕获包络命题 P6 --------------
+# 触发: 为把 R183 的 "覆盖率->捕获增益" 从纯经验升格为可证结论, 推导覆盖域闭式
+# 捕获包络 R(c)。模型: 覆盖率 c 的设备执行均衡相位, 其余留在对齐 slot0; 用负载
+# 加权碰撞泛函 F(M)=M*P_coll(M), P_coll(M)=1-(1-1/N_CTU)^{M-1}。
+R201_COVERAGE_CAPTURE_ENVELOPE: Dict[str, Any] = {
+    "design": (
+        "(1) tools/derive_capture_envelope.py: 推导闭式捕获包络 R(c) = "
+        "[bar_P(0)-bar_P(c)]/[bar_P(0)-bar_P(1)], bar_P(c) 为部分部署下的流权重"
+        "平均碰撞 (K=4, N_CTU=16); 输出 logs/capture_envelope_theory.json/md。"
+        "(2) docs/paper_manuscript_draft.md §IV-B 新增命题 P6「coverage-saturating "
+        "capture envelope」: 操作域 M<=2*N_CTU 内 R(c) 单调非减且饱和 "
+        "(R(1/4)~0.40, R(1/2)~0.71-0.74, R(3/4)~0.92-0.93), 为 Table VI.3 的 "
+        "c*=0.5 地板提供饱和形状解释。"
+    ),
+    "verdicts": (
+        "操作域 (N<=32) 内单调性在 8/16/24/32 全网格成立 (Jensen/凸性); "
+        "e2e R183 capture_median (c=0.5 0.82-0.87) 方向一致但系统性偏高 (e2e 域"
+        "非线性放大碰撞下降), 故只作方向性、不作逐点数值对齐; N>2*N_CTU 模型退化"
+        "已如实标注不主张。"
+    ),
+    "mechanism": (
+        "把覆盖鲁棒从『测得的 c*=0.5』升格为『过半即捕获 >=71% 修复的闭式饱和包络』"
+        "(碰撞域), 并诚实声明其与 e2e 是方向性而非数值一致 —— 该证明给覆盖鲁棒一个"
+        "数学必然性, 而不杜撰逐点命中。"
+    ),
+    "integration": (
+        "手稿 §IV-B 命题 P6 + 版本注; roadmap rev30; 标准 changelog 提一句; "
+        "G0 复核 443 tokens 0 diffs (新增 P6 仅几何近等号/范围, 未引入 logs "
+        "不覆盖的硬数字)。"
+    ),
+    "impact": (
+        "theory_new_prop_plus_docs (tools/derive_capture_envelope.py + "
+        "logs/capture_envelope_theory.json/md + 手稿 §IV-B); read_only, 无生产改动"
+    ),
+    "resolution": "r201_coverage_capture_envelope_2026_09_14",
+}
+
+# -- R202 (2026-09-14): 相位抖动保持率包络命题 P8 ----------------------------
+# 触发: 覆盖鲁棒 (P6/R201) 之后, 补齐"相位放置有误差时"的鲁棒性理论 —— 设备执行
+# 均衡相位时若有一格 slot 偏移, 修复保持率是多少。
+R202_PHASE_JITTER_ENVELOPE: Dict[str, Any] = {
+    "design": (
+        "(1) tools/derive_phase_jitter_envelope.py: 对称一格抖动模型 (每设备以 "
+        "q/2 概率偏移 ±1 slot); slot 负载 = 三项二项卷积 B0~Bin(n,1-q)+"
+        "B1~Bin(n,q/2)+B2~Bin(n,q/2), n=N/K; 操作域 N<=2*N_CTU 上精确枚举 "
+        "E[F(M)] (F 为负载加权碰撞泛函), 并与二阶 Taylor/Jensen 闭式 "
+        "bar_P(q) = bar_P(0+) + (1/2)F''(n)Var[M], Var[M]=n(2q-1.5q^2) 互验; "
+        "输出 logs/phase_jitter_envelope.json/md。"
+        "(2) docs/paper_manuscript_draft.md §IV-B 新增命题 P8「phase-jitter "
+        "retention envelope」+ 贡献2 末尾覆盖声明。"
+    ),
+    "verdicts": (
+        "捕获保持率 rho(q)=[P(0)-P(q)]/[P(0)-P(0+)]: q=0.25 时 rho>=0.924 "
+        "(全域最小 0.9239@N=8), q=0.5 时 rho>=0.883 (0.8833@N=8); "
+        "二阶闭式与精确卷积全网格误差 <=2.6e-4 —— 相位误差是 Jensen 方差项"
+        "(二阶惩罚), 期望负载因对称性不变, 不是一阶灾难。"
+    ),
+    "mechanism": (
+        "把『相位不准也能用』从直觉升格为定量包络: 对称抖动保持期望负载不变, "
+        "惩罚只经 F 凸性的方差通道进入; 闭式与精确卷积互验, 无需仿真。"
+    ),
+    "integration": (
+        "手稿 §IV-B 命题 P8 + 贡献2 末尾; roadmap rev31; G0 复核 "
+        "(92.4/88.3/2.6e-4 为推导产物数字, 非 logs 覆盖 token)。"
+    ),
+    "impact": (
+        "theory_new_prop_plus_docs (tools/derive_phase_jitter_envelope.py + "
+        "logs/phase_jitter_envelope.json/md + 手稿 §IV-B); read_only, 无生产改动"
+    ),
+    "resolution": "r202_phase_jitter_envelope_2026_09_14",
+}
+
+# -- R203 (2026-09-14): 异构周期帧-槽二维均衡命题 P7 (hp-ABP 显式化) --------
+# 触发: 回应"机制对多周期混合是否成立"的审稿风险。侦察发现 balance_class /
+# balance_dual 的"类"本来就是周期类 (R184 universe {1,2,5}), 且生产流量模型
+# (perturb_c_mixed.py) 本身就是 {1,2,5}ms @ 0.3/0.6/0.1 多周期混合 ——
+# 缺的不是实验而是"帧维度"的显式命题。
+R203_HP_ABP_FRAME_SLOT_BALANCE: Dict[str, Any] = {
+    "design": (
+        "(1) 纯理论命题 P7「frame-slot balance over heterogeneous periods」: "
+        "帧相位对齐 (最坏情况) 下帧 t 的活跃类 A(t)={p: p|t} 是周期算术本质, "
+        "任何槽分配不可改变; 帧内分布由 P2/P3 类内均衡控制 -> 任意帧任意 slot "
+        "偏差 |L(t,k)-L(t)/K| <= C(1-1/K) < C (活跃类数), 与人口 N 无关; "
+        "对齐基线同帧偏差 (1-1/K)L(t)=Theta(N); 碰撞后果由 P0 凸性直接给出, "
+        "含最坏帧 t≡0 (mod lcm P)。"
+        "(2) 证据显式化: 生产流量 {1,2,5}ms 混合正是 P7 场景, R182/R182e 的 "
+        "PASS 6/6 即 P7 实例, R184 组合枚举覆盖全周期全集 —— 零新实验。"
+    ),
+    "verdicts": (
+        "帧间负载模式 (哪些帧有哪些类活跃) 是算术本质不可变, 帧内 slot 分布 "
+        "完全受控且偏差以类数 C=3 为界 (与 N 无关); 机制对多周期混合的成立性 "
+        "从『碰巧 PASS』升格为『结构必然』。"
+    ),
+    "mechanism": (
+        "hp-ABP = balance_class/balance_dual (类=周期类) 的帧-槽二维解读: "
+        "P2 给 slot 维度类内均衡, P7 把它提升到帧维度 —— 任意帧的活跃负载在 "
+        "K slot 间均衡, 偏差 O(C) 而非 Theta(N)。"
+    ),
+    "integration": (
+        "手稿 §IV-B 命题 P7 + 贡献2 末尾覆盖声明; roadmap rev31; 无新数字 "
+        "token (P7 为纯结构命题, 引用已有 R182/R182e/R184 证据)。"
+    ),
+    "impact": (
+        "theory_new_prop_plus_docs (手稿 §IV-B 命题 P7); 零新实验, "
+        "证据链显式化 (R182/R182e/R184 既有)"
+    ),
+    "resolution": "r203_hp_abp_frame_slot_balance_2026_09_14",
+}
+
+# -- R204 (2026-09-14): 部分部署下两层组合 (ABP/DBP 覆盖 x f-EDF) 预注册门 ----
+# 触发: 创新点评估的方向B——R183 证明到达层修复随部署率单调饱和 (c*=0.5),
+# R189 S3 证明 f-EDF 与全额部署 ABP 可加 (+702+-28/+696+-39) 且杠杆随桥在流
+# 缩放; 审稿人会问联合问题: 到达层只部署一半时网关层还付不付、半部署能保住
+# 多少全量两层修复。
+R204_PARTIAL_DEPLOYMENT_STACKING: Dict[str, Any] = {
+    "design": (
+        "(1) tools/perturb_partial_stacking_gate.py: R183 coverage 设施 "
+        "(balance_dual_cover/balance4_cover x stagger_cover, realloc=False) x "
+        "R189 S3 replay 包装 (monkey-patch r142.e2e_replay 注入 G1_fedf, "
+        "深拷贝到达) 正交组合——r142 是 static_e2e 模块级属性, patch 对 "
+        "cover 模式无缝生效, 生产零改动。"
+        "(2) 网格: heavy_beta/heavy_poisson x phi {0.75,1.0} x 2 mode x "
+        "cover {0,0.5,0.75,1.0} x seeds 42..46 x 300sf = 160 cell "
+        "(~1176s), 每 cell 出 G0/G1 双臂 e2e aos_cqf。"
+        "(3) 预注册判定 (docstring 先写后跑): V1 G0 与 R183 行逐位一致 "
+        "(+balance4_cover@1.0 的 G1 与 R189 S3 abp 行逐位一致, 跨探针包装 "
+        "审计); V2 部署域每 cell G1-G0 配对 CI 正排除 0; V3 增益随 c 单调 "
+        "非减 (8 块); V4 [ABP(0.5)+G1]-[ABP(1.0)+G0] 正显著 (硬门限 phi=0.75, "
+        "phi=1.0 仅报告); V5 半部署两层捕获中位 >=0.75。"
+    ),
+    "verdicts": (
+        "V1 PASS (0 issue; 守恒 +1.7%/+0.8% 在 ±3% 内); V3 PASS 8/8; "
+        "V5 PASS 8/8 (捕获中位 0.76..0.89); V2 部署域 c>=0.5 全部 24 cell "
+        "显著为正 (+448..+702), 唯二失败在 phi=1.0 对齐 cell (+12+-12/"
+        "+11+-18, Poisson 不显著)——桥在流枯竭 (对齐 939..1295 vs 全额 "
+        "5949..6963 / 300sf), 无可排序之死, 机制必然边界如实报告; "
+        "V4 未过硬门: phi=0.75 均值 +207..+299 (4 块均值全正、仅 "
+        "heavy_poisson/balance_dual 一块 CI 排除 0), phi=1.0 均值转负 "
+        "(-87..-163)——深层坍缩下到达层跨度 (~3400) 主导, 排序层不替代 "
+        "部署覆盖。ABP-vs-DBP 在 G1 下 16/16 配对 CI 含 0 (族等价在网关层 "
+        "下保持)。"
+    ),
+    "mechanism": (
+        "在流缩放机制沿部署轴成立: 网关杠杆跟踪存活到达 (由到达层控制), "
+        "两层修复的是正交层 (上游译码坍缩 vs 桥新鲜度之死), 部分部署只按 "
+        "在流比例缩放网关增益, 不产生层间干扰; 半部署两层 = 0.76..0.89 "
+        "全量两层修复 (捕获地板), 但不是免费通行证 (phi=1.0 深坍缩仍需 "
+        "到达层覆盖)。"
+    ),
+    "integration": (
+        "手稿 §VI-F Table VI.3a + 段落 + 贡献3 末尾部署鲁棒子句 + 版本注 "
+        "追记三; roadmap rev32; G0 466 tokens 0 diffs (新增 23 个 R204 "
+        "token: 16 表 cell + 增益域 + 捕获域 + V4 x2 + V4 phi=1.0 域 + "
+        "在流 x2)。"
+    ),
+    "impact": (
+        "new_experiment_plus_docs (tools/perturb_partial_stacking_gate.py + "
+        "logs/perturb_partial_stacking_gate.json + 手稿 Table VI.3a); "
+        "read_only, 无生产改动"
+    ),
+    "resolution": "r204_partial_deployment_stacking_2026_09_14",
+}
+
+# -- R205 (2026-09-14): P-ONSET 命题正文升格 + 贡献1 理论锚 ------------------
+# 触发: 创新点评估的任务1——regime boundary (贡献1) 此前只有实测刻画, "
+# 边界从哪来"缺理论锚。R196-R198 已在理论文档 §2.6-2.8 建立半解析/闭式/
+# 双闸门结果, 缺的是正文命题化与贡献声明锚定。
+R205_P_ONSET_MANUSCRIPT_ANCHOR: Dict[str, Any] = {
+    "design": (
+        "(1) §III-A 新增 P-ONSET 段落 (既有, 本次逐字核对数字): 结构律 "
+        "w_0(phi)=1/K+phi(1-1/K) (10-cell 审计 max 残差 0.0043) + 单调序 + "
+        "零拟合闭式 onset 方程 phi*(thr) (删失碰撞响应 q(m), 唯一根, 全部 "
+        "常数为平台参数或实测负载) + 双闸门 e2e 括号 (phi_adm=0.310/0.306, "
+        "thr*≈0.10 分离 5G 受限与 TSN 受限区制) + 律依赖定位 (rho(phi) "
+        "0.66->0.91 Beta / 0.30->0.92 Poisson)。"
+        "(2) §I-C 贡献1 末尾新增理论锚声明 (本次新增): 边界不仅实测且 "
+        "零拟合闭式, 引用 R196-R198。"
+        "(3) 数字逐字复核: 与 logs/q1_phase_onset_closedform.json + "
+        "logs/q1_e2e_snc_joint_characterization.json 全对 (0.0043 / RMSE "
+        "0.0302->0.030, 0.0258->0.026 / onset 误差 0.0598-><=0.06 / "
+        "phi_adm 0.3105->0.310, 0.3059->0.306 / thr* 0.1023,0.0996->≈0.10 / "
+        "括号偏差 0.0119,0.0146-><=0.015 / rho 0.661->0.914, 0.301->0.918 / "
+        "gap@0.25 0.108 vs 0.096, 0.071 vs 0.029)。"
+    ),
+    "verdicts": (
+        "贡献1 从『实测现象+边界』升格为『实测+零拟合闭式锚定的边界』; "
+        "P-ONSET 全部 12 个引用数字与 R196-R198 logs 逐一核对一致; "
+        "G0 复核 443->466 tokens 0 diffs (R204 块一并覆盖)。"
+    ),
+    "mechanism": (
+        "相位对齐坍缩的 onset 由三个闭式要件钉死: 结构律 (到达守恒下 "
+        "slot-0 集中度的恒等式) + 删失碰撞响应 (K_max=3 重传上限的精确 "
+        "模型) + 双闸门 (5G 译码门 vs TSN SNC 准入门, thr*≈0.10 以下 "
+        "TSN 门紧、以上 5G 门紧); Beta 更早坍缩的机制定位为 TSN 级修复 "
+        "因子更大, 而非无线碰撞不同。"
+    ),
+    "integration": (
+        "手稿 §III-A P-ONSET 段落 + §I-C 贡献1 末尾理论锚声明 + 版本注 "
+        "追记三; roadmap rev32。"
+    ),
+    "impact": (
+        "theory_anchor_plus_docs (手稿 §III-A + §I-C); 零新实验, "
+        "R196-R198 证据显式化入正文"
+    ),
+    "resolution": "r205_p_onset_manuscript_anchor_2026_09_14",
+}
+
+# -- R206 (2026-09-14): PAP 问题化——硬度定理 + 工况域渐近最优命题 ------------
+# 触发: 用户提交的"方向 A"三点证明链（PAP 形式化 + A1 硬度 + A2 工况域闭式 +
+# A3 一般求解器）。评估后采纳其结构，但修正 4 处：A1 补第二归约（槽维度）与
+# 超越目标精确性声明；A2 修正速率口径（O(C^2/N) -> O(C^2K^2/L^2)）并显式声明
+# 凸窗口上界 2*N_CTU；A3 明确 Graham 界只约束 makespan 不约束 F 目标。
+R206_PAP_HARDNESS_AND_PRODUCTION_DOMAIN_OPTIMALITY: Dict[str, Any] = {
+    "design": (
+        "(1) 理论文档新增 §1.5（PAP 问题化）：1.5.1 形式化 min_{phi,s} "
+        "sum_t sum_k F(L(t,k)), F(M)=M(1-exp(-(M-1)/N_CTU)); 1.5.2 定理 A.2 "
+        "强 NP-hard，两个独立归约 ——(a) K=1 仅帧相位自由（归约自 "
+        "3-PARTITION，a_i in (B/4,B/2) 迫使每组恰 3 件，N_CTU>mB/2 保证凸域），"
+        "(b) phi≡0 生产对齐锁定 + K=m（唯一自由度即槽指派 s_i，再归约自 "
+        "3-PARTITION）；1.5.3 命题 P10（生产工况域：phi≡0 + 单位权重 + 类="
+        "周期类，帧负载由 P7 固定，退化为纯槽指派）：(i) K|n_p 时精确达 "
+        "琴生下界；(ii) Taylor 给 g(t) <= 0.5*Delta^2*F''(Mbar)/F(Mbar), "
+        "Delta=C(1-1/K)；(iii) 速率 g=O(C^2K^2/L(t)^2)（修正原稿 O(C^2/N) "
+        "把人口 N 与竞争池 N_CTU 混同）+ 显式声明凸窗口 Mbar<2N_CTU；"
+        "1.5.4 一般加权情形边界（Graham 只约束 makespan、K=2 即 PARTITION、"
+        "局部搜索只主张有限终止，不主张 NKT 步）；1.5.5 定位段。"
+        "(2) 新探针 tools/derive_pap_gap_envelope.py（simulation-free，复用 "
+        "R184 的 census/ordering/slot 构造器）-> logs/pap_gap_envelope.json/md。"
+    ),
+    "verdicts": (
+        "ARM A（生产周期全集 {1,2,5}、凸窗口内 Mbar<=16、256 cell）：ABP 最大"
+        "相对间隙 2.84% / 中位 0.36%，DBP 最大 1.23% / 中位 0.14%，Taylor 界 "
+        "0 次被违反（界为正确上界，实测自证）。ARM A2：K|n_p 的 96/96 cell "
+        "相对间隙精确为 0（|g|<=1e-9）=> P10(i) 实测成立。ARM B：窗口内 g>0 "
+        "且随 Mbar 单调衰减（K=4: +1.91%->+0.55%->+0.10%->~0 当 Mbar->29），"
+        "越界后 g 变号（K=8: -9.7e-7, K=32: -4.0e-6），证实 2*N_CTU 上界与"
+        "符号翻转。G0 复核 466 tokens 0 diffs（本节仅文档 + 新探针，未改手稿"
+        "既有 token）。"
+    ),
+    "mechanism": (
+        "『一行 mod K』的正当性被拆成两个方向：一般 PAP 强 NP-hard（硬度来自"
+        "帧相位自由度与加权流），而生产过程配置同时消除了这两个来源——帧相位"
+        "被 TSN 门控对齐物理锁死、流权重归一为单位——使问题坍缩为一个由 "
+        "P2/P3/P7 精确界定的计数均衡问题，其相对次优间隙受 0.5*Delta^2*F''/F "
+        "控制并随帧负载增长而消失，且在 K|n_p 时精确为零。凸窗口 2*N_CTU 是该"
+        "结论的硬边界：生产实测每槽负载 ~12.5（N_CTU=16 => 上界 32）在窗口内，"
+        "而 R184 网格 N<=40000 远超上界，故 P7 的『碰撞负载由 F(L) 降到 KF(L/K)』"
+        "须限定于窗口内，高负载区 e2e 收益归 TSN 侧转发容量机制（P9/R179）。"
+    ),
+    "integration": (
+        "docs/Q1_theoretical_foundations.md §1.5（新增）; "
+        "docs/paper_manuscript_draft.md §IV-B 定理 1 + 命题 P10 + 定位段; "
+        "roadmap rev33; 新探针 tools/derive_pap_gap_envelope.py + "
+        "logs/pap_gap_envelope.json/md。"
+    ),
+    "impact": (
+        "theory_plus_probe_only（理论文档 + 手稿命题 + 新探针）; 零仿真、"
+        "零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r206_pap_hardness_and_production_domain_optimality_2026_09_14",
+}
+
+# -- R207 (2026-09-14): 方向 D——算法工件层（伪代码 + 信令/复杂度对比表） ------
+# 触发: 用户要求"为方向 D 补充算法伪代码（ABP/DBP 相位指派与 f-EDF 桥排序）
+# 及信令、复杂度对比表"。手稿此前**无任何 Algorithm 伪代码块**（实测 grep 为 0）。
+R207_ALGORITHM_ARTEFACT_LAYER: Dict[str, Any] = {
+    "design": (
+        "(1) 手稿 §VII-B 新增 '#### Deployable algorithms'：Algorithm 1（ABP/"
+        "balance4 无状态 index-mod 相位，O(N)）、Algorithm 2（DBP 双均衡构造，"
+        "O(P*K+N)，含 residual least-loaded greedy）、Algorithm 3（f-EDF 桥排序，"
+        "O(F log F)/子帧，有效截止期 min(a+W,l)）；并新增 Table VII.1：层×规则×"
+        "信令×持久状态×RNG×时间复杂度（phase 5 行 + bridge 5 行）。"
+        "(2) 新探针 tools/derive_algo_cost_profile.py -> logs/algo_cost_profile.json/md，"
+        "**实测**而非纸面声明三件事：全部构造器逐位确定性（零 RNG）、log-log 斜率vs N、"
+        "以及 40000 设备设计上限下的绝对一次性代价。三个相位构造器均复用生产函数"
+        "（_balance_class_slots / _dual_balanced_slots + index-mod），测的是部署代码本身。"
+    ),
+    "verdicts": (
+        "全部构造器 repeated-run 逐位一致 = True（零 RNG 主张由测量支持，非代码意图）。"
+        "log-log 斜率 vs N（K=8，N=2000..64000）= 0.906 / 1.007 / 1.005（index_mod / "
+        "balance_class / dbp），即实测坐落在已登记的 O(N) / O(P*K+N) 上而非之上。"
+        "N=40000,K=4 一次性构造：index-mod 0.096 ms vs balance_class 11.85 ms / dbp "
+        "16.40 ms（均为 census 时刻一次，非每子帧）；f-EDF 排序键 @F=20000 为 1.14 ms/子帧。"
+        "G0 复核 475->475+ 见 verify 块。"
+    ),
+    "mechanism": (
+        "『零信令确定性』主叙事的可核对化：表中每一行的 signalling 均为 none、RNG 均为 "
+        "no，唯一区别是**持久状态**与**由谁消费 census**——无状态 index-mod 不消费 census "
+        "（故对 census 腐蚀免疫，与 R193 的 0 decision cost 一致），DBP 消费 census（故 "
+        "R193 实测其在 20% mis-stamp 下移动 26.9% 槽位）。绝对代价差（~100x）是『census "
+        "的代价』，即无状态规则成为部署选择的机械原因，把该选择从偏好升格为可量化结论。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md §VII-B（Algorithm 1-3 + Table VII.1）; "
+        "tools/derive_algo_cost_profile.py + logs/algo_cost_profile.json/md; "
+        "verify_manuscript_numbers.py 新增 R207 chk 块（**范围断言**：确定性 + 线性 + "
+        "量级，不断言 wall-clock 精确值，因墙钟随机器变化）。"
+    ),
+    "impact": (
+        "docs_plus_probe_only; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r207_algorithm_artefact_layer_2026_09_14",
+}
+
+# -- R208 (2026-09-14): 方向 A 补 + 方向 B——近似比 / 归约审计 / 两层解耦 ------
+# 触发: 用户要求 (i) 方向 A 补"一般情形近似比"并"明确标注 NP-hardness 归约的
+# 正确性风险与审定前置步骤"; (ii) 方向 B 给出两层联合最优条件或次优间隙上界。
+R208_APPROX_RATIO_REDUCTION_AUDIT_AND_LAYER_DECOUPLING: Dict[str, Any] = {
+    "design": (
+        "(1) 理论文档 §1.5.6 新增**一般（加权）情形近似比**：引理 A.3"
+        "（list-scheduling 间隙不变量 max M_k - min M_k <= a_max，归纳证明）"
+        "-> 均值落在区间内故 |M_k - L/K| <= a_max -> 代入 §1.5.3 Taylor 得 "
+        "ratio <= 1 + 0.5*a_max^2*F''/F = 1 + O(K^2 a_max^2 / L^2)。三条边界声明："
+        "相对 Jensen 下界之比（偏保守但合法）、需凸窗口、与 Graham makespan 界互不推导。"
+        "(2) §1.5.7 新增**风险登记 R1-R5 + 审定前置 G1-G5**（用户明确要求标注）："
+        "R1 超越目标实数比较、R2 N_CTU 随实例增长（须限定为问题族结论、贡献句不得"
+        "表述为『我们的算法难』）、R3 K=1 硬度来自生产锁死的 φ（已补槽维度归约）、"
+        "R4 归约多项式性、R5 单位权重下硬度消失；G1 逐字复核、G2 **独立数值自证**、"
+        "G3 术语编号、G4 贡献句限定（待人工）、G5 作者独立审定（待人）。"
+        "(3) 新探针 tools/verify_pap_reduction_bruteforce.py -> logs/"
+        "pap_reduction_bruteforce.json/md：**执行 G2**——同 (m,B) 下同时放可解与不可解"
+        "实例，暴力枚举全部 φ/s 指派，核对『最优值=mF(B)』与 3-PARTITION 可解性**双向一致**。"
+        "(4) §3.5 新增**方向 B：两层可解耦条件与联合次优间隙**——引理 B0（f-EDF 对任意"
+        "到达序列达离线最优 => 层 2 产生的是函数而非约束，不反向约束层 1）、命题 B1"
+        "（两 argmin 相交 => 逐层独立最优即联合最优，含构造性相交理由：均衡相位同时是"
+        "碰撞层琴生等号点与网关层铺展最优点）、命题 B2（联合次优间隙 <= g_1 + Γ，"
+        "Γ <= 0.5*Δ^2*F''/F 与 P10 同形，二阶）。"
+    ),
+    "verdicts": (
+        "G2 **已执行且通过**：4 例（m=2,3 × 可解/不可解）在 frame 维度与 slot 维度"
+        "**全部双向一致**，且凸窗口条件、a_i∈(B/4,B/2)、Σ=mB 三个前置全部满足。"
+        "关键方法学点：只在**同 (m,B) 下配对**放入不可解实例，才能堵住『不可解 => 严格 "
+        "大于 mF(B)』这一单向漏检（只测可解实例时该方向写错不会暴露）。G1 已完成；"
+        "G3 已核；**G4/G5 待人**，未完成前定理 A.2 不得进入摘要与贡献句。"
+    ),
+    "mechanism": (
+        "方向 B 的解耦不是靠『瓶颈在哪层』这类区制假设，而是构造性的：均衡相位同时最小化"
+        "两层目标（碰撞层琴生等号点；网关层每槽负载相等使 P9 类分组惩罚与 R179 slot-0 "
+        "饱和同时消失），故两 argmin 相交，B1 成立**无需协同信令**，与『零信令确定性』"
+        "自洽。B1 的真正失效情形是两层偏好相反（层 1 偏好失衡），而这恰在 F 越出凸窗口"
+        "（Mbar >= 2N_CTU）时发生——把 B 的边界与 A 的上界钉在同一个量上。"
+        "**一处口径澄清（本轮修正自身错误）**：§2.7 双闸门判定生产阈值 thr=5% < thr*=0.10 "
+        "落在 **5G 受限侧**（实测 onset 0.250/0.321），初稿误写为 TSN 受限侧；已更正，"
+        "并说明『哪一闸门先到期』（决定退化起点）与『两层是否偏好同一相位』（决定能否解耦）"
+        "是两个不同问题，前者不影响 B1。"
+    ),
+    "integration": (
+        "docs/Q1_theoretical_foundations.md §1.5.6 + §1.5.7 + §3.5 + §1.5.4 第1条同步"
+        "（原『不主张新近似比』与新增 §1.5.6 矛盾，已改为指向 §1.5.6）；"
+        "tools/verify_pap_reduction_bruteforce.py + logs/pap_reduction_bruteforce.json/md。"
+    ),
+    "impact": (
+        "theory_plus_audit_probe_only; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r208_approx_ratio_reduction_audit_and_layer_decoupling_2026_09_14",
+}
+
+# -- R209 (2026-09-14): 外部效度本地攻坚——跨模型稳健性 + 无量纲迁移律 --------
+# 触发: 用户要求先做优化清单第 1 项（外部效度）与第 3 项（跨系统迁移）。
+# L3/L4 需外部数据/硬件而阻塞，故做其**本地可行的版本**。
+R209_CROSS_MODEL_ROBUSTNESS_AND_TRANSFER_LAW: Dict[str, Any] = {
+    "design": (
+        "(A) 方向1：新探针 tools/crosscheck_collapse_onset_robustness.py "
+        "-> logs/collapse_onset_robustness.json/md。**不重推**（重推同假设无意义），"
+        "而是**逐项扰动建模选择、测 onset 移动多少**——这才是外部效度质疑的可证伪"
+        "版本。Part A 给出 S1 残差的**闭式离散残差界** "
+        "w0(0)-1/K = sum_p((-n_p) mod K)/(K N) <= C(K-1)/(K N)（律在 K|n_p 时精确），"
+        "反推 census N>=523；Part B 三子集扫描：合理核心(2 碰撞统计 x 2 有上限重传 x "
+        "SIC in {0,0.05})、全模型族(+single_attempt +SIC=0.10)、平台参数(K,N_CTU,Lambda)。"
+        "(B) 方向3：新探针 tools/derive_collapse_transfer_law.py -> "
+        "logs/collapse_transfer_law.json/md。**拒绝编造别系统的参数**，改为约化为"
+        "无量纲群 mu = Lambda/(K*N_CTU)，使 onset 只经 (mu, K_max, thr) 依赖平台；"
+        "扫描 mu 求左边界 mu_min，并给出 5 条必要结构条件清单(C1-C5)。"
+    ),
+    "verdicts": (
+        "**现象稳健、数值敏感**——本轮最重要的诚实结论。"
+        "(i) 合理核心 16/16 有 onset，**跨度仅 0.0376**(0.2353-0.2729) => 0.2381/0.25 "
+        "这个数是**模型形稳健**的；(ii) 全模型族跨度 0.2828，大跨度由 single_attempt "
+        "与 SIC=0.10 **两个退化臂**贡献，**不是碰撞统计造成的**；"
+        "(iii) **no_cap 使坍塌完全消失**(108/108 变体无 onset) => **K_max 是坍塌的必要"
+        "条件**——这是识别成因而非拟合数值，为最强结构性结果；"
+        "(iv) 平台跨度 0.1324（设计灵敏度，非伪影）。"
+        "迁移律：**左边界 mu_min 随 K_max 单调上升**(K_max=0/1/2/3/5/10 -> "
+        "0.05/0.10/0.15/0.20/0.25/0.40)，即重传上限越大越需要更高负载才坍塌；"
+        "生产 mu=0.777 **落在窗口内**（实证）。"
+        "**右侧闭合未验证**：mu<=60 未触及，且高 mu 处 onset 退化(phi* 钉在 1.0)。"
+    ),
+    "mechanism": (
+        "为何扰动模型比再推一遍有价值：重推用的是同一套假设，只能证明自洽；扰动测的是"
+        "**结论对假设的敏感度**，这才是外部效度质疑的可证伪对应物。据此得一条**写作级"
+        "结论**：应主张 onset 存在 + 由有限重传驱动 + 在生产模型配置下的具体值；"
+        "**不应**主张 onset 是与模型无关的常数。另有**方法学修正**：初稿把 phi 方向搞反"
+        "（phi=1 是**完全集中** w0=1，不是铺展），已更正 C1/C5 措辞——引用既有律时"
+        "**必须回查其单调方向**，不能凭直觉。"
+    ),
+    "integration": (
+        "docs/Q1_theoretical_foundations.md §2.9（2.9.1 跨模型稳健性 + 2.9.2 无量纲迁移律）; "
+        "tools/crosscheck_collapse_onset_robustness.py + logs/collapse_onset_robustness.json/md; "
+        "tools/derive_collapse_transfer_law.py + logs/collapse_transfer_law.json/md。"
+        "**手稿暂未改动**——用户要求先做看效果，待其判断后再决定是否入正文"
+        "（故 G0 保持 503 tokens 不变）。"
+    ),
+    "impact": (
+        "theory_plus_two_probes_only; 零仿真、零生产代码/配置/结果改动、零重跑、"
+        "零手稿改动（G0 基线 503 不变）"
+    ),
+    "resolution": "r209_cross_model_robustness_and_transfer_law_2026_09_14",
+}

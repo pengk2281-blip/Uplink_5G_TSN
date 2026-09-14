@@ -568,6 +568,174 @@ def main() -> int:
     need("+%d..+%d" % (_r(min(q25)), _r(max(q25))),
          "V-C quarter-rollout numeric range vs full SRp")
 
+    # ---------------- R204 partial-deployment two-layer stacking tokens ------
+    # unique source logs/perturb_partial_stacking_gate.json (Sec.VI-F
+    # Table VI.3a + prose; standard Sec.15.4 unique-source rule).
+    psg = _load("logs/perturb_partial_stacking_gate.json")
+    pcells = psg["cells"]
+
+    def _psg(scen, phi, mode, cov, arm):
+        return [c["gw"][arm] for c in pcells
+                if c["scenario"] == scen and c["mode"] == mode
+                and abs(c["phi"] - phi) < 1e-9
+                and abs(c["cover"] - cov) < 1e-9]
+
+    TCRIT5_R204 = 2.7764451051977934
+
+    def _tok5(vals):
+        a = np.asarray(vals, dtype=float)
+        return _tok(a.mean(),
+                    a.std(ddof=1) / np.sqrt(len(a)) * TCRIT5_R204)
+
+    for scen, tag in (("heavy_beta", "Beta"), ("heavy_poisson", "Poisson")):
+        for phi in (0.75, 1.0):
+            for cov in (0.0, 0.5, 0.75, 1.0):
+                g0 = _psg(scen, phi, "balance_dual_cover", cov, "G0_e2e")
+                g1 = _psg(scen, phi, "balance_dual_cover", cov, "G1_e2e")
+                need("%s -> %s (+%s)" % (_tok5(g0), _tok5(g1),
+                                         _tok5([x - y for x, y in
+                                                zip(g1, g0)])),
+                     "Table VI.3a %s phi=%s c=%s" % (tag, phi, cov))
+    # prose: deployment-domain gain range across the 24 c>=0.5 cells
+    gains24 = []
+    for scen in ("heavy_beta", "heavy_poisson"):
+        for phi in (0.75, 1.0):
+            for mode in ("balance_dual_cover", "balance4_cover"):
+                for cov in (0.5, 0.75, 1.0):
+                    g0 = _psg(scen, phi, mode, cov, "G0_e2e")
+                    g1 = _psg(scen, phi, mode, cov, "G1_e2e")
+                    gains24.append(float(np.mean(
+                        [x - y for x, y in zip(g1, g0)])))
+    need("+%d..+%d" % (_r(min(gains24)), _r(max(gains24))),
+         "R204 deployment-domain gain range")
+    # prose: V5 capture-floor median range across the 8 blocks
+    caps8 = [psg["verdicts"][s][p][m]["V5_capture_median"]
+             for s in ("heavy_beta", "heavy_poisson")
+             for p in ("0.75", "1.0")
+             for m in ("balance_dual_cover", "balance4_cover")]
+    need("%.2f..%.2f" % (min(caps8), max(caps8)), "R204 capture-floor range")
+    # prose: V4 substitution tokens (DBP, phi=0.75) and phi=1.0 mean range
+    for scen in ("heavy_beta", "heavy_poisson"):
+        a = _psg(scen, 0.75, "balance_dual_cover", 0.5, "G1_e2e")
+        b = _psg(scen, 0.75, "balance_dual_cover", 1.0, "G0_e2e")
+        need("+%s" % _tok5([x - y for x, y in zip(a, b)]),
+             "R204 V4 substitution %s phi=0.75" % scen)
+    v4m = []
+    for scen in ("heavy_beta", "heavy_poisson"):
+        for mode in ("balance_dual_cover", "balance4_cover"):
+            a = _psg(scen, 1.0, mode, 0.5, "G1_e2e")
+            b = _psg(scen, 1.0, mode, 1.0, "G0_e2e")
+            v4m.append(float(np.mean([x - y for x, y in zip(a, b)])))
+    need("-%d..-%d" % (_r(-max(v4m)), _r(-min(v4m))),
+         "R204 V4 phi=1.0 mean range")
+    # prose: aligned-vs-full bridge inflow ranges at phi=1.0 (300-sf totals)
+    algb = [c["gb_total_5g"] for c in pcells
+            if abs(c["phi"] - 1.0) < 1e-9 and abs(c["cover"]) < 1e-9]
+    fugb = [c["gb_total_5g"] for c in pcells
+            if abs(c["phi"] - 1.0) < 1e-9 and abs(c["cover"] - 1.0) < 1e-9]
+    need("%d..%d" % (min(algb), max(algb)), "R204 aligned phi=1.0 inflow")
+    need("%d..%d" % (min(fugb), max(fugb)), "R204 full phi=1.0 inflow")
+
+    # ---------------- R206 PAP hardness / production-domain tokens ----------
+    # unique source logs/pap_gap_envelope.json (Sec.IV-B Theorem 1 + P10;
+    # standard Sec.15.4 unique-source rule).
+    pap = _load("logs/pap_gap_envelope.json")
+    _pa = pap["arm_a_operating_envelope"]["summary"]
+    need("%.2f%%" % (_pa["abp_balance_class"]["max"] * 100.0),
+         "IV-B P10 ABP worst relative gap")
+    need("%.2f%%" % (_pa["dbp_dual_balanced"]["max"] * 100.0),
+         "IV-B P10 DBP worst relative gap")
+    need("%.2f%%" % (_pa["abp_balance_class"]["median"] * 100.0),
+         "IV-B P10 ABP median gap")
+    need("%.2f%%" % (_pa["dbp_dual_balanced"]["median"] * 100.0),
+         "IV-B P10 DBP median gap")
+    chk(all(v["violations_of_bound"] == 0 for v in _pa.values()),
+        "R206: the Taylor envelope must not be violated on any ARM A cell")
+    _p2 = pap["arm_a2_exact_cells"]
+    chk(_p2["all_zero_gap"], "R206: every K|n_p cell must have a zero gap")
+    need("%d cells" % _p2["n_zero_gap"], "IV-B P10 exact K|n_p cell count")
+    need("%d" % int(pap["protocol"]["convex_ceiling_2n_ctu"]),
+         "IV-B P10 convex-window ceiling 2*N_CTU")
+    chk(bool(pap["arm_a_operating_envelope"]["summary"][
+        "abp_balance_class"]["all_inside_window"]),
+        "R206 ARM A must stay inside the convex window")
+
+    # ---------------- R207 deployable-algorithm cost profile (Sec.VII-B) -----
+    # unique source logs/algo_cost_profile.json.  NOTE: wall-clock values are
+    # machine-dependent, so this block asserts STRUCTURE -- determinism,
+    # linearity and order of magnitude -- not exact milliseconds; gating the
+    # exact figure would make the gate non-reproducible across machines.
+    acp = _load("logs/algo_cost_profile.json")
+    _av = acp["verdicts"]
+    chk(bool(_av["all_constructors_deterministic"]),
+        "R207: every phase constructor must be bitwise deterministic (zero RNG)")
+    for _name, _s in _av["loglog_slope_vs_n"].items():
+        chk(0.85 <= float(_s) <= 1.15,
+            "R207: %s runtime must scale linearly in N (slope %s)"
+            % (_name, _s))
+    _ceil = [r for r in acp["arm_scale"] if r["n"] == 40000 and r["k"] == 4]
+    chk(len(_ceil) == 1, "R207: expected the (40000, K=4) design-ceiling cell")
+    if _ceil:
+        _c = _ceil[0]
+        chk(0.02 <= _c["index_mod_t_ms"] <= 1.0,
+            "R207: stateless index-mod one-off build must be sub-ms (got %s)"
+            % _c["index_mod_t_ms"])
+        chk(_c["index_mod_t_ms"] < _c["dbp_t_ms"],
+            "R207: the stateless rule must be cheaper than census-consuming DBP")
+        for _n in ("index_mod", "balance_class", "dbp"):
+            chk(bool(_c[_n + "_deterministic"]),
+                "R207: %s must be deterministic at the design ceiling" % _n)
+    _fb = [r for r in acp["arm_fedf_microbench"]["rows"] if r["flows"] == 20000]
+    chk(len(_fb) == 1 and float(_fb[0]["sort_t_ms"]) <= 5.0,
+        "R207: f-EDF ordering key must stay within a subframe at F=20000")
+    need("40000", "VII-B design ceiling (40k devices)")
+    need(str(min(r["n"] for r in acp["arm_scan"])), "VII-B scan lower N")
+    need(str(max(r["n"] for r in acp["arm_scan"])), "VII-B scan upper N")
+
+    # ---------------- R208 PAP reduction audit (Sec.1.5.7 gate G2) -----------
+    # unique source logs/pap_reduction_bruteforce.json.
+    _rb = _load("logs/pap_reduction_bruteforce.json")
+    chk(bool(_rb["verdicts"]["all_cases_verified"]),
+        "R208: the two-sided PAP/3-PARTITION equivalence must verify on every "
+        "audited instance")
+    for _rc in _rb["cases"]:
+        chk(bool(_rc["equivalence_frame_dim_ok"]),
+            "R208: frame-dimension equivalence failed (m=%s)" % _rc["m"])
+        chk(bool(_rc["equivalence_slot_dim_ok"]),
+            "R208: slot-dimension equivalence failed (m=%s)" % _rc["m"])
+        chk(bool(_rc["solvability_agrees_with_expectation"]),
+            "R208: hand-built instance did not have the expected solvability")
+    chk(any(not _rc["three_partition_solvable"] for _rc in _rb["cases"]),
+        "R208: the audit must include UNSOLVABLE instances, otherwise the "
+        "'unsolvable => strictly above mF(B)' direction is never exercised")
+
+    # ---------------- R209 cross-model robustness (III-A (vi) + VII-D) ------
+    # unique source logs/collapse_onset_robustness.json.  These values are
+    # ANALYTIC (closed-form onset evaluation), not wall-clock, so exact tokens
+    # are safe to gate here -- unlike the R207 timing block.
+    _rb2 = _load("logs/collapse_onset_robustness.json")
+    _core = _rb2["plausible_core"]
+    need("%.4f" % _core["phi_spread"],
+         "III-A (vi) / VII-D plausible-core model-form spread")
+    _nocap = [r for r in _rb2["part_b_onset_sweep"]["rows"]
+              if r["retry"] == "no_cap"]
+    need("%d" % len(_nocap), "III-A (vi) no-cap variant count")
+    chk(bool(_rb2["verdicts"]["no_cap_kills_the_collapse"]),
+        "R209: removing the retransmission cap must remove the collapse")
+    chk(all(not r["onset_exists"] for r in _nocap),
+        "R209: no no-cap variant may retain an onset")
+    chk(all(r["onset_exists"] for r in _rb2["part_b_onset_sweep"]["rows"]
+            if r["retry"] != "no_cap" and r["thr"] == 0.05),
+        "R209: every bounded-cap variant must retain an onset")
+    chk(float(_rb2["verdicts"]["plausible_core_max_phi_spread_thr0.05"])
+        < float(_rb2["verdicts"]["model_form_max_phi_spread_thr0.05"]),
+        "R209: the plausible core must be TIGHTER than the full family")
+    _tf = _load("logs/collapse_transfer_law.json")
+    chk(bool(_tf["verdicts"]["production_inside_the_window"]),
+        "R209: the production operating point must lie inside the mu window")
+    chk(bool(_tf["verdicts"]["left_edge_is_monotone_in_kmax"]),
+        "R209: the mu_min left edge must be monotone in K_max")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).
