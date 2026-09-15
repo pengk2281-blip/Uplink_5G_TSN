@@ -8260,3 +8260,59 @@ R218_COLLAPSE_FREE_LOAD_CERTIFICATE: Dict[str, Any] = {
     ),
     "resolution": "r218_collapse_free_load_certificate_2026_09_14",
 }
+
+# -- R219 (2026-09-15): R217 势函数订正 + 定理编号修复 + Algorithm 4 -----------
+# 触发: 用户提交的算法新颖性审查。其中第 (e) 条诚实提醒（精确势函数需解析核对）
+# 经核验**证实查出我引入的一个真错误**。
+R219_POTENTIAL_CORRECTION_RENUMBERING_AND_ALGORITHM4: Dict[str, Any] = {
+    "design": (
+        "(1) **订正 R217 的数学错误**。R217 初版声称 Phi(s)=sum_k F(M_k) 是槽博弈的"
+        "**精确势函数**——**这是错的**。逐 (Ma,Mb) 对核验 182 组：**169 组** Phi 的变化量"
+        "与该设备自身成本变化不符（如 Ma=10,Mb=5 时 dPhi=-0.256638 对 dcost=-0.161833），"
+        "因 F=M*P_coll(M) 是**总碰撞设备数**而非逐玩家成本之和。"
+        "正确对象是经典 **Rosenthal 精确势** Psi(s)=sum_k sum_{j=1}^{M_k} P_coll(j)"
+        "（182 组**零**偏差）。"
+        "(2) **区分两种动力学**（初版混为一谈）：**自利**（自身成本下降才移动，等价于 "
+        "M_a > M_b+1；Psi 精确故收敛到 Nash；Nash 处 c(M_a) <= c(M_b+1) 全体成立，"
+        "由 c 单调得 max-min <= 1）与**目标改进**（总 F 下降；F 非势函数但**是 Lyapunov"
+        "函数**，有界下界 + 严格下降故同样终止；但这是**有全局知识的调度器**才会跑的，"
+        "**不是**去中心化主张的依据）。去中心化主张**现在建在 Rosenthal 之上**。"
+        "(3) **定理编号冲突修复**：手稿原有**两个 Theorem 1**（f-EDF 最优性 @1584 与 "
+        "PAP hardness @1391）——这是我落 R206 时引入的冲突。PAP 硬度改编号 **Theorem 4**"
+        "（1=f-EDF、2=SNC、3=Pareto，下一个空号即 4）。"
+        "(4) **R217 升格**：新增 **Algorithm 4**（分布式槽自选择伪代码，放在 §VII-B 与 "
+        "Algorithm 1-3 同处）+ 显式 **DESYNC [RW36] increment 声明**"
+        "（DESYNC 是启发式去同步、无可证性主张；本文势函数精确且均衡可证落在 Jensen 界"
+        "一个设备以内）。"
+    ),
+    "verdicts": (
+        "订正后重跑：**Psi（Rosenthal）单调非增 9/9**；目标 Phi 亦单调（Lyapunov）✓；"
+        "终态偏差 <=1 9/9；全部到达 Nash；与 Jensen 界最大差 **0.047414**；"
+        "**最多 13 步收敛**。审计输出固化在 log：`psi_rosenthal_is_exact_potential=True`、"
+        "`phi_sum_F_is_exact_potential=False`、`phi_mismatches=169/182`。"
+        "门禁新增 **4 条 chk**（Rosenthal 必须精确 / sum F **必须不是**势函数 / "
+        "审计必须真的触发 mismatch / K>=2 每 cell 有有限 mu_min）"
+        "+ 4 条 need（Theorem 4 / Algorithm 4 / Rosenthal / RW36），"
+        "**把这次订正本身锁进门禁**，防止回归。"
+        "**G0 561 -> 569 tokens，0 diffs**；单测 48 OK。"
+    ),
+    "mechanism": (
+        "为何这条值得单独登记：它是**用户审查查出我引入的错误**并已修复的完整闭环。"
+        "错误的诱人之处在于 F 是目标函数、且改进 F 确实单调下降，很容易误当成势函数；"
+        "但势函数要求**单玩家变化量等于其自身成本变化**，而 F 是总量。"
+        "**方法学教训**：声称某函数是势函数时，必须逐对验证「单玩家变化量 = 自身成本变化」"
+        "这一恒等式，不能因为「它是目标且单调下降」就推断成立——后者只说明它是 Lyapunov"
+        "函数。这条已写入门禁，成为可回归的检查项。"
+    ),
+    "integration": (
+        "docs/paper_manuscript_draft.md（P3b 全面重写 + PAP 定理改 Theorem 4 + "
+        "新增 Algorithm 4 与 DESYNC increment）；"
+        "tools/derive_distributed_self_selection.py（改为自利规则 + Rosenthal 势 + "
+        "势函数恒等式审计）；logs/distributed_self_selection.json/md 重生成；"
+        "verify_manuscript_numbers.py 门禁块扩充。"
+    ),
+    "impact": (
+        "correction_plus_manuscript_plus_probe; 零仿真、零生产代码/配置/结果改动、零重跑"
+    ),
+    "resolution": "r219_potential_correction_renumbering_and_algorithm4_2026_09_15",
+}

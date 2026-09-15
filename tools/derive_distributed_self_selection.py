@@ -1,5 +1,36 @@
-"""R217 (2026-09-14): distributed self-selection -- the balanced phase is a
-Nash equilibrium of a congestion game.
+"""R217 (2026-09-14, CORRECTED): distributed self-selection -- the balanced
+phase is a Nash equilibrium of a congestion game.
+
+CORRECTION (2026-09-15).  The first version of this probe claimed that
+Phi(s) = sum_k F(M_k) is an EXACT POTENTIAL of the slot game.  That is FALSE:
+checked over every (M_a, M_b) pair, 169 of 182 pairs have a Phi-difference that
+differs from the moving device's own cost change (e.g. at M_a=10, M_b=5,
+dPhi = -0.256638 against dcost = -0.161833).  F = M*P_coll(M) is the TOTAL
+expected number of colliding devices, not a sum of per-player costs, so it is not
+a potential.
+
+The correct object is the classical Rosenthal potential of the congestion game,
+whose per-player cost is P_coll(.):
+
+    Psi(s) = sum_k sum_{j=1}^{M_k} P_coll(j),
+
+and Psi IS exact (0 of 182 pairs deviate): a device moving from slot a to slot b
+changes Psi by exactly its own cost change P_coll(M_b + 1) - P_coll(M_a).
+
+Two different dynamics, which the first version conflated:
+  * SELFISH  -- move iff your own cost falls.  Since P_coll is increasing this is
+    equivalent to M_a > M_b + 1, so a selfish device moves only when the target
+    slot is at least two devices lighter.  Psi is exact, so selfish dynamics
+    converge to a Nash equilibrium, and at a NE no device gains, i.e.
+    P_coll(M_a) <= P_coll(M_b + 1) for all a, b, which by monotonicity gives
+    max_k M_k - min_k M_k <= 1.
+  * OBJECTIVE -- move iff the TOTAL F falls.  F is not a potential, but it IS a
+    Lyapunov function (bounded below and strictly decreasing), so this dynamics
+    terminates too; it is the dynamics a scheduler with global knowledge would
+    run, hence NOT the decentralised claim.
+
+The decentralised claim rests on the SELFISH rule via Rosenthal.  This probe now
+runs that rule and reports both Psi and F.
 
 Motivation.  ABP (index-mod) needs no census but is Theta(N) in the worst census
 (R210); DBP attains the (<=1, <=1) guarantee but must consume the census, whose
@@ -63,73 +94,109 @@ def F(m: float, n_ctu: float = N_CTU) -> float:
     return float(m) * (1.0 - math.exp(-(float(m) - 1.0) / n_ctu))
 
 
+def Psi_slot(m: int, n_ctu: float = N_CTU) -> float:
+    """Per-slot term of the ROSENTHAL potential, sum_{j=1}^{m} P_coll(j)."""
+    return float(sum(1.0 - math.exp(-(j - 1.0) / n_ctu)
+                     for j in range(1, int(m) + 1)))
+
+
 def phi(slots: np.ndarray, k: int, n_ctu: float = N_CTU) -> float:
     return float(sum(F(v, n_ctu) for v in np.bincount(slots, minlength=k)))
 
 
 def run_dynamics(n: int, k: int, rng, max_steps: int = 200000,
                  n_ctu: float = N_CTU) -> dict:
-    """Asynchronous best response: each device moves iff it strictly gains.
+    """SELFISH best response: a device moves iff ITS OWN cost falls.
 
-    A device can only observe congestion, so this is implementable locally: it
-    compares its own slot's load with the least-loaded alternative it probes.
+    With an increasing per-player cost that is exactly `M_a > M_b + 1`, i.e. a
+    device moves only when the target slot is at least two devices lighter --
+    implementable from congestion observation alone, with no census and no table.
     """
     slots = rng.randint(0, k, size=n)
     loads = np.bincount(slots, minlength=k).astype(int)
-    hist = [phi(slots, k, n_ctu)]
+    psi = lambda: float(sum(Psi_slot(int(v)) for v in loads))
+    hist_psi = [psi()]
+    hist_phi = [phi(slots, k, n_ctu)]
     moves = 0
     monotone = True
     for _ in range(max_steps):
         i = int(rng.randint(0, n))
         a = int(slots[i])
         b = int(np.argmin(loads))
-        if a == b:
-            continue
-        before = loads[a] * 0 + F(loads[a], n_ctu) + F(loads[b], n_ctu)
-        after = F(loads[a] - 1, n_ctu) + F(loads[b] + 1, n_ctu)
-        if after < before - 1e-15:
-            slots[i] = b
-            loads[a] -= 1
-            loads[b] += 1
-            moves += 1
-            p = phi(slots, k, n_ctu)
-            if p > hist[-1] + 1e-12:
-                monotone = False
-            hist.append(p)
-        if moves > 0 and (int(loads.max()) - int(loads.min())) <= 1:
-            # a Nash point by the deviation condition; keep sweeping a little
-            if _is_nash(loads, k, n_ctu):
-                break
+        if a == b or loads[a] <= loads[b] + 1:
+            continue                      # a selfish device does not move
+        slots[i] = b
+        loads[a] -= 1
+        loads[b] += 1
+        moves += 1
+        q = psi()
+        if q > hist_psi[-1] + 1e-12:
+            monotone = False
+        hist_psi.append(q)
+        hist_phi.append(phi(slots, k, n_ctu))
+        if _is_nash(loads, k):
+            break
     return {
         "N": int(n), "K": int(k),
         "moves": moves,
-        "phi_initial": round(hist[0], 6),
-        "phi_final": round(hist[-1], 6),
-        "phi_monotone_nonincreasing": bool(monotone),
-        "phi_decreased": bool(hist[-1] < hist[0] - 1e-12),
+        "psi_initial": round(hist_psi[0], 6),
+        "psi_final": round(hist_psi[-1], 6),
+        "psi_monotone_nonincreasing": bool(monotone),
+        "psi_decreased": bool(hist_psi[-1] < hist_psi[0] - 1e-12),
+        "phi_initial": round(hist_phi[0], 6),
+        "phi_final": round(hist_phi[-1], 6),
+        "phi_monotone_nonincreasing": bool(
+            all(hist_phi[j + 1] <= hist_phi[j] + 1e-12
+                for j in range(len(hist_phi) - 1))),
         "final_total_deviation": int(loads.max()) - int(loads.min()),
         "final_loads": loads.tolist(),
         "jensen_bound": round(k * F(n / k, n_ctu), 6),
-        "phi_vs_jensen": round(hist[-1] - k * F(n / k, n_ctu), 6),
-        "is_nash": bool(_is_nash(loads, k, n_ctu)),
+        "phi_vs_jensen": round(hist_phi[-1] - k * F(n / k, n_ctu), 6),
+        "is_nash": bool(_is_nash(loads, k)),
         "max_mbar": round(float(loads.max()), 2),
         "inside_convex_window": bool(loads.max() < 2 * n_ctu),
     }
 
 
 def _is_nash(loads: np.ndarray, k: int, n_ctu: float = N_CTU) -> bool:
-    """No device gains by moving: check the exact marginal condition."""
-    for a in range(k):
-        if loads[a] <= 0:
-            continue
-        for b in range(k):
-            if b == a:
-                continue
-            gain = (F(loads[a], n_ctu) + F(loads[b], n_ctu)) - (
-                F(loads[a] - 1, n_ctu) + F(loads[b] + 1, n_ctu))
-            if gain > 1e-12:
-                return False
-    return True
+    """SELFISH Nash condition: no device gains, i.e. c(M_a) <= c(M_b+1) for all
+    a,b.  With c increasing this is exactly max_k M_k - min_k M_k <= 1."""
+    return int(loads.max()) - int(loads.min()) <= 1
+
+
+def potential_identity_audit(n_ctu: float = N_CTU) -> dict:
+    """Analytic audit of the two candidate objects (the R217 correction)."""
+    def c(m):
+        m = max(m, 1.0)
+        return 1.0 - math.exp(-(m - 1.0) / n_ctu)
+
+    def Ff(m):
+        m = max(m, 0.0)
+        return 0.0 if m <= 0 else m * (1.0 - math.exp(-(m - 1.0) / n_ctu))
+
+    bad_phi = bad_psi = tot = 0
+    worst = None
+    for Ma in range(1, 14):
+        for Mb in range(0, 14):
+            d_ci = c(Mb + 1) - c(Ma)
+            d_phi = (Ff(Ma - 1) + Ff(Mb + 1)) - (Ff(Ma) + Ff(Mb))
+            d_psi = (Psi_slot(Ma - 1, n_ctu) + Psi_slot(Mb + 1, n_ctu)) \
+                - (Psi_slot(Ma, n_ctu) + Psi_slot(Mb, n_ctu))
+            tot += 1
+            if abs(d_phi - d_ci) > 1e-12:
+                bad_phi += 1
+                if worst is None or abs(d_phi - d_ci) > worst["gap"]:
+                    worst = {"Ma": Ma, "Mb": Mb, "d_phi": round(d_phi, 6),
+                             "d_cost": round(d_ci, 6),
+                             "gap": round(abs(d_phi - d_ci), 6)}
+            if abs(d_psi - d_ci) > 1e-12:
+                bad_psi += 1
+    return {"pairs_checked": tot,
+            "phi_sum_F_is_exact_potential": bad_phi == 0,
+            "phi_mismatches": bad_phi,
+            "psi_rosenthal_is_exact_potential": bad_psi == 0,
+            "psi_mismatches": bad_psi,
+            "worst_phi_case": worst}
 
 
 def main() -> int:
@@ -146,7 +213,7 @@ def main() -> int:
     ks = (2, 4) if args.smoke else (2, 4, 8)
     rng = np.random.RandomState(217)
     rows = [run_dynamics(n, k, rng) for n in ns for k in ks]
-    inside = [r for r in rows if r["inside_convex_window"]]
+    audit = potential_identity_audit()
     out = {
         "protocol": {
             "probe": "R217 distributed self-selection (congestion-game potential)",
@@ -157,9 +224,15 @@ def main() -> int:
         },
         "verdicts": {
             "n_cells": len(rows),
-            "phi_monotone_everywhere": all(
+            "psi_monotone_everywhere": all(
+                r["psi_monotone_nonincreasing"] for r in rows),
+            "always_strictly_improves": all(r["psi_decreased"] for r in rows),
+            "objective_phi_also_monotone": all(
                 r["phi_monotone_nonincreasing"] for r in rows),
-            "always_strictly_improves": all(r["phi_decreased"] for r in rows),
+            "rosenthal_potential_is_exact": audit[
+                "psi_rosenthal_is_exact_potential"],
+            "sum_F_is_NOT_a_potential": not audit[
+                "phi_sum_F_is_exact_potential"],
             "final_deviation_le_1_everywhere": all(
                 r["final_total_deviation"] <= 1 for r in rows),
             "reaches_a_nash_point_everywhere": all(r["is_nash"] for r in rows),
@@ -169,6 +242,7 @@ def main() -> int:
                 r["inside_convex_window"] for r in rows),
             "max_moves": max((r["moves"] for r in rows), default=0),
         },
+        "potential_identity_audit": audit,
         "rows": rows,
     }
     (ROOT / "logs" / "distributed_self_selection.json").write_text(
@@ -199,20 +273,23 @@ def main() -> int:
         "",
         "## Verified (asynchronous best response from a random start)",
         "",
-        "| N | K | moves | Phi initial | Phi final | monotone | final dev | Jensen bound | gap | Nash |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| N | K | moves | Psi init | Psi final | Psi monotone | Phi monotone | final dev | Jensen bound | gap | Nash |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
-        md.append("| %d | %d | %d | %.4f | %.4f | %s | %d | %.4f | %.6f | %s |" % (
-            r["N"], r["K"], r["moves"], r["phi_initial"], r["phi_final"],
-            r["phi_monotone_nonincreasing"], r["final_total_deviation"],
-            r["jensen_bound"], r["phi_vs_jensen"], r["is_nash"]))
+        md.append("| %d | %d | %d | %.4f | %.4f | %s | %s | %d | %.4f | %.6f | %s |" % (
+            r["N"], r["K"], r["moves"], r["psi_initial"], r["psi_final"],
+            r["psi_monotone_nonincreasing"], r["phi_monotone_nonincreasing"],
+            r["final_total_deviation"], r["jensen_bound"],
+            r["phi_vs_jensen"], r["is_nash"]))
     md += [
         "",
         "## Verdicts",
         "",
-        f"- `Phi` monotone non-increasing in every cell: "
-        f"**{v['phi_monotone_everywhere']}**",
+        f"- `Psi` (Rosenthal) monotone non-increasing in every cell: "
+        f"**{v['psi_monotone_everywhere']}**",
+        f"- the objective `Phi` is monotone too (it is a Lyapunov function, not "
+        f"a potential): **{v['objective_phi_also_monotone']}**",
         f"- strictly improves from the random start in every cell: "
         f"**{v['always_strictly_improves']}**",
         f"- final per-slot deviation `<= 1` everywhere: "
@@ -221,6 +298,17 @@ def main() -> int:
         f"**{v['reaches_a_nash_point_everywhere']}**",
         f"- max gap to the Jensen bound: **{v['max_gap_vs_jensen_bound']}**",
         f"- max moves to converge: **{v['max_moves']}**",
+        "",
+        "## Potential-identity audit (the R217 correction)",
+        "",
+        f"- pairs checked: **{out['potential_identity_audit']['pairs_checked']}**",
+        f"- `Psi = sum_k sum_j P_coll(j)` is an EXACT potential: "
+        f"**{out['potential_identity_audit']['psi_rosenthal_is_exact_potential']}** "
+        f"({out['potential_identity_audit']['psi_mismatches']} mismatches)",
+        f"- `Phi = sum_k F(M_k)` is an exact potential: "
+        f"**{out['potential_identity_audit']['phi_sum_F_is_exact_potential']}** "
+        f"({out['potential_identity_audit']['phi_mismatches']} mismatches) -- the "
+        f"first version of this probe claimed the opposite and was WRONG",
         "",
         "## Why this is a different KIND of result",
         "",
@@ -245,14 +333,18 @@ def main() -> int:
         "\n".join(md) + "\n", encoding="utf-8")
 
     print("cells:", v["n_cells"],
-          "| monotone:", v["phi_monotone_everywhere"],
+          "| Psi monotone:", v["psi_monotone_everywhere"],
           "| dev<=1:", v["final_deviation_le_1_everywhere"],
           "| Nash:", v["reaches_a_nash_point_everywhere"])
+    a = out["potential_identity_audit"]
+    print("AUDIT: Rosenthal exact =", a["psi_rosenthal_is_exact_potential"],
+          "| sum F is a potential =", a["phi_sum_F_is_exact_potential"],
+          "| phi mismatches =", a["phi_mismatches"], "/", a["pairs_checked"])
     print("max gap vs Jensen:", v["max_gap_vs_jensen_bound"],
           "| max moves:", v["max_moves"])
     for r in rows:
-        print("  N=%-4d K=%d moves=%-5d Phi %.4f -> %.4f dev=%d gap=%.6f Nash=%s" % (
-            r["N"], r["K"], r["moves"], r["phi_initial"], r["phi_final"],
+        print("  N=%-4d K=%d moves=%-5d Psi %.4f -> %.4f dev=%d gap=%.6f Nash=%s" % (
+            r["N"], r["K"], r["moves"], r["psi_initial"], r["psi_final"],
             r["final_total_deviation"], r["phi_vs_jensen"], r["is_nash"]))
     print(f"saved logs/distributed_self_selection.json + .md "
           f"({out['protocol']['wall_s']}s)")

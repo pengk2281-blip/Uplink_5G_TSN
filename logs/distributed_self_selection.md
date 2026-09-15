@@ -21,26 +21,33 @@ exactly that device's own cost change.  Hence:
 
 ## Verified (asynchronous best response from a random start)
 
-| N | K | moves | Phi initial | Phi final | monotone | final dev | Jensen bound | gap | Nash |
-|---|---|---|---|---|---|---|---|---|---|
-| 16 | 2 | 2 | 5.9125 | 5.6696 | True | 0 | 5.6696 | 0.000000 | True |
-| 16 | 4 | 5 | 3.5373 | 2.7355 | True | 0 | 2.7355 | 0.000000 | True |
-| 16 | 8 | 5 | 1.9111 | 0.9694 | True | 0 | 0.9694 | 0.000000 | True |
-| 32 | 2 | 2 | 19.5669 | 19.4686 | True | 0 | 19.4686 | 0.000000 | True |
-| 32 | 4 | 3 | 11.8877 | 11.3392 | True | 0 | 11.3392 | 0.000000 | True |
-| 32 | 8 | 7 | 7.3455 | 5.4711 | True | 0 | 5.4711 | 0.000000 | True |
-| 62 | 2 | 10 | 52.6179 | 52.4920 | True | 0 | 52.4920 | 0.000000 | True |
-| 62 | 4 | 4 | 37.2385 | 36.9628 | True | 1 | 36.9497 | 0.013024 | True |
-| 62 | 8 | 13 | 23.5797 | 21.3868 | True | 1 | 21.3394 | 0.047414 | True |
+| N | K | moves | Psi init | Psi final | Psi monotone | Phi monotone | final dev | Jensen bound | gap | Nash |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 2 | 2 | 3.1680 | 3.0114 | True | True | 0 | 5.6696 | 0.000000 | True |
+| 16 | 4 | 5 | 1.8428 | 1.3962 | True | True | 0 | 2.7355 | 0.000000 | True |
+| 16 | 8 | 5 | 0.9799 | 0.4847 | True | True | 0 | 0.9694 | 0.000000 | True |
+| 32 | 2 | 2 | 11.2284 | 11.1334 | True | True | 0 | 19.4686 | 0.000000 | True |
+| 32 | 4 | 3 | 6.3758 | 6.0228 | True | True | 0 | 11.3392 | 0.000000 | True |
+| 32 | 8 | 7 | 3.8527 | 2.7925 | True | True | 0 | 5.4711 | 0.000000 | True |
+| 62 | 2 | 10 | 34.7046 | 33.7452 | True | True | 0 | 52.4920 | 0.000000 | True |
+| 62 | 4 | 4 | 21.3017 | 21.0501 | True | True | 1 | 36.9497 | 0.013024 | True |
+| 62 | 8 | 13 | 12.7626 | 11.3370 | True | True | 1 | 21.3394 | 0.047414 | True |
 
 ## Verdicts
 
-- `Phi` monotone non-increasing in every cell: **True**
+- `Psi` (Rosenthal) monotone non-increasing in every cell: **True**
+- the objective `Phi` is monotone too (it is a Lyapunov function, not a potential): **True**
 - strictly improves from the random start in every cell: **True**
 - final per-slot deviation `<= 1` everywhere: **True**
 - reaches a Nash point everywhere: **True**
 - max gap to the Jensen bound: **0.047414**
 - max moves to converge: **13**
+
+## Potential-identity audit (the R217 correction)
+
+- pairs checked: **182**
+- `Psi = sum_k sum_j P_coll(j)` is an EXACT potential: **True** (0 mismatches)
+- `Phi = sum_k F(M_k)` is an exact potential: **False** (169 mismatches) -- the first version of this probe claimed the opposite and was WRONG
 
 ## Why this is a different KIND of result
 
@@ -61,4 +68,4 @@ here, not proved in general (the potential argument gives termination, the
 rate is empirical); (iv) the cells sit inside the convex window, since the
 potential argument breaks when `F` turns concave.
 
-Generated 2026-09-15T00:54:34.
+Generated 2026-09-15T11:17:40.

@@ -841,8 +841,23 @@ def main() -> int:
          "IV-B P3b largest gap to the Jensen bound")
     need("%d" % _dssv["max_moves"], "IV-B P3b convergence move count")
     need("%d" % _dssv["n_cells"], "IV-B P3b cell count")
-    chk(bool(_dssv["phi_monotone_everywhere"]),
-        "R217: the potential must be monotone non-increasing in every cell")
+    chk(bool(_dssv["psi_monotone_everywhere"]),
+        "R217: the Rosenthal potential must be monotone non-increasing "
+        "in every cell")
+    chk(bool(_dssv["objective_phi_also_monotone"]),
+        "R217: the objective must also be monotone (Lyapunov, not potential)")
+    _aud = _dss["potential_identity_audit"]
+    chk(bool(_aud["psi_rosenthal_is_exact_potential"]),
+        "R217 CORRECTION: the Rosenthal potential must be EXACT")
+    chk(not bool(_aud["phi_sum_F_is_exact_potential"]),
+        "R217 CORRECTION: sum_k F(M_k) must NOT be a potential -- this is the "
+        "error the previous version of the probe made")
+    chk(int(_aud["phi_mismatches"]) > 0 and int(_aud["pairs_checked"]) >= 100,
+        "R217: the correction audit must actually exercise the mismatch")
+    need("Theorem 4", "renumbered PAP hardness theorem")
+    need("Algorithm 4", "distributed self-selection pseudocode")
+    need("Rosenthal", "the exact potential is Rosenthal's")
+    need("RW36", "DESYNC increment reference")
     chk(bool(_dssv["reaches_a_nash_point_everywhere"]),
         "R217: every run must reach a Nash point")
     chk(bool(_dssv["final_deviation_le_1_everywhere"]),

@@ -1135,27 +1135,41 @@ mechanism carries no probabilistic assumption to argue about:
 
 **P3b (the same balance is an equilibrium, not only an assignment) [R217].**
   The objective $\sum_k F(M_k)$ depends only on the per-SLOT totals, not on
-  which period class occupies which slot; the per-class balance that DBP works
-  to attain is therefore a census-free OBTAINABLE PROXY for slot balance --
+  which period class occupies which slot; the per-class balance that DBP works to
+  attain is therefore a census-free obtainable PROXY for slot balance --
   sufficient, but not necessary.  A device that observes only congestion can
-  optimise the true objective directly, and needs no census at all.  Because
-  $F$ is convex the resulting slot game has the EXACT potential
-  $\Phi(s) = \sum_k F(M_k)$, and a single device moving from slot $a$ to slot
-  $b$ changes $\Phi$ by exactly that device's own cost change, so every
-  improving move strictly decreases $\Phi$.  Three consequences follow: the
-  dynamics have no cycles and asynchronous best response terminates; at a Nash
-  point no device gains by moving, which FORCES
-  $\max_k M_k - \min_k M_k \le 1$; and $\Phi$ there attains the Jensen lower
-  bound $K F(N/K)$ up to the integer residual.  Verified inside the convex
-  window on 9 population x slot-count cells: $\Phi$ is monotone non-increasing
-  in every cell, the final deviation is $\le 1$ everywhere (0 when $K \mid N$,
-  else 1 -- exactly the minimax-optimal value of the guarantee above), every
-  run reaches a Nash point, the largest gap to the Jensen bound is 0.047414,
-  and convergence takes at most 13 moves.  The decentralised limit is therefore
-  value-equal to the centralised dual-balanced table, and the balance is an
-  EQUILIBRIUM PROPERTY rather than something a central table must impose.  This
-  also explains why the centralised rule works: DBP constructs, in advance and
-  centrally, the point that self-interested devices reach on their own.
+  optimise the true objective directly, and needs no census at all.  Formally,
+  give each device the per-player cost $P_{\text{coll}}(M) = 1-e^{-(M-1)/N_{
+  \text{CTU}}}$, which is increasing in the slot load, and let each device move
+  only when its OWN cost falls -- locally implementable by comparing its own
+  slot's congestion with a probed alternative, requiring neither a census nor a
+  table nor any signalling.  This is a congestion game, and it has the classical
+  Rosenthal exact potential
+  $$\Psi(s) = \sum_k \sum_{j=1}^{M_k} P_{\text{coll}}(j),$$
+  so every selfish move strictly decreases $\Psi$ and the dynamics terminate at a
+  Nash equilibrium.  At a Nash point no device gains, i.e.
+  $P_{\text{coll}}(M_a) \le P_{\text{coll}}(M_b+1)$ for all $a,b$, which by
+  monotonicity forces $\max_k M_k - \min_k M_k \le 1$.  The balance guarantee is
+  therefore a consequence of selfishness rather than something a central table
+  must impose, and the objective at that point attains the Jensen bound
+  $K F(N/K)$ up to the integer residual.  Verified on 9 population x slot-count
+  cells inside the convex window: $\Psi$ is monotone non-increasing everywhere,
+  the final deviation is $\le 1$ in every cell (0 when $K \mid N$, else 1 --
+  exactly the minimax-optimal value of the guarantee above), every run reaches a
+  Nash point, the largest gap to the Jensen bound is 0.047414, and convergence
+  takes at most 13 moves.  *Recorded because it is an easy error*: the natural
+  guess $\Phi(s) = \sum_k F(M_k)$ is NOT a potential of this game -- over every
+  $(M_a, M_b)$ pair it deviates from the moving device's own cost change in 169 of
+  182 cases (at $M_a{=}10, M_b{=}5$, $\Delta\Phi = -0.2566$ against a cost change
+  of $-0.1618$), because $F = M\,P_{\text{coll}}(M)$ is the TOTAL expected number
+  of colliding devices rather than a sum of per-player costs.  $\Phi$ is a
+  Lyapunov function for the objective-improving dynamic (which is what a scheduler
+  with global knowledge would run, and which also terminates), but the
+  decentralised claim rests on $\Psi$ via Rosenthal.  **Increment over
+  structure-blind desynchronisation** [RW36]: DESYNC-type protocols are
+  heuristics without an optimality claim, whereas here the potential is exact and
+  the equilibrium is provably within one device of the Jensen bound -- i.e. the
+  decentralised limit is value-equal to the centralised dual-balanced table.
 - **P4 (order independence).**  the greedy induction of P3 holds for every
   class processing order (ascending, descending, or arbitrary), because
   after every class the loads differ by at most one regardless of which
@@ -1388,7 +1402,7 @@ The F1/F2 statements below restate P1/P2; the reachability argument and the
   -22.7%, pure-periodic family -15.8%/-37.2%) is a combinatorial consequence
   of the p=2-heavy census, not a empirical accident.
 
-- **Theorem 1 (PAP hardness, R206).**  The joint frame-phase / slot-phase
+- **Theorem 4 (PAP hardness, R206; renumbered from Theorem 1 to resolve a collision with the f-EDF optimality theorem [RW16-era]).**  The joint frame-phase / slot-phase
   assignment problem (PAP) -- minimise $\sum_t \sum_k F(L(t,k))$ over the
   frame phases $\varphi_i$ and the slot phases $s_i$ -- is strongly NP-hard,
   and the hardness holds in each dimension *separately*: (a) with $K = 1$ and
@@ -2445,6 +2459,28 @@ notion does not apply, and it is reported as degenerate.
 Nothing in this list is a tuning choice or a rule of thumb; each line is forced
 by one of the results in this section, and each names the result.  This is the
 sense in which the family is *simple by design and optimal by proof*.
+
+**Algorithm 4 — distributed slot self-selection (R217).**
+
+```text
+Input : own slot a, its congestion, and a probed alternative slot b (no census,
+        no table, no signalling)
+Output: possibly a new slot
+1  observe the congestion of the current slot a and of one alternative b
+2  if P_coll(M_a) > P_coll(M_b + 1) then        # i.e. M_a > M_b + 1
+3      move to b                                 # strictly lowers the exact
+4  return a or b                                 # Rosenthal potential Psi
+```
+
+Every move strictly decreases `Psi = sum_k sum_j P_coll(j)`, so the dynamics
+terminate at a Nash equilibrium; at any Nash point no device gains, which forces
+`max_k M_k - min_k M_k <= 1`, and the objective there is the Jensen bound up to
+the integer residual (P3b).  **Increment over DESYNC [RW36]**: DESYNC-style
+protocols desynchronise heuristically and carry no optimality claim; here the
+potential is EXACT and the equilibrium is provably within one device of the
+Jensen bound, so the decentralised limit is value-equal to the centralised
+dual-balanced table -- and this is achieved with no census, no table and no
+signalling, which is the zero-signalling reading taken to its limit.
 
 #### Signalling and computational complexity
 
