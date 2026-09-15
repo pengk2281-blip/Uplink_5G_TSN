@@ -158,10 +158,10 @@ C3 说**最少需要多少信息才能修**（只要拥塞观测，不要统计�
 
 | 工作 | 它管的是哪一段 | 题录与核验状态 |
 |---|---|---|
-| 免授权接入的统计界 | **无线段（单段）**：用随机网络演算给出免授权接入的时延上界与违反概率，Mellin 变换在 SNR 域求解 | Xu, C., Liu, Y., Wang, C., Nallanathan, A., "Analysis of Grant-Free Access for URLLC Service: A Stochastic Network Calculus Perspective," *IEEE Trans. Vehicular Technology*, 2025. DOI: **10.1109/TVT.2025.3559324** ✅ 卷期页待终核 |
-| 免授权重复的资源配置 | **无线段（单段）**：为在给定时段内保证重复次数而优化预留资源 | Le, T.-K., Salim, U., Kaltenberger, F., "Optimal Reserved Resources to Ensure the Repetitions in URLLC Uplink Grant-Free Transmission," EURECOM / TCL Mobile. ⚠️ 会议或期刊名待核 |
-| 免授权承载周期性流量的能力 | **无线段（单段）**：综述免授权/配置授权对周期与非周期流量的支持 | "Towards Enabling Critical mMTC: A Review of URLLC Within mMTC," IEEE（Xplore doc 09144229）. ⚠️ 作者、卷期页待核 |
-| 5G 作为逻辑 TSN 桥 | **架构层**：DS-TT / NW-TT 的翻译功能、门控与 QoS 映射 | "A Comprehensive Survey of Wireless Time-Sensitive Networking (TSN): Architecture, Technologies, Applications, and Open Issues," 2025. ⚠️ 出处待核 |
+| 免授权接入的统计界 | **无线段（单段）**：用随机网络演算给出免授权接入的时延上界与违反概率，Mellin 变换在 SNR 域求解 | Xu, C., Liu, Y., Wang, C., Nallanathan, A., "Analysis of Grant-Free Access for URLLC Service: A Stochastic Network Calculus Perspective," *IEEE Trans. Vehicular Technology*, 2025. DOI: **10.1109/TVT.2025.3559324** ✅（DOI 与录用日期已核；卷期页待补） |
+| 免授权重复的资源配置 | **无线段（单段）**：为在给定时段内保证重复次数而优化预留资源 | Le, T.-K., Salim, U., Kaltenberger, F., "Optimal reserved resources to ensure the repetitions in URLLC Uplink Grant-free transmission," **EuCNC 2019**（欧洲网络与通信会议）✅ 会议已核；页码与 DOI 待补 |
+| 免授权承载周期性流量的能力 | **无线段（单段）**：综述免授权/配置授权对周期与非周期流量的支持 | Pokhrel, S. R., Ding, J., Park, J., Park, O.-S., Choi, J., "Towards Enabling Critical mMTC: A Review of URLLC Within mMTC," *IEEE Access*, vol. 8, pp. 131796–131813, 2020. DOI: **10.1109/ACCESS.2020.3010271** ✅ |
+| 5G 作为逻辑 TSN 桥 | **架构层**：DS-TT / NW-TT 的翻译功能、门控与 QoS 映射 | Zanbouri, K., Noor-A-Rahim, M., John, J., Sreenan, C. J., Poor, H. V., Pesch, D., "A Comprehensive Survey of Wireless Time-Sensitive Networking (TSN): Architecture, Technologies, Applications, and Open Issues," *IEEE Communications Surveys & Tutorials*, vol. 27, no. 4, pp. 2129–2155, Aug. 2025. DOI: **10.1109/COMST.2024.3486618** ✅ |
 
 **共同点：四者都是"某一段自己"的保证，没有一篇把无线段与桥段放进同一个流量模型下，检验两级保证能否组合。**
 
@@ -171,7 +171,7 @@ C3 说**最少需要多少信息才能修**（只要拥塞观测，不要统计�
 
 核实过程中查到两条标准层面的事实，它们**削弱"竞争式免授权承载周期流量"这一场景的普遍性**：
 
-1. **标准对周期流的答案是配置授权（CG），且可用多套 CG 解决周期不匹配。** 3GPP R16 引入多套 CG/SPS 配置，其目的之一正是"解决 CG/SPS 周期与 TSC 业务周期不匹配的问题"（中兴《5G TSN 技术的创新研究》，2022）。**换言之，标准并不倾向于用竞争式免授权去承载周期流量。**
+1. **标准对周期流的答案是配置授权（CG），且可用多套 CG 解决周期不匹配。** 3GPP R16 引入多套 CG/SPS 配置，其目的之一正是"解决 CG/SPS 周期与 TSC 业务周期不匹配的问题"（张启明，郑兴明，张寿勇，《5G TSN 技术的创新研究》，中兴通讯技术，2022 年第 3 期，2022-06-21（页码待补））。**换言之，标准并不倾向于用竞争式免授权去承载周期流量。**
 2. **3GPP 中免授权承载周期流量时，通常是"竞争自由"的。** 上述 mMTC 综述指出，免授权调度下的设备分为两类：周期流量走**非竞争** PRACH 的专用设备，与非周期/偶发流量走竞争 PRACH 的设备组。**"竞争式免授权 + 周期流量"这一组合在标准中通常不被配置在一起。**
 
 #### 3.7.3 由此得到的定位（本节的主要产出）
