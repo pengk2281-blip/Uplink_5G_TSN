@@ -322,6 +322,26 @@
 6. **（新增，NX18 引出）接手它自述而放弃的缺口**：NX18 自述端到端劣于纯 5G、
    归因于 TSN 交换机 `Q_size`，但未建模/未给界/未优化。本工作应把该接口写成
    **可解析的到达剖面失配条件**，给出"何时耦合良性、何时破坏性"的判据。
+   **【2026-09-15 已核，该条已具备实证与闭式基础，不再是待办】**
+   - Q_size 生产取值 **3**（`system_model_v3.py:99`；论文 L1959–1961；gateway
+     multiplier=1，R67 裁定，见 `docs/dual_track_statement.md` §3.5）
+   - **现象已复现**（`logs/r142_fig8_e2e_decomposition.json`，只读诊断）：四场景
+     × 三臂的 E2E 成功流数**全部低于**纯 5G 侧，传递比 `t_scg` 0.697–0.727、
+     `t_mcg` 0.913–0.998、`t_gb` **0.629–0.992**；重载下 GB 增量保留率仅
+     **15.5%（Poisson）/ 17.6%（Beta）**，即 5G 侧 +58.2% 到 E2E 只剩 +9.0%
+   - **机理与 NX18 自述不同**（这是一条独立的 delta）：丢弃分解中 `cap`（容量
+     截断）仅 **0%–0.97%**，`stale`（CQF 鲜度窗口）占 **98.0%–99.5%**。
+     → NX18 归因于"最大转发容量"，本平台实测容量桶近乎为空、鲜度规则主导
+   - **该现象在论文自身数字里也存在**：隐含保留率 = Fig.4 增益 ÷ Fig.5 增益
+     = 59.8% / **19.6%** / 73.1% / 75.3%（PoH / BeH / PoL / BeL）
+   - **闭式判据已存在**（`logs/q1_e2e_snc_joint_characterization.json`）：
+     `phi_adm = (Q_pending/Λ − 1/K)/(1 − 1/K) ≈ 0.31`（Q_pending = Q_size×T_frame
+     = 24、K = 4、N_CTU = 16）与 5G 解码门 `phi_dec` 在 **thr\* ≈ 0.10** 交叉：
+     低于 thr\* 由 5G 解码主导，高于 thr\* 转为 TSN 溢出主导；中间段传递比
+     即 TSN 修复因子 `ρ(φ) = e2e_gap/gb_gap`（0.30–0.92，有闭式拟合）
+   - ⚠️ **不可混引**：`docs/history/README_legacy_*.md` 里 Q_size=3 → E2E 改善
+     0.00% 属**旧实验台**（V5.x `simulation_v4.py`）口径，与 R142 的 15.5% 不同
+     harness；本节数字一律以 `logs/r142_fig8_e2e_decomposition.json` 为唯一来源
 7. **投稿前题录核验**：用出版社/IEEE Xplore/ACM DL/arXiv 逐条核对作者全名、
    卷期页、年份、DOI；本表只锁定到"标题+作者+来源+年+链接"层级，未核卷页。
    （NX18 已核至 DOI + 页码层级；NX1–NX17 仍待核。）
