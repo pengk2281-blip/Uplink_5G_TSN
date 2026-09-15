@@ -71,8 +71,8 @@ R16 把整个 5G 系统抽象为一个**透明的逻辑 TSN 网桥**：设备侧
 
 | # | 依据 | 出处（一手） |
 |---|---|---|
-| **①** | **标准对配置授权数量有上限**：**"支持在一个服务小区的 BWP 内最多 12 个配置/激活的配置授权"**；跨所有服务小区每 MAC 实体上限 32。RAN1 已就此达成一致 | 3GPP TSG RAN WG1 #100bis-e 会议文件（**Feature group 11-9**）；第三方佐证见 Qualcomm 专利 WO2023212511A1 |
-| **②** | **配置授权周期是预先配置且固定的**，其**隐含假设是确定性到达**；面对**半确定性**到达时，**"现有标准化的配置授权不足以模拟该业务"** | Gerami & Singh（**Ericsson Research**），*Configured Grant for URLLC: Standardization and Beyond*，arXiv:2210.08940（IEEE Communications Standards Magazine） |
+| **①** | **标准对配置授权数量有上限**：**"支持在一个服务小区的 BWP 内最多 12 个配置/激活的配置授权"**；跨所有服务小区每 MAC 实体上限 32。RAN1 已就此达成一致 | **TS 38.331**：`ConfiguredGrantConfigToAddModList-r16 ::= SEQUENCE (SIZE (1..maxNrofConfiguredGrantConfig-r16))`；RAN1 会议文件（Feature group 11-9）与 Qualcomm 专利 WO 2023/212511 A1 两处独立确认该值为 **12** |
+| **②** | **配置授权周期是预先配置且固定的**，其**隐含假设是确定性到达**；面对**半确定性**到达时，**"现有标准化的配置授权不足以模拟该业务"** | **TS 38.331**：`periodicity ENUMERATED {sym2, sym7, …}`、`timeDomainOffset INTEGER (0..5119)`——周期与偏移均为**配置期从闭集选定**；**Gerami & Singh（Ericsson Research）**, *IEEE Communications Standards Magazine*, **6(4):40–47, Dec. 2022**, DOI 10.1109/MCOMSTD.0001.2000076 |
 | **③** | **配置导入是工程瓶颈**：5G-TSN 产业"尚处于发展初期……**客户侧业务配置导入困难，目前难以齐套规模部署**" | 《中国联通 5G-TSN 技术发展白皮书》，2024 上海 MWC |
 | **④** | **集中式门控规划在大规模下计算负担重**：TAS 类方法"计算复杂度高、可扩展性受限"，"**对于大规模调度，GCL 计算负担日益加重**" | 第三方综述（*J. Network and Computer Applications*, 2026），引 Bello & Steiner, *Proc. IEEE* 107(6), 2019 |
 
@@ -231,6 +231,42 @@ R16 把整个 5G 系统抽象为一个**透明的逻辑 TSN 网桥**：设备侧
 | **S4** | 指明**买不到的那部分**（若有），并给出与策略无关的上界 | 对偶或割的论证 |
 | **S5** | 结论**限定在声明的范围内**，不主张外部效度 | 明示 scope 三层（架构给定／部署选择／建模简化） |
 
+### 5.5 判据的参数化形式（拟）
+
+把判据写成**只含系统自身参数**的形式，使同类系统可代入自测。设：
+
+| 符号 | 含义 |
+|---|---|
+| `n_ctu` | 每帧的竞争单元（可发送时隙）数 |
+| `K` | 相位桶数（一个周期流在一帧内可落的位置数） |
+| `Λ` | 每帧的周期业务到达总数 |
+| `K_max`, `thr` | 重传上限、解码/碰撞判定阈值 |
+
+定义**归一化的每槽到达** `μ = Λ / (K · n_ctu)`，则拟给出的判据为：
+
+> **`μ > μ*(K_max, thr)` ⟹ 该工作点落入塌陷域（结构性，靠调参消不掉）；否则不在其中。**
+> 等价的安全到达量 `Λ_safe = μ*(K_max, thr) · K · n_ctu`，
+> 跨系统引用建议用每槽形式 `(Λ/K)_safe = μ*(K_max, thr) · n_ctu`。
+
+**适用前提必须一并声明**：「**对齐时间栅格 + 周期到达 + 共享竞争池 + 有限重传**」的同类系统。
+
+**代入示例（示意，用于说明量纲一致性；`μ*` 的取值由本课题推导）**：
+
+| 系统 | `n_ctu` | `K` | `Λ` | `μ` | 相对示意 `μ*=0.20` |
+|---|---|---|---|---|---|
+| S1 本文主场景 | 16 | 4 | 49.7 | 0.776 | 超 3.9 倍 → 预期塌陷 |
+| S2 帧更长、桶更多 | 32 | 8 | 99.4 | 0.388 | 超 1.9 倍 → 预期塌陷 |
+| S5 负载降至阈值下 | 16 | 4 | 12.4 | 0.194 | 低于阈值 → 预期不塌陷 |
+
+**这张表要说明三件事**：① 帧约定完全不同的系统可在同一个 `μ` 下比较；
+② 边界是 `Λ` 的一个**可算值**（如 S5 的 `Λ_safe = 0.20×4×16 = 12.8`）；
+③ **结论可被他人证伪**——任何人在自己的系统里数出三个量、代入一次即可检验本课题的预测。
+
+**他人使用的三步**：数出 `n_ctu` 与 `K` → 把周期业务换算成每帧到达 `Λ` → 算 `μ` 与 `μ*` 比较。
+
+**需一并声明的边界**：判据只判断"是否落入塌陷域"，不给出程度；`μ*` 依赖 `(K_max, thr)`，
+**不是普适常数**；前提四条件不满足时不适用；**`μ*` 的推导是本课题的工作，开题只承诺判据形式与代入方法。**
+
 > **S1 与 S2 是骨干**：只有 S1 能把本课题从"工程做法"抬到"研究问题"；
 > 只有 S2 能把"验证环境窄"与"适用性窄"**解耦**。
 
@@ -281,7 +317,21 @@ R16 把整个 5G 系统抽象为一个**透明的逻辑 TSN 网桥**：设备侧
 
 > 文献按**用途**分组，不按流派罗列。定稿时统一转为正式题录。
 
-**§2.1 架构依据（引标准）**
+**§2.1 架构依据（规范）**
+- 3GPP, "System architecture for the 5G System (5GS)," *3GPP TS 23.501*, Release 16.
+- ETSI, "5G; 5GS; DS-TT to NW-TT protocol aspects; Stage 3," *ETSI TS 124 535*, V16.1.0, Jul. 2020. （= 3GPP TS 24.535；原文 *"…while achieving transparency"*）
+- ETSI, "5G; 5GS; TSN Application Function (TSN AF) to DS-TT and NW-TT; Stage 3," *ETSI TS 124 519*, V16.9.0. （= 3GPP TS 24.519；TSN-AF 与 CNC 交换的网桥信息仅端口管理信息与网桥管理信息两类）
+
+**§2.2 不可扩展性依据（规范 + 一手文献）**
+- 3GPP, "NR; RRC; Protocol specification," *3GPP TS 38.331*, Release 16.（可引 *ETSI TS 138 331*）
+  `ConfiguredGrantConfigToAddModList-r16 ::= SEQUENCE (SIZE (1..maxNrofConfiguredGrantConfig-r16))`；
+  `periodicity ENUMERATED {…}`；`timeDomainOffset INTEGER (0..5119)`
+- 3GPP TSG RAN WG1 Meeting #100bis-e, agenda 7.2.11.5, "Summary on Email discussion [100b-e-NR-UEFeatures-URLLC/IIoT-03]," Apr. 2020.（Feature group 11-9，"up to 12"）
+- M. Gerami and B. Singh, "Configured Grant for Ultra-Reliable and Low-Latency Communications: Standardization and Beyond," *IEEE Communications Standards Magazine*, vol. 6, no. 4, pp. 40–47, Dec. 2022. DOI: 10.1109/MCOMSTD.0001.2000076
+- Qualcomm Inc., "Discontinuous Reception by Base Station for Energy Saving," *WO 2023/212511 A1*, 2023.
+- 中国联通研究院 等, 《中国联通 5G-TSN 技术发展白皮书》, 2024 上海 MWC（2024 年 6 月）
+- J. F. Bello and W. Steiner, "A Perspective on IEEE Time-Sensitive Networking for Industrial Communication and Automation Systems," *Proceedings of the IEEE*, vol. 107, no. 6, pp. 1094–1120, Jun. 2019. DOI: 10.1109/JPROC.2019.2905693
+
 - 3GPP TS 23.501：5GS 作为 TSN 网桥的系统架构与端到端透明性原则
 - ETSI TS 124 519 / TS 124 535：TSN-AF 与 DS-TT / NW-TT 之间的管理程序
 
