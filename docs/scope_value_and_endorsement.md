@@ -167,3 +167,80 @@
    有限重传』的系统，代入一条不等式即可自测，且该预测无需本文测量即可被证伪。"*
 
 > ⚠️ **但第 3 条之前，先补 §3.2 的认知框架**——否则 TCCN 契合度这一问会被追着打。
+
+---
+
+## 八、对"最接近已有工作"检索的评估（2026-09-15 追加）
+
+### 8.1 总评
+
+**思路对**（主动找最近邻做背书 + 主动找反例），**三层背书地图的形式可用**。
+但**竞争风险清单不全**，且据此推出的"三方向交叉空白"**偏乐观**。
+
+### 8.2 核验结果：两条点名风险
+
+**✅ ToN 2023 属实，且摘要逐句对得上**
+**D. Yang, Z. Cheng, W. Zhang, H. Zhang, X. Shen**, "Burst-Aware Time-Triggered Flow Scheduling
+With Enhanced Multi-CQF in Time-Sensitive Networks," ***IEEE/ACM Transactions on Networking*,
+vol. 31, no. 6, pp. 2809–2824, Dec. 2023**（2023-04-13 出版）。DOI: **10.1109/TNET.2023.3264583**。
+被引 **122+**。
+
+- ✅ 原话属实：*"the existing resource scheduling algorithms of CQF model **only focus on periodic
+  time-triggered (TT) flows without consideration of bursting flows**"*；
+  研究 mixed-flow（TT + burst）调度，**最大化可调度流数**与负载均衡
+- ✅ **对我们有用的一点**：这句 gap 陈述**直接背书我们的"周期—事件混合"前提**
+- ⚠️ **但作者单位写错**：Dong Yang / Zongrong Cheng / Weiting Zhang / Hongke Zhang 是**北京交通大学**，
+  **只有 Xuemin (Sherman) Shen 在 Waterloo**。写成"Yang et al. (Waterloo)"不准确
+- ⚠️ **"几乎同构"偏强**：它是**有线 TSN**，且**重新设计队列模型（Enhanced Multi-CQF）+ TimeDRS（DRL）**；
+  我们是**网关服务顺序**（不改队列模型）＋确定性最优性证明。**同的是母题，不是问题**
+
+**✅ Xiang 2025 属实**（IEEE Xplore doc **11086713**）
+"Delay-Aware Cross-Domain Scheduling and Resource Allocation for 5G-TSN Networks"。
+- ✅ 原话属实：*"Existing solutions either **overlook the mismatch between TSN and 5G scheduling
+  mechanisms** or focus on **single-domain optimization**"*；联合优化 **CQF injection slot offset**、
+  RB 分配、发射功率
+- ⚠️ **但它的"混合"是 URLLC + eMBB（QoS 类），不是周期 + 事件**——**与我们不同轴**，
+  重叠比该分析说的小
+
+### 8.3 🔴 最重要的修正：竞争风险清单**至少漏两篇**
+
+| 漏掉的工作 | 内容 | 为什么也是风险 |
+|---|---|---|
+| **W-CQF**：*A Cross-Domain Cooperative Scheduling Scheme for End-to-End Deterministic Communication in 5G-TSN Integrated Networks* | 把 CQF 扩展到 5G；**(1) offline static planning 用 Network Calculus 优化 traffic injection times + 负载均衡 + 最大化可调度 TS 流；(2) online dynamic allocation**；明确对比 **uncoordinated CQF (UC-CQF)** | ★ **它的"负载均衡 + 注入时刻"与我们最近，而且它把"uncoordinated"当基线**——正是我们的 scope |
+| **Cross-Domain Joint Scheduling Framework to Mitigate Latency Jitter**（doc **11374266**） | 联合优化 5G 无线资源 + TSN 交换机 **GCL 配置**；5G 时延概率模型含移动性；**offline two-stage** 优化最小化时延方差 | ★ 它的框架措辞是 *"a fundamental conflict arises **at their interface**"*——**与我们的"跨段接口"几乎同一句** |
+
+→ **结论**：**"三方向交叉空白"应改为"交叉处很拥挤，但全部走付费信息路线"**。
+跨域阵营 2023–2026 极其活跃（Xiang 2025、TUM 2025、W-CQF、jitter framework、DRL-joint、
+GF-CQF GLOBECOM'24、自适应 MCG ICCC'25…）。
+
+**但 delta 依然成立，只是措辞要换**：
+⛔ 不能说"没人做跨域"；✅ 应说"**没有人在不做逐流配置、不做跨域联合规划的条件下，给出可达上界**"。
+**它们全部突破局部信息约束**——这恰是该分析自己说对的一句。
+
+### 8.4 应吸收三点
+
+1. **三层背书地图的形式**（每层给"它背书什么 + 我的 delta"）—— 开题可放。
+2. **主动找反例**——方向对，但**清单要从三篇扩到五篇**（补 W-CQF 与 jitter framework）。
+3. **"它们越强，你的零信令对照越有力"**——判断对，**但有一个前提**：
+   ⚠️ **不得声称与跨域联合优化器"打平"**。我们能主张的是：
+   **局部信息达到本模型自身的上界**（DE-3 / 随机扩散等价 / 离线匹配最优），
+   **而不是**与他们的联合优化结果持平——那是两个不同模型的最优。
+
+### 8.5 必须修正的两处表述
+
+- ⛔ **不要写"没有工作回答'仅凭本地信息能逼近到什么上界'"**：
+  **Máté et al., *Asynchronous TAS*, J. Network Syst. Manag. 2022** —— "无需时钟同步、无需网络规划、
+  无需集中控制器，仅靠交换机端口本地进程做 TSN 确定性"——**在有线 TAS 里回答过**。
+  → delta 应写成"**在有线 TAS 之外、在 5G 免授权跨域上行中**"。
+- ⛔ **"13 篇都可进 Related Work"应分级**：
+  **原则背书**（INFOCOM'15 EDF 最小化丢失；MobiHoc'18 age 驱动调度）**不是"问题相关工作"**，
+  硬塞进 Related Work 会显得堆砌。它们应出现在**方法论依据**处，而非文献综述里。
+
+### 8.6 与内部锚互补，不可互相替代
+
+| 层 | 来源 | 回答什么 |
+|---|---|---|
+| **方向背书** | 外部 13 篇（含本轮补的 2 篇） | 这个问题重要、这条路线成立 |
+| **范围正当性** | 内部 **DE-3 证书 + B1-2 + 12 CG/UE** | 为什么这个窄范围是**被迫**的、可迁移的 |
+
+→ **答辩两部分都要**：外部说明"不是民科"，内部说明"不是偷懒"。
