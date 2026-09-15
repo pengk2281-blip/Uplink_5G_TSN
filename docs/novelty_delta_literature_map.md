@@ -236,6 +236,63 @@
   ——外部证据表明"单一学习策略对流量形态敏感、需按形态区分"，可作为本工作
   "学习层在可观测 regime 下增量有限/相位失配即转负"的**外部旁证**；但它同时
   说明学习在某些形态下确实有用，故**措辞必须收窄**，不得写"学习无用"。
+- **NX18** J. Zhao, T. Wang, Z. Yang, N. Yang, H. Tong, C. Yin, "Deterministic
+  Flow Scheduling in 5G-TSN for IIoT: A Learning-Based Adaptive MCG-GF-NOMA
+  Approach," in *Proc. 2025 IEEE/CIC ICCC*, Aug. 2025, pp. 1–6.
+  DOI: 10.1109/ICCC65529.2025.11148637（**全文已精读，题录已核**）
+  ——**与所复现 TCCN 原论文共有 5 位作者重合，是原团队的连续后续工作**，
+  是本工作在学习层线上**最直接的对手方**。三条已核实的关键事实：
+  (a) **相位不在其设计空间内**——流量由 Beta(α=3,β=4) 随机到达过程生成，
+      其等待量公式 `T_wait = 1`（当 `t_g mod T_frame < T_CTU`）否则
+      `⌈t_g/T_frame⌉T_frame − t_g`，其中 `t_g` 为随机量；**全文未出现 phase
+      一词**，无相位扫描、无相位对照；
+  (b) **无定理、无闭式、无下界**——只有问题 (8) 建模 + Algorithm 1（CMA-PPO）
+      + 仿真曲线，故其结论是"可达"而非"最优"，本工作给出的界仍是硬 delta；
+  (c) **对照实为 PPO vs DDQN**（自适应 MCG+PPO vs MCG+DDQN vs SCG），即
+      **学习算法之间的比较**，而非"学习 vs 确定性规则"；其增益机制是失败流
+      在下一子帧预留 CTU 用 GB 重传，属**配置与重传**，非相位机制。
+  **另有一处对我方极为有利的自述**：该文 §V 报告接入 TSN 桥后端到端成功流数
+  **反而低于纯 5G**，自述原因为"流在 TSN 交换机处因最大转发容量 Q_size 被丢弃"，
+  且**未建模、未给界、未优化**。这正是本工作"两级保证能否组合"的落点，
+  且由对手自己指出。→ 定位措辞据此从"否定性主张"改为"补上对手指出的缺口"。
+
+---
+
+## 4b. 所复现方案的上游与同方向高水平文献（2026-09-15 补入，**题录已核**）
+
+> 来源：NX18（原团队 ICCC 2025）的参考文献表 + 本次逐条核验。**不编 NX 号**，
+> 仅作题录储备，避免打乱正文的 `依据：NX*` 引用序列。用途见括号。
+
+- Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis,
+  "Optimization of Grant-Free NOMA With Multiple Configured-Grants for mURLLC,"
+  *IEEE JSAC*, vol. 40, no. 4, pp. 1222–1236, Apr. 2022.
+  （**JSAC**；MCG-GF-NOMA 的原始出处，所复现方案的直接上游，**必引**）
+- Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis,
+  "Analyzing Grant-Free Access for URLLC Service," *IEEE JSAC*, vol. 39, no. 3,
+  pp. 741–755, 2021.
+  （免授权接入的分析基准；⚠️ NX18 参考文献 [2] 误标为 "Aug. 2020"，**按卷期纠正**）
+- M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, "DecAge: Decentralized Flow
+  Scheduling for Industrial 5G and TSN Integrated Networks," *IEEE TNSE*,
+  vol. 11, no. 1, pp. 543–555, 2024.
+  （**TNSE 2024**；与 NX10 ITP 同域的近期工作，Related Work 划界必需）
+- Y. Huang, S. Wang, X. Zhang, T. Huang, Y. Liu, "Flexible Cyclic Queuing and
+  Forwarding for Time-Sensitive Software-Defined Networks," *IEEE TNSM*,
+  vol. 20, no. 1, pp. 533–546, 2023.（CQF 灵活性，f-EDF 线划界）
+- A. Nasrallah et al., "Ultra-Low Latency (ULL) Networks: The IEEE TSN and IETF
+  DetNet Standards and Related 5G ULL Research," *IEEE COMST*, vol. 21, no. 1,
+  pp. 88–145, 2019.（**COMST**；TSN/DetNet 与 5G ULL 的标准级综述，§I 背景）
+- M. B. Shahab, R. Abbas, M. Shirvanimoghaddam, S. J. Johnson, "Grant-Free
+  Non-Orthogonal Multiple Access for IoT: A Survey," *IEEE COMST*, vol. 22, no. 3,
+  pp. 1805–1838, 2020.（免授权 NOMA 综述）
+- T.-K. Le, U. Salim, F. Kaltenberger, "An Overview of Physical Layer Design for
+  URLLC in 3GPP Releases 15, 16, and 17," *IEEE Access*, vol. 9, pp. 433–444, 2020.
+  （**替代此前收录的 EuCNC 2019 会议论文**：同一作者组、同一主题的**期刊版本**，
+  此前"级别不高"的问题由此消除）
+- J. Navarro-Ortiz et al., "A Survey on 5G Usage Scenarios and Traffic Models,"
+  *IEEE COMST*, vol. 22, no. 2, pp. 905–929, 2020.（NX18 的 Beta 突发过程依据）
+
+**文献结构判断**：全是当年新论文的参考文献表反而"像刚做了一次关键词检索"。
+正确结构是**经典奠基 2–3 篇 + 近期顶刊 4–6 篇 + 最新会议 2–3 篇**。
 
 ---
 
@@ -252,10 +309,21 @@
 4. **学习层措辞收窄（与一致性清单 P2 联动）**：把 "learned scheduling adds
    little where the regime is observable" 改为 "in this platform and for the
    studied CMA-PPO family, …"，除非补做外部 DRL（NX17 类）多种子矩阵。
-5. **投稿前题录核验**：用出版社/IEEE Xplore/ACM DL/arXiv 逐条核对作者全名、
+   **NX18 出现后这一条升级为硬性要求**：该结论现在是在**质疑原团队正在推进的
+   方向**，措辞必须限定在"**在本平台、守恒负载与相位受控的设定下**"，不得写成
+   "学习方法无效"——前者是可核验的范围限定，后者超出证据。
+5. **（新增，NX18 引出）把"对手未控制的两个维度"写成本工作的对照设计**：
+   NX18 的对照是 PPO vs DDQN（学习对学习），既未守恒逐子帧负载，也未隔离相位。
+   本工作的增量即在此：**负载守恒 + 相位受控**这一组对照，是它没有做的，
+   也正是暴露"上一段输出不匹配下一段假设"的必要条件。
+6. **（新增，NX18 引出）接手它自述而放弃的缺口**：NX18 自述端到端劣于纯 5G、
+   归因于 TSN 交换机 `Q_size`，但未建模/未给界/未优化。本工作应把该接口写成
+   **可解析的到达剖面失配条件**，给出"何时耦合良性、何时破坏性"的判据。
+7. **投稿前题录核验**：用出版社/IEEE Xplore/ACM DL/arXiv 逐条核对作者全名、
    卷期页、年份、DOI；本表只锁定到"标题+作者+来源+年+链接"层级，未核卷页。
-6. **检索可复现**：检索日期 2026-09-10；检索式见 §6；若投稿周期长，复跑一次
-   以纳入最新文献。
+   （NX18 已核至 DOI + 页码层级；NX1–NX17 仍待核。）
+8. **检索可复现**：检索日期 2026-09-10（NX18 为 2026-09-15 补入）；检索式见 §6；
+   若投稿周期长，复跑一次以纳入最新文献。
 
 ## 6. 检索式（可复现）
 

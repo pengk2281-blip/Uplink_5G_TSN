@@ -113,7 +113,7 @@ C3 说**最少需要多少信息才能修**（只要拥塞观测，不要统计�
 |---|---|---|---|
 | NX4 | 周期 URLLC 资源分配的**随机化**（安全目的） | 抗窃听 | 目的不同，不构成相位结论 |
 | NX5 MAB-URLLC | 周期/非周期混合下用**多臂老虎机**自选资源 | 混合场景下的在线学习可行 | 未给出**确定性规则的上限**，因而无法判断学习是否必要 |
-| 所复现原方案（CMA-PPO） | 用协同多智能体 PPO 决定配置授权结构 | 在自建仿真上相对基准有提升 | **无最优性保证**；且未识别主导失效维度 |
+| 所复现原方案（CMA-PPO）→ **原团队 2025 后续（ICCC 2025）** | 用协同多智能体 PPO 决定配置授权结构；后续版本改为**自适应 MCG + PPO** | 在自建仿真上相对基准有提升（重载端到端 **23.81%**） | **无最优性保证、无界**；对照实为 **PPO vs DDQN**（学习对学习）；**相位不在其设计空间内**；其自述端到端**劣于纯 5G**，归因于 TSN 交换机转发容量（详见 §3.7.4–§3.7.5） |
 
 **结论**：学习型路线给出的是**可达性**而非**上限**，因此"是否必须学习"这一判据缺口未被填补。
 
@@ -187,6 +187,76 @@ C3 说**最少需要多少信息才能修**（只要拥塞观测，不要统计�
 - 我方场景前提**不再是弱点**：不再声称"某一种相位分布必然出现"，而是把相位作为**连续受控参数**，考察整段相位区间上的效应；
 - 既有工作**不再构成竞争**：它们在单段，本课题在串联接口；
 - 既有工作方法**不覆盖本研究**：单段分析看不见"上一段输出不匹配下一段假设"这一类失效，因为它需要**守恒负载 + 相位受控**的对照才能暴露。
+
+---
+
+#### 3.7.4 原团队 2025 年后续工作的全文精读（2026-09-15）
+
+我们已取得原团队最新后续工作的**全文**并逐节精读：
+
+> Zhao, J., Wang, T., Yang, Z., Yang, N., Tong, H., Yin, C., "Deterministic Flow Scheduling in 5G-TSN for IIoT: A Learning-Based Adaptive MCG-GF-NOMA Approach," in *Proc. 2025 IEEE/CIC International Conference on Communications in China (ICCC)*, Aug. 2025, pp. 1–6. DOI: **10.1109/ICCC65529.2025.11148637** ✅
+
+**作者重合度**：与所复现的 TCCN 原论文共有 **J. Zhao、T. Wang、N. Yang、H. Tong、C. Yin 五位作者重合**，可判定为**同一团队在自身方向上的连续后续**，而非外部同类工作。
+
+**三个待确认问题的答复**（这三问决定我方是否仍有增量）：
+
+| 待确认问题 | 全文证据 | 答复 |
+|---|---|---|
+| 是否假设**相位可调 / 受控**？ | 流量由随机到达过程生成，到达强度用 **Beta 分布**建模（α=3、β=4）；等待量按 `T_wait = 1`（当 `t_g mod T_frame < T_CTU`），否则 `⌈t_g/T_frame⌉T_frame − t_g` 计算，其中 `t_g` 为**随机**到达时刻。**全文未出现 phase 一词**，无相位扫描、无相位对照组 | **否。相位是随机的、未被建模为受控维度，也未被隔离考察。** |
+| 是否给出**任何界**（定理 / 闭式 / 下界）？ | 全文只有问题 (8) 的建模 + Algorithm 1（CMA-PPO）+ 仿真曲线；**无定理、无闭式解、无下界、无最优性主张** | **否。只有可达性（achieved），没有上限（bound）。** |
+| 对照设置是否**负载守恒**？ | 三种方法在**同一设备数**下对比（轻载 10,000、重载 50,000 设备），方法之间负载相同；但单次运行内流量服从 Beta 突发过程，**逐子帧到达数不守恒**。端到端（5G-TSN）重载提升 **23.81%** | **方法间守恒；运行内不守恒**（突发性未被控制为常量） |
+
+**由此得到的判定**：
+
+- 其 23.81% 的对照是 **(自适应 MCG + PPO) vs (MCG + DDQN) vs SCG**，本质是**学习算法之间的比较**，而非"学习 vs 确定性规则"；
+- 其增益的机制解释是**失败的流在下一子帧的预留 CTU 用 GB 方式重传**——这是**配置与重传**机制，不是相位机制；
+- 因此"该问题的**主导失效维度是否为相位**"这一问，**在该文中既未被提出也未被回答**（相位作为变量根本不在其设计空间内）。
+
+#### 3.7.5 该文自述的一处关键观察（本节最重要的发现）
+
+该文第 V 节在给出端到端（5G-TSN）结果时，报告了一个**对其自身方法不利、且它自己未加解释的现象**：
+
+> 原文：*"However, this performance is lower than Fig. 4, which is only transmitted over the 5G wireless network. This is because a large amount of flows are discarded in the TSN switch due to limitations of maximum forwarding capacity."*
+
+即：**接入 TSN 桥之后，端到端成功流数反而低于纯 5G 无线侧**；其自述原因是**流在 TSN 交换机处因最大转发容量 Q_size 限制而被丢弃**。
+
+**这条观察与 §3.7.3 的定位完全吻合，而且出自原团队自己**：
+
+| 它观察到了什么 | 它的处理 | 我方能补什么 |
+|---|---|---|
+| 两级串联后端到端结果**劣于单级**；瓶颈位于**无线段输出与桥段容量假设的接口** | 作为一句现象陈述与限制提及，**未建模、未给界、未优化 Q_size**；约束 (8b) 只写作静态容量不等式 | **把该接口写成可解析的到达剖面失配条件**，给出"何时耦合良性、何时破坏性"的判据 |
+
+**这条发现把本课题的定位从"否定性主张"改写为"补上对手自己指出的缺口"**，比此前任何一版论证都更稳。
+
+#### 3.7.6 文献层级升级（回应"文献偏旧、级别不高"）
+
+原团队 2025 年后续工作的参考文献表，本身就是一份**同方向的高水平文献索引**。从中回收以下条目，卷期页均自该文参考文献表转录，均为 IEEE 期刊／顶刊：
+
+| 题录 | 级别 | 对本课题的用途 |
+|---|---|---|
+| Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis, "Optimization of Grant-Free NOMA With Multiple Configured-Grants for mURLLC," *IEEE JSAC*, vol. 40, no. 4, pp. 1222–1236, Apr. 2022. | **JSAC** | **MCG-GF-NOMA 的出处**，所复现方案的直接上游 |
+| Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis, "Analyzing Grant-Free Access for URLLC Service," *IEEE JSAC*, vol. 39, no. 3, pp. 741–755, 2021. | **JSAC** | 免授权接入的分析基准 |
+| M. B. Shahab, R. Abbas, M. Shirvanimoghaddam, S. J. Johnson, "Grant-Free Non-Orthogonal Multiple Access for IoT: A Survey," *IEEE COMST*, vol. 22, no. 3, pp. 1805–1838, 2020. | **COMST** | 免授权 NOMA 综述 |
+| A. Nasrallah, A. S. Thyagaturu, Z. Alharbi, C. Wang, X. Shao, M. Reisslein, H. ElBakoury, "Ultra-Low Latency (ULL) Networks: The IEEE TSN and IETF DetNet Standards and Related 5G ULL Research," *IEEE COMST*, vol. 21, no. 1, pp. 88–145, 2019. | **COMST** | TSN/DetNet 与 5G ULL 的标准级综述（本课题 §2 背景） |
+| M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, "DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks," *IEEE TNSE*, vol. 11, no. 1, pp. 543–555, 2024. | **TNSE 2024** | 与 §3.4 路线四最近的近期工作，划界必需 |
+| Y. Huang, S. Wang, X. Zhang, T. Huang, Y. Liu, "Flexible Cyclic Queuing and Forwarding for Time-Sensitive Software-Defined Networks," *IEEE TNSM*, vol. 20, no. 1, pp. 533–546, 2023. | **TNSM** | CQF 灵活性，路线四划界 |
+| T.-K. Le, U. Salim, F. Kaltenberger, "An Overview of Physical Layer Design for URLLC in 3GPP Releases 15, 16, and 17," *IEEE Access*, vol. 9, pp. 433–444, 2020. | Access | **替代此前找到的 EuCNC 2019 会议论文**：同一作者组、同一主题的**期刊版本**。原"低级别会议"问题由此消除 |
+| J. Zhao, T. Wang, H. Tong, X. He, C. Yin, "Deadline-Aware Hybrid HARQ Scheme for Multi-Devices Deterministic Transmission over 5G-TSN Systems," in *Proc. WCSP 2023*, pp. 511–516. | WCSP 2023 | 原团队更早工作，用于说明其路线演进 |
+| J. Navarro-Ortiz, P. Romero-Diaz, S. Sendra, P. Ameigeiras, J. M. Lopez-Soler, "A Survey on 5G Usage Scenarios and Traffic Models," *IEEE COMST*, vol. 22, no. 2, pp. 905–929, 2020. | **COMST** | 流量模型依据（其 Beta 突发过程的来源） |
+| J. García-Morales, M. C. Lucas-Estañ, J. Gozalvez, "Latency-Sensitive 5G RAN Slicing for Industry 4.0," *IEEE Access*, vol. 7, pp. 143139–143159, 2019. | Access | 确定性非周期流 1–2 ms 截止期的依据 |
+
+> **一笔勘误**：该文参考文献 [2] 把 JSAC 39(3):741–755 标为 "Aug. 2020"，与卷期（2021 年 3 月）不符，**引用时须自行核对**；上表已按卷期纠正。
+
+**由此得到的文献结构**（回应"全是老文献／级别不高"的顾虑）：
+
+- **奠基 1–2 篇**：Popovski et al. 2018 *IEEE Network*（URLLC 接入原理），DOI 10.1109/MNET.2018.1700258
+- **顶刊综述 2–3 篇**：Zanbouri et al. 2025 *COMST*、Nasrallah et al. 2019 *COMST*、Shahab et al. 2020 *COMST*
+- **近三年顶刊 2–3 篇**：Xu et al. 2025 *TVT*（免授权 SNC 界）、Li et al. 2024 *TNSE*（DecAge）
+- **最新会议 2–3 篇**：Liu et al. 2024 *GLOBECOM*（GF-CQF + MARL）、Zhao et al. 2025 *ICCC*（原团队后续）
+- **标准／出处 1 篇**：张启明、郑兴明、张寿勇 2022，中兴通讯技术
+- **工具类**：Rosenthal 1973、Monderer–Shapley 1996、琴生不等式与凸优化、EDF 交换论证
+
+**关键判断**：一份全是 2025 年新论文的参考文献表，读起来像"刚做了一次关键词检索"，反而不像懂领域。正确的结构是**经典奠基 2–3 篇 + 近期顶刊 4–6 篇 + 最新会议 2–3 篇**。
 
 ---
 
@@ -395,3 +465,19 @@ F2 在这里**不是必要条件**。取舍按**业务统计信息的可信度**
 
 **工具类**
 - 琴生不等式与凸优化基础；K. P. Rosenthal, "A Class of Games Possessing Pure-Strategy Nash Equilibria," Int. J. Game Theory, 1973；D. Monderer, L. S. Shapley, "Potential Games," Games and Economic Behavior, 1996；Hall 定理与最小割对偶；EDF 类交换论证
+
+**原团队后续工作与高水平同方向文献（已核验题录 · 2026-09-15）**
+- Zhao, J., Wang, T., Yang, Z., Yang, N., Tong, H., Yin, C., "Deterministic Flow Scheduling in 5G-TSN for IIoT: A Learning-Based Adaptive MCG-GF-NOMA Approach," in *Proc. 2025 IEEE/CIC ICCC*, Aug. 2025, pp. 1–6. DOI: 10.1109/ICCC65529.2025.11148637.（原团队 2025 后续）
+- Liu, H., Li, M., Gu, F., Li, Q., Zhang, W., Guo, S., "End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks," in *Proc. IEEE GLOBECOM 2024*, Cape Town, 8–12 Dec. 2024. DOI: 10.1109/GLOBECOM52923.2024.10901200.（GF-CQF + 多智能体 RL）
+- Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis, "Optimization of Grant-Free NOMA With Multiple Configured-Grants for mURLLC," *IEEE JSAC*, vol. 40, no. 4, pp. 1222–1236, Apr. 2022.（MCG-GF-NOMA 出处，正是所复现方案的直接上游）
+- Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis, "Analyzing Grant-Free Access for URLLC Service," *IEEE JSAC*, vol. 39, no. 3, pp. 741–755, 2021.
+- M. B. Shahab, R. Abbas, M. Shirvanimoghaddam, S. J. Johnson, "Grant-Free Non-Orthogonal Multiple Access for IoT: A Survey," *IEEE COMST*, vol. 22, no. 3, pp. 1805–1838, 2020.
+- A. Nasrallah et al., "Ultra-Low Latency (ULL) Networks: The IEEE TSN and IETF DetNet Standards and Related 5G ULL Research," *IEEE COMST*, vol. 21, no. 1, pp. 88–145, 2019.
+- M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, "DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks," *IEEE TNSE*, vol. 11, no. 1, pp. 543–555, 2024.
+- Y. Huang, S. Wang, X. Zhang, T. Huang, Y. Liu, "Flexible Cyclic Queuing and Forwarding for Time-Sensitive Software-Defined Networks," *IEEE TNSM*, vol. 20, no. 1, pp. 533–546, 2023.
+- T.-K. Le, U. Salim, F. Kaltenberger, "An Overview of Physical Layer Design for URLLC in 3GPP Releases 15, 16, and 17," *IEEE Access*, vol. 9, pp. 433–444, 2020.（同一作者组的期刊版本，替代 EuCNC 2019 会议论文）
+- P. Popovski et al., "Wireless Access for Ultra-Reliable Low-Latency Communication: Principles and Building Blocks," *IEEE Network*, vol. 32, no. 2, pp. 16–23, 2018. DOI: 10.1109/MNET.2018.1700258.
+- K. Zanbouri et al., "A Comprehensive Survey of Wireless Time-Sensitive Networking (TSN)," *IEEE COMST*, vol. 27, no. 4, pp. 2129–2155, Aug. 2025. DOI: 10.1109/COMST.2024.3486618.
+- Xu, C., Liu, Y., Wang, C., Nallanathan, A., "Analysis of Grant-Free Access for URLLC Service: A Stochastic Network Calculus Perspective," *IEEE TVT*, 2025. DOI: 10.1109/TVT.2025.3559324.
+- J. Navarro-Ortiz et al., "A Survey on 5G Usage Scenarios and Traffic Models," *IEEE COMST*, vol. 22, no. 2, pp. 905–929, 2020.
+- J. García-Morales, M. C. Lucas-Estañ, J. Gozalvez, "Latency-Sensitive 5G RAN Slicing for Industry 4.0," *IEEE Access*, vol. 7, pp. 143139–143159, 2019.
