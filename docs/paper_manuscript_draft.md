@@ -1429,7 +1429,18 @@ The F1/F2 statements below restate P1/P2; the reachability argument and the
   $\tfrac{1}{2}\Delta^2 F''(\bar M)/F(\bar M)$, which -- since
   $F''/F \approx 2/\bar M^2$ -- scales as $O(C^2K^2/L(t)^2)$: it vanishes with
   the frame load, and it is valid on the convex window $\bar M < 2N_{\text{CTU}}$
-  ($F''$'s zero).  Counting over the R184 census/ordering constructors
+  ($F''$'s zero).  **The weighted general case is the SAME bound with a
+  different deviation scale [R208].**  With arbitrary flow weights the per-frame
+  deviation bound is not $\Delta = C(1-1/K)$ but $\Delta = a_{\max}$, the largest
+  flow weight, which is what the list-scheduling gap invariant supplies; the same
+  second-order expansion then gives $R \le 1 + \tfrac{1}{2}a_{\max}^2 F''/F$, i.e.
+  the identical formula.  The general case is therefore not a separate result but
+  the same inequality evaluated at a different scale -- which is why P10(ii) and
+  the weighted bound should be read as one statement.  Three boundaries attach to
+  it: the ratio is relative to the Jensen LOWER bound and is consequently
+  conservative; it holds only inside the convex window; and it is **not** obtained
+  via the Graham makespan bound, which constrains $\max_k M_k$ rather than
+  $\sum_k F$.  Counting over the R184 census/ordering constructors
   (R206, simulation-free) the worst relative gap is 2.84% for ABP and 1.23%
   for DBP (medians 0.36% / 0.14%), with the Taylor bound violated on no cell,
   the gap exactly zero on all 96 cells with $K \mid n_p$, and a population

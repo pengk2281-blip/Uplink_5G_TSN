@@ -880,6 +880,9 @@ def main() -> int:
     chk(bool(_cfv["k1_is_degenerate_no_phase_freedom"]),
         "R218: K=1 must be reported degenerate (no phase freedom)")
 
+    need("list-scheduling gap invariant",
+         "IV-B P10 weighted-case unification clause")
+
     # ---------------- R184 ksweep structural-generalisation tokens ----------
     # unique source logs/perturb_arrival_balance_ksweep_gate.json (Sec.III-F
     # propositional block; standard Sec.15.4 unique-source rule).
