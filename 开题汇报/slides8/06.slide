@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', padding: '32px 40px', display: 'flex', flexDirection: 'column', fontFamily: '思源黑体' }}>
+<Box style={{ height: 48, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottom: '3px solid #1E4FA8', marginBottom: 16 }}>
+<Text style={{ fontSize: 32, fontWeight: 'bold', color: '#0E3F8C' }}>研究方案（二）：四个创新点如何解决问题</Text>
+<Text style={{ fontSize: 14, color: '#8B97A8' }}>04 方案</Text>
+</Box>
+<Box style={{ height: 564, display: 'flex', flexDirection: 'column', gap: 8 }}>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '10px 14px', flex: 1 }}>
+<Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', flex: 0.35 }}>C1</Text>
+<Box style={{ display: 'flex', flexDirection: 'column', flex: 1 }}><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>现象与解析边界 → 解 Q1</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>思路：用负载守恒的生成器剥掉负载漂移这一混杂因素，再把相位当受控变量扫描。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>为什么：若负载不守恒，退化里混着统计误差，任何解释都不可信。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>怎么解：导出结构恒等式 → 删失碰撞响应得起始点闭式 → 叠加 TSN 可容许性闸门得双约束边界。</Text><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>预期：三维适用域 + 零拟合常数起始点 + 留出条件下可预测。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '10px 14px', flex: 1 }}>
+<Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', flex: 0.35 }}>C2</Text>
+<Box style={{ display: 'flex', flexDirection: 'column', flex: 1 }}><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>无线侧到达均衡机制族 → 解 Q2</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>思路：把摊匀识别为一个凸极小化问题的等号点，用一行确定性规则实现。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>为什么：凸性给出的是下界，而等号点可被确定性构造精确取到——这使简单规则有了下界意义上的理由。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>怎么解：证凸性客体、给组合命题（总量与类内偏差不超过 1）、补全「难→工况域最优→minimax 最优→普查必要性」链。</Text><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>预期：机制 + 偏差界 + 完整最优性链。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '10px 14px', flex: 1 }}>
+<Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', flex: 0.35 }}>C3</Text>
+<Box style={{ display: 'flex', flexDirection: 'column', flex: 1 }}><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>去中心化自选择均衡 → 解 Q3</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>思路：目标只依赖每槽总量，故设备只需观测拥塞即可优化真目标；建拥塞博弈并给精确势函数。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>为什么：一旦看清目标与业务普查无关，中心表的存在理由就消失了。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>怎么解：证精确势存在 → 自私改进动收敛；均衡处无设备可改善 → 每槽负载相差不超过 1 → 落在下界一个设备以内。</Text><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>预期：分布式算法 + 收敛与均衡质量证明 + 与启发式去同步的显式增量声明。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '10px 14px', flex: 1 }}>
+<Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', flex: 0.35 }}>C4</Text>
+<Box style={{ display: 'flex', flexDirection: 'column', flex: 1 }}><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>网关侧时效感知批排序 → 解 Q4</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>思路：每时隙按有效截止期对到达流在线排序，而不是去改注入时刻。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>为什么：不触碰 talker 侧即可实现，工程代价最小；且在单位作业同步批模型下可做到离线最优。</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>怎么解：交换论证证最优；Hall/最小割给策略无关的容量上界，从而把残余损失定性为不可恢复。</Text><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>预期：排序规则 + 最优性定理 + 容量证书。</Text></Box>
+</Box>
+</Box>
+<Box style={{ height: 28, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+<Text style={{ fontSize: 14, color: '#8B97A8' }}>5G-TSN 上行相位对齐坍缩的机理与确定性修复机制研究 · 硕士开题报告</Text>
+<Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1E4FA8' }}>06 / 09</Text>
+</Box>
+</Slide>

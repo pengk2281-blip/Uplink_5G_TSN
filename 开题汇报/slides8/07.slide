@@ -1,0 +1,40 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', padding: '32px 40px', display: 'flex', flexDirection: 'column', fontFamily: '思源黑体' }}>
+<Box style={{ height: 48, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottom: '3px solid #1E4FA8', marginBottom: 16 }}>
+<Text style={{ fontSize: 32, fontWeight: 'bold', color: '#0E3F8C' }}>可行性分析：理论可行性与技术可行性</Text>
+<Text style={{ fontSize: 14, color: '#8B97A8' }}>05 可行性</Text>
+</Box>
+<Box style={{ height: 564, display: 'flex', flexDirection: 'column', gap: 10 }}>
+<Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>理论可行性：每一项都有已发表工作背书，并说清本方法为何更好</Text>
+<Box style={{ display: 'flex', flexDirection: 'column', gap: 6, height: 268 }}>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', flex: 1 }}>
+<Box style={{ flex: 0.9 }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>凸性客体使摊匀最优</Text><Text style={{ fontSize: 15, color: '#8B97A8' }}>工具：琴生不等式（经典）</Text></Box>
+<Box style={{ flex: 1.5 }}><Text style={{ fontSize: 15, color: '#4A5568' }}>同类用法见过载/硬截止调度的最优性证明（NX6–NX9）。本方法更好：前人给「谁最优」，本工作进一步给「最优值是多少」，即可达下界。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', flex: 1 }}>
+<Box style={{ flex: 0.9 }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>槽位集中规律可写成恒等式</Text><Text style={{ fontSize: 15, color: '#8B97A8' }}>依据：到达守恒</Text></Box>
+<Box style={{ flex: 1.5 }}><Text style={{ fontSize: 15, color: '#4A5568' }}>NX1/NX2 给出「错开有益」的定性或启发式结论。本工作给出恒等式：可复算、无拟合参数，比启发式更适合当设计依据。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', flex: 1 }}>
+<Box style={{ flex: 0.9 }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>起始点有闭式方程</Text><Text style={{ fontSize: 15, color: '#8B97A8' }}>依据：删失响应 + 守恒律</Text></Box>
+<Box style={{ flex: 1.5 }}><Text style={{ fontSize: 15, color: '#4A5568' }}>闭式加零拟合常数的建模范式见 NX7/NX8。本工作把「测出来的现象」提升为「可复算的模型」。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', flex: 1 }}>
+<Box style={{ flex: 0.9 }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>去中心化收敛到同一水平</Text><Text style={{ fontSize: 15, color: '#8B97A8' }}>工具：精确势（Rosenthal）</Text></Box>
+<Box style={{ flex: 1.5 }}><Text style={{ fontSize: 15, color: '#4A5568' }}>分布式自组织同源思想见 NX1，但 NX1 是启发式、无最优性主张。本工作势函数精确，均衡落点可证在下界一个设备以内。</Text></Box>
+</Box>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 14px', flex: 1 }}>
+<Box style={{ flex: 0.9 }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>网关排序可离线最优且有容量上界</Text><Text style={{ fontSize: 15, color: '#8B97A8' }}>工具：交换论证 + Hall/最小割</Text></Box>
+<Box style={{ flex: 1.5 }}><Text style={{ fontSize: 15, color: '#4A5568' }}>交换论证见 NX9、过载最优见 NX6、多服务器最早截止见 NX7。本工作把无线突发、同步批、转发容量帽三者同时纳入，并给策略无关证书。</Text></Box>
+</Box>
+</Box>
+<Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>技术可行性</Text>
+<Box style={{ display: 'flex', flexDirection: 'row', gap: 10, height: 130 }}>
+<Box style={{ backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '10px 16px', flex: 1 }}><Text style={{ fontSize: 16, color: '#4A5568' }}>仿真平台：已有离散事件仿真器（含物理层与网关），可参数化扫描。</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>负载生成：已有守恒混合业务生成器与相位受控变量。</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>算力：全为 CPU 级数值工作，最重的结构枚举网格亦为分钟级。</Text></Box>
+<Box style={{ backgroundColor: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '10px 16px', flex: 1 }}><Text style={{ fontSize: 16, color: '#4A5568' }}>理论基础：凸性/琴生、交换论证、Hall 定理、势函数博弈均为成熟工具，无待突破障碍。</Text><Text style={{ fontSize: 16, color: '#4A5568' }}>工程量：无硬件依赖，成本在文档与验证。</Text><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#C0392B' }}>受限项：真实试验床与第三方数据集不可得——已划为不做，全部结论限定仿真域。</Text></Box>
+</Box>
+</Box>
+<Box style={{ height: 28, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+<Text style={{ fontSize: 14, color: '#8B97A8' }}>5G-TSN 上行相位对齐坍缩的机理与确定性修复机制研究 · 硕士开题报告</Text>
+<Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1E4FA8' }}>07 / 09</Text>
+</Box>
+</Slide>
