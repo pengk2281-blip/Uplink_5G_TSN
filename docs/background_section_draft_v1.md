@@ -14,9 +14,11 @@
 
 ## （二）空口侧的问题线索
 
-在空口侧，配置授权（CG）与半持续调度（SPS）等机制可逐流配置传输时机，但配置与维护开销随设备规模增长，且其数量受标准上限约束 [3]，在设备动态进出的场景下重配置代价突出 [2][4]。共享免授权接入免除了逐流配置与调度请求握手，因而被视为海量设备接入的可行路径 [4]。然而，**已有免授权接入研究普遍以稀疏、事件驱动的业务为基本假设** [5][6]，而工业场景以**周期同步业务**为主 [4]；两类业务在到达结构上存在显著差异。
+在空口侧，配置授权（CG）与半持续调度（SPS）等机制可预先配置周期性的传输资源，但配置与维护开销随设备规模增长，且其数量受标准上限约束 [4]，在设备动态进出的场景下重配置代价突出 [3][5]。共享免授权接入免除了逐流配置与调度请求握手，因而被视为海量设备接入的可行路径 [5]。
 
-**此外，放宽同步要求的机制亦未解决该问题**：异步整形机制（IEEE 802.1Qcr）虽然不依赖全网时钟同步 [8]，但其代价是**逐跳的整形状态**与**逐流的速率／突发参数配置**，因此并非"少用信息"，而是**把对时钟同步的依赖换成了对逐流状态与配置的依赖**；已有分析还指出，该类机制适用于稀疏业务，而在周期性业务的中高负载下不及时域门控 [9]。
+然而，**该路线的既有研究以"到达时刻不由设备自身决定"为共同前提**：一类工作明确以**稀疏、事件驱动的业务**为基本假设 [6][7]；更贴近本场景的多重配置授权类工作虽以**突发到达**建模，但其框架把每个授权的**起始时隙**（即传输时机）作为**网络侧可配置的参数**加以优化 [8]。而工业场景以**周期同步业务**为主 [5]，其到达时刻本可由设备自身的时间结构决定——**这一可利用的结构，在现有框架中并未作为设备自主的决策量**。两类业务到达结构的差异及其后果，正是需要被刻画的量。
+
+**此外，放宽同步要求的机制亦未解决该问题**：异步整形机制（IEEE 802.1Qcr）虽然不依赖全网时钟同步 [9]，但其代价是**逐跳的整形状态**与**逐流的速率／突发参数配置**——即并非"少用信息"，而是**把对时钟同步的依赖换成了对逐流状态与配置的依赖**；有线域下对两类整形器的对比评估进一步表明，异步整形**在稀疏业务下表现良好，却在周期性业务的中高负载下表现不佳** [10]。
 
 因此，**当大量周期同步设备共享免授权资源时，其到达在时间维度上的分布特征、该特征对端到端确定性的影响程度，以及其成立与失效的条件，均有待系统刻画。**
 
@@ -61,20 +63,20 @@
 
 | 编号 | 条目 | 状态 |
 |---|---|---|
-| [1] | Y. Peng, Y. Yang, K. Zhang, J. Hao, B. Li, "A Cross-Domain Joint Scheduling Framework for 5G and Time-Sensitive Networking to Mitigate Latency Jitter," *Proc. 2025 IEEE 25th Int. Conf. on Communication Technology (ICCT)*, pp. 1139–1143, 2025. **含原句 "a fundamental conflict arises at their interface"**（IEEE Xplore 文档号 11374266） | ✅ **v7 §8.4 已在库** |
+| [1] | Y. Peng, Y. Yang, K. Zhang, J. Hao, B. Li, "A Cross-Domain Joint Scheduling Framework for 5G and Time-Sensitive Networking to Mitigate Latency Jitter," *Proc. 2025 IEEE 25th Int. Conf. on Communication Technology (ICCT)*, pp. 1139–1143, 2025（IEEE Xplore 文档号 11374266；含原句 *a fundamental conflict arises at their interface*） | ✅ **v7 §8.4 已在库** |
 | [2] | Y. Zhang, Q. Xu, C. Chen, M. Li, X. Guan, T. Q. S. Quek, "Seamless Scheduling for NFV-Enabled 5G-TSN Network: A Full-Path AoI Based Method," *IEEE Trans. Industrial Informatics*, 20(12):13513–13525, Dec. 2024. DOI 10.1109/TII.2024.3396299 | ✅ 卷期页/DOI 已核 |
-| [2] | 3GPP, *TR 38.825*, §6.5.2 表 6.5.2-1（第 1 行：周期／报文大小／参考时间与偏移宜由核心网下发；第 4 行：非整数倍周期时以 RRC 重配置等为缓解手段） | ✅ 条款已核 |
-| [3] | 3GPP, *TS 38.331*：`maxNrofConfiguredGrantConfig-r16 INTEGER ::= 12`（每带宽部分最多 12 个配置授权） | ✅ 已在 v7 §8.1 |
-| [4] | A. Larrañaga-Zumeta, M. C. Lucas-Estañ, J. Gozálvez, A. Arriola, "5G configured grant scheduling for seamless integration with TSN industrial networks," *Computer Communications*, vols. 226–227, art. 107930, 1 Oct. 2024. DOI 10.1016/j.comcom.2024.107930 | ✅ 卷期/文号/DOI 已核 |
-| [5] | L. Liu, E. G. Larsson, W. Yu, P. Popovski, Č. Stefanović, E. de Carvalho, "Sparse Signal Processing for Grant-Free Massive Connectivity," *IEEE Signal Processing Magazine*, 2018（arXiv:1804.03475） | ⚠️ 卷期页待补 |
-| [6] | A. Jacquelin, M. Vilgelm, W. Kellerer, "Grant-Free Access with Multipacket Reception: Analysis and Reinforcement Learning Optimization," *WONS* 2019 | ✅ 会议已核 |
-| [7] | IEEE 802.1Qbr（异步整形）关于**不依赖全网时钟同步、但采用逐跳逐流整形**的条款 | ⚠️ **须核一手条款号**（现依据为二手描述） |
-| [8] | IEEE, *802.1Qcr-2020 — Bridges and Bridged Networks, Amendment 34: Asynchronous Traffic Shaping*, 6 Nov. 2020. DOI 10.1109/IEEESTD.2020.9253013 | ✅ 标准号/DOI 已核（**修正稿原误写为 802.1Qbr，已改正**） |
-| [9] | 异步整形与门控的适用性对比（"适合稀疏业务、周期性中高负载下不及时域门控"） | ⚠️ 现依据为**二手转述**（其原文引自另一文献），**写入正文前须核到一手** |
-| [10] | M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, "DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks," *IEEE Trans. Network Science and Engineering*, 11(1):543–555, 2024. DOI 10.1109/TNSE.2023.3301879 | ✅ 作者/卷期页/DOI 已核 |
-| [11] | H. Liu, M. Li, F. Gu, Q. Li, W. Zhang, S. Guo, "End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks," IEEE（文档号 10901200；GF-CQF ＋ 分布式调度，决策点在基站）＋ v7 §8.4／§8.5 其余跨域与学习型条目 | ⚠️ 年份/会议待核（条目已在库） |
+| [3] | 3GPP, *TR 38.825*, §6.5.2 表 6.5.2-1（第 1 行：周期／报文大小／参考时间与偏移宜由核心网下发；第 4 行：非整数倍周期时以 RRC 重配置等为缓解手段） | ✅ 条款已核 |
+| [4] | 3GPP, *TS 38.331*：`maxNrofConfiguredGrantConfig-r16 INTEGER ::= 12`（每带宽部分最多 12 个配置授权） | ✅ 已在 v7 §8.1 |
+| [5] | A. Larrañaga-Zumeta, M. C. Lucas-Estañ, J. Gozálvez, A. Arriola, "5G configured grant scheduling for seamless integration with TSN industrial networks," *Computer Communications*, vols. 226–227, art. 107930, 1 Oct. 2024. DOI 10.1016/j.comcom.2024.107930 | ✅ 卷期/文号/DOI 已核 |
+| [6] | L. Liu, E. G. Larsson, W. Yu, P. Popovski, Č. Stefanović, E. de Carvalho, "Sparse Signal Processing for Grant-Free Massive Connectivity: A Future Paradigm for Random Access Protocols in the Internet of Things," *IEEE Signal Processing Magazine*, **35(5):88–99, Sept. 2018**. DOI 10.1109/MSP.2018.2844952 | ✅ 卷期页/DOI 已核 |
+| [7] | A. Jacquelin, M. Vilgelm, W. Kellerer, "Grant-Free Access with Multipacket Reception: Analysis and Reinforcement Learning Optimization," *WONS* 2019 | ✅ 会议已核 |
+| [8] | Y. Liu, Y. Deng, M. Elkashlan, A. Nallanathan, G. K. Karagiannidis, "Optimization of Grant-Free NOMA With Multiple Configured-Grants for mURLLC," *IEEE J. Selected Areas in Communications*, **40(4):1222–1236, Apr. 2022**. DOI 10.1109/JSAC.2022.3143264（CG 以「竞争单元数／**子帧内起始时隙**／重复次数」三参数刻画；流量模型为 *bursty*） | ✅ 卷期页/DOI 已核 |
+| [9] | IEEE, *802.1Qcr-2020 — Bridges and Bridged Networks, Amendment 34: Asynchronous Traffic Shaping*, 6 Nov. 2020. DOI 10.1109/IEEESTD.2020.9253013 | ✅ 标准号/DOI 已核（**原误写为 802.1Qbr，已改正**） |
+| [10] | A. Nasrallah, A. S. Thyagaturu, Z. Alharbi, C. Wang, X. Shao, M. Reisslein, H. Elbakoury, "Performance Comparison of IEEE 802.1 TSN Time Aware Shaper (TAS) and Asynchronous Traffic Shaper (ATS)," *IEEE Access*, **7:44165–44181, 2019**. DOI 10.1109/ACCESS.2019.2908613 | ✅ 卷期页/DOI 已核。⚠️ **该评估的对象是有线域环形网络**，引用时须保留此限定（不可直接外推到 5G 段） |
+| [11] | M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, "DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks," *IEEE Trans. Network Science and Engineering*, 11(1):543–555, 2024. DOI 10.1109/TNSE.2023.3301879 | ✅ 作者/卷期页/DOI 已核 |
+| [12] | H. Liu, M. Li, F. Gu, Q. Li, W. Zhang, S. Guo, "End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks," IEEE（文档号 10901200；GF-CQF ＋ 分布式调度，决策点在基站）＋ v7 §8.4／§8.5 其余跨域与学习型条目 | ⚠️ 年份/会议待核（条目已在库） |
 
-## 尚待补的两条（本轮未加，因未核到）
+## 待补与限定（本轮更新）
 
 | 候选 | 用途 | 状态 |
 |---|---|---|
