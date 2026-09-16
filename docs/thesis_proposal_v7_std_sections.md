@@ -73,6 +73,23 @@
 
 ---
 
+## 2.3 为什么是现在做
+
+时效性由三条**相互独立的客观进展**同时成立给出（均可在 §8 中追到出处；本节不作结论性判断）：
+
+| 维度 | 客观进展 | 出处 |
+|---|---|---|
+| **标准侧** | 自 R16 起，整个 5G 系统被集成为 TSN 的**逻辑网桥**（设备侧与网络侧各一个翻译器，集中式配置实体经应用功能与之交互），集成方式已经定型；后续版本继续增强上行时间同步与时间敏感业务的 QoS 相关能力 | §8.1 |
+| **产业侧** | 5G-TSN 已从概念走向**端到端方案与网关原型的公开发布**；与此同时，公开材料仍将"**业务配置导入困难**"与"难以齐套规模部署"列为待解问题 | §8.2 |
+| **学术侧** | 跨域与联合调度在 2023–2026 年持续产出（§8.4、§8.5 两组共九条），且这些工作集中在"**以更多信息换取确定性**"这一条共同路线上 | §8.4、§8.5 |
+
+**三者的关系**：标准侧把集成方式固定下来，使"集成之后确定性如何保证"成为一个**有明确边界**的问题；
+产业侧暴露出瓶颈所在，使该问题**有现实指向**；学术侧的持续产出说明它**已被广泛视为真问题**。
+三者同时成立，是本课题在此阶段开展的客观依据。
+
+**本节不作结论**：上述进展只说明问题值得做，不说明该问题已被解决、也不说明本课题的方法必然可行——
+后者由 §5 的可行性论证承担。
+
 # 3. 国内外研究现状
 
 **按技术路线分类，每类归到一句结论，缺口编号直接指向 §1.2 的问题。**
@@ -281,15 +298,18 @@
 
 # 7. 研究计划
 
-| 阶段 | 任务 | 里程碑 / 可交付成果 | 对应创新点 |
-|---|---|---|---|
-| **T+0 ~ T+2** | 到达相位退化的定量刻画；实验设计定型 | 里程碑一：机理刻画报告 + **失效域判据形式** | **C1** |
-| **T+2 ~ T+6** | 空口层机制构造与性能保证推导 | 里程碑二：机制 + 可达保证 + 偏差上界 + 复杂度分析 | **C2** |
-| **T+6 ~ T+9** | 网关层机制构造与最优性、残余上界论证 | 里程碑三：排序规则 + 最优性结论 + 残余上界 | **C3** |
-| **T+9 ~ T+11** | 两层协同关系判定与部分部署收益 | 里程碑四：协同关系结论 + 收益曲线 | **C4** |
-| **T+11 ~ T+12** | 边界与信息代价的完整量化；论文撰写 | 里程碑五：**学位论文初稿** + 对照结果表 | 全部 |
+**每个里程碑都必须能被第三方判断"做到没做到"**。下表的"可核验形式"即该判断方式；
+"停止条件"指向 §5.4 中对应的风险条目，**检查点判定成立即启动备选方案**。
 
-**每个阶段的可交付成果均可核验**，且与 §4.3 的创新点一一对应。
+| 阶段 | 任务 | 里程碑 | **可核验形式**（第三方如何判断"做到没做到"） | 停止条件 | 对应 |
+|---|---|---|---|---|---|
+| **T+0 ~ T+2** | 到达相位退化的定量刻画；实验设计定型 | 里程碑一：机理刻画报告 + 失效域判据形式 | ① 判据以**只含系统参数的表达式**写出（不含本平台专有量）；② 在**一个未参与关系整理过程的参数点**上给出预测，且**预测值先于验证记录**；③ 实验设计含"负载守恒"与"相位受控"两项对照的说明 | **R1** | **C1** |
+| **T+2 ~ T+6** | 空口层机制构造与性能保证推导 | 里程碑二：机制 + 可达保证 + 偏差上界 + 复杂度分析 | ① 机制给出**形式化定义**（含其可访问的信息集）；② 保证以**命题陈述 + 证明**给出，证明可被独立复算；③ 偏差上界的表达式**在声明的参数域上逐点成立**（给出取值点表） | **R2** | **C2** |
+| **T+6 ~ T+9** | 网关层机制构造与最优性、残余上界论证 | 里程碑三：排序规则 + 最优性结论 + 残余上界 | ① 最优性以**命题 + 论证**给出，论证步骤可被逐步复核；② 残余上界以**构造性方式**给出（对偶变量或割可被独立复算）；③ 明确上界成立所依赖的模型假设清单 | **R3** | **C3** |
+| **T+9 ~ T+11** | 两层协同关系判定与部分部署收益 | 里程碑四：协同关系结论 + 收益曲线 | ① 因子化设计的**对照矩阵完整**（层叠加 × 相位 × 负载三轴齐备）；② "可加/不可加"的判定**给出依据**（交互项的符号与显著性，而非只给结论）；③ 收益曲线以**部署比例为自变量**，每点附配对统计 | **R4** | **C4** |
+| **T+11 ~ T+12** | 边界与信息代价的完整量化；论文撰写 | 里程碑五：学位论文初稿 + 对照结果表 | ① 对照结果表**每一行标注所用基线及其所需信息量**；② 初稿含**适用范围声明**与**不主张外部效度的声明**；③ 每条论断可追到一次具体实验配置 | **R5 / R6** | 全部 |
+
+**与创新点一一对应**（承 §4.3）：里程碑一↔C1、二↔C2、三↔C3、四↔C4、五↔全部。
 
 ---
 
@@ -307,13 +327,17 @@
 - ETSI, "5G; 5GS; DS-TT to NW-TT protocol aspects; Stage 3," *ETSI TS 124 535*, V16.1.0, 2020. ✅
 - ETSI, "5G; 5GS; TSN AF to DS-TT and NW-TT; Stage 3," *ETSI TS 124 519*, V16.9.0. ✅
 
-## 8.2 配制授权的能力边界（支撑 §3.1、§5.3）
+## 8.2 配置授权与免授权接入的能力边界（支撑 §3.1、§5.3）
 
 - M. Gerami and B. Singh, "Configured Grant for Ultra-Reliable and Low-Latency Communications:
   Standardization and Beyond," *IEEE Communications Standards Magazine*, vol. 6, no. 4, pp. 40–47,
   Dec. 2022. DOI: 10.1109/MCOMSTD.0001.2000076. ✅
 - Qualcomm Inc., "Discontinuous Reception by Base Station for Energy Saving," *WO 2023/212511 A1*, 2023. ✅
 - 中国联通研究院 等, 《中国联通 5G-TSN 技术发展白皮书》, 上海世界移动通信大会, 2024 年 6 月. ✅
+- P. Popovski, J. J. Nielsen, C. Stefanovic, E. de Carvalho, E. G. Ström, K. F. Trillingsgaard,
+  A.-S. Bana, D.-M. Kim, R. Kotaba, J. Park, R. B. Sørensen, "Wireless Access for Ultra-Reliable
+  Low-Latency Communication: Principles and Building Blocks," *IEEE Network*, vol. 32, no. 2,
+  pp. 16–23, Mar.–Apr. 2018. DOI: 10.1109/MNET.2018.1700258. ✅（支撑 §3.1：免授权与配置授权的**原理来源**）
 
 ## 8.3 TSN 侧门控与循环排队转发的能力边界（支撑 §3.2、§5.1）
 
@@ -336,9 +360,31 @@
   Society*, vol. 7, pp. 8714–8730, 2026. DOI: 10.1109/OJCOMS.2026.3716301. ✅
 - H. Su, J. Jia, Y. Xue, J. Chen, X. Wang, "A hierarchical 5G-TSN integrated architecture with
   load-balancing oriented resource allocation," *Journal of Network and Computer Applications*,
-  vol. 251, 2026. DOI: 10.1016/j.jnca.2026.104488. ✅
+  vol. 251, 2026. DOI: 10.1016/j.jnca.2026.104488. ✅（含负载均衡的注入时隙规划）
+- "A Cross-Domain Cooperative Scheduling Scheme for End-to-End Deterministic Communication in
+  5G-TSN Integrated Networks"（提出 W-CQF：跨域同步调度周期 + 离线静态规划注入时刻与负载均衡）。
+  ⚠️ **出处与年份待钉**（目前仅见文献索引记录，基金号 NSFC 62271041）
+- X. Wang, H. Yao, L. Zhu, W. He, W. Zhang, M. Guizani, "Joint Optimization of Routing and
+  Scheduling in Cross-Domain Deterministic Networks," *IEEE Trans. Network and Service
+  Management*, vol. 23, pp. 3921–3933, 2026. ✅（TSN↔DetNet 跨域时隙对齐）
 
-## 8.5 综述与热点（支撑 §3.6、§5.1）
+## 8.5 学习型联合调度（支撑 §3.4）
+
+> §3.4 的论断是"内核为以学习求解联合调度、且需要实时全局观测与训练"。该论断需逐条文献支撑。
+
+- J. Zhao, T. Wang, Z. Yang, N. Yang, H. Tong, C. Yin, "Deterministic Flow Scheduling in 5G-TSN
+  for IIoT: A Learning-Based Adaptive MCG-GF-NOMA Approach," in *Proc. 2025 IEEE/CIC International
+  Conference on Communications in China (ICCC)*, Aug. 2025, pp. 1–6.
+  DOI: 10.1109/ICCC65529.2025.11148637. ✅（自适应 MCG + PPO；**与 §3.1/§3.2 所依据的复现靶标为同一团队的后续工作**）
+- H. Liu, M. Li, F. Gu, Q. Li, W. Zhang, S. Guo, "End-to-End Flow Scheduling Optimization for
+  Industrial 5G and TSN Integrated Networks," in *Proc. IEEE GLOBECOM 2024*, Cape Town,
+  8–12 Dec. 2024. DOI: 10.1109/GLOBECOM52923.2024.10901200. ✅（GF-CQF 架构 + 多智能体强化学习）
+- "DCDTS: Deterministic cross-domain transmission and scheduling for large-scale deterministic
+  networks," *Computer Networks*, 2025. ⚠️（卷期页待补；含循环排队簇转发 + 贪心—DDQN 混合调度）
+
+> **说明**：本组文献同时是 §5.3 对照阶梯中最上一级（"需要实时全局观测与训练"）的出处。
+
+## 8.6 综述与热点（支撑 §3.6、§5.1）
 
 - K. Zanbouri, M. Noor-A-Rahim, J. John, C. J. Sreenan, H. V. Poor, D. Pesch, "A Comprehensive
   Survey of Wireless Time-Sensitive Networking (TSN)," *IEEE Communications Surveys & Tutorials*,
@@ -347,7 +393,7 @@
   "Wireless-Aware TSN Engineering: Implications for 5G and Upcoming 6G Networks," *IEEE Network*,
   vol. 39, no. 3, pp. 99–107, May 2025. DOI: 10.1109/MNET.2025.3556002. ✅
 
-## 8.6 调度理论依据（支撑 §5.1）
+## 8.7 调度理论依据（支撑 §5.1）
 
 - K. Gardner, N. Borst, M. Harchol-Balter, "Optimal Scheduling with Progressive Deadlines,"
   *Proc. IEEE INFOCOM*, 2015. ⚠️（卷期页待补）
