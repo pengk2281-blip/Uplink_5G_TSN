@@ -8,7 +8,7 @@
 
 ## （一）背景与根本矛盾
 
-工业互联网上行链路需要为大量工业传感与控制设备提供端到端确定性传输。第五代移动通信（5G）与时间敏感网络（TSN）在 3GPP R16 透明网桥架构下的融合，为工业网络的无线化升级提供了标准路径。已有工作指出，两域在**接入机制与调度粒度上的异质**使联合调度难以实现 [1]；这一异质源于 5G 的时频二维多址接入与 TSN 的时域调度在时间尺度上的差异。**本课题的着力点不在于重复指出该冲突，而在于给出不以联合优化为前提的应对方式。**
+工业互联网上行链路需要为大量工业传感与控制设备提供端到端确定性传输。第五代移动通信（5G）与时间敏感网络（TSN）在 3GPP R16 透明网桥架构下的融合，为工业网络的无线化升级提供了标准路径。已有工作指出，两域在接口处存在**根本性冲突**：5G 传输固有的随机时延与 TSN 时域门控的刚性时刻相抵触，落在门控窗口之外的数据将错过发送时隙 [1]。其根源在于**调度粒度的异质**——5G 采用时频二维多址接入，TSN 采用时域调度，两者的异质使联合调度难以实现 [2]。**本课题的着力点不在于重复指出该冲突，而在于给出不以联合优化为前提的应对方式。**
 
 需要说明的是，这一冲突**无法仅靠配置期信息消除**。可按信息的时间尺度分三层看：**配置期**（业务周期、参考时间与偏移）可由网络侧下发给接入网 [2]；**慢变层**（设备加入退出、负载迁移）需经重新配置，而标准自身即指出该过程存在脆弱性 [2]；**帧级**（竞争状态与突发叠加）在运行期不交换控制信令的前提下**不可知**。因此，即便配置期信息可得，**帧级决策仍只能依据各决策点本地可得的信息做出**。
 
@@ -16,13 +16,13 @@
 
 在空口侧，配置授权（CG）与半持续调度（SPS）等机制可逐流配置传输时机，但配置与维护开销随设备规模增长，且其数量受标准上限约束 [3]，在设备动态进出的场景下重配置代价突出 [2][4]。共享免授权接入免除了逐流配置与调度请求握手，因而被视为海量设备接入的可行路径 [4]。然而，**已有免授权接入研究普遍以稀疏、事件驱动的业务为基本假设** [5][6]，而工业场景以**周期同步业务**为主 [4]；两类业务在到达结构上存在显著差异。
 
-**此外，放宽同步要求的机制亦未解决该问题**：异步整形类机制虽然不依赖全网时钟同步，但其实现依赖逐跳、逐流的整形状态 [7]，并非仅依据本地信息的决策；已有分析进一步指出，该类机制适用于稀疏业务，而在周期性业务的中高负载下不及时域门控 [7]。
+**此外，放宽同步要求的机制亦未解决该问题**：异步整形机制（IEEE 802.1Qcr）虽然不依赖全网时钟同步 [8]，但其代价是**逐跳的整形状态**与**逐流的速率／突发参数配置**，因此并非"少用信息"，而是**把对时钟同步的依赖换成了对逐流状态与配置的依赖**；已有分析还指出，该类机制适用于稀疏业务，而在周期性业务的中高负载下不及时域门控 [9]。
 
 因此，**当大量周期同步设备共享免授权资源时，其到达在时间维度上的分布特征、该特征对端到端确定性的影响程度，以及其成立与失效的条件，均有待系统刻画。**
 
 ## （三）TSN 与跨域侧的补刀
 
-在 TSN 侧，时间感知整形与循环排队转发可提供有线域的确定性，但无线域传输时间的不确定性使门控配置面临困难 [8]。跨域联合调度虽能在一定程度上缓解两域失配，但其前提是获取全局流信息并进行集中规划 [8]；**已有跨域方案或在网络侧集中决策，或依赖跨层可观测量与中心化训练信号 [9]，其共同点是均以超出决策点自身的信息为前提。**
+在 TSN 侧，时间感知整形与循环排队转发可提供有线域的确定性，但无线域传输时间的不确定性使门控配置面临困难 [8]。跨域联合调度虽能在一定程度上缓解两域失配，但其前提是获取全局流信息并进行集中规划 [8]；**已有跨域方案或在网络侧集中决策，或依赖跨层可观测量与中心化训练信号——例如以**多智能体强化学习配合中心化评价信号**实现"去中心化"调度 [10]，或**由网络侧读取无线传输表现与有线资源状态**后分配注入时隙 [11]；其共同点是**均以超出决策点自身的信息为前提**。**
 
 需要一并说明的是，标准为该场景提供了"由核心网下发业务周期与参考时间／偏移"的通道 [2]。**本课题将该通道作为对照的一档纳入比较，而非默认其不可用。**
 
@@ -61,21 +61,54 @@
 
 | 编号 | 条目 | 状态 |
 |---|---|---|
-| [1] | Y. Zhang, Q. Xu, C. Chen, M. Li, X. Guan, T. Q. S. Quek, "Seamless Scheduling for NFV-Enabled 5G-TSN Network: A Full-Path AoI Based Method," *IEEE Trans. Industrial Informatics*, 20(12):13513–13525, Dec. 2024. DOI 10.1109/TII.2024.3396299 | ✅ 卷期页/DOI 已核 |
+| [1] | Y. Peng, Y. Yang, K. Zhang, J. Hao, B. Li, "A Cross-Domain Joint Scheduling Framework for 5G and Time-Sensitive Networking to Mitigate Latency Jitter," *Proc. 2025 IEEE 25th Int. Conf. on Communication Technology (ICCT)*, pp. 1139–1143, 2025. **含原句 "a fundamental conflict arises at their interface"**（IEEE Xplore 文档号 11374266） | ✅ **v7 §8.4 已在库** |
+| [2] | Y. Zhang, Q. Xu, C. Chen, M. Li, X. Guan, T. Q. S. Quek, "Seamless Scheduling for NFV-Enabled 5G-TSN Network: A Full-Path AoI Based Method," *IEEE Trans. Industrial Informatics*, 20(12):13513–13525, Dec. 2024. DOI 10.1109/TII.2024.3396299 | ✅ 卷期页/DOI 已核 |
 | [2] | 3GPP, *TR 38.825*, §6.5.2 表 6.5.2-1（第 1 行：周期／报文大小／参考时间与偏移宜由核心网下发；第 4 行：非整数倍周期时以 RRC 重配置等为缓解手段） | ✅ 条款已核 |
 | [3] | 3GPP, *TS 38.331*：`maxNrofConfiguredGrantConfig-r16 INTEGER ::= 12`（每带宽部分最多 12 个配置授权） | ✅ 已在 v7 §8.1 |
 | [4] | A. Larrañaga-Zumeta, M. C. Lucas-Estañ, J. Gozálvez, A. Arriola, "5G configured grant scheduling for seamless integration with TSN industrial networks," *Computer Communications*, vols. 226–227, art. 107930, 1 Oct. 2024. DOI 10.1016/j.comcom.2024.107930 | ✅ 卷期/文号/DOI 已核 |
 | [5] | L. Liu, E. G. Larsson, W. Yu, P. Popovski, Č. Stefanović, E. de Carvalho, "Sparse Signal Processing for Grant-Free Massive Connectivity," *IEEE Signal Processing Magazine*, 2018（arXiv:1804.03475） | ⚠️ 卷期页待补 |
 | [6] | A. Jacquelin, M. Vilgelm, W. Kellerer, "Grant-Free Access with Multipacket Reception: Analysis and Reinforcement Learning Optimization," *WONS* 2019 | ✅ 会议已核 |
 | [7] | IEEE 802.1Qbr（异步整形）关于**不依赖全网时钟同步、但采用逐跳逐流整形**的条款 | ⚠️ **须核一手条款号**（现依据为二手描述） |
-| [8] | （预印本）5G/6G 集成下 TSN 时延抖动补偿：**GCL 合成属计算复杂、控制器集中且具全局视图**；若不控制抖动则**需逐流循环排队** | ⚠️ 预印本，仅在非关键处引用 |
-| [9] | v7 §8.4 现有跨域条目（Peng 等；H. Li 等；Su 等；X. Wang 等 *IEEE TNSM*） | ✅ 已在库 |
+| [8] | IEEE, *802.1Qcr-2020 — Bridges and Bridged Networks, Amendment 34: Asynchronous Traffic Shaping*, 6 Nov. 2020. DOI 10.1109/IEEESTD.2020.9253013 | ✅ 标准号/DOI 已核（**修正稿原误写为 802.1Qbr，已改正**） |
+| [9] | 异步整形与门控的适用性对比（"适合稀疏业务、周期性中高负载下不及时域门控"） | ⚠️ 现依据为**二手转述**（其原文引自另一文献），**写入正文前须核到一手** |
+| [10] | M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, "DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks," *IEEE Trans. Network Science and Engineering*, 11(1):543–555, 2024. DOI 10.1109/TNSE.2023.3301879 | ✅ 作者/卷期页/DOI 已核 |
+| [11] | H. Liu, M. Li, F. Gu, Q. Li, W. Zhang, S. Guo, "End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks," IEEE（文档号 10901200；GF-CQF ＋ 分布式调度，决策点在基站）＋ v7 §8.4／§8.5 其余跨域与学习型条目 | ⚠️ 年份/会议待核（条目已在库） |
 
 ## 尚待补的两条（本轮未加，因未核到）
 
 | 候选 | 用途 | 状态 |
 |---|---|---|
-| **"两域接口根本性冲突"的直接出处**（会议工作，自述 *a fundamental conflict arises at their interface*） | 若要用"**根本性冲突**"这一更强措辞，须补此出处；**当前修正稿已回避该措辞**，仅保留 [1] 的忠实表述 | ⚠️ 出处／年份**待钉** |
-| **DecAge**（用配置授权起始偏移影响下游注入时刻，自称去中心化） | 作为**最近邻**摆明，锚定 Δ | ⚠️ 出处**待钉** |
+| ~~"两域接口根本性冲突"的直接出处~~ | — | ✅ **已核销**：= [1] Peng et al., ICCT 2025（**v7 §8.4 已在库**） |
+| ~~DecAge 出处~~ | — | ✅ **已核销**：= [10] *IEEE TNSE* 11(1):543–555, 2024 |
+| **IEEE SPM 2018 卷期页**（Liu, Larsson, Yu, Popovski, Stefanović, de Carvalho） | 稀疏假设的经典出处；**亦可暂引 arXiv:1804.03475 版** | ⚠️ 待补 |
+| **"适合稀疏、周期性中高负载不及时域门控"的一手出处** | 该判断是"答案不平凡"的关键证据 | ⚠️ **须核一手**（现为二手转述） |
+| **多重配置授权（MCG）的直接前作**：Y. Liu, Y. Deng, M. Elkashlan, "Optimization of Grant-Free NOMA With Multiple Configured-Grants for mURLLC," *IEEE JSAC* 40(4):1222–1236 | 靶标方案 MCG-GF-NOMA 的直接前作；**核对它是否同样以稀疏业务为假设**，可强化第二段 | ⚠️ 待核内容 |
 
 > 建议：**这两条一旦核到，第一段与第三段的 Δ 陈述即可从"以超出决策点自身的信息为前提"进一步收紧为具名对照。**
+
+---
+
+## 本轮补核与更正（2026-09-16）
+
+### ✅ 三项补核结果（全部已写入正文或清单）
+
+| 项 | 结果 |
+|---|---|
+| **ATS 标准号** | 修正稿原写 `IEEE 802.1Qbr` —— **错误**。正确为 **`IEEE 802.1Qcr-2020`**（Bridges and Bridged Networks, Amendment 34: Asynchronous Traffic Shaping），2020-11-06 发布，DOI 10.1109/IEEESTD.2020.9253013。**正文与引文清单均已改正。** |
+| **"根本性冲突"的出处** | **已核到**：Y. Peng, Y. Yang, K. Zhang, J. Hao, B. Li, *Proc. 2025 IEEE 25th ICCT*, pp. 1139–1143, 2025（IEEE 文档号 11374266），原文含 *"a fundamental conflict arises at their interface"*。**⚠️ 该条目本来就已在 `v7 §8.4` 中**（写作 `*Proc. 2025 IEEE 25th Int. Conf. on Communication Technology (ICCT)*`）。⇒ **第一段已恢复"根本性冲突"这一更强措辞，并有出处支撑。** |
+| **DecAge 出处** | **已核到**：M. Li, S. Guo, C. Chen, C. Chen, X. Liao, X. Guan, *IEEE Trans. Network Science and Engineering*, **11(1):543–555, 2024**, DOI 10.1109/TNSE.2023.3301879。关键词：*5G+TSN flow scheduling, grant-free CGs, cyclic queuing and forwarding, multi-agent reinforcement learning*。⇒ 第三段已把该最近邻**具名摆明**。 |
+
+### ⚠️ 一处我自己的错误结论（在此更正）
+本轮之前我判断"**`v7 §8.4` 里没有'接口冲突'这条条目，须新增**"。**该判断错误。**
+原因：我按字符串 `"ICCT 2025"` 检索条目，而条目实际写作 `"*Proc. 2025 IEEE 25th Int. Conf. on Communication Technology (ICCT)*"`，写法不同故未命中。
+⇒ **更正：该条目一直在库，无需新增。** 教训：**核查"在不在库"要按关键词与作者检索，不要按自己习惯的简称检索。**
+
+### ATS 论断的精确化（正文相应改动）
+原稿把异步整形写成"依赖逐跳、逐流的整形状态，并非仅依据本地信息的决策"——方向对，但不够准确。
+**精确表述**：异步整形**不依赖全网时钟同步**，但代价是**逐跳的整形状态**与**逐流的速率／突发参数配置**
+⇒ 它不是"少用信息"，而是**把对时钟同步的依赖换成了对逐流状态与配置的依赖**。**这个说法更硬，也更难被反驳。**
+
+### 仍待补（3 项）
+1. IEEE SPM 2018 卷期页（可暂引 arXiv:1804.03475 版）；
+2. **"适合稀疏、周期性中高负载下不及时域门控"的一手出处**（现为二手转述，而它是"答案不平凡"的关键证据）；
+3. 多重配置授权（MCG）直接前作的内容核对：Y. Liu, Y. Deng, M. Elkashlan, *IEEE JSAC* 40(4):1222–1236。
