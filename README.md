@@ -1,25 +1,38 @@
 # 5G-TSN 上行联合流调度：论文复现 + 混合流量确定性调度研究
 
-> **文档注意 (2026-09-11 更新至通用一区顶刊就绪版 / rev22)**：本 README 是项目入口与快速上手文档。项目现含**两条线**：
-> (A) **复现底座**——对下方 TCCN 论文 Fig.5–12 的高保真复现（calibration/fidelity 双轨）；
-> (B) **新研究主线（通用 Q1 顶刊就绪，当前重点）**——混合周期—事件流量的"相位对齐坍缩"、双层确定性机制（无线侧 ABP/DBP 到达均衡、TSN 网关侧 f-EDF 鲜度批排序）与五大理论支柱（闭式碰撞解/琴生下界、网络演算 WCTT 常数与 SNC 尾部界、二分匹配对偶与容量证书、衰落+PCE 复合物理层容错、跨层大一统零信令 Pareto 占优）。
-> 历史版本评估报告与改进日志（2026-05/06 时代）在 `docs/history/`。生产状态与裁定的唯一权威：
-> - **配置与假设登记册**：`reproduction/assumptions.py`（R66→R193 全部条目，改动前必读）
-> - **投稿正文（新主线）**：`docs/paper_manuscript_draft.md`（v4.1，五大理论支柱+五贡献完整版）
-> - **理论基石推导全集**：`docs/Q1_theoretical_foundations.md`（闭式公式、网络演算卷积、拟阵交换论证）
-> - **顶刊答辩与防御矩阵**：`docs/Q1_advancement_strategy_and_audit.md`（面向 JSAC/TWC/TII 的 Q&A 防守）
-> - **证据路线图 / 红队问答**：`docs/paper_innovation_roadmap.md`（rev22）、`docs/paper_redteam_qa.md`
-> - **工具脚本全景索引**：`tools/README.md`（180+ 工具脚本分类导航：核心生产、门禁、历史探针）
-> - **开题/组会汇报材料**：`docs/thesis_proposal_v4_student_voice.md`（当前版）、`docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md`；旧版 v1/v2/v3 在 `docs/history/`
+> **文档注意（2026-09-17 更新）**：本 README 是项目入口与快速上手文档。项目现含**三条线**：
+> **(A) 复现底座**——对下方 TCCN 论文 Fig.5–12 的复现（calibration / fidelity 双轨）；
+> **(B) 手稿线（投稿正文，v4.1）**——确定性到达均衡（ABP/DBP）＋ TSN 网关鲜度批排序（f-EDF）
+> ＋ 五大理论支柱（闭式碰撞解与琴生下界、网络演算 WCTT 与 SNC 尾部界、二分匹配对偶与容量证书、
+> 衰落+PCE 复合物理层容错、跨层零信令 Pareto 占优）；
+> **(C) 开题线（学位论文开题，v8）**——**工业周期＋事件混合流负载扩展** ＋
+> **内容一：虚拟队列引导的学习型决策**（Q1）＋ **内容二：网关侧时效感知批排序**（Q2）＋
+> **内容三：分层协同、信息代价与适用边界**（Q3），四件套见 `开题汇报/`。
+>
+> ⚠️ **两条线目前方向不同，勿混用**：手稿线的主线机制是**确定性均衡规则**（ABP/DBP，全文 `ABP` 出现 100+ 次），
+> 开题线的主线机制是**虚拟队列引导的学习型决策**（手稿中 `虚拟队列`/`强化学习` 均 0 次）。
+> 两者**共享复现底座与实验口径**，但**主线机制尚未统一**。引用材料时务必看清是"手稿"还是"开题"。
+>
+> **权威来源（生产状态与裁定的唯一依据）**：
+> - **配置与假设登记册**：`reproduction/assumptions.py`（**R15→R222** 全部条目，改动前必读）
+> - **手稿线正文**：`docs/paper_manuscript_draft.md`（**v4.1**，五大理论支柱完整版）
+> - **开题线报告（当前唯一有效版）**：`docs/thesis_proposal_v8_mechanism_rl.md`
+> - **开题线四件套**：`开题汇报/`（报告 v8 ｜ PPT ｜ 讲稿 ｜ 答辩分析材料，四者口径必须同步）
+> - **理论基石推导全集**：`docs/Q1_theoretical_foundations.md`
+> - **顶刊答辩与防御矩阵**：`docs/Q1_advancement_strategy_and_audit.md`
+> - **工具脚本全景索引**：`tools/README.md`
 >
 > 生产配置/代码/结果的任何改动必须先登记；默认不直接提交 git（等用户确认）。
 
-> **新论文线状态（2026-09-11，手稿 v4.1 / Q1 顶刊就绪）**：
-> 1. **正文数字门禁（G0）**：`python tools/verify_manuscript_numbers.py`（443 tokens 0 diffs PASS）；
-> 2. **五大理论支柱探针**：`python tools/q1_analytical_numerical_validation.py`（全量验证通过，数据落盘至 `logs/q1_analytical_numerical_validation.json`）；
-> 3. **一键复现整链**：`python tools/run_templateB_repro.py --fast`（31 步 PASS，自动备份/恢复官方 logs；`--list` 查看步骤）；
-> 4. **复现时长表**：`python tools/repro_time_table.py`；投稿门禁 G0–G10 自评全 PASS；
-> 5. **材料一致性检查**：`docs/proposal_material_consistency_checklist.md`、外部新颖性论证 `docs/novelty_delta_literature_map.md`。
+> **当前状态速览（2026-09-17）**：
+> 1. **正文数字门禁（G0）**：`python tools/verify_manuscript_numbers.py`（**570 tokens / 0 diffs PASS**，2026-09-16 实跑）；
+> 2. **一键复现整链**：`python tools/run_templateB_repro.py --fast`（自动备份/恢复官方 logs；`--list` 查看步骤）；
+> 3. **五大理论支柱探针**：`python tools/q1_analytical_numerical_validation.py`；
+> 4. **开题线材料重建**（改完必须重建，源与产物同处 `开题汇报/` 且受版本控制）：
+>    - PPT：`python 开题汇报/gen_8s.py` → `slides8s/*.slide`，再用 **slidep** 逐页 `upsert-dsl` 写入 `开题汇报_八节式.pptx`；
+>    - 答辩分析材料：`python 开题汇报/build_report2.py` → **必跑** `python 开题汇报/check_report.py` 校验；
+>    - 讲稿与开题报告为纯文本，直接改。
+> 5. **材料一致性检查**：`docs/proposal_material_consistency_checklist.md`；外部新颖性论证 `docs/novelty_delta_literature_map.md`。
 
 ## 论文信息（复现对象）
 
@@ -55,33 +68,40 @@
 | 14 | **Learning rate** | `0.001` | 强化学习学习率 ($\alpha = 10^{-3}$) |
 | 15 | **Discount factor $\xi$** | `0.9` | 强化学习折扣因子 |
 | 16 | **PPO clip parameter $\epsilon$** | `0.1` | PPO 策略裁剪截断参数 |
-| 17 | **Switch flow number capacity $Q_{\mathrm{size}}$** | `3` | TSN 交换机端口转发队列容量 |
+| 17 | **Switch flow number capacity $Q_{\mathrm{size}}$** | `3` | TSN 交换机端口转发队列容量（网关出口单链路 ⇒ multiplier = 1） |
 | 18 | **Subframe length in a episode $T_{\mathrm{sub}}$** | `1000` | 每个训练回合 (Episode) 包含的子帧数 |
 | 19 | **Deadline of emergency stop flow** | `1 ms` | 紧急制动业务 (Emergency Stop) 端到端时延上限 |
 | 20 | **Deadline of closed-loop control flow** | `2 ms` | 闭环控制业务 (Closed-loop Control) 端到端时延上限 |
 | 21 | **Deadline of level alarm flow** | `5 ms` | 液位报警业务 (Level Alarm) 端到端时延上限 |
 
-> 新主线在复现参数基础上新增：周期占比 φ∈{0,.25,.375,.5,.75,.875,1}、人口 10k/25k/50k、
-> 期望守恒混合流生成器 `n=round(φ·λ0/0.62)`、CQF 鲜度窗口 W=2；完整登记见 `reproduction/assumptions.py`。
+> 新主线在复现参数基础上新增：周期占比 φ ∈ {0, .25, .375, .5, .75, .875, 1}、人口 10k/25k/50k、
+> 期望守恒混合流生成器 `n = round(φ·λ0/0.62)`、CQF 鲜度窗口 W = 2；完整登记见 `reproduction/assumptions.py`。
 
 ---
 
 ## 项目简介与当前状态
 
-- **两条线**：
+- **三条线**：
   - **(A) 复现底座**：IEEE TCCN 2026 的 GB 增强 MCG-GF-NOMA + CMA-PPO + AoS 增强 CQF；calibration
     （工程最优）与 fidelity（Algorithm 4 字面）双轨，R101 后物理配置完全归一，差异仅剩 RL 训练方法。
-  - **(B) 新研究主线（模板 B）**：守恒/相位受控审计 → 相位对齐坍缩刻画 → 无线侧 **ABP/DBP** 确定性
-    到达均衡（命题 P1–P6）→ TSN 网关 **f-EDF** 鲜度批排序（定理 1 最优 + 容量证书）→ 学习层有界
-    边界与数据面/认知面解耦。
+  - **(B) 手稿线（投稿正文 v4.1，`docs/paper_manuscript_draft.md`）**：守恒/相位受控审计 → 相位对齐坍缩刻画
+    → 无线侧 **ABP/DBP** 确定性到达均衡（命题 P1–P9）→ TSN 网关 **f-EDF** 鲜度批排序（定理 1 最优 + 容量证书）
+    → 学习层有界边界与数据面/认知面解耦。
+  - **(C) 开题线（学位论文开题 v8，`docs/thesis_proposal_v8_mechanism_rl.md`）**：
+    **一次扩展 ＋ 三项内容**——扩展＝工业周期＋事件混合流负载模型（前提，非研究内容）；
+    内容一＝虚拟队列引导的学习型决策（POMDP 形式化 → **虚拟网关影子队列** → 奖励信号注入 → 训练回路改造），
+    交付**成立条件与失效条件**；内容二＝网关侧时效感知批排序（二分图最大权匹配最优性 ＋ 与策略无关的残余上界）；
+    内容三＝分层协同、**信息代价逐级对照**与**可代入自测的适用边界**。
+    口径纪律：**开题材料不陈述任何数值结果**，前期探针只作范围声明。
 - **复现 verify 锚点**：BeL 13.09 PASS / BeH 110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN(+7.16pp，
   定位为"复现的 GB 更有效"方向性偏差)。
-- **新主线关键结果（守恒口径 e2e，5-seed 配对 CI）**：φ=1 对齐坍缩 −68.1%/−77.3%（Beta/Poisson）；
+- **手稿线关键结果（守恒口径 e2e，5-seed 配对 CI）**：φ=1 对齐坍缩 −68.1%/−77.3%（Beta/Poisson）；
   ABP 达随机扩散上界、优于类分组与专用授权；f-EDF 40/40 与离线最优逐位相等、时效淘汰降约 71%；
   两层组合修复 **+87.6%/+75.9%**；学习层增量 ≤+4.3%（纯周期 Poisson 转负 −12.4%），故降级为消融。
 - **生产状态**：`models/` 顶层 2 个主模型（+ `backup_*` 历史回滚快照）；证据 JSON 在 `logs/`（入库），
   大产物（.pt/.pkl/图）按 `.gitignore` 由代码重跑生成。
-- **最近轮次**：R190（f-EDF 定理与容量证书）、R192（竞争侧普查器 0 误报/漏报）、R193（观测污染鲁棒性）。
+- **最近轮次**：R190（f-EDF 定理与容量证书）、R192（竞争侧普查器 0 误报/漏报）、R193（观测污染鲁棒性）、
+  R221/R222（机理注入 RL 预注册探针，**仅作开题线 §6.5 的范围声明**）。
 
 ---
 
@@ -94,6 +114,9 @@ Uplink_5G_TSN/
 ├── requirements.txt                 # 核心运行时依赖（锁版本；工具期依赖见该文件注释）
 ├── run_all.bat / run_all.sh         # 复现线一键脚本 (Fig.5-12)
 ├── run_templateB_repro.bat          # 新主线一键复现（等价 python tools/run_templateB_repro.py）
+├── run_full_repro_r66.bat           # 早期轮次专用复现脚本（R66 / R71 / R76b 三个历史批处理）
+├── run_r71_adoption.bat
+├── run_r76b_retrain.bat
 ├── .gitignore
 │
 ├── # 核心代码（复现底座，新主线在其上做扰动/机制）
@@ -105,30 +128,49 @@ Uplink_5G_TSN/
 ├── generate_paper_figures_v2.py     # 复现线论文图表生成 (Fig.5-12)
 ├── verify_results.py                # 复现锚点校验 (BeL/BeH/PoL/PoH)
 │
-├── reproduction/                    # 复现/新主线共享模块
-│   ├── assumptions.py               # 【权威】全部轮次裁定/假设登记册 (R66→R193)
-│   ├── periodic_mechanism.py        # 新主线：ABP/DBP/f-EDF 等周期机制
+├── reproduction/                    # 复现/两条新线共享模块
+│   ├── assumptions.py               # 【权威】全部轮次裁定/假设登记册 (R15→R222)
+│   ├── periodic_mechanism.py        # 手稿线：ABP/DBP/f-EDF 等周期机制
 │   ├── grids.py / scoring.py / diagnostics.py / results.py
 │   └── fig67.py / fig67_agent.py / fig910.py
 │
-├── docs/                            # 文档（正文/标准/路线图/红队/开题/交接/history）
-│   ├── paper_manuscript_draft.md    # 【新主线投稿正文 v4.0】
-│   ├── TCCN_positive_contribution_standard.md  # 投稿门禁与贡献标准
+├── docs/                            # 文档（手稿/标准/路线图/红队/开题/交接/history）
+│   ├── paper_manuscript_draft.md    # 【手稿线正文 v4.1】
+│   ├── thesis_proposal_v8_mechanism_rl.md   # 【开题报告·当前唯一有效版 v8】
+│   ├── thesis_proposal_mechanism_informed_rl_narrative.md  # 开题方向的设计白皮书（含探针数据，非交付物）
+│   ├── proposal_stage_boundary_and_polish.md / proposal_further_improvements.md
+│   ├── proposal_gap_closure_status.md / proposal_materials_sync_audit.md
+│   ├── proposal_material_consistency_checklist.md
+│   ├── TCCN_positive_contribution_standard.md
 │   ├── paper_innovation_roadmap.md / paper_redteam_qa.md
-│   ├── thesis_proposal_v4_student_voice.md  # 【开题报告·当前版】 + 5G_TSN_开题…组会答辩报告.md
-│   ├── novelty_delta_literature_map.md / proposal_material_consistency_checklist.md
-│   ├── dual_track_statement.md / handoff_*.md / history/  # history/ 存 v1/v2/v3 等过期版本
+│   ├── novelty_delta_literature_map.md
+│   ├── dual_track_statement.md / handoff_*.md
+│   ├── 5G_TSN_开题工作与原论文对比及组会答辩报告.md
+│   ├── thesis_proposal_v4…v7 / history/     # 开题旧版与历史正文（v4 *student_voice* 已非当前版）
+│
+├── 开题汇报/                        # 【开题线四件套】源与产物同处此目录并受版本控制
+│   ├── 开题汇报_八节式.pptx          # 20 页答辩 PPT（产物）
+│   ├── gen_8s.py + slides8s/         #   其生成器与页面源
+│   ├── 讲稿_八节式_20页.md            # 20 页逐页口头讲稿（每页含「本页作用」）
+│   ├── 答辩知识分析报告.html          # 答辩知识点分析材料（产物）
+│   ├── build_report2.py + report_src/ + check_report.py   # 其重建脚本、分片源与结构校验
+│   ├── 现状_单段与串联定位.md / 现状文献_已核验题录.md
+│   ├── ICCC 2025 原文 PDF
+│   └── 旧版_局部信息约束方向_备份/     # 上一方向开题材料的完整备份（gitignored）
 │
 ├── tests/                           # 单元测试（对已归档模块 skipUnless 优雅跳过）
 ├── tools/                           # 只读诊断/探针/一键链 (p*/r*/perturb_*/run_templateB_repro.py)
 │
 ├── models/                          # 训练 .pt（gitignored）+ backup_* 回滚快照
-├── results/                         # 仿真产物（gitignored，重跑生成）
-├── figures/                         # 图表（gitignored）
+├── results/ / figures/ / output/    # 仿真产物与图表（gitignored，重跑生成）
 ├── logs/                            # 诊断 JSON/TXT 证据（tracked）；backup_repro_* 本地备份（ignored）
-├── paper.md / *.pdf                 # 【论文原文】复现对象全文（Markdown 提取稿 + 原始 PDF）
+├── paper.md                         # 【论文原文】复现对象全文提取稿（2583 行）
+├── 开题报告_已过时_v2口径_以v7为准.docx   # 早期开题报告，文件名已标注过时（当前以 v8 为准）
 └── archive/                         # 历史脚本 (archive/scripts) 与论文版本 (archive/paper_versions)
 ```
+
+> ⚠️ **原论文 PDF 归属 `archive/paper_versions/`（共 5 份），仓库根目录不放 PDF**——
+> 约 40 个 `tools/p70_*/p71_*/p99_*` 脚本按该路径取文件。
 
 ---
 
@@ -158,14 +200,32 @@ pip install -r requirements.txt
 
 - **工具期（可选）依赖**：`tools/p70-p99` 的论文图表数字化脚本额外需要
   `pdfplumber pypdfium2 pillow pytesseract`（pytesseract 还需系统安装 Tesseract-OCR）；
-  核心仿真与新主线一键链**不需要**它们，不装不影响主流程。
+  核心仿真与一键链**不需要**它们，不装不影响主流程。
 
-### 新研究主线一键复现（当前重点，模板 B）
+### 手稿线一键复现（模板 B）
 
 ```bash
-python tools/run_templateB_repro.py --fast   # 31 步整链（smoke，自动备份/恢复 logs）
+python tools/run_templateB_repro.py --fast   # 整链（smoke，自动备份/恢复 logs）
 python tools/run_templateB_repro.py --list   # 查看全部步骤
 python tools/verify_manuscript_numbers.py    # 正文数字对表（G0，应 0 diff）
+```
+
+### 开题线材料重建（**改完必须重建**）
+
+```bash
+# PPT：先用生成器产出页面源，再用 slidep 逐页写入 pptx（upsert 失败不报错 → 必须逐页校验）
+python 开题汇报/gen_8s.py
+#   然后对 slides8s/01.slide … 20.slide 逐页执行（--page-index N-1 显式落位）：
+#   node <…>/@tencent/slidep/dist/slidep.js upsert-dsl 开题汇报/开题汇报_八节式.pptx \
+#        --dsl-file 开题汇报/slides8s/NN.slide --page-index N-1
+#   ⚠️ lint 检查的是 .slide 源，不是 pptx 内容 —— 每次写完要读回 ppt/slides/slideN.xml 校验特征串
+
+# 答辩分析材料：重建后必跑结构校验（标签配对 / 锚点 / 问答编号与重复 / 黑话 / 过时引用）
+python 开题汇报/build_report2.py
+python 开题汇报/check_report.py
+
+# 讲稿与开题报告为纯文本，直接编辑：
+#   开题汇报/讲稿_八节式_20页.md ／ docs/thesis_proposal_v8_mechanism_rl.md
 ```
 
 ### 复现线：一键生成论文图表 (Fig.5-12)
@@ -218,9 +278,10 @@ python cmappo_v3.py
 ### 验证
 
 ```bash
-python verify_results.py              # 复现锚点 (BeL/BeH/PoL/PoH)
-python tools/verify_manuscript_numbers.py   # 新主线正文数字对表（G0）
-python -m unittest discover -s tests       # 单元测试
+python verify_results.py                    # 复现锚点 (BeL/BeH/PoL/PoH)
+python tools/verify_manuscript_numbers.py   # 手稿线正文数字对表（G0）
+python 开题汇报/check_report.py              # 开题线答辩材料结构校验
+python -m unittest discover -s tests        # 单元测试
 ```
 
 ---
@@ -248,19 +309,25 @@ git pull --rebase         # 多机协作时先拉取
 
 | 文档 | 内容 |
 |------|------|
-| `reproduction/assumptions.py` | **配置与假设登记册**：R66→R193 全部裁定、探针证据、未公开参数 |
-| `docs/paper_manuscript_draft.md` | **新主线投稿正文 v4.0**（六贡献：现象→ABP/DBP→f-EDF→学习边界→方法学→认知） |
+| `reproduction/assumptions.py` | **配置与假设登记册**：R15→R222 全部裁定、探针证据、未公开参数 |
+| `docs/paper_manuscript_draft.md` | **手稿线投稿正文 v4.1**（现象→ABP/DBP→f-EDF→学习边界→方法学→认知） |
+| `docs/thesis_proposal_v8_mechanism_rl.md` | **学位论文开题报告（当前唯一有效版 v8）**：一次扩展 ＋ 三项内容（Q1–Q3） |
+| `开题汇报/开题汇报_八节式.pptx` | **开题答辩 PPT（20 页）**；源：`gen_8s.py` ＋ `slides8s/` |
+| `开题汇报/讲稿_八节式_20页.md` | **开题逐页口头讲稿**（每页含「本页作用」与过渡句） |
+| `开题汇报/答辩知识分析报告.html` | **答辩知识点分析材料**；源：`build_report2.py` ＋ `report_src/`；校验：`check_report.py` |
+| `docs/thesis_proposal_mechanism_informed_rl_narrative.md` | 开题方向的设计白皮书（**含探针数据，不是交付物**） |
+| `docs/proposal_stage_boundary_and_polish.md` | 开题阶段边界与视角泄漏审计（过程文档） |
+| `docs/proposal_further_improvements.md` / `proposal_gap_closure_status.md` | 开题还缺什么 / 薄弱项闭合状态（过程文档） |
+| `docs/proposal_material_consistency_checklist.md` | 开题材料一致性清单 |
 | `docs/TCCN_positive_contribution_standard.md` | 正贡献标准、G0–G10 投稿门禁、审稿红队预判 |
-| `docs/paper_innovation_roadmap.md` | 证据与判词路线图（rev 迭代记录） |
-| `docs/paper_redteam_qa.md` | 审稿人 Q&A 与反例预案 |
+| `docs/paper_innovation_roadmap.md` / `docs/paper_redteam_qa.md` | 证据与判词路线图 / 审稿人 Q&A 与反例预案 |
 | `docs/novelty_delta_literature_map.md` | ABP/f-EDF 外部最近邻文献与新颖性 delta（NX1–NX17） |
-| `docs/thesis_proposal_v4_student_voice.md` | **学位论文开题报告（当前唯一有效版 v4）**；v1/v2/v3 已归档至 `docs/history/` |
-| `docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md` | 组会 3 分钟讲稿/对比/Q&A（空白→机制叙事） |
-| `docs/proposal_material_consistency_checklist.md` | 开题材料旧→新一致性清单 |
-| `docs/project_health_review_20260910.md` | 工程健康排查与优化清单 |
+| `docs/5G_TSN_开题工作与原论文对比及组会答辩报告.md` | 组会对比与 Q&A（**仍为旧口径，待同步 v8**） |
+| `docs/thesis_proposal_v4…v7*.md` | 开题旧版（v4/v5/v6/v7）；`docs/history/` 存更早版本 |
 | `docs/dual_track_statement.md` | 复现线双轨声明、残留清单、数据溯源 |
-| `docs/handoff_*.md` | 会话交接（如 handoff_20260821.md） |
 | `docs/fedf_optimality_R190.md` / `gb_edf_scheduling_R188.md` / `wctt_bound_derivation_R187.md` | f-EDF 最优性 / GB-EDF 调度 / WCTT 界推导专题 |
-| `docs/history/` | README 历史正文：早期评估报告与版本日志（2026-05/06，已过时） |
-| `paper.md` / 根目录 `*.pdf` | **【论文原文】复现对象全文**（Markdown 提取稿 + 原始 PDF；非本项目手稿，勿与 `docs/paper_manuscript_draft.md` 混淆） |
+| `tools/README.md` | 工具脚本全景索引（核心生产、门禁、历史探针） |
+| `paper.md` | **【论文原文】复现对象全文提取稿**（2583 行；非本项目手稿，勿与 `docs/paper_manuscript_draft.md` 混淆） |
+| `archive/paper_versions/` | 原论文 PDF 各版本（**根目录不放 PDF**） |
 | `Table_III_参数表.md` / `.json` | 论文 Table III 完整参数文档/配置 |
+| `开题报告_已过时_v2口径_以v7为准.docx` | 早期开题报告（**已过时，当前以 v8 为准**） |
