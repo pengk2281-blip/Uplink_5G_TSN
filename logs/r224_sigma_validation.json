@@ -1,0 +1,68 @@
+{
+  "probe": "R224 sigma knob validation",
+  "pre_registered": {
+    "V-K1": "sigma=0 时被排除流数 == 0（喂入与 R222 完全一致）",
+    "V-K2": "逐点 |sig_hat - sigma| <= 0.02（按到达量校准后应成立）",
+    "V-K3": "sigma=1 时重放喂入 == 0，waste_sum == 0",
+    "V-K4": "sigma=0 时 waste_sum > 0（信号非零，否则探针作废而非负结果）",
+    "V-C1": "增益随 sigma 单调不增（Spearman rho <= -0.8）",
+    "V-C2": "sigma=1 时有/无推演的配对差 CI 含 0（优点归零）——R223 推论 V.2(iii)",
+    "V-C3": "归一化捕获率在 sigma=0 最高、随 sigma 单调不增",
+    "V-I": "分层交互项 I <= 0（R223 §8 符号预测；须直接报 I 的区间）",
+    "读法": "V-C1 / V-C3 / V-I 为主判词；任一被证伪即按 R223 §5 退路改写为「工况域内的适用声明」"
+  },
+  "rows": [
+    {
+      "sigma": 0.0,
+      "realized_sigma": 0.0,
+      "total": 13227,
+      "excluded": 0,
+      "seen": 13227,
+      "waste_sum": 617.0,
+      "wall_s": 10.9
+    },
+    {
+      "sigma": 0.25,
+      "realized_sigma": 0.236,
+      "total": 12871,
+      "excluded": 3038,
+      "seen": 9833,
+      "waste_sum": 132.0,
+      "wall_s": 10.7
+    },
+    {
+      "sigma": 0.5,
+      "realized_sigma": 0.4901,
+      "total": 12876,
+      "excluded": 6311,
+      "seen": 6565,
+      "waste_sum": 15.0,
+      "wall_s": 10.7
+    },
+    {
+      "sigma": 0.75,
+      "realized_sigma": 0.7475,
+      "total": 12984,
+      "excluded": 9706,
+      "seen": 3278,
+      "waste_sum": 0.0,
+      "wall_s": 10.7
+    },
+    {
+      "sigma": 1.0,
+      "realized_sigma": 1.0,
+      "total": 12984,
+      "excluded": 12984,
+      "seen": 0,
+      "waste_sum": 0.0,
+      "wall_s": 10.9
+    }
+  ],
+  "verdicts": {
+    "V-K1_zero_at_sigma0": true,
+    "V-K2_realized_close": true,
+    "V-K3_empty_at_sigma1": true,
+    "V-K4_signal_at_sigma0": true
+  },
+  "generated_at": "2026-09-17T21:19:52"
+}

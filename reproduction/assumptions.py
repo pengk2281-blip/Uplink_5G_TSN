@@ -8542,3 +8542,47 @@ R223_SHADOW_QUEUE_CONDITIONS_AND_RESIDUAL_DECOMPOSITION: Dict[str, Any] = {
         "且 I 须**直接对 I 报区间**（同种子配对），不得由四格间接推。对应风险 R2/R4/R7。"
     ),
 }
+
+# ---------------------------------------------------------------------------
+# R224 (2026-09-17): sigma 全量扫描 —— 跨工况增益曲线 + 归一化捕获率 ---------
+# 触发: 论文主线改 RL 后，一区门槛第②条「跨工况增益曲线 + 归一化捕获率」，
+#       用于检验 R223 推论 V.2（优点随不可核算份额 sigma 单调不增、sigma->1 归零）
+#       与 R223 §8（分层交互项 I <= 0 的符号预测）。
+# 预注册工具: tools/r224_regime_sweep_probe.py（其 PREREG 在首次训练前冻结）
+# 启动器: run_r224_sweep.bat（可断点续跑）
+R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
+    "trigger": (
+        "一区门槛第②条；且 RL 侧增益目前只有 phi=0.75 对齐态单点 +2.6~3.1%（R222），"
+        "headroom 先天小，须在非饱和工况取点并归一化到可达上界。"
+    ),
+    "design": (
+        "sigma = 决策点不可核算的到达占比（R223 §2 的 x_t）。**按流确定性抽稀**实现："
+        "flow_id 经固定乘子 2654435761 散列后对 10000 取模，模值 < round((1-sigma)*10000) "
+        "的流进重放、其余不进（仍照常占用桥容量）。无 RNG、同种子可复现、**与策略无关**。"
+        "规模 5 个 sigma 点 x 5 个种子（42..46）；A0（lam=0）奖励与 sigma 无关 ⇒ "
+        "每种子只训一次并跨 sigma 复用 ⇒ 训练 30 次、串行约 9.1 h。"
+        "归一化捕获率 := (e2e_arm - e2e_A0) / (e2e_phi0_anchor - e2e_A0)，逐 (sigma,种子) 配对。"
+    ),
+    "knob_validation": (
+        "工具内 --validate-sigma（smoke 级、约 11 s/点）四项判词**全部通过**："
+        "V-K1 sigma=0 ⇒ excluded=0（喂入与 R222 一致）；V-K2 逐点 |sig_hat-sigma| <= 0.02"
+        "（实测 0.25->0.2360、0.50->0.4901、0.75->0.7475）；V-K3 sigma=1 ⇒ seen=0 且 waste_sum=0；"
+        "V-K4 sigma=0 ⇒ waste_sum=617 > 0（信号非零）。"
+        "⚠️ **两次设备级闸门均被 V-K2 否掉并弃用**（已记入 PREREG 的 why_not_device_based）："
+        "(i) device_id%100 实测 0.25->0.116；(ii) 按到达量校准的设备集实测 0.25->0.433，"
+        "因被解码流的设备构成随策略变化且粒度粗（5,828 台设备、周期设备每台约百条）。"
+    ),
+    "verdicts": {
+        "V-C1": "增益随 sigma 单调不增（Spearman rho <= -0.8）",
+        "V-C2": "sigma=1 时有/无推演的配对差 CI 含 0（优点归零）——R223 推论 V.2(iii)",
+        "V-C3": "归一化捕获率在 sigma=0 最高、随 sigma 单调不增",
+        "V-I": "分层交互项 I <= 0（R223 §8 符号预测；须直接报 I 的区间）",
+        "读法": "V-C1/V-C3/V-I 为主判词；任一被证伪即按 R223 §5 退路改写为「工况域内的适用声明」",
+    },
+    "impact": (
+        "新增 tools/r224_regime_sweep_probe.py + run_r224_sweep.bat + logs/r224_sigma_validation.json"
+        " + logs/r224_runs/*.json（逐条）+ logs/r224_regime_sweep_probe.json（汇总）。"
+        "**零生产代码/配置改动**；检查点写入 models_budget_p1b/r224/（gitignored）。"
+    ),
+    "resolution": "r224_regime_sweep_prereg_2026_09_17",
+}
