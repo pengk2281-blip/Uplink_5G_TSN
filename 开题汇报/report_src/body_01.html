@@ -15,12 +15,12 @@
 <p>后面几章讲的<strong>机理与机制没有变</strong>。变的是<strong>问题切入的角度</strong>：v8 把<strong>跨时间尺度</strong>这一结构性事实提到最前面——先讲前提，再由前提推出问题，最后让创新点逐个回答这些问题。</p>
 <p><strong>那个前提有两个层次：</strong><br>
 <strong>其一（信息量）</strong>：3GPP 引入免授权接入，本意是避免为海量设备逐个配置资源；直接后果是<strong>网络侧不掌握每条流的资源与相位参数</strong>。<br>
-<strong>其二（时间尺度）</strong>：空口以<strong>子帧</strong>为调度步长，而一次空口决策所引发的<strong>网关排队后果，要到数毫秒之后才显现</strong>——即<strong>决策的观测窗口短于该后果的时间尺度</strong>。</p>
+<strong>其二（决策视野失配）</strong>：空口以<strong>子帧</strong>为调度步长，而一次空口决策所引发的<strong>网关排队后果，要到数毫秒之后才显现</strong>——即<strong>决策的观测窗口短于该后果的时间尺度</strong>，且该后果在决策时刻<strong>尚未发生、也不在决策点的观测范围之内</strong>。本课题把这一结构性错配记为 <strong>决策视野失配</strong>。</p>
 <p><strong>由此得到四个研究问题与四项研究内容，一一对应：</strong></p>
 <table>
 <tr><th>研究问题</th><th>研究内容</th></tr>
 <tr><td>Q1　退化机理：到达相位与退化之间的定量关系？两种成因如何分离？</td><td>C1　到达相位退化的定量刻画与可迁移判据</td></tr>
-<tr><td>Q2　跨时间尺度：不加运行期信令，如何把数毫秒后才显现的排队后果纳入空口决策？成立与失效条件是什么？</td><td>C2　跨时间尺度时效信息的引入及其适用边界</td></tr>
+<tr><td>Q2　跨时间尺度：先形式化为部分可观测决策问题；不加运行期信令时，如何把数毫秒后才显现的排队后果纳入空口决策？成立与失效条件是什么？</td><td>C2　跨时间尺度时效信息的引入及其适用边界（虚拟网关影子队列）</td></tr>
 <tr><td>Q3　网关层：只用本地状态，能否达到或逼近离线最优？残余损失有无与策略无关的上界？</td><td>C3　网关层时效感知排序算法及其最优性与残余上界</td></tr>
 <tr><td>Q4　两层关系与部署：两类机制的协同关系如何？部分部署收益如何变化？</td><td>C4　两层协同关系与部分部署收益</td></tr>
 </table>
@@ -122,7 +122,7 @@
 <thead><tr><th>#</th><th>研究内容</th><th>拟做什么</th><th>对应问题</th></tr></thead>
 <tbody>
 <tr><td><strong>C1</strong></td><td><strong>退化机理与可迁移判据</strong></td><td>用"守恒 ＋ 相位受控"的对照设计，把"负载统计波动"与"相位对齐"两种成因分开，并给出<strong>只含系统自身参数</strong>的失效域判据形式</td><td>Q1</td></tr>
-<tr><td><strong>C2</strong></td><td><strong>跨时间尺度时效信息的引入</strong></td><td>在决策回路内<strong>拟构建对网关排队后果的确定性推演</strong>，使空口决策纳入尚未发生的排队后果；<strong>拟论证</strong>其成立条件、失效条件与开销上界</td><td>Q2</td></tr>
+<tr><td><strong>C2</strong></td><td><strong>跨时间尺度时效信息的引入</strong></td><td>先把它<strong>形式化为部分可观测决策问题</strong>，再在决策回路内以一条<strong>虚拟网关影子队列</strong>确定性推演下游排队后果（输入只有本步分配动作与部署期公开参数）；<strong>拟论证</strong>其成立条件、失效条件与开销上界</td><td>Q2</td></tr>
 <tr><td><strong>C3</strong></td><td><strong>确定性保底机制</strong></td><td>在网关按"有效到期"排序发送，<strong>拟</strong>以交换论证给出最优性、以对偶给出与策略无关的残余上界</td><td>Q3</td></tr>
 <tr><td><strong>C4</strong></td><td><strong>协同与部分部署</strong></td><td>以因子化设计判定两类机制是否<strong>可加</strong>，并给出以部署比例为自变量的收益曲线</td><td>Q4</td></tr>
 </tbody>
@@ -237,9 +237,9 @@ CQF 就像<strong>固定班次的班车</strong>。<br>
 也就是说，已有的性能下降里，有一部分可能是"数据变多了"而不是"排布不好了"。<strong>把这一项混淆控制住，是本课题实验设计的前提</strong>——第四章的守恒生成器正为此而建。
 </div>
 
-<h4>⑪ 跨时间尺度（Cross-Timescale）</h4>
+<h4>⑪ 决策视野失配（Decision-Horizon Mismatch）</h4>
 <p>指系统里<strong>两个环节的"节奏"不一样</strong>：空口以<strong>子帧</strong>（1 ms）为调度步长，网关以<strong>循环排队的批次周期</strong>（0.25 ms 量级）为粒度。<strong>一次空口决策所引发的网关排队后果，要到数毫秒之后才显现</strong>——也就是<strong>决策的观测窗口短于该后果的时间尺度</strong>。</p>
-<p>这是本课题的第一性问题来源，也是 C2 要处理的建模对象。要注意：<strong>这不是某类方法的缺陷</strong>，而是跨时间尺度系统的一个<strong>结构性事实</strong>。</p>
+<p>本课题把这一错配记为 <strong>决策视野失配</strong>（其形式化描述就是"跨时间尺度"）：<strong>状态里包含下游队列长度，而观测里没有它</strong>——所以它是一个<strong>部分可观测决策问题</strong>。这是本课题的第一性问题来源，也是 C2 要处理的建模对象。<br>要注意：<strong>这不是某类方法的缺陷</strong>，而是跨时间尺度系统的一个<strong>结构性事实</strong>；因此对它只描述<strong>观测范围</strong>，不作评价性判断。</p>
 
 <h4>⑫ 推演（Replay）</h4>
 <p>指在决策回路内<strong>把下游排队的后果"算一遍"</strong>，而不是去观测它：以公开的网关参数为输入，逐步重演"若这样分配，若干步之后队列将如何"。它的输入只有<strong>决策点自身已有的量</strong>与<strong>公开参数</strong>，因此<strong>不需要任何运行期信令</strong>。</p>

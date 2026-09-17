@@ -237,3 +237,27 @@
 对第三条，<strong>你不是回避它，而是把它放在正确的位置</strong>——运行期学习型决策是 C2 的组成部分，其对照是同族方案、控制的单变量是"是否引入跨时间尺度推演"，交付物是<strong>成立条件与失效条件</strong>，而不是一个不受条件约束的增益。</p>
 
 <p><strong>一句话</strong>：在"5G-TSN 跨域确定性"这条热点线上，你占的是"<strong>跨时间尺度时效信息 × 网关批排序保底</strong>"这个尚未被占的交叉位置——而且两条线的<strong>失效条件不同</strong>，这正是它们可以并置的原因。</p>
+
+<h3>8.12 与原文的关系定位（开题必答）</h3>
+
+<p>开题答辩最可能的第一问是"<strong>你和原文是什么关系</strong>"。按四段回答——<strong>先给继承、再给差异</strong>，避免把它讲成"否定前作"：</p>
+
+<table>
+<thead><tr><th>关系</th><th>具体内容</th></tr></thead>
+<tbody>
+<tr><td><strong>继承</strong></td><td>原文的 5G-TSN 联合调度架构（MCG-GF-NOMA 免授权接入 ＋ 强化学习配置 ＋ AoS 增强的 CQF 网关调度）；本课题<strong>沿用其系统模型、参数集与评测口径</strong></td></tr>
+<tr><td><strong>扩展</strong></td><td>业务模型由<strong>事件触发流</strong>扩展为<strong>工业周期流与事件流混合并发</strong>，并据此把"到达相位"作为受控因子纳入考察（C1）</td></tr>
+<tr><td><strong>改进</strong></td><td>针对混合流下暴露的<strong>决策视野失配</strong>，提出把下游排队后果以<strong>确定性推演</strong>纳入决策回路的机制（C2），并<strong>成对给出成立条件与失效条件</strong></td></tr>
+<tr><td><strong>补充</strong></td><td>网关侧给出<strong>时效感知排序的最优性</strong>与<strong>与策略无关的残余上界</strong>（C3）；原文的 AoS 为启发式，<strong>未给出最优性保证</strong></td></tr>
+<tr><td><strong>一句话</strong></td><td><strong>站在原文肩膀上</strong>：补其混合流场景与跨时间尺度决策视野的空白，<strong>而非另起炉灶</strong></td></tr>
+</tbody>
+</table>
+
+<div class="box danger">
+<span class="t">⛔ 措辞纪律（这一节最容易说错）</span>
+上表"补充"一行涉及对原文范围的描述，<strong>只允许写成观测范围</strong>（"其 AoS 为启发式、未给出最优性保证"），<br>
+⛔ <strong>不得</strong>写成评价性判断（"原文有缺陷""对下游盲视"）。<br>
+<strong>理由很实际</strong>：一旦越界，答辩会转成"<strong>你要为指摘别人负责</strong>"——评审人会问"你复现过他们的实现吗？凭什么说是他们的损失？"，
+而"原文实现里究竟发生了什么"<strong>超出本课题实际考察的范围</strong>（纪律见 §6.1 的措辞红线）。
+</div>
+
