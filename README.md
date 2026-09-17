@@ -165,7 +165,7 @@ Uplink_5G_TSN/
 ├── results/ / figures/ / output/    # 仿真产物与图表（gitignored，重跑生成）
 ├── logs/                            # 诊断 JSON/TXT 证据（tracked）；backup_repro_* 本地备份（ignored）
 ├── paper.md                         # 【论文原文】复现对象全文提取稿（2583 行）
-├── 开题报告_已过时_v2口径_以v7为准.docx   # 早期开题报告，文件名已标注过时（当前以 v8 为准）
+├── 开题报告_已过时_v2口径_以v8为准.docx   # 早期开题报告（v2 口径），文件名已标注过时
 └── archive/                         # 历史脚本 (archive/scripts) 与论文版本 (archive/paper_versions)
 ```
 
@@ -330,4 +330,4 @@ git pull --rebase         # 多机协作时先拉取
 | `paper.md` | **【论文原文】复现对象全文提取稿**（2583 行；非本项目手稿，勿与 `docs/paper_manuscript_draft.md` 混淆） |
 | `archive/paper_versions/` | 原论文 PDF 各版本（**根目录不放 PDF**） |
 | `Table_III_参数表.md` / `.json` | 论文 Table III 完整参数文档/配置 |
-| `开题报告_已过时_v2口径_以v7为准.docx` | 早期开题报告（**已过时，当前以 v8 为准**） |
+| `开题报告_已过时_v2口径_以v8为准.docx` | 早期开题报告（v2 口径，**已过时；当前以 v8 为准**） |
