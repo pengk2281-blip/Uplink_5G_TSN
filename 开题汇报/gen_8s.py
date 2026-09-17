@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """开题答辩 PPT（标准八节结构）：问题前置 → 背景 → 现状 → 方案 → 可行性 → 基础 → 计划 → 文献。
 术语纪律：只用学术专业名词，不使用内部代号与口语化工程词。
-方向：面向 5G-TSN 混合业务流的机理引导强化学习与确定性协同调度（与 docs/thesis_proposal_v8_mechanism_rl.md 对齐）。
+方向：面向 5G-TSN 工业混合业务流的虚拟队列引导强化学习与确定性协同调度（与 docs/thesis_proposal_v8_mechanism_rl.md 对齐）。
 口径纪律：本 PPT 不陈述任何数值结果；前期探针只作范围声明。"""
 import io, os
 OUT = "slides8s"
 os.makedirs(OUT, exist_ok=True)
 TOTAL = 20
-FOOT = "面向 5G-TSN 混合业务流的机理引导强化学习与确定性协同调度"
+FOOT = "面向 5G-TSN 工业混合业务流的虚拟队列引导强化学习与确定性协同调度"
 BLUE, MID, GREY, DARK = "#0E3F8C", "#1E4FA8", "#5A6473", "#1A2230"
 GREEN, AMBER, ALERT = "#1F6B43", "#8A5D2E", "#FDECEA"
 
@@ -66,7 +66,7 @@ A = P.append
 cov = ("<Box style={{ height: 10, backgroundColor: '%s', borderRadius: 5 }}></Box>" % BLUE
  + ROW([T("【学院】· 硕士学位论文开题报告", 28, True, MID), T("【开题日期】", 24, False, GREY)], 96)
  + "<Box style={{ height: 300, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 20 }}>"
- + T("面向 5G-TSN 混合业务流的", 52, True, BLUE) + T("机理引导强化学习与确定性协同调度", 52, True, BLUE) + "</Box>"
+ + T("面向 5G-TSN 工业混合业务流的", 52, True, BLUE) + T("虚拟队列引导强化学习与确定性协同调度", 52, True, BLUE) + "</Box>"
  + "<Box style={{ height: 2, backgroundColor: '#CBD6E4' }}></Box>"
  + "<Box style={{ height: 170, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>"
  + ROW([T("汇报人", 28, True, MID), T("【姓名】　　学号：【学号】", 28)])
