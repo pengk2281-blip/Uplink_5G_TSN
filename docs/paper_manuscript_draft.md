@@ -307,12 +307,7 @@ Contributions in story order:
    window); it requires no runtime cross-domain exchange, and therefore respects
    the deployment form rather than arguing around it. The replay converts a
    cross-frame consequence into an immediate training signal, changing what the
-   radio learns without changing the structure of the learning algorithm. Two
-   conditions are stated as propositions: the *consistency condition* under which
-   the replay tracks the real queue, and the *failure condition* under which it
-   provably stops being informative -- the latter as a monotone prediction in the
-   share of arrivals the decision point cannot see, which makes the mechanism
-   falsifiable rather than merely applied. The radio-side gain is reported against
+   radio learns without changing the structure of the learning algorithm. Three properties are proved as a theorem rather than assumed: the replay never over-estimates the true backlog; it tracks it exactly whenever the decision point can account for the whole arrival; and its deviation is bounded by the cumulative unaccounted arrivals, with the bound tight on busy steps, so that consistency is a *condition* rather than an approximation (Theorem V.1). A corollary then shows that the replay accounts for exactly a 1 - sigma share of the backlog, that any policy reading the bridge only through the replay is invariant to the unaccounted arrivals, and therefore that the advantage over a same-family scheme without the replay is bounded by that share and vanishes at sigma = 1 (Corollary V.2). A second corollary decomposes the bridge residual into a policy-independent cut and an unaccounted-arrival part, which is what makes the two mechanisms causally dependent rather than parallel (Corollary V.4). The radio-side gain is reported against
    the reachable bound fixed by contribution 4; the pre-registered probes were
    taken at a near-saturated heavy point where headroom is small by construction
    [R221, R222]. The paradigm the replay draws on is mature and is cited as the
@@ -1016,33 +1011,92 @@ configure the bridge once. The replay uses the second and not the first. Stating
 boundary is part of the contribution, because the mechanism is only admissible if the
 boundary is drawn where the deployment form draws it.
 
-### V-C. Consistency condition
+### V-C. Setup: the accounted and the unaccounted component
 
-**Proposition V.1 (consistency).** If the enqueue process at a decision step can be
-reconstructed by the decision point itself -- that is, the step's allocation and its arrival
-census are both known to it -- then the deviation between the replay and the real backlog
-does not accumulate with time; if that reconstruction fails, the deviation accumulates.
-*Route.* Error propagation of the queue recursion under a bounded-input condition.
-*Status.* ⟦待写：命题的证明（对应 §5.4 R2 的检查点）⟧
+Write the number of flows really entering the bridge at step t as e_t = a_t + x_t, where a_t
+is the component whose arrival follows from this decision point's own allocation and its own
+decode outcome and is therefore reconstructible by it, and x_t >= 0 is the component it
+cannot see. The real backlog and the replay then satisfy
 
-### V-D. Failure condition, and the single-variable ablation
+    B(t+1) = max(0, B(t) + a_t + x_t - C),     R(t+1) = max(0, R(t) + a_t - C),
 
-**Proposition V.2 (failure).** The replay covers only the consequence the decision itself
-induces. When the downstream backlog is dominated by arrivals the decision point cannot
-see, the correlation between replay and real backlog vanishes, and the mechanism's
-advantage over a replay-free scheme of the same family must tend to zero. We state this as a
-**monotone prediction** in the share of unseen arrivals -- which is what makes the mechanism
-falsifiable rather than merely applied: if the advantage does not decline monotonically in
-that share, the proposition is refuted. *Status.* ⟦须重测：跨运行区域的消融增益与单调性⟧
+with the same C on both sides. The full derivation is in [R223]; what the paper relies on is
+collected below.
+
+### V-D. Consistency: three proved properties
+
+**Theorem V.1.** With B(0) = R(0) and D(t) := B(t) - R(t):
+
+(i) *(the replay never over-estimates)* if x_t >= 0 for all t, then 0 <= R(t) <= B(t) for
+every t;
+
+(ii) *(exact tracking)* if x_t = 0 for every t < T, then R(t) = B(t) for every t <= T;
+
+(iii) *(deviation bound)* D(t) <= D(0) + sum_{s<t} x_s, and the bound is attained on steps at
+which neither backlog is cleared by service, so the deviation is bounded if and only if the
+cumulative unaccounted arrivals are bounded and the bridge is busy.
+
+*Proof.* Both recursions are the same reflected recursion. Reflection at zero is monotone and
+1-Lipschitz, which gives (i) and (iii) by a one-step induction; (ii) is the case x = 0. The
+bound is tight because on a busy step neither reflection is active and the two recursions
+differ by exactly x_t. Nothing in the argument uses the arrival law, so the condition is a
+property of the recursion rather than of the traffic model. [R223]
+
+Three consequences matter for the defence of the mechanism. First, the replay is a *lower*
+bound on congestion, so a decision that trusts it is never misled into being
+over-conservative. Second, tracking is exact -- not asymptotically exact -- whenever the
+decision point can account for the whole arrival; consistency is therefore a *condition*
+that can be met, not an approximation to be hoped for. Third, the failure mode is located
+precisely: the deviation grows only inside the busy regime, because if the bridge is never
+congested both backlogs are cleared and the replay is exact for a trivial reason. What
+remains open is therefore the intersection of congestion and unaccounted arrivals, which is
+the region the ablation of Section V-F must cover.
+
+### V-E. Failure: the explanatory share, and the bound on what can be improved
+
+Let sigma denote the share of arrivals over the horizon that the decision point cannot
+account for, sigma := sum_t x_t / sum_t (a_t + x_t).
+
+**Corollary V.2.** In the saturated regime:
+
+(i) *(explanatory share)* the replay accounts for exactly a fraction 1 - sigma of the terminal
+backlog, and the deviation for the remaining sigma;
+
+(ii) *(invariance)* any policy whose action depends on the bridge only through the replay
+behaves identically on two instances that share the accounted history and differ in the
+unaccounted history, while their bridge-side expiry losses differ by the amount those
+unaccounted arrivals induce.
+
+Part (ii) gives the bound the paper reports. Because the mechanism can compensate only for
+loss it can attribute, its reduction relative to a same-family mechanism without the replay
+is bounded by (1 - sigma) times the compensable loss, and is zero at sigma = 1. What the
+derivation fixes is the limit and the form of the bound; whether the measured advantage
+declines monotonically over the operating range is the empirical content, and it is tested in
+Section VIII. ⟦须重测⟧
+
+### V-F. Cost, and the ablation protocol
+
+**Theorem V.3.** The replay state is a single scalar, updated once per decision step: the
+per-step cost is O(N_t) in the streams of that frame and O(1) in state, and it does not grow
+with the length of the training horizon. The quantity a_t is one the decision point already
+forms for its own allocation, so the replay adds no bookkeeping of its own.
 
 The ablation is single-variable by construction: same learning algorithm, same traffic, same
-seeds, with the replay present or absent.
+seeds, with the replay present or absent, so the difference is attributable to the
+cross-timescale replay alone.
 
-### V-E. Cost
+### V-G. What the two mechanisms act on: a residual decomposition
 
-**Proposition V.3 (cost).** The replay is maintained incrementally per decision step; its
-per-step cost is linear in the number of streams and does not grow with the length of the
-history. *Route.* Counting the state dimension and the number of updates of the recursion.
+**Corollary V.4.** The bridge-side residual decomposes into two parts: a *policy-independent
+capacity cut*, which is what Corollary 1 (Hall's condition) bounds and what f-EDF already
+attains bitwise, and a part induced by the unaccounted arrivals, of relative size at most
+sigma, on which the radio side can act and the bridge side cannot.
+
+This is the sense in which the two mechanisms are not two independent contributions. Bridge
+ordering attains the optimum of the first part; the radio-side replay can only shrink the
+second. The bridge-side optimum is therefore *attainable*, and not merely provable, only once
+the radio side has held sigma small enough for the capacity term to dominate -- which is the
+causal link between Sections IV-V and Section VII. [R223]
 
 ## VI. The deterministic arrival-balanced family, as reachability calibrator
 
