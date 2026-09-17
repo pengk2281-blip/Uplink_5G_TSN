@@ -115,14 +115,14 @@ FIG_MECH = """<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font
   <text x="340" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3F8C">共同前提：运行期不交换控制信令（无逐流资源与相位配置）</text>
   <text x="340" y="60" text-anchor="middle" font-size="11" fill="#5A6B80">因此两项内容只能消费"决策点自身已有的量"与"公开的系统参数"</text>
   <rect x="40" y="100" width="290" height="150" rx="8" fill="#EAF2FD" stroke="#1E4FA8" stroke-width="1.6"/>
-  <text x="185" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0E3F8C">内容一（C2）：跨时间尺度</text>
+  <text x="185" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0E3F8C">内容一（Q1）：虚拟队列引导的学习决策</text>
   <text x="185" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：空口决策回路</text>
   <rect x="58" y="160" width="254" height="34" rx="5" fill="#fff" stroke="#8FB8F0"/>
   <text x="185" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">推演：Q(t+1)=max(0,Q(t)+入队−出队)</text>
   <text x="185" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">不去观测下游，而是把下游排队"算一遍"</text>
   <text x="185" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：让决策提前看见尚未发生的后果</text>
   <rect x="350" y="100" width="290" height="150" rx="8" fill="#FDF6E7" stroke="#B7791F" stroke-width="1.6"/>
-  <text x="495" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B7791F">内容二（C3）：时效感知排序</text>
+  <text x="495" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B7791F">内容二（Q2）：网关侧时效感知批排序</text>
   <text x="495" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：TSN 转换网关</text>
   <rect x="368" y="160" width="254" height="34" rx="5" fill="#fff" stroke="#E0C88A"/>
   <text x="495" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">有效到期 = min(到达+鲜窗, 截止)</text>
@@ -163,7 +163,7 @@ FIG_NARRATIVE = """<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg"
   <rect x="20" y="218" width="640" height="82" rx="9" fill="#EAF2FD" stroke="#1E4FA8" stroke-width="1.8"/>
   <text x="40" y="246" font-size="14" font-weight="bold" fill="#0E3F8C">③ 提方法</text>
   <text x="40" y="268" font-size="11.5" fill="#1E4FA8">四条设计约束：零信令 · 确定性 · 可证明 · 兼顾两级瓶颈</text>
-  <text x="40" y="285" font-size="11" fill="#3D6BB5">C2 把下游排队后果转为可推演的量（成立条件＋失效条件）｜ C3 网关侧排序（达到离线最优＋与策略无关的上界）</text>
+  <text x="40" y="285" font-size="11" fill="#3D6BB5">内容一 把下游排队后果转为可推演的量（成立条件＋失效条件）｜ 内容二 网关侧排序（达到离线最优＋与策略无关的上界）</text>
   <text x="644" y="290" text-anchor="end" font-size="10.5" fill="#1E4FA8">这一步回答：怎么补上这个洞</text>
 
   <line x1="340" y1="300" x2="340" y2="320" stroke="#5A6B80" stroke-width="1.8" marker-end="url(#arn)"/>
