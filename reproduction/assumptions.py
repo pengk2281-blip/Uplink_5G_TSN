@@ -8584,5 +8584,21 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
         " + logs/r224_runs/*.json（逐条）+ logs/r224_regime_sweep_probe.json（汇总）。"
         "**零生产代码/配置改动**；检查点写入 models_budget_p1b/r224/（gitignored）。"
     ),
+    "runtime_calibration": (
+        "**事后补登（2026-09-17 21:35，此时尚无任何判词产出）**：预注册的 9.1 h 是按 R221/R222 探针的 "
+        "18.1 min/次（14.5 ms/步、torch 默认多线程）外推的。但本工具文件头设了 "
+        "setdefault OMP_NUM_THREADS=1 / MKL_NUM_THREADS=1（沿用本仓其他工具的**单线程约定**），"
+        "实测 **7.19 ms/步**（由 --validate-sigma 的 5 次 smoke 训练墙钟 10.7~10.9 s / 1500 步反推）"
+        "⇒ 单次约 9.0 min ⇒ **30 次约 4.5 h**（21:23 起，约 02:00 收工）。"
+        "⚠️ 由此产生一条**必须随结果一起报告的口径说明**：σ=0 臂与 R222 的 +2.6~3.1% 相比时，"
+        "是**同算法、不同线程配置**（torch 归约顺序随线程数变化）⇒ **不宣称逐位复现**，"
+        "该比较仅作量级一致性交叉验证。工具内 EVAL_SEED 固定 ⇒ 臂间配对成立。"
+    ),
+    "known_summary_gap": (
+        "main() 的 gain_ci_excludes_zero 只判 (gm-hl)>0，**无法表达 V-C2 需要的「区间含 0」**"
+        "（σ=1 时预期 gain≈0）。⇒ 汇总文件的该项**不得直接下判词**；"
+        "最终判词由独立聚合脚本从 logs/r224_runs/*.json 的逐次 eval 原始数据重算"
+        "（配对差与区间、Spearman、捕获率、交互项 I）。汇总文件可再生。"
+    ),
     "resolution": "r224_regime_sweep_prereg_2026_09_17",
 }
