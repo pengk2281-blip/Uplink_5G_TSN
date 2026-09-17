@@ -65,13 +65,30 @@ for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', src):
 
 print("=" * 62)
 print("[4] 问答编号连续性")
-nums = [int(x) for x in re.findall(r"第 (\d+) 问", src)]
+# 只统计真正的问答题头（<div class="q">第 N 问），否则附录里的交叉引用
+# （形如"（见 §8.3 第 1 问）"）会被误当成问答，造成"重复编号"的假警报。
+nums = [int(x) for x in re.findall(r'<div class="q">第 (\d+) 问', src)]
+refs = [int(x) for x in re.findall(r'第 (\d+) 问）', src)]
 print("    编号序列:", nums)
 print("    总数:", len(nums), "| 连续:", nums == list(range(1, len(nums) + 1)))
 dup = [n for n in set(nums) if nums.count(n) > 1]
 print("    重复编号:", dup or "无")
+print("    交叉引用（不计入编号）:", sorted(set(refs)) or "无")
 unnum = len(re.findall(r'class="q">问：', src))
 print("    未编号的问答:", unnum)
+
+# 新增：重复内容检测。历史上出现过"第 24-26 问"与"第 16-18 问"逐字重复的编辑失误，
+# 而编号检查查不出来；这里对题干与答案正文分别做去空白后的比对。
+def _norm(t):
+    return re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t))
+
+qs = [_norm(x) for x in re.findall(r'<div class="q">(.*?)</div>', src, re.S)]
+ans = [_norm(x) for x in re.findall(r'<div class="a">(.*?)</div>', src, re.S)]
+qdup = sorted({q for q in qs if qs.count(q) > 1})
+adup = [i + 1 for i, a in enumerate(ans) if a and a in ans[:i]]
+print("    重复题干:", qdup or "无")
+print("    重复答案（序号，1 起）:", adup or "无")
+print("    结论:", "无重复内容" if not (qdup or adup) else "存在重复内容，需人工确认")
 
 print("=" * 62)
 print("[5] 结构计数")

@@ -112,27 +112,27 @@ FIG_MECH = """<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font
     </marker>
   </defs>
   <rect x="70" y="16" width="540" height="62" rx="8" fill="#F0F5FC" stroke="#8FB8F0"/>
-  <text x="340" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3F8C">数据面（快 · 确定性 · 负责每一个包）</text>
-  <text x="340" y="60" text-anchor="middle" font-size="11" fill="#5A6B80">两条机制都在这里，全部不需要实时决策、不需要随机数</text>
+  <text x="340" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3F8C">共同前提：运行期不交换控制信令（无逐流资源与相位配置）</text>
+  <text x="340" y="60" text-anchor="middle" font-size="11" fill="#5A6B80">因此两项内容只能消费"决策点自身已有的量"与"公开的系统参数"</text>
   <rect x="40" y="100" width="290" height="150" rx="8" fill="#EAF2FD" stroke="#1E4FA8" stroke-width="1.6"/>
-  <text x="185" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0E3F8C">机制一：ABP / DBP</text>
-  <text x="185" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：5G 基站侧（无线侧）</text>
+  <text x="185" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0E3F8C">内容一（C2）：跨时间尺度</text>
+  <text x="185" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：空口决策回路</text>
   <rect x="58" y="160" width="254" height="34" rx="5" fill="#fff" stroke="#8FB8F0"/>
-  <text x="185" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">slot(设备) = 设备编号 mod K</text>
-  <text x="185" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">就一行算术，把设备均匀分到 K 个时隙</text>
-  <text x="185" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：削平 5G 竞争池的到达波形</text>
+  <text x="185" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">推演：Q(t+1)=max(0,Q(t)+入队−出队)</text>
+  <text x="185" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">不去观测下游，而是把下游排队"算一遍"</text>
+  <text x="185" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：让决策提前看见尚未发生的后果</text>
   <rect x="350" y="100" width="290" height="150" rx="8" fill="#FDF6E7" stroke="#B7791F" stroke-width="1.6"/>
-  <text x="495" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B7791F">机制二：f-EDF</text>
-  <text x="495" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：TSN 转换网关（有线侧）</text>
+  <text x="495" y="126" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B7791F">内容二（C3）：时效感知排序</text>
+  <text x="495" y="147" text-anchor="middle" font-size="11" fill="#5A6B80">位置：TSN 转换网关</text>
   <rect x="368" y="160" width="254" height="34" rx="5" fill="#fff" stroke="#E0C88A"/>
-  <text x="495" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">有效到期 = min(到达+2, 截止)</text>
-  <text x="495" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">每时隙按这个键从小到大发 3 条</text>
-  <text x="495" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：过载时决定“先发谁”</text>
+  <text x="495" y="182" text-anchor="middle" font-size="11.5" fill="#0B2E63">有效到期 = min(到达+鲜窗, 截止)</text>
+  <text x="495" y="212" text-anchor="middle" font-size="11" fill="#5A6B80">每时隙按这个键从小到大发固定条数</text>
+  <text x="495" y="232" text-anchor="middle" font-size="11" fill="#1E8449">作用：后果已发生时把损失压到最优</text>
   <line x1="185" y1="250" x2="185" y2="278" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar2)"/>
   <line x1="495" y1="250" x2="495" y2="278" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar2)"/>
   <rect x="70" y="282" width="540" height="48" rx="8" fill="#E3F0E6" stroke="#1E8449" stroke-width="1.6"/>
-  <text x="340" y="303" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E8449">两条机制修的失败原因不同，所以效果能叠加</text>
-  <text x="340" y="322" text-anchor="middle" font-size="11.5" fill="#1E8449">合起来的总修复量 = C4 的拟给出对象</text>
+  <text x="340" y="303" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E8449">两者的作用机制不同、失效条件也不同，所以效果应当能叠加</text>
+  <text x="340" y="322" text-anchor="middle" font-size="11.5" fill="#1E8449">"能不能叠加"由 C4 的因子化设计判定，而不是预先假定</text>
 </svg>"""
 
 FIG_NARRATIVE = """<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
@@ -144,7 +144,7 @@ FIG_NARRATIVE = """<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg"
 
   <rect x="20" y="18" width="640" height="74" rx="9" fill="#FBE9E7" stroke="#C0392B" stroke-width="1.8"/>
   <text x="40" y="46" font-size="14" font-weight="bold" fill="#C0392B">① 立空白</text>
-  <text x="40" y="68" font-size="11.5" fill="#8A3227">周期业务的“到达相位”对端到端确定性的影响，从未被单独刻画</text>
+  <text x="40" y="68" font-size="11.5" fill="#8A3227">空口决策的观测窗口短于其后果的时间尺度 —— 该事实尚未被作为建模对象处理</text>
   <text x="40" y="85" font-size="11" fill="#B0554A">重要：工业业务硬实时 · 常见：周期流量是常态</text>
   <text x="644" y="86" text-anchor="end" font-size="10.5" fill="#C0392B">这一步回答：为什么值得研究</text>
 
@@ -163,7 +163,7 @@ FIG_NARRATIVE = """<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg"
   <rect x="20" y="218" width="640" height="82" rx="9" fill="#EAF2FD" stroke="#1E4FA8" stroke-width="1.8"/>
   <text x="40" y="246" font-size="14" font-weight="bold" fill="#0E3F8C">③ 提方法</text>
   <text x="40" y="268" font-size="11.5" fill="#1E4FA8">四条设计约束：零信令 · 确定性 · 可证明 · 兼顾两级瓶颈</text>
-  <text x="40" y="285" font-size="11" fill="#3D6BB5">ABP/DBP 修无线侧（取模 + 偏差 ≤1 证明）｜ f-EDF 修网关侧（达到离线最优）</text>
+  <text x="40" y="285" font-size="11" fill="#3D6BB5">C2 把下游排队后果转为可推演的量（成立条件＋失效条件）｜ C3 网关侧排序（达到离线最优＋与策略无关的上界）</text>
   <text x="644" y="290" text-anchor="end" font-size="10.5" fill="#1E4FA8">这一步回答：怎么补上这个洞</text>
 
   <line x1="340" y1="300" x2="340" y2="320" stroke="#5A6B80" stroke-width="1.8" marker-end="url(#arn)"/>
@@ -196,17 +196,17 @@ FIG_FLOW = """<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font
     <text x="294" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">统计误差 / 相位 /</text>
     <text x="294" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">学习各占多少</text>
     <rect x="358" y="30" width="104" height="70" rx="7" fill="#EAF2FD" stroke="#1E4FA8"/>
-    <text x="410" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">④ 两条机制</text>
-    <text x="410" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">ABP/DBP</text>
-    <text x="410" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">＋ f-EDF</text>
+    <text x="410" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">④ 两项内容</text>
+    <text x="410" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">跨尺度推演</text>
+    <text x="410" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">＋ 网关保底</text>
     <rect x="474" y="30" width="104" height="70" rx="7" fill="#F2F8F3" stroke="#A8CDB0"/>
     <text x="526" y="54" text-anchor="middle" font-weight="bold" fill="#1E8449">⑤ 解析刻画</text>
     <text x="526" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">把规律写成</text>
     <text x="526" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">能算的公式</text>
     <rect x="590" y="30" width="84" height="70" rx="7" fill="#F0F5FC" stroke="#8FB8F0"/>
-    <text x="632" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">⑥ 学习层</text>
-    <text x="632" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">界定适用</text>
-    <text x="632" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">范围</text>
+    <text x="632" y="54" text-anchor="middle" font-weight="bold" fill="#0E3F8C">⑥ 协同判定</text>
+    <text x="632" y="72" text-anchor="middle" font-size="10" fill="#5A6B80">是否可加</text>
+    <text x="632" y="87" text-anchor="middle" font-size="10" fill="#5A6B80">＋ 部署曲线</text>
   </g>
   <g stroke="#8FB8F0" stroke-width="1.4" marker-end="url(#ar3)">
     <line x1="114" y1="65" x2="124" y2="65"/>
@@ -217,8 +217,8 @@ FIG_FLOW = """<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font
   </g>
   <rect x="80" y="132" width="520" height="88" rx="8" fill="#0E3F8C"/>
   <text x="340" y="158" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">⑦ 验证（贯穿全程的纪律）</text>
-  <text x="340" y="180" text-anchor="middle" font-size="11" fill="#CFE0F7">5 个随机种子配对置信区间 · 1000 子帧复核 · 预先约定判据</text>
-  <text x="340" y="199" text-anchor="middle" font-size="11" fill="#CFE0F7">443 个数字自动核对 0 处不一致 · 不适用的情形如实记录</text>
+  <text x="340" y="180" text-anchor="middle" font-size="11" fill="#CFE0F7">多个随机种子配对置信区间 · 更长窗口复核 · 判据事先约定</text>
+  <text x="340" y="199" text-anchor="middle" font-size="11" fill="#CFE0F7">报告数字自动核对（流程）· 不适用的情形如实记录</text>
 </svg>"""
 
 FIGS = {
