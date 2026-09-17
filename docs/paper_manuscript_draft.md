@@ -331,8 +331,7 @@ Contributions in story order:
 4. **Composition, information cost, and a transferable boundary (fills Gap 3).**
    The two mechanisms act on different timescales -- one before the consequence
    exists, one after -- so whether their effects compose is a question, not an
-   assumption. A factorization over (radio mechanism x bridge mechanism) fixes
-   the interaction term instead of asserting additivity. Cost is reported as a
+   assumption. A factorization over (radio mechanism x bridge mechanism) fixes the interaction term instead of asserting additivity, and the decomposition turns that term into something interpretable rather than descriptive: the interaction equals the change in the ordering-induced loss caused by the radio side's reshaping of arrivals, so |I| measures how far the two mechanisms overlap and the design carries the signed prediction I <= 0 (Section VIII-H). Cost is reported as a
    ladder over information: per-flow grants, network-wide gate control,
    cross-domain joint planning, and same-family learned scheduling, each labelled
    by the information it demands and paired against the radio-side mechanism on
@@ -2297,6 +2296,42 @@ the error propagation cascades and maintaining an advantage exceeding $+27.20$ p
 even under harsh 3.0 dB power control disparity.
 
 ---
+
+### VIII-H. The layering test: an identity, a sign, and what a violation would mean
+
+Whether the two mechanisms compose is reported as the interaction of a 2 x 2 design over
+(radio mechanism x bridge ordering). Let L00, L10, L01 and L11 denote the bridge-side expiry
+loss in the four cells -- neither, radio only, bridge only, both -- and define
+
+    I := (L00 - L11) - [ (L00 - L10) + (L00 - L01) ] = L10 + L01 - L00 - L11,
+
+so that I = 0 is additivity, I < 0 sub-additivity and I > 0 super-additivity.
+
+The decomposition of Section V-G makes this statistic interpretable rather than merely
+descriptive. Write the loss under any configuration as Lambda(A) + Omega(A, pi), where A is
+the arrival process reaching the bridge, Lambda is the policy-independent part -- the
+capacity cut of Corollary 1 -- and Omega is the part due to ordering, which is zero when the
+policy is f-EDF (Theorem 1). Substituting the four cells and cancelling Lambda,
+
+    I = Omega(A_on) - Omega(A_off),
+
+that is, *the interaction term is exactly the change in the ordering-induced loss caused by
+the radio side's reshaping of the arrival process*. Two consequences follow. First, |I|
+measures how much of the radio-side benefit overlaps the bridge-side ordering gain, which is
+the quantity the causal binding of Section V-G asserts exists; the residual decomposition is
+therefore tested rather than asserted. Second, the design carries a signed prediction: since
+the radio-side mechanism exists to reduce simultaneous arrivals, we expect
+Omega(A_on) <= Omega(A_off) and hence I <= 0, with I = 0 exactly when the radio-side benefit
+falls wholly on the policy-independent part.
+
+The prediction is falsifiable in a way that matters. If I > 0, the radio-side reshaping has
+*increased* the ordering loss, which contradicts the premise on which the mechanism is built
+and must be reported as such rather than absorbed as noise. Because the identity holds
+exactly, a measured I is at the same time a diagnostic of where the radio-side benefit lives,
+and no separate attribution experiment is needed to obtain it.
+
+Significance is assessed as elsewhere in this section: paired over seeds, with the interval
+reported for I itself rather than inferred from the four cells. ⟦须重测⟧
 
 ## IX. Discussion
 
