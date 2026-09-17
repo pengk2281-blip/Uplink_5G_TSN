@@ -8358,3 +8358,128 @@ R220_P10_WEIGHTED_UNIFICATION_AND_G5_CHECKLIST: Dict[str, Any] = {
     ),
     "resolution": "r220_p10_weighted_unification_and_g5_checklist_2026_09_15",
 }
+
+# -- R221 (2026-09-17): 机理注入 RL 预注册小探针（开题叙事路线裁决） -----------
+# 用户考虑开题叙事是否改为"混合场景下改进 RL 算法"。裁决依据需要数据：把
+# R188/R189 已证的机理（网关 freshness 死亡族 = 5G 解码成功但端到端失败的
+# 浪费流）注入 CMA-PPO 奖励整形，检验机理注入是否能让学习控制器提升 e2e
+# 成功流数。注入形式（最小、预注册）：reward' = N_suc − λ·(N_dec − N_suc)，
+# λ∈{0.5, 1.0}；A0 = 同配方全新无注入基线（公平配对，不复用 R175 检查点）。
+# 判据 V0-V3 在运行前冻结于 tools/r221_mechanism_injection_rl_probe.py 的
+# PREREG 块（V0 训练健康 rising gate / V1 无害 CI 下界 / V2 增益 CI>0 /
+# V3 决策规则）。与复现轨零耦合：训练输出仅入 models_budget_p1b/r221/，
+# 生产代码与 models/ 不动。
+R221_MECHANISM_INJECTION_RL_PROBE: Dict[str, Any] = {
+    "design": (
+        "用户授权（2026-09-17 '先做机理注入 RL 的预注册小探针'）。预注册探针 "
+        "tools/r221_mechanism_injection_rl_probe.py -> logs/r221_mechanism_"
+        "injection_rl_probe.json: 3 臂 {A0 λ=0 / A1 λ=0.5 / A2 λ=1.0} × "
+        "heavy_beta；训练 = R175 预算配方减半 (episodes=150, train_sf=500, "
+        "phi=0.75, stagger, budget_constant, seed=42, torch 种子钉死 P95 "
+        "纪律)；评估 = r174.eval_cell 同驱动 3 格 (phi0_anchor/phi0.75_"
+        "aligned/phi1_aligned) × runs=5 × 300sf 确定性策略。配对单元 = "
+        "eval run (同 seed 42+run)。注入通过实例级 monkeypatch env._compute_"
+        "reward 实现，复现轨零改动。"
+    ),
+    "verdicts": (
+        "已跑（2026-09-17, wall 2x~1080s 训练 + 评估, logs/r221_mechanism_"
+        "injection_rl_probe.json）。**取证结论：探针测到的是结构性空信号，"
+        "不是经验负结果**——A1/A2 训练 75000 次子帧整形调用的 waste_sum "
+        "恒为 0.0，三臂奖励曲线逐位相同 (6540.32→8401.3)，三臂评估全部 "
+        "15 格×5 运行逐位相同。根因：训练奖励的 e2e 判定是**理论可行性检查**"
+        "（Round 37 fix, require_actual_delivery=False：5G 延迟 + TSN 理论"
+        "延迟 ≤ deadline），freshness 死亡族只存在于**实际网关排队**（评估"
+        "链路的 r142 重放）中，训练环从未观测到它 → N_dec ≡ N_suc，整形项"
+        "恒零。判词按预注册口径：V0 PASS（A1/A2 rising gate 通过；A0 因 "
+        "--skip-train 加载无曲线，为记录 artifact）；V1 平凡 PASS（配对差 "
+        "恒 0）；V2 FAIL（无任何增益，增益恒 0）；**V3 FAIL：机理注入 RL "
+        "叙事不成立——且失败原因是结构性的**：(a) 训练观察边界不含实际排队"
+        "结果，注入所需信息在边界之外；(b) RL 动作空间 {N_CTU,N_r,N_GB} 是 "
+        "5G 资源配置，本就无法控制网关注入顺序。双重结构封锁。"
+    ),
+    "mechanism": (
+        "注入的机理依据：R188/R189 证明网关层 freshness 死亡族是可恢复损失的"
+        "主族，f-EDF 排序在网关层修复之；本探针检验同一信号（decoded-but-not-"
+        "delivered 计数）能否作为奖励整形让 RL 在 5G 资源配置层学到规避该族的"
+        "策略。两层的失败族结构是同一个，注入层不同——这是机理注入假设的本质。"
+    ),
+    "integration": "V3 FAIL 裁决已落地：RL 保持对照基线定位，开题叙事维持"
+                   "确定性两算法主线（C2/C3）。该负结果反向强化主线：网关"
+                   "freshness 机理被证明是 RL 训练层**结构性不可达**的信息，"
+                   "故网关层必须有确定性机制（C3 的必要性证据）。",
+    "impact": (
+        "new_probe (tools/r221_mechanism_injection_rl_probe.py + logs/r221_*.json"
+        " + models_budget_p1b/r221/ 检查点 gitignored); 零生产代码/配置改动"
+    ),
+    "resolution": "r221_mechanism_injection_rl_prereg_2026_09_17",
+}
+
+# -- R222 (2026-09-17): 网关虚拟队列整形探针（机理注入第二次尝试，换通道） ----
+# 用户指示（2026-09-17 "哪个效果预计更好就先跑哪个…把RL加进去更好通过开题"）：
+# 开题叙事需要"改进 RL 算法"作为主角，允许 RL 与 ABP+f-EDF 并存叙事。
+# R221 证明"从训练奖励 e2e 语义里挖 freshness 信号"一族恒零（结构性）。
+# R222 换注入通道：在训练环内运行一个**确定性 slot 级虚拟网关重放**
+# （精确镜像评估链路 r142/fig910 语义：C=tsn_queue_size=3 流/slot、
+# freshness 窗 W=2 slots、容量 cap=C×T_frame=24、hash-unbiased 服务
+# [与 _select_batch_unbiased 同一哈希公式，确定性、零 RNG 消耗]），
+# 输入只用训练可见量（解码流的 generation_time + latency_slots →
+# 到达 slot），把虚拟丢弃数（stale+cap）作为整形项：
+#   reward' = N_suc − λ·waste_sf，λ∈{0.5, 1.0}。
+# 冒烟已验证信号非零（waste_sum=621/1500 次调用；初版 FIFO 服务代理
+# 0.077/sf 低估真实浪费族 ~70×，已改为精确 hash-unbiased 镜像——
+# 该修正发生在全量运行与登记之前，属冒烟迭代的正当用途）。
+# A0 = 直接复用 R221 A0 检查点（同配方同种子，逐位配对基线，省 ~22min）。
+# 判据 V0/V0b/V1/V2/V3 在运行前冻结于
+# tools/r222_gateway_vq_shaping_probe.py 的 PREREG 块（V0b = 信号密度门，
+# R221 教训：waste_sum==0 则探针作废而非负结果）。复现轨零耦合：
+# 训练输出仅入 models_budget_p1b/r222/，生产代码与 models/ 不动。
+R222_GATEWAY_VQ_SHAPING_PROBE: Dict[str, Any] = {
+    "design": (
+        "用户授权（2026-09-17）。预注册探针 "
+        "tools/r222_gateway_vq_shaping_probe.py -> logs/r222_gateway_vq_"
+        "shaping_probe.json: 3 臂 {A0 复用 R221 A0 / A1 λ=0.5 / A2 λ=1.0} × "
+        "heavy_beta；训练 = R175 预算配方减半 (episodes=150, train_sf=500, "
+        "phi=0.75, stagger, budget_constant, seed=42, torch 种子钉死)；"
+        "评估 = r174.eval_cell 同驱动 3 格 × runs=5 × 300sf 确定性策略，"
+        "与 R221 完全同格同种子（跨探针可比）。整形经实例级 monkeypatch "
+        "env._reward_from_results + env.reset（清虚拟队列状态）实现，"
+        "复现轨零改动。"
+    ),
+    "verdicts": (
+        "已跑（2026-09-17, wall 2360s = A1 1078s + A2 1103s 训练 + 三臂评估, "
+        "logs/r222_gateway_vq_shaping_probe.json）。**V3 PASS：机理注入 RL "
+        "有效（预注册判据全过）**。V0 PASS（A1 奖励 6668.99→8115.15、A2 "
+        "6049.94→7472.00，rising gate 均过）；V0b PASS（信号密度非零："
+        "waste_sum = 103116/73690 次丢弃 over 75000 次调用 ≈ 1.37/0.98 "
+        "流/sf，与 R221 恒零对照鲜明）；V1 PASS（phi0.75_aligned 配对差 CI "
+        "下界 A1 +75.8 / A2 +84.2 ≫ −1%×3573.2）；V2 PASS（两臂 CI 整体 "
+        ">0：A1 +93.8±18.0 = +2.6%，A2 +109.8±25.6 = +3.1%，λ 剂量-响应 "
+        "单调支持因果归因）。增益外推至 phi1_aligned 保持（A1 +87.6 / A2 "
+        "+75.4）。诚实注记：(i) A1 在 phi0_anchor 有 −5.6% 回退 "
+        "（3077.2 vs 3258.6，5 运行一致方向），A2 无（+2.1%）——λ=0.5 "
+        "臂在纯事件流锚点上付出了代价，λ=1.0 臂反而更稳，未纳入预注册 "
+        "V1 门（门仅覆盖 phi0.75_aligned），登记备查；(ii) gb 同步上升 "
+        "（+244/+218）——策略不是少解码而是**多解码且到达时刻更匀**，"
+        "整形确按预期机理起作用；(iii) 单场景 heavy_beta、减半预算 "
+        "(150ep×500sf) 小探针，heavy_poisson/全预算/λ 扫描为后续项。"
+    ),
+    "mechanism": (
+        "注入的机理依据：R188/R189 证明网关 freshness 死亡族由 slot 级到达"
+        "突发 × C=3/slot 服务 × W=2 窗决定；RL 动作 {N_CTU,N_r,N_GB} 改变"
+        "解码计数与 latency_slots 分布 → 改变 slot 级到达直方图 → 理论上可"
+        "减少突发浪费。虚拟重放把该机理以零 RNG 成本搬进训练环，绕过 R221 "
+        "双重封锁的 (a) 观察边界；(b) 动作杠杆由 V2 门实证裁决。"
+    ),
+    "integration": "V3 PASS 已落地：'机理注入 RL'（虚拟网关重放整形）可作为"
+                   "开题算法主角之一。开题口径：R221 证明朴素奖励整形结构性"
+                   "无效（信号不在训练观察边界内），R222 证明经虚拟重放通道"
+                   "注入同一机理后统计显著增益——两段合起来构成'机理必须"
+                   "显式建模进训练环'的完整论证。与确定性两机制主线不冲突："
+                   "整形 RL 作用在 5G 资源层，ABP/f-EDF 作用在到达/网关层，"
+                   "用户已明确本阶段不做与纯 ABP+f-EDF 的比较。",
+    "impact": (
+        "new_probe (tools/r222_gateway_vq_shaping_probe.py + logs/r222_*.json"
+        " + models_budget_p1b/r222/ 检查点 gitignored); 零生产代码/配置改动"
+    ),
+    "resolution": "r222_gateway_vq_shaping_prereg_2026_09_17",
+}

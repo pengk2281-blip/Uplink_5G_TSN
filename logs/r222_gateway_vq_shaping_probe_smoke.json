@@ -1,0 +1,114 @@
+{
+  "probe": "R222 gateway virtual-queue shaping",
+  "pre_registered": {
+    "frozen_at": "2026-09-17 (before any training run of this probe)",
+    "injection_form": "reward' = N_suc - lam * waste_sf; waste_sf = stale+cap discards of a deterministic slot-level virtual gateway replay fed by (generation_time, latency_slots) of decoded flows; C=tsn_queue_size=3/slot, W=2 slots, cap=C*T_frame=24, exact hash-unbiased service (fig910._select_batch_unbiased replication)",
+    "arms": [
+      "A0 lam=0.0",
+      "A1 lam=0.5",
+      "A2 lam=1.0"
+    ],
+    "train": {
+      "episodes_full": 150,
+      "train_sf_full": 500,
+      "phi": 0.75,
+      "phase_mode": "stagger",
+      "load_mode": "budget_constant",
+      "seed": 42,
+      "note": "R175 budget recipe halved (same as R221); A0 reuses the R221 A0 checkpoint (bit-paired baseline)"
+    },
+    "eval": {
+      "cells": [
+        "phi0_anchor",
+        "phi0.75_aligned",
+        "phi1_aligned"
+      ],
+      "runs": 5,
+      "eval_sf": 300,
+      "policy": "deterministic"
+    },
+    "verdicts": {
+      "V0": "rising gate: mean(last50) > mean(first50) per trained arm",
+      "V0b": "signal density: shaping waste_sum > 0 per injection arm (waste_sum == 0 => probe void, not a negative)",
+      "V1": "no-harm: paired diff CI lower bound >= -1% of A0 mean on phi0.75_aligned e2e, for A1 and A2",
+      "V2": "gain: >=1 injection arm paired diff CI entirely > 0 on phi0.75_aligned e2e",
+      "V3": "decision: injected RL justified iff V0&V0b&V1&V2; else honest negative"
+    }
+  },
+  "mode": "smoke",
+  "scenario": "heavy_beta",
+  "arms": {
+    "A0": {
+      "lam": 0.0,
+      "desc": "reused R221 A0 baseline checkpoint",
+      "eval": {
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            716
+          ],
+          "gb_runs": [
+            1070.0
+          ],
+          "e2e_mean": 716.0,
+          "gb_mean": 1070.0
+        }
+      },
+      "train_wall_s": null,
+      "shaping": {
+        "calls": -1,
+        "waste_sum": -1
+      }
+    },
+    "A1": {
+      "lam": 0.5,
+      "desc": "virtual-queue waste shaping lam=0.5",
+      "eval": {
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            645
+          ],
+          "gb_runs": [
+            860.0
+          ],
+          "e2e_mean": 645.0,
+          "gb_mean": 860.0
+        }
+      },
+      "train_wall_s": 18.992371320724487,
+      "shaping": {
+        "calls": 1500,
+        "waste_sum": 621.0
+      },
+      "reward_first50": 1060.0333333333333,
+      "reward_last50": 1060.0333333333333,
+      "V0_rising": false
+    },
+    "A2": {
+      "lam": 1.0,
+      "desc": "virtual-queue waste shaping lam=1.0",
+      "eval": {
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            666
+          ],
+          "gb_runs": [
+            816.0
+          ],
+          "e2e_mean": 666.0,
+          "gb_mean": 816.0
+        }
+      },
+      "train_wall_s": 18.72891926765442,
+      "shaping": {
+        "calls": 1500,
+        "waste_sum": 619.0
+      },
+      "reward_first50": 1031.8,
+      "reward_last50": 1031.8,
+      "V0_rising": false
+    }
+  },
+  "started_at": "2026-09-17T13:42:51",
+  "verdicts": {},
+  "wall_total_s": 44.4
+}

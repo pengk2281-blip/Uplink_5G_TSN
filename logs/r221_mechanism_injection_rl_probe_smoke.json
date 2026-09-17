@@ -1,0 +1,116 @@
+{
+  "probe": "R221 mechanism-injection RL",
+  "pre_registered": {
+    "frozen_at": "2026-09-17 (before any training run of this probe)",
+    "injection_form": "reward' = N_suc - lam * (N_dec - N_suc); N_suc = paper_e2e_deadline Eq.(17) count, N_dec = _successful_transmission_count(results_5g)",
+    "arms": [
+      "A0 lam=0.0",
+      "A1 lam=0.5",
+      "A2 lam=1.0"
+    ],
+    "train": {
+      "episodes_full": 150,
+      "train_sf_full": 500,
+      "phi": 0.75,
+      "phase_mode": "stagger",
+      "load_mode": "budget_constant",
+      "seed": 42,
+      "note": "R175 budget recipe halved; A0 retrained fresh"
+    },
+    "eval": {
+      "cells": [
+        "phi0_anchor",
+        "phi0.75_aligned",
+        "phi1_aligned"
+      ],
+      "runs": 5,
+      "eval_sf": 300,
+      "policy": "deterministic"
+    },
+    "verdicts": {
+      "V0": "rising gate: mean(last50 ep rewards) > mean(first50) per arm",
+      "V1": "no-harm: paired diff CI lower bound >= -1% of A0 mean on phi0.75_aligned e2e, for A1 and A2",
+      "V2": "gain: >=1 injection arm paired diff CI entirely > 0 on phi0.75_aligned e2e",
+      "V3": "decision: injection narrative justified iff V0&V1&V2; else honest negative, RL stays baseline"
+    }
+  },
+  "mode": "smoke",
+  "scenario": "heavy_beta",
+  "arms": {
+    "A0": {
+      "lam": 0.0,
+      "desc": "no injection (fresh baseline)",
+      "eval": {
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            602
+          ],
+          "gb_runs": [
+            664.0
+          ],
+          "e2e_mean": 602.0,
+          "gb_mean": 664.0
+        }
+      },
+      "train_wall_s": 23.570197105407715,
+      "shaping": {
+        "calls": 0,
+        "waste_sum": 0.0
+      },
+      "reward_first50": 1063.0666666666666,
+      "reward_last50": 1063.0666666666666,
+      "V0_rising": false
+    },
+    "A1": {
+      "lam": 0.5,
+      "desc": "freshness-waste shaping lam=0.5",
+      "eval": {
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            602
+          ],
+          "gb_runs": [
+            664.0
+          ],
+          "e2e_mean": 602.0,
+          "gb_mean": 664.0
+        }
+      },
+      "train_wall_s": 24.23803997039795,
+      "shaping": {
+        "calls": 1500,
+        "waste_sum": 0.0
+      },
+      "reward_first50": 1063.0666666666666,
+      "reward_last50": 1063.0666666666666,
+      "V0_rising": false
+    },
+    "A2": {
+      "lam": 1.0,
+      "desc": "freshness-waste shaping lam=1.0",
+      "eval": {
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            602
+          ],
+          "gb_runs": [
+            664.0
+          ],
+          "e2e_mean": 602.0,
+          "gb_mean": 664.0
+        }
+      },
+      "train_wall_s": 24.77205204963684,
+      "shaping": {
+        "calls": 1500,
+        "waste_sum": 0.0
+      },
+      "reward_first50": 1063.0666666666666,
+      "reward_last50": 1063.0666666666666,
+      "V0_rising": false
+    }
+  },
+  "started_at": "2026-09-17T11:56:26",
+  "verdicts": {},
+  "wall_total_s": 81.0
+}

@@ -1,0 +1,267 @@
+{
+  "probe": "R222 gateway virtual-queue shaping",
+  "pre_registered": {
+    "frozen_at": "2026-09-17 (before any training run of this probe)",
+    "injection_form": "reward' = N_suc - lam * waste_sf; waste_sf = stale+cap discards of a deterministic slot-level virtual gateway replay fed by (generation_time, latency_slots) of decoded flows; C=tsn_queue_size=3/slot, W=2 slots, cap=C*T_frame=24, exact hash-unbiased service (fig910._select_batch_unbiased replication)",
+    "arms": [
+      "A0 lam=0.0",
+      "A1 lam=0.5",
+      "A2 lam=1.0"
+    ],
+    "train": {
+      "episodes_full": 150,
+      "train_sf_full": 500,
+      "phi": 0.75,
+      "phase_mode": "stagger",
+      "load_mode": "budget_constant",
+      "seed": 42,
+      "note": "R175 budget recipe halved (same as R221); A0 reuses the R221 A0 checkpoint (bit-paired baseline)"
+    },
+    "eval": {
+      "cells": [
+        "phi0_anchor",
+        "phi0.75_aligned",
+        "phi1_aligned"
+      ],
+      "runs": 5,
+      "eval_sf": 300,
+      "policy": "deterministic"
+    },
+    "verdicts": {
+      "V0": "rising gate: mean(last50) > mean(first50) per trained arm",
+      "V0b": "signal density: shaping waste_sum > 0 per injection arm (waste_sum == 0 => probe void, not a negative)",
+      "V1": "no-harm: paired diff CI lower bound >= -1% of A0 mean on phi0.75_aligned e2e, for A1 and A2",
+      "V2": "gain: >=1 injection arm paired diff CI entirely > 0 on phi0.75_aligned e2e",
+      "V3": "decision: injected RL justified iff V0&V0b&V1&V2; else honest negative"
+    }
+  },
+  "mode": "full",
+  "scenario": "heavy_beta",
+  "arms": {
+    "A0": {
+      "lam": 0.0,
+      "desc": "reused R221 A0 baseline checkpoint",
+      "eval": {
+        "phi0_anchor": {
+          "e2e_runs": [
+            3280,
+            3264,
+            3239,
+            3227,
+            3283
+          ],
+          "gb_runs": [
+            5309.0,
+            5303.0,
+            5216.0,
+            5260.0,
+            5315.0
+          ],
+          "e2e_mean": 3258.6,
+          "gb_mean": 5280.6
+        },
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            3588,
+            3483,
+            3597,
+            3632,
+            3566
+          ],
+          "gb_runs": [
+            5224.0,
+            4770.0,
+            5208.0,
+            5544.0,
+            5214.0
+          ],
+          "e2e_mean": 3573.2,
+          "gb_mean": 5192.0
+        },
+        "phi1_aligned": {
+          "e2e_runs": [
+            2986,
+            2789,
+            3031,
+            2998,
+            2932
+          ],
+          "gb_runs": [
+            4164.0,
+            3731.0,
+            4123.0,
+            4363.0,
+            4177.0
+          ],
+          "e2e_mean": 2947.2,
+          "gb_mean": 4111.6
+        }
+      },
+      "train_wall_s": null,
+      "shaping": {
+        "calls": -1,
+        "waste_sum": -1
+      }
+    },
+    "A1": {
+      "lam": 0.5,
+      "desc": "virtual-queue waste shaping lam=0.5",
+      "eval": {
+        "phi0_anchor": {
+          "e2e_runs": [
+            3052,
+            3064,
+            3089,
+            3092,
+            3089
+          ],
+          "gb_runs": [
+            5120.0,
+            5056.0,
+            5138.0,
+            5116.0,
+            5133.0
+          ],
+          "e2e_mean": 3077.2,
+          "gb_mean": 5112.6
+        },
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            3690,
+            3584,
+            3666,
+            3725,
+            3670
+          ],
+          "gb_runs": [
+            5486.0,
+            5045.0,
+            5353.0,
+            5868.0,
+            5429.0
+          ],
+          "e2e_mean": 3667.0,
+          "gb_mean": 5436.2
+        },
+        "phi1_aligned": {
+          "e2e_runs": [
+            3011,
+            2927,
+            3077,
+            3136,
+            3023
+          ],
+          "gb_runs": [
+            4160.0,
+            3943.0,
+            4091.0,
+            4524.0,
+            4284.0
+          ],
+          "e2e_mean": 3034.8,
+          "gb_mean": 4200.4
+        }
+      },
+      "train_wall_s": 1078.3765907287598,
+      "shaping": {
+        "calls": 75000,
+        "waste_sum": 103116.0
+      },
+      "reward_first50": 6668.99,
+      "reward_last50": 8115.15,
+      "V0_rising": true
+    },
+    "A2": {
+      "lam": 1.0,
+      "desc": "virtual-queue waste shaping lam=1.0",
+      "eval": {
+        "phi0_anchor": {
+          "e2e_runs": [
+            3291,
+            3359,
+            3324,
+            3337,
+            3323
+          ],
+          "gb_runs": [
+            5264.0,
+            5380.0,
+            5267.0,
+            5290.0,
+            5240.0
+          ],
+          "e2e_mean": 3326.8,
+          "gb_mean": 5288.2
+        },
+        "phi0.75_aligned": {
+          "e2e_runs": [
+            3706,
+            3600,
+            3671,
+            3745,
+            3693
+          ],
+          "gb_runs": [
+            5436.0,
+            5006.0,
+            5358.0,
+            5804.0,
+            5446.0
+          ],
+          "e2e_mean": 3683.0,
+          "gb_mean": 5410.0
+        },
+        "phi1_aligned": {
+          "e2e_runs": [
+            3034,
+            2915,
+            3082,
+            3051,
+            3031
+          ],
+          "gb_runs": [
+            4210.0,
+            3939.0,
+            4163.0,
+            4445.0,
+            4310.0
+          ],
+          "e2e_mean": 3022.6,
+          "gb_mean": 4213.4
+        }
+      },
+      "train_wall_s": 1102.6074764728546,
+      "shaping": {
+        "calls": 75000,
+        "waste_sum": 73690.0
+      },
+      "reward_first50": 6049.94,
+      "reward_last50": 7472.0,
+      "V0_rising": true
+    }
+  },
+  "started_at": "2026-09-17T13:45:11",
+  "verdicts": {
+    "V0_rising_trained_arms": true,
+    "V0b_signal_nonzero": true,
+    "V1_no_harm": true,
+    "V2_gain": true,
+    "V3_injection_justified": true,
+    "paired_diffs_phi075_aligned": {
+      "A1": {
+        "mean": 93.8,
+        "hw": 17.98,
+        "lo": 75.82,
+        "hi": 111.78
+      },
+      "A2": {
+        "mean": 109.8,
+        "hw": 25.64,
+        "lo": 84.16,
+        "hi": 135.44
+      }
+    },
+    "a0_phi075_aligned_mean": 3573.2
+  },
+  "wall_total_s": 2360.5
+}
