@@ -35,13 +35,13 @@
 
 <h3>7.2 学习层的位置：从"边界声明"变为"本课题的组成部分"</h3>
 
-<p><strong>这是 v8 相对旧版的一处方向性变化，答辩时必须说对。</strong>旧版把学习层当作一个"对照基线"，结论是"增益有界"；v8 把<strong>运行期学习型决策纳入本课题的研究内容（C2）</strong>——也就是说，学习不再是"用来对比的东西"，而是<strong>解决问题的手段之一</strong>。</p>
+<p><strong>这是 v8 相对旧版的一处方向性变化，答辩时必须说对。</strong>旧版把学习层当作一个"对照基线"，结论是"增益有界"；v8 把<strong>运行期学习型决策纳入本课题的研究内容（内容一）</strong>——也就是说，学习不再是"用来对比的东西"，而是<strong>解决问题的手段之一</strong>。</p>
 
 <div class="box key">
 <span class="t">位置怎么变，措辞怎么跟着变</span>
 <strong>旧表述</strong>：学习方案是"对照基线"，结论是"它的增益有界、在相位失配时可能转负"。<br>
 <strong>v8 表述</strong>：运行期学习型决策<strong>是本课题的组成部分</strong>；对照对象改为<strong>同族方案</strong>，控制<strong>单一变量</strong>——"<em>是否引入跨时间尺度推演</em>"。<br>
-<strong>为什么这样改仍然安全</strong>：因为 C2 的交付物不是"学习带来了多少提升"，而是<strong>"成立条件 + 失效条件"</strong>这对条件。条件站得住，方向就站得住；增益的大小是后续优化问题。
+<strong>为什么这样改仍然安全</strong>：因为 内容一的交付物不是"学习带来了多少提升"，而是<strong>"成立条件 + 失效条件"</strong>这对条件。条件站得住，方向就站得住；增益的大小是后续优化问题。
 </div>
 
 <p>与原方案的差别要说清楚：原方案用强化学习<strong>配置参数</strong>，其决策在单个调度步内形成；本课题要检验的是——<strong>把跨时间尺度的下游后果纳入决策回路之后，决策的质量是否改变</strong>。这是一次<strong>单变量</strong>的对照：两边都是学习型方案，差别只在"有没有引入推演"。</p>
@@ -54,7 +54,7 @@
 </tbody>
 </table>
 
-<p><strong>拟检验的命题</strong>：引入推演所带来的差异<strong>应当随"外部到达占比"单调下降，并趋于 0</strong>——这是 C2 的失效条件，也是它<strong>可以被证伪</strong>的地方（见第六章 6.1）。</p>
+<p><strong>拟检验的命题</strong>：引入推演所带来的差异<strong>应当随"外部到达占比"单调下降，并趋于 0</strong>——这是 内容一的失效条件，也是它<strong>可以被证伪</strong>的地方（见第六章 6.1）。</p>
 
 <div class="box danger">
 <span class="t">⛔ 两处措辞红线（说错会被当场拆掉）</span>
@@ -69,7 +69,7 @@
 <span class="t">答辩时怎么讲"两条机制里有一条是学习型"（很关键）</span>
 <p><strong>第一，不要说成"我要用 AI 替代规则"。</strong>本课题的架构是<strong>分工</strong>，不是替代：确定性保底层负责<em>后果已经发生时把损失压到最优</em>；决策层负责<em>把尚未发生的后果纳入判断</em>。两者失效条件不同。</p>
 <p><strong>第二，措辞要限定。</strong>凡涉及学习型的结论，必须限定在<strong>所声明的实现与工况范围</strong>内——不能说"强化学习如何如何"这种普遍判断。这是审稿红线，也是学术诚信。</p>
-<p><strong>第三，把它讲成"条件"而不是"增益"。</strong>C2 的交付物是<strong>成立条件与失效条件</strong>；增益大小是后续优化问题，不影响问题立不立得住。</p>
+<p><strong>第三，把它讲成"条件"而不是"增益"。</strong>内容一的交付物是<strong>成立条件与失效条件</strong>；增益大小是后续优化问题，不影响问题立不立得住。</p>
 <p><strong>第四，主动交出可证伪点。</strong>把"方法与基线之差随外部到达占比单调下降"这个预测说出来——<strong>能被推翻的命题才是科学命题</strong>。</p>
 </div>
 
@@ -78,12 +78,12 @@
 <table style="margin:8px 0">
 <thead><tr><th>层面</th><th>谁负责</th><th>特点</th></tr></thead>
 <tbody>
-<tr><td><strong>确定性保底层</strong></td><td>网关侧时效排序（C3）</td><td>快、确定性、每个包都要过、有最优性与上界</td></tr>
-<tr><td><strong>决策层</strong></td><td>含跨时间尺度推演的运行期决策（C2）</td><td>把尚未发生的下游后果纳入判断；只消费本地量与公开参数</td></tr>
+<tr><td><strong>确定性保底层</strong></td><td>网关侧时效排序（内容二）</td><td>快、确定性、每个包都要过、有最优性与上界</td></tr>
+<tr><td><strong>决策层</strong></td><td>含跨时间尺度推演的运行期决策（内容一）</td><td>把尚未发生的下游后果纳入判断；只消费本地量与公开参数</td></tr>
 </tbody>
 </table>
-这样分工的好处：<strong>两层的失效条件不同，因此可以分别刻画</strong>——C3 的界与调度策略无关，C2 的条件则取决于"外部到达占比"。<br>
-拟检验的判据：C2 与"不含推演的同族方案"的差应当在外部到达占比上升时<strong>单调下降并趋于 0</strong>；而 C3 的最优性应当在所声明的模型假设内<strong>逐格成立</strong>。
+这样分工的好处：<strong>两层的失效条件不同，因此可以分别刻画</strong>——内容二的界与调度策略无关，内容一的条件则取决于"外部到达占比"。<br>
+拟检验的判据：内容一与"不含推演的同族方案"的差应当在外部到达占比上升时<strong>单调下降并趋于 0</strong>；而 内容二的最优性应当在所声明的模型假设内<strong>逐格成立</strong>。
 </div>
 
 <h3>7.3 研究的完整流程</h3>
@@ -92,7 +92,7 @@
 
 <div class="fig">__FIG_FLOW__<div class="cap">图 4　研究流程。注意最下面那一块——验证工作不是最后一步，而是贯穿全程的纪律。</div></div>
 
-<h2 id="c9">第九章　诚实边界、C1–C4 与研究问题对应、答辩演练</h2>
+<h2 id="c9">第九章　诚实边界、研究内容与研究问题对应、答辩演练</h2>
 
 <h3>8.1 必须主动说清楚的边界</h3>
 
@@ -121,10 +121,10 @@
 <table>
 <thead><tr><th>#</th><th>研究内容</th><th>类型</th><th>一句话表述</th></tr></thead>
 <tbody>
-<tr><td><strong>C1</strong></td><td>到达相位退化的定量刻画与可迁移判据</td><td><strong>分析型</strong></td><td>拟以"守恒 ＋ 相位受控"的对照，把"负载统计波动"与"相位对齐"两种成因分开，并给出<strong>只含系统自身参数</strong>的失效域判据——外部研究者<strong>无需本课题的测量</strong>即可代入自测</td></tr>
-<tr><td><strong>C2</strong></td><td>跨时间尺度时效信息的引入及其适用边界</td><td><strong>建模／机制型</strong></td><td>拟把"观测不到的下游排队后果"转为"<strong>可推演的量</strong>"，在<strong>不增加运行期信息交换</strong>的前提下纳入决策，并<strong>成对给出成立条件与失效条件</strong></td></tr>
-<tr><td><strong>C3</strong></td><td>网关层时效感知排序算法及其最优性与残余上界</td><td><strong>算法型</strong></td><td>拟以交换论证证明排序在批服务模型下达到<strong>离线最优</strong>，并以对偶或最小割给出<strong>与调度策略无关</strong>的残余上界</td></tr>
-<tr><td><strong>C4</strong></td><td>两层协同关系与部分部署收益</td><td><strong>性质型</strong></td><td>拟以因子化设计判定两项内容是否<strong>可加</strong>（给出交互项的符号与显著性），并给出以<strong>部署比例为自变量</strong>的收益曲线</td></tr>
+<tr><td><strong>扩展</strong></td><td>工业周期＋事件混合流负载模型</td><td>前提</td><td>不列为研究内容——它确定"在什么场景下谈这个问题"</td></tr>
+<tr><td><strong>内容一</strong></td><td>虚拟队列引导的学习型决策及其成立／失效条件</td><td><strong>建模／机制型</strong></td><td>把下游排队后果以<strong>确定性推演</strong>纳入决策回路（虚拟网关影子队列），并<strong>成对给出成立与失效条件</strong></td></tr>
+<tr><td><strong>内容二</strong></td><td>网关侧时效感知批排序及其最优性与残余上界</td><td><strong>算法型</strong></td><td>拟以<strong>二分图最大权匹配</strong>论证排序的离线最优性，并给出<strong>与调度策略无关</strong>的残余上界</td></tr>
+<tr><td><strong>内容三</strong></td><td>分层协同、信息代价与适用边界</td><td><strong>性质型</strong></td><td>拟以因子化设计判定衔接关系，给出<strong>信息代价的逐级对照</strong>与<strong>可代入自测</strong>的适用边界</td></tr>
 </tbody>
 </table>
 
