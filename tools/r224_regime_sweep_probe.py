@@ -67,6 +67,7 @@ SEEDS = [42, 43, 44, 45, 46]
 ARM_LAM = 0.5
 EVAL_CELLS = r222.EVAL_CELLS
 EVAL_SEED = 42
+E2E_KEY = "aos_cqf"          # = r222.MAIN；端到端成功数主口径
 RUNS_FULL, EVAL_SF_FULL = 5, 300
 EPISODES_FULL, TRAIN_SF_FULL = 150, 500
 RUNS_SMOKE, EVAL_SF_SMOKE = 1, 60
@@ -307,6 +308,17 @@ def run_one(kind, sigma, seed, episodes, train_sf, runs, eval_sf):
     return rec
 
 
+def _e2e_of(rec, col):
+    """容错取数：eval[col] 既可能是 r174.eval_cell 的**原始 list[dict]**，
+    也可能是 r222 那样包装过的 dict（带 e2e_runs）。"""
+    cell = rec.get("eval", {}).get(col)
+    if isinstance(cell, dict):
+        return cell.get("e2e_runs", [])
+    if isinstance(cell, list):
+        return [r["e2e_success"][E2E_KEY] for r in cell if isinstance(r, dict)]
+    return []
+
+
 def spearman(xs, ys):
     def rank(a):
         order = sorted(range(len(a)), key=lambda i: a[i])
@@ -370,13 +382,14 @@ def main():
                     recs[_tag(kind, sg, sd)] = json.loads(fp.read_text(encoding="utf-8"))
 
     def e2e(rec, col):
-        return rec["eval"][col].get("e2e_runs", [])
+        return _e2e_of(rec, col)
 
     summary = {"probe": "R224 regime sweep — cross-regime gain curve",
                "pre_registered": PREREG, "sigma_points": sg_pts, "seeds": seeds,
                "arms": {"A0": "lam=0", "A1": "lam=%.1f" % ARM_LAM},
                "per_sigma": {}}
     g_curve, c_curve, s_hat = [], [], []
+    n_degen = 0
     for sg in sg_pts:
         gains, caps, diffs = [], [], []
         for sd in seeds:
@@ -390,6 +403,11 @@ def main():
             diffs.append((m, hw))
             gains.append(m)
             den = float(np.mean(ep)) - float(np.mean(e0))
+            # ⚠️ 预注册的归一化分母实测为负（anchor 格是更差的配置，不是可达上界）：
+            #    R222 旧数据 A0@0.75=3573.2 vs anchor=3258.6 => den=-314.6
+            #    => capture 在该定义下退化。此处只留档并计数，判词一律走 r224_aggregate.py。
+            if den <= 0:
+                n_degen += 1
             caps.append((m / den) if den else float("nan"))
             if r1.get("realized_sigma") is not None:
                 s_hat.append(r1["realized_sigma"])
@@ -399,7 +417,8 @@ def main():
             "realized_sigma_mean": round(float(np.mean(s_hat)), 4) if s_hat else None,
             "gain_mean": round(gm, 2),
             "gain_ci": [round(gm - hl, 2), round(gm + hl, 2)],
-            "gain_ci_excludes_zero": bool(gm - hl > 0),
+            "gain_ci_contains_zero": bool((gm - hl) <= 0.0 <= (gm + hl)),
+            "gain_ci_excludes_zero_above": bool(gm - hl > 0),
             "capture_mean": round(float(np.nanmean(caps)), 4) if caps else None,
         }
         g_curve.append(gm)
@@ -409,12 +428,17 @@ def main():
     xs = sg_pts[:len(gp)]
     rho_g = spearman(xs, gp) if len(xs) > 1 else float("nan")
     rho_c = spearman(xs, cp) if len(xs) > 1 else float("nan")
+    summary["capture_prereg_denominator_negative_count"] = n_degen
     summary["verdicts"] = {
         "V-C1_rho_gain": round(rho_g, 3) if not np.isnan(rho_g) else None,
         "V-C1_pass": bool(not np.isnan(rho_g) and rho_g <= -0.8),
         "V-C3_rho_capture": round(rho_c, 3) if not np.isnan(rho_c) else None,
         "V-C3_pass": bool(not np.isnan(rho_c) and rho_c <= -0.8),
-        "note": "V-C2（sigma=1 时差异归零）与 V-I（交互项 I<=0）在汇总结论中单独核",
+        "capture_prereg_degenerate": bool(n_degen > 0),
+        "note": ("本文件只做粗汇总；**判词一律以 tools/r224_aggregate.py 为准**"
+                 "（它从逐条文件重算，含 seed-level 主口径与三套归一化）。"
+                 "V-C2（sigma=1 差异归零）与 V-I（交互项 I<=0）另行核："
+                 "V-I **不在本数据内**（缺网关排序维与到达轨迹）。"),
     }
     summary["wall_total_s"] = round(time.time() - t0, 1)
     out = ROOT / "logs" / "r224_regime_sweep_probe.json"
