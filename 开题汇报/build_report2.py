@@ -132,7 +132,7 @@ FIG_MECH = """<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font
   <line x1="495" y1="250" x2="495" y2="278" stroke="#5A6B80" stroke-width="1.6" marker-end="url(#ar2)"/>
   <rect x="70" y="282" width="540" height="48" rx="8" fill="#E3F0E6" stroke="#1E8449" stroke-width="1.6"/>
   <text x="340" y="303" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E8449">两者的作用机制不同、失效条件也不同，所以效果应当能叠加</text>
-  <text x="340" y="322" text-anchor="middle" font-size="11.5" fill="#1E8449">"能不能叠加"由 C4 的因子化设计判定，而不是预先假定</text>
+  <text x="340" y="322" text-anchor="middle" font-size="11.5" fill="#1E8449">"能不能叠加"由内容三的因子化设计判定，而不是预先假定</text>
 </svg>"""
 
 FIG_NARRATIVE = """<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
@@ -171,7 +171,7 @@ FIG_NARRATIVE = """<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg"
 
   <rect x="20" y="322" width="640" height="82" rx="9" fill="#E3F0E6" stroke="#1E8449" stroke-width="1.8"/>
   <text x="40" y="350" font-size="14" font-weight="bold" fill="#1E8449">④ 证有效</text>
-  <text x="40" y="372" font-size="11.5" fill="#1E6B3A">叠加后的总修复（C4 拟给出）｜机制二逐格核对与离线最优的差距｜容量上界拟以 Hall 型条件证明</text>
+  <text x="40" y="372" font-size="11.5" fill="#1E6B3A">叠加后的总修复（内容三拟给出）｜机制二逐格核对与离线最优的差距｜容量上界拟以 Hall 型条件证明</text>
   <text x="40" y="389" font-size="11" fill="#3C8A5C">多种子配对检验 · 更长窗口复核 · 数字一致性自动核对 · 四条边界主动声明</text>
   <text x="644" y="394" text-anchor="end" font-size="10.5" fill="#1E8449">这一步回答：凭什么说它管用</text>
 </svg>"""
