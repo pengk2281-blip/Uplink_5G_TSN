@@ -1,0 +1,323 @@
+{
+  "probe": "R224 independent aggregation",
+  "design": "periodic_accounting",
+  "runs_dir": "r224pa_runs",
+  "ctrl_dir": "r224pa_runs",
+  "key_field": "phi",
+  "col_main": "phiMAIN",
+  "col_alt": "phiRAND",
+  "col_anchor": null,
+  "main_key": "aos_cqf",
+  "per_point": {
+    "0.25": {
+      "seeds_available": 5,
+      "seeds_missing": [],
+      "pairing_ok": true,
+      "realized_sigma_mean": 0.7165,
+      "periodic_devices": 20,
+      "a0_e2e_mean": 4031.2,
+      "gain_seedlevel_B": {
+        "n": 5,
+        "mean": 11.160000000000002,
+        "sd": 61.39827359136411,
+        "halfwidth": 76.22380410822853,
+        "ci": [
+          -65.06380410822854,
+          87.38380410822853
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "gain_runpaired_A": {
+        "n": 25,
+        "mean": 11.16,
+        "sd": 66.24995597482814,
+        "halfwidth": 25.96998274213263,
+        "ci": [
+          -14.809982742132629,
+          37.129982742132626
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_gap_seedlevel": {
+        "n": 5,
+        "mean": 0.004945739954214006,
+        "sd": 0.027646601503856248,
+        "halfwidth": 0.03432228650781801,
+        "ci": [
+          -0.029376546553604006,
+          0.039268026462032014
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "rel_gain_seedlevel": {
+        "n": 5,
+        "mean": 0.002823783952079132,
+        "sd": 0.015129472867162314,
+        "halfwidth": 0.01878271014202498,
+        "ci": [
+          -0.01595892618994585,
+          0.02160649409410411
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_prereg_seedlevel": null,
+      "waste_mean_A1": 1662.0,
+      "eff_pen_mean": 0.01108
+    },
+    "0.45": {
+      "seeds_available": 5,
+      "seeds_missing": [],
+      "pairing_ok": true,
+      "realized_sigma_mean": 0.5866,
+      "periodic_devices": 36,
+      "a0_e2e_mean": 4002.8,
+      "gain_seedlevel_B": {
+        "n": 5,
+        "mean": -16.8,
+        "sd": 51.48611463297653,
+        "halfwidth": 63.91820627070193,
+        "ci": [
+          -80.71820627070193,
+          47.11820627070193
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "gain_runpaired_A": {
+        "n": 25,
+        "mean": -16.8,
+        "sd": 55.47672184499248,
+        "halfwidth": 21.746874963237055,
+        "ci": [
+          -38.54687496323706,
+          4.946874963237054
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_gap_seedlevel": {
+        "n": 5,
+        "mean": -0.008190105030842509,
+        "sd": 0.02372741743192745,
+        "halfwidth": 0.029456756884769973,
+        "ci": [
+          -0.03764686191561248,
+          0.021266651853927464
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "rel_gain_seedlevel": {
+        "n": 5,
+        "mean": -0.004152251781731169,
+        "sd": 0.012950052961335586,
+        "halfwidth": 0.016077036736988452,
+        "ci": [
+          -0.02022928851871962,
+          0.011924784955257284
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_prereg_seedlevel": null,
+      "waste_mean_A1": 8902.6,
+      "eff_pen_mean": 0.05935
+    },
+    "0.70": {
+      "seeds_available": 5,
+      "seeds_missing": [],
+      "pairing_ok": true,
+      "realized_sigma_mean": 0.4074,
+      "periodic_devices": 56,
+      "a0_e2e_mean": 3712.8,
+      "gain_seedlevel_B": {
+        "n": 5,
+        "mean": 39.32,
+        "sd": 16.80035713906106,
+        "halfwidth": 20.85705438623584,
+        "ci": [
+          18.46294561376416,
+          60.17705438623584
+        ],
+        "ci_contains_zero": false,
+        "ci_lower_gt_zero": true
+      },
+      "gain_runpaired_A": {
+        "n": 25,
+        "mean": 39.32,
+        "sd": 32.42905076213816,
+        "halfwidth": 12.712187898758158,
+        "ci": [
+          26.60781210124184,
+          52.03218789875816
+        ],
+        "ci_contains_zero": false,
+        "ci_lower_gt_zero": true
+      },
+      "capture_gap_seedlevel": {
+        "n": 5,
+        "mean": 0.0223709203954278,
+        "sd": 0.010019270418878394,
+        "halfwidth": 0.01243857296051682,
+        "ci": [
+          0.00993234743491098,
+          0.03480949335594462
+        ],
+        "ci_contains_zero": false,
+        "ci_lower_gt_zero": true
+      },
+      "rel_gain_seedlevel": {
+        "n": 5,
+        "mean": 0.010597804640153596,
+        "sd": 0.004529232875676731,
+        "halfwidth": 0.005622883825265901,
+        "ci": [
+          0.0049749208148876945,
+          0.0162206884654195
+        ],
+        "ci_contains_zero": false,
+        "ci_lower_gt_zero": true
+      },
+      "capture_prereg_seedlevel": null,
+      "waste_mean_A1": 25154.2,
+      "eff_pen_mean": 0.16769
+    },
+    "0.90": {
+      "seeds_available": 5,
+      "seeds_missing": [],
+      "pairing_ok": true,
+      "realized_sigma_mean": 0.2013,
+      "periodic_devices": 73,
+      "a0_e2e_mean": 3331.3,
+      "gain_seedlevel_B": {
+        "n": 5,
+        "mean": -2.2,
+        "sd": 42.8628043879539,
+        "halfwidth": 53.212668925209904,
+        "ci": [
+          -55.41266892520991,
+          51.0126689252099
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "gain_runpaired_A": {
+        "n": 25,
+        "mean": -2.2,
+        "sd": 63.186232677696495,
+        "halfwidth": 24.769003209657026,
+        "ci": [
+          -26.969003209657025,
+          22.569003209657026
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_gap_seedlevel": {
+        "n": 5,
+        "mean": -0.0016770838584741613,
+        "sd": 0.03042079658719853,
+        "halfwidth": 0.037766352443581314,
+        "ci": [
+          -0.039443436302055476,
+          0.03608926858510715
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "rel_gain_seedlevel": {
+        "n": 5,
+        "mean": -0.0005916784064003338,
+        "sd": 0.012770451873204653,
+        "halfwidth": 0.01585406828268907,
+        "ci": [
+          -0.016445746689089404,
+          0.015262389876288735
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_prereg_seedlevel": null,
+      "waste_mean_A1": 46818.6,
+      "eff_pen_mean": 0.31212
+    },
+    "1.00": {
+      "seeds_available": 5,
+      "seeds_missing": [],
+      "pairing_ok": true,
+      "realized_sigma_mean": 0.0,
+      "periodic_devices": 81,
+      "a0_e2e_mean": 3023.5,
+      "gain_seedlevel_B": {
+        "n": 5,
+        "mean": 4.88,
+        "sd": 67.10508177478066,
+        "halfwidth": 83.30860639356776,
+        "ci": [
+          -78.42860639356776,
+          88.18860639356775
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "gain_runpaired_A": {
+        "n": 25,
+        "mean": 4.88,
+        "sd": 75.1988031819656,
+        "halfwidth": 29.477930847330516,
+        "ci": [
+          -24.597930847330517,
+          34.357930847330515
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_gap_seedlevel": {
+        "n": 5,
+        "mean": 0.0022821399990584296,
+        "sd": 0.05708432259211089,
+        "halfwidth": 0.07086818518499835,
+        "ci": [
+          -0.06858604518593991,
+          0.07315032518405679
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "rel_gain_seedlevel": {
+        "n": 5,
+        "mean": 0.0018722063748653206,
+        "sd": 0.02229790384201958,
+        "halfwidth": 0.027682065880062078,
+        "ci": [
+          -0.025809859505196757,
+          0.029554272254927398
+        ],
+        "ci_contains_zero": true,
+        "ci_lower_gt_zero": false
+      },
+      "capture_prereg_seedlevel": null,
+      "waste_mean_A1": 84140.6,
+      "eff_pen_mean": 0.56094
+    }
+  },
+  "pairing": {},
+  "norm_defs": {
+    "capture_prereg": "(e2e_A1-e2e_A0)/(e2e_anchor-e2e_A0) —— 分母实测为负，退化留档",
+    "capture_gap": "gain/(arrivals_A0-e2e_A0) —— 未服务缺口补回比例",
+    "rel_gain": "gain/e2e_A0 —— 相对提升，与 R221/R222 的 % 同口径"
+  },
+  "generated_at": "2026-09-18T19:48:56",
+  "verdicts": {
+    "rho_gain": -0.1,
+    "rho_gain_le_-0.8": false,
+    "rho_capture_gap": -0.1,
+    "rho_rel_gain": -0.1,
+    "note": "单调性按**点序号**（即 σ 或 φ 的递增序）计算；对 A 设计，点序＝φ 递增 ⇒ σ̂ 递减。V-C2/σ=1 与 V-A2 的端点结论需单看端点区间。"
+  },
+  "note": "A 设计：键是 φ（周期设备占比），σ̂ 是**实测到达份额**，两者不等；waste_A1/effpen 是**重放侧可见拥塞**的诊断，必须随结果一起报（它是机制不是瑕疵）。"
+}

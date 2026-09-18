@@ -8743,5 +8743,33 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
         "must_not_claim_yet": ("⛔ 在结果出来前不得写任何曲线形状；⛔ 不得用 A 设计主张 V-A1/V-A2；"
                                "⛔ 不得把 φ=0 点当作曲线上的点（该点是恒等）。"),
     },
+    "results_A_2026_09_18": {
+        "when": "2026-09-18 19:48，A 设计扫描 50/50 收工之后（预注册先于结果冻结于 amendment3）",
+        "artifacts": ("新增 tools/r224_plot.py（作图，幂等）→ 开题汇报/fig_r224_gain_vs_sigma.png；"
+                      "权威汇总 logs/r224pa_runs_aggregate.json（tools/r224_aggregate.py 产出，50/50，无缺失种子）；"
+                      "逐条 logs/r224pa_runs/*.json 已入库。"),
+        "seedlevel_paired": {
+            "phi=1.00（shat=0.0000）": "A0=3024  gain=+4.9   95%CI[-78.4, +88.2]  rel=+0.19%  gap=+0.0023  waste=84141",
+            "phi=0.90（shat=0.2013）": "A0=3331  gain=-2.2   95%CI[-55.4, +51.0]  rel=-0.06%  gap=-0.0017  waste=46819",
+            "phi=0.70（shat=0.4074）": "A0=3713  gain=+39.3  95%CI[+18.5, +60.2]  rel=+1.06%  gap=+0.0224  waste=25154",
+            "phi=0.45（shat=0.5866）": "A0=4003  gain=-16.8  95%CI[-80.7, +47.1]  rel=-0.42%  gap=-0.0082  waste=8903",
+            "phi=0.25（shat=0.7165）": "A0=4031  gain=+11.2  95%CI[-65.1, +87.4]  rel=+0.28%  gap=+0.0049  waste=1662",
+        },
+        "judgements": {
+            "V-A1": "　不成立：rho_gain = -0.1（阈值 rho <= -0.8）⇒ 增益与 shat 无单调关系。",
+            "V-A2": "　不成立：shat 最大点（phi=0.25）区间 [-65.1, +87.4] 与 shat=0 点 [-78.4, +88.2] 重叠。",
+            "V-A3": "　不成立：rho_capture_gap = -0.1、rho_rel_gain = -0.1。",
+            "五分钟区间含 0 的个数": "4/5（仅 phi=0.70 排除 0）⇒ 三个判词均为**诚实的阴性**。",
+        },
+        "what_can_be_claimed": ("① 机制在 phi=0.70（shat≈0.41）处有可测的配对增益（+39.3 B，+1.06%，CI 排除 0）；"
+                                "② 其余点位与 0 不可区分；③ 增益量级与 R221/R222 的 +2.6~3.1% 同阶偏小。"),
+        "what_must_not_be_claimed": ("⛔ 不得写「信息代价曲线」，不得由本轮主张 R223 推论 V.2 的单调性；"
+                                     "⛔ 不得跨 phi 比较绝对值（phi 是场景旋钮）；"
+                                     "⛔ phi=1.0 点（shat=0）机制已关闭，不作曲线端点。"),
+        "diagnostics_reported_together": ("重放侧可见拥塞 waste 随 phi 单调上升（phi=1.0: 84141 → phi=0.25: 1662）"
+                                          "⇒ 与 shat 反向共变；它是**机制本身**，须与结果并列报，不得隐去。"),
+        "open": ("V-I（交互项）与成立/失效条件的独立探针**尚未做**（r224 不存到达轨迹、eval_cell 无网关排序开关）"
+                 "⇒ 内容三的恒等式符号预测在本轮**未被检验**。"),
+    },
     "resolution": "r224_regime_sweep_prereg_2026_09_17",
 }
