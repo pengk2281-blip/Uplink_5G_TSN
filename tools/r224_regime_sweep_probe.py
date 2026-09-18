@@ -155,7 +155,7 @@ def penalty_norm_of(sigma, mode):
     return (1.0 / (1.0 - sg)) if sg < 1.0 else 1.0
 
 
-def _install_shaping(env, lam, counter, gate, pen_norm=1.0):
+def _install_shaping(env, lam, counter, gate, pen_norm=1.0, gate_mode="hash"):
     params = env.params
     vq = _VirtualGateway(params)
     state = {"steps": 0}
@@ -165,7 +165,7 @@ def _install_shaping(env, lam, counter, gate, pen_norm=1.0):
 
     def _shaped(self, flows, results_5g, stats_5g=None,
                 _orig=orig_reward, _lam=lam, _ctr=counter, _gate=gate,
-                _pn=float(pen_norm)):
+                _pn=float(pen_norm), _mode=gate_mode):
         raw = _orig(flows, results_5g, stats_5g)
         gen_time = {f.flow_id: f.generation_time for f in flows}
         dev_of = {f.flow_id: int(getattr(f, "device_id", 0)) for f in flows}
@@ -185,7 +185,13 @@ def _install_shaping(env, lam, counter, gate, pen_norm=1.0):
             dev = dev_of.get(fid, 0)
             _ctr["total"] += 1
             _ctr["hist"][dev] = _ctr["hist"].get(dev, 0) + 1
-            if _gate is not None and _flow_key(fid) >= _gate:
+            if _mode == "periodic":
+                # A 设计：只喂**周期设备**的到达（其时刻由设备周期表决定 ⇒ 决策点可重构）；
+                # 事件设备的到达是外生的 ⇒ 属 R223 的 x_t，不进重放。
+                if _gate is not None and int(dev) not in _gate:
+                    _ctr["excluded"] += 1
+                    continue
+            elif _gate is not None and _flow_key(fid) >= _gate:
                 _ctr["excluded"] += 1
                 continue                      # x_t：不可核算，不进重放
             _ctr["seen"] += 1
@@ -206,18 +212,24 @@ def _install_shaping(env, lam, counter, gate, pen_norm=1.0):
     env.reset = types.MethodType(_reset, env)
 
 
-def train_run(lam, sigma, seed, episodes, train_sf, gate="auto", pen_mode="raw"):
+def train_run(lam, sigma, seed, episodes, train_sf, gate="auto", pen_mode="raw",
+              gate_mode="hash", phi=None):
     if gate == "auto":
-        gate = make_gate(sigma)
+        gate = make_gate(sigma) if gate_mode == "hash" else None
     pen_norm = penalty_norm_of(sigma, pen_mode)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     sim = d6.build_sim(SCENARIO, DISTRIBUTION, train_sf)
-    env = r175.build_train_env(sim, DISTRIBUTION, train_sf, TRAIN_PHI, seed)
+    env = r175.build_train_env(sim, DISTRIBUTION, train_sf,
+                               TRAIN_PHI if phi is None else float(phi), seed)
     counter = {"calls": 0, "waste_sum": 0.0, "total": 0, "excluded": 0,
                "seen": 0, "hist": {}}
-    _install_shaping(env, lam, counter, gate, pen_norm)
+    if gate_mode == "periodic":
+        pset = set(int(x) for x in getattr(env.flow_generator, "_periodic_set", set()))
+        counter["periodic_n"] = len(pset)
+        gate = pset
+    _install_shaping(env, lam, counter, gate, pen_norm, gate_mode)
     counter["pen_norm"] = pen_norm
     config = PPOConfig()
     config.state_dim = r175.STATE_DIM_D6
@@ -251,6 +263,46 @@ def _paired_ci(xs, ys):
 # --------------------------------------------------------------------------
 # 校验模式：验证 sigma 旋钮
 # --------------------------------------------------------------------------
+PHI_POINTS = [0.0, 0.25, 0.5, 0.75, 1.0]
+
+
+def validate_phi():
+    """A 设计的旋钮自检（smoke 级）：φ = 周期设备占比 ⇒ σ ≡ 事件流占比。
+    判词：φ=1 时 excluded=0（全喂）｜φ=0 时 seen=0 且 waste=0（机制关闭，恒等）｜
+          σ̂ 随 1-φ 单调不降｜φ=1 时信号非零。"""
+    rows = []
+    for ph in PHI_POINTS:
+        _a, _r, wall, c = train_run(ARM_LAM, ph, 42, EPISODES_SMOKE, TRAIN_SF_SMOKE,
+                                    gate_mode="periodic", phi=ph)
+        tot, exc = c["total"], c["excluded"]
+        shat = (exc / tot) if tot else float("nan")
+        eff = ARM_LAM * c["waste_sum"] / max(1, c["calls"])
+        rows.append({"phi": ph, "n_periodic": c.get("periodic_n"), "total": tot,
+                     "excluded": exc, "sigma_hat": round(shat, 4),
+                     "seen": c["seen"], "waste_sum": round(c["waste_sum"], 1),
+                     "eff_pen": round(eff, 5), "wall_s": round(wall, 1)})
+        print("[R224-validate-phi] phi=%.2f n_periodic=%s sig_hat=%.4f "
+              "excluded=%d seen=%d waste=%.1f 有效惩罚/步=%.5f wall=%.0fs"
+              % (ph, c.get("periodic_n"), shat, exc, c["seen"], c["waste_sum"],
+                 eff, wall), flush=True)
+    sh = [r["sigma_hat"] for r in rows]
+    v = {"V-P1_all_fed_at_phi1": bool(rows[-1]["excluded"] == 0),
+         "V-P2_mechanism_off_at_phi0": bool(rows[0]["seen"] == 0 and rows[0]["waste_sum"] == 0),
+         "V-P3_sigma_hat_monotone_nonincreasing_in_phi": bool(
+             all(sh[i] >= sh[i + 1] - 0.03 for i in range(len(sh) - 1))),
+         "V-P4_signal_at_phi1": bool(rows[-1]["waste_sum"] > 0)}
+    out = {"probe": "R224 phi knob validation (design A: periodic accounting)",
+           "pre_registered": {"definition": "phi = periodic DEVICE share; "
+                              "sigma := share of EVENT (exogenous) arrivals = x_t"},
+           "rows": rows, "verdicts": v,
+           "generated_at": datetime.now().isoformat(timespec="seconds")}
+    p2 = ROOT / "logs" / "r224_phi_validation.json"
+    p2.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("[R224-validate-phi] verdicts: %s" % json.dumps(v, ensure_ascii=False), flush=True)
+    print("[R224-validate-phi] log -> %s" % p2, flush=True)
+    return out
+
+
 def validate_sigma():
     rows = []
     for sg in SIGMA_POINTS:
@@ -293,6 +345,7 @@ def validate_sigma():
 # --------------------------------------------------------------------------
 RUN_DIR = ROOT / "logs" / "r224_runs"
 RUN_TAG = ""
+TAG_KEY = "s"
 
 
 def run_dir():
@@ -301,28 +354,46 @@ def run_dir():
 
 
 def _tag(kind, sigma, seed):
-    return "%s%s_s%03d_seed%d" % (kind, RUN_TAG, int(round(sigma * 100)), seed)
+    return "%s%s_%s%03d_seed%d" % (kind, RUN_TAG, TAG_KEY,
+                                   int(round(sigma * 100)), seed)
 
 
-def run_one(kind, sigma, seed, episodes, train_sf, runs, eval_sf, pen_mode="raw"):
+def eval_cells_of(phi):
+    """按训练工况生成评测格。**训练与评测必须同 φ**，否则比较的不是同一场景。"""
+    return [("phiMAIN", float(phi), "stagger"),
+            ("phiRAND", float(phi), "random_per_device")]
+
+
+def run_one(kind, sigma, seed, episodes, train_sf, runs, eval_sf, pen_mode="raw",
+            gate_mode="hash", phi=None):
     fp = run_dir() / (_tag(kind, sigma, seed) + ".json")
     if fp.exists():
         print("  [skip] %s" % _tag(kind, sigma, seed), flush=True)
         return json.loads(fp.read_text(encoding="utf-8"))
     lam = 0.0 if kind == "A0" else ARM_LAM
-    gate = make_gate(sigma)
-    print("  [run ] %s  train %dep x %dsf  gate=%s"
-          % (_tag(kind, sigma, seed), episodes, train_sf,
-             "all" if gate is None else gate), flush=True)
+    phi_v = float(phi) if phi is not None else TRAIN_PHI
+    gate = make_gate(sigma) if gate_mode == "hash" else None
+    print("  [run ] %s  train %dep x %dsf  gate_mode=%s phi=%s gate=%s"
+          % (_tag(kind, sigma, seed), episodes, train_sf, gate_mode,
+             ("%.2f" % phi_v) if gate_mode == "periodic" else "n/a",
+             "all" if gate is None else "device-set"), flush=True)
     agent, rewards, wall, c = train_run(lam, sigma, seed, episodes, train_sf,
-                                        pen_mode=pen_mode)
-    ev = eval_agent(agent, runs, eval_sf, EVAL_CELLS)
+                                        pen_mode=pen_mode, gate_mode=gate_mode,
+                                        phi=phi_v)
+    cells = eval_cells_of(phi_v) if gate_mode == "periodic" else EVAL_CELLS
+    ev = eval_agent(agent, runs, eval_sf, cells)
     tot, exc = c["total"], c["excluded"]
     rec = {"kind": kind, "lam": lam, "sigma_nominal": sigma, "seed": seed,
+           "design": ("periodic_accounting" if gate_mode == "periodic"
+                      else "hash_thinning"),
+           "gate_mode": gate_mode, "phi": phi_v,
+           "periodic_devices": c.get("periodic_n"),
+           "eval_cols": [x[0] for x in cells],
            "pen_mode": pen_mode, "penalty_norm": c.get("pen_norm", 1.0),
            "run_dir": run_dir().name,
            "realized_sigma": round(exc / tot, 4) if tot else None,
-           "gate": ("all" if make_gate(sigma) is None else make_gate(sigma)),
+           "gate": ("device-set(%s)" % c.get("periodic_n") if gate_mode == "periodic"
+                    else ("all" if make_gate(sigma) is None else make_gate(sigma))),
            "devices_seen": len(c["hist"]),
            "shaping": {"calls": c["calls"], "waste_sum": round(c["waste_sum"], 1),
                        "total": tot, "seen": c["seen"], "excluded": exc},
@@ -377,19 +448,37 @@ def main():
     ap.add_argument("--run-dir", type=str, default="",
                     help="逐条产物目录（默认 logs/r224_runs；修正设计建议单独目录）")
     ap.add_argument("--skip-a0", action="store_true",
-                    help="跳过 A0 训练（A0 的 lam=0 ⇒ 奖励恒为 raw ⇒ 与设计无关，可跨设计复用）")
+                    help="跳过 A0 训练（仅 hash 设计适用：A0 的 lam=0 ⇒ 奖励恒为 raw）")
+    ap.add_argument("--gate-mode", type=str, default="hash",
+                    choices=["hash", "periodic"],
+                    help="hash=首轮设计（按流散列抽稀，σ 为名义份额，**已判定双变量混淆**）；"
+                         "periodic=A 设计（只喂周期设备的到达，σ ≡ 事件流占比，φ=周期设备占比）")
+    ap.add_argument("--phi-points", type=str, default="",
+                    help="A 设计的 φ 工况点（周期设备占比），逗号分隔；默认 PHI_POINTS")
+    ap.add_argument("--validate-phi", action="store_true",
+                    help="只验证 A 设计的 φ 旋钮（smoke 级，约 12 s/点）")
     args = ap.parse_args()
 
     if args.validate_sigma:
         validate_sigma()
         return
+    if args.validate_phi:
+        validate_phi()
+        return
 
-    global RUN_DIR, RUN_TAG
+    global RUN_DIR, RUN_TAG, TAG_KEY
     if args.run_dir:
         RUN_DIR = ROOT / args.run_dir if not os.path.isabs(args.run_dir) else Path(args.run_dir)
-    RUN_TAG = "pn" if args.penalty_norm == "rate" else ""
+    if args.gate_mode == "periodic":
+        RUN_TAG, TAG_KEY = "pa", "phi"
+        if not args.run_dir:
+            RUN_DIR = ROOT / "logs" / "r224pa_runs"
+    else:
+        RUN_TAG = "pn" if args.penalty_norm == "rate" else ""
     sg_pts = [float(x) for x in args.sigma_points.split(",") if x.strip()] or SIGMA_POINTS
+    phi_pts = [float(x) for x in args.phi_points.split(",") if x.strip()] or PHI_POINTS
     seeds = [int(x) for x in args.seeds.split(",") if x.strip()] or SEEDS
+    pts = phi_pts if args.gate_mode == "periodic" else sg_pts
     if args.smoke:
         sg_pts, seeds = [0.0, 1.0], [42]
         episodes, train_sf, runs, eval_sf = (EPISODES_SMOKE, TRAIN_SF_SMOKE,
@@ -398,24 +487,46 @@ def main():
         episodes, train_sf, runs, eval_sf = (EPISODES_FULL, TRAIN_SF_FULL,
                                              RUNS_FULL, EVAL_SF_FULL)
 
-    n_runs = len(seeds) * (1 + len(sg_pts))
+    if args.gate_mode == "periodic":
+        n_runs = len(pts) * len(seeds) * 2      # 每个 φ 的 A0 与 A1 都要重训（A0 依赖 φ）
+    else:
+        n_runs = len(seeds) * (1 + len(pts))
     if not args.sweep:
-        print("\n  设计：penalty_norm=%s（run_tag=%r，目录 %s，skip_a0=%s）"
-              % (args.penalty_norm, RUN_TAG, RUN_DIR.name, args.skip_a0))
-        print("  计划：%d 个 sigma 点 x %d 个种子" % (len(sg_pts), len(seeds)))
-        print("  预计墙钟 ≈ %d x 18.1 min = %.1f h（串行，单进程单线程）"
-              % (n_runs, n_runs * 18.1 / 60))
+        print("\n  设计：gate_mode=%s penalty_norm=%s（tag=%r，目录 %s，skip_a0=%s）"
+              % (args.gate_mode, args.penalty_norm, RUN_TAG, RUN_DIR.name, args.skip_a0))
+        if args.gate_mode == "periodic":
+            print("  A 设计：φ＝周期设备占比 ⇒ σ ≡ 事件流占比；只喂周期设备到达（x_t 被排除）")
+            print("  计划：%d 个 φ 点 x %d 个种子 x 2 臂（A0 依赖 φ，不可复用）"
+                  % (len(pts), len(seeds)))
+        else:
+            print("  计划：%d 个 sigma 点 x %d 个种子" % (len(pts), len(seeds)))
+        print("  预计墙钟 ≈ %d x 9.4 min = %.1f h（串行，单进程单线程，实测 7.19 ms/步）"
+              % (n_runs, n_runs * 9.4 / 60))
         print("\n  加 --sweep 开始；中断后重跑同一条命令即断点续跑。")
         return
 
     t0 = time.time()
+    if args.gate_mode == "periodic":
+        for ph in pts:
+            print("  --- phi=%.2f 开始 ---" % ph, flush=True)
+            if not args.skip_a0:
+                for sd in seeds:
+                    run_one("A0", ph, sd, episodes, train_sf, runs, eval_sf,
+                            gate_mode="periodic", phi=ph)
+            for sd in seeds:
+                run_one("A1", ph, sd, episodes, train_sf, runs, eval_sf,
+                        pen_mode="raw", gate_mode="periodic", phi=ph)
+            print("  --- phi=%.2f 完成 ---" % ph, flush=True)
+        print("\n[A] A 设计扫描完成；判词请走 tools/r224_aggregate.py"
+              "（本文件的汇总段只支持 hash 设计）。", flush=True)
+        return
     if args.skip_a0:
         print("  [skip] A0 训练已跳过（按 --skip-a0：A0 与设计无关，从对照目录读取）",
               flush=True)
     else:
         for sd in seeds:
             run_one("A0", 0.0, sd, episodes, train_sf, runs, eval_sf)
-    for sg in sg_pts:
+    for sg in pts:
         for sd in seeds:
             run_one("A1", sg, sd, episodes, train_sf, runs, eval_sf,
                     pen_mode=args.penalty_norm)

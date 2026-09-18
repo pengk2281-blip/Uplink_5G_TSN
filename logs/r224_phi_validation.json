@@ -1,0 +1,70 @@
+{
+  "probe": "R224 phi knob validation (design A: periodic accounting)",
+  "pre_registered": {
+    "definition": "phi = periodic DEVICE share; sigma := share of EVENT (exogenous) arrivals = x_t"
+  },
+  "rows": [
+    {
+      "phi": 0.0,
+      "n_periodic": 0,
+      "total": 14114,
+      "excluded": 14114,
+      "sigma_hat": 1.0,
+      "seen": 0,
+      "waste_sum": 0.0,
+      "eff_pen": 0.0,
+      "wall_s": 10.9
+    },
+    {
+      "phi": 0.25,
+      "n_periodic": 20,
+      "total": 15784,
+      "excluded": 11817,
+      "sigma_hat": 0.7487,
+      "seen": 3967,
+      "waste_sum": 13.0,
+      "eff_pen": 0.00433,
+      "wall_s": 10.4
+    },
+    {
+      "phi": 0.5,
+      "n_periodic": 40,
+      "total": 15111,
+      "excluded": 9528,
+      "sigma_hat": 0.6305,
+      "seen": 5583,
+      "waste_sum": 44.0,
+      "eff_pen": 0.01467,
+      "wall_s": 10.5
+    },
+    {
+      "phi": 0.75,
+      "n_periodic": 60,
+      "total": 12742,
+      "excluded": 6094,
+      "sigma_hat": 0.4783,
+      "seen": 6648,
+      "waste_sum": 122.0,
+      "eff_pen": 0.04067,
+      "wall_s": 10.5
+    },
+    {
+      "phi": 1.0,
+      "n_periodic": 81,
+      "total": 7586,
+      "excluded": 0,
+      "sigma_hat": 0.0,
+      "seen": 7586,
+      "waste_sum": 253.0,
+      "eff_pen": 0.08433,
+      "wall_s": 10.5
+    }
+  ],
+  "verdicts": {
+    "V-P1_all_fed_at_phi1": true,
+    "V-P2_mechanism_off_at_phi0": true,
+    "V-P3_sigma_hat_monotone_nonincreasing_in_phi": true,
+    "V-P4_signal_at_phi1": true
+  },
+  "generated_at": "2026-09-18T10:31:06"
+}
