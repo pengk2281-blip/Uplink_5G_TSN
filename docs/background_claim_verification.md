@@ -57,7 +57,7 @@
 | 工作 | 它做了什么 | 为什么构成冲击 | 我们的 delta（须如此写） |
 |---|---|---|---|
 | **DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks** ⚠️（出处待钉） | **用 CG 的 starting offsets 影响下游 TSN 的注入时刻**以缓解队列溢出；做 **AoI 感知的"去中心化"调度**（多个**局部 actor** ＋ **中心 GAT critic**） | 它**已经**在"用起始偏移控制注入相位"，且自称 decentralized | 它依赖**学习＋中心 critic**；本课题问的是**不用学习、不依赖中心量**时能保证到什么程度 |
-| **FDRS / GF-CQF**（*IEEE*, doc 10901200） | GF-CQF 架构 ＋ **分布式**实时调度（MARL），agent **在 BS**，输入是"5G 传输性能 ＋ TSN 资源状态" | 它自称 **distributed / decentralized**，也用 GF＋CQF 组合 | 其决策点**仍在网络侧（BS）**且输入是网络侧可观测量 → 与"设备本地信息"不同轴 |
+| **FDRS / GF-CQF**（*Proc. IEEE GLOBECOM 2024*, pp. 1797–1802；doc 10901200） | GF-CQF 架构 ＋ **分布式**实时调度（MARL），agent **在 BS**，输入是"5G 传输性能 ＋ TSN 资源状态" | 它自称 **distributed / decentralized**，也用 GF＋CQF 组合 | 其决策点**仍在网络侧（BS）**且输入是网络侧可观测量 → 与"设备本地信息"不同轴 |
 
 **由此得出一个关键澄清（这是本轮最有用的结论）**：
 
@@ -69,6 +69,26 @@
 
 > 现有跨域工作确实利用了周期结构，但其方式是"**从 CNC／核心网取得全网的调度计划或流的周期与偏移**"，
 > **以网络侧信息为前提**；本课题问的是**去掉这一前提**之后的可达性。
+
+### 四bis. 🔴 FDRS/GF-CQF 全文核实（2026-09-18）——**它比先前判断的更近，且否掉我们两句陈述**
+
+依据：PDF 全文（6 页）。详细对照与改法见 **`docs/neighbor_analysis_globecom2024_fdrs.md`**。
+
+**抽出的关键事实（写评述可直接引）**：每个 BS 一个 agent、**CTDE**（QMIX 式局部 DRQN＋全局 mixing）；
+动作为**每条流的注入时移** `Δ∈{−1,0,…,M−2}`；观测含**本 BS 推演的分配队列矩阵 `Q^n_τ`**
+（由本 BS 注入量推演、按 CQF 槽移位更新；原文明确真实队列因 *partial observability* 不能即时获得）；
+奖励＝成功注入数 ＋ **队列违约惩罚**；约束＝截止期 ＋ `q ≤ N_q`；§II-D 以**装箱类比**称其 NP-hard（**无归约证明**）；
+**到达为每时隙独立 Bernoulli**；**显式令 5G 与 TSN 时隙等长以对齐**；对照 NA/RA/LB，注入率平均 +21%/+22%/+13%。
+
+**由此否掉我们两句过强陈述（必须改）**：
+1. ⛔ 「其**观测范围不含**尚未发生的下游排队状态」——**不成立**：它已用推演队列矩阵补全观测。
+   ⇒ 改写为「以**由本决策点自身注入量推演**的队列矩阵近似之，**因而不含到达不由本决策点决定的分量**」。
+2. ⛔ 「需要**实时全局观测**与训练」——**不成立**：CTDE 正是为**执行期不用全局观测**而设计。
+   ⇒ 改写为「**训练期可用全局信息、执行期仅用本决策点可得的局部信息**」。
+
+**转化成资产**：其 `Q^n_τ` 只含本 BS 注入 ⇒ 对**其他 BS 注入的那部分到达不可见**，
+这正是我们 R223 里 **`x_t` 的一个具体实例** ⇒ 本课题的 `a_t/x_t` 分解**把它的情形作为特例包含**；
+它证明路线**可行**，本课题回答**何时成立、何时失效**。
 
 ---
 
@@ -108,7 +128,7 @@
 | L. Liu, E. G. Larsson, W. Yu, P. Popovski, Č. Stefanović, E. de Carvalho, "Sparse Signal Processing for Grant-Free Massive Connectivity," *IEEE Signal Processing Magazine*, 2018（arXiv:1804.03475） | ⚠️ 卷期页待补 |
 | A. Jacquelin, M. Vilgelm, W. Kellerer, "Grant-Free Access with Multipacket Reception: Analysis and Reinforcement Learning Optimization," *WONS* 2019 | ✅ 会议已核 |
 | "DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks" | ⚠️ **出处/年份待钉** |
-| *（对照最近邻）* H. Liu, M. Li, F. Gu, Q. Li, W. Zhang, S. Guo, "End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks," IEEE（doc 10901200；GF-CQF + FDRS） | ⚠️ 年份/会议待核 |
+| *（对照最近邻）* H. Liu, M. Li, F. Gu, Q. Li, W. Zhang, S. Guo, "End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks," in *Proc. IEEE GLOBECOM 2024*, Cape Town, 8–12 Dec. 2024, pp. 1797–1802. DOI 10.1109/GLOBECOM52923.2024.10901200 | ✅ **已核（2026-09-18，据 PDF 全文）**：年份/会议/页码/DOI 全部确认；单位＝重庆大学＋吉林大学＋北交大 |
 | **复现靶标完整题录**：J. Zhao, T. Wang, H. Tong, N. Yang, C. Yin, D. Niyato, "A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in Industrial Internet of Things Systems," *IEEE TCCN*, vol. 12, pp. 2339–2354, 2026 | ✅ 作者/卷/页已核 |
 
 > ⚠️ **预印本（arXiv:2503.19555、2602.21444、2608.14386）与 IETF 草案**：可作**佐证**，
