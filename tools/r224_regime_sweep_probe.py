@@ -142,7 +142,20 @@ def make_gate(sigma):
     return max(0, min(GATE_MOD, thr))
 
 
-def _install_shaping(env, lam, counter, gate):
+def penalty_norm_of(sigma, mode):
+    """惩罚归一化系数。mode=\"rate\" 时把惩罚从「计数」改成「比率估计」：
+    waste_sf 只统计**可核算流**的丢弃 ⇒ 除以可核算份额 (1-sigma) 后
+    它成为「可核算流中的丢弃率」的无偏估计（重要性加权）。
+    ⚠️ 动机：实测 waste_sum 随 sigma 从 81958 塌到 3.4（σ=0.75），
+    若不归一化，sigma 会**同时**改变信息量与惩罚尺度 ⇒ 双变量混淆。
+    σ=0 时 1/(1-0)=1 ⇒ **与原设计逐位相同**（旧 σ=0 数据可复用）。"""
+    if mode == "raw":
+        return 1.0
+    sg = float(sigma)
+    return (1.0 / (1.0 - sg)) if sg < 1.0 else 1.0
+
+
+def _install_shaping(env, lam, counter, gate, pen_norm=1.0):
     params = env.params
     vq = _VirtualGateway(params)
     state = {"steps": 0}
@@ -151,7 +164,8 @@ def _install_shaping(env, lam, counter, gate):
     slot_dur = float(params.slot_duration_ms)
 
     def _shaped(self, flows, results_5g, stats_5g=None,
-                _orig=orig_reward, _lam=lam, _ctr=counter, _gate=gate):
+                _orig=orig_reward, _lam=lam, _ctr=counter, _gate=gate,
+                _pn=float(pen_norm)):
         raw = _orig(flows, results_5g, stats_5g)
         gen_time = {f.flow_id: f.generation_time for f in flows}
         dev_of = {f.flow_id: int(getattr(f, "device_id", 0)) for f in flows}
@@ -181,7 +195,7 @@ def _install_shaping(env, lam, counter, gate):
         waste = vq.advance(state["steps"] * vq.t_frame)
         _ctr["calls"] += 1
         _ctr["waste_sum"] += waste
-        return raw - _lam * waste
+        return raw - _lam * waste * _pn
 
     def _reset(self, _orig=orig_reset):
         vq.reset()
@@ -192,9 +206,10 @@ def _install_shaping(env, lam, counter, gate):
     env.reset = types.MethodType(_reset, env)
 
 
-def train_run(lam, sigma, seed, episodes, train_sf, gate="auto"):
+def train_run(lam, sigma, seed, episodes, train_sf, gate="auto", pen_mode="raw"):
     if gate == "auto":
         gate = make_gate(sigma)
+    pen_norm = penalty_norm_of(sigma, pen_mode)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -202,7 +217,8 @@ def train_run(lam, sigma, seed, episodes, train_sf, gate="auto"):
     env = r175.build_train_env(sim, DISTRIBUTION, train_sf, TRAIN_PHI, seed)
     counter = {"calls": 0, "waste_sum": 0.0, "total": 0, "excluded": 0,
                "seen": 0, "hist": {}}
-    _install_shaping(env, lam, counter, gate)
+    _install_shaping(env, lam, counter, gate, pen_norm)
+    counter["pen_norm"] = pen_norm
     config = PPOConfig()
     config.state_dim = r175.STATE_DIM_D6
     agent = CMAPPOAgent(config)
@@ -241,12 +257,19 @@ def validate_sigma():
         _a, _r, wall, c = train_run(ARM_LAM, sg, 42, EPISODES_SMOKE, TRAIN_SF_SMOKE)
         tot, exc = c["total"], c["excluded"]
         shat = (exc / tot) if tot else float("nan")
+        # 关键诊断：惩罚的**有效尺度**随 sigma 如何变（raw vs rate 归一化）
+        pn = penalty_norm_of(sg, "rate")
+        eff_raw = ARM_LAM * c["waste_sum"] / max(1, c["calls"])
+        eff_rate = eff_raw * pn
         rows.append({"sigma": sg, "realized_sigma": round(shat, 4), "total": tot,
                      "excluded": exc, "seen": c["seen"],
-                     "waste_sum": round(c["waste_sum"], 1), "wall_s": round(wall, 1)})
-        print("[R224-validate] sigma=%.2f  sig_hat=%.4f  total=%d excluded=%d "
-              "waste_sum=%.1f wall=%.0fs" % (sg, shat, tot, exc, c["waste_sum"], wall),
-              flush=True)
+                     "waste_sum": round(c["waste_sum"], 1), "wall_s": round(wall, 1),
+                     "pen_norm_rate": round(pn, 3),
+                     "eff_pen_raw": round(eff_raw, 5),
+                     "eff_pen_rate": round(eff_rate, 5)})
+        print("[R224-validate] sigma=%.2f  sig_hat=%.4f  waste_sum=%.1f  "
+              "有效惩罚/步 raw=%.5f rate=%.5f (×%.2f) wall=%.0fs"
+              % (sg, shat, c["waste_sum"], eff_raw, eff_rate, pn, wall), flush=True)
     v = {
         "V-K1_zero_at_sigma0": bool(rows[0]["excluded"] == 0),
         "V-K2_realized_close": bool(all(
@@ -268,17 +291,20 @@ def validate_sigma():
 # --------------------------------------------------------------------------
 # 主扫描：逐条落盘、可断点续跑
 # --------------------------------------------------------------------------
+RUN_DIR = ROOT / "logs" / "r224_runs"
+RUN_TAG = ""
+
+
 def run_dir():
-    d = ROOT / "logs" / "r224_runs"
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    return RUN_DIR
 
 
 def _tag(kind, sigma, seed):
-    return "%s_s%03d_seed%d" % (kind, int(round(sigma * 100)), seed)
+    return "%s%s_s%03d_seed%d" % (kind, RUN_TAG, int(round(sigma * 100)), seed)
 
 
-def run_one(kind, sigma, seed, episodes, train_sf, runs, eval_sf):
+def run_one(kind, sigma, seed, episodes, train_sf, runs, eval_sf, pen_mode="raw"):
     fp = run_dir() / (_tag(kind, sigma, seed) + ".json")
     if fp.exists():
         print("  [skip] %s" % _tag(kind, sigma, seed), flush=True)
@@ -288,10 +314,13 @@ def run_one(kind, sigma, seed, episodes, train_sf, runs, eval_sf):
     print("  [run ] %s  train %dep x %dsf  gate=%s"
           % (_tag(kind, sigma, seed), episodes, train_sf,
              "all" if gate is None else gate), flush=True)
-    agent, rewards, wall, c = train_run(lam, sigma, seed, episodes, train_sf)
+    agent, rewards, wall, c = train_run(lam, sigma, seed, episodes, train_sf,
+                                        pen_mode=pen_mode)
     ev = eval_agent(agent, runs, eval_sf, EVAL_CELLS)
     tot, exc = c["total"], c["excluded"]
     rec = {"kind": kind, "lam": lam, "sigma_nominal": sigma, "seed": seed,
+           "pen_mode": pen_mode, "penalty_norm": c.get("pen_norm", 1.0),
+           "run_dir": run_dir().name,
            "realized_sigma": round(exc / tot, 4) if tot else None,
            "gate": ("all" if make_gate(sigma) is None else make_gate(sigma)),
            "devices_seen": len(c["hist"]),
@@ -341,12 +370,24 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="极小规模演练（2 个 sigma x 1 种子）")
     ap.add_argument("--sigma-points", type=str, default="")
     ap.add_argument("--seeds", type=str, default="")
+    ap.add_argument("--penalty-norm", type=str, default="raw",
+                    choices=["raw", "rate"],
+                    help="raw=原设计（惩罚=可核算流的丢弃计数）；"
+                         "rate=修正设计（除以可核算份额 ⇒ 丢弃率的估计）")
+    ap.add_argument("--run-dir", type=str, default="",
+                    help="逐条产物目录（默认 logs/r224_runs；修正设计建议单独目录）")
+    ap.add_argument("--skip-a0", action="store_true",
+                    help="跳过 A0 训练（A0 的 lam=0 ⇒ 奖励恒为 raw ⇒ 与设计无关，可跨设计复用）")
     args = ap.parse_args()
 
     if args.validate_sigma:
         validate_sigma()
         return
 
+    global RUN_DIR, RUN_TAG
+    if args.run_dir:
+        RUN_DIR = ROOT / args.run_dir if not os.path.isabs(args.run_dir) else Path(args.run_dir)
+    RUN_TAG = "pn" if args.penalty_norm == "rate" else ""
     sg_pts = [float(x) for x in args.sigma_points.split(",") if x.strip()] or SIGMA_POINTS
     seeds = [int(x) for x in args.seeds.split(",") if x.strip()] or SEEDS
     if args.smoke:
@@ -359,18 +400,25 @@ def main():
 
     n_runs = len(seeds) * (1 + len(sg_pts))
     if not args.sweep:
-        print("\n  计划：%d 个 sigma 点 x %d 个种子" % (len(sg_pts), len(seeds)))
+        print("\n  设计：penalty_norm=%s（run_tag=%r，目录 %s，skip_a0=%s）"
+              % (args.penalty_norm, RUN_TAG, RUN_DIR.name, args.skip_a0))
+        print("  计划：%d 个 sigma 点 x %d 个种子" % (len(sg_pts), len(seeds)))
         print("  预计墙钟 ≈ %d x 18.1 min = %.1f h（串行，单进程单线程）"
               % (n_runs, n_runs * 18.1 / 60))
         print("\n  加 --sweep 开始；中断后重跑同一条命令即断点续跑。")
         return
 
     t0 = time.time()
-    for sd in seeds:
-        run_one("A0", 0.0, sd, episodes, train_sf, runs, eval_sf)
+    if args.skip_a0:
+        print("  [skip] A0 训练已跳过（按 --skip-a0：A0 与设计无关，从对照目录读取）",
+              flush=True)
+    else:
+        for sd in seeds:
+            run_one("A0", 0.0, sd, episodes, train_sf, runs, eval_sf)
     for sg in sg_pts:
         for sd in seeds:
-            run_one("A1", sg, sd, episodes, train_sf, runs, eval_sf)
+            run_one("A1", sg, sd, episodes, train_sf, runs, eval_sf,
+                    pen_mode=args.penalty_norm)
         print("  --- sigma=%.2f 完成 ---" % sg, flush=True)
 
     recs = {}
