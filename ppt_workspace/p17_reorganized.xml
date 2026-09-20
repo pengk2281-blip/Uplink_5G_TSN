@@ -1,0 +1,77 @@
+<slide id="peA">
+  <style>
+    <fill id="feA">
+      <fillColor color="rgba(255, 255, 255, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <shape width="184.86346456692914" height="21.810944881889764" topLeftX="387.56826771653544" topLeftY="496.7185039370079" presetHandlers="0" type="rect" id="bnY">
+      <content paddingTop="3.6" paddingBottom="3.6" paddingLeft="7.2" paddingRight="7.2" fontSize="12" fontFamily="思源黑体" color="rgba(128, 128, 128, 1)" lineSpacing="multiple:1.2" textAlign="dist">
+        <p textAlign="dist" lineSpacing="multiple:1.2"><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Microsoft YaHei">博学</span><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Arial"> </span><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Microsoft YaHei">慎思</span><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Arial"> </span><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Microsoft YaHei">明辨</span><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Arial"> </span><span color="rgba(128, 128, 128, 1)" fontSize="12" fontFamily="Microsoft YaHei">笃行</span></p>
+      </content>
+    </shape>
+    <shape width="855" height="51.78259842519685" topLeftX="52" topLeftY="29.217401574803148" type="text" id="baB">
+      <fill>
+        <fillColor color="rgba(242, 242, 242, 1)"/>
+      </fill>
+      <content textType="headline" paddingTop="3.6" paddingBottom="3.6" paddingRight="7.2" fontSize="32" fontFamily="Arial" color="rgba(0, 0, 0, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+        <p textAlign="left" lineSpacing="multiple:1.1"><strong><span color="rgba(0, 0, 0, 1)" fontSize="32" fontFamily="Arial">03 </span></strong><strong><span color="rgba(0, 0, 0, 1)" fontSize="32" fontFamily="微软雅黑">研究方案</span></strong></p>
+      </content>
+    </shape>
+    <img id="baW" src="Vq7rbox9Po2u0QxVNMmcv1Fjnlb" width="180.9756692913386" height="40.80354330708661" topLeftX="717.9024409448818" topLeftY="34.21968503937008">
+      <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+    </img>
+    <shape width="216" height="28.75" topLeftX="691" topLeftY="491.63818897637793" type="text" id="baK">
+      <content paddingTop="3.6" paddingBottom="3.6" paddingLeft="7.2" paddingRight="7.086614173228346" fontSize="12" fontFamily="Arial" color="rgba(137, 137, 137, 1)" lineSpacing="multiple:1.2" textAlign="right">
+        <p textAlign="right" lineSpacing="multiple:1.2"><field type="slidenum"><span color="rgba(137, 137, 137, 1)" fontSize="12" fontFamily="Arial">17</span></field></p>
+      </content>
+    </shape>
+    <shape width="800" height="40" topLeftX="52" topLeftY="90" type="text" id="bar">
+      <content verticalAlign="middle" paddingLeft="7.2" fontSize="22" fontFamily="微软雅黑" color="rgba(0, 72, 138, 1)" bold="true" textAlign="left">
+        <p textAlign="left"><strong>算法流程：空口侧虚拟队列引导RL + 网关侧时效批排序</strong></p>
+      </content>
+    </shape>
+    <shape width="400" height="320" topLeftX="50" topLeftY="150" presetHandlers="0" type="rect" id="card_left">
+      <fill>
+        <fillColor color="rgba(245, 248, 255, 1)"/>
+      </fill>
+      <border color="rgba(0, 72, 138, 1)" width="1" lineJoin="miter" miterLimit="10"/>
+      <content paddingTop="15" paddingBottom="15" paddingLeft="18" paddingRight="18" fontSize="14" fontFamily="微软雅黑" color="rgba(31, 35, 41, 1)" lineSpacing="multiple:1.6" textAlign="left">
+        <p textAlign="left" lineSpacing="multiple:1.6"><strong><span color="rgba(0, 72, 138, 1)" fontSize="16">空口侧：虚拟队列引导RL</span></strong></p>
+        <p textAlign="left" lineSpacing="multiple:1.6"><strong>输入：</strong>空口局部观测（碰撞率、成功率等20维）+ 网关静态参数（容量C、窗口W）</p>
+        <p textAlign="left" lineSpacing="multiple:1.6"><strong>过程：</strong></p>
+        <ul listStyle="pptx-bullet">
+          <li><p textAlign="left" lineSpacing="multiple:1.6">基站本地维护虚拟网关影子队列，推演跨子帧排队演化</p></li>
+          <li><p textAlign="left" lineSpacing="multiple:1.6">将超时后果折算为训练奖励，引导RL学习跨帧时效权衡</p></li>
+          <li><p textAlign="left" lineSpacing="multiple:1.6">在线推理仅用空口局部观测，无需跨域实时信令</p></li>
+        </ul>
+        <p textAlign="left" lineSpacing="multiple:1.6"><strong>输出：</strong>各竞争组CTU数量配置</p>
+      </content>
+    </shape>
+    <shape width="400" height="150" topLeftX="510" topLeftY="150" presetHandlers="0" type="rect" id="card_right1">
+      <fill>
+        <fillColor color="rgba(245, 248, 255, 1)"/>
+      </fill>
+      <border color="rgba(0, 72, 138, 1)" width="1" lineJoin="miter" miterLimit="10"/>
+      <content paddingTop="15" paddingBottom="15" paddingLeft="18" paddingRight="18" fontSize="14" fontFamily="微软雅黑" color="rgba(31, 35, 41, 1)" lineSpacing="multiple:1.6" textAlign="left">
+        <p textAlign="left" lineSpacing="multiple:1.6"><strong><span color="rgba(0, 72, 138, 1)" fontSize="16">网关侧：有效到期时间排序</span></strong></p>
+        <p textAlign="left" lineSpacing="multiple:1.6">按流的有效到期时间（生成时间+截止期）升序排序，优先发送即将超时的流</p>
+      </content>
+    </shape>
+    <shape width="400" height="150" topLeftX="510" topLeftY="320" presetHandlers="0" type="rect" id="card_right2">
+      <fill>
+        <fillColor color="rgba(245, 248, 255, 1)"/>
+      </fill>
+      <border color="rgba(0, 72, 138, 1)" width="1" lineJoin="miter" miterLimit="10"/>
+      <content paddingTop="15" paddingBottom="15" paddingLeft="18" paddingRight="18" fontSize="14" fontFamily="微软雅黑" color="rgba(31, 35, 41, 1)" lineSpacing="multiple:1.6" textAlign="left">
+        <p textAlign="left" lineSpacing="multiple:1.6"><strong><span color="rgba(0, 72, 138, 1)" fontSize="16">网关侧：批内最优性</span></strong></p>
+        <p textAlign="left" lineSpacing="multiple:1.6">在TSN离散批处理模型下，通过二分图最大权匹配可证明批排序的离线最优性</p>
+      </content>
+    </shape>
+  </data>
+  <note id="baT">
+    <content>
+      <p textAlign="left">算法流程</p>
+    </content>
+  </note>
+</slide>

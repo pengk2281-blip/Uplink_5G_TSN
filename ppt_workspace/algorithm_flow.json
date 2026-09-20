@@ -1,0 +1,12 @@
+[
+  {
+    "action": "block_replace",
+    "block_id": "bar",
+    "replacement": "<shape width=\"480\" height=\"44\" topLeftX=\"51\" topLeftY=\"92\" type=\"text\"><content verticalAlign=\"top\" paddingTop=\"3.6\" paddingBottom=\"3.6\" paddingLeft=\"7.2\" paddingRight=\"7.2\" fontSize=\"28\" fontFamily=\"微软雅黑\" color=\"rgba(0, 72, 138, 1)\" textAlign=\"left\"><p textAlign=\"left\"><strong>虚拟队列引导的强化学习调度算法</strong></p></content></shape>"
+  },
+  {
+    "action": "block_replace",
+    "block_id": "bap",
+    "replacement": "<shape width=\"500\" height=\"319\" topLeftX=\"40\" topLeftY=\"139\" type=\"text\"><content verticalAlign=\"top\" paddingTop=\"3.6\" paddingBottom=\"3.6\" paddingLeft=\"7.2\" paddingRight=\"7.2\" fontSize=\"18\" fontFamily=\"微软雅黑\" color=\"rgba(0, 0, 0, 1)\" textAlign=\"left\"><p textAlign=\"left\"><strong>【输入】：</strong>空口局部观测统计（碰撞率、成功率等20维），网关静态参数（容量C、新鲜度窗口W）</p><p textAlign=\"left\"><strong>【输出】：</strong>各竞争组CTU数量配置与资源调度结果</p><p textAlign=\"left\"><strong>【过程】：</strong></p><ul listStyle=\"pptx-bullet\"><li><p textAlign=\"left\">基站本地维护虚拟网关影子队列，推演跨子帧排队演化</p></li><li><p textAlign=\"left\">将排队超时后果折算为训练奖励，引导RL学习跨帧时效权衡</p></li><li><p textAlign=\"left\">训练完成后，在线推理仅使用空口局部观测，无需跨域信令</p></li><li><p textAlign=\"left\">网关侧配合时效感知批排序，保障端到端交付成功率</p></li></ul></content></shape>"
+  }
+]

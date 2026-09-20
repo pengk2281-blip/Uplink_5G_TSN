@@ -1,0 +1,100 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>03 研究内容与技术路线</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>08</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>研究内容总览：三层分层协同架构</p>
+      </content>
+    </shape>
+    
+    <!-- 总览框架：三层 -->
+    <!-- 空口层 -->
+    <shape type="rect" topLeftX="80" topLeftY="170" width="800" height="90">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="180" width="200" height="30">
+      <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>研究内容一：空口侧</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="215" width="760" height="40">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+        <p>虚拟队列引导的学习型决策 —— 不增加观测维度，在训练回路中引入虚拟网关影子队列，解决决策视野失配</p>
+      </content>
+    </shape>
+    
+    <!-- 网关层 -->
+    <shape type="rect" topLeftX="80" topLeftY="280" width="800" height="90">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="290" width="200" height="30">
+      <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>研究内容二：网关侧</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="325" width="760" height="40">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+        <p>时效感知批排序机制 —— 利用新鲜度窗口与有效到期时间，逼近离线最优批匹配</p>
+      </content>
+    </shape>
+    
+    <!-- 系统层 -->
+    <shape type="rect" topLeftX="80" topLeftY="390" width="800" height="90">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="400" width="200" height="30">
+      <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>研究内容三：系统层</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="100" topLeftY="435" width="760" height="40">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+        <p>分层协同与适用范围分析 —— 量化信息代价与性能边界，明确不同工况下的适用条件</p>
+      </content>
+    </shape>
+    
+    <!-- 底部统一原则 -->
+    <shape type="text" topLeftX="80" topLeftY="500" width="800" height="30">
+      <content textType="body" fontSize="13" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)" textAlign="center">
+        <p>统一原则：机理划定确定性边界，学习挖掘随机性潜能</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>研究内容总览可以概括为三层分层协同架构。</p>
+      <p>第一层是空口侧，也就是研究内容一：虚拟队列引导的学习型决策。核心思路是不增加观测维度，而是在训练回路中引入虚拟网关影子队列，把下游排队的后果折算成训练信号，解决决策视野失配的问题。</p>
+      <p>第二层是网关侧，也就是研究内容二：时效感知批排序机制。利用新鲜度窗口和有效到期时间，让网关侧的批处理排序尽可能逼近离线最优。</p>
+      <p>第三层是系统层，也就是研究内容三：分层协同与适用范围分析。量化信息代价和性能边界，明确不同工况下方案的适用条件。</p>
+      <p>这三层的统一原则是：机理划定确定性边界，学习挖掘随机性潜能。确定性的部分用机理来保证，随机波动的部分用学习来优化。</p>
+    </content>
+  </note>
+</slide>

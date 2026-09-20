@@ -1,0 +1,135 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>03 研究内容与技术路线</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>12</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>技术路线概览</p>
+      </content>
+    </shape>
+    
+    <!-- 技术路线流程图 -->
+    <!-- 阶段1：建模 -->
+    <shape type="rect" topLeftX="80" topLeftY="180" width="180" height="100">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="190" width="180" height="80">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center" lineSpacing="multiple:1.5">
+        <p><strong>阶段一</strong></p>
+        <p>系统建模</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">POMDP 形式化</span></p>
+      </content>
+    </shape>
+    
+    <!-- 箭头 -->
+    <line startX="260" startY="230" endX="310" endY="230">
+      <border color="rgba(0, 47, 167, 1)" width="2"/>
+      <endArrow type="arrow"/>
+    </line>
+    
+    <!-- 阶段2：算法 -->
+    <shape type="rect" topLeftX="310" topLeftY="180" width="180" height="100">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="310" topLeftY="190" width="180" height="80">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center" lineSpacing="multiple:1.5">
+        <p><strong>阶段二</strong></p>
+        <p>算法设计</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">虚拟队列 + f-EDF</span></p>
+      </content>
+    </shape>
+    
+    <!-- 箭头 -->
+    <line startX="490" startY="230" endX="540" endY="230">
+      <border color="rgba(0, 47, 167, 1)" width="2"/>
+      <endArrow type="arrow"/>
+    </line>
+    
+    <!-- 阶段3：理论 -->
+    <shape type="rect" topLeftX="540" topLeftY="180" width="180" height="100">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="540" topLeftY="190" width="180" height="80">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center" lineSpacing="multiple:1.5">
+        <p><strong>阶段三</strong></p>
+        <p>理论分析</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">最优性 + 边界</span></p>
+      </content>
+    </shape>
+    
+    <!-- 箭头 -->
+    <line startX="720" startY="230" endX="770" endY="230">
+      <border color="rgba(0, 47, 167, 1)" width="2"/>
+      <endArrow type="arrow"/>
+    </line>
+    
+    <!-- 阶段4：验证 -->
+    <shape type="rect" topLeftX="770" topLeftY="180" width="110" height="100">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="770" topLeftY="190" width="110" height="80">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center" lineSpacing="multiple:1.5">
+        <p><strong>阶段四</strong></p>
+        <p>仿真验证</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">多工况对比</span></p>
+      </content>
+    </shape>
+    
+    <!-- 为什么可行 -->
+    <shape type="text" topLeftX="80" topLeftY="330" width="800" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>技术路线为什么可行</p>
+      </content>
+    </shape>
+    <line startX="80" startY="370" endX="880" endY="370">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <shape type="text" topLeftX="80" topLeftY="385" width="800" height="110">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p>· <strong>机理驱动：</strong>虚拟队列仅使用部署期已知参数，不增加运行期信令，符合透明网桥架构约束</p>
+        <p>· <strong>理论支撑：</strong>二分图匹配对偶理论可直接用于证明 f-EDF 最优性，无需自证新近似比</p>
+        <p>· <strong>已有基础：</strong>前期已搭建仿真平台，完成初步可行性验证</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这是整体的技术路线概览。</p>
+      <p>分四个阶段。第一阶段是系统建模，把问题形式化成 POMDP。第二阶段是算法设计，空口侧做虚拟队列引导，网关侧做 f-EDF 批排序。第三阶段是理论分析，证明最优性和适用边界。第四阶段是仿真验证，做多工况对比。</p>
+      <p>为什么说这条技术路线是可行的呢？有三个依据。</p>
+      <p>第一，机理驱动。虚拟队列只用部署期就已知的静态参数，不增加运行期的信令开销，完全符合透明网桥的架构约束。</p>
+      <p>第二，理论支撑。二分图匹配的对偶理论是经典结果，可以直接用来证明 f-EDF 的最优性，不需要我们自己去证明新的近似比，理论风险很低。</p>
+      <p>第三，已有基础。我们前期已经搭建了仿真平台，完成了初步的可行性验证。</p>
+    </content>
+  </note>
+</slide>

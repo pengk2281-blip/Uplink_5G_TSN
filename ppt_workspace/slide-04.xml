@@ -1,0 +1,125 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>01 研究背景与意义</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>04</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>5G-TSN 融合架构下的跨域调度挑战</p>
+      </content>
+    </shape>
+    
+    <!-- 左侧：架构示意（用形状画） -->
+    <shape type="rect" topLeftX="80" topLeftY="170" width="200" height="80">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="80" topLeftY="190" width="200" height="40">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+        <p>工业设备</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">传感器 / 控制器</span></p>
+      </content>
+    </shape>
+    
+    <!-- 箭头1 -->
+    <line startX="280" startY="210" endX="340" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="2"/>
+      <endArrow type="arrow"/>
+    </line>
+    
+    <shape type="rect" topLeftX="340" topLeftY="170" width="200" height="80">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="340" topLeftY="190" width="200" height="40">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+        <p>5G 空口</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">免授权接入 / 资源调度</span></p>
+      </content>
+    </shape>
+    
+    <!-- 箭头2 -->
+    <line startX="540" startY="210" endX="600" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="2"/>
+      <endArrow type="arrow"/>
+    </line>
+    
+    <shape type="rect" topLeftX="600" topLeftY="170" width="200" height="80">
+      <fill>
+        <fillColor color="rgba(232, 228, 220, 1)"/>
+      </fill>
+    </shape>
+    <shape type="text" topLeftX="600" topLeftY="190" width="200" height="40">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+        <p>TSN 网关</p>
+        <p><span fontSize="11" color="rgba(107, 114, 128, 1)">门控调度 / 确定性转发</span></p>
+      </content>
+    </shape>
+    
+    <!-- 挑战点 -->
+    <shape type="text" topLeftX="80" topLeftY="290" width="800" height="30">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>两大核心挑战</p>
+      </content>
+    </shape>
+    <line startX="80" startY="325" endX="880" endY="325">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 挑战1 -->
+    <shape type="text" topLeftX="80" topLeftY="345" width="400" height="120">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>挑战一：空口多址与碰撞</strong></p>
+        <p>海量设备并发上行，免授权接入下的碰撞与重传导致时延不确定。</p>
+      </content>
+    </shape>
+    
+    <!-- 挑战2 -->
+    <shape type="text" topLeftX="500" topLeftY="345" width="400" height="120">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>挑战二：跨域失配</strong></p>
+        <p>5G 空口以毫秒为步长决策，TSN 网关排队在数毫秒后才显现，时间尺度失配。</p>
+      </content>
+    </shape>
+    
+    <!-- 底部 -->
+    <line startX="80" startY="490" endX="880" endY="490">
+      <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="500" width="600" height="20">
+      <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+        <p>3GPP R16/R17 透明网桥架构：5G 与 TSN 之间无动态控制信令</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这是 5G-TSN 融合的典型架构。工业设备的数据经过 5G 空口，再由 TSN 网关转发到控制器。</p>
+      <p>这里有两个核心挑战。第一个是空口侧的多址接入问题，海量设备并发上行，免授权接入下的碰撞和重传会导致时延不确定。</p>
+      <p>第二个是跨域失配问题。5G 空口是以毫秒为步长做决策的，而 TSN 网关的排队超时往往在数毫秒之后才显现出来。这两个环节的时间尺度不匹配，空口侧的决策看不到下游网关的状态。</p>
+      <p>而且根据 3GPP R16/R17 的透明网桥架构，5G 和 TSN 之间没有动态控制信令，这进一步加剧了跨域协调的难度。</p>
+    </content>
+  </note>
+</slide>

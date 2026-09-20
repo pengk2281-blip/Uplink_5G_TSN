@@ -1,0 +1,96 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>01 研究背景与意义</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>03</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题（判断句） -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>工业物联网对端到端确定性提出严苛要求</p>
+      </content>
+    </shape>
+    
+    <!-- 左侧：核心矛盾 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="380" height="280">
+      <content textType="body" fontSize="16" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.8">
+        <p>智能制造、工业自动化等场景中，海量传感器与控制器通过无线链路进行数据交互。</p>
+        <p>闭环控制业务要求毫秒级时延与极低抖动，传统尽力而为的网络无法满足。</p>
+        <p>5G 与时间敏感网络（TSN）融合，成为工业确定性通信的关键技术路径。</p>
+      </content>
+    </shape>
+    
+    <!-- 右侧：关键指标 -->
+    <shape type="text" topLeftX="500" topLeftY="170" width="80" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>关键指标</p>
+      </content>
+    </shape>
+    <line startX="500" startY="210" endX="860" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <shape type="text" topLeftX="500" topLeftY="230" width="180" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.5">
+        <p><strong>端到端时延</strong></p>
+        <p><span fontSize="22" color="rgba(0, 47, 167, 1)">1~10 ms</span></p>
+      </content>
+    </shape>
+    
+    <shape type="text" topLeftX="700" topLeftY="230" width="180" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.5">
+        <p><strong>时延抖动</strong></p>
+        <p><span fontSize="22" color="rgba(0, 47, 167, 1)">&lt; 100 μs</span></p>
+      </content>
+    </shape>
+    
+    <shape type="text" topLeftX="500" topLeftY="310" width="180" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.5">
+        <p><strong>可靠性</strong></p>
+        <p><span fontSize="22" color="rgba(0, 47, 167, 1)">99.999%</span></p>
+      </content>
+    </shape>
+    
+    <shape type="text" topLeftX="700" topLeftY="310" width="180" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.5">
+        <p><strong>连接密度</strong></p>
+        <p><span fontSize="22" color="rgba(0, 47, 167, 1)">10⁵/km²</span></p>
+      </content>
+    </shape>
+    
+    <!-- 底部来源 -->
+    <line startX="80" startY="490" endX="880" endY="490">
+      <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="500" width="600" height="20">
+      <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+        <p>来源：3GPP TS 22.104 工业自动化服务需求</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>首先介绍研究背景。工业物联网，尤其是智能制造和工业自动化场景，对通信网络提出了非常严苛的确定性要求。</p>
+      <p>具体来说，闭环控制业务要求端到端时延在 1 到 10 毫秒量级，时延抖动要小于 100 微秒，可靠性要达到五个九，同时还要支持每平方公里十万级的连接密度。</p>
+      <p>传统的尽力而为的网络架构根本无法满足这些要求。5G 与时间敏感网络，也就是 TSN 的融合，被认为是实现工业确定性通信的关键技术路径。</p>
+    </content>
+  </note>
+</slide>

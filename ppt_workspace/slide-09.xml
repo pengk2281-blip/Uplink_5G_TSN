@@ -1,0 +1,75 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>03 研究内容与技术路线</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>09</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>研究内容一：虚拟队列引导的学习型决策</p>
+      </content>
+    </shape>
+    
+    <!-- 问题 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="800" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>拟解决的问题</p>
+      </content>
+    </shape>
+    <line startX="80" startY="210" endX="880" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <shape type="text" topLeftX="80" topLeftY="225" width="800" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p>空口侧 RL 智能体仅能观测当前子帧的空口统计，无法感知下游网关的排队积压；而超时丢包的后果往往在数帧之后才显现，导致奖励信号稀疏、梯度弥散。</p>
+      </content>
+    </shape>
+    
+    <!-- 方法 -->
+    <shape type="text" topLeftX="80" topLeftY="310" width="800" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>拟采用的方法</p>
+      </content>
+    </shape>
+    <line startX="80" startY="350" endX="880" endY="350">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <shape type="text" topLeftX="80" topLeftY="365" width="800" height="120">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>1. POMDP 形式化：</strong>将跨帧排队演化建模为部分可观测马尔可夫决策过程</p>
+        <p><strong>2. 虚拟影子队列：</strong>利用基站本地解码时间戳，确定性推演虚拟网关状态，无需运行期跨域信令</p>
+        <p><strong>3. 训练回路改造：</strong>将虚拟队列的时效演化作为奖励塑形项注入，让智能体学到长程后果</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>先看研究内容一，也就是空口侧的虚拟队列引导学习型决策。</p>
+      <p>要解决的问题是：空口侧的 RL 智能体只能观测当前子帧的空口统计，看不到下游网关的排队积压。而超时丢包的后果往往在好几帧之后才显现出来，导致奖励信号很稀疏，梯度容易弥散。</p>
+      <p>我们拟采用的方法分三步。第一步，把跨帧排队演化建模成部分可观测马尔可夫决策过程，也就是 POMDP，把问题形式化。</p>
+      <p>第二步，构建虚拟影子队列。利用基站本地就能拿到的解码时间戳，确定性地推演虚拟网关的状态。这个推演只在训练期做，在线推理时不需要，所以不增加运行期的信令开销。</p>
+      <p>第三步，改造训练回路。把虚拟队列的时效演化作为奖励塑形项注入进去，让智能体在训练时就能学到长程的后果。在线运行时，观测维度和原来一样，不增加额外开销。</p>
+    </content>
+  </note>
+</slide>

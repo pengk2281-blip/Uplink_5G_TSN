@@ -1,0 +1,1434 @@
+<presentation id="SgWysuljUlJWC2d77XocjIMAnpg" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>面向5G-TSN混合流的虚拟队列引导强化学习调度研究</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pii">
+    <style>
+      <fill id="fii">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="960" height="80" topLeftX="0" topLeftY="0" presetHandlers="0" type="rect" id="bRw">
+        <fill>
+          <fillColor color="rgba(0, 47, 167, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bRR" startX="80" startY="200" endX="200.00416659433122" endY="200">
+        <border color="rgba(0, 47, 167, 1)" width="3"/>
+      </line>
+      <shape width="800" height="90" topLeftX="80" topLeftY="220" type="text" id="bRE">
+        <content textType="title" fontSize="36" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>面向 5G-TSN 混合流的虚拟队列引导</p>
+          <p>强化学习调度研究</p>
+        </content>
+      </shape>
+      <shape width="600" height="40" topLeftX="80" topLeftY="330" type="text" id="bRd">
+        <content fontSize="18" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p>硕士学位论文开题报告</p>
+        </content>
+      </shape>
+      <shape width="400" height="80" topLeftX="80" topLeftY="440" type="text" id="bRe">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p>汇报人：XXX</p>
+          <p>指导教师：XXX 教授</p>
+          <p>XXX 学院 · 信息与通信工程</p>
+        </content>
+      </shape>
+      <shape width="200" height="30" topLeftX="680" topLeftY="480" type="text" id="bRZ">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>2026 年 9 月</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bRm">
+      <content>
+        <p>各位老师好。我今天汇报的题目是《面向 5G-TSN 混合流的虚拟队列引导强化学习调度研究》。</p>
+        <p>这项研究关注的是 5G 与 TSN 融合场景下，工业混合业务的上行调度问题。</p>
+        <p>下面我从研究背景、现状、问题、方案、可行性等几个方面展开汇报。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piV">
+    <style>
+      <fill id="fiV">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bRr" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bRc">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>目 录</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bRz">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="80" height="36" topLeftX="120" topLeftY="110" type="text" id="bRf">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>01</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="110" type="text" id="bRK">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究背景与意义</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="145" type="text" id="bRX">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>5G-TSN 融合场景下的工业确定性调度需求</p>
+        </content>
+      </shape>
+      <line id="bRg" startX="120" startY="180" endX="840.0006944441096" endY="180">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="200" type="text" id="bRN">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="200" type="text" id="bRt">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究现状与问题提出</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="235" type="text" id="bRQ">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>现有方案局限与决策视野失配问题</p>
+        </content>
+      </shape>
+      <line id="bRG" startX="120" startY="270" endX="840.0006944441096" endY="270">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="290" type="text" id="bRH">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="290" type="text" id="bRM">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="325" type="text" id="bRb">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>三个研究内容与分层协同技术路线</p>
+        </content>
+      </shape>
+      <line id="bRi" startX="120" startY="360" endX="840.0006944441096" endY="360">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="380" type="text" id="bRB">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>04</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="380" type="text" id="bRa">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>可行性分析与研究基础</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="415" type="text" id="bRJ">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>理论可行性、技术可行性与前期研究基础</p>
+        </content>
+      </shape>
+      <line id="bRL" startX="120" startY="450" endX="840.0006944441096" endY="450">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="470" type="text" id="bRT">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>05</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="470" type="text" id="bRI">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>预期成果与进度安排</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bRO">
+      <content>
+        <p>今天的汇报分为五个部分。</p>
+        <p>首先介绍研究背景与意义，说明为什么 5G-TSN 融合场景下的确定性调度是一个值得研究的问题。</p>
+        <p>然后梳理研究现状，指出现有方案的局限，引出本研究要解决的核心问题。</p>
+        <p>第三部分介绍具体的研究内容和技术路线。</p>
+        <p>第四部分从理论和技术两个维度论证可行性，并汇报已有的研究基础。</p>
+        <p>最后说明预期成果和进度安排。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piv">
+    <style>
+      <fill id="fiv">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bRP" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bRo">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>01 研究背景与意义</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bRy">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bRs">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>工业物联网对端到端确定性提出严苛要求</p>
+        </content>
+      </shape>
+      <shape width="380" height="280" topLeftX="80" topLeftY="170" type="text" id="bRk">
+        <content fontSize="16" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.8">
+          <p>智能制造、工业自动化等场景中，海量传感器与控制器通过无线链路进行数据交互。</p>
+          <p>闭环控制业务要求毫秒级时延与极低抖动，传统尽力而为的网络无法满足。</p>
+          <p>5G 与时间敏感网络（TSN）融合，成为工业确定性通信的关键技术路径。</p>
+        </content>
+      </shape>
+      <shape width="80" height="36" topLeftX="500" topLeftY="170" type="text" id="bRl">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>关键指标</p>
+        </content>
+      </shape>
+      <line id="bRA" startX="500" startY="210" endX="860.0013888862097" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="180" height="60" topLeftX="500" topLeftY="230" type="text" id="bRj">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>端到端时延</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">1~10 ms</span></p>
+        </content>
+      </shape>
+      <shape width="180" height="60" topLeftX="700" topLeftY="230" type="text" id="bRW">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>时延抖动</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">&lt; 100 μs</span></p>
+        </content>
+      </shape>
+      <shape width="180" height="60" topLeftX="500" topLeftY="310" type="text" id="bRh">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>可靠性</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">99.999%</span></p>
+        </content>
+      </shape>
+      <shape width="180" height="60" topLeftX="700" topLeftY="310" type="text" id="bRu">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>连接密度</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">10⁵/km²</span></p>
+        </content>
+      </shape>
+      <line id="bRC" startX="80" startY="490" endX="880.0006249997559" endY="490">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="600" height="20" topLeftX="80" topLeftY="500" type="text" id="bRp">
+        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>来源：3GPP TS 22.104 工业自动化服务需求</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bRx">
+      <content>
+        <p>首先介绍研究背景。工业物联网，尤其是智能制造和工业自动化场景，对通信网络提出了非常严苛的确定性要求。</p>
+        <p>具体来说，闭环控制业务要求端到端时延在 1 到 10 毫秒量级，时延抖动要小于 100 微秒，可靠性要达到五个九，同时还要支持每平方公里十万级的连接密度。</p>
+        <p>传统的尽力而为的网络架构根本无法满足这些要求。5G 与时间敏感网络，也就是 TSN 的融合，被认为是实现工业确定性通信的关键技术路径。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pia">
+    <style>
+      <fill id="fia">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bRY" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bRv">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>01 研究背景与意义</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bee">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>04</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bem">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>5G-TSN 融合架构下的跨域调度挑战</p>
+        </content>
+      </shape>
+      <shape width="200" height="80" topLeftX="80" topLeftY="170" presetHandlers="0" type="rect" id="bRn">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="40" topLeftX="80" topLeftY="190" type="text" id="bRF">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p>工业设备</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">传感器 / 控制器</span></p>
+        </content>
+      </shape>
+      <line id="beE" startX="280" startY="210" endX="340.00833275470995" endY="210">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="200" height="80" topLeftX="340" topLeftY="170" presetHandlers="0" type="rect" id="bew">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="40" topLeftX="340" topLeftY="190" type="text" id="beh">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p>5G 空口</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">免授权接入 / 资源调度</span></p>
+        </content>
+      </shape>
+      <line id="bRV" startX="540" startY="210" endX="600.00833275471" endY="210">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="200" height="80" topLeftX="600" topLeftY="170" presetHandlers="0" type="rect" id="bRD">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="40" topLeftX="600" topLeftY="190" type="text" id="bRq">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p>TSN 网关</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">门控调度 / 确定性转发</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="30" topLeftX="80" topLeftY="290" type="text" id="beZ">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>两大核心挑战</p>
+        </content>
+      </shape>
+      <line id="bel" startX="80" startY="325" endX="880.0006249997559" endY="325">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="120" topLeftX="80" topLeftY="345" type="text" id="bRS">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>挑战一：空口多址与碰撞</strong></p>
+          <p>海量设备并发上行，免授权接入下的碰撞与重传导致时延不确定。</p>
+        </content>
+      </shape>
+      <shape width="400" height="120" topLeftX="500" topLeftY="345" type="text" id="bRU">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>挑战二：跨域失配</strong></p>
+          <p>5G 空口以毫秒为步长决策，TSN 网关排队在数毫秒后才显现，时间尺度失配。</p>
+        </content>
+      </shape>
+      <line id="beR" startX="80" startY="490" endX="880.0006249997559" endY="490">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="600" height="20" topLeftX="80" topLeftY="500" type="text" id="bed">
+        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>3GPP R16/R17 透明网桥架构：5G 与 TSN 之间无动态控制信令</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bey">
+      <content>
+        <p>这是 5G-TSN 融合的典型架构。工业设备的数据经过 5G 空口，再由 TSN 网关转发到控制器。</p>
+        <p>这里有两个核心挑战。第一个是空口侧的多址接入问题，海量设备并发上行，免授权接入下的碰撞和重传会导致时延不确定。</p>
+        <p>第二个是跨域失配问题。5G 空口是以毫秒为步长做决策的，而 TSN 网关的排队超时往往在数毫秒之后才显现出来。这两个环节的时间尺度不匹配，空口侧的决策看不到下游网关的状态。</p>
+        <p>而且根据 3GPP R16/R17 的透明网桥架构，5G 和 TSN 之间没有动态控制信令，这进一步加剧了跨域协调的难度。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piW">
+    <style>
+      <fill id="fiW">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="beP" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="beo">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>02 研究现状与问题提出</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bet">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>05</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bes">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>空口确定性调度方案的技术路线</p>
+        </content>
+      </shape>
+      <shape width="240" height="36" topLeftX="80" topLeftY="170" type="text" id="bek">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>静态配置类</p>
+        </content>
+      </shape>
+      <line id="bez" startX="80" startY="210" endX="320.00208332429116" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="240" height="200" topLeftX="80" topLeftY="225" type="text" id="bef">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>代表：</strong>CG/SPS 半静态配置</p>
+          <p><strong>特点：</strong>逐流配置时频资源</p>
+          <p><strong>优势：</strong>确定性强、时延有界</p>
+          <p><strong>局限：</strong>海量设备下配置开销大，动态设备重配置脆弱</p>
+        </content>
+      </shape>
+      <shape width="240" height="36" topLeftX="360" topLeftY="170" type="text" id="beA">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>免授权接入类</p>
+        </content>
+      </shape>
+      <line id="bej" startX="360" startY="210" endX="600.0020833242911" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="240" height="200" topLeftX="360" topLeftY="225" type="text" id="beW">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>代表：</strong>MCG-GF-NOMA</p>
+          <p><strong>特点：</strong>共享资源池、竞争接入</p>
+          <p><strong>优势：</strong>免逐流配置、支持海量连接</p>
+          <p><strong>局限：</strong>碰撞与重传导致时延不确定，周期流相位对齐加剧拥塞</p>
+        </content>
+      </shape>
+      <shape width="240" height="36" topLeftX="640" topLeftY="170" type="text" id="beT">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>学习增强类</p>
+        </content>
+      </shape>
+      <line id="beu" startX="640" startY="210" endX="880.0020833242911" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="240" height="200" topLeftX="640" topLeftY="225" type="text" id="beC">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>代表：</strong>CMA-PPO 等 RL 方案</p>
+          <p><strong>特点：</strong>基于历史统计自适应调参</p>
+          <p><strong>优势：</strong>无需精确模型、自适应信道波动</p>
+          <p><strong>局限：</strong>单子帧局部观测，无法感知跨帧排队演化</p>
+        </content>
+      </shape>
+      <line id="bep" startX="80" startY="470" endX="880.0006249997559" endY="470">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="30" topLeftX="80" topLeftY="480" type="text" id="beb">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+          <p><strong>共性局限：</strong>现有方案多面向纯事件流或单域优化，未充分考虑混合流下的跨层失配问题</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bex">
+      <content>
+        <p>空口确定性调度的技术路线大致可以分为三类。</p>
+        <p>第一类是静态配置类，比如 3GPP 的 CG/SPS 半静态配置，给每条流逐流配置时频资源。它的优点是确定性强、时延有界，但在海量设备场景下配置开销太大，而且设备动态加入退出时重配置很脆弱。</p>
+        <p>第二类是免授权接入类，比如 MCG-GF-NOMA。它用共享资源池承载海量设备竞争接入，不需要逐流配置。但问题是碰撞和重传会导致时延不确定，尤其是周期流相位对齐的时候，会加剧拥塞。</p>
+        <p>第三类是学习增强类，比如用强化学习 CMA-PPO 之类的方案，基于历史统计自适应调参。它不需要精确模型，能适应信道波动，但问题是它只有单子帧的局部观测，看不到跨帧的排队演化。</p>
+        <p>这三类方案的共性局限是，大多面向纯事件流或者单域优化，没有充分考虑混合流下的跨层失配问题。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piN">
+    <style>
+      <fill id="fiN">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="beO" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="beG">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>02 研究现状与问题提出</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="beB">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>06</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="beX">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>跨域调度研究现状与核心缺口</p>
+        </content>
+      </shape>
+      <shape width="380" height="36" topLeftX="80" topLeftY="170" type="text" id="beJ">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>现有跨域联合调度方案</p>
+        </content>
+      </shape>
+      <line id="bei" startX="80" startY="210" endX="460.0013157871956" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="380" height="180" topLeftX="80" topLeftY="230" type="text" id="beI">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>假设前提：</strong>全局信息可获取、可跨域协调</p>
+          <p><strong>典型方案：</strong>跨域集中调度、联合优化</p>
+          <p><strong>优势：</strong>理论上可逼近全局最优</p>
+          <p><strong>局限：</strong></p>
+          <p>· 依赖运行期跨域控制信令</p>
+          <p>· 透明网桥架构下难以落地</p>
+          <p>· 海量动态设备下配置开销大</p>
+        </content>
+      </shape>
+      <shape width="380" height="36" topLeftX="500" topLeftY="170" type="text" id="beK">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>本研究关注的核心缺口</p>
+        </content>
+      </shape>
+      <line id="beH" startX="500" startY="210" endX="880.0013157871956" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="380" height="180" topLeftX="500" topLeftY="230" type="text" id="ber">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>现实约束：</strong>透明网桥 + 免逐流配置</p>
+          <p><strong>已有工作的盲区：</strong></p>
+          <p>· 空口决策看不到下游网关排队</p>
+          <p>· 周期流相位对齐引发非随机拥塞</p>
+          <p>· 单子帧决策视野与跨帧排队失配</p>
+          <p>· 仅局部信息下的确定性调度方法缺失</p>
+        </content>
+      </shape>
+      <line id="bea" startX="80" startY="440" endX="880.0006249997559" endY="440">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="60" topLeftX="80" topLeftY="455" type="text" id="beg">
+        <content fontSize="16" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" lineSpacing="multiple:1.6">
+          <p><strong>核心科学问题：</strong>在仅具备局部信息、无运行期跨域信令的约束下，如何利用业务周期结构提升端到端调度性能？</p>
+        </content>
+      </shape>
+    </data>
+    <note id="beQ">
+      <content>
+        <p>再看跨域调度的研究现状。</p>
+        <p>现有的跨域联合调度方案，大多假设全局信息可以获取、可以跨域协调，理论上能逼近全局最优。但问题是，它们依赖运行期的跨域控制信令，在 3GPP 透明网桥架构下很难落地，而且海量动态设备下配置开销太大。</p>
+        <p>而在现实约束下——也就是透明网桥加免逐流配置的场景——现有工作存在几个明显的盲区：空口决策看不到下游网关排队；周期流相位对齐会引发非随机拥塞；单子帧决策视野和跨帧排队失配；仅局部信息下的确定性调度方法是缺失的。</p>
+        <p>这就引出了本研究的核心科学问题：在仅具备局部信息、无运行期跨域信令的约束下，如何利用业务周期结构提升端到端调度性能？</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piD">
+    <style>
+      <fill id="fiD">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="beS" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="beU">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>02 研究现状与问题提出</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bER">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>07</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bec">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究问题与研究目标</p>
+        </content>
+      </shape>
+      <shape width="800" height="60" topLeftX="80" topLeftY="170" type="text" id="beY">
+        <content fontSize="17" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" lineSpacing="multiple:1.6">
+          <p><strong>研究问题：</strong>在 5G-TSN 透明网桥架构下，空口侧仅能观测本地空口统计、无运行期跨域信令，如何利用工业业务的周期结构，提升端到端确定性调度性能？</p>
+        </content>
+      </shape>
+      <line id="bev" startX="80" startY="260" endX="880.0006249997559" endY="260">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="36" topLeftX="80" topLeftY="275" type="text" id="beN">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>研究目标</p>
+        </content>
+      </shape>
+      <shape width="40" height="36" topLeftX="80" topLeftY="330" type="text" id="ben">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>1</p>
+        </content>
+      </shape>
+      <shape width="750" height="60" topLeftX="130" topLeftY="330" type="text" id="beF">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>建立混合业务流的端到端时效演化模型</strong>，形式化刻画单子帧决策视野与下游网关跨帧排队的耦合关系</p>
+        </content>
+      </shape>
+      <shape width="40" height="36" topLeftX="80" topLeftY="400" type="text" id="beM">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>2</p>
+        </content>
+      </shape>
+      <shape width="750" height="60" topLeftX="130" topLeftY="400" type="text" id="beV">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>提出分层确定性调度方法</strong>：空口侧利用虚拟队列引导学习型决策，网关侧设计时效感知批排序机制</p>
+        </content>
+      </shape>
+      <shape width="40" height="36" topLeftX="80" topLeftY="470" type="text" id="beD">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>3</p>
+        </content>
+      </shape>
+      <shape width="750" height="60" topLeftX="130" topLeftY="470" type="text" id="beq">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>分析方案的适用边界与信息代价</strong>，明确在不同负载与业务混合比例下的性能极限与条件</p>
+        </content>
+      </shape>
+    </data>
+    <note id="beL">
+      <content>
+        <p>这是本研究要解决的核心问题和研究目标。</p>
+        <p>研究问题就是：在 5G-TSN 透明网桥架构下，空口侧只能观测本地空口统计，没有运行期的跨域信令，如何利用工业业务的周期结构，提升端到端确定性调度性能？</p>
+        <p>围绕这个问题，我们设了三个研究目标。第一，建立混合业务流的端到端时效演化模型，把单子帧决策视野和下游网关跨帧排队的耦合关系形式化地刻画出来。</p>
+        <p>第二，提出分层确定性调度方法。空口侧用虚拟队列引导学习型决策，网关侧设计时效感知的批排序机制。</p>
+        <p>第三，分析方案的适用边界与信息代价，明确在不同负载和业务混合比例下，性能极限在哪里、需要什么条件。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piS">
+    <style>
+      <fill id="fiS">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bEm" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bEy">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>03 研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bEs">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>08</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bEd">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究内容总览：三层分层协同架构</p>
+        </content>
+      </shape>
+      <shape width="800" height="90" topLeftX="80" topLeftY="170" presetHandlers="0" type="rect" id="bEl">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="30" topLeftX="100" topLeftY="180" type="text" id="bEA">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>研究内容一：空口侧</p>
+        </content>
+      </shape>
+      <shape width="760" height="40" topLeftX="100" topLeftY="215" type="text" id="bEZ">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p>虚拟队列引导的学习型决策 —— 不增加观测维度，在训练回路中引入虚拟网关影子队列，解决决策视野失配</p>
+        </content>
+      </shape>
+      <shape width="800" height="90" topLeftX="80" topLeftY="280" presetHandlers="0" type="rect" id="bEu">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="30" topLeftX="100" topLeftY="290" type="text" id="bEC">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>研究内容二：网关侧</p>
+        </content>
+      </shape>
+      <shape width="760" height="40" topLeftX="100" topLeftY="325" type="text" id="bEE">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p>时效感知批排序机制 —— 利用新鲜度窗口与有效到期时间，逼近离线最优批匹配</p>
+        </content>
+      </shape>
+      <shape width="800" height="90" topLeftX="80" topLeftY="390" presetHandlers="0" type="rect" id="bEw">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="30" topLeftX="100" topLeftY="400" type="text" id="bEh">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>研究内容三：系统层</p>
+        </content>
+      </shape>
+      <shape width="760" height="40" topLeftX="100" topLeftY="435" type="text" id="bEx">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p>分层协同与适用范围分析 —— 量化信息代价与性能边界，明确不同工况下的适用条件</p>
+        </content>
+      </shape>
+      <shape width="800" height="30" topLeftX="80" topLeftY="500" type="text" id="bEP">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)" textAlign="center">
+          <p>统一原则：机理划定确定性边界，学习挖掘随机性潜能</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bEe">
+      <content>
+        <p>研究内容总览可以概括为三层分层协同架构。</p>
+        <p>第一层是空口侧，也就是研究内容一：虚拟队列引导的学习型决策。核心思路是不增加观测维度，而是在训练回路中引入虚拟网关影子队列，把下游排队的后果折算成训练信号，解决决策视野失配的问题。</p>
+        <p>第二层是网关侧，也就是研究内容二：时效感知批排序机制。利用新鲜度窗口和有效到期时间，让网关侧的批处理排序尽可能逼近离线最优。</p>
+        <p>第三层是系统层，也就是研究内容三：分层协同与适用范围分析。量化信息代价和性能边界，明确不同工况下方案的适用条件。</p>
+        <p>这三层的统一原则是：机理划定确定性边界，学习挖掘随机性潜能。确定性的部分用机理来保证，随机波动的部分用学习来优化。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piO">
+    <style>
+      <fill id="fiO">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bEQ" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bEj">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>03 研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bEo">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>09</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bEW">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究内容一：虚拟队列引导的学习型决策</p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="170" type="text" id="bEt">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>拟解决的问题</p>
+        </content>
+      </shape>
+      <line id="bEf" startX="80" startY="210" endX="880.0006249997559" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="60" topLeftX="80" topLeftY="225" type="text" id="bEk">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p>空口侧 RL 智能体仅能观测当前子帧的空口统计，无法感知下游网关的排队积压；而超时丢包的后果往往在数帧之后才显现，导致奖励信号稀疏、梯度弥散。</p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="310" type="text" id="bEp">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>拟采用的方法</p>
+        </content>
+      </shape>
+      <line id="bEz" startX="80" startY="350" endX="880.0006249997559" endY="350">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="120" topLeftX="80" topLeftY="365" type="text" id="bEb">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>1. POMDP 形式化：</strong>将跨帧排队演化建模为部分可观测马尔可夫决策过程</p>
+          <p><strong>2. 虚拟影子队列：</strong>利用基站本地解码时间戳，确定性推演虚拟网关状态，无需运行期跨域信令</p>
+          <p><strong>3. 训练回路改造：</strong>将虚拟队列的时效演化作为奖励塑形项注入，让智能体学到长程后果</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bET">
+      <content>
+        <p>先看研究内容一，也就是空口侧的虚拟队列引导学习型决策。</p>
+        <p>要解决的问题是：空口侧的 RL 智能体只能观测当前子帧的空口统计，看不到下游网关的排队积压。而超时丢包的后果往往在好几帧之后才显现出来，导致奖励信号很稀疏，梯度容易弥散。</p>
+        <p>我们拟采用的方法分三步。第一步，把跨帧排队演化建模成部分可观测马尔可夫决策过程，也就是 POMDP，把问题形式化。</p>
+        <p>第二步，构建虚拟影子队列。利用基站本地就能拿到的解码时间戳，确定性地推演虚拟网关的状态。这个推演只在训练期做，在线推理时不需要，所以不增加运行期的信令开销。</p>
+        <p>第三步，改造训练回路。把虚拟队列的时效演化作为奖励塑形项注入进去，让智能体在训练时就能学到长程的后果。在线运行时，观测维度和原来一样，不增加额外开销。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piB">
+    <style>
+      <fill id="fiB">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bEI" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bEK">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>03 研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bEH">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>10</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bEr">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究内容二：时效感知批排序机制</p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="170" type="text" id="bEX">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>拟解决的问题</p>
+        </content>
+      </shape>
+      <line id="bEJ" startX="80" startY="210" endX="880.0006249997559" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="60" topLeftX="80" topLeftY="225" type="text" id="bEi">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p>TSN 网关采用离散批处理服务，过载场景下如何仅用本地到达信息，在有限新鲜度窗口内最大化成功交付的流数？</p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="310" type="text" id="bEO">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>拟采用的方法</p>
+        </content>
+      </shape>
+      <line id="bEG" startX="80" startY="350" endX="880.0006249997559" endY="350">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="120" topLeftX="80" topLeftY="365" type="text" id="bEB">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>1. 有效到期建模：</strong>将新鲜度窗口转化为每条流的有效到期时间</p>
+          <p><strong>2. 二分图匹配建模：</strong>将批内流的分配建模为二分图最大权匹配问题</p>
+          <p><strong>3. f-EDF 排序规则：</strong>证明在离散批处理模型下，按有效到期升序排列是最优解</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bEa">
+      <content>
+        <p>第二个研究内容是网关侧的时效感知批排序机制。</p>
+        <p>要解决的问题是：TSN 网关是离散批处理服务，在过载场景下，怎么只用本地到达的信息，在有限的新鲜度窗口内最大化成功交付的流数？</p>
+        <p>拟采用的方法分三步。第一步，把新鲜度窗口转化成每条流的有效到期时间，这样就把时效问题转成了排序问题。</p>
+        <p>第二步，把批内流的分配建模成二分图最大权匹配问题，从理论上找到最优解的形式。</p>
+        <p>第三步，提出 f-EDF 排序规则。我们拟证明，在 TSN 离散批处理模型和固定时隙配额约束下，按有效到期时间升序排列就是最优解。这样就把一个看起来复杂的问题，简化成了一个简单的确定性排序规则。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piC">
+    <style>
+      <fill id="fiC">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bEc" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bEV">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>03 研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bEY">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>11</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bED">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究内容三：分层协同与适用范围分析</p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="170" type="text" id="bEg">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>拟解决的问题</p>
+        </content>
+      </shape>
+      <line id="bEL" startX="80" startY="210" endX="880.0006249997559" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="60" topLeftX="80" topLeftY="225" type="text" id="bEN">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p>空口侧学习与网关侧机理的协同关系是什么？在不同信息代价下，性能与开销的权衡边界在哪里？</p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="310" type="text" id="bES">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>拟采用的方法</p>
+        </content>
+      </shape>
+      <line id="bEn" startX="80" startY="350" endX="880.0006249997559" endY="350">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="120" topLeftX="80" topLeftY="365" type="text" id="bEU">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>1. 因子化对照实验：</strong>分离空口侧与网关侧的各自贡献与交互效应</p>
+          <p><strong>2. 信息代价阶梯：</strong>沿&quot;局部信息→逐流配置→全局调度&quot;三个档位对比性能帕累托前沿</p>
+          <p><strong>3. 适用边界判据：</strong>推导仅含系统参数的可代入判据，判断何时本方法有效</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bEM">
+      <content>
+        <p>第三个研究内容是分层协同与适用范围分析。</p>
+        <p>要解决的问题是：空口侧的学习和网关侧的机理，这两者之间的协同关系是什么？在不同信息代价下，性能和开销的权衡边界在哪里？</p>
+        <p>拟采用的方法分三步。第一步，做因子化对照实验，把空口侧和网关侧各自的贡献，以及它们之间的交互效应分离出来。</p>
+        <p>第二步，沿信息代价做阶梯对比：从只有局部信息，到逐流配置，再到全局调度，这三个档位下的性能帕累托前沿是什么样的。这样就能清楚地看到，我们的方法在哪个位置。</p>
+        <p>第三步，推导适用边界判据。希望能给出一个只含系统参数的、可以直接代入计算的判据，让用户在部署前就能判断这个方法在自己的场景下是否有效。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piF">
+    <style>
+      <fill id="fiF">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bZd" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bZl">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>03 研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bZA">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>12</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bEq">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>技术路线概览</p>
+        </content>
+      </shape>
+      <shape width="180" height="100" topLeftX="80" topLeftY="180" presetHandlers="0" type="rect" id="bZZ">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="180" height="80" topLeftX="80" topLeftY="190" type="text" id="bZh">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p><strong>阶段一</strong></p>
+          <p>系统建模</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">POMDP 形式化</span></p>
+        </content>
+      </shape>
+      <line id="bZu" startX="260" startY="230" endX="310.00999900019997" endY="230">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="180" height="100" topLeftX="310" topLeftY="180" presetHandlers="0" type="rect" id="bZC">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="180" height="80" topLeftX="310" topLeftY="190" type="text" id="bEF">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p><strong>阶段二</strong></p>
+          <p>算法设计</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">虚拟队列 + f-EDF</span></p>
+        </content>
+      </shape>
+      <line id="bZE" startX="490" startY="230" endX="540.0099990002" endY="230">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="180" height="100" topLeftX="540" topLeftY="180" presetHandlers="0" type="rect" id="bZw">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="180" height="80" topLeftX="540" topLeftY="190" type="text" id="bZx">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p><strong>阶段三</strong></p>
+          <p>理论分析</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">最优性 + 边界</span></p>
+        </content>
+      </shape>
+      <line id="bZP" startX="720" startY="230" endX="770.0099990002" endY="230">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="110" height="100" topLeftX="770" topLeftY="180" presetHandlers="0" type="rect" id="bEv">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="110" height="80" topLeftX="770" topLeftY="190" type="text" id="bZe">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p><strong>阶段四</strong></p>
+          <p>仿真验证</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">多工况对比</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="36" topLeftX="80" topLeftY="330" type="text" id="bZm">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>技术路线为什么可行</p>
+        </content>
+      </shape>
+      <line id="bZy" startX="80" startY="370" endX="880.0006249997559" endY="370">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="110" topLeftX="80" topLeftY="385" type="text" id="bZs">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p>· <strong>机理驱动：</strong>虚拟队列仅使用部署期已知参数，不增加运行期信令，符合透明网桥架构约束</p>
+          <p>· <strong>理论支撑：</strong>二分图匹配对偶理论可直接用于证明 f-EDF 最优性，无需自证新近似比</p>
+          <p>· <strong>已有基础：</strong>前期已搭建仿真平台，完成初步可行性验证</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bZR">
+      <content>
+        <p>这是整体的技术路线概览。</p>
+        <p>分四个阶段。第一阶段是系统建模，把问题形式化成 POMDP。第二阶段是算法设计，空口侧做虚拟队列引导，网关侧做 f-EDF 批排序。第三阶段是理论分析，证明最优性和适用边界。第四阶段是仿真验证，做多工况对比。</p>
+        <p>为什么说这条技术路线是可行的呢？有三个依据。</p>
+        <p>第一，机理驱动。虚拟队列只用部署期就已知的静态参数，不增加运行期的信令开销，完全符合透明网桥的架构约束。</p>
+        <p>第二，理论支撑。二分图匹配的对偶理论是经典结果，可以直接用来证明 f-EDF 的最优性，不需要我们自己去证明新的近似比，理论风险很低。</p>
+        <p>第三，已有基础。我们前期已经搭建了仿真平台，完成了初步的可行性验证。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piz">
+    <style>
+      <fill id="fiz">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bZr" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bZa">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>04 可行性分析与研究基础</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bZg">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>13</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bZL">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>理论可行性分析</p>
+        </content>
+      </shape>
+      <shape width="40" height="36" topLeftX="80" topLeftY="170" type="text" id="bZK">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>1</p>
+        </content>
+      </shape>
+      <shape width="750" height="80" topLeftX="130" topLeftY="170" type="text" id="bZG">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>POMDP 建模有成熟范式</strong></p>
+          <p>部分可观测马尔可夫决策过程是强化学习与控制领域的标准建模框架，跨时间尺度决策失配可自然纳入 POMDP 的观测函数设计</p>
+        </content>
+      </shape>
+      <shape width="40" height="36" topLeftX="80" topLeftY="270" type="text" id="bZB">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>2</p>
+        </content>
+      </shape>
+      <shape width="750" height="80" topLeftX="130" topLeftY="270" type="text" id="bZX">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>f-EDF 最优性有经典对偶理论支撑</strong></p>
+          <p>批服务调度中的最大权匹配问题，其对偶解可直接证明有效到期升序规则的最优性，无需引入新的近似分析方法</p>
+        </content>
+      </shape>
+      <shape width="40" height="36" topLeftX="80" topLeftY="370" type="text" id="bZJ">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>3</p>
+        </content>
+      </shape>
+      <shape width="750" height="80" topLeftX="130" topLeftY="370" type="text" id="bZM">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>虚拟队列机制有相关研究先例</strong></p>
+          <p>Neely 虚拟队列与 Lyapunov 优化理论已证明：基于确定性排队模型的推演可用于引导在线决策，本研究将其移植到离线训练回路</p>
+        </content>
+      </shape>
+      <line id="bZc" startX="80" startY="470" endX="880.0006249997559" endY="470">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="30" topLeftX="80" topLeftY="485" type="text" id="bZO">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>理论风险可控：核心证明均基于已有经典结果，不依赖自证新定理</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bZH">
+      <content>
+        <p>从理论可行性来看，我们认为这条路线是站得住脚的。</p>
+        <p>第一，POMDP 建模有成熟范式。部分可观测马尔可夫决策过程是强化学习和控制领域的标准建模框架，跨时间尺度的决策失配可以很自然地纳入 POMDP 的观测函数设计中。</p>
+        <p>第二，f-EDF 的最优性有经典对偶理论支撑。批服务调度中的最大权匹配问题，它的对偶解可以直接用来证明有效到期升序规则的最优性，不需要我们引入新的近似分析方法。</p>
+        <p>第三，虚拟队列机制有相关研究先例。Neely 的虚拟队列和 Lyapunov 优化理论已经证明了，基于确定性排队模型的推演可以用来引导在线决策。我们只是把这个思路移植到离线训练回路里。</p>
+        <p>所以理论风险是可控的，核心证明都是基于已有的经典结果，不需要我们自己去证明新定理。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piH">
+    <style>
+      <fill id="fiH">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bZi" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bZI">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>04 可行性分析与研究基础</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bZk">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>14</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bZp">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>技术可行性与研究基础</p>
+        </content>
+      </shape>
+      <shape width="400" height="36" topLeftX="80" topLeftY="170" type="text" id="bZz">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>技术可行性</p>
+        </content>
+      </shape>
+      <line id="bZb" startX="80" startY="210" endX="460.0013157871956" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="380" height="180" topLeftX="80" topLeftY="225" type="text" id="bZT">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p>· 仿真平台已搭建完成，支持空口 + 网关联合仿真</p>
+          <p>· 强化学习训练框架已跑通，支持多智能体配置</p>
+          <p>· TSN 批处理排队模型已实现</p>
+          <p>· 多工况批量评估脚本已就绪</p>
+        </content>
+      </shape>
+      <shape width="400" height="36" topLeftX="500" topLeftY="170" type="text" id="bZQ">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>研究基础</p>
+        </content>
+      </shape>
+      <line id="bZj" startX="500" startY="210" endX="880.0013157871956" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="380" height="180" topLeftX="500" topLeftY="225" type="text" id="bZo">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p>· 已系统梳理 5G-TSN 跨域调度相关文献</p>
+          <p>· 已复现代表性基线算法的核心流程</p>
+          <p>· 已完成混合业务流负载模型的初步实现</p>
+          <p>· 团队具备通信网络与机器学习交叉背景</p>
+        </content>
+      </shape>
+      <line id="bZW" startX="80" startY="440" endX="880.0006249997559" endY="440">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="60" topLeftX="80" topLeftY="455" type="text" id="bZt">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" lineSpacing="multiple:1.6">
+          <p><strong>前期工作表明：</strong>本课题的技术路线具备工程可实现性，核心仿真与算法验证环境已就绪</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bZf">
+      <content>
+        <p>再看技术可行性和研究基础。</p>
+        <p>技术上，我们已经搭建完成了空口加网关的联合仿真平台，强化学习的训练框架也跑通了，支持多智能体配置。TSN 批处理排队模型也已经实现，多工况批量评估的脚本也准备好了。</p>
+        <p>研究基础方面，我们已经系统梳理了 5G-TSN 跨域调度的相关文献，复现了代表性基线算法的核心流程，完成了混合业务流负载模型的初步实现。团队本身也具备通信网络和机器学习的交叉背景。</p>
+        <p>所以前期工作表明，这条技术路线是具备工程可实现性的，核心的仿真和算法验证环境已经就绪。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pik">
+    <style>
+      <fill id="fik">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bZq" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bde">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>05 预期成果与进度安排</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bZV">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>15</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bZY">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>预期成果与创新点</p>
+        </content>
+      </shape>
+      <shape width="400" height="36" topLeftX="80" topLeftY="170" type="text" id="bZD">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>预期成果</p>
+        </content>
+      </shape>
+      <line id="bZU" startX="80" startY="210" endX="460.0013157871956" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="380" height="120" topLeftX="80" topLeftY="225" type="text" id="bZF">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.8">
+          <p>· 发表学术会议论文 1 篇</p>
+          <p>· 申请发明专利 1 项</p>
+          <p>· 完成硕士学位论文 1 篇</p>
+        </content>
+      </shape>
+      <shape width="400" height="36" topLeftX="500" topLeftY="170" type="text" id="bdR">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>主要创新点</p>
+        </content>
+      </shape>
+      <line id="bZN" startX="500" startY="210" endX="880.0013157871956" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="380" height="200" topLeftX="500" topLeftY="225" type="text" id="bZS">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>创新一：</strong>提出虚拟队列引导的训练回路改造方法，在不增加在线观测维度的前提下，解决决策视野失配问题</p>
+          <p><strong>创新二：</strong>提出 f-EDF 时效感知批排序机制，证明其在离散批处理模型下的最优性</p>
+          <p><strong>创新三：</strong>建立分层协同的信息代价分析框架，明确局部信息下的性能边界</p>
+        </content>
+      </shape>
+      <shape width="800" height="40" topLeftX="80" topLeftY="470" type="text" id="bZn">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)" textAlign="center">
+          <p>聚焦单一主题：局部信息约束下的 5G-TSN 混合流确定性调度</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bZv">
+      <content>
+        <p>预期成果和创新点。</p>
+        <p>预期成果方面，计划发表学术会议论文 1 篇，申请发明专利 1 项，完成硕士学位论文 1 篇。</p>
+        <p>主要创新点有三个。第一个，提出虚拟队列引导的训练回路改造方法，在不增加在线观测维度的前提下，解决决策视野失配问题。这是空口侧的创新。</p>
+        <p>第二个，提出 f-EDF 时效感知批排序机制，证明它在离散批处理模型下的最优性。这是网关侧的创新。</p>
+        <p>第三个，建立分层协同的信息代价分析框架，明确局部信息下的性能边界。这是系统层的贡献。</p>
+        <p>整个研究聚焦在一个主题上：局部信息约束下的 5G-TSN 混合流确定性调度。不铺摊子，围绕一个核心问题展开。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pix">
+    <style>
+      <fill id="fix">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bdw" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bdu">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>05 预期成果与进度安排</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bdC">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>16</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bdp">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究进度安排</p>
+        </content>
+      </shape>
+      <shape width="180" height="36" topLeftX="80" topLeftY="180" type="text" id="bdZ">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>第 1-3 个月</p>
+        </content>
+      </shape>
+      <shape width="180" height="120" topLeftX="80" topLeftY="220" type="text" id="bdh">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>系统建模与形式化</strong></p>
+          <p>· POMDP 建模</p>
+          <p>· 混合流负载模型完善</p>
+          <p>· 基线复现验证</p>
+        </content>
+      </shape>
+      <shape width="180" height="36" topLeftX="280" topLeftY="180" type="text" id="bdl">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>第 4-7 个月</p>
+        </content>
+      </shape>
+      <shape width="180" height="120" topLeftX="280" topLeftY="220" type="text" id="bdA">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>算法设计与实现</strong></p>
+          <p>· 虚拟队列机制实现</p>
+          <p>· f-EDF 排序实现</p>
+          <p>· 训练回路改造</p>
+        </content>
+      </shape>
+      <shape width="180" height="36" topLeftX="480" topLeftY="180" type="text" id="bdj">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>第 8-10 个月</p>
+        </content>
+      </shape>
+      <shape width="180" height="120" topLeftX="480" topLeftY="220" type="text" id="bdW">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>理论分析与验证</strong></p>
+          <p>· f-EDF 最优性证明</p>
+          <p>· 多工况仿真验证</p>
+          <p>· 对比实验分析</p>
+        </content>
+      </shape>
+      <shape width="180" height="36" topLeftX="680" topLeftY="180" type="text" id="bdd">
+        <content textType="headline" fontSize="16" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>第 11-14 个月</p>
+        </content>
+      </shape>
+      <shape width="180" height="120" topLeftX="680" topLeftY="220" type="text" id="bdy">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>论文撰写与答辩</strong></p>
+          <p>· 会议论文投稿</p>
+          <p>· 学位论文撰写</p>
+          <p>· 毕业答辩</p>
+        </content>
+      </shape>
+      <line id="bds" startX="80" startY="380" endX="880.0006249997559" endY="380">
+        <border color="rgba(0, 47, 167, 1)"/>
+      </line>
+      <shape width="8" height="8" topLeftX="76" topLeftY="376" type="ellipse" id="bdk">
+        <fill>
+          <fillColor color="rgba(0, 47, 167, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="8" height="8" topLeftX="276" topLeftY="376" type="ellipse" id="bdz">
+        <fill>
+          <fillColor color="rgba(0, 47, 167, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="8" height="8" topLeftX="476" topLeftY="376" type="ellipse" id="bdm">
+        <fill>
+          <fillColor color="rgba(0, 47, 167, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="8" height="8" topLeftX="676" topLeftY="376" type="ellipse" id="bdx">
+        <fill>
+          <fillColor color="rgba(0, 47, 167, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bdP" startX="80" startY="440" endX="880.0006249997559" endY="440">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="800" height="60" topLeftX="80" topLeftY="455" type="text" id="bdo">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p><strong>风险兜底：</strong>若 RL 方向增益不及预期，可退化为纯机制方案，研究内容二、三的理论贡献仍成立</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bdE">
+      <content>
+        <p>这是研究进度安排，整体大概 14 个月。</p>
+        <p>第 1 到 3 个月，做系统建模与形式化，包括 POMDP 建模、混合流负载模型完善、基线复现验证。</p>
+        <p>第 4 到 7 个月，做算法设计与实现，包括虚拟队列机制实现、f-EDF 排序实现、训练回路改造。</p>
+        <p>第 8 到 10 个月，做理论分析与验证，包括 f-EDF 最优性证明、多工况仿真验证、对比实验分析。</p>
+        <p>第 11 到 14 个月，写论文和答辩，包括会议论文投稿、学位论文撰写、毕业答辩。</p>
+        <p>这里也有个风险兜底：如果 RL 方向的增益不及预期，可以退化成纯机制方案，研究内容二和三的理论贡献还是成立的。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piQ">
+    <style>
+      <fill id="fiQ">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bdf" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bdQ">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>主要参考文献</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bdi">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>17</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bdt">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>主要参考文献</p>
+        </content>
+      </shape>
+      <shape width="800" height="320" topLeftX="80" topLeftY="170" type="text" id="bdb">
+        <content fontSize="13" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.8">
+          <p>[1] J. Zhao, et al. A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in IIoT Systems. IEEE TCCN, 2026.</p>
+          <p>[2] 3GPP TS 23.501. System Architecture for the 5G System. 2023.</p>
+          <p>[3] IEEE 802.1Qch. Cyclic Queuing and Forwarding. 2017.</p>
+          <p>[4] M. J. Neely. Stochastic Network Optimization with Application to Communication &amp;amp; Queueing Systems. Morgan &amp; Claypool, 2010.</p>
+          <p>[5] A. Y. Ng, et al. Policy Invariance under Reward Transformations: Theory and Application to Reward Shaping. ICML, 1999.</p>
+          <p>[6] K. A. Harras, et al. Uplink Grant-Free Access for Massive Machine-Type Communications in 5G. IEEE Communications Surveys &amp; Tutorials, 2022.</p>
+          <p>[7] 其他相关文献若干</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bdT">
+      <content>
+        <p>这是主要参考文献，挑几个代表性的列一下。</p>
+        <p>第一个是我们复现的那篇 TCCN 2026 的论文，是本研究的直接基线。</p>
+        <p>第二个是 3GPP TS 23.501，也就是 5G 系统架构的标准，是我们系统假设的来源。</p>
+        <p>第三个是 IEEE 802.1Qch，也就是 TSN 的循环排队转发标准，对应网关侧的批处理模型。</p>
+        <p>第四个是 Neely 的随机网络优化经典著作，是虚拟队列理论的基础。</p>
+        <p>第五个是 Ng 的奖励塑形经典论文，是我们训练回路改造的理论参考。</p>
+        <p>第六个是关于免授权接入的综述。</p>
+        <p>还有其他相关文献若干。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piP">
+    <style>
+      <fill id="fiP">
+        <fillColor color="rgba(0, 47, 167, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="800" height="80" topLeftX="80" topLeftY="200" type="text" id="bdK">
+        <content textType="title" fontSize="48" fontFamily="思源宋体" color="rgba(255, 255, 255, 1)" bold="true" textAlign="center">
+          <p>敬请各位老师批评指正</p>
+        </content>
+      </shape>
+      <line id="bdG" startX="380" startY="320" endX="580.0024999843752" endY="320">
+        <border color="rgba(255, 255, 255, 0.5)" width="1"/>
+      </line>
+      <shape width="800" height="40" topLeftX="80" topLeftY="350" type="text" id="bdI">
+        <content fontSize="18" fontFamily="思源宋体" color="rgba(255, 255, 255, 0.8)" textAlign="center">
+          <p>面向 5G-TSN 混合流的虚拟队列引导强化学习调度研究</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bdO">
+      <content>
+        <p>以上就是我的开题汇报内容，敬请各位老师批评指正。谢谢大家。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>

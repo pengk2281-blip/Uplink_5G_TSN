@@ -1,0 +1,75 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>03 研究内容与技术路线</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>10</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>研究内容二：时效感知批排序机制</p>
+      </content>
+    </shape>
+    
+    <!-- 问题 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="800" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>拟解决的问题</p>
+      </content>
+    </shape>
+    <line startX="80" startY="210" endX="880" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <shape type="text" topLeftX="80" topLeftY="225" width="800" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p>TSN 网关采用离散批处理服务，过载场景下如何仅用本地到达信息，在有限新鲜度窗口内最大化成功交付的流数？</p>
+      </content>
+    </shape>
+    
+    <!-- 方法 -->
+    <shape type="text" topLeftX="80" topLeftY="310" width="800" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>拟采用的方法</p>
+      </content>
+    </shape>
+    <line startX="80" startY="350" endX="880" endY="350">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <shape type="text" topLeftX="80" topLeftY="365" width="800" height="120">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>1. 有效到期建模：</strong>将新鲜度窗口转化为每条流的有效到期时间</p>
+        <p><strong>2. 二分图匹配建模：</strong>将批内流的分配建模为二分图最大权匹配问题</p>
+        <p><strong>3. f-EDF 排序规则：</strong>证明在离散批处理模型下，按有效到期升序排列是最优解</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>第二个研究内容是网关侧的时效感知批排序机制。</p>
+      <p>要解决的问题是：TSN 网关是离散批处理服务，在过载场景下，怎么只用本地到达的信息，在有限的新鲜度窗口内最大化成功交付的流数？</p>
+      <p>拟采用的方法分三步。第一步，把新鲜度窗口转化成每条流的有效到期时间，这样就把时效问题转成了排序问题。</p>
+      <p>第二步，把批内流的分配建模成二分图最大权匹配问题，从理论上找到最优解的形式。</p>
+      <p>第三步，提出 f-EDF 排序规则。我们拟证明，在 TSN 离散批处理模型和固定时隙配额约束下，按有效到期时间升序排列就是最优解。这样就把一个看起来复杂的问题，简化成了一个简单的确定性排序规则。</p>
+    </content>
+  </note>
+</slide>

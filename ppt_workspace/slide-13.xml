@@ -1,0 +1,91 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>04 可行性分析与研究基础</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>13</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>理论可行性分析</p>
+      </content>
+    </shape>
+    
+    <!-- 理论可行性要点 -->
+    <!-- 要点1 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="40" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>1</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="130" topLeftY="170" width="750" height="80">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p><strong>POMDP 建模有成熟范式</strong></p>
+        <p>部分可观测马尔可夫决策过程是强化学习与控制领域的标准建模框架，跨时间尺度决策失配可自然纳入 POMDP 的观测函数设计</p>
+      </content>
+    </shape>
+    
+    <!-- 要点2 -->
+    <shape type="text" topLeftX="80" topLeftY="270" width="40" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>2</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="130" topLeftY="270" width="750" height="80">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p><strong>f-EDF 最优性有经典对偶理论支撑</strong></p>
+        <p>批服务调度中的最大权匹配问题，其对偶解可直接证明有效到期升序规则的最优性，无需引入新的近似分析方法</p>
+      </content>
+    </shape>
+    
+    <!-- 要点3 -->
+    <shape type="text" topLeftX="80" topLeftY="370" width="40" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>3</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="130" topLeftY="370" width="750" height="80">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p><strong>虚拟队列机制有相关研究先例</strong></p>
+        <p>Neely 虚拟队列与 Lyapunov 优化理论已证明：基于确定性排队模型的推演可用于引导在线决策，本研究将其移植到离线训练回路</p>
+      </content>
+    </shape>
+    
+    <!-- 底部风险 -->
+    <line startX="80" startY="470" endX="880" endY="470">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="485" width="800" height="30">
+      <content textType="body" fontSize="13" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+        <p>理论风险可控：核心证明均基于已有经典结果，不依赖自证新定理</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>从理论可行性来看，我们认为这条路线是站得住脚的。</p>
+      <p>第一，POMDP 建模有成熟范式。部分可观测马尔可夫决策过程是强化学习和控制领域的标准建模框架，跨时间尺度的决策失配可以很自然地纳入 POMDP 的观测函数设计中。</p>
+      <p>第二，f-EDF 的最优性有经典对偶理论支撑。批服务调度中的最大权匹配问题，它的对偶解可以直接用来证明有效到期升序规则的最优性，不需要我们引入新的近似分析方法。</p>
+      <p>第三，虚拟队列机制有相关研究先例。Neely 的虚拟队列和 Lyapunov 优化理论已经证明了，基于确定性排队模型的推演可以用来引导在线决策。我们只是把这个思路移植到离线训练回路里。</p>
+      <p>所以理论风险是可控的，核心证明都是基于已有的经典结果，不需要我们自己去证明新定理。</p>
+    </content>
+  </note>
+</slide>

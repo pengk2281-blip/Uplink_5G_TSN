@@ -1,0 +1,106 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>02 研究现状与问题提出</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>05</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>空口确定性调度方案的技术路线</p>
+      </content>
+    </shape>
+    
+    <!-- 三类方案 -->
+    <!-- 方案1：静态配置 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="240" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>静态配置类</p>
+      </content>
+    </shape>
+    <line startX="80" startY="210" endX="320" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="225" width="240" height="200">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>代表：</strong>CG/SPS 半静态配置</p>
+        <p><strong>特点：</strong>逐流配置时频资源</p>
+        <p><strong>优势：</strong>确定性强、时延有界</p>
+        <p><strong>局限：</strong>海量设备下配置开销大，动态设备重配置脆弱</p>
+      </content>
+    </shape>
+    
+    <!-- 方案2：免授权接入 -->
+    <shape type="text" topLeftX="360" topLeftY="170" width="240" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>免授权接入类</p>
+      </content>
+    </shape>
+    <line startX="360" startY="210" endX="600" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="360" topLeftY="225" width="240" height="200">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>代表：</strong>MCG-GF-NOMA</p>
+        <p><strong>特点：</strong>共享资源池、竞争接入</p>
+        <p><strong>优势：</strong>免逐流配置、支持海量连接</p>
+        <p><strong>局限：</strong>碰撞与重传导致时延不确定，周期流相位对齐加剧拥塞</p>
+      </content>
+    </shape>
+    
+    <!-- 方案3：学习增强 -->
+    <shape type="text" topLeftX="640" topLeftY="170" width="240" height="36">
+      <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>学习增强类</p>
+      </content>
+    </shape>
+    <line startX="640" startY="210" endX="880" endY="210">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="640" topLeftY="225" width="240" height="200">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+        <p><strong>代表：</strong>CMA-PPO 等 RL 方案</p>
+        <p><strong>特点：</strong>基于历史统计自适应调参</p>
+        <p><strong>优势：</strong>无需精确模型、自适应信道波动</p>
+        <p><strong>局限：</strong>单子帧局部观测，无法感知跨帧排队演化</p>
+      </content>
+    </shape>
+    
+    <!-- 底部总结 -->
+    <line startX="80" startY="470" endX="880" endY="470">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="480" width="800" height="30">
+      <content textType="body" fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p><strong>共性局限：</strong>现有方案多面向纯事件流或单域优化，未充分考虑混合流下的跨层失配问题</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>空口确定性调度的技术路线大致可以分为三类。</p>
+      <p>第一类是静态配置类，比如 3GPP 的 CG/SPS 半静态配置，给每条流逐流配置时频资源。它的优点是确定性强、时延有界，但在海量设备场景下配置开销太大，而且设备动态加入退出时重配置很脆弱。</p>
+      <p>第二类是免授权接入类，比如 MCG-GF-NOMA。它用共享资源池承载海量设备竞争接入，不需要逐流配置。但问题是碰撞和重传会导致时延不确定，尤其是周期流相位对齐的时候，会加剧拥塞。</p>
+      <p>第三类是学习增强类，比如用强化学习 CMA-PPO 之类的方案，基于历史统计自适应调参。它不需要精确模型，能适应信道波动，但问题是它只有单子帧的局部观测，看不到跨帧的排队演化。</p>
+      <p>这三类方案的共性局限是，大多面向纯事件流或者单域优化，没有充分考虑混合流下的跨层失配问题。</p>
+    </content>
+  </note>
+</slide>

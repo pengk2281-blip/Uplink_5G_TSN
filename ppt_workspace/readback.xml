@@ -1,0 +1,361 @@
+<presentation id="SgWysuljUlJWC2d77XocjIMAnpg" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>面向5G-TSN混合流的虚拟队列引导强化学习调度研究</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pii">
+    <style>
+      <fill id="fii">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="960" height="80" topLeftX="0" topLeftY="0" presetHandlers="0" type="rect" id="bRw">
+        <fill>
+          <fillColor color="rgba(0, 47, 167, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bRR" startX="80" startY="200" endX="200.00416659433122" endY="200">
+        <border color="rgba(0, 47, 167, 1)" width="3"/>
+      </line>
+      <shape width="800" height="90" topLeftX="80" topLeftY="220" type="text" id="bRE">
+        <content textType="title" fontSize="36" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true" lineSpacing="multiple:1.3">
+          <p>面向 5G-TSN 混合流的虚拟队列引导</p>
+          <p>强化学习调度研究</p>
+        </content>
+      </shape>
+      <shape width="600" height="40" topLeftX="80" topLeftY="330" type="text" id="bRd">
+        <content fontSize="18" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p>硕士学位论文开题报告</p>
+        </content>
+      </shape>
+      <shape width="400" height="80" topLeftX="80" topLeftY="440" type="text" id="bRe">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+          <p>汇报人：XXX</p>
+          <p>指导教师：XXX 教授</p>
+          <p>XXX 学院 · 信息与通信工程</p>
+        </content>
+      </shape>
+      <shape width="200" height="30" topLeftX="680" topLeftY="480" type="text" id="bRZ">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>2026 年 9 月</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bRm">
+      <content>
+        <p>各位老师好。我今天汇报的题目是《面向 5G-TSN 混合流的虚拟队列引导强化学习调度研究》。</p>
+        <p>这项研究关注的是 5G 与 TSN 融合场景下，工业混合业务的上行调度问题。</p>
+        <p>下面我从研究背景、现状、问题、方案、可行性等几个方面展开汇报。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piV">
+    <style>
+      <fill id="fiV">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bRr" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bRc">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>目 录</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bRz">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="80" height="36" topLeftX="120" topLeftY="110" type="text" id="bRf">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>01</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="110" type="text" id="bRK">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究背景与意义</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="145" type="text" id="bRX">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>5G-TSN 融合场景下的工业确定性调度需求</p>
+        </content>
+      </shape>
+      <line id="bRg" startX="120" startY="180" endX="840.0006944441096" endY="180">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="200" type="text" id="bRN">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="200" type="text" id="bRt">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究现状与问题提出</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="235" type="text" id="bRQ">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>现有方案局限与决策视野失配问题</p>
+        </content>
+      </shape>
+      <line id="bRG" startX="120" startY="270" endX="840.0006944441096" endY="270">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="290" type="text" id="bRH">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="290" type="text" id="bRM">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>研究内容与技术路线</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="325" type="text" id="bRb">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>三个研究内容与分层协同技术路线</p>
+        </content>
+      </shape>
+      <line id="bRi" startX="120" startY="360" endX="840.0006944441096" endY="360">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="380" type="text" id="bRB">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>04</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="380" type="text" id="bRa">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>可行性分析与研究基础</p>
+        </content>
+      </shape>
+      <shape width="500" height="24" topLeftX="200" topLeftY="415" type="text" id="bRJ">
+        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>理论可行性、技术可行性与前期研究基础</p>
+        </content>
+      </shape>
+      <line id="bRL" startX="120" startY="450" endX="840.0006944441096" endY="450">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="80" height="36" topLeftX="120" topLeftY="470" type="text" id="bRT">
+        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>05</p>
+        </content>
+      </shape>
+      <shape width="500" height="36" topLeftX="200" topLeftY="470" type="text" id="bRI">
+        <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>预期成果与进度安排</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bRO">
+      <content>
+        <p>今天的汇报分为五个部分。</p>
+        <p>首先介绍研究背景与意义，说明为什么 5G-TSN 融合场景下的确定性调度是一个值得研究的问题。</p>
+        <p>然后梳理研究现状，指出现有方案的局限，引出本研究要解决的核心问题。</p>
+        <p>第三部分介绍具体的研究内容和技术路线。</p>
+        <p>第四部分从理论和技术两个维度论证可行性，并汇报已有的研究基础。</p>
+        <p>最后说明预期成果和进度安排。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="piv">
+    <style>
+      <fill id="fiv">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bRP" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bRo">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>01 研究背景与意义</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bRy">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bRs">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>工业物联网对端到端确定性提出严苛要求</p>
+        </content>
+      </shape>
+      <shape width="380" height="280" topLeftX="80" topLeftY="170" type="text" id="bRk">
+        <content fontSize="16" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.8">
+          <p>智能制造、工业自动化等场景中，海量传感器与控制器通过无线链路进行数据交互。</p>
+          <p>闭环控制业务要求毫秒级时延与极低抖动，传统尽力而为的网络无法满足。</p>
+          <p>5G 与时间敏感网络（TSN）融合，成为工业确定性通信的关键技术路径。</p>
+        </content>
+      </shape>
+      <shape width="80" height="36" topLeftX="500" topLeftY="170" type="text" id="bRl">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>关键指标</p>
+        </content>
+      </shape>
+      <line id="bRA" startX="500" startY="210" endX="860.0013888862097" endY="210">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="180" height="60" topLeftX="500" topLeftY="230" type="text" id="bRj">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>端到端时延</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">1~10 ms</span></p>
+        </content>
+      </shape>
+      <shape width="180" height="60" topLeftX="700" topLeftY="230" type="text" id="bRW">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>时延抖动</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">&lt; 100 μs</span></p>
+        </content>
+      </shape>
+      <shape width="180" height="60" topLeftX="500" topLeftY="310" type="text" id="bRh">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>可靠性</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">99.999%</span></p>
+        </content>
+      </shape>
+      <shape width="180" height="60" topLeftX="700" topLeftY="310" type="text" id="bRu">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)">
+          <p><strong>连接密度</strong></p>
+          <p><span color="rgba(0, 47, 167, 1)" fontSize="22">10⁵/km²</span></p>
+        </content>
+      </shape>
+      <line id="bRC" startX="80" startY="490" endX="880.0006249997559" endY="490">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="600" height="20" topLeftX="80" topLeftY="500" type="text" id="bRp">
+        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>来源：3GPP TS 22.104 工业自动化服务需求</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bRx">
+      <content>
+        <p>首先介绍研究背景。工业物联网，尤其是智能制造和工业自动化场景，对通信网络提出了非常严苛的确定性要求。</p>
+        <p>具体来说，闭环控制业务要求端到端时延在 1 到 10 毫秒量级，时延抖动要小于 100 微秒，可靠性要达到五个九，同时还要支持每平方公里十万级的连接密度。</p>
+        <p>传统的尽力而为的网络架构根本无法满足这些要求。5G 与时间敏感网络，也就是 TSN 的融合，被认为是实现工业确定性通信的关键技术路径。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pia">
+    <style>
+      <fill id="fia">
+        <fillColor color="rgba(245, 243, 238, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <line id="bRY" startX="80" startY="60" endX="880.0006249997559" endY="60">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="30" topLeftX="80" topLeftY="30" type="text" id="bRv">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+          <p>01 研究背景与意义</p>
+        </content>
+      </shape>
+      <shape width="60" height="30" topLeftX="820" topLeftY="30" type="text" id="bee">
+        <content fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+          <p>04</p>
+        </content>
+      </shape>
+      <shape width="800" height="50" topLeftX="80" topLeftY="90" type="text" id="bem">
+        <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" bold="true">
+          <p>5G-TSN 融合架构下的跨域调度挑战</p>
+        </content>
+      </shape>
+      <shape width="200" height="80" topLeftX="80" topLeftY="170" presetHandlers="0" type="rect" id="bRn">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="40" topLeftX="80" topLeftY="190" type="text" id="bRF">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p>工业设备</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">传感器 / 控制器</span></p>
+        </content>
+      </shape>
+      <line id="beE" startX="280" startY="210" endX="340.00833275470995" endY="210">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="200" height="80" topLeftX="340" topLeftY="170" presetHandlers="0" type="rect" id="bew">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="40" topLeftX="340" topLeftY="190" type="text" id="beh">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p>5G 空口</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">免授权接入 / 资源调度</span></p>
+        </content>
+      </shape>
+      <line id="bRV" startX="540" startY="210" endX="600.00833275471" endY="210">
+        <border color="rgba(0, 47, 167, 1)"/>
+        <endArrow type="arrow"/>
+      </line>
+      <shape width="200" height="80" topLeftX="600" topLeftY="170" presetHandlers="0" type="rect" id="bRD">
+        <fill>
+          <fillColor color="rgba(232, 228, 220, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="40" topLeftX="600" topLeftY="190" type="text" id="bRq">
+        <content fontSize="14" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" textAlign="center">
+          <p>TSN 网关</p>
+          <p><span color="rgba(107, 114, 128, 1)" fontSize="11">门控调度 / 确定性转发</span></p>
+        </content>
+      </shape>
+      <shape width="800" height="30" topLeftX="80" topLeftY="290" type="text" id="beZ">
+        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)" bold="true">
+          <p>两大核心挑战</p>
+        </content>
+      </shape>
+      <line id="bel" startX="80" startY="325" endX="880.0006249997559" endY="325">
+        <border color="rgba(0, 47, 167, 1)" width="1"/>
+      </line>
+      <shape width="400" height="120" topLeftX="80" topLeftY="345" type="text" id="bRS">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>挑战一：空口多址与碰撞</strong></p>
+          <p>海量设备并发上行，免授权接入下的碰撞与重传导致时延不确定。</p>
+        </content>
+      </shape>
+      <shape width="400" height="120" topLeftX="500" topLeftY="345" type="text" id="bRU">
+        <content fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.7">
+          <p><strong>挑战二：跨域失配</strong></p>
+          <p>5G 空口以毫秒为步长决策，TSN 网关排队在数毫秒后才显现，时间尺度失配。</p>
+        </content>
+      </shape>
+      <line id="beR" startX="80" startY="490" endX="880.0006249997559" endY="490">
+        <border color="rgba(183, 183, 183, 0.5)" width="1"/>
+      </line>
+      <shape width="600" height="20" topLeftX="80" topLeftY="500" type="text" id="bed">
+        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(107, 114, 128, 1)">
+          <p>3GPP R16/R17 透明网桥架构：5G 与 TSN 之间无动态控制信令</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bey">
+      <content>
+        <p>这是 5G-TSN 融合的典型架构。工业设备的数据经过 5G 空口，再由 TSN 网关转发到控制器。</p>
+        <p>这里有两个核心挑战。第一个是空口侧的多址接入问题，海量设备并发上行，免授权接入下的碰撞和重传会导致时延不确定。</p>
+        <p>第二个是跨域失配问题。5G 空口是以毫秒为步长做决策的，而 TSN 网关的排队超时往往在数毫秒之后才显现出来。这两个环节的时间尺度不匹配，空口侧的决策看不到下游网关的状态。</p>
+        <p>而且根据 3GPP R16/R17 的透明网桥架构，5G 和 TSN 之间没有动态控制信令，这进一步加剧了跨域协调的难度。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>

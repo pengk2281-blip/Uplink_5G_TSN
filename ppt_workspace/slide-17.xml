@@ -1,0 +1,57 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>主要参考文献</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>17</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>主要参考文献</p>
+      </content>
+    </shape>
+    
+    <!-- 参考文献列表 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="800" height="320">
+      <content textType="body" fontSize="13" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.8">
+        <p>[1] J. Zhao, et al. A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in IIoT Systems. IEEE TCCN, 2026.</p>
+        <p>[2] 3GPP TS 23.501. System Architecture for the 5G System. 2023.</p>
+        <p>[3] IEEE 802.1Qch. Cyclic Queuing and Forwarding. 2017.</p>
+        <p>[4] M. J. Neely. Stochastic Network Optimization with Application to Communication &amp;amp; Queueing Systems. Morgan &amp; Claypool, 2010.</p>
+        <p>[5] A. Y. Ng, et al. Policy Invariance under Reward Transformations: Theory and Application to Reward Shaping. ICML, 1999.</p>
+        <p>[6] K. A. Harras, et al. Uplink Grant-Free Access for Massive Machine-Type Communications in 5G. IEEE Communications Surveys &amp; Tutorials, 2022.</p>
+        <p>[7] 其他相关文献若干</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这是主要参考文献，挑几个代表性的列一下。</p>
+      <p>第一个是我们复现的那篇 TCCN 2026 的论文，是本研究的直接基线。</p>
+      <p>第二个是 3GPP TS 23.501，也就是 5G 系统架构的标准，是我们系统假设的来源。</p>
+      <p>第三个是 IEEE 802.1Qch，也就是 TSN 的循环排队转发标准，对应网关侧的批处理模型。</p>
+      <p>第四个是 Neely 的随机网络优化经典著作，是虚拟队列理论的基础。</p>
+      <p>第五个是 Ng 的奖励塑形经典论文，是我们训练回路改造的理论参考。</p>
+      <p>第六个是关于免授权接入的综述。</p>
+      <p>还有其他相关文献若干。</p>
+    </content>
+  </note>
+</slide>

@@ -1,0 +1,32 @@
+[
+  {
+    "action": "block_replace",
+    "block_id": "baI",
+    "replacement": "<shape width=\"480\" height=\"84\" topLeftX=\"93\" topLeftY=\"137\" type=\"text\"><content verticalAlign=\"top\" fontSize=\"16\" textAlign=\"left\"><p textAlign=\"left\"><strong>核心思想：</strong>在TSN离散批处理服务模型下，每个批服务周期内，网关对到达的流按有效到期时间排序，优先服务即将超时的流。</p></content></shape>"
+  },
+  {
+    "action": "block_replace",
+    "block_id": "bay",
+    "replacement": "<shape width=\"628\" height=\"22\" topLeftX=\"127\" topLeftY=\"229\" type=\"text\"><content verticalAlign=\"top\" fontSize=\"14\" textAlign=\"left\"><p textAlign=\"left\">有效到期时间 = 流生成时间 + 截止期；每个批服务周期内仅处理本窗口内到达的流</p></content></shape>"
+  },
+  {
+    "action": "block_replace",
+    "block_id": "bai",
+    "replacement": "<shape width=\"480\" height=\"29\" topLeftX=\"501\" topLeftY=\"169\" type=\"text\"><content verticalAlign=\"top\" fontSize=\"16\" textAlign=\"left\"><p textAlign=\"left\"><strong>最优性：</strong>批内排序可建模为二分图最大权匹配，按有效到期时间升序为其最优解</p></content></shape>"
+  },
+  {
+    "action": "block_replace",
+    "block_id": "bas",
+    "replacement": "<shape width=\"150\" height=\"29\" topLeftX=\"64\" topLeftY=\"277\" type=\"text\"><content verticalAlign=\"top\" fontSize=\"16\" textAlign=\"left\"><p textAlign=\"left\"><strong>残余上界：</strong></p></content></shape>"
+  },
+  {
+    "action": "block_replace",
+    "block_id": "baz",
+    "replacement": "<shape width=\"480\" height=\"35\" topLeftX=\"24\" topLeftY=\"338\" type=\"text\"><content verticalAlign=\"top\" fontSize=\"16\" textAlign=\"left\"><p textAlign=\"left\">基于容量对偶可推导与策略无关的残余超时上界，为端到端确定性提供可证明的边界</p></content></shape>"
+  },
+  {
+    "action": "block_replace",
+    "block_id": "baZ",
+    "replacement": "<shape width=\"709\" height=\"23\" topLeftX=\"108\" topLeftY=\"404\" type=\"text\"><content verticalAlign=\"top\" fontSize=\"14\" textAlign=\"left\"><p textAlign=\"left\">适用条件：TSN固定时隙配额、有限新鲜度窗口C、批服务周期W已知且静态</p></content></shape>"
+  }
+]

@@ -1,0 +1,94 @@
+<slide xmlns="http://www.larkoffice.com/sml/2.0">
+  <style>
+    <fill>
+      <fillColor color="rgba(245, 243, 238, 1)"/>
+    </fill>
+  </style>
+  <data>
+    <!-- 页眉线 -->
+    <line startX="80" startY="60" endX="880" endY="60">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    
+    <!-- 页眉 -->
+    <shape type="text" topLeftX="80" topLeftY="30" width="400" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>02 研究现状与问题提出</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="820" topLeftY="30" width="60" height="30">
+      <content textType="body" fontSize="12" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" textAlign="right">
+        <p>07</p>
+      </content>
+    </shape>
+    
+    <!-- 页面标题 -->
+    <shape type="text" topLeftX="80" topLeftY="90" width="800" height="50">
+      <content textType="headline" fontSize="28" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)">
+        <p>研究问题与研究目标</p>
+      </content>
+    </shape>
+    
+    <!-- 研究问题 -->
+    <shape type="text" topLeftX="80" topLeftY="170" width="800" height="60">
+      <content textType="body" fontSize="17" fontFamily="思源宋体" color="rgba(17, 17, 17, 1)" lineSpacing="multiple:1.6">
+        <p><strong>研究问题：</strong>在 5G-TSN 透明网桥架构下，空口侧仅能观测本地空口统计、无运行期跨域信令，如何利用工业业务的周期结构，提升端到端确定性调度性能？</p>
+      </content>
+    </shape>
+    
+    <!-- 研究目标 -->
+    <line startX="80" startY="260" endX="880" endY="260">
+      <border color="rgba(0, 47, 167, 1)" width="1"/>
+    </line>
+    <shape type="text" topLeftX="80" topLeftY="275" width="800" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>研究目标</p>
+      </content>
+    </shape>
+    
+    <!-- 目标1 -->
+    <shape type="text" topLeftX="80" topLeftY="330" width="40" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>1</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="130" topLeftY="330" width="750" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p><strong>建立混合业务流的端到端时效演化模型</strong>，形式化刻画单子帧决策视野与下游网关跨帧排队的耦合关系</p>
+      </content>
+    </shape>
+    
+    <!-- 目标2 -->
+    <shape type="text" topLeftX="80" topLeftY="400" width="40" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>2</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="130" topLeftY="400" width="750" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p><strong>提出分层确定性调度方法</strong>：空口侧利用虚拟队列引导学习型决策，网关侧设计时效感知批排序机制</p>
+      </content>
+    </shape>
+    
+    <!-- 目标3 -->
+    <shape type="text" topLeftX="80" topLeftY="470" width="40" height="36">
+      <content textType="headline" fontSize="20" fontFamily="思源宋体" color="rgba(0, 47, 167, 1)">
+        <p>3</p>
+      </content>
+    </shape>
+    <shape type="text" topLeftX="130" topLeftY="470" width="750" height="60">
+      <content textType="body" fontSize="15" fontFamily="思源宋体" color="rgba(56, 56, 56, 1)" lineSpacing="multiple:1.6">
+        <p><strong>分析方案的适用边界与信息代价</strong>，明确在不同负载与业务混合比例下的性能极限与条件</p>
+      </content>
+    </shape>
+  </data>
+  <note>
+    <content textType="body">
+      <p>这是本研究要解决的核心问题和研究目标。</p>
+      <p>研究问题就是：在 5G-TSN 透明网桥架构下，空口侧只能观测本地空口统计，没有运行期的跨域信令，如何利用工业业务的周期结构，提升端到端确定性调度性能？</p>
+      <p>围绕这个问题，我们设了三个研究目标。第一，建立混合业务流的端到端时效演化模型，把单子帧决策视野和下游网关跨帧排队的耦合关系形式化地刻画出来。</p>
+      <p>第二，提出分层确定性调度方法。空口侧用虚拟队列引导学习型决策，网关侧设计时效感知的批排序机制。</p>
+      <p>第三，分析方案的适用边界与信息代价，明确在不同负载和业务混合比例下，性能极限在哪里、需要什么条件。</p>
+    </content>
+  </note>
+</slide>
