@@ -1,0 +1,1508 @@
+3GPP TR 38.914 V20.0.0 (2026-06)
+Technical Report
+3rd Generation Partnership Project;
+Technical Specification Group Radio Access Network;
+Study on 6G Scenarios and Requirements;
+(Release 20)
+The present document has been developed within the 3rd Generation Partnership Project (3GPP TM) and may be further elaborated for the purposes of 3GPP.The present document has not been subject to any approval process by the 3GPP Organizational Partners and shall not be implemented.This Specification is provided for future development work within 3GPP only. The Organizational Partners accept no liability for any use of this Specification.Specifications and Reports for implementation of the 3GPP TM system should be obtained via the 3GPP Organizational Partners' Publications Offices.
+3GPP
+Postal address
+3GPP support office address
+650 Route des Lucioles - Sophia Antipolis
+Valbonne - FRANCE
+Tel.: +33 4 92 94 42 00 Fax: +33 4 93 65 47 16
+Internet
+https://www.3gpp.org
+Copyright Notification
+No part may be reproduced except as authorized by written permission.The copyright and the foregoing restriction extend to reproduction in all media.
+© 2026, 3GPP Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA, TTC).
+All rights reserved.
+UMTS™ is a Trade Mark of ETSI registered for the benefit of its members
+3GPP™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational PartnersLTE™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational Partners
+GSM® and the GSM logo are registered and owned by the GSM Association
+Contents
+Foreword5
+Introduction6
+1Scope7
+2References8
+3Definitions of terms, symbols and abbreviations8
+3.1Terms8
+3.2Symbols8
+3.3Abbreviations9
+4Deployment scenarios11
+4.0General11
+4.1Indoor hotspot11
+4.2Dense urban13
+4.3Rural15
+4.4Urban macro17
+4.5Sub-Urban macro19
+4.6High speed Train20
+4.7Extreme long-distance coverage in low density area22
+4.8Urban coverage for massive connection22
+4.9Air-to-Ground23
+4.10Non-Terrestrial Network24
+4.11Urban grid26
+4.12Highway28
+4.13Indoor Factory (InF)29
+4.14Single Cell with Large Coverage32
+5Requirements and key technical principles33
+5.1Key performance indicators33
+5.1.0General33
+5.1.1Theoretical Peak Data Rate33
+5.1.2Peak Spectral Efficiency33
+5.1.35th percentile User Data Rate33
+5.1.45th percentile User Spectral Efficiency34
+5.1.5Average Spectral Efficiency34
+5.1.6Area Traffic Capacity35
+5.1.7User Plane Latency35
+5.1.8Control Plane Latency35
+5.1.9Connection Density35
+5.1.10Reliability36
+5.1.11Mobility36
+5.1.12Mobility Interruption Time36
+5.1.13Bandwidth37
+5.1.14Positioning Accuracy37
+5.1.15Energy Efficiency37
+5.1.16Composite Requirement38
+5.1.17Sensing-related Requirement38
+5.1.18AI-related Requirement38
+5.1.19Resilience and Extended Connectivity39
+5.1.20Coverage (3GPP internal KPI)39
+5.1.20.0General39
+5.1.20.1Overall Coverage Requirement39
+5.2Requirements for Architecture and Migration40
+5.3Operational Requirements42
+5.3.1Spectrum42
+5.3.2Diverse Device Types42
+5.3.3RAN Sharing42
+5.3.4Ease of Operation and Self Organization42
+5.3.5Network Resilience42
+5.3.6Service Characteristics Awareness in RAN43
+5.3.7Security and Privacy43
+5.4Requirements of New and Existing Services43
+5.4.0General43
+5.4.1Mobile Broadband43
+5.4.2Immersive Communication43
+5.4.3Massive Communication (IoT)43
+5.4.4Sensing43
+5.4.5AI43
+5.4.6Voice43
+5.4.7Regulatory Services44
+5.4.8Fixed Wireless Access (FWA)44
+5.4.9UAV Communications44
+5.4.10Vehicular Services44
+5.4.11Mission Critical Communication44
+5.4.12Positioning44
+5.4.13Non-Terrestrial Network44
+5.4.14Timing Related Services44
+5.5Testing and Conformance requirements44
+Annex A (informative): Change history45
+Foreword
+This Technical Report has been produced by the 3rd Generation Partnership Project (3GPP).
+The contents of the present document are subject to continuing work within the TSG and may change following formal TSG approval. Should the TSG modify the contents of the present document, it will be re-released by the TSG with an identifying change of release date and an increase in version number as follows:
+Version x.y.z
+where:
+xthe first digit:
+1presented to TSG for information;
+2presented to TSG for approval;
+3or greater indicates TSG approved document under change control.
+ythe second digit is incremented for all changes of substance, i.e. technical enhancements, corrections, updates, etc.
+zthe third digit is incremented when editorial only changes have been incorporated in the document.
+In the present document, modal verbs have the following meanings:
+shallindicates a mandatory requirement to do something
+shall notindicates an interdiction (prohibition) to do something
+The constructions "shall" and "shall not" are confined to the context of normative provisions, and do not appear in Technical Reports.
+The constructions "must" and "must not" are not used as substitutes for "shall" and "shall not". Their use is avoided insofar as possible, and they are not used in a normative context except in a direct citation from an external, referenced, non-3GPP document, or so as to maintain continuity of style when extending or modifying the provisions of such a referenced document.
+shouldindicates a recommendation to do something
+should notindicates a recommendation not to do something
+mayindicates permission to do something
+need notindicates permission not to do something
+The construction "may not" is ambiguous and is not used in normative elements. The unambiguous constructions "might not" or "shall not" are used instead, depending upon the meaning intended.
+canindicates that something is possible
+cannotindicates that something is impossible
+The constructions "can" and "cannot" are not substitutes for "may" and "need not".
+willindicates that something is certain or expected to happen as a result of action taken by an agency the behaviour of which is outside the scope of the present document
+will notindicates that something is certain or expected not to happen as a result of action taken by an agency the behaviour of which is outside the scope of the present document
+mightindicates a likelihood that something will happen as a result of action taken by some agency the behaviour of which is outside the scope of the present document
+might notindicates a likelihood that something will not happen as a result of action taken by some agency the behaviour of which is outside the scope of the present document
+In addition:
+is(or any other verb in the indicative mood) indicates a statement of fact
+is not(or any other negative verb in the indicative mood) indicates a statement of fact
+The constructions "is" and "is not" do not indicate requirements.
+Introduction
+In June 2023, ITU-R Working Party 5D (WP5D) completed the development of 6G Framework in ITU-R M.2160 [2]. Compared with IMT-2020, the 6G framework presents:
+-Expanded and new usage scenarios, and
+-Enhanced and new capabilities.  
+In December 2024, ITU WP 5D invited External Organizations to provide their inputs on the minimum technical performance requirements (TPR) for IMT-2030 radio interface technologies, including but not limited to,
+-Proposed candidate items for minimum technical performance requirements based on M.2160 Usage Scenarios and Capabilities, including necessary background information and justification, which are requested to be provided preferably by WP 5D #48 (4-13 February 2025). 
+-Proposed associated target values for the above candidate items for the minimum technical performance requirements which are requested to be provided preferably by WP 5D #49 (24 June – 3 July 2025, TBC)
+Therefore, one purpose of this study is to investigate a candidate set of items for minimum TPRs based on the Recommendation ITU-R M.2160 [2], and the associated target values for the identified minimum TPRs. The output of this study is expected to be shared with ITU-R in the form of official liaisons.
+5G has revolutionised the way we connect, offering unprecedented throughput, low latency, and the capacity to handle a vast number of connected devices, thus driving innovation in the consumer market and various verticals such as healthcare, automotive, industrial automation, satellite and smart cities. Society is now very much dependent on mobile communications. Business momentum triggered by 5G is contributing to the digital transformation of the society, and frontiers of network capabilities are expanding. Networks are being rolled out that include many of the 5G planned capabilities. The lessons learnt from the development, deployment and operation of 5G networks around the world (e.g. system complexity and large number of migration options) will be considered to ensure that 6G will support future opportunities, e.g. based on new technology trends that enable continuous innovation.
+6G aims to support societal advancements and to bring value to society in the 2030s and beyond in secure, resilient, environmentally and economically sustainable ways. In addition to providing diverse and novel 6G services, other considerations are needed, e.g. CAPEX/OPEX reduction, improvement of overall 3GPP system performance, and migration from and interworking with 5G aspects.
+Therefore, this study aims to identify typical usage scenarios for 6G radio technology and the required capabilities for each scenario.The study will also translate these required capabilities into technical metrics that can be evaluated from a RAN perspective.
+1Scope
+The present document reports on the scenarios and requirements for 6G Radio, which can be used as not only guidance to the technical work in 3GPP RAN WGs but also input for ITU-R when developing IMT-2030 technical performance requirements.
+Some objectives of this study are:
+-investigate a candidate set of items for minimum TPRs based on the Recommendation ITU-R M.2160, and, where applicable, the associated target values and key assumptions for the identified minimum TPRs.
+-The outcome is expected to be shared with ITU-R WP5D, as suitable, and used as a baseline for the subsequent study 6G in RAN
+-Identify typical and practical deployment scenarios defined by attributes such as carrier frequency, inter-site distance, user density, maximum mobility speed, and other relevant factors.
+-Develop 3GPP requirements for 6G Radio for improvement of existing services and for new services.
+-Determine the applicability of legacy services to 6G Radio, and define radio requirements for these, as appropriate.
+-Develop 3GPP requirements for 6G Radio for these practical deployment scenarios to ensure substantial gains in all relevant bands: overall performance, user experience, TCO reduction including at least: 
+-Ensure appropriate set of functionalities, minimize the adoption of multiple options for the same functionality, avoid excessive configurations, excessive UE capabilities and UE capabilities reporting
+-Energy efficiency and energy saving: both for network and device
+-Enhanced spectral efficiency
+-Enhanced overall coverage, focus on cell-edge performance and UL coverage
+-Wider channel bandwidth (at least 200MHz) support for 6G deployments at least above 2 GHz, around 7 GHz
+-Re-use of existing 5G mid-band (~3.5GHz) site grid for 6G deployments in at least around 7 GHz and targeting comparable coverage to 5G mid-band
+-Target scalable and forward compatible design for diverse device types
+-Improved spectrum utilization and operations taking into account diverse spectrum allocations
+-Aim at using common 6G Radio design, which meets mobile broadband service requirements as high priority, to also meet vertical needs
+-Aim at a harmonized 6G Radio design for TN and NTN, including their integration
+-System simplification, including reducing configuration complexity, enabling more efficient Cell/UE management, etc.
+-To deliver high-level decisions at least on the following areas:
+-Fundamental 6G radio design aspects: waveform, numerology, channel coding, etc…
+-Overall high-level aspects of 5G to 6G migration
+-RAN architecture and interfaces, including RAN-Core interface
+-Coordination of 6G AI/ML framework
+2References
+The following documents contain provisions which, through reference in this text, constitute provisions of the present document.
+-References are either specific (identified by date of publication, edition number, version number, etc.) or nonspecific.
+-For a specific reference, subsequent revisions do not apply.
+-For a non-specific reference, the latest version applies. In the case of a reference to a 3GPP document (including a GSM document), a non-specific reference implicitly refers to the latest version of that document in the same Release as the present document.
+[1]3GPP TR 21.905: "Vocabulary for 3GPP Specifications".
+[2]Recommendation ITU-R M.2160-0 (11/2023), "Framework and overall objectives of the future development of IMT for 2030 and beyond".
+[3]Report ITU-R M.[IMT-2030. TECH PERF REQ]
+[4]Report ITU-R M.[IMT-2030.EVAL]
+[5]3GPP TR 38.913: "Study on Scenarios and Requirements for Next Generation Access Technologies".
+[6]3GPP TR 38.901: "Study on channel model for frequencies from 0.5 to 100 GHz".
+3Definitions of terms, symbols and abbreviations
+3.1Terms
+For the purposes of the present document, the terms given in TR 21.905 [1] and the following apply. A term defined in the present document takes precedence over the definition of the same term, if any, in TR 21.905 [1].
+example: text used to clarify abstract rules by applying them literally.
+3.2Symbols
+For the purposes of the present document, the following symbols apply:
+Careaarea traffic capacity
+ρTRxP density (TRxP/m2)
+Mnumber of TRxPs
+Nnumber of users
+Qnumber of bands
+rinormalized user throughput of user i
+Rtotal peak data rate
+Ri (T)number of correctly received bits by user i (downlink) or from user i (uplink)
+Ri (Ti)number of correctly received bits of user i
+Ruser5th percentile data rate
+Rptheoretical peak data rate
+SEavgaverage spectral efficiency
+SEppeak spectral efficiency in a band
+SEpipeak spectral efficiency in a component band i
+SEuser5th percentile user spectral efficiency
+Ttime over which the data bits are received
+Tiactive session time for user i
+Wchannel bandwidth
+Wibandwidth for a component band i
+3.3Abbreviations
+For the purposes of the present document, the abbreviations given in TR 21.905 [1] and the following apply. An abbreviation defined in the present document takes precedence over the definition of the same abbreviation, if any, in TR 21.905 [1].
+6GR6G Radio
+A-GNSSAssisted Global Navigation Satellite System
+AGVAutomated Guided Vehicle
+AIArtificial Intelligence
+AIMLArtificial Intelligence Machine Learning
+ANRAutomatic Neighbour Relation
+ATGAir-to-Ground
+BBUBaseband Unit
+BSBase Station
+CAPEXCapital Expenditure
+CDFCumulative Distribution Function
+DLDownlink
+ECIDEnhanced Cell Identity
+eMBBenhanced Mobile Broadband
+E-UTRANEvolved Universal Mobile Telecommunications System (UMTS) Terrestrial Radio Access Network
+FDDFrequency Division Duplex
+FR1Frequency Range 1
+FWAFixed Wireless Access
+GNSSGlobal Navigation Satellite System
+GSOGeostationary Orbit
+HAPSHigh Altitude Platform Station
+HRLLCHyper Reliable and Low Latency Communication
+ICImmersive Communication
+IMTInternational Mobile Telecommunications
+IPInternet Protocol
+ISDInter-Site Distance
+ITUInternational Telecommunication Union
+ITU-RInternational Telecommunication Union Radiocommunication Sector
+KPIKey Performance Indicator
+LCMLifecycle Management
+LEOLow Earth Orbit
+LILawful Interception
+LOSLine of Sight
+MaxCLMaximum Coupling Loss
+MCDataMission Critical Data
+MCPTTMission Critical Push To Talk
+MCVideoMission Critical Video
+MDTMinimization of Drive Tests
+MEOMedium Earth Orbit
+MIMOMultiple-Input Multiple-Output
+mMTCmassive Machine Type Communications
+MOCNMulti-Operator Core Network
+MORANMulti-Operator RAN
+MROMobility Robustness Optimisation
+MUMulti-User
+NB-IoTNarrowband Internet of Things
+NGSONon-Geostationary Orbit
+NLOSNon-Line of Sight
+NRNew Radio
+NTNNon-Terrestrial Network
+OPEXOperational Expenditure
+PDUProtocol Data Unit
+PHYPhysical layerPWSPublic Warning System
+QoSQuality of Service
+RANRadio Access Network
+RATRadio Access Technology
+RFRadio Frequency
+RITRadio Interface Technology
+RRHRemote Radio Head
+RxReceiver
+SAService and Systems Aspects
+SCSSubcarrier Spacing
+SDUService Data Unit
+SFNSingle Frequency Network
+SRITSet of Radio Interface Technologies
+TRTechnical Report
+SUSingle-User
+TCOTotal Cost of Ownership
+TNTerrestrial Network
+TPRTechnical Performance Requirement
+TRxPTransmission and Reception Point
+TSGTechnical Specification Group
+TxTransmitter
+UAVUnmanned Aerial Vehicle
+UEUser Equipment
+ULUplink
+V2XVehicle-to-Everything
+VLEOVery Low Earth Orbit
+VSATVery Small Aperture Terminal
+WGWorking Group
+WP5DWorking Party 5D
+WRCWorld Radiocommunication Conference
+4Deployment scenarios
+4.0General
+High-level descriptions on deployment scenarios including carrier frequency, aggregated system bandwidth, network layout / ISD / Orbit, BS / UE antenna elements, UE distribution / speed and service profile are proposed in this TR. It is assumed that more detailed attributes and simulation parameters, for example, the channel model, BS / UE Tx power, number of antenna ports, etc. should be defined in a different TR.
+In the deployment scenarios Indoor hotspot, Dense urban, Rural, Urban macro, Sub-Urban macro, High Speed Train, Urban grid, Highway and Indoor Factory, one or more types of sensing targets including at least UAV, human, vehicle, AGV can be dropped, with the detailed sensing related assumptions, e.g. distribution, mobility of the sensing targets referring to TR 38.901 [6]. The deployment scenarios in this section are defined for the sole purpose of evaluating RAN performance requirements or features, not intended to mandate actual deployments or network/device implementation.
+NOTE: Regarding the various carrier frequency configurations and options listed in the tables below, only a sub-set of them will be required to be evaluated for 3GPP internal evaluation, others may be optionally used for specific RAN features or requirements evaluation.
+4.1Indoor hotspot
+The indoor hotspot deployment scenario focuses on small coverage per site/TRxP (transmission and reception point) and high user throughput or user density in buildings. The key characteristics of this deployment scenario are high capacity, high user density and consistent user experience indoor.
+Some of its attributes are listed in Table 4.1-1.
+Table 4.1-1: Attributes for indoor hotspot
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Around 2 GHz
+Around 4 GHz
+Around 7 GHz
+Around 15 GHz
+Around 30 GHz
+Aggregated system bandwidth
+NOTE2, NOTE3
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Around 15 GHz: Up to 400 MHz (DL+UL)
+Around 30 GHz: Up to 1 GHz (DL+UL)
+Layout
+Single layer:
+- Indoor floor (Open office), 120 m x 50 m
+ISD
+20m (Equivalent to 12 TRxPs per 120 m x 50 m)
+BS antenna elements
+NOTE5
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+Around 15 GHz: Up to 2304 Tx and Rx antenna elements
+Around 30 GHz: Up to 4096 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 15 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+Up to 16 Rx antenna elements (for Rx only and intended only for FWA)
+Around 30 GHz: Up to 32 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+10 users per TRxP
+100% Indoor, 3 km/h
+Traffic profile
+NOTE: Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 – 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range. Carrier frequency of around 15 GHz is included as part of 6G study but final confirmation is up to ITU-R/WRC.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4:Void
+NOTE5:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.2Dense urban
+The dense urban micro cellular deployment scenario focuses on macro TRxPs with or without micro TRxPs and high user densities and traffic loads in city centres and dense urban areas. The key characteristics of this deployment scenario are high traffic loads, outdoor (for example large city squares) and outdoor-to-indoor coverage. This scenario will be interference-limited, using macro TRxPs with or without micro TRxPs, where Macro and Micro layers may also operate on same carrier frequency (intra-frequency deployment) with asymmetric antenna configurations between layers. A continuous cellular layout and the associated interference shall be assumed.
+Some of its attributes are listed in Table 4.2-1.
+Table 4.2-1: Attributes for dense urban
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Macro layer:
+Around 700 MHz
+Around 2 GHz
+Around 4 GHz
+Around 7 GHz
+Around 15 GHz
+Around 2 GHz + Around 4 GHz
+Around 4 GHz + Around 7 GHz
+Around 700 MHz + Around 2 GHz + Around 4 GHz + Around 7 GHz
+Micro:
+Around 4 GHz
+Around 7 GHz
+Around 15 GHz
+Around 30 GHz
+Macro + Micro:
+Around 700 MHz + Around 4 GHz
+Around 2 GHz + Around 2 GHz
+Around 2 GHz + Around 4 GHz
+Around 4 GHz + Around 4 GHz
+Around 4 GHz + Around 7 GHz
+Around 4 GHz + Around 30 GHz
+Around 7 GHz + Around 7 GHz
+Around 7 GHz + Around 30 GHz
+Aggregated system bandwidth
+NOTE2, NOTE3
+Around 700 MHz: Up to 60 MHz (DL+UL)
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL) 
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Around 15 GHz: Up to 400 MHz (DL+UL)
+Around 30 GHz: Up to 1 GHz (DL+UL)
+Layout
+Single layer:
+- Hex. Grid
+Two layers:
+- Macro layer: Hex. Grid
+- Micro layer: Random drop
+ISD
+Macro: 200 m
+Micro: 3 micro TRxPs per macro TRxP
+All micro TRxPs are all outdoor
+BS antenna elements
+NOTE5
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+Around 15 GHz: Up to 2304 Tx and Rx antenna elements
+Around 30 GHz: Up to 4096 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 15 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+Up to 16 Rx antenna elements (intended only for FWA)
+Around 30 GHz: Up to 32 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Single layer: Uniform/macro TRxP
+Two layers: Uniform/macro TRxP + Clustered/micro TRxP
+Opt1: 80% indoor (3 km/h); 20% outdoor in cars (30 km/h)
+Opt2: 40% indoor (3 km/h); 40% outdoor (3 km/h); 20% outdoor in cars (30 km/h)
+Traffic profile
+NOTE: Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 – 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range. Carrier frequency of around 15 GHz is included as part of 6G study but final confirmation is up to ITU-R/WRC.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4:Void
+NOTE5:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.3Rural
+The rural deployment scenario focuses on larger and continuous coverage. The key characteristics of this scenario are continuous wide area coverage supporting stationary and nomadic devices as well as high speed vehicles (cars, trains). This scenario will be noise-limited and/or interference-limited, using macro TRxPs.
+Some of its attributes are listed in Table 4.3-1.
+Table 4.3-1: Attributes for rural scenario
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Macro layer:
+Around 700 MHz (for ISD 1 or ISD 2)
+Around 4 GHz (for ISD 1)
+Around 700 MHz + Around 2 GHz (for ISD 2)
+Around 7 GHz (for ISD 1)
+Around 700 MHz + Around 7 GHz (for ISD 1)
+Aggregated system bandwidth
+NOTE2, NOTE3
+Around 700 MHz: Up to 60 MHz (DL+UL)
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Layout
+Single layer:
+- Hex. Grid
+ISD
+ISD 1: 1732 m
+ISD 2: 5000 m
+BS antenna elements
+NOTE5, NOTE6
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 7 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+Up to 16 Rx antenna elements (intended only for FWA)
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Single layer: Uniform/macro TRxP
+Opt1: 50% indoor (3 km/h); 50% outdoor in cars (120 km/h).
+Opt2: 20% indoor (3 km/h); 40% outdoor in cars (60 km/h); 40% outdoor in cars (120 km/h)
+NOTE: For FWA case RAN1 defines the user distribution and UE speed for the relevant simulations.
+Traffic profile
+NOTE:Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 – 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4: Void
+NOTE5: 3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+NOTE6: Noting that many rural deployments consist only of low frequency bands, e.g. using 4 ports. RAN WGs should take this into account for evaluations, e.g. for sensing.
+4.4Urban macro
+The urban macro deployment scenario focuses on large cells providing continuous and ubiquitous coverage; there is no requirement that the continuous coverage is provided on all bands of a multi-band BS. The key characteristics of this scenario are continuous and ubiquitous coverage for stationary and nomadic devices in urban areas. This scenario will be interference-limited, using macro TRxPs (i.e. radio access points above rooftop level).
+Some of its attributes are listed in Table 4.4-1.
+Table 4.4-1: Attributes for urban macro
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Macro layer:
+Around 700 MHz
+Around 2 GHz
+Around 4 GHz
+Around 7 GHz
+Around 15 GHz
+Around 2 GHz + Around 4 GHz
+Around 2 GHz + Around 7 GHz
+Around 4 GHz + Around 7 GHz
+Around 2 GHz + Around 4 GHz + Around 7 GHz
+Around 700 MHz + Around 2 GHz + Around 4 GHz + Around 7 GHz
+Micro:
+Around 4 GHz
+Around 7 GHz
+Around 15 GHz
+Around 30 GHz
+Macro + Micro:
+Around 2 GHz + Around 30 GHz
+Around 4 GHz + Around 4 GHz
+Around 4 GHz + Around 30 GHz
+Around 7 GHz + Around 7 GHz
+Around 7 GHz + Around 30 GHz
+Aggregated system bandwidth
+NOTE2, NOTE3
+Around 700 MHz: Up to 60 MHz (DL+UL)
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Around 15 GHz: Up to 400 MHz (DL+UL)
+Around 30 GHz: Up to 1 GHz (DL+UL)
+Layout
+Single layer:
+- Hex. Grid
+Two layers:
+- Macro layer: Hex. Grid
+- Micro layer: Random drop
+ISD
+Macro: 500 m
+Micro: 6 micro TRxPs per macro TRxP
+All micro TRxPs are all outdoor
+BS antenna elements
+NOTE5
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+Around 15 GHz: Up to 2304 Tx and Rx antenna elements
+Around 30 GHz: Up to 4096 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 15 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+Up to 16 Rx antenna elements (intended only for FWA)
+Around 30 GHz: Up to 32 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Single layer: Uniform/macro TRxP
+Two layers: Uniform/macro TRxP + Clustered/micro TRxP
+Opt1: 80% indoor (3 km/h); 20% outdoor in cars (30 km/h)
+Opt2: 40% indoor (3 km/h); 40% outdoor (3 km/h); 20% outdoor in cars (30 km/h)NOTE: For FWA case RAN1 defines the user distribution and UE speed for the relevant simulations
+Traffic profile
+NOTE: Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 – 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4:Void
+NOTE5:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.5Sub-Urban macro
+The sub-urban deployment scenario focuses on providing large cells and continuous coverage; there is no requirement that the continuous coverage is provided on all bands of a multi-band BS. The key characteristics of this scenario are continuous and ubiquitous wide area coverage supporting pedestrian and moderate speed vehicles, energy saving, positioning performance. This scenario will be noise-limited and/or interference-limited, using macro TRxPs. 
+Some of its attributes are listed in Table 4.5-1.
+Table 4.5-1: Attributes for Sub-Urban macro scenario
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Macro layer:
+Around 700 MHz
+Around 2 GHz 
+Around 4 GHz
+Around 7 GHz
+Around 15 GHz
+Around 700 MHz + Around 7 GHz
+Around 4 GHz + Around 7 GHz
+Around 2 GHz + Around 7 GHz + Around 30 GHz
+Around 2 GHz + Around 700 MHz
+Around 700 MHz + Around 2 GHz + Around 4 GHz + Around 7 GHz
+Aggregated bandwidth
+Around 700 MHz: Up to 60 MHz (DL+UL)
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Around 15 GHz: Up to 400 MHz (DL+UL)
+Around 30 GHz: Up to 1 GHz (DL+UL)
+Layout
+Single layer:
+Hex. Grid
+ISD
+ISD 1: 1299 m
+ISD 2: 1732 m
+BS antenna elements
+NOTE5
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+Around 15 GHz: Up to 2304 Tx and Rx antenna elements
+Around 30 GHz: Up to 4096 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 15 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+Up to 16 Rx antenna elements (intended only for FWA)
+Around 30 GHz: Up to 32 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Single layer: Uniform/macro TRxP
+Opt1: 10% Outdoor pedestrian: 3 km/h; 10% Outdoor in cars: 40 km/h; 80% Indoor in houses: 3 km/h
+Opt2: 20% outdoor in cars: 40 km/h; 80% indoor in houses: 3 km/h
+NOTE: For FWA case RAN1 defines the user distribution and UE speed for the relevant simulations
+Traffic profile
+NOTE: Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 – 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range. Carrier frequency of around 15 GHz is included as part of 6G study but final confirmation is up to ITU-R/WRC.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4:Void
+NOTE5:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.6High speed Train
+The high speed deployment scenario focuses on continuous coverage along track in high speed trains. The key characteristics of this scenario are consistent passenger user experience and critical train communication reliability with very high mobility. In this deployment scenario, dedicated linear deployment along railway line and the deployments including SFN scenarios are considered, and passenger UEs are located in train carriages. The high speed deployment scenario focuses on train scenario will be noise-limited and/or interference-limited, using macro TRxPs. Figure 4.6-1 illustrates a typical layout of high speed deployment scenario. In this deployment scenario, multiple RRHs connect to one BBU with fiber and share the same cell ID. For each RRH, usually there are two TRPs which orient opposite directions along the track, and 8 RRHs are connected to one BBU with fiber and share the same cell ID to form one large macro cell.
+Figure 4.6-1. Layout illustration of high speed deployment scenario
+Some of its attributes are listed in Table 4.6-1.
+Table 4.6-1: High Speed
+Attributes
+Values or assumptions
+Carrier Frequency NOTE1
+Macro only: Around 4 GHz or Around 7 GHz or Around 30 GHz
+Aggregated bandwidth NOTE2
+Around 4 GHz: Up to 200 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Around 30 GHz: Up to 1 GHz (DL+UL)
+Layout
+Macro only:
+-Around 4 GHz or 7 GHz: Dedicated linear deployment along the railway line as in Figure 4.6-2.
+-RRH site to railway track distance: 100 m 
+Figure 4.6-2. Layout illustration of high speed deployment for around 4 GHz and 7 GHz
+-Around 30 GHz: Dedicated linear deployment along the railway line as in Figure 4.6-3. 
+RRH site to railway track distance: 5 m.
+Figure 4.6-3. Layout illustration of high speed deployment for around 30 GHz
+ISD
+-Around 4 GHz or Around 7 GHz: ISD 500 m or 1732 m between RRH sites, two TRxPs per RRH site. See Figure 4.6-2.
+-Around 30GHz: 1732 m between BBU sites, 3 RRH sites connected to 1 BBU, one TRxP per RRH site, inter RRH site distance (580 m, 580 m, 572 m). 
+-Small cell within carriages: ISD = 25 m
+BS antenna elements
+NOTE5
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+Around 30 GHz: Up to 4096 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 7 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+eMBB with high reliability:
+100% of users in train
+For non-full buffer, 300 UEs per macro cell (assuming 1000 passengers per high-speed train and at least 30% activity ratio)
+Maximum mobility speed: 500 km/h
+Traffic profile
+NOTE: Whether to use full buffer traffic or non-full-buffer traffic depends on the evaluation methodology adopted for each KPI.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425–7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Void
+NOTE4:Void
+NOTE5:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.7Extreme long-distance coverage in low density area
+The extreme long-distance coverage deployment scenario is defined to allow for the provision of services for very large areas with low density of users whether they are humans and machines (e.g. wilderness, river or water, remote village or island areas, etc). The key characteristics of this scenario are Macro cells with very large area coverage supporting at least basic data speeds and voice services, with low to moderate user throughput and low user density.
+Table 4.7-1: Extreme long-distance coverage in low density area
+Attributes
+Values or assumptions
+Carrier Frequency
+Around 700 MHz
+Aggregated Bandwidth
+40 MHz (DL+UL) 
+Cell range
+100 km range (Isolated cell) to be evaluated through link level simulations for communication.
+Feasibility of Higher Range shall be evaluated through Link level evaluation (for example in some scenarios ranges up to 150-300km may be required).
+User distribution and UE speed
+Stationary 0.3 km/h,
+Users in car or outdoor, Speed up to 160 km/h
+4.8Urban coverage for massive connection
+The urban coverage for massive connection scenario focuses on large cells and continuous coverage to provide mMTC. The key characteristics of this scenario are continuous and ubiquitous coverage in urban areas, with very high connection density of mMTC devices. This deployment scenario is for the evaluation of the KPI of connection density.
+Some of its attributes are listed in Table 4.8-1.
+Table 4.8-1: Attributes of urban coverage for massive connection
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Around 700 MHz 
+Around 2 GHz
+Network deployment including ISD
+Macro only, ISD = 1732 m, 500 m
+One layers for Around 700 MHz + Around 2 GHz:
+- Macro layer: Hex. Grid, 700 MHz + 2 GHz
+Device deployment
+Indoor, outdoor or outdoor in-car devices
+Maximum mobility speed
+20% of users are outdoor in cars (100 km/h) or 20% of users are outdoors (3 km/h)
+80% of users are indoor (3 km/h)
+Users dropped uniformly in entire cell
+Traffic profile
+Non-full buffer with small packets
+BS antenna elements
+NOTE2
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+UE antenna elements
+NOTE2
+For the purpose of further study in RAN WGs for frequency up to around 7 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 –7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.9Air-to-Ground
+The commercial Air-to-Ground deployment scenario is defined to allow for the provision of services for commercial aircraft to enable both humans and machines aboard the aircraft to initiate and receive mobile services. It is not for the establishment of airborne based base stations.
+The key characteristics of this scenario are upward pointed Macro cells with very large area coverage supporting basic data and voice services, with moderate user throughput that are optimized for high altitude users that are travelling at very high speeds.
+Some of the characteristics of this deployment scenario are listed in Table 4.9-1.
+Table 4.9-1: Attributes for commercial Air to Ground Scenario
+Attributes
+Values or assumptions
+Carrier Frequency
+Macro: 
+Around 4 GHz
+Around 7 GHz
+Aggregated Bandwidth
+Around 4 GHz: Up to 200 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Layout 
+Single layer:
+- Hex. Grid 
+Cell range
+Macro cell: 100 km range to be evaluated through system level simulations. 
+Feasibility of Higher Range shall be evaluated through Link level evaluation.
+BS antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+ATG UE antenna elements
+Antenna mounted at the bottom of the plane
+Up to 256 Tx and Rx antenna elements
+User density and UE speed
+UE speed: Up to 1500 km/h
+Altitude: Up to 15 km
+4.10Non-Terrestrial Network
+Non-Terrestrial Network (NTN) deployment scenarios are defined to allow for the provision of services:
+1)where terrestrial network services are not or poorly available on a permanent (e.g. low-density populated areas and maritime areas) or temporary (e.g. where disasters disrupt terrestrial networks or damage undersea communication cables) basis including in vertical space areas (e.g., up to several kilometers altitude), and
+2)that can be efficiently supported by Non-Terrestrial Networks. 
+Some attributes of the NTN deployment scenarios are listed in Table 4.10-1.
+Table 4.10-1: Attributes for Non-Terrestrial Network Deployment Scenarios
+Attributes
+Values or assumptions
+Carrier Frequency
+Around 1.5 GHz
+Around 2 GHz
+Around 11/14 GHz
+Around 20/30 GHz
+Aggregated system Bandwidth
+Up to 60 MHz (DL+UL): Around 1.5 GHz
+Up to 60 MHz (DL+UL): Around 2 GHz
+Up to 400 MHz (DL+UL): Around 11/14 GHz
+Up to 1000 MHz (DL+UL): Around 20/30 GHz
+Orbit types
+NOTE1
+Any orbit from VLEO (300 to 600 km altitude) to GSO (~35786 km altitude), including LEO (600 to 2000 km altitude) and MEO (2000 to ~35000 km altitude),
+Architecture NOTE2
+Transparent payload: RAN on ground (at feeder link gateway) 
+Regenerative payload: RAN on board
+Satellite access node’s antenna characteristics
+For LEO:
+-for L/S bands: Antenna array of up to 1296 (36 x 36) Tx and Rx antenna elements actively enabled to generate a beam
+-for Ku/Ka bands: Antenna array of up to 1600 (40 x 40) Tx and Rx antenna elements actively enabled to generate a beam
+For MEO: 
+-for L/S bands: Antenna array of up to ~8100 Tx and Rx antenna elements actively enabled to generate a beam
+For GSO: 
+-for L/S bands: Antenna reflector of up to 30 m aperture (i.e. 55 dBi antenna gain, 23 dB/K G/T)
+for Ku/Ka bands: Antenna reflector of up to 6 m aperture
+Radio Cell type NOTE3
+Earth fixed (GSO), Quasi Earth fixed (NGSO) or Earth moving (NGSO)
+Beam parameter
+For all frequency bands, the number of simultaneous active beams may be as low as 1.5% with respect to the total number of beam foot prints served by a satellite
+UE antenna elements
+For the purpose of further study in RAN WGs for frequency up to 7GHz, evaluate the following UE Rx/Tx antennas:
+-Up to 4 Tx and Rx antenna elements
+-Up to 8 Tx and Rx antenna elements
+For the purpose of further study in RAN WGs for frequency above 10 GHz, evaluate the following VSAT UE Rx/Tx antennas:
+-For Ku band, the number of Tx and Rx antenna elements are: 
+-equal to or above 49 (7 x 7) and 
+-up to respectively 2025 (45 x 45) for NGSO and 6084 (78 x 78) for GSO
+-For Ka band, the number of Tx and Rx antenna elements are: 
+-equal to or above 169 (13 x 13) and 
+-up to respectively 2025 (45 x 45) for NGSO and 6084 (78 x 78) for GSO
+NOTE: Above does not impact future discussions on UE capability
+User speed
+Up to 3 km/h for pedestrian
+Up to 250 km/h for land vehicle and drone mounted terminals 
+Up to 1500 km/h for aircraft mounted terminals
+User distribution
+Below 7.125 GHz:
+-Case 1: 100% Outdoor
+-Case 2: Up to 4% in adverse propagation conditions (e.g. body loss, in vehicle and satellite-misaligned scenario), the rest of UE in Outdoor
+-The number of UEs may not be uniform across different beam footprints served by a satellite.
+Above 10.7 GHz: Outdoor only: 100% Outdoor
+NOTE1:The orbit types can be characterized with a set of parameters (e.g. Maximum Round Trip Delay (ms), Maximum Doppler shift (Hz), Max Differential delay (ms), Max Differential Doppler (Hz), Max Doppler rate (Hz/s), Max delay variation (s-2). 
+NOTE2:A transparent payload forwards transparently the received 3GPP radio protocol. The feeder link may be based on 3GPP or non-3GPP defined NTN radio access technology.
+NOTE3:A radio cell is able to serve UEs on the earth surface as well as in the space above. It may be realized with one or several beams generated by satellites. Only part of the beams generated by a given satellite may be active. Not all of the satellite’s beams need to be active at the same time.
+NOTE4:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+4.11Urban grid
+The Urban Grid deployment scenario focuses on scenario of highly densely deployed vehicles and pedestrians placed in urban area. It could cover a scenario where freeways lead through an urban grid.
+Some of its attributes are listed in Table 4.11-1.
+Table 4.11-1: Attributes for Urban grid
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Around 2 GHz
+Around 4 GHz
+Around 7 GHz
+Aggregated bandwidth
+NOTE2, NOTE3
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Layout
+Single layer:
+- Hex. Grid
+Baseline: Macro only (with the road configuration in Figure 4.11-1, Figure 4.11-2)
+ISD
+ISD 1: 500 m
+ISD 2: 250 m
+BS height 
+Macro BS: antenna height 25 m 
+Building size
+413 m x 230 m x 20 m
+BS antenna elements 
+NOTE4
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+UE antenna elements 
+NOTE4
+For the purpose of further study in RAN WGs for frequency up to 7 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 1 Tx and 2 Rx antenna elements
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Urban grid model (car lanes and pedestrian/bicycle sidewalks are placed around a road block. 2 lanes (3.5 m) in each direction, 4 lanes in total, 1 sidewalk (3m), one block size: 433 m x 250 m)
+100% outdoor
+80% Vehicular UE in the lanes with up to 50 km/h
+20% Vehicular UE in the lanes with up to 120 km/h
+Pedestrian UE in the sidewalks with 3 km/h
+A vehicular changes its direction at the intersection as follows:
+-Go straight with probability 0.5
+-Turn left with probability 0.25
+-Turn right with probability 0.25
+The distance between the rear bumper of a vehicle and the front bumper of the following vehicle in the same lane is max {2 m, an exponential random variable with the vehicular speed * 2 s}.
+-All the vehicles in the same lane have the same speed selected from a uniform distribution between 0 and lane speed limit.
+-Vehicle type distribution is not dependent of the lane.
+Traffic profile
+NOTE: Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425– 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4: 3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+Figure 4.11-1: Hexagonal site layout with urban grid in 500m ISD
+Figure 4.11-2: Hexagonal site layout with urban grid in 250m ISD
+4.12Highway
+The highway deployment scenario focuses on a scenario of vehicles placed in highways with high speeds. The main KPIs evaluated under this scenario would be reliability, availability under high speeds/mobility (and thus frequent handover operations).
+Some of its attributes are listed in Table 4.12-1.
+Table 4.12-1: Attributes of Highway
+Attributes
+Values or assumptions
+Carrier Frequency NOTE1
+Around 700 MHz
+Around 2 GHz
+Around 4 GHz
+Around 7 GHz
+Around 2 GHz + Around 700 MHz
+Around 7 GHz + Around 4 GHz
+Aggregated bandwidth
+NOTE2, NOTE3
+Around 700 MHz: Up to 60 MHz (DL+UL)
+Around 2 GHz: Up to 200 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Layout
+Single layer:
+- Hex. Grid (only around the highway sides)
+ISD
+Macro BS:
+ISD 1: 500 m
+-25 m BS height for ISD 500 m
+ISD 2: 1732 m (for around 4 GHz and around 7 GHz) 
+-25 m BS height for ISD 1732 m
+BS antenna elements
+NOTE5
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 2 GHz: Up to 288 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+UE antenna elements
+NOTE5
+For the purpose of further study in RAN WGs for frequency up to around 7 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 1 Tx and 2 Rx antenna elements
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Opt1: 85% outdoor vehicles (120 km/h), 15% outdoor vehicles (200 km/h) 
+Opt2: 100% vehicle, Speed is 140 km/h
+100% in vehicles
+Randomly distributed in the middle of each lane. 
+-Average inter-vehicle distance (between two vehicles’ center) in the same lane is 2 s* average vehicle speed (average speed: 100-200 km/h)
+-All the vehicles in the same lane have the same speed.
+Vehicle type distribution is not dependent of the lane. Example lane layout as in Figure 4.12-1.
+Traffic profile
+NOTE:Whether to use full buffer traffic or non-full-buffer traffic with/without QoS requirement depends on the evaluation methodology adopted for each KPI. For certain KPIs, full buffer traffic is desirable to enable comparison with IMT-2020 values.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425– 7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4: Void 
+NOTE5: 3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+Figure 4.12-1: Road configuration for highway scenario
+4.13Indoor Factory (InF)
+The Indoor Factory (InF) scenario focuses on factory halls of varying sizes and with varying levels of density of "clutter", e.g. machinery, assembly lines, storage shelves, etc. The key characteristics of this deployment scenario are clutter type, Clutter density, height of Tx and Rx and LOS/NLOS. The InF scenario is classified further into InF-SL, InF-DL, InF-SH, InF-DH and InF-HH based on a) density of the clutter (S-sparse and D-dense) and b) the height of Tx and Rx (L-low and H-high).
+In addition, the InF deployment scenario focuses on small coverage per site/TRxP (transmission and reception point) and high user throughput or user density in buildings. The key characteristics of this deployment scenario are high capacity, high user density and consistent user experience indoor. This deployment scenario is for the evaluation of the KPI of reliability positioning and sensing.
+Some of its attributes are listed in Table 4.13-1 and 4.13-2.
+Table 4.13-1: Attributes for Indoor Factory (InF)
+Attributes
+Values or assumptions
+Carrier Frequency
+NOTE1
+Around 4 GHz
+Around 7 GHz
+Around 30 GHz 
+Aggregated bandwidth
+NOTE2, NOTE3
+Around 4 GHz: Up to 300 MHz (DL+UL)
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Around 30 GHz: Up to 1 GHz (DL+UL)
+Layout
+Single layer:
+- Indoor floor (Factory)
+ISD
+50 m (Equivalent to 18 TRxPs per 300 m x 150 m)
+BS antenna elements
+NOTE 5
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+Around 30 GHz: Up to 4096 Tx and Rx antenna elements
+UE antenna elements
+NOTE 5 
+For the purpose of further study in RAN WGs for frequency up to around 7 GHz, evaluate the following UE Rx/Tx antennas:
+Up to 4 Tx and Rx antenna elements
+Up to 8 Tx and Rx antenna elements
+NOTE: Above does not impact future discussions on UE capability
+User distribution and UE speed
+Profile 1 
+100% Indoor: 3 km/h 
+Profile 2 (Optional, stationary machine)
+100% Indoor: 0 km/h
+Profile 3 (Optional, AGV)
+100% Indoor: 30 km/h
+Traffic profile
+NOTE:Whether to use full buffer traffic or non-full-buffer traffic depends on the evaluation methodology adopted for each KPI.
+NOTE1:The options noted here are for evaluation purpose, and do not mandate the deployment of these options or preclude the study of other spectrum options. A range of bands from 450 MHz – 960 MHz identified for WRC-15 are currently being considered and around 700 MHz is chosen as a proxy for this range. A range of bands from 1427 – 2690 MHz identified for WRC-15 are currently being considered and around 2 GHz is chosen as a proxy for this range. A range of bands from 3300 – 4990 MHz identified for WRC-15 are currently being considered and around 4 GHz is chosen as a proxy for this range. A range of bands from 6425 –7125 MHz identified for WRC-23 are currently being considered and around 7 GHz is chosen as a proxy for this range.
+NOTE2:The aggregated system bandwidth is the total bandwidth typically assumed to derive the values for some KPIs such as area traffic capacity and user experienced data rate. It is not allowed to simulate a smaller bandwidth than the aggregated system bandwidth and transform the results to a larger bandwidth.
+NOTE3:Aggregated system bandwidth assumes availability of three FDD carriers each of 10/20 MHz channel bandwidth in different spectrum band in the Around 700 MHz/Around 2 GHz spectrum regions, respectively. Aggregation of the spectrum into one band in each of the bandwidth regions is allowed for simulation purposes. Consider larger aggregated system bandwidth if 20 MHz cannot meet requirement.
+NOTE4:Void
+NOTE5:3GPP needs to strive to meet the target with typical antenna configurations. The specific typical antenna configurations may be different for different device types/characteristics and need further study.
+Table 4.13-2: Attributes for Indoor Factory (InF)
+Parameters
+InF-SL 
+(sparse clutter, low BS)
+InF-DL
+(dense clutter, low BS)
+InF-SH
+(sparse clutter, high BS)
+InF-DH
+(dense clutter, high BS)
+InF-HH
+(high Tx, high Rx)
+Layout
+Room size
+Rectangular: 45000 m2 
+ i.e. 300 x 150 m
+Ceiling height
+5-25 m
+5-15 m
+5-25 m
+5-15 m
+5-25 m
+Effective clutter height 
+< Ceiling height, 0-10 m 
+External wall and ceiling type
+Concrete or metal walls and ceiling with metal-coated windows
+Clutter type
+Big machineries composed of regular metallic surfaces. 
+For example: several mixed production areas with open spaces and storage/commissioning areas.
+Small to medium metallic machinery and objects with irregular structure.
+For example: assembly and production lines surrounded by mixed small-sized machineries.
+Big machineries composed of regular metallic surfaces.
+For example: several mixed production areas with open spaces and storage/commissioning areas.
+Small to medium metallic machinery and objects with irregular structure.
+For example: assembly and production lines surrounded by mixed small-sized machineries.
+Any
+Typical clutter size, 
+10 m
+2 m
+10 m
+2 m
+Any
+Clutter density  (percentage of surface area occupied by clutter)
+Low clutter density
+(<40%)
+High clutter density
+(≥40%)
+Low clutter density
+(<40%)
+High clutter density
+(≥40%)
+Any
+BS antenna height
+Clutter-embedded, i.e. the BS antenna height is below the average clutter height
+Above clutter
+Above clutter
+UT location
+LOS/NLOS
+LOS and NLOS
+100% LOS
+Height
+Clutter-embedded
+Above clutter
+User distribution and UE speed
+100% Indoor, 3 km/h
+Service profile
+NOTE:Whether to use full buffer traffic or non-full-buffer traffic depends on the evaluation methodology adopted for each KPI. 
+Applicable KPI
+UE positioning, Sensing related capability, Reliability
+4.14Single Cell with Large Coverage
+This deployment scenario is intended for single macro cell deployment in very low-density rural areas.
+The Single Cell with Large Coverage is associated with the following attributes, shown in the Table 4.14-1.
+Table 4.14-1: Attributes for Single Cell with Large Coverage
+Attribute
+Values or assumptions
+Carrier Frequency
+Around 700 MHz
+Around 4 GHz for FWA only
+Around 7 GHz for FWA only
+Aggregated system bandwidth
+Around 700 MHz: Up to 60 MHz (DL+UL)
+Around 4 GHz: Up to 300 MHz (DL+UL) 
+Around 7 GHz: Up to 400 MHz (DL+UL)
+Layout
+Isolated Macro Cell
+Cell Radius
+Up to 10 km
+BS Antenna Elements
+Around 700 MHz: Up to 64 Tx and Rx antenna elements
+Around 4 GHz: Up to 576 Tx and Rx antenna elements
+Around 7 GHz: Up to 2304 Tx and Rx antenna elements
+UE Antenna Elements
+Up to 4 Tx and 4 Rx antenna elements
+Up to 8 Tx and 16 Rx antenna elements (FWA only)
+BS height
+35 m
+UE height
+Opt 1: 1.5 m
+Opt 2: 5 m (for FWA)
+User distribution and UE speed
+Sparse clustered UE distribution with
+Opt 1: 40% Indoor with 0-3 km/h, 40% outdoor with 0-3 km/h, 20% outdoor with 30 km/h
+Opt 2: 100% Outdoor with 0.3 km/h
+NOTE1:This scenario is used for 3GPP internal evaluation, e.g. to evaluate link distance at which target UL/DL data rates are achieved.
+5Requirements and key technical principles
+5.1Key performance indicators
+5.1.0General
+This section describes the definitions and requirements of all KPIs.
+The KPI targets defined in this section contain KPI targets from Report ITU-R M.[IMT-2030. TECH PERF REQ] [3] and 3GPP specific requirements; both shall be supported by next generation access technologies. The evaluation methodology defined in Report ITU-R M.[IMT-2030.EVAL] [4] shall be used to evaluate the targets specified in Report ITU-R M.[IMT-2030. TECH PERF REQ] [3].
+5.1.1Theoretical Peak Data Rate
+Peak data rate is the maximum achievable data rate under ideal conditions by theoretical analysis, which is the received data bits assuming error-free conditions assignable to a single mobile station, when all assignable radio resources for the corresponding link direction are utilized (i.e. excluding radio resources that are used for physical layer synchronization, reference signals or pilots, guard bands and guard times).
+Peak data rate is defined for a single mobile station. In a single band, it is related to the peak spectral efficiency in that band. Let W denote the system bandwidth and SEp denote the peak spectral efficiency in that band. Then the peak data rate Rp is given by:
+Rp = W × SEp
+Peak spectral efficiency and available bandwidth may have different values in different frequency ranges. In case bandwidth is aggregated across multiple bands, the peak data rate will be summed over the bands. Therefore, if bandwidth is aggregated across Q bands, then the total peak data rate is
+Wi × SEpi
+where Wi and SEpi (i = 1, …, Q) are the component bandwidths and spectral efficiencies respectively.
+The minimum requirements for peak data rate are as follows:
+–Theoretical downlink peak data rate is 36 Gbit/s.
+–Theoretical uplink peak data rate is 18 Gbit/s.
+The above target values were derived based on the peak spectral efficiency targets defined in clause 5.1.2 and assuming 600 MHz aggregated bandwidth. However, the assumed bandwidth is not part of this requirement.
+5.1.2Peak Spectral Efficiency
+Peak spectral efficiency is the maximum data rate under ideal conditions normalised by system bandwidth (in bit/s/Hz), where the maximum data rate is the received data bits assuming error-free conditions assignable to a single mobile station, when all assignable radio resources for the corresponding link direction are utilized (i.e. excluding radio resources that are used for physical layer synchronization, reference signals or pilots, guard bands and guard times).
+The minimum requirements for peak spectral efficiencies are as follows: 
+–Downlink peak spectral efficiency is 60 bit/s/Hz.
+–Uplink peak spectral efficiency is 30 bit/s/Hz.
+5.1.35th percentile User Data Rate
+The 5th percentile user data rate is the 5% point of the cumulative distribution function (CDF) of the user throughput. User throughput (during active time) is defined as the number of correctly received bits, i.e. the number of bits contained in the service data units (SDUs) delivered to Layer 3, over a certain period of time.
+For the evaluation of uplink 5th percentile user data rate, use system level simulation with no bandwidth scaling taking UE maximum output power into account.
+In case of one frequency band and one layer of transmission reception points (TRxP), the downlink 5th percentile user data rate could be derived from the 5th percentile user spectral efficiency through the following equation. Let W denote the system bandwidth and SEuser denote the 5th percentile user spectral efficiency. Then the 5th percentile user data rate, Ruser is given by:
+Ruser = W × SEuser
+For the downlink, in case bandwidth is aggregated across multiple bands (one or more TRxP layers), the 5th percentile user data rate will be summed over the bands.
+The targets in Table 5.1.3-1 shall be fulfilled using parameters in accordance with [4].
+Table 5.1.3-1: 5th percentile user data rate
+Deployment Scenario
+DL 5th percentile user data rate (Mbit/s)
+UL 5th percentile user data rate (Mbit/s)
+Dense Urban
+300
+50
+5.1.45th percentile User Spectral Efficiency
+The 5th percentile user spectral efficiency is the 5% point of the CDF of the normalized user throughput. The normalized user throughput is defined as the number of correctly received bits, i.e. the number of bits contained in the SDUs delivered to Layer 3, over a certain period of time, divided by the channel bandwidth and is measured in bit/s/Hz.
+The channel bandwidth for this purpose is defined as the effective bandwidth times the frequency reuse factor, where the effective bandwidth is the operating bandwidth normalized appropriately considering the uplink/downlink ratio.
+With Ri (T) denoting the number of correctly received bits of user i, T the time over which the data bits are received and W the channel bandwidth, the (normalized) user throughput of user i, ri, is defined according to the following equation:
+The minimum requirements for 5th percentile user spectral efficiency for various deployment scenarios are summarized in Table 5.1.4-1.
+Table 5.1.4-1: 5th percentile user spectral efficiency
+Deployment Scenario
+Downlink (bit/s/Hz)
+Uplink (bit/s/Hz)
+Indoor Hotspot
+0.9
+0.63
+Dense Urban
+0.675
+0.45
+Rural
+0.36
+0.135
+0.2 (NOTE 1)
+0.11 (NOTE 1)
+NOTE 1: These values are applicable for ISD of 4 km and are optional.
+5.1.5Average Spectral Efficiency
+Average spectral efficiency (corresponds to "spectrum efficiency" in Recommendation ITU-R M.2160 [2]) is the aggregate throughput of all users (the number of correctly received bits, i.e. the number of bits contained in the SDUs delivered to Layer 3, over a certain period of time) divided by the system bandwidth of a specific band divided by the number of TRxPs and is measured in bit/s/Hz/TRxP. 
+The system bandwidth for this purpose is defined as the effective bandwidth times the frequency reuse factor, where the effective bandwidth is the operating bandwidth normalized appropriately considering the uplink/downlink ratio.
+Let Ri (T) denote the number of correctly received bits by user i (downlink) or from user i (uplink) in a system comprising a user population of N users and M TRxPs. Furthermore, let W denote the system bandwidth and T the time over which the data bits are received. The average spectral efficiency, SEavg is then defined according to the following equation (The equation is valid for both Single-User (SU) MIMO and Multi-User (MU) MIMO configurations. The per user rate may be different for different MIMO configurations. However, for both cases the bandwidth W is the same and is the total simulation bandwidth as described in [4]):
+The minimum requirements for average spectral efficiency for various deployment scenarios are summarized in Table 5.1.5-1.
+Table 5.1.5-1: Average spectral efficiency
+Deployment Scenario
+Downlink (bit/s/Hz/TRxP)
+Uplink (bit/s/Hz/TRxP)
+Indoor Hotspot
+27
+20.25
+Dense Urban
+23.4
+16.2
+Rural
+9.9
+4.8
+7 (NOTE 1)
+4 (NOTE 1)
+NOTE 1: These values are applicable for ISD of 4 km and are optional.
+5.1.6Area Traffic Capacity
+Area traffic capacity is the total traffic throughput served per geographic area (in Mbit/s/m2). The throughput is the number of correctly received bits, i.e. the number of bits contained in the SDUs delivered to Layer 3, over a certain period of time.
+This can be derived for a particular use case (or deployment scenario) of one frequency band and one TRxP layer, based on the achievable average spectral efficiency, network deployment (e.g. TRxP (site) density) and bandwidth.
+Let W denote the system bandwidth and  the TRxP density (TRxP/m2). The area traffic capacity Carea is related to average spectral efficiency SEavg through the following equation:
+Carea = ρ × W × SEavg
+In case bandwidth is aggregated across multiple bands, the area traffic capacity will be summed over the bands.
+The target value for area traffic capacity in the downlink is 40 Mbit/s/m² for Indoor Hotspot deployment scenario.
+5.1.7User Plane Latency
+User plane latency is the contribution of the radio network to the time from when the source sends a packet to when the destination receives it (in ms). It is defined as the one-way time it takes to successfully deliver an application layer packet/message from the radio protocol layer 2/3 SDU ingress point to the radio protocol layer 2/3 SDU egress point of the radio interface in either uplink or downlink in the network for a given service in unloaded conditions, assuming the mobile station is in the active state.
+The minimum requirements for user plane latency are:
+-4ms for IC
+-1ms for HRLLC
+Assuming unloaded conditions for small IP packets, (e.g. 0 byte payload + IP header), for both downlink and uplink.
+5.1.8Control Plane Latency
+Control plane latency refers to the transition time from a most "battery efficient" state (e.g. Idle state) to the start of continuous data transfer (e.g. Active state).
+The minimum requirement for control plane latency is 20 ms.
+5.1.9Connection Density
+Connection density is the total number of devices fulfilling a specific quality of service (QoS) per unit area (per km2).
+Connection density should be achieved for a limited bandwidth and number of TRxPs. The target QoS is to support delivery of a message of a certain size within a certain time and with a certain success probability.
+The minimum requirement for connection density is 106 devices per km2.
+This requirement applies to Urban coverage for massive connection deployment scenario.
+5.1.10Reliability
+Reliability relates to the capability of transmitting a given amount of traffic within a predetermined time duration with high success probability.
+Reliability is the success probability of transmitting a layer 2/3 packet within a required maximum time, which is the time it takes to deliver a small data packet from the radio protocol layer 2/3 SDU ingress point to the radio protocol layer 2/3 SDU egress point of the radio interface at a certain channel quality.
+The minimum requirement for the reliability is 1-10-5 success probability of transmitting a layer 2 PDU (protocol data unit) of 32 bytes within 1 ms in channel quality of coverage edge for the Indoor Factory deployment scenario, assuming small application data (e.g. 20 bytes application data + protocol overhead).
+5.1.11Mobility
+Mobility is the maximum mobile station speed at which a defined QoS can be achieved (in km/h).
+The following classes of mobility are defined:
+-Stationary: 0 km/h
+-Pedestrian: 0 km/h to 10 km/h
+-Vehicular: 10 km/h to 120 km/h
+-High speed vehicular: 120 km/h to 500 km/h
+-Airplane: 500 km/h to 1000/1200 km/h (3GPP internal KPI)
+Table 5.1.11-1 defines the mobility classes that shall be supported.
+Table 5.1.11-1: Mobility classes
+Mobility classes supported
+Indoor Hotspot
+Dense Urban
+Rural
+Stationary, Pedestrian
+Stationary, Pedestrian,
+Vehicular (up to 30 km/h)
+Pedestrian, Vehicular,High speed vehicular
+A mobility class is supported if the traffic channel link data rate on the uplink, normalized by bandwidth, is no less than the requirements as shown in Table 5.1.11-2. This assumes the user is moving at the selected speed in that mobility class in each of the deployment scenarios.
+Table 5.1.11-2: Traffic channel link data rates normalized by bandwidth
+Deployment Scenario
+Normalized traffic channel link data rate (bit/s/Hz)
+Mobility (km/h)
+Indoor Hotspot
+2.25
+10
+Dense Urban
+1.68
+30
+Rural
+1.2
+120
+0.675
+500
+These values were defined assuming an antenna configuration as described in Report ITU-R M.[IMT2030.EVAL] [4].
+5.1.12Mobility Interruption Time
+Mobility interruption time is defined as the shortest time duration supported by the system during which a UE cannot exchange user plane packets with any base station during any transition.
+The mobility interruption time includes the time required to execute any radio access network procedure, radio resource control signalling protocol, or other message exchanges between the mobile station and the radio access network.
+Mobility interruption time is required to be sufficiently minimized to support seamless mobility. The mobility interruption time shall be 0 ms for mobility between TRxPs of a single base station. Mobility interruption time in other scenarios can be reported, where applicable.
+5.1.13Bandwidth
+Bandwidth is the maximum aggregated system bandwidth. The bandwidth may be supported by single or multiple radio frequency (RF) carriers. The bandwidth capability of the 6GR is defined for the purpose of IMT-2030 evaluation.
+The requirement for bandwidth is at least 400 MHz.
+6GR shall support scalable bandwidth. Scalable bandwidth is the ability of the 6GR and 6G RAN to operate with different bandwidths.
+5.1.14Positioning Accuracy
+Positioning is the ability to estimate the position of connected devices.
+The positioning accuracy is the 90% point of the CDF of the device positioning error for the horizontal direction.
+Horizontal positioning accuracy is defined as the positioning accuracy in the horizontal plane (i.e., x/y axis).
+The minimum requirements for the device positioning accuracy for various deployment scenarios are summarized in Table 5.1.14-1.
+Table 5.1.14-1: Positioning accuracy
+Deployment Scenario
+Horizontal Accuracy (m)
+Indoor Factory
+0.75
+Urban Macro
+6
+Vertical positioning accuracy is defined as the positioning accuracy in the vertical direction (i.e., z-axis, or altitude).
+For 3GPP Internal KPI, the 6GR and 6G RAN shall satisfy vertical positioning accuracy of 3 meters at the 80% point of the CDF of the device positioning error.
+5.1.15Energy Efficiency
+Energy efficiency is an important metric of sustainability. Energy efficiency of the 6GR and 6G RAN can be characterized by evaluating network and device energy efficiency.
+For IMT-2030 TPR, energy efficiency is defined as the relative energy consumption (in terms of percentage) for the selected load case(s) relative to a fully loaded reference case.
+6GR shall have the capability to support energy efficient operation through low relative energy consumption in the selected load cases, considering at least the unloaded (L= 0%) and one loaded scenario (0% < L ≤ 30%), where L is load level, i.e., network resource utilization ratio.
+The evaluated energy efficiency values and the power model used for the evaluation can be reported, as well as impacts on communication performance associated with the evaluated energy saving technologies. Conditions for evaluation are included in Report ITU-R M.[IMT2030.EVAL] [4].
+For 3GPP internal evaluation, energy efficiency can be estimated as the relative energy saving gain (in terms of percentage) of energy saving technique(s) compared to baseline over the same duration at same load. Relative energy saving gain shall be evaluated at least at zero load and at partial load via system level simulation and other evaluation methods when relevant. ‘Baseline’ refers to the system operating without the target energy saving technique(s) while other configurations remain the same.
+The evaluated energy efficiency values can be reported, as well as impacts on communication performance associated with the evaluated energy saving technique(s). The 6GR design aims to provide energy saving features while fulfilling applicable user experience requirements.
+5.1.16Composite Requirement
+The composite requirement refers to simultaneously satisfying data rate, latency, packet success probability, and the number of users per TRxP.
+This requirement is defined as the number of users per TRxP of which at least 90% are satisfied, where each satisfied user achieves the required packet success probability of transmitting a layer 2/3 packet within a required latency. The latency is the time it takes to deliver a data packet for a given data rate from the radio protocol layer 2/3 SDU ingress point to the radio protocol layer 2/3 SDU egress point of the radio interface.
+The minimum performance requirement of composite requirement is summarized in Table 5.1.16-1.
+Table 5.1.16-1: Composite requirement
+Deployment Scenario
+Data rate (Mbit/s)
+Latency (ms)
+Packet success probability
+Number of users (/TRxP)
+Dense Urban
+DL = 30 Mbps/UL=10 Mbps
+DL=10 ms / UL=30 ms (or DL+UL total 40 ms)
+99%
+6
+NOTE1:For 3GPP internal evaluation, the achievable number of users can also be provided for 95% of users satisfied.
+NOTE2:Frame Rate (fps): 60
+5.1.17Sensing-related Requirement
+Sensing-related capabilities are measured in terms of the following technical performance requirements:
+-Detection Probability and False Alarm Probability: Detection probability is the probability of correctly detecting the presence of the sensing target when it is present, and false alarm probability is the associated probability that a sensing target is detected when no corresponding true sensing target is present.
+-Horizontal/Vertical Localization Accuracy: It is defined as the absolute difference between the estimated horizontal/vertical location and the actual horizontal/vertical location of the sensing target. The value of localization accuracy shall be obtained assuming 90% confidence level, which is the 90th percentile point of the CDF of the location estimation error. Both the horizontal and vertical localization accuracy are estimated based on Cartesian coordinates.
+-Velocity Accuracy: It is defined as the absolute difference between the estimated velocity and the actual velocity of the sensing target. The value of velocity accuracy shall be obtained assuming 90% confidence level, which is the 90th percentile point of the CDF of the velocity estimation error.
+In the above technical performance requirements, the sensing target is a passive object, which is not connected to the radio network for communication.
+The minimum requirements for Sensing-related requirements are summarized in Table 5.1.17-1.
+Table 5.1.17-1: Sensing-related requirements
+Indoor Factory
+Urban Macro
+Detection Probability
+95%
+95%
+False Alarm Probability
+5%
+5%
+Horizontal Localization Accuracy
+2 m
+5 m
+Vertical Localization Accuracy
+N/A
+8 m (NOTE1)
+Velocity Accuracy
+2 m/s
+4 m/s
+NOTE1:The applicability of vertical localization accuracy depends on the type of sensing target.
+5.1.18AI-related Requirement
+AI-related capabilities refer to the ability to provide certain functionalities throughout IMT-2030 to support AI enabled applications, including.
+-6GR and 6G RAN facilitating AI applications i.e., "Network for AI".
+-AI to improve 6GR and 6G RAN performance, i.e., "AI for network".
+6GR and 6G RAN should support AI-related capabilities, which refer to the ability for the 6GR and 6G RAN to support mechanisms and/or signalling related to AI functionalities.
+5.1.19Resilience and Extended Connectivity
+This requirement includes the following capabilities:
+Resilience: It refers to capabilities of the networks and systems to continue operating correctly during and after a service disruption, such as the loss of primary source of power, etc. The 6GR and 6G RAN should support functionalities over the radio interface that enable continuous operation or rapid temporary restoration during and after disturbance to radio infrastructure.
+Extended Connectivity: It refers to the capability to provide connectivity in areas that are currently uncovered or scarcely covered due to challenges arising from geographical conditions, such as the lack of ground infrastructure (e.g., fibre cables and power supply), where users desire access to communication services. The 6GR and 6G RAN should have functionalities that support providing geographically extended connectivity in these areas.
+For resilience and extended connectivity, 6GR and 6G RAN shall support network infrastructures complementary to the terrestrial component of IMT.
+5.1.20Coverage (3GPP internal KPI)
+5.1.20.0General
+6GR aims to re-use existing 5G mid-band (~3.5 GHz) site grid for 6G deployments in at least around 7 GHz and targeting:
+-Same coverage (as 5G mid-band) for initial access
+-Comparable to same (as 5G mid-band) coverage for data channels with same data rate
+6GR aims to provide enhanced overall coverage compared to 5G in the same band, focusing on cell-edge performance and UL coverage.
+5.1.20.1Overall Coverage Requirement
+The coupling loss is defined as the total long-term channel loss over the link between the BS and UE. The MaxCL is independent of the carrier frequency. It is defined in the UL and DL as:
+-UL MaxCL = UL Max Tx power - BS Sensitivity
+-DL MaxCL = DL Max Tx power - UE Sensitivity
+The MaxCL is evaluated via link budget analysis (supported by link level simulations). The MaxCL calculation template is given in following table:
+Table 5.1.20.1-1: MaxCL calculation template
+Item
+Value
+Transmitter
+(1) Tx power (dBm)
+Receiver
+(2) Thermal noise density (dBm/Hz)
+(3) Receiver noise figure (dB)
+(4) Interference margin (dB)
+(5) Occupied channel bandwidth (Hz)
+(6) Effective noise power
+         = (2) + (3) + (4) + 10 log(5) (dBm)
+(7) Required SINR (dB)
+(8) Receiver sensitivity
+         = (6) + (7) (dBm)
+(9) MaxCL
+         = (1) - (8) (dB)
+The following assumptions are used:
+Table 5.1.20.1-2: MaxCL calculation assumptions
+UE Tx power
+23dBm
+DL Tx power
+46dBm
+BSreceiver noise figure
+5dB
+UE receiver noise figure
+9dB
+Interference margin
+0dB
+NOTE:The above values are for modelling purposes and the values may not represent minimum RAN4 performance requirements/assumptions.
+For a basic coverage characterized by a downlink data rate 1 Mbps and 250 kbps for 2 and 1 UE Rx antennas, respectively, and an uplink data rate 40 kbps, the target on maximum coupling loss is MaxCL = 143 dB. At this maximum coupling loss, relevant common channels/signals, and downlink and uplink control channels, shall perform adequately.
+6GR shall also support extended coverage with a target on maximum coupling loss of MaxCL = 153 dB characterized by a downlink data rate 100 kbps and 25 kbps for 2 and 1 UE Rx antennas, respectively, and an uplink data rate 2 kbps. At this maximum coupling loss, relevant common channels/signals, and downlink and uplink control channels, shall perform adequately, possibly with relaxed requirements compared to basic coverage.
+Note: For Massive Communication (IoT) with lowest-tier device equipped with 1 receive/transmit antenna, the applicable scenarios for extended coverage target are in sub-3GHz frequencies.
+Note: WGs to identify and report any negative impacts caused by extended coverage operation that may benefit from further constraints on applicability.
+5.2Requirements for Architecture and Migration
+The RAN design for the 6G Radio Access Technologies shall be designed to fulfil the following requirements:
+-The 6G RAN architecture shall support standalone RAN architecture.
+-The 6G RAN shall support efficient Multi-RAT Spectrum Sharing (MRSS) between 6GR and NR, including 6G Carrier Aggregation of MRSS carriers.
+-6G RAT & system architecture shall support efficient RAN and CN mobility management and paging, and fast state transition to connected mode.
+-6G RAT & RAN architecture shall support fast network-based seamless mobility in CONNECTED mode.
+-Interworking with 3G or 2G is not supported.
+-The 6G RAN architecture shall support inter-RAT mobility between the 6GR and NR.
+-The 6G RAN architecture shall support connectivity through multiple TRPs, either collocated or non-collocated.
+-The 6G RAT shall support Spectrum Aggregation (e.g. Carrier Aggregation) for both uplink and downlink, and for both co-located and non-co-located TRPs.
+-3GPP defined interfaces for 6G RAN shall be open for multi-vendor interoperability.
+-An interface between 6G RAN and 6G core shall be supported.
+-An interface between the aNBs shall be supported.
+-An interface for CU-DU split shall be supported.
+-An interface for CU-CP and CU-UP separation shall be supported.
+-The 6G RAN architecture shall allow for control plane and user plane separation.
+-The 6G RAN architecture shall generally keep the 5G functional split (e.g. Authentication, Charging, etc in the CN, while Handover decisions, etc remain in the RAN).
+-The 6G RAN architecture shall support sharing of the RAN between multiple operators.
+-The 6G RAN architecture shall allow for the operation of network slicing.
+-The 6G RAN architecture shall be designed considering both terrestrial network and non-terrestrial network.
+-The 6G RAN architecture shall support enhanced service awareness in RAN.
+-The design of the 6G RAN shall allow enhanced resilience compared to NR if/where applicable.
+-The design of the 6G RAN shall enable lower CAPEX/OPEX with respect to current networks.
+-The design of the 6G RAN architecture shall enable lower energy consumption with respect to current networks to achieve sustainability.
+-The 6G RAN architecture shall allow non-public networks.
+-The 6G RAN shall support network performance monitoring.
+-The design of the 6G RAN architecture shall allow the collection and transport of standardized measurement data (e.g. AIML data and sensing data) in an efficient way and under operator control to fulfil existing and new service requirements.
+-User data privacy and anonymity is supported and preserved as part of data collection, transmission and operation.
+-User consent as part of outcome of SA.
+-Operator control: operator can control and configure the data to be collected, to have visibility of the collected data, and decide whether to start or stop data collection based on user consent where necessary, while ensuring user privacy and anonymity.
+-The 6G RAN shall at least support idle mode inter-RAT mobility between the 6GR and E-UTRAN.
+-The 6G RAN shall support connected mode mobility from 6G to 4G (e.g. focus on IMS voice calls).
+-The 6GR shall support coexistence with NB-IoT (all deployment modes) and eMTC via semi-static configuration.
+-The 6GR shall support coexistence with LTE up to 20MHz via semi-static configuration.
+5.3Operational Requirements
+5.3.1Spectrum
+6GR aims to support improved spectrum utilization and operations over one or more carriers/bands, compared to 5G NR.
+6GR aims to support flexible utilization of spectrum resources for DL and UL over different carriers/bands.
+6GR aims to support spectrum allocation scalability, including the fragmented, irregular spectrum allocations.
+6GR aims to support UEs with different BW capability in the same spectrum and in the same base station.
+6GR shall support the designated frequency ranges between 410MHz and 52.6GHz for TN.
+-The supported frequency ranges include existing NR TN operating bands.
+-The lower bound of the considered frequency ranges can be revisited based on operators’ input.
+6GR shall support both paired and unpaired spectrum for TN.
+6GR shall be able to operate on at least the existing NR-NTN bands. 6G RAT shall at least support paired spectrum for NTN.
+6GR supports the operation (but not required to be optimized for performance) in a minimum spectrum allocation of 3MHz with a 15kHz SCS.
+5.3.2Diverse Device Types
+6GR targets a scalable and forward compatible design for diverse device types. If device type is to be defined in the normative work, the number of device types shall be limited. Diverse device types are expected to include supporting at least MBB (as highest priority), FWA, and Massive IoT services. For Massive IoT, the minimum number of UE receive/transmit antenna is 1 for lowest-tier device.
+The smallest maximum UE channel bandwidth for lower-tier device(s) for 6GR is as follows:
+-For TDD with 30kHz SCS: 20MHz baseband and RF bandwidth for both UL and DL,
+-For full-duplex FDD (FD-FDD) with 15kHz SCS: 20MHz baseband and RF bandwidth for both UL and DL, and
+-For half-duplex FDD (HD-FDD) with 15kHz SCS: 20MHz baseband and RF for DL, and 5 MHz BB and 20 MHz RF for UL.
+5.3.3RAN Sharing
+6G RAT shall support Network Sharing (i.e., MOCN, MORAN, and Indirect Network Sharing).
+5.3.4Ease of Operation and Self Organization
+Self-organization facilitates the automatic deployment of network nodes, including the establishment of basic operational parameters without manual intervention.
+6GR and 6G RAN architecture shall support automatic configuration and optimization of the RAN, including Automatic Neighbour Relation (ANR), Mobility Robustness Optimisation (MRO), and collection of MDT data.
+5.3.5Network Resilience
+The 6G RAN shall be designed to ensure accessibility and service continuity with minimum interruption time in any failure condition.
+The 6G Radio and 6G RAN architecture shall be designed to ensure GNSS-free operation for NTN, i.e. it shall be able to operate without GNSS in both Idle and Connected states.
+NOTE: This does not prevent a GNSS-based operation if GNSS service is available.
+5.3.6Service Characteristics Awareness in RAN
+The 6G RAN shall be able to understand and be capable of adapting to traffic demands of applications while maintaining overall system efficiency in terms of radio resource utilization and energy consumption.
+The 6GR and 6G RAN architecture should enable service characteristic differentiation for end to end user experience.
+5.3.7Security and Privacy
+6GR and 6G RAN architecture shall support security and privacy mechanisms, including integrity and confidentiality protection for both control plane and user plane communication over the radio interface.
+5.4Requirements of New and Existing Services
+5.4.0General
+This section describes the requirements of new and existing services.
+5.4.1Mobile Broadband
+The 6GR and 6G RAN architecture shall support mobile broadband services with enhanced performance.
+5.4.2Immersive Communication
+The 6GR and 6G RAN architecture shall support immersive communications.
+The composite requirement in Clause 5.1.16 is used for immersive communication.
+5.4.3Massive Communication (IoT)
+The 6GR and 6G RAN architecture shall support the following minimum requirements for Massive Communication (IoT):
+-6G Massive Communication (IoT) shall be supported for FR1.
+-6GR should have a common/scalable design that supports the above usage scenario in addition to eMBB 
+-Prioritize 6GR design for eMBB
+-The above usage scenario should not overlap with Ambient IoT and NB-IoT
+-PHY minimum peak data rate is 10 Mbps in DL and 10 Mbps in UL for lowest-tier device.
+5.4.4Sensing
+The 6GR and 6G RAN architecture shall at least support use cases of
+-detection and/or tracking of passive objects, at least including UAVs, human, vehicles and AGVs.
+-communication assistance. 
+The 6GR and 6G RAN architecture should support a common framework for sensing, which could enable additional use cases for sensing.
+5.4.5AI
+The 6GR and 6G RAN architecture shall support efficient transmission/mechanism for AI applications and services.
+The 6GR and 6G RAN architecture shall support LCM framework.
+5.4.6Voice
+The 6GR and 6G RAN architecture shall support native Voice in 6G to guarantee user experience.
+5.4.7Regulatory Services
+The 6GR and 6G RAN architecture shall provide mechanisms to enable regulatory services such as emergency call, location services for regulatory compliance, Public Warning System (PWS), Lawful Interception (LI), eCall (for automotive), Disaster roaming.
+5.4.8Fixed Wireless Access (FWA)
+The 6GR and 6G RAN architecture shall support fixed wireless access (FWA), targeting the unique characteristics and challenges of FWA deployments, e.g. traffic patterns, spectral efficiency requirements.
+5.4.9UAV Communications
+The 6GR shall provide coverage, high-capacity connectivity and mobility for UAV. The 6GR shall allow for serving UAV with both UAV dedicated and UAV non-dedicated deployments.
+5.4.10Vehicular Services
+The 6GR and 6G RAN architecture shall support services to vehicles over the Uu interface.
+LTE V2X sidelink and 5G NR sidelink are reused as is for 6G V2X services.
+5.4.11Mission Critical Communication
+The 6GR and 6G RAN architecture shall support Mission Critical Communications services (e.g. MCPTT, MCVideo, MCData).
+5G broadcast, 5G NR multicast and 5G NR sidelink are reused as is for 6G mission critical communications services.
+5.4.12Positioning
+The 6GR and 6G RAN architecture shall support RAT-dependent and RAT-independent positioning techniques (e.g. ECID and A-GNSS) to satisfy the requirements in clause 5.1.14 for location services.
+5.4.13Non-Terrestrial Network
+The 6GR and 6G RAN architecture shall support interworking and mobility within non-terrestrial components of the network.
+The 6GR and 6G RAN architecture shall support interworking and mobility between terrestrial and non-terrestrial components of the network.
+The non-terrestrial components include at least GSO, MEO, LEO, multi-orbit and HAPS.
+The 6GR and 6G RAN architecture design for the TN and NTN should be harmonized, and the design should be able to cover various use cases.
+5.4.14Timing Related Services
+The 6GR and 6G RAN architecture shall support time critical communications and timing service, including delivery of accurate timing and synchronization information over the air.
+5.5Testing and Conformance requirements
+Conformance requirements shall be defined for 6GR on all deployment bands.
+Features/components of 6GR shall be designed in such a way that it is feasible to define test specifications for these features/components for both UE and BS on all deployment bands.
+6GR aims to support the streamlined frameworks and principles for the testing and conformance requirements, with aiming to maintain a reasonable set of testing and conformance requirements with commercial/deployment plan considered.
+Annex A (informative):Change history
+Change history
+Date
+Meeting
+TDoc
+CR
+Rev
+Cat
+Subject/Comment
+New version
+2025-06
+RAN#108
+RP-251393
+Skeleton for Study on 6G Scenarios and Requirements
+0.0.1
+2025-06
+RAN#108
+RP-251819
+Skeleton for Study on 6G Scenarios and Requirements
+as agreed by RAN #108
+0.0.2
+2025-06
+RAN#108
+RP-251873
+Updated TR including pCRs approved at RAN #108 (RP-251872, RP-251880); v0.1.0 was agreed by RAN #108
+0.1.0
+2025-09
+RAN#109
+RP-252120
+Updated TR as provided by MCC to align with 3GPP drafting rules
+0.1.1
+2025-09
+RAN#109
+RP-252882
+Updated TR including pCRs approved at RAN#109 (RP-252947, RP-252960, RP-252870, RP-252951, RP‑252888); v0.2.0 was agreed by RAN #109
+0.2.0
+2025-12
+RAN#110
+RP-253750
+Updated TR including pCRs approved at RAN#110 (RP-253873, RP-253869, RP-253870, RP-253754, RP-253756, RP-253757); v0.3.0 was agreed by RAN #110
+0.3.0
+2026-03
+RAN#111
+RP-260073
+Updated TR including pCRs approved at RAN#111 (RP-260820, RP-260726, RP-260728, RP-260729, RP-260730, RP-260824, RP-260732, RP-260733); v0.4.0 was agreed by RAN #111
+0.4.0
+2026-05
+RAN#112
+RP-260870
+Cleanups to align with drafting rules and some corrections to align with approved pCR RP-260820
+0.4.1
+2026-06
+RAN#112
+RP-261222
+Updated TR including pCRs approved at RAN#112 (RP-260902, RP-261496, RP-261546, RP-261498, RP-261528, RP-261495, RP-261562); v0.5.0 was agreed by RAN #112
+0.5.0
+2026-06
+RAN#112
+RP-261565
+Same as the clean version of v0.5.0, v1.0.0 was approved by RAN#112.
+1.0.0
+2026-06
+RAN #112
+TR 38.914 as approved by RAN #112
+20.0.0

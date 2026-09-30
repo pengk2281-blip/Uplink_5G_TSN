@@ -1,0 +1,36 @@
+﻿编号,R16原模型项,当前实现位置,R20对应依据,分类,是否可直接迁移,需要修改内容,参数来源,风险
+M01,无线—TSN联合流系统,reproduction/core/simulation_v4.py:CMAEnvironment/FullSimulationV4,S01/S02/S03；未形成最终6G-TSN桥接规范,可以迁移但需要调整,问题可保留，实现不可整包复制,以单aNB无线服务与下游周期服务为研究边界；单列转送时延,研究架构假设，3GPP研究稿提供背景,把研究抽象误称标准接口
+M02,三类流和1/2/5 ms期限,reproduction/core/system_model_v3.py:FlowType/FlowConfig/FLOW_CONFIGS；r20_6g_tsn/inherited/flow_types.py,S00原论文应用配置，S04不是同一端到端预算,可以直接保留,业务类型和期限配置可保留,新增报文大小、周期、绝对期限，保持应用目标独立,文献常用建模值,将应用期限等同1 ms无线KPI
+M03,Beta/Poisson大规模到达,reproduction/core/simulation_v4.py:FlowGenerator._generate_beta_flows/_generate_poisson_flows/_create_flow,S04 InF；到达分布无唯一标准值,可以迁移但需要调整,到达生成器机制可复用,按bit/s和资源供给归一；加入周期相位与突发背景,文献值及研究假设,仅按设备数比较，负载不等价
+M04,μ=2，60 kHz,reproduction/core/system_model_v3.py:SystemParameters,S01 §5.2：sub-6 TDD 30 kHz；S05 NR定义,与R16强绑定，需要重新建模,不能将60 kHz直接称6GR当前选定SCS,候选4 GHz TDD/30 kHz，记录研究版本,3GPP明确给出（研究稿范围）,忽略频段/双工条件
+M05,8个旧tick/1 ms与tti再折半,reproduction/core/system_model_v3.py:SystemParameters.__post_init__,S01 §5.2；S05表4.3.2-1,当前项目中可能已经不合理或失效,不可,分离NR物理slot、无线调度间隔、CQF周期和仿真事件时基,可由3GPP已有范围推导,单位混用，不是全部历史时延已错的证明
+M06,7符号mini-slot,reproduction/core/system_model_v3.py:mini_slot_symbols,S01 §5.6.2：PUSCH可变起点、符号数继续研究,可以迁移但需要调整,仅能作为明确假设的传输时长选择,按符号边界描述PUSCH；不保留固定7符号为6G要求,合理研究假设,最小粒度不等于任意包可在1符号完成
+M07,4 RB×16 CTU/RB,reproduction/core/system_model_v3.py:total_rb/ctu_per_rb；mcg_gf_noma_v3.py:_build_ctu_pool,S01 §5.2 RB=12子载波；§5.6.2 PUSCH,与R16强绑定，需要重新建模,不能迁移CTU计数,用RB×符号可用资源；显式控制参考信号、控制与保护开销,RB定义有依据，预算为研究假设,把PRB数量直接当成功报文容量
+M08,MCG/signalling/GB固定8段帧,reproduction/core/system_model_v3.py:FrameStructure.get_cg_configurations/assign_cg_to_flow,S01帧结构起点；S02 §6.2.1,与R16强绑定，需要重新建模,不可,构建可用UL符号日历；CG资源周期和相位独立定义,研究假设＋稿中资源定义,固定空闲/GB段被当作Rel-20规定
+M09,MCG-GF-NOMA与CTU碰撞,reproduction/core/mcg_gf_noma_v3.py:GBEnhancedMCGGFNOMA/MCGGFNOMANoGB/SCGGFNOMA,S02 configured/dynamic grant；CBUL仍在研究,与R16强绑定，需要重新建模,不可,主模型采用显式配置资源服务；竞争接入作为后续可选情景,原论文机制仅供复现,错误推出Rel-20采用GF-NOMA
+M10,SIC及GF/GB失败分支,reproduction/core/system_model_v3.py:SICDecoder；mcg_gf_noma_v3.py:_decode_ctu_assignments,未取得原论文SIC/CTU组合是6GR机制的证据,R20目前尚无明确标准依据,主模型不继承,新无线成功过程不用旧SIC；旧分支保留在reproduction,当前未知（就6GR原组合而言）,把论文机制等同R16标准机制
+M11,Configured grant与多CG,reproduction/core/system_model_v3.py:FrameStructure（CG配置字典）；cmappo_v3.py:num_agents,S02 §6.2.1潜在多CG支持、一UE每cell每时刻只用一个active CG,可以迁移但需要调整,只可迁移配置服务思想,先单UE选择单机会；多CG作为受限配置集合，不机械保留4智能体,3GPP研究稿方向＋研究假设,多个active被误解为多个同时发送
+M12,Grant-based补偿/轮询,reproduction/core/mcg_gf_noma_v3.py:_process_gb_retransmission_shared,S02 dynamic grant，不等于原保护带补偿,与R16强绑定，需要重新建模,不可,需要时单列SR/BSR/调度/确认等待；初版可限定配置服务,具体等待参数当前未知,无成本补偿导致过度乐观
+M13,固定RTT=4 slots元数据,reproduction/core/system_model_v3.py:rtt_slots；mcg_gf_noma_v3.py:_gb_result_latency_slots,S01 §5.6.3仅支持异步自适应HARQ方向,当前项目中可能已经不合理或失效,不可,旧rtt_slots未驱动时延；新模型显式确认事件和重传允许窗口,当前未知，声明研究假设,改值无效果；把盲重复写成HARQ
+M14,固定−3 dB解码阈值,reproduction/core/system_model_v3.py:ChannelModel/SICDecoder,S01 §5.6.2；具体MCS–BLER曲线未取得,可以迁移但需要调整,不可原样用于HRLLC保证,先可追溯链路抽象；正式阶段采用MCS/TBS/BLER表或已验证简化曲线,文献建模值或研究假设,SINR过阈值不等于1−10^-5期限可靠性
+M15,−132 dBm总噪声,reproduction/core/system_model_v3.py:noise_power_dbm/noise_psd_dbm_hz,原论文数值解释；新带宽需物理噪声模型,当前项目中可能已经不合理或失效,不可,新配置按带宽、温度、NF计算；复现读法保持,热噪声物理关系＋NF待补,旧值低于290 K对应带宽热噪声
+M16,2.5 GHz/d^-4/1 km,reproduction/core/system_model_v3.py:ChannelModel.calculate_path_loss/generate_channel_gain,S04 §4.13 InF；S01评价假设,可以迁移但需要调整,不能仅替换载频,选定InF子场景、几何和LOS/NLOS处理，再确定模型、功率和噪声,3GPP评价场景＋补充信道文献,旧校准值随6G标签继续使用
+M17,HARQ过程数、ACK时延、重传组合,新目录尚无实现；旧实现GF/GB repetition,S01异步自适应方向；S02部分CBUL候选不采用HARQ retransmission,R20目前尚无明确标准依据,不能唯一确定,选择明确策略并做ACK等待/尝试次数敏感性；暂不建全协议栈,当前未知＋研究假设,全部尝试独立或无限次误增可靠性
+M18,CQF周期性批服务,reproduction/core/simulation_v4.py:TSNNetwork；reproduction/fig910.py:_simulate_tsn_scheduler,IEEE CQF及S00/P01/P02，是TSN侧机制,可以直接保留,服务研究对象可保留，代码需校验,独立CQF时钟、批容量、相位、排队与完成事件；不声称完整合规实现,原文建模值＋IEEE机制,同名CQF不保证双队列/容量语义一致
+M19,训练与评估TSN推进不一致,reproduction/core/simulation_v4.py:CMAEnvironment.step/_advance_tsn_cycles；fig910.py,不是Rel-20规定，是当前实现语义问题,当前项目中可能已经不合理或失效,不可,新模型训练评估共用一套事件推进器，理论估计与实际完成分开统计,代码实证,仅调整SCS掩盖训练目标错位
+M20,AoS/失期门控,reproduction/core/simulation_v4.py:paper_aos_gate_allows/AoSScheduler；fig910.py:gateway_aos_slots/_is_stale_by_deadline,S00 AoS是Age of Synchronization；S02报告能力不保证下游信息全可知,可以迁移但需要调整,定义可保留，换算需重写,AoS统一为生成至决策的物理时间；另列同步误差；剩余期限减完整下游等待,文献定义＋研究假设,AoS误写为AoI或时钟偏差
+M21,应用QoS与URLLC,reproduction/core/system_model_v3.py:FLOW_CONFIGS；simulation_v4.py:reward_mode,S04 §5.1.7、§5.1.10（不同口径）,可以迁移但需要调整,应用期限可保留,区分空载无线延迟、无线期限可靠性与负载下端到端交付,3GPP明确给出（研究需求）＋应用假设,无线1 ms被当作所有端到端目标
+M22,5QI/PDB/PER映射,当前无可验证Rel-20映射表,S02 §6.4 QoS flow granularity，动态QoS研究,R20目前尚无明确标准依据,不可唯一迁移,先自定义流级应用约束并标出处，暂不实现未定6G5QI表,当前未知,自造新5QI值
+M23,真实业务队列,reproduction/core/system_model_v3.py:Flow/Device；simulation_v4.py:TSNNetwork.flow_progress,跨代通用；无线传输和流包关系需调整,可以迁移但需要调整,数据对象不可整包复制,新增唯一packet_id、size_bytes、绝对期限、事件记录、重传去重,合理研究假设,一个Flow=一个包的隐含假设漏掉容量
+M24,报文影子/虚拟CQF推演,extensions/legacy_5g/tools/r222*、r224*；docs/design/legacy_5g,P01矩阵、P02虚拟推演已有；新稿没有规定此算法,可以迁移但需要调整,研究机制可继续，未验证完成,统一到达、释放、最后服务和期限；未知入队不能当真值,科研设想，非标准迁移,把预测虚拟队列等同约束债务队列
+M25,经典长期约束虚拟队列,新目录未实现，旧固定惩罚不等同该模型,Lyapunov型方法已是通用方法；无6GR标准要求,可以迁移但需要调整,仅条件性研究方向,若采用须定义违约事件、目标、递推和稳定性条件；不强行追加,合理研究假设＋基础方法,单纯添加变量被称长期保证
+M26,PPO/CTDE算法主体,reproduction/core/cmappo_v3.py:ActorCritic/CMAAgent/MultiAgentDDQN,P03 CMA-PPO已使用RL；标准不规定论文学习器,可以直接保留,学习框架思路可保留,保持优化主体；新环境闭合后定义新输入输出，重新训练,文献算法及训练超参,直接复用旧checkpoint或把PPO当创新
+M27,20维碰撞/成功历史状态,reproduction/core/simulation_v4.py:_compute_observations；cmappo_v3.py:PPOConfig.state_dim,S02报告方向；没有CTU碰撞资源的新主模型,与R16强绑定，需要重新建模,不可,资源占用、排队、剩余期限和有限历史；先确定可观测时点,研究假设，状态接口需验证,CTU状态在新环境失去含义
+M28,N_CTU/N_r/N_GB动作,reproduction/core/cmappo_v3.py:ActorCritic/decode_action；mcg_gf_noma_v3.py:project_cg_action_configs,S01 PUSCH；S02 grant方向和单CG发送约束,与R16强绑定，需要重新建模,不可,用受限资源机会分配动作；资源可行投影、冲突掩码；MCS联合优化暂缓,研究假设＋已知资源定义,改变动作维数后仍复用权重
+M29,理论e2e计数reward,reproduction/core/simulation_v4.py:CMAEnvironment._reward_from_results/_paper_e2e_successful_flows,旧论文读法不是6G实际交付证明,可以迁移但需要调整,不能作为新真实交付评价,由完成事件计按期交付；末尾drain；辅助反馈与评价分离,科研目标和代码实证,延迟reward信用分配、丢包分母偏移
+M30,固定影子惩罚与可靠性调节,extensions/legacy_5g/tools/r222*、r224*:_install_shaping,P01/P02已有预测+学习；调节可信度为待验证贡献,可以迁移但需要调整,仅研究方向可继承,分别定义预测误差、校准置信与影响强度；实现等状态消融,研究假设,未独立校准却声称可信度/保证
+M31,PPO折扣与训练周期,reproduction/core/cmappo_v3.py:PPOConfig；entrypoints/train_cmappo_aligned.py,原论文Table III，不是Rel-20参数,可以迁移但需要调整,算法可保留，不是全部超参不动,明确决策间隔变化是否需按物理时间调折扣；新环境重新调参,文献超参＋研究假设,不同实际时间窗下不公平比较
+M32,FDRS/Joint Flow baseline,本地P01/P03全文；当前无完整FDRS原算法复现,P01 FDRS是QMIX/DRQN流注入；P03是CMA-PPO无线调度,可以迁移但需要调整,不能称一键同动作baseline,分原场景复现、同新环境适配、矩阵特征消融三层；分别命名,论文原方法＋适配假设,控制对象/信息/资源权限不公平
+M33,平均/最大时延、吞吐、资源利用率,reproduction/fig910.py；reproduction/results.py/scoring.py,通用指标；S04无线KPI需单独统计,可以直接保留,指标可保留，分母和起点需统一,生成至完成与网关至完成分开；按期/错误/溢出/尾包全统计,指标定义和研究假设,TSN时延误当端到端时延，幸存者偏差
+M34,离线可达值/失期分解/敏感性,docs/design与迁移报告；新环境优化尚未定义,方法验证工具，无现成普适上界,可以迁移但需要调整,分析手段可保留,小场景同约束MILP/枚举；完整未来信息最优才是该确定实例参考；证明另列,研究方法假设,启发式离线值被当上界、实验分组被称理论创新
+M35,时间同步与TSN桥接接口,当前未实现真实6G同步/桥接；旧AoS非同步误差,S03架构，S04目标；未取得最终6G-TSN接口依据,R20目前尚无明确标准依据,不可宣称标准级迁移完成,使用显式时间误差与转送延迟的服务抽象；不研究修改标准接口,当前未知＋研究假设,把理想全局时钟写成标准已保证

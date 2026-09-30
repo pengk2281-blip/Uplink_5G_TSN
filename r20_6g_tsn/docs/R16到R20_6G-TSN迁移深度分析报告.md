@@ -1,3 +1,5 @@
+> 历史分析版本：保留本报告的研究推导与候选方案。2026-09-30的全文复核发现模型闭合、multi-CG首版范围与贡献强度需修正。当前实施采用[总方案](R16到Rel20_迁移可行性评估与执行方案_20260930.md)、[八阶段计划](R16到Rel20_分阶段执行计划_20260930.md)及[冲突登记](CONFLICT_REGISTER.md)，本报告不直接构成运行配置。
+
 # R16 → Rel-20 6GR / Towards 6G-TSN 迁移深度分析报告
 
 > 用途：指导后续将《A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in Industrial Internet of Things Systems》中的 Rel-16/5G NR 空口与调度模型迁移到 3GPP Rel-20 6G Radio Study 框架，并据此形成 **Towards 6G-TSN** 的研究课题、系统模型、算法设计与仿真方案。  
@@ -14,19 +16,26 @@
 
 \[
 	ext{场景}
-ightarrow
+
+ightarrow
 	ext{资源坐标系}
-ightarrow
+
+ightarrow
 	ext{状态}
-ightarrow
+
+ightarrow
 	ext{调度动作}
-ightarrow
+
+ightarrow
 	ext{无线传输成功/失败}
-ightarrow
+
+ightarrow
 	ext{无线时延}
-ightarrow
+
+ightarrow
 	ext{TSN时延}
-ightarrow
+
+ightarrow
 	ext{端到端QoS}
 \]
 
@@ -120,7 +129,8 @@ TR 38.760-1 已明确：
 
 \[
 	ext{NR PHY}
-ightarrow
+
+ightarrow
 	ext{完全不同的新PHY}
 \]
 
@@ -128,7 +138,8 @@ TR 38.760-1 已明确：
 
 \[
 	ext{NR-style PHY skeleton}
-ightarrow
+
+ightarrow
 	ext{6GR simplified / flexible PHY-MAC framework}
 \]
 
@@ -153,7 +164,8 @@ TR 38.760-1 已明确：
 - HRLLC radio user-plane latency：1 ms
 - Indoor Factory reliability：
   \[
-  P_{m succ}\ge 1-10^{-5}
+  P_{
+m succ}\ge 1-10^{-5}
   \]
   对 32-byte L2 PDU，在 coverage edge 下 1 ms 内完成
 
@@ -257,7 +269,8 @@ N_i^{RB}
 原来的：
 
 \[
-7	ext{ symbols}ightarrow125\mu s
+7	ext{ symbols}
+ightarrow125\mu s
 \]
 
 不应继续作为 6GR 标准事实保留。
@@ -321,7 +334,8 @@ t_i^{start},
 MCS_i,
 TBS_i,
 A_i^{CG}
-ight\}
+
+ight\}
 \]
 
 其中 \(A_i^{CG}\) 表示 CG 激活/选择状态。
@@ -359,7 +373,8 @@ L_t,
 \gamma_t,
 N_t^{suc},
 N_t^{fail}
-ight\}
+
+ight\}
 \]
 
 其中：
@@ -383,11 +398,14 @@ N_t^{fail}
 
 \[
 \gamma_m
-ightarrow
+
+ightarrow
 MCS_m
-ightarrow
+
+ightarrow
 BLER_m
-ightarrow
+
+ightarrow
 P_m^{succ}
 \]
 
@@ -633,11 +651,14 @@ CG,\ RB,\ start\ time,\ MCS,\ TBS
 ### Transition
 \[
 traffic\ arrival
-ightarrow
+
+ightarrow
 scheduling
-ightarrow
+
+ightarrow
 channel\ transmission
-ightarrow
+
+ightarrow
 success/failure
 \]
 
@@ -671,7 +692,8 @@ N_t^{succ}
 \mathbf 1
 \left[
 D_m>T_m^D
-ight]
+
+ight]
 \]
 
 因此，从优化问题的数学意义上：
@@ -690,11 +712,14 @@ D_m>T_m^D
 
 \[
 Device
-ightarrow
+
+ightarrow
 gNB
-ightarrow
+
+ightarrow
 TSN\ Gateway
-ightarrow
+
+ightarrow
 TSN
 \]
 
@@ -702,17 +727,23 @@ TSN
 
 \[
 6G\ UE/AGV/Robot
-ightarrow
+
+ightarrow
 aNB
-ightarrow
+
+ightarrow
 6G/TSN\ Integration
-ightarrow
+
+ightarrow
 PSFP
-ightarrow
+
+ightarrow
 CQF
-ightarrow
+
+ightarrow
 TSN
-ightarrow
+
+ightarrow
 Industrial\ Controller
 \]
 
@@ -1099,11 +1130,14 @@ Deadline	ext{-}aware\ CMA	ext{-}PPO
 \[
 oxed{
 	ext{原论文逐公式迁移}
-ightarrow
+
+ightarrow
 	ext{新优化问题定义}
-ightarrow
+
+ightarrow
 	ext{新RL状态/动作/奖励设计}
-ightarrow
+
+ightarrow
 	ext{仿真验证}
 }
 \]

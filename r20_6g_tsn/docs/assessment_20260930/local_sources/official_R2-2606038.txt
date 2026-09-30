@@ -1,0 +1,1712 @@
+3GPP TR 38.760-2 V0.2.0 (2026-08)
+Technical Report
+3rd Generation Partnership Project;
+Technical Specification Group Radio Access Network;
+Study on 6G Radio Access Technology;
+RAN2 Part
+(Release 20)
+
+The present document has been developed within the 3rd Generation Partnership Project (3GPP TM) and may be further elaborated for the purposes of 3GPP.The present document has not been subject to any approval process by the 3GPP Organizational Partners and shall not be implemented.This Report is provided for future development work within 3GPP only. The Organizational Partners accept no liability for any use of this Specification.Specifications and Reports for implementation of the 3GPP TM system should be obtained via the 3GPP Organizational Partners' Publications Offices.
+
+
+
+3GPP
+Postal address
+
+3GPP support office address
+650 Route des Lucioles - Sophia Antipolis
+Valbonne - FRANCE
+Tel.: +33 4 92 94 42 00 Fax: +33 4 93 65 47 16
+Internet
+http://www.3gpp.org
+Keywords
+<keyword[, keyword]>
+
+Copyright Notification
+No part may be reproduced except as authorized by written permission.The copyright and the foregoing restriction extend to reproduction in all media.
+
+© 2016, 3GPP Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA, TTC).
+All rights reserved.
+
+UMTS™ is a Trade Mark of ETSI registered for the benefit of its members
+3GPP™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational PartnersLTE™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational Partners
+GSM® and the GSM logo are registered and owned by the GSM Association
+Contents
+Foreword5
+Introduction5
+1Scope6
+2References6
+3Definitions and Abbreviations6
+3.1Terms6
+3.2Symbols6
+3.3Abbreviations6
+4General6
+5Radio Protocol Architecture7
+5.1User Plane7
+5.2Control Plane7
+6Layer 27
+6.1Overview of Layer 2 functions7
+6.2MAC Sublayer8
+6.2.1Scheduling8
+6.3Sublayer(s) above MAC8
+6.4QoS control8
+6.5Service Characteristic Awareness8
+6.6Retransmission9
+7RRC9
+7.1Services and Functions9
+7.2Protocol States and State transitions9
+7.3RRC Structure and RRC Connection control10
+7.4System Information11
+7.5Paging11
+7.6Measurements11
+8AI/ML for RAN12
+8.1LCM Procedures12
+9Data Transfer12
+10UE Capability13
+11Initial Access13
+11.1Cell Selection14
+11.2Random Access Procedure14
+12Mobility14
+12.2Mobility in RRC_IDLE14
+12.3Mobility in RRC_CONNECTED14
+12.4AI/ML-based Mobility15
+13Spectrum aggregation15
+14Energy Efficiency15
+14.1UE power saving15
+14.2Network Energy Efficiency15
+15ISAC15
+16NTN16
+17Security16
+Annex A: Agreements16
+A.1General Aspects16
+A.1.1UE capabilities framework16
+A.1.2Others21
+A.2Radio Protocol Architecture23
+A.2.1User Plane23
+A.2.1.16G services23
+A.2.1.2Functionality for Upper User Plane and related funcational requirements24
+A.2.1.3QoS, QoE and service-awareness27
+A.2.1.4MAC related functionalities28
+A.2.1.4.1Scheduling28
+A.2.1.4.2Other MAC functionalities30
+A.2.1.5Other UP functionality33
+A.2.2Control Plane34
+A.2.2.1RRC Modelling and connection management34
+A.2.2.2RRC Structure and (re)configuration36
+A.2.2.3System Information40
+A.2.2.4Paging42
+A.2.2.5Spectrum Aggregation44
+A.2.2.6IDLE/INACTIVE45
+A.2.3Common User plane and Control plane45
+A.2.3.1Data transfer45
+A.2.3.2AI/ML48
+A.2.3.3Energy efficiency50
+A.2.3.4Early reporting51
+A.3Mobility52
+A.3.1IDLE/INACTIVE mode mobility52
+A.3.2Connected mode mobility53
+A.3.3Measurements56
+A.4ISAC56
+A.5NTN57
+Annex B: Performance evaluation59
+Annex C: Change history60
+
+Foreword
+This Technical Report has been produced by the 3rd Generation Partnership Project (3GPP).
+The contents of the present document are subject to continuing work within the TSG and may change following formal TSG approval. Should the TSG modify the contents of the present document, it will be re-released by the TSG with an identifying change of release date and an increase in version number as follows:
+Version x.y.z
+where:
+xthe first digit:
+1presented to TSG for information;
+2presented to TSG for approval;
+3or greater indicates TSG approved document under change control.
+ythe second digit is incremented for all changes of substance, i.e. technical enhancements, corrections, updates, etc.
+zthe third digit is incremented when editorial only changes have been incorporated in the document.
+Introduction
+The motivation behind developing a 6G Radio Access Technology is deeply rooted in the growing demands and technological evolution expected in the coming decade. As 5G systems mature and become widely deployed, it is becoming increasingly clear that merely evolving existing technologies will not suffice to meet the full range of future use cases, particularly those requiring extreme performance, flexibility, and scalability. 6G study represents an opportunity to revisit the foundations of radio system design, free from the constraints of backward compatibility, and thus focusing on a transformative leap in capability, efficiency, and simplicity.
+The study emphasizes practical user experience, system extensibility, and performance excellence, which are essential to support the anticipated diverse service classes ranging from immersive multimedia and massive IoT to integrated communications and sensing. These ambitions require a holistic and optimized design across all layers of the radio interface and architecture, driving the need for this comprehensive study. With spectrum becoming more fragmented and devices more heterogeneous, a unified yet flexible technology framework will be essential. Minimizing optionality and configuration complexity directly supports the need to reduce cost and energy use, especially for consumer-grade UEs and power-constrained devices.
+6G architecture should ensures alignment with evolving service demands without the compromises imposed by legacy systems. Avoiding excessive configurations and minimizing multiple options for the same functionality directly addresses real-world concerns about implementation complexity, energy consumption, and UE burden. This is especially relevant given the expected wide adoption of 6G across both consumer and industrial verticals, where cost-efficiency and performance trade-offs are critical. Therefore, the radio access network innovations are vital for addressing growing demand for improved user experiences.
+The comprehensive scope and forward-looking nature of the 6G Radio Access Technology study are well justified by the need for a next-generation radio access system capable of addressing the full spectrum of future use cases, operational constraints, and deployment realities while enabling of key existing and new services. The outcome of the study will serve as the foundation of wireless communication for the next decade and beyond.
+1Scope
+The present document reports the RAN2 aspects of the study item “Study on 6G Radio” [2].
+2References
+The following documents contain provisions which, through reference in this text, constitute provisions of the present document.
+-References are either specific (identified by date of publication, edition number, version number, etc.) or nonspecific.
+-For a specific reference, subsequent revisions do not apply.
+-For a non-specific reference, the latest version applies. In the case of a reference to a 3GPP document (including a GSM document), a non-specific reference implicitly refers to the latest version of that document in the same Release as the present document.
+[1]3GPP TR21.905: "Vocabulary for 3GPP Specifications".
+[2]3GPP RP-251881: "New SID: Study on 6G Radio".
+[3]3GPP TR 38.914: "Study on 6G Scenarios and Requirements".
+3Definitions and Abbreviations
+3.1Terms
+For the purposes of the present document, the terms given in TR 21.905 [1] and the following apply. A term defined in the present document takes precedence over the definition of the same term, if any, in TR 21.905 [1].
+example: text used to clarify abstract rules by applying them literally.
+3.2Symbols
+For the purposes of the present document, the following symbols apply:
+<symbol><Explanation>
+
+3.3Abbreviations
+For the purposes of the present document, the abbreviations given in TR 21.905 [1] and the following apply. An abbreviation defined in the present document takes precedence over the definition of the same abbreviation, if any, in TR 21.905 [1].
+<ABBREVIATION><Expansion>
+
+4General
+Editor’s note: This section describes the guidelines for designing the radio interface protocols for the 6G Radio Access Technology.
+5Radio  Protocol Architecture
+Editor’s note: Main radio interface protocol functions and their order/placement/grouping in protocol layers are described in this section.
+5.1User Plane
+Editor’s note: intended to capture the user plane protocol stack.
+Editor’s note: how to define 6G layer 2 sublayers is still to be concluded.
+
+5.2Control Plane
+Editor’s note: intended to capture the control plane protocol stack.
+6Layer 2
+Editor’s note: L2 Layer, identification of functions of the user plane and allocation to user plane protocol layers, support of radio bearer within the 6G, etc.
+⦁ User plane protocol Simplification and function harmonization
+⦁ study on user plan protocol for diverse device,service and scenario types
+6.1Overview of Layer 2 functions
+The main services and functions of the user plane (UP) include:
+-Transfer of data;
+-Mapping between QoS flow(s) to a radio bearer in UL and DL;
+-Ciphering and deciphering;
+-Integrity protection and integrity verification;
+-Sequence numbering;
+-Header compression and decompression;
+-SDU discard;
+-Duplicate Detection;
+-Reordering and in-order delivery;
+-Out-of-order delivery;
+-Segmentation and re-segmentation of SDUs;
+-Reassembly of SDU;
+-Logical channel prioritization and multiplexing/demultiplexing;
+‐Scheduling information reporting;
+‐Transmission and retransmission.
+
+6.2MAC Sublayer
+6.2.1Scheduling
+In terms of scheduling, the following issues in 5G NR should be considered in 6GR design:
+-The current scheduling framework may introduce additional latency and overhead due to the SR, BSR or DSR, and resource allocation procedures;
+-The existing coarse-grained scheduling reporting and LCP mechanisms may not fully address the diverse QoS requirements and dynamic traffic characteristics expected for 6G services.
+Buffer status and delay status information are supported for scheduling information reporting.
+Two types of scheduling scheme are supported: dynamic grant and configured grant.
+In terms of configured grant, the following can be potentiall supported in 6G:
+-UE can be configured with one or multiple CG configurations;
+-Multiple CG configurations may be active simultaneously, however the UE transmits on only one active CG configuration per cell at a time;
+-RRC and/or DCI signalling may be used at least for activation and deactivation of CG configuration(s);
+Editor’s note: FFS which to adopt for this, RRC, DCI or both.
+-Immediate activation of CG resources after configuration, e.g., for delay-critical services;
+-Dynamic activation and deactivation;
+-Dynamic adjustment of resource allocation, e.g., MCS, TBS, and start time.
+SPS (Semi-Persistent Scheduling) is supported.
+6.3Sublayer(s) above MAC
+Editor’s note: This sub-section can be split into several sub-sections once the 6G Layer 2 sublayers are finalized.
+In terms of reordering, the following issue in 5G NR should be considered in 6GR design:
+-5G PDCP reordering mechanism causes high Rx memory requirements at DL peak throughput, latency and lacks ability to adapt to QoE.
+6.4QoS control
+In terms of QoS control, the following issues in 5G NR should be considered in 6GR design:
+-The legacy 5G QoS framework supports GBR resource types and uniform PDB/PER enforcement. This approach may lead to spectral inefficiency and resource over-provisioning.
+-The existing QoS mechanism is static. And certain 6G services, including mobile AI and XR, may impose stringent and dynamically variable QoS requirements, e.g., in terms of latency and packet loss rate. The existing QoS mechanism can not support such dynamic adaptation.
+QoS flow granularity is supported by the UE and aNB for packets received from upper layers or the core network.
+
+6.5Service Characteristic Awareness
+Mobile AI traffic is characterised by the following:
+-Uplink-dominant;
+-Bursty data with a delay bound and delay sensitivity, where the delay requirement may vary within the same application;
+-Crucial round-trip delay performance;
+-High variability in traffic characteristics within the same application, including burst size, traffic volume, delay, inter-arrival time, reliability, and connection duration.
+
+The following burst information may be reported to the scheduler:
+-Burst size of data already in the AS buffer;
+-Burst size of data in the non-AS buffer (e.g., higher-layer buffer) that has been generated but not yet delivered to the AS buffer;
+-Burst size of expected data that has not yet been generated and is not in the AS or non-AS buffer;
+-Burst timing information, including the expected time of availability of the first packet of the burst for transmission.
+
+6.6Retransmission
+Retransmission is triggered by RLC retransmission for data loss over the Uu interface, and by PDCP reestablishment and recovery. Retransmission applies to both SDUs and SDU segments. And the sequence number-based L2 recovery mechanism is supported for ARQ.
+For triggering fast ARQ procedure in the uplink, an explicit indication in DCI may be used upon a HARQ process failure. Upon reception of the indication, the UE triggers ARQ retransmission and stops further HARQ retransmissions for the corresponding HARQ process.
+In addition, an ACK indication in DCI may be used upon a HARQ process success. Upon reception of the ACK indication, the corresponding HARQ buffer may be flushed.
+
+7RRC
+Editor’s note: intended to capture the RRC services and functions.
+Editor’s note: The following items are intended to be capture here:
+⦁ Functionality, Identification of functionality of the control plane
+⦁ Include the support of harmonization and simplification of the similar functions and/or signalling 
+⦁ Aim to minimize the adoption of multiple options for the same functionality, avoid excessive configurations
+⦁Aim at a harmonized 6G functionality design for TN and NTN, including their integration
+7.1Services and Functions
+
+7.2Protocol States and State transitions
+RRC supports the following states which can be characterised as follows:
+-RRC_IDLE:
+Editor’s note: intended to capture the functions of RRC _IDLE when RAN2 reach solid conclusions.
+-RRC_INACTIVE:
+-UE based mobility (e.g. cell selection/reselection) based on network configuration;
+-UE context and identification and energy efficient for both UE and aNB; 
+-Fast transition to data exchange and network controlled transitions into state/sub-state;
+-The UE AS context is stored in the last aNB and the UE;
+‐Paging message is used to reach the UE at incoming DL data/signalling;
+-An identifier used to identify/verify and locate the stored UE context.
+Editor’s note: the name of RRC_INACTIVE or whether to split to RRC_INACTIVE and sub-state can be updated when RAN2 reach solid conclusions.
+
+-RRC_CONNECTED:
+RRC based mechanism is used to perform the state transition from RRC_INACTIVE to RRC_CONNECTED from the UE.
+7.3RRC Structure and RRC Connection control
+In terms of RRC specification, the following issues in 5G NR should be considered in 6GR design:
+-Complex and interdependent tree-like ASN.1 structure, making specification readability harder, and having costly extensions due to linkages between RRC configurations can make signalling size larger and make it difficult to add new features to the existing ASN.1 structure;
+-Frequent use of fullConfig e.g. due to difficulties in delta configuration;
+-In current ASN.1, UE has to understand more of the ASN.1 signalling than the features it supports (e.g. because the feature parameters are usually split between multiple IEs).
+ASN.1 is used for encoding of RRC signaling for 6G air interface.
+The following  principles are used for the 6G RRC configuration design:
+-Flattening and/or modularisation of the ASN.1 structure can be applied to prevent the structure from becoming overly complicated;
+-Additional parameterized types, which are consistently used throughout the 6G RRC specification, shall be defined;
+-ID-based linking shall be utilised in the 6G RRC configuration to enable cross-referencing of configuration parts elsewhere;
+-Except for mandatory features, the UE shall not be required to comprehend the entire ASN.1 configuration.
+
+In terms of RRC delta configuration mechanism, the following issues in 5G NR should be considered in 6GR design:
+-The introduction of additional restraints via Need codes (e.g., Need S) and conditional presence (CP) is a primary cause of implementation complexity and compatibility problems in delta configuration;
+-The following ambiguity is commonly observed in 5G RRC signalling: functionally mandatory UE configuration parameters may be absent in over-the-air RRC messages for the initial configuration of a feature/functionality;
+-The following ambiguity is also relatively common in 5G RRC signalling: UE configuration parameters that are not intended to be modified after the initial configuration of a feature/functionality may nevertheless be sent in subsequent over-the-air RRC messages with new values.
+
+For RRC signaling, delta configuration is used in 6G. And the following principles are used for the 6G RRC delta signalling design:
+- For all fields that support delta signalling (i.e., the possibility to maintain or keep their previous value), except for those fields that shall always be configured (i.e., logically mandatory fields), means to release them shall also be provided, either explicitly by signalling or implicitly upon absence;
+-A parameterized type should be introduced to generalise the handling of delta signalling lists, instead of the separate- and case-specific lists for AddMod and Release used in NR;
+-The typical constraints (e.g., setup vs. modify) are used within the signalling structure;
+-Configuration constraints is introduced where necessary to rule out certain configurations;
+-Extensible IDs (i.e., CHOICE of INTEGERs) should be considered as a tool in the toolbox that may serve as a safety net when it is difficult to predict the required size of IDs and lists that are difficult to extend by other means. 
+When a (re)configuration failure occurs, the UE shall report the reason(s) for the failure, including, for example, which part of the configuration caused the failure.
+
+7.4System Information
+System Information (SI) consists of a MIB and a number of SIBs:
+-SIB1 at least provides:
+-Cell basic camping information to determine suitability check for camping;
+-Cell barring information required for suitability check;
+-Enough scheduling information to receive at least the next SIB.
+Editor’s note: It is FFS for the content of MIB and other SIBs and its handling.
+-Other SI encompasses all SIBs except for MIB and SIB1. Those SIBs can either be periodically broadcast or broadcast on-demand.
+
+7.5Paging
+The paging mechanism supports the following:
+-A paging cluster may consist of one or multiple Paging Frames (PFs) and Paging Occasions (POs);
+-Gaps may be configured between PFs/POs within a paging cluster (i.e., clustered paging);
+-Multiple POs may be associated with a single PF;
+-POs/PFs may be configured in proximity to common signals, e.g., SSB transmissions;
+-UEs may be distributed among POs and PFs;
+-A single RRC paging message may address multiple UEs, e.g., via paging records;
+-One or multiple paging clusters may be configured per UE paging DRX cycle;
+-UEs in RRC_IDLE and RRC_INACTIVE states can be reached by aNB an CN via paging messages;
+-UEs in RRC_IDLE and RRC_INACTIVE states can be notified by aNB of system information change and ETWS/CMAS indications.
+7.6Measurements
+
+Editor’s note: Aspects related to Measurements.
+
+8AI/ML for RAN
+8.1LCM Procedures
+Editor’s note: Aspects related to LCM procedures.
+6G AI/ML LCM framework supports at least the following functions/procedures:
+-UE AI/ML Capabilities Exchange;
+-Applicable Functionality Reporting;
+-Inference Configuration and Reporting;
+-Performance Monitoring Configuration and Reporting;
+-Functionality (De-)Activation and Fallback/Switching to the AI/ML/non-AI/ML functionality.
+
+9Data Transfer
+Editor’s note: Aspects related to Data collection and data management to support various types of data (e.g. AI/ML, Sensing, etc)
+Data transfer framework should support at least the use cases with the following requirements:
+-large total data size with relaxed (e.g., minutes, hours, days, or no latency requirement) latency requirements;
+-small total data size with relaxed (e.g., minutes, hours, days, or no latency requirement) latency requirement.
+The data transfer framework will support at least the following data consumers:
+-RAN: NW side data collection, SON;
+-OAM: NW side data collection, SON/MDT;
+-UE server: UE side data collection.
+For UE side data collection, RAN shall not decode and interpret the content of the data. RAN shall have awareness on the type of data being transferred for controllability and forwarding purposes. The decodability for standardized data will in the CN or OAM. 
+Editor’s note: FFS if the decodability for standardized data is in the CN or OAM.
+Related terminologies:
+-"Data consumer" is an entity, which is either inside or outside of MNO, that can consume the collected data. Data can be decoded and processed by data consumer;
+-"Termination point" is the network entity of E2E data transfer transport protocol stack between UE and NW.
+This termination point is within the 3GPP scope and can decode the data for visibility purposes, when needed.
+-Latency:
+-relaxed (e.g., minutes, hours, days, or no latency requirement) (e.g. UE and NW sided data collection);
+-less relaxed (e.g., several tens of msecs to a few seconds).
+-Total data size per UE of the accumulated data that the UE has to store:
+-Large: Larger than minimum UE AS buffer;
+-Small: Smaller than minimum UE AS buffer.
+10UE Capability
+Editor’s note: intended to avoid excessive UE capabilities and UE capabilities reporting
+In terms of UE radio access capabilities, the following issues in 5G NR should be considered in 6GR design:
+Significant capability signalling size
+-The finer granularity is unavoidable due to varing UE implementation for certain features, duplicated and redundant signalling has been observed as a result of the same capability value being shared across different bands and/or band combinations;
+-Complexity and overhead of UL Tx switching capability reporting;
+-Infrequently reused FeatureSetCombination.
+
+Inefficient network filtering
+-The network filtering mechanism specified for 5G does not enable the UE to fully identify commonly supported capabilities or sufficiently reduce the overall capability signalling size.
+Impractical RACS due to coordination challenges and network maintenance burden
+Massive optional features that are not deployed and commercialized
+-Multiple optional features and function-specific components are specified for the same functionality.
+In terms of reducing the size of FeatureSet Id and FeatureSetCombination list, two solutions are listed:
+-Reduces the size of FeatureSetDownlinkId/FeatureSetUplinkId with a fixed length;
+-Usage of a variable length (short/long) for FeatureSetDownlinkId/FeatureSetUplinkId.
+In terms of reducing significant capability signalling size, the following solutions are listed:
+-Usage of coarse granularity, including per BC granularity, per band pair per BC granularity, per FSPC granularity and per FS granularity;
+-Band combination signalling optimization, including removal of redundant band combinations for bandwidth classes, assuming signalling of BW class is still needed.
+In terms of the design of 6G UE capability update mechanism, the following pain points of the mechanism of the UE Assistance Information in NR are taken into account:
+-The network may not support the UE Assistance Information functionality or may not enable it for the UE;
+-There is no explicit response provided to the UE for the UE capability change request message. Due to network and system considerations, the network may apply handling that differs from the UE request. The UE is not aware of the network's handling decision;
+-Unspecified UE autonomous behaviours (e.g., fallback) are not known to the network, which may affect KPI and cause connection failures, and the root cause may not be identifiable at the network side.
+The UE capability change message is sent to the aNB while the UE is in RRC_CONNECTED mode. And a response message from aNB to the UE capability change message from the UE is defined for all use cases.
+The information of the UE capability change message is expected to be forwarded to the target aNB in case of mobility.
+11Initial Access
+
+11.1Cell Selection
+Editor’s note: intended to capture cell selection
+
+11.2Random Access Procedure
+In terms of Random Access Procedure, the excessive RA partitioning is identified as an issue in 5G NR and should be considered in 6GR design.
+Two types of random access procedure are supported: 4-step RA type and 2-step RA type. "For both 2-step and 4-step RA, both contention based random access (CBRA) and contention-free random access (CFRA) are supported.
+When the network detects the preamble but fails to decode the msgA-PUSCH payload in a 2-step RA procedure, the UE may fall back to a 4-step RACH procedure for msg3 transmission.
+12Mobility
+Editor’s note: intended to capture Mobility for 6GR (for all RRC states), including related RRM.
+12.2Mobility in RRC_IDLE
+The following cell reselection methods based on the corresponding parameters broadcast while the UE is camping on a cell in aNB:
+-Cell ranking is used for intra-frequency and equal priority inter-frequency cell reselection;
+-Priority based cell reselection is used for inter-frequency and inter-RAT frequency reselection;
+-Frequency specific cell reselection parameters common to all neighbouring cells on a frequency.
+
+12.3Mobility in RRC_CONNECTED
+Network controlled mobility is applied for the UE in RRC_CONNECTED. In case the mobility configuration is pre-configured by the network, the UE may perform early/fast RRC processing based on its UE capability, and the mobility procedure can be triggered by the UE or network. In case the mobility configuration is not pre-configured, the mobility procedure can only be triggered by the network and the UE performs it immediately. For the resources for initial access to the target cell (e.g. CFRA, CG, SR), it can be provided before cell switch command but be used upon cell switch command, or be provided with cell switch command and be used.
+When configured by the network, it is possible to initiate UL TA acquisition (called early TA) procedure of one or multiple cells that are different from the current serving cell. The procedure can be triggered by the network, including the following steps:
+-Source cell initiates the procedure by transmitting a command to the UE;
+-UE transmits a RACH preamble to the indicated target cell;
+-Target cell is responsible to calculate the TA value and transmits it to the source cell;
+-Source cell is responsible to deliver the TA value to the UE;
+-With a valid TA value, UE performs a RACH-less mobility procedure.
+Editor’s note: The RACH preamble for early TA procedure can be CFRA resources, it is FFS for the feasibility of CBRA based early TA procedure.
+When configured by the network, it is possible to initiate CSI acquisition before mobility (called early CSI acquisition).
+
+12.4AI/ML-based Mobility
+Editor’s note: intended to capture technologies for AI/ML-based Mobility.
+
+13Spectrum Aggregation
+In terms of carrier aggregation, the following issues in 5G NR should be considered in 6GR design:
+-Handover procedure is always triggered upon primary cell changes, which causes unnecessary service interruption and introducing additional signalling overhead;
+-RRC re-establishment is always needed upon radio link failure is declared in primary cell , which causes unnecessary service interruption and introducing additional signalling overhead as well;
+-The addition/activation/de-activation of secondary cell(s) is not time -efficient.
+With carrier aggregation, one RRC_CONNECTED UE can be configured with multiple serving cells.
+14Energy Efficiency
+Editor’s note: intended to capture technologies for energy efficiency.
+
+14.1UE power saving
+The PDCCH monitoring activity of the UE in RRC connected mode is governed by DRX and DL-WUS. The network can configure DRX with/without DL-WUS.
+When DRX is configured, the UE does not have to continuously monitor PDCCH, the UE monitors PDCCH for a timer duration. If the UE is scheduled on PDCCH during the timer duration it stays awake for certain time period. If it doesn’t receive anything after a monitoring period it goes back to sleep. Single DRX configuration is active at a time.
+When DL WUS is configured, the UE does not have to continuously monitor PDCCH. If DL WUS is detected, the UE shall start PDCCH monitoring for a timer duration. If the UE is scheduled on PDCCH during the timer duration it stays awake for certain time period. If DL WUS is not detected or it’s not for that UE after a DL WUS monitoring period, the UE may go back to sleep.
+
+14.2Network Energy Efficiency
+The network can indicate the RRC_IDLE UEs with the configuration of commons signalling, to facilitate reducing gNB downlink transmission/uplink reception active time for RRC_IDLE UEs implicitly.
+Editor’s note: It’s FFS on which signals are muted during network sleep, when is the network expected to sleep, UE behavior during the network sleep for connected mode and expected network behavior (including measurements and data transmission) and whether implicit or explicit method is used for RRC_CONNECTED.
+
+15ISAC
+Editor’s note: intended to capture technologies for higher layer procedures and protocol aspects of ISAC.
+
+16NTN
+Editor’s Note: intended to capture 6G Radio design for NTN
+For TN/NTN mobility, some form of TN coverage related information can be provided in the NTN cell as well as to provide NTN assistance information in TN e.g. ephemeris in TN cell is considered.
+Editor’s Note: Further discussion on how to better provide coverage related information can be discussed in WI phase.
+
+17Security
+For AEAD algorithms, the legacy 5G parameters, i.e., 32-bit COUNT, 5-bit BEARER, and 1-bit DIRECTION, are used as inputs. The MAC-I length is fixed.
+Editor’s note: further new sections will be added when the corresponding conclusions are achieved, such as, migration from 5G NR to 6GR, interworking between 5G NR and 6GR, positioning etc.
+
+Annex A:Agreements
+A.1General Aspects
+A.1.1UE Capabilities framework
+UE capability framework:
+RAN2#131bis agreements:
+For next meeting companies should focus on identifying the critical problems with UE capability framework and how to address them. Identify what actions to be triggered with other WGs.
+Companies can identify use cases to justify dynamic capability change in connected mode and analyse impacts to network side and network behaviour upon reception of updated capabilities. Understand if there is impact to other WGs.
+Companies can focus on the practical IODT problems in the field. Possible ways to address them.
+
+RAN2#132 agreements:
+Identify and capture the pain point issues (including root causes). Identify what RAN2 can focus on and which ones impact other WGs. Find a way to provide examples or demonstrate the identified pain issues to other WGs
+FFS next meeting if we send an LS to other WGs
+For next meeting, identify important use cases for dynamic capability change. Identify the requirements for the use cases (including the justification). Identify pain points of UAI.
+The framework should focus on RAN capability and not impact NAS capability.
+
+RAN2#133 agreements:
+RAN2 agrees the following problems identified that can cause signalling overhead and complexity:
+-Problem 1: Significant capability signalling size
+-Problem 2: Inefficient network filtering
+-Problem 3: Impractical RACS
+-Problem 4: Massive optional features that are not deployed/commercialized
+Problem 1: Significant capability signalling size
+-Root cause 1: With the understanding that finer granularity cannot be avoidable according to different UE implementation for some features, Duplicated/redundant signalling was reported due to the same capability value shared across different bands and/or band combinations (e.g., due to inefficient BC structure (e.g., multiple bandwidth classes, fallback groups, etc), some band/BC sharing the same capability, improper use of finer granularity, etc);
+-Root cause 2: Complexity and overhead of UL Tx switching capability reporting (e.g., duplicate band combination list and BC capabilities between normal CA BC and UL Tx Switching, ambiguity of fallback rules, introduction of LBCA in later release, etc);
+-Root cause 3: Infrequent-reused FeatureSetCombination (e.g., due to loss of flexibility to reuse small sets of FeatureSet, etc).
+For Problem 1, RAN2 agrees the following study areas in RAN2:
+-With the understanding that finer granularity cannot be avoidable according to different UE implementation for some features, study methods/principles and signalling reduction gain to 1) simplify reporting of capabilities with same value across bands/band combinations, 2) avoid using finer granularity for UE envelop limitation and 3) avoid overclassified capability. The basic concept of band/band combination (including BW class, FBG, etc), feature design, RF requirement, UE capability granularity of RAN1/4 features are up to RAN1/4, RAN2 to focus on signalling structure design;
+-Study how to reduce redundant capability reporting for capabilities with xDD/FRx difference, depending on whether feature(s) with xDD/FRx will be introduced in 6G by RAN1/2/4;
+-Study a unified spectrum aggregation capability framework (e.g., for CA, UL Tx switching, LBCA with switching, etc). The feasibility of unified framework of spectrum aggregation is up to RAN1/4.
+-Study methods to reuse reporting of capabilities if the same capability applies for both normal CA BC and UL Tx switching.
+-Study an efficient structure that can be extensively reused by multiple bands/band combinations whenever needed, where this structure represents a group of repeated FeatureSet, considering uplink and downlink separation in BC signalling and feature set combination.
+RAN2 agrees the following root causes identified for Problem 2 ‘Inefficient network filtering’
+-Root cause: 5G network filtering didn’t provide sufficient/appropriate information to UE for 1) filtering capabilities with common interests between network and UE and 2) reducing capability size effectively.
+For network filtering, RAN2 agrees the following study areas:
+- Study proper finer filtering to reduce capability signalling size in single report, considering the balance between signalling size and re-enquiry: RAN2
+-Study the solutions to avoid UE omitting network interested capabilities when capability signalling size is more than UL RRC message (including when segmentation is supported): RAN2
+-RAN2 waits for clear definition of 1) 6G band/band combination, 2) features to be supported in 6G and 3) device type to be supported in 6G, and then studies on the above study areas.
+RAN2 to study the benefit considering the followings:
+-Design principle in 6G (if supported):
+RACS-ID should be flexible to be reused and avoid covering all capabilities of a UE;
+RACS-like solution should reduce coordination challenges and maintenance burden;
+-Study areas (if supported):
+Proper granularity of RACS ID
+Retrieval framework of RACS-based capability
+-Coordination with SA2 if needed.
+RAN2 agrees the following root causes identified for Problem 4 ‘Massive optional features that are not deployed/commercialized’:
+-Root cause: Multiple options are introduced to the same functionality and too many optional components defined for single feature/function.
+-To solve problem 4, RAN1/RAN2/RAN4 should strictly follow ‘minimizing the adoption of multiple options for the same functionality’ as in 6G SID
+IODT and commercialization discussions are moved to the plenary, as they are outside of RAN2 scope.
+RAN2 will further discuss how and if to prioritize and how to proceed with the work…
+Based on progress decide to send LS to RAN1/4 once RAN2 has sufficient progress. RAN1/4 6G study should be taken into account based on RAN1/4
+For problem 1, RAN2 prioritizes the following study areas:
+-Solution to simplify reporting of capabilities with same value across bands/band combinations;
+-Study a unified spectrum aggregation capability framework (e.g., for CA, UL Tx switching, LBCA with switching, etc)
+-Study an efficient structure that can be extensively reused by multiple bands/band combinations whenever needed, where this structure represents a group of repeated FeatureSet, considering uplink and downlink separation in BC signalling and feature set combination.
+-Study how to avoid using finer granularity for UE envelop limitation
+The following study areas are deprioritized:
+-Solution to reduce redundant capability reporting for capabilities with xDD/FRx difference 
+-Methods/principles to avoid overclassified capability
+For problem 3, RAN2 will look into solutions to understand how capability ID/retrieval mechanism works (except proper granularity of RACS ID).
+
+RAN2#133bis agreements:
+For Size of FeatureSet ID and FSC List capture the following two solutions as candidate options in TR, the details will be decided in WI stage-3. No further discussion on this topic in RAN2 SI phase:
+-Solution 1. Reduce the size of FeatureSetDownlink/UplinkID
+-Solution 2. Variable FeatureSetDownlink/UplinkID length (short/long) 
+Wait for RAN4 progress on whether UE reports capabilities per RF chain instead of per band/BC.
+RAN2 to study the benefit of compression solution (i.e., Category 6) later after some progress on the outcome of capability signalling design of Category 1-3/8.
+RAN2 agrees to take category 1/3/8 and corresponding solutions as starting point to further compare gains/limitations of each solution based on real life NR capability container (including clarification on solutions if needed). 
+CATEGORY 1: Common capability reporting for a group of bands/band combinations/carriers that have the same capabilities [Study Area: 1, 2, 3] (12/12 companies)
+Solution 1: Group signalling for the same capability set(s) without changing capability granularity level
+-For ‘per BC’ capability
+Example capabilities: repeated per BC capabilities
+-For ‘per band’ capability 
+Example capabilities: repeated per band capabilities
+Solution 2: Feature Set at band combination level
+-For ‘per BC’ capability
+Example capabilities: repeated baseband per BC capabilities
+-For ‘per band and per BC’ capability
+Example capabilities: MIMO codebook capabilities
+Solution 4: Coarse granularity
+Solution 4-1: Move to Coarse capability granularity level
+-From ‘per BC’ granularity to ‘per UE’ granularity for some UE envelop capabilities
+Example capabilities: e.g., csi-RS-IM-ReceptionForFeedbackPerBandComb, simultaneousCSI-ReportsAllCC
+-From ‘per band pair per BC’/ ‘per BC’ to ‘per UE’ granularity
+Example capabilities: e.g., switching period, including srs-SwitchingTimesListNR, uplinkTxSwitchingPeriod, switchingPeriodForFDD-SDL
+Solution 4-2: Use envelop signalling for the following capabilities
+-For ‘per FSPC’ capability
+Example capabilities: e.g., maxNumberMIMO-LayersCB-PUSCH, maxNumberSRS-ResourcePerSet, maxNumberMIMO-LayersNonCB-PUSCH, supportedModulationOrderUL, maxNumberMIMO-LayersPDSCH, etc
+-For ‘per FS’ capability
+Example capabilities: e.g., DMRS parameters (oneFL-DMRS-TwoAdditionalDMRS-DL, additionalDMRS-DL-Alt, twoFL-DMRS-TwoAdditionalDMRS-DL, oneFL-DMRS-ThreeAdditionalDMRS-DL), supportedSRS-Resources
+Solution 5: Band combination signaling optimization, e.g., including remove redundant BC for BW classes (assuming signalling of BW class is still needed), etc.
+CATEGORY 3: Increase the reusability of FeatureSetCombination and UL/DL decoupling [Study Area: 3] (7/12 companies)
+Solution 1.Use separate FeatureSetCombinations for UL and DL for each BC
+Solution 2.Keep FeatureSetCombination for both UL and DL, while allowing indicate once for FS DL and a list of FS UL
+Solution 3.Create a mapping structure indicating valid UL-DL capability combination supported by a UE 
+Solution 4.Remove FeatureSetCombination ID completely. Use FSC directly in BC.
+CATEGORY 8: ‘Same-as-previous’
+Solution 1: Use ‘same-as-previous’ method
+-For ‘per band’ capability
+-For ‘per FS’ capability
+-For repeated FeatureSet ID within FSC.
+Inform RAN4 after some further progress on UE capabilities about the RAN2 identified redundant capability signalling caused by BC definition capabilities and hope RAN4 could take RAN2 study outcome (either consider BCS4/5 as baseline or use UE envelop limitation for supportedBandwidth) into consideration when discussing BC definition.
+RAN2 has no consensus on whether RACS ID (i.e. CN based ID, same as 5G, ID is defined to represent full set of UE capabilities) will be still used in 6G considering coordination challenges and network maintenance burden (i.e., storage issue).  It is up to SA2 to further discuss this.
+RAN2 can further consider/study RAN based ID, how it works, and what information is represented by this ID.
+Companies to report the following information to compare gains/complexity of each solution:
+-Baseline UE capability log of eMBB UE used for gain analysis
+-Capability container size
+-Total number of BC
+-Total number of band
+-Number of bands with repeated capabilities in bits for each redundant group (detailed examples are welcomed)
+-Number of BCs with repeated capabilities in bits for each redundant group (detailed examples are welcomed)
+-Number of featureSet and FeatureSetCombination (including FeatureSetUL/DL)
+-Gains relative to capability container of each solution (in numbers)
+-Network and UE Complexity/Flexibility (including implementation complexity, implementation restriction, reporting flexibility)
+UE capability discussions will continue until August over email and no contributions on UE capabilities signaling in scope of this email are expected in May meeting.
+Capture the following Solution 4 and 5 in the TR
+Solution 4: Coarse granularity 
+Description: Some companies in RAN2 observe the following capabilities are repeatedly signalled.
+-‘per BC’ granularity
+Example capabilities: e.g., csi-RS-IM-ReceptionForFeedbackPerBandComb, simultaneousCSI-ReportsAllCC
+- ‘per band pair per BC’/ ‘per BC’
+Example capabilities: e.g., switching period, including srs-SwitchingTimesListNR, uplinkTxSwitchingPeriod, switchingPeriodForFDD-SDL
+- ‘per FSPC’ capability
+Example capabilities: e.g., maxNumberMIMO-LayersCB-PUSCH, maxNumberSRS-ResourcePerSet, maxNumberMIMO-LayersNonCB-PUSCH, supportedModulationOrderUL, maxNumberMIMO-LayersPDSCH, etc
+-‘per FS’ capability
+Example capabilities: e.g., DMRS parameters (oneFL-DMRS-TwoAdditionalDMRS-DL, additionalDMRS-DL-Alt, twoFL-DMRS-TwoAdditionalDMRS-DL, oneFL-DMRS-ThreeAdditionalDMRS-DL), supportedSRS-Resources
+Solution 5: Band combination signalling optimization, e.g., including remove redundant BC for BW classes (assuming signalling of BW class is still needed), etc.
+
+Dynamic capability/capability change
+RAN2#133bis agreements:
+Do not capture a distinction between “families” of capability change use cases for now.
+Confirm for all use cases the at least the following pain points of the existing UAI mechanism in NR:
+-The network may not support the UAI functionality and/or may not enable it for the UE.
+-There is no direct response from the network and no certainty that the network will address the UE’s request for a change.  Because of network and overall system considerations, the network may need flexibility to address the problem differently from what the UE requested, which makes it difficult for the UE to know what the outcome of the request was.
+-The network is unaware of unspecified UE autonomous behaviours (fallback, etc), resulting in KPI degradation and connection failures, and making it difficult for the network to identify the root cause of the problem.
+Aim for a solution where the UE is allowed for some use cases to invoke the capability update mechanism without prior network configuration. This proposal does not imply what the network will do with the update. FFS what features/use cases and what circumstance/conditions.
+Study how to send the UE capability update, including the complete capability container or specific UE dynamic capability container/parameter. FFS if we have different behaviour/parameters affected for different use cases.
+A response message to the capability update is defined for all use cases. FFS what message is used and what information is provided to the UE. Study timeline within which the UE expects a response to the capability update. FFS what is the UE behaviour when no response is received.
+Power saving, foldable phones and IDC are considered as additional use cases for capability update study.Additional use cases can be discussed in the future as their requirements become clear, and the capability change framework should strive for forward compatibility for such use cases.
+
+RAN2#133 agreements:
+Start the study at least considering two main use cases, overheating and MUSIM. This doesn’t meant that other use cases will not be studied.
+
+RAN2#134 agreements:
+1UE capability change message is sent to the network in RRC connected mode and this information is expected to be forwarded to the target aNB in case of mobility. FFS what happens when the UE goes to Idle/Inactive and if it is expected that the latest information is stored.
+
+A.1.2Others
+SI security:
+RAN2#132 agreements:
+Wait for further SA3 progress
+
+MAC CE security
+RAN2#131bis agreements:
+Send LS to SA3 to indicate the existing 5G MAC CE information and that some of these control information may be carried over in 6G L2. Ask them what information would require security.  Explain RAN2 concerns of overhead (size and mobility security context exchange) and processing. Please identify only critical information that needs to be secure and what type of security (i.e. integrity, ciphering).
+Indicate that if there are information that critical to be protected RAN2 and SA3 should work jointly to develop a solution.
+Nice to get a response as soon as possible.
+
+RAN2#133bis agreements:
+Continue the review of the security analysis captured in Annex-B of TR 33.801-01 with a view to provide further input on RAN2 related aspects to SA3 in future.
+
+SA3 LS on MAC CE security
+RAN2#133bis agreements:
+In addition to the aspects highlighted in the previous LSs to SA3, RAN2 would like to highlight the following aspects related to additional overhead for security of MAC CE:
+-A larger message size (with the additional overhead for security) may have an impact in case of some “special Transport Blocks (TBs)”, like Msg3, where the imposed overhead may prevent the inclusion of the information in such a TB due to size constraints.
+For the above questions RAN2 would like to provide the following answers (Note: Meaning of “strictly stateful sequence” needs some clarification):
+-Reception and processing of a given MAC CE is generally assumed to be possible independent of reception and processing of previously sent MAC CEs
+-As of now, MAC layer has no sequence numbers and there is no reordering/in-sequence delivery requirement for MAC CEs
+For time critical MAC CEs, preprocessing (before UL grant) may not be possible. In general, any (DL or UL) MAC CEs is generated upon the occurrence of a corresponding event at the UE or RAN.
+This needs further analysis on a case-by-case basis and RAN2 can do this once the security requirements are clear.
+From RAN2 perspective, MAC CEs can be grouped together with other MAC CEs and/or MAC SDUs in a given TB if they happen to be triggered and generated in time for that TB.
+-In NR, within the TB, in DL, MAC CEs are placed together before MAC SDUs and in UL these are placed together after MAC SDUs.
+-A MAC CE can be included in the TB if it is triggered/generated in time for that TB. In UL, the inclusion of MAC CEs in a given TB is subject to the priority of that MAC CE as specified in 38.321 subclause 5.4.3. In DL, the inclusion of a MAC CE in a TB is up to gNB implementation.
+RAN2 can confirm the above understanding from SA3. It should be noted that RAN2 has not yet concluded which information will be included in MAC CE/RRC signalling in 6G.
+RAN2 can confirm that the above timeline is aligned with the expectations from RAN2
+RAN2 agreed that we will continue the review of the security analysis captured in Annex-B of TR 33.801-01 with a view to provide further input and/or follow-up questions on RAN2 related aspects to SA3 in future.
+- Whether there are means for potential recovery from the attacks captured in the TR needs further RAN2 study.
+- It should be noted that MAC CEs will be processed only if they are sent using resources that match UE’s configuration (e.g. the correct searchspace, CORESET and BWP), some of which is configured using dedicated RRC signalling which is security protected.
+- The above aspects and further work on the SA3 analysis from RAN2 perspective can be discussed in the joint session.
+- RAN2 notes that SA3 analysis is not yet exhaustive and, some MAC CEs (e.g. IAB, V2X, sidelink, NR-U etc) may not be relevant to day1 6G features.
+
+AS Impacts of AEAD Algorithms 
+RAN2#134 agreements:
+Questions to SA3
+-Algorithm Inputs: RAN2 understand the 5G-legacy parameters (32-bit COUNT, 5-bit BEARER, 1-bit DIRECTION) can be reusing for AEAD inputs.
+-Indicate that there are RRC messages that are only integrity protected. Ask if this will be possible AEAD
+-Is AEAD expected to be the sole supported security algorithm in 6G?
+-From security perspective, can the length of MAC-I (i.e. MAC_BYTES) remain in 4 bytes as in 5G or a different length. From RAN2 perspective, it is important that the MAC-I length is not variable.
+For 5G, RAN2 confirms that there are no MAC CEs that are addressed to/coming from a group of UEs either in UL or in DL and ask SA3 to revise the threat range classification if appropriate based on this information.
+
+A.2Radio Protocol Architecture
+A.2.1User Plane
+General:
+RAN2#131bis agreements:
+1.RAN2 first discuss/agree on the required functionalities for the protocol stack, and only afterwards discuss which protocol layer supports each functionality.  Discussions should focus on standalone architecture, until told otherwise by plenary. When discussing functionalities companies should focus on identifying the problems being address or new requirements.
+2.UP design should aim to be hardware-processing friendly while keeping memory requirements low and minimize data movements across protocol layer.
+3.6G user plane should aim to reduce the radio and end-to-end latency for general services (including eMBB)
+
+A.2.1.16G services
+General:
+RAN2#132 agreements:
+As per RAN plenary, RAN2 will ensure that eMBB (including immersive communication), Voice, ISAC and IoT requirements are met and supported from Day1. Voice fallback should first be discussed in plenary.
+RAN2 assumes that regulatory requirements on emergency calls, positioning associated to emergency call requirement (e.g. ECID) and PWS  should be met from Day1. RAN2 chair should highlight to plenary in status report that input may be required for the requirements and discuss whether to update SI description. Wait for RAN input for further positioning requirements.
+We will study the traffic characteristics of mobile AI traffic for both UL and DL (together with NR Rel-20). FFS whether tokenized traffic is studied
+Wait for RANP discussion on whether other services are supported.  The agreements from RANP will be taken as baseline for our RAN2 discussions
+
+Mobile AI transmission characteristics
+RAN2#133 agreements:
+To study AI mobile traffic RAN2 will consider the following:
+‐UL heavy
+‐data bursts and delay bound/sensitive (varying delay requirement within same application)
+‐round trip delay is important
+‐highly variable traffic characteristics within same applications (e.g. bursts, volume, delay, inter-arrival time, reliability, connection duration, etc).
+RAN2 will study what is needed for the UL and scheduler to support such type of characteristics/requirements. Consider UL and DL separately.
+Notify SA4 of our assumptions and ask for feedback if needed
+Wait for SA4 to progress tokenized traffic discussion before we ask further questions.
+For 5GA R20 discussion, take the agreements above as a baseline.  Focus should be on UL, avoid SA2 impacts and discuss further which requirements should be considered.
+
+A.2.1.2Functionality for Upper User Plane and related funcational requirements
+General:
+RAN2#132 agreements:
+UP will at least support the following functionalities:
+‐Data transfer
+‐Mapping of QoS flow(s) (or what SA2 may come up with) to a radio bearer in UL and DL
+‐Security protection (in coordination with SA3), Sequence numbering, Header compression (e.g. ROHC, etc based on plenary discussion),
+‐SDU discard
+‐Duplicate detection at the receiver side and discard
+‐In-order and out-of-order delivery.  Reordering.
+‐(re)Segmentation of packets and re-assembly
+‐Logical channel prioritization and multiplexing/demultiplexing
+‐Scheduling information reporting
+‐Transmission and retransmission (e.g. HARQ and ARQ like)
+NOTE:Details of these functionalities will be further discussed later and the list is not exclusive
+NOTE:functions related to RAN1 aspects will be added and considered later on.
+
+Single SN:
+RAN2#132 agreements:
+Study how to design UP with a single sequence numbering functionality for standalone operation
+
+RAN2#133 agreements
+For single SN 
+‐Study assumes standalone and depending on RAN plenary decision on CU/DU split and DC we will determine what solution best fits those decisions.
+‐Highest layer utilizing the SN assigns SN, which can be used for at least the following functionalities: security, in-order delivery, segmentation/re-segmentation, ARQ, etc).
+‐FFS how the functionality works in the single layer (e.g. PDCP/RLC combined) and separate layer.   Study should highlight benefits/gains/problems
+
+RAN2#133bis agreements:
+Continue study how the single SN functionality would work under different architecture scenarios (e.g. no CU-DU split, CU-DU split, split bearer DC), to understand the impacts, complexity, pros/cons, and where relevant functionalities resides etc. To study AI mobile traffic RAN2 will consider the following
+
+RAN2#134 agreements:
+For a separate PDCP and RLC layer architecture, at least the following 5G PDCP and RLC SN-based functionality are considered:
+-PDCP performs security, in-order delivery, header compression, duplicate detection, retransmission.
+-RLC performs (re)segmentation, reassembly, duplicate detection and ARQ.
+For a merged layer architecture, the PDCP-RLC merged layer performs at least: security, in-order delivery, header compression, duplicate detection, retransmission
+-FFS how to handle (re)-segmentation and reassembly.  One option is it can handled by MAC, but that increases complexity in terms of window management and SN numbering for MAC.
+-FFS on NW side whether ARQ can run on the network interface (e.g. Xa) that is subject to congestion.
+RAN2 aims to address all supported scenarios/architectures, as determined by RAN plenary with a common protocol stack (for PDCP/RLC), i.e., deployment options should not impact protocol stack
+As observations to the study, the impact of Single SN on overhead and processing is as follows:
+-Header reduction by up to ~2 bytes in the combined L2 header (for the first segment of the PDU).
+-Depending on layering and header design, packet processing may also be simplified if we have a merged window operation.
+-For separate PDCP and RLC, some increased inter-layer interaction is expected.
+-FFS Segmentation details, e.g., how segmentation entity tracks PDCP SN and how single SN is carried across the two headers.
+RAN2 to note that single SN requires additional complexity to support 6G-6G split bearer DC (if agreed by plenary).
+-Note: DC split bearer as defined in 5G, i.e., PDCP anchor and 1 RLC leg per Cell group.
+For separate layer with single SN
+Segmentation and ARQ are supported for PDCP Control PDU (at least for separate layer and if needed). RAN2 to discuss how an SN can be assigned to PDCP control PDU for that purpose and the possible HOL blocking risk
+New RLC window initialization procedure is needed to align with the continuing PDCP SN with RLC re-establishment
+Pending RAN3/plenary decisions on HLS, From RAN2 point of view, it is noted that:
+-Single SN with separate layers is possible with CU-DU split (assuming no split bearer)
+-At least the following functions should reside in the DU: segmentation, (re)segmentation, reassembly
+-F1 impacts depending on SN field placement and interactions required between CU and DU can be further studied by RAN3.
+RAN2 to study how RLC SN gaps are handled, e.g., due to PDCP discard, for separate window case.
+
+Concatenation
+RAN2#132 agreements:
+Come back to concatenation after some further progress on UP protocol and understanding of security
+
+L2 re-transmissions
+RAN2#133bis agreements:
+Study possibility of common L2 retransmission function for UL and DL (including RLC/PDCP status report), including benefits, impacts, taking into account architecture options.  
+
+RAN2#134 agreements:
+As in NR, there are two triggers for retransmission:
+-RLC retransmission to deal with data losses over the Uu
+-PDCP reestablishment, recovery
+As in NR, retransmissions of both SDUs and SDU-segments are necessary.
+A common L2 retransmission function is only possible with a single SN.  FFS details
+
+Queue management/discarding
+RAN2#133bis agreements:
+Study mechanisms for congestion management
+
+RAN dynamic QoS
+RAN2#133bis agreements:
+Observation from RAN2 point of view: Some 6G services like Mobile AI and XR, may have stringent requirements on QoS metrics (e.g., latency, packet loss rate) and the QoS requirements may be dynamically variable. The existing static QoS mechanism is inherently incapable of adapting to such dynamicity.
+Study RAN2 aspects of dynamic QoS from RAN2 perspective, in at least the following scenarios (e.g. for XR and mobile AI traffic):
+‐An application may dynamically switch its traffic between a set of QoS flows
+‐A QoS flow may dynamically change one of its QoS attributes
+
+SDAP
+RAN2#133 agreements:
+Study the functionalities required to meet the QoS framework requirements and come back to how and which protocol layer this is specified
+
+Header compression
+RAN2#134 agreements:
+For next meeting, focus should on short comings from 5G for UDC, ROHC
+Reordering
+RAN2#134 agreements:
+Capture the following shortcoming: 5G PDCP reordering mechanism causes high Rx memory requirements at DL peak throughput, latency and lacks ability to adapt to QoE.
+Study simple reordering mechanisms to address this shortcoming.
+
+A.2.1.3QoS, QoE and service-awareness
+RAN level QoS requirements/granularity
+RAN2#131bis agreements:
+Study potential benefits and standardized mechanisms for applications/service-awareness in the RAN (e.g. immersive communications, AI mobile traffic). Understand the issues and shortcoming with the current NR QoS.Aim to look at a general framework.
+
+RAN2#133bis agreements:
+Observation from RAN2 point of view: The legacy 5G QoS framework based on GBR resource types and uniform PDB/PER enforcement is optimized for deterministic services, that may lead (e.g.  to significant spectral inefficiency and resource over-provisioning). For some scenarios (will complete later).
+For 5GA R20 discussion, take the agreements above as a baseline. Focus should be on UL, avoid SA2 impacts and discuss further which requirements should be considered.
+
+RAN2#134 agreements:
+RAN2 studies dynamic adaptation of L2 parameters changed based on set of pre-configured ranges/values in case of no QoS profile change and of QoS profile change. For the case of QoS profile change coordination with SA2 will be required. FFS the questions to ask SA2.
+Network configures a set of L2 parameters that the UE can dynamically adapt.  UE can adapt within the signalled ranges/values. FFS on and if there are conditions that the UE can switch and UE behaviour after switching. FFS on what type of functionalities/parameters can benefit from dynamic adaptation.
+FFS on 1 QoS flow to N DRB or N LCH mapping. RAN2 will not discuss this until we have a better understanding of how QoS flow and profiles work in SA2. Can ask SA2 about how QoS profiles will be modelled.
+
+RAN awareness
+RAN2#132 agreements:
+Initial study on application/service awareness in RAN and UE should focus on identifying traffic characteristics/requirements common among the target 6G use cases and exploring whether/how it can be made available to RAN and UE in a generalized framework (as much as possible).  This can be done in coordination with SA2 when needed.
+RAN2 to discuss how the characteristics and information of services can influence L2 protocols for both UL/DL
+
+RAN2#133bis agreements:
+RAN awareness of burst information (e.g. size of burst and time information) for both UL and DL is beneficial.  Continue study on how to detect and provide this information.  For RAN2, focus on UL. For DL, some coordination with SA2 is required.
+Service characteristic awareness information (e.g. 5G XR-like information awareness) would be beneficial.  FFS which information and how it is done.  Some coordination with SA2 and SA4 is required.
+
+RAN2#134 agreements:
+Burst information useful to report to scheduler (applicable for both 5G and 6G discussion)
+‐Burst size of data already in the AS buffer 
+‐Burst size of current data in non-AS buffer (e.g. in the higher layer buffer already generated by not in AS buffer yet).  
+‐Burst size of expected data not yet in AS or non-AS buffer (i.e. it is not yet generated data).
+‐Burst timing information can include expected time of first packet of burst available for transmission. There is a desire to indicate to the network that data is there but in non-AS buffer due to being stuck, etc,.
+‐FFS how this information is signalled to the network
+
+A.2.1.4MAC related functionalities
+A.2.1.4.1Scheduling
+General
+RAN2#131bis agreements:
+Support at least the following scheduling schemes: dynamic grant and configured grant.  Further study configured grant. 
+Study need for scheduling enhancements to address the SR/BSR/DSR latency 
+
+CB-PUSCH
+RAN2#132 agreements:
+RAN2 will study solutions on how to improve latency and UL resource efficiency of scheduling (including contention based schemes).  
+RAN2 study on CB UL will assume the following: 
+-Baseline for comparison is at least the normal SR/BSR functionality we have today
+-Companies can highlight the similarities and differences between the proposed solutions with what we have today for 5G (e.g. shared CG resources with or without retransmissions, 2-step RACH like scheme without preamble etc).
+-Discussion on further assumptions is FFS based on the solutions identified.
+
+RAN2#133 agreements:
+RAN2 continues study. RAN2 will lead the evaluation of the CB based schemes. Determine some high level evaluation assumptions. Identify the inputs needed from RAN1. NOTE: check and consider LTE simulations and NTN simulations to determine what will need to be simulated. NTN should also be taken into account.
+Intention is to compare and take into account solutions with RAN1 and RAN2 solutions. FFS which other solutions we will continue evaluating for comparison purposes (still to discuss in this meeting…)
+Assumption is that dedicated SR mechanism to request UL resource is considered as a baseline mechanism, as discussed and defined in RAN1 (if defined).
+
+RAN2#133bis agreements:
+Agreements on assumptions for evaluation as the starting point in RAN2:
+KPI
+-For resource efficiency evaluation: UL PRB utilization (e.g. resource efficiency as defined in TR 36.881).
+-For latency evaluation: data burst latency or/and successful-BSR latency.
+-Collision ratio for CB based schemes
+Scenario TN 
+-Bursty traffic (e.g. FTP3). Transport layer protocol (e.g. TCP) can be considered.
+CB-PUSCH assumption
+-CB PUSCH resources are shared by multiple UEs for the BSR transmission
+-Blind decoding complexity (e.g. DMRS and scrambling sequence) and DMRS miss detection probability for the shared resource at the aNB can be decided by RAN1
+-CB PUSCH procedure:
+-Either dedicated or shared DMRS can be used.
+-Either C-RNTI or common RNTI can be used.
+-The typical Msg3 configuration (i.e. 1 or 2 PRBs and QPSK) is used
+-No restriction on how beam information (i.e. no beam or NW-indicated or UE-selected) is used for CB-PUSCH.
+-UE ID (e.g. C-RNTI MAC CE) may be included in CB-PUSCH payload in the shared DMRS case.
+-If a positive NW response is received within a timer after CB-UL transmission, the contention resolution is considered as successful. 
+-The UE re-attempts CB-UL transmission when contention resolution fails.
+-HARQ retransmission is not used, i.e. the UE uses HARQ new transmission after contention resolution failure.
+-A collision occurs when more than one UEs choose the same time/frequency resource and the same DMRS sequence, and all colliding PUSCHs will fail when collision occurs.
+Send agreements on simulation assumptions to RAN1 as a reference
+ASK RAN1 for following:
+-When there is a collision in time and frequency resource, is there a way for the network to differentiate the UE and decode the payload.  RAN2 discussed for evaluation purposes, DMRS, scrambling code, UE ID, but would like to ask RAN1 their view and to understand probability of differentiating the UE and decoding.
+-Kindly provide any feedback
+
+Scheduling Information Reporting
+RAN2#132 agreements:
+Study mechanisms to provide scheduling information (including at least buffer status reporting, delay status reporting).   FFS other scheduling information needed depending on traffic/services. Aim to unify the framework if possible, after some progress on the detailed functionalities.
+
+RAN2#133 agreements:
+Buffer status and delay status information will be supported. FFS any other information
+Details of buffer status and delay status information and how they are formatted/unified can be discussed after some progress on overall functionality.
+
+LCP
+RAN2#134 agreements:
+Study LCP procedure and scheduling granularity to support the various types of 6G traffic. Identify problem and scenario to solve.
+
+A.2.1.4.2Other MAC functionalities
+RA procedure and types
+RAN2#133bis agreements:
+Study “2step” and “4step” RA. After understanding the functionality, further study how and if the random access procedure can be unified/simplified. FFS if and whether we can include CB-PUSCH in unification discussion only after some further progress on CB-PUSCH.  
+Both CBRA and CFRA random access procedures are supported
+
+RAN2#134 agreements: 
+Support 2-step RA and 4-step RA. Find commonalities in MAC with the aim to unify (if possible) but the design should ensure that 4 step RA can work without the need for 2-step RA
+Indicate to RAN1 our decision to support 2-step and 4-step and take into account. Explain that RAN2 discussed whether it is possible to do 2-step and 4-step without RACH partitioning and ask whether it is possible.
+Study RACH designs that enable more efficient use of resources for RA load management and energy saving purposes
+RA procedure for 2-step and 4-step RA
+Take the following procedure for 2-step RA and 4-step RA as the baseline for the discussion in 6G from RAN2 point of view
+-4-step CBRA: Where the UE transmits the RACH preamble and waits for the network response (i.e. RAR) which schedules transmission of MSG3 in the UL 
+-2-step CBRA: Where UE transmits RACH preamble along with the PUSCH and waits for the network response which provides RACH response as well as contention resolution
+-4-step CFRA: Where UE transmits dedicated RACH preamble assigned by the gNB and terminates the RA procedure upon reception of NW response
+-2-step CFRA: Where UE transmits dedicated RACH preamble assigned by the gNB and its corresponding PUSCH resource and terminates the RA procedure upon reception of NW response.
+Support fallback from 2-step RA to 4-step RA to msg3 transmission when the network decodes the preamble but not the msgA-PUSCH payload. FFS RACH type switching
+Unification of 2-step and 4-step RA
+Aim to have the same length of the two windows when both 2-step and 4-step RA are configured, i.e., same as 4-step RA. FFS the start of the window for the unification. FFS other aspects of unification after some further progress on basic procedure (e.g. format,etc).
+LS to RAN1
+Send an LS to RAN1 about the agreements above and indicate:
+-the agreement that both 2-step and 4-step RA are supported from RAN2 point of view in 6G;
+-asking whether it is possible to support 2-step and 4-step RA without RACH partitioning; 
+-asking about the correspondence between preamble and PUSCH in 2-step RA
+
+RA Early indications
+RAN2#133 agreements:
+One problem identified from 5G is the excessive RA partitioning.  Study random access procedures and understand what feature absolutely needs msg1 indication and what can wait for msg3.
+Send LS to RAN1 indicating our pain points
+
+RAN2#133bis agreements:
+From RAN2 point of view, at least the following principles are used:
+‐The Msg1 indication is only applied to use cases which affect msg1 transmission/RAR/Msg3 scheduling and/or related procedures.
+‐The Msg3 early indication is only applied to use cases which affect Msg4 scheduling and/or related procedures.
+FFS what cases need msg1 indication after further progress on RAN1/RAN2 design.
+
+Configured grants
+RAN2#132 agreements:
+To support periodic traffic like voice, as a baseline support DL SPS
+For UL, continue to study CG like mechanisms to address different types of traffic, including voice, bursty traffic, other periodic traffic etc.
+
+RAN2#133 agreements:
+For next meetings companies should focus on the issues with the current CG and the functionality required to meet the 6G requirements.
+
+RAN2#133bis agreements:
+Study 6G CG, which can support at least the following from RAN2 perspective:
+-CG resource immediately activated (e.g. for delay critical service) after configuration;
+-Dynamic activation/deactivation;
+-Dynamic adjustment of resource allocation (e.g. MCS, TBS and start time);
+-Support different traffic types
+-Higher resource efficiency (e.g. unused resource indication, etc).
+Inform RAN1 about our agreements and any further agreements in May meeting.
+
+RAN2#134 agreements:
+UE can be configured with one or multiple CG configurations.  For each configuration we can allow RRC and/or DCI signaling at least for activation/deactivation. Understanding is that more than one CG can be active at a time, but the UE transmits only on one at time per cell. Further details can be discussed in stage 3.
+Send an LS to RAN1 to inform them about the following agreements and ask them to study L1 scheduling to support them:
+-Support at least the following scheduling schemes: dynamic grant and configured grant.
+-study CG like mechanisms to address different types of traffic, including voice, bursty traffic, other periodic traffic etc.
+-Study 6G CG, which can support at least the following from RAN2 perspective:
+-CG resource immediately activated (e.g. for delay critical service) after configuration;
+-Dynamic activation/deactivation;
+-Dynamic adjustment of resource allocation (e.g. MCS, TBS and start time);
+-Higher resource efficiency
+-Add SPS 
+-Add new agreements from this meeting
+Action: take the RAN2 agreement into account for the L1 design
+The LS is approved in R2-2604399
+
+CCCH segmentation
+RAN2#134 agreements:
+Will not discuss this until we understand the CCCH size requirement much later in the 6G work
+
+A.2.1.5Other UP functionality
+FARQ
+RAN2#131bis agreements:
+Study how to improve L2 ARQ latency/efficiency in 6GR based on tight coordination with HARQ. Study should identify enhancements needed for HARQ and L2 ARQ.
+
+ RAN2#132 agreements:
+Assume that sequence number-based L2 recovery mechanism is supported for ARQ
+Study mechanisms for faster ARQ retransmissions at the transmitter side based on HARQ process status (e.g. whether the TB was successful or not). Start with UL and can consider DL.
+From RAN2 perspective, it is beneficial to have explicit UL HARQ process status from gNB for this purposes.  FFS on the details of explicit UL HARQ process status.
+
+RAN2#133 agreements:
+From RAN2 point of view, for triggering the faster ARQ procedure in UL, an explicit indication in DCI is preferred for a given HARQ process failure. It is up to RAN1 how this is signalled.
+Upon reception of indication of HARQ process failure, the UE triggers ARQ retransmission.  The UE is not expected to continue the HARQ retransmissions after this indication is received.
+FFS whether ACK can be useful from RAN2 perspective and any other RAN2 related aspects
+The identified issue is HARQ Nack-to-Ack error. Common understanding reliability of HARQ is important for fast ARQ from RAN2 point of view. However, this is a RAN1 design decision.
+Fast ARQ for DL is supported (e.g. nw can triggered ARQ retransmission when it wants). RAN2 can study if and how to reduce ARQ latency and improve reliability in RAN2 (e.g. at RLC level).
+
+RAN2#133bis agreements:
+From RAN2 point of view, an ACK indication in the DCI is beneficial for a given HARQ process success.  RAN1 can be kindly asked to consider this benefit when designing the NACK
+The assumption is that there is no network requirement on when it is sent.
+Upon reception of ACK, the correspond HARQ buffer can be cleared.  FFS on if and what enhancements can be considered once we see the RAN1 design and have an understanding on the reliability of the feedback.
+For DL FARQ, can revisit the discussion for need of any enhancement after RAN1 final design.
+Inform RAN1 about agreements from RAN2#133 and 133bis for both UL and DL FARQ.   Provide RAN1 a few lines about the fact that some concerns were raised about DCI overhead and some companies though it comes for free with the NACK design, however it is up to RAN1 how to design it. Also indicate that from RAN2 point of view it would be beneficial to have a high reliability.
+
+HOL
+RAN2#133 agreements:
+Study HOL blocking issues. Study should address both higher layer (e.g. QoS related) and lower layer (e.g. MAC, CB) mechanism and both RX/TX. Companies can bring evaluations and explain assumptions, etc.
+
+RAN2#133bis agreements:
+Study will not consider multiple PDCP sequence number spaces within the DRB
+For HOL blocking at the receiver, study selective treatment of some PDCP SDUs (e.g. packets like TCP ACK or services). This should be discussed together with QoS and differentiated treatment discussion.
+Study Type 3 (Intra-DRB HOL blocking of PDCP control PDU by PDCP data PDU at RLC Tx side) and Type 4 (Inter DRB HOL blocking between control PDU and data PDU at Tx side).
+ 
+RAN2#134 agreements:
+Contributions on HOL blocking should take into account RAN1 progress, understand the benefits, understand all solutions on HOL blocking in L2, etc.
+No need to address HOL blocking for RLC/PDCP control PDUs specifically in study.
+Study other HOL blocking issues from both RX and TX perspective. Understanding is if we design a solution for upper layer data, we may apply it to PDCP/RLC control PDUs. QoS framework would need to be taken into account and RAN2 can evaluate if anything additional is needed
+
+UCI
+RAN2#133bis agreements:
+Wait for RAN1 guidance if they need RAN2 to evaluate something once they have done some initial evaluations.
+
+A.2.2Control Plane
+A.2.2.1RRC Modelling and connection management
+RRC state
+RAN2#131bis agreements:
+Continue study:
+-Idle mode
+-Connected mode
+-Inactive mode or sub-state: Should support at least on these functions: UE based mobility (e.g. cell selection/reselection), UE context and identification and energy efficient for both UE and NW.  Further study fast transitions, data transfer, further improvements to UE identification, and RNA management and paging/wake-up simplifications/enhancements. We can consider the pros/cons of different modelling, after having some discussions on the functionality.
+
+RAN2#132 agreements:
+Inactive mode or sub-state: In addition to what was agreed last meeting, it can also support fast transition to data exchange and network controlled transitions into state/sub-state.
+For fast transition to data exchange, we can consider small data transmission in the new state/sub-state and/or transition to RRC connected.
+Revisit the modelling of state or sub-state after some further progress is made on functionalities and understanding how things would work in these states.
+Study single paging mechanism and understand the pain points and impacts of each paging mechanism.
+
+
+RAN2#133 agreements:
+For data transfer, the study should consider both long-cycle, delay insensitive services (e.g. low end IoT) and bursty and delay-sensitive traffic, for both MO and MT cases.   Signaling overhead, power saving, latency requirement should be taken into account.
+6G Inactive/sub-state supports the following functionality
+‐UE AS context in both UE and RAN 
+‐Signaling used to reach the UE at incoming DL data/signalling (FFS details)
+‐An identifier used to identify/verify (if needed) and locate the stored UE context
+‐UE based mobility is supported.  The UE doesn’t need to notify the network every time it changes cells and it doesn’t need to report measurements. Study further whether the enhancement with pre-configuration is needed and how it works.
+
+RAN2#133bis agreements:
+For delay insensitive/ bursty traffic, RAN2 continues the study with focus on “Inactive” state. FFS what it is called and exact modelling.
+For delay sensitive and bursty traffic, RAN2 can continue studying further aspects related to UE power saving from mobility perspective in connected mode (e.g. benefits/security impact/feasibility of UE not notifying the network every cell switch with pre-configuration).
+ 
+RAN2#134 agreements on inactive state
+Paging message is used to reach the UE for incoming DL data/signaling when the UE is in “inactive” state.  Same paging model as in idle is assumed.  How the paging signaling looks like is FFS (depending on RAN2/SA2/RAN1, etc discussions).
+UE-based mobility in the “inactive” state should be the same as that in idle state, i.e. based on cell (re) selection framework (e.g., best cell principle, cell ranking, inter-freq/RAT prioritization, etc.), and can follow the progress of cell (re)selection made in mobility topic.
+RRC based mechanism is used as baseline to perform the state transition from “inactive” state to RRC connected state from the UE.
+Identify limitations/drawbacks/possible modification of 5G SDT, and understand the need for different use cases and traffic characteristics, the maximum TBS size.  Use 5G SDT analysis as a starting point and continue to understand the benefits/gains/limitation for such cases in terms of at least energy efficiency and signaling overhead, including mobility and coverage considerations.
+
+UE-triggered release
+RAN2#134 agreements:
+Study UE-initiated/request RRC connection release.  Understand the pain point and use cases that require such behavior. Focus on functionality and possible impacts to UE and NW.
+
+A.2.2.2RRC Structure and (re)configuration
+RRC structure
+RAN2#131bis agreements:
+Study how to efficiently, reliably and unambiguously configure UEs while keeping signalling size small (e.g. improvements to delta signaling or no delta signaling).
+RAN2 will study modular design of RRC for 6G.  Further study how to modularize RRC e.g. based on features, functions, verticals, etc.
+
+RAN2#132 agreements:
+Study what we want to achieve, what are the main problems to address based on lessons learned from 5G
+
+RAN2#133 agreements:
+Complexity of RRC specification due to the following root causes (based on the examples highlighted in R2-2600260):
+‐complex and interdependent tree-like ASN.1 structure, making specification readability harder, and having costly extensions due to linkages between RRC configurations can make signalling size larger and make it difficult to add new features to the existing ASN.1 structure
+‐frequent use of fullConfig e.g. due to difficulties in delta configuration (as discussed in the [POST132](017])
+‐in current ASN.1, UE has to understand more of the ASN.1 signalling than the features it supports (e.g. because the feature parameters are usually split between multiple IEs)
+ RAN2 to consider the following aspects as starting points for solving 5G RRC problems:
+-Avoid complicated structure (e.g. BWPs) by “flattening” and “modularizing” the structure. Study the potential proposals, including how they can be extended in future releases (e.g. whether critical extensions are needed and at which level).
+-Apply conclusions of the delta signalling discussion in [POST132][017][6G] to the RRC structural discussion (e.g. to allow better machine-readability and avoid use of fullConfig). 
+-Study modular design with a “basic” module supported by all UEs and additional modules supported by specific devices.  The exact details of how this could work and whether it will be supported are FFS.
+RAN2 to perform a feasibility study on modular RRC structure. The study should consist of 1) potential ASN.1 details of the proposed structure, 2) ASN.1 module structure of the proposals and 3) guidelines to be used for the modular RRC design. 
+Baseline of evaluation for feasibility study is Rel-19 RRC structure.
+General NOTE: The other WGs will be notified once we have progressed the study and determined what is relevant to tell them. 
+
+RAN2#133bis agreements: 
+Define additional parameterized types that are consistently used in 6G RRC. FFS on the details of the parameterized types 
+Utilize ID-based linking in 6G RRC configuration to allow cross-referencing parts of the configuration elsewhere. FFS how the IDs are defined
+Except for mandatory features, UE need not comprehend the entire ASN.1 configuration. FFS how this can be accomplished (e.g. containers, ASN.1 modules, …)
+We aim to make the proposals more detailed in terms of ASN.1. The discussion does not pre-empt other decisions in other sessions or WGs, these decisions are purely from RAN2 perspective, and we will adapt to their decisions as needed.
+For next step:
+Have a long email discussion until August. Phase the email discussion such that first phase discussion questions/guidance can be discussed offline in RAN2#134 (No official meeting report expected in RAN2#134).    Second phase continues until RAN2#135.   
+NOTE: based on examples already provided in the previous email discussions and the agreements
+
+ASN.1:
+RAN2#131bis agreements:
+ ASN.1 is used for encoding of RRC signaling for 6G air interface (same as NR). 
+ Study overall RRC structure, configuration improvements, improve readability of ASN.1 for RRC signalling
+
+RAN2#132 agreements:
+ Delta configuration is still useful in 6G to reduce signalling overhead.
+ Goal is to adress following issues:
+-The need code introducing additional restraints (e.g., Need S) and conditions (e.g. conditional presence) are the main causes of implementation complexity and compatibility issues in delta configuration
+-The ambiguity "Functionally mandatory UE configuration parameters can be absent in over-the-air RRC messages for initial configuration of a feature/functionality" is very common in 5G RRC signalling.
+-The ambiguity "UE configuration parameters which shouldn't be modified after initial configuration of a feature/functionality can be sent in subsequent over-the-air RRC messages with new values" is relatively common in 5G RRC signalling.
+
+RAN2#133 agreements:
+Investigate how to make the rules for delta signalling more explicit inside the signalling structure and thereby less ambiguous and less error prone to implement including the case of inter-node mobility.
+In the context of delta signalling, investigate especially how to improve the definition and extensibility of (AddMod/Release) lists.
+Ensure that delta signalling allows the network to modify/replace parts of the configuration without resending also large unmodified parts of the configuration. 
+Ensure that the signalling structure can represent the UE’s entire current configuration (which the UE might have received in several “deltas”), e.g. for inter-node signalling in case of inter-node handover.
+Investigate how to specify configuration constraints unambiguously and clearly distinguish from delta signalling.
+Avoid splitting the connected mode configuration into common- and dedicated branches unless necessary to express dependencies between the UEs dedicated configuration and information provided in MIB/SIB.
+Investigate how to use ID-based linking of configuration components while avoiding unfavourable signalling overhead and lack of readability.
+Seek for consistent means to specify and extend lists in and overhead-efficient and implementation-friendly manner.
+For next steps:
+In the context of agreed study areas (“delta signalling”, “conditional presence”, “ID based linking”, “parallel lists”...) 
+-Present and discuss example ASN.1 snippets addressing the agreed study scope. 
+-At least in the context of delta signalling: Compare solutions e.g. with respect to their ability to setup, change, maintain and release branches at different levels (including lists), maintaining synchronization between UE and NW after several reconfiguration, .... 
+-Consider aspects such as “unambiguity”, “robustness”, “maintainability”, “extensibility”, “readability”, “ease of use” from specification- and implementation perspective.
+-Generate example encodings and assess the solutions’ impact on message size for initial- and delta-configurations.
+
+RAN2#133bis agreements:
+All fields (except for fields that should always be configured(i.e. logically mandatory fields)) that support delta signalling (i.e., the possibility to maintain/keep their previous value) shall also offer means to release them (explicitly by signalling or implicitly upon absence).
+Continue discussions on refining the proposed delta signalling solution directions (“partial full config”, “release by default + signal to keep”) and continue their evaluation in terms of robustness and signalling overhead. Investigate whether it is meaningful to combine them in some way. Take related aspects into account (e.g. “configuration constraints”).
+Continue discussions on analysing and quantifying the listed (potential) benefits and drawbacks of OCTET STRINGs in terms of message size and processing time. Aim to derive rules in which cases (message size, number of extensions, …) OCTET STRINGs should be used or avoided.
+Aim to introduce a parameterized type to generalize the handling of delta-signalling lists (instead of NR’s separate- and case-specific lists for AddMod- and Release). Discuss further details of such (e.g. whether and how to support release+add) taking agreements on delta signalling and configuration constraints into account.
+RAN2 should aim to capture at least typical constraints (setup vs. modify) in the signalling structure.   FFS the details and how/when to apply it
+RAN2 should introduce configuration constrains when it is necessary to rule out some configuration.   
+Consider the extensible ID (CHOICE of INTEGERs) as a tool in the toolbox that could serve as a safety net when it is difficult to predict the required size of IDs (and lists) that are difficult to extend by other means. RAN2 will decide on a case-by-cases basis, whether and where to use extensible IDs.
+Study and discuss further in which scenarios parallel lists have benefits over per-element extensions and over critical extensions of the entire lists. Investigate also the signalling overhead of the different solutions for practical sizes of lists.
+Continue study lists extensions.
+
+Reconfiguration failure:
+RAN2#132 agreements:
+Issue identified: UE can only apply a part of RRC reconfiguration.  NOTE this is not related to IODT issue.
+Study how to solve the issue
+Companies can bring proposals in later phase of the study for a specific feature and analyze the benefits, system performance impact etc.
+
+RAN2#133 agreements:
+Study how to address the (re)configuration failures.  Study if and how the results of the failure on the UE can have less interruptions and/or study how the network can be made aware of the problem. 
+For next meeting, bring proposals on how it works, details and examples of the solutions. 
+
+RAN2#133bis agreements:
+When a (re-)configuration failure occurs the UE reports the reason(s) for the (re-)configuration failure (e.g. what part of configuration caused the failure).  FFS on details of reporting.  FFS whether the UE can avoid re-establishment in such scenarios and/or if we can improve the re-establishment procedure. 
+
+RAN2#134 agreemens:
+Aim to have a finer granularity reporting of the configuration that caused the problem.   How and what is possible can be discussed after further clarity on how ASN.1/RRC structure will look like
+RAN2 will not pursue a specification based solution for UE applying partial (re)configuration in case of failure in 6G.
+RAN2 studies a simplified procedure for (re)configuration failure handling, with some operations skipped (e.g., cell search, security key derivation, etc.) to reduce UE service interruption, compared with NR re-establishment. FFS specific operations to be skipped.
+RAN2 further discusses whether the simplified procedure is based on "RRC Re-establishment" procedure or other RRC procedures (e.g. configuration fallback).
+For next meeting, companies can address the follow points
+-for simplified procedure what specific operations would be skipped, and what are the UE impacts/interruptions 
+-Fallback, how is the UL access performed and configuration the UE applies, impacts to the NW
+-what is the network response and whether the network can fallback to RRC setup procedure
+Only two co-sourced papers are expected next meetings and no individual contributions are allowed.    
+
+RRC Stored configurations
+RAN2#134 agreements:
+Study the use of stored configurations.  Understand how the UE processes the configuration, how it gets the configurations and what are the gains for different use cases.   Study at least the use of stored configurations during 1) Transition from INACTIVE to CONNECTED; 2) Reconfiguration while the UE is in CONNECTED.
+Study at least cases while the UE remains in the same cell. 
+The use of the stored configuration for a UE in IDLE is not considered for the moment.
+
+A.2.2.3System information
+General
+RAN2#131bis agreements:
+System information design should consider energy efficiency and low complexity for both network and UE.   
+System information design should ensure that the public warning requirements are met.   
+Study RAN2 aspects of system information designs (e.g. on-demand SIB and SSB, periodicity of SSBs)
+Study how to improve flexibility and extensibility of scheduling SI design
+Study mechanisms to improve SI update mechanism
+Study aspects related to SIB1 size.  Understand the issues and desired content/size from RAN2 point of view.  
+Study areas specific SIB design.  Understand 5G pain points and what improvements can be considered.  
+
+RAN2#132 agreements:
+Assume on demand SI is supported and study further.   Study further on demand SIB1 from RAN2 perspective.  
+Assume area specific SI is supported.  Further study what information can be common.   FFS area specific SIB1
+
+OD-SIB1
+RAN2#133 agreements:
+Further study of standalone OD-SIB1, will be considered after RAN1 progress on feasibility and benefits of OD-SIB1.  
+No discussion on OD-SIB1 expected for next RAN2 meeting
+
+SIB1 Size analysis and split performance
+RAN2#132 agreements:
+Before discussing SIB1 splitting, understand SIB1 design, content and size. Then we can revisit how and if splitting is needed taking into account benefits and UE and NW impacts, and taking access latency into account.
+
+RAN2#133 agreements:
+SIB1 needs to provide at least:
+-Cell basic camping information to determine suitability check for camping
+-Cell barring information required for suitability check.  FFS cell barring in MIB.  
+-Enough scheduling information to received at least the next SIB (e.g. SIB1x whatever it is called).
+Study splitting everything else not included in 1 out of SIB1 and analyse the trade-offs of such splitting on system performance. 
+For next meeting bring concrete examples of the main contributor of SIB1 size in 5G. 
+
+RAN2#133bis agreements:
+For now pause SIB1 splitting discussions, until further progress is made on the content of SIB1 for 6G or new requirements.   
+At least the following options can be discussed when the discussion resumes:
+-1: Fields related to UE access are moved to a SIB1x or another SIB;
+-2: Fields that are area-specific (if supported) are moved to a SIB1x;
+-3: Fields that are for different device types/features (e.g., eMBB UEs) are moved to a SIB1x.
+Further study motivation of splitting and whether it is fixed or flexible split (e.g. simple flexible split)
+
+Barring
+RAN2#133bis agreements:
+Not ready to make a decision yet.  Wait until end of release to revisit it
+
+Flexible SI scheduling
+RAN2#132 agreements:
+Study SI scheduling mechanism to enable more flexible scheduling and clustering/bundling of transmission(s) with other common signalling. Study should also take into account UE and NW complexity.   Aim to have one mechanism if possible.
+
+RAN2#133 agreements:
+Study further SI scheduling mechanisms to enable transmissions of SIs in a shorter period of time
+Study an a flexible SI scheduling mechanism based on window scheme
+The study should take into account the tradeoffs between gains and complexity.   
+The design should address all devices, including the low end devices
+
+RAN2#133bis agreements:  
+Study periodic SI window, including configurable width of window(s), configurable start position.
+Study how to address the problem of reserving SI window for currently non-broadcasted SI 
+
+RAN2#134 agreements:  
+Study per-SI-message configuration of SI-window width.  During the study of the various solutions, companies should consider UE impacts and avoid frequent SI updates.   
+Study supporting use of explicit window start positions (per SI message configurable position) and/or implicit window start positions (based on the order of SI message in the scheduling list) as in NR.  Study how this works with per SI window width and UE calculations
+
+A.2.2.4Paging
+Paging requirements
+RAN2#134 agreements:
+A cluster can have one or multiple PF/PO
+Support having gaps between Paging PF/PO within a cluster  (i.e., clustered paging)
+Support configuration of multiple paging occasions associated with a paging frame 
+Support configuration of PO/PF close to common signals e.g. with SSB transmission
+We aim to distribute UEs among Paging PO/PF
+A RRC paging message should be able to address multiple UEs (e.g. like paging records in 5G).  
+Should be possible to have one or multiple paging clusters per UE paging DRX cycle.   
+From RAN2 point of view, paging mechanism in 6G allows network to:
+‐Reach UEs in idle state and inactive state, through Paging messages.
+‐Notify UEs at least in RRC Idle/Inactive states of system information change and ETWS/CMAS indications.  FFS whether SI change and ETWS/CMAS in RRC connected.  
+From RAN2 point of view, the paging capacity (including paging records) in 6G should be at least the same level as 5G. 
+
+Energy saving
+RAN2#131bis agreements:
+Paging design should consider energy efficiency and simplicity for both UE and Network.
+
+RAN2#133 agreements:
+For single CN triggered paging, RAN2 assumes a single paging ID can be used and so far there has been no motivation to differentiate the state in the paging message.   
+For resume, FFS on UE ID, it may be different than the paging ID.  
+Paging design supports both clustered PF/PO design and distributed evenly PF/PO design.   
+RAN2 assume a single DL wake-up scheme is to be adopted.  Wait for some RAN1 progress.
+
+Context and data handling
+RAN2#133 agreements:
+For paging RAN2 is exploring the possibilities and feasibility and has concluded on these preferences:
+‐From RAN2 perspective the preference is to have a single paging mechanism from UE and NW perspective for idle and inactive state, based on CN triggered paging mechanism. 
+‐RAN2 has a preference to have a single paging area for both idle and inactive state, but need to ask SA2 about feasibility.
+For UE context fetch
+‐To enable fast resume, RAN2 assumes at least the RAN Context stored may be stored the last RAN node.   Where else can be stored would depend on SA2/RAN3. 
+‐RAN2 discussed RAN context transfer, for the case where the UE is not in the last known cell.  There are two scenarios with Xn or without Xn.   Need to ask SA2 if they can study how to deal with context transfer.  
+‐Ask SA2 and RAN3 next meeting after some further progress on Inactive state and explains that we need fast transitions etc
+
+RAN2#133bis agreements:
+Indicate to SA2/RAN3 that RAN2 agreed:
+-The AS context is stored in the last aNB.
+-Agreement on CN-triggered mechanisms 
+-agreement on preference on single paging area (i.e. no RNA) and one single paging ID
+-provide RAN3 with agreement on resume ID
+RAN2 has identified the following options for context retrieval 
+-There are two cases for when cotext retrieval is needed
+1)UE resumes in a new aNB that has a direct Xa interface. The context can be fetched directly from last aNB via Xa
+2)UE resumes in a new aNB that doesn’t have an Xa interface. RAN2 would like to ask SA2 how the context can be transferred to aNB. Two options were identied: CN also stores the AS context or transferred via CN.
+The impact and how this is done is up to SA2 and RAN3
+Provide background on why single paging is beneficial
+Provide background that we agreed that the RAN context will be stored in last aNB and why (e.g. low latency) 
+Provide background on what is stored as part of AS context (including security) and need for verification.   SA2 should take into account these possible issues in the case where the CN would store AS context when making a decision.  
+Ask SA2
+-About feasibility of single paging area and explain the benefit of this single paging 
+DL data 
+-For MT data, RAN2 discussed DL traffic buffered in CN, but it is up to SA2 how to handle DL traffic in the above scenarios that RAN2 has identified.  
+
+Paging formula principles
+RAN2#133bis agreements:
+UE monitors a single paging occasion per UE paging cycle 
+For 6G PF/PO design, aim to use one single PF/PO distribution formula to support both clustered PF/PO and uniform PF/PO for all paging cycles.   
+For next meeting, capture requirements for paging formula and shortcoming/limitations we want to address for 6G.  The detailed formula design is left to WI phase.  
+
+A.2.2.5Spectrum aggregation
+multi-carrier operations in connected mode
+RAN2#131bis agreements:
+1.Study spectrum aggregation of multiple pieces of spectrum and understand the issues that need to be addressed.     
+2.Study how to use UL and DL spectrum more efficiently (e.g. decoupling of UL and DL, etc).  Understand the deployment scenarios and problems to address 
+
+RAN2#133bis agreements:
+For multi-carrier operation in RRC_CONNECTED, an RRC_CONNECTED UE in 6GR can be configured with multiple "serving cells".   RAN2 discussion will focus on L2/L3 functionalities of the "serving cell". For the "serving cell", RAN2 waits for further RAN1/4 progress on whether to adopt "per cell per carrier" modelling as in 4G/5G or "single cell multiple carrier" modelling (similar to "Gothia cell" in RAN1).  FFS whether “serving cell” includes only one or multiple carriers based on RAN1 discussions.
+Study which functionalities need to be associated to a particular serving cell (i.e. primary/secondary cells) and explain why the functionalities are different between primary/secondary serving cells.     
+Identify and capture the shortcomings of 5G we want to address for 6G carrier aggregation framework.   
+
+RAN2#134 agreements:
+Shortcoming from RAN2 point of view for 5G CA
+-HO procedure is always triggered upon PCell change causing unnecessary interruption and signalling overhead.   Difficult to perform PCell/SCell role change
+-RRC re-establishment is always triggered upon PCell RLF causing unnecessary interruption and signalling overhead.   PCell re-establishment causes all SCells to be dropped.  
+-Slow activation/de-activation/addition of SCells (and CA in general)
+Study RLF/RLM and recovery procedures over/for SCell
+
+Non-collocated, non-ideal backhaul:
+RAN2#133bis agreements:
+RAN2 to focus the study as a starting point FR1-FR2 synchronous non-collocated deployments with up to 10ms latency.
+Study can consider how this works in case of single or dual scheduler assumption.  The study should consider the cases where schedule can coordinate and case where scheduler can’t coordinate.   
+Study should consider assumptions on PUCCH, impacts to UP protocol due to latency over backhaul, performance, feasibility etc.
+
+RAN2#134 agreements:
+For both CA and DC there are performance limitation because of the 10ms backhaul delays
+For CA, if the backhaul delay can be transparent from the UE, CA can work up to some backhaul delay.  Some evaluations have shown that it works when X is very short, but the value of X also depends on network implementation.  If X is long, then there are protocol, performance, interface impacts and needs to be further studied.
+DC is defined to handle long backhaul delays, but concerns on complexity and performance are raised, so need to study further the impact to UP, CP, and whether it can be simplified.  
+RAN2 needs to study for FR1 + FR2 scenario and understand the protocol impacts, performance impacts, and how if some of the requirements are met for CA and DC.   
+
+A.2.2.6IDLE/INACTIVE
+RAN2#132 agreements:
+RAN2 to study the need for multicarrier operation in IDLE/INACTIVE (if supported) (carrier(s) for paging and/or system information and/or random access) by taking into account e.g. latency,  device categories/features, capacity, coverage requirements, UE power consumption/complexity, NW energy saving.  Close coordination with RAN1/RAN4 is required. 
+Discussion on modelling of cell is FFS and also depends on RAN1/RAN4 progress.   Discussions on this will not happen next meeting.  
+
+RAN2#133 agreements:
+UE is not required to monitor paging on more than one carrier (i.e. camped carrier)
+FFS on initial access on same or different carrier than the camped carrier, when the UE needs to access the network.    RAN2 will wait at least until RAN2#134 for some further RAN1 progress on non-connected mode and further RAN2 progress on initial access to continue the study.
+For RAN2#134, proponents can bring joint paper that clearly highlights the problems and motivation for the study.   Focus of contributions should be on RAN2 related aspects and possible assumptions we need to make. 
+
+A.2.3Common User plane and Control plane
+A.2.3.1Data transfer
+Data Types & Characteristics
+RAN2#132 agreements:
+Study the follow aspects as a starting point:
+-Data types (non-real time)
+-AI/ML (data collection for offline training)
+-SON/MDT, QoE - (details on what is included in 6G depends on RANP)
+-Sensing (the detailed characteristics (including what cases are real time or not) will be discussed in later phase, after some RAN1 and RAN2 discussions in the sensing session)
+-QoS (e.g. data volume and latency) 
+-Define some categories we want to base our discussion on.   Details of QoS for some cases may depend on other WGs.
+-Termination points (impacted group)
+-UE to RAN 
+-UE to CN 
+-UE to OAM 
+-UE to UE server 
+Understand the consumer (may be different than the termination) of the data and whether data has to be decodable by RAN.
+
+Data transfer framework
+RAN2#131bis agreements:
+Study the standardized data collection framework with these requirements as a baseline at least for AI/ML
+-The data collected is secured and data integrity and confidentiality for that data is ensured.
+-User data privacy, anonymity and user consent is respected.
+-The MNO has full control of the standardized data collection transfer process and can manage data transfer to the server for UE side data collection, without the need of Service Level Agreement (SLA) for this purpose
+-This includes initiating, terminating, and fully managing data transfer. 
+-MNO has full visibility for standardized data.
+-The design is future-proof and extendable. 
+-The UE data collection should minimize impact to the UE battery, UE processing and memory utilization.
+-UE data collection should minimize impact to user traffic transmission and power saving features
+These requirements can apply to both UE and NW sided data collection.  FFS if some don’t apply to both.   
+Study further requirements of other non-AI/ML use cases/services and understand if we can have more common requirements across different use cases.   
+Study termination points (i.e. understand who are producers, consumers of the data, data collection points.  Understand requirements of use cases sensing, aI/ml, son/mdt, QoE etc) and protocol used for data transfer (e.g. IP vs. non-IP). 
+Study model transfer/delivery requirements/functions
+
+RAN2#133 agreements:
+Definitions/categories when we talk about use cases:
+Latency:
+-relaxed (e.g., minutes, hours, days, or no latency requirement) (e.g. UE and NW sided data collection)
+-   less relaxed (e.g., several tens of msecs to a few seconds) 
+Total data size per UE (accumulated data that the UE has to store):
+-  Large: Larger than minimum UE AS buffer 
+-  Small: Smaller than minimum UE AS buffer  
+Data transfer framework should support at least the use cases with the following requirements:
+-large total data size with relaxed (e.g., minutes, hours, days, or no latency requirement) latency requirements (e.g. UE and NW sided data collection, logged MDT)
+-small total data size with relaxed (e.g., minutes, hours, days, or no latency requirement) latency requirement (e.g. MDT/SON, NW sided data collection)
+
+RAN2#133bis agreements:
+Postpone discussion on sensing use case. Impact on data transfer framework can be revisited after further progress on fundamental aspects (e.g., data characteristics, termination point(s) etc.) in sensing session.
+Performance monitoring and inference is not considered data transfer for now.  
+Immediate MDT is not part of data transfer as it is assumed to be part of measurement reporting framework for now. 
+
+RAN2#134 agreements:
+For UE side data collection, RAN shall not decode and interpret the content of the data.  RAN shall have awareness on the type of data being transferred for controllability and forwarding purposes.   The decodability for standarized data will in the CN or OAM. FFS if it is in the CN or OAM.    FFS on solutions that provide awareness to the RAN
+Send the LS in August meeting
+
+Data consumer, termination point, and decodability
+RAN2#133 agreements:
+Terminology to consider to use for now from RAN2 point of view
+-‘Data consumer’ is an entity (either inside or outside of MNO) that can consume the collected data. Data can be decoded and processed by data consumer.   NOTE: assumptions is that there can be more than one data consumer.  
+-‘Termination point’ is the network entity of E2E data transfer transport protocol stack between UE and NW.  This termination point is within the 3GPP scope and can decode the data for visibility purposes (when needed).  The decodability can be discussed on a case by case basis.   
+For next meeting companies, for different use cases can determine the data consumer and termination point or which node needs to decode the data.  
+The data transfer framework will support at least the following data consumers - FFS termination points (including where visibility is required) 
+-RAN:  NW-sided data collection, SON, immediate MDT
+-OAM: NW-sided data collection, SON/MDT
+-UE server: UE sided data collection
+
+RAN2#133bis agreements:
+At least the following termination points are considered
+-RAN – SON,  NW-side data collection, logged MDT
+-OAM  
+For standardized UE-side data collection there will be a termination point in the MNO for visibility purposes (according to the requirement).   FFS where termination point is.  Companies next meeting should provide justifications for reason why termination is in the RAN.  
+
+A.2.3.2AI/ML
+General
+RAN2#132 agreements:
+Recommendation for next meeting, when bringing a use case can consider the following 1) Use case description, including the motivation, justification; 2) Performance gain (if available), explanation of the methodology needed for gain evaluation; 3) complexity evaluation (e.g. flops, memory, specification etc), 4) benchmark for evaluation, 5) input/output for each use case. 
+
+LCM Framework
+RAN2#131bis agreements:
+Study 6G AI/ML LCM framework that supports at least the following functions/procedures: 
+-UE AI/ML Capabilities Exchange;
+-Applicable Functionality Reporting;
+-Inference Configuration and Reporting;
+-Performance Monitoring Configuration and Reporting;
+-Functionality (De-)Activation and Fallback/Switching to the AI/ML/non-AI/ML Functionality;
+
+LTM/CHO case
+RAN2#133 agreements:
+The following use cases concluded feasible in 5G-A study are considered also feasible from RAN2 point of view and beneficial in 6G. No need to repeat simulation. RAN2 can directly study the potential solutions.
+-temporal domain cell level prediction (including case A and case B)
+-frequency(co-located) domain cell level RRM prediction
+-Measurement Event prediction (A1-A6)
+-L3 beam level prediction (limited only to what was studied in RAN2) NOTE: can revisit if we decised to support L3 beam level if something additional needs to be evaluated studied.   
+Starting point – RAN2 will support at least the cases supported in Rel-20 AI Mobility from 5G.  The mechanisms will be adapted to fit the 6G framework for mobility.     
+RRM measurement prediction and mobility event prediction as use cases to be studied as soon as the L1, L3 measurement and mobility framework design for 6G becomes clearer.
+Evaluations should focus on the motivation and potential performance gains of introducing AI/ML for the new use cases.  Complexity evaluation may depend on use cases and ability to be evaluated.  
+Desire to study AI assisted Lower layer Mobility.    To study AI assisted lower layer mobility, at least the following evaluation needs to be done temporal and frequency domain L1 measurements and L1 event prediction.   RAN2 can do these two evaluations (if needed).  Discuss in plenary how to coordinate the work.  Whether we will have Lower layer mobility depends on 6G mobility framework discussion.  
+
+Traffic prediction case
+RAN2#133 agreements:
+Study UL traffic prediction.   UL traffic prediction can be non-AI or AI based.   Study what can be predicted and the benefits.  Study what network needs to have some level of confidence in the prediction.    Continue the discussion in UP.   
+Table in R2-2601349 is used a baseline for further offline discussion.
+There is a desire in RAN2 to study L3 measurement prediction for non-co-located scenarios in 6G, including e.g.: 
+-Non-co-located inter-frequency inter-cell prediction.
+-inter-frequency co-sited prediction with different beam patterns/sectors.
+However RAN2 understands this is currently being worked on by RAN4 (e.g., they are doing the simulation). RAN2 scope (if needed) can wait for RAN plenary decision. This can be captured as a note in the table and coordinated at plenary. 
+RAN2 Consider the following AI mobility use cases in the 6G SI: intra/inter cell L1 beam spatial domain prediction; and L3 beam spatial/temporal/frequency prediction. Coordination is needed with RAN1/RAN4 (e.g., regarding simulations, lead WG). This can be captured as a note in the table and coordinated at plenary.
+RAN2 understands that conditional mobility can be a possible use case/motivation for AIML measurement event prediction. This will be captured in the table under the “motivation” section for L3/L1 event prediction. The table will include a note that whether we will have conditional depends on 6G mobility framework discussion.     
+RAN2 includes RLF prediction/recovery in the AIML use case table. The need for simulations is FFS and can be discussed in plenary. This will be listed as second priority
+Study the AI/ML based TA prediction in 6G. Issues on synchronization, complexity, and use of UE-side vs. NW-side model will be included in the notes. Coordination may be needed with RAN1 (e.g., regarding simulations). This will be listed as second priority
+Study traffic predictions for CP in 6G. The following use cases are included:
+-Setting up/releasing/activating/deactivating carrier aggregation.
+-State transitions, e.g. transfer from RRC_IDLE/RRC_INACTIVE to RRC_CONNECTED or vice versa or to/from battery saving mode.
+-Mobility decision for load balancing purposes.
+Traffic prediction for this case can be non-AI or AI based and can apply to both UL and DL. Can continue the discussion in CP. 
+
+Model transfer
+RAN2#134 agreements:
+MNO should be aware model transfer is happening over 3GPP for the purpose to differentiate between user traffic and model transfer traffic  (e.g. to minimize impact to user traffic, adjust priority).   No visibility of the model is required and there is no intention for MNO to disable the UE from doing model transfer.    Understanding from RAN2 is that how to achieve this is not in scope of RAN2 and can be perhaps be achieved by CN mechanisms (e.g. QoS, PDU session management, etc).    
+Notify LS to SA2, cc: RAN, SA.  Action: take this into account
+
+A.2.3.3Energy efficiency
+General
+RAN2#131bis agreements:
+Strive to develop solutions that consider network energy efficiency and UE power saving.
+For next meeting companies are encouraged to identify what UE/NW power saving features can be considered and improved in 6G while avoiding specifying multiple features for the same purpose.   Focus on solutions that have RAN2 impacts. 
+
+RAN2#132 agreements:
+Study further how to achieve sleeping opportunities (e.g. CELL DTX/DRX) for connected mode.   
+There are benefits from NW perspective to aligning the sleeping opportunities (e.g. CELL_DTX/DRX) across different states.
+For non-connected state wait for further progress on the design common signal/SI/paging/RA, etc design from RAN2 and other WGs.
+
+DRX general:
+RAN2#133 agreements:
+Single DRX configuration active at a time. Discuss at later time whether there is a need to have multiple configuration and what is the use case.
+Pain point in 5G - too many options DRX, LP-WUS option 1-1, option 1-2, DCP, and different features designed in different releases
+Study the following:  “C-DRX without DL WUS”, “DL WUS together with C-DRX” and “DL WUS without C-DRX” assuming RAN1 will design a DL WUS.  
+Aim to define a single discontinuous monitoring framework.  This includes UE periodical monitoring of wake up signalling and follow up actions of PDCCH monitoring upon the wake up
+
+DRX without DL WUS
+RAN2#133bis agreements:
+The network can configure C-DRX-like mechanism without DL-WUS.   RAN2 will focus discussion to understand how it looks like in 6G.  
+
+DL WUS together with C-DRX 
+RAN2#133bis agreements on baseline UE behaviour steps:
+UE periodically monitors a signal (DL WUS)/channel (PDCCH) for connected mode
+For DL WUS 
+- If DL WUS is received for that UE, the UE starts monitoring PDCCH for a timer duration
+-If DL WUS is not received or received but not for that UE after a DL WUS monitoring period the UE may go back to sleep (this step may change based on RAN1)
+For CDRX 
+-UE monitors PDCCH for a timer duration. If it doesn’t receive anything after a monitoring period it goes back to sleep.  
+If the UE is scheduled on PDCCH during the timer duration it stays awake for certain time period.  Same for both cases above once UE starts PDCCH monitoring for a timer duration.   Actions after are the same.
+For next meeting using these baseline steps, further study the points of commonalities and how to enable these functions with the aim to define a single discontinuous monitoring framework.
+For next meeting companies should focus on modelling of how this work.   
+FFS on details of the two schemes, for example, timers of PDCCH monitoring, periodicity of monitoring, whether it is a single one, different one, aligned not alignedetc.  
+Do NOT use option 1-1 and 1-2 terminology.
+
+RAN2#134 agreements:
+For the purpose of the discussion to find commonalities, we assume the following, but this doesn’t mean that WUS can be configured without DRX.  That will be studied separately. 
+For C-DRX we assume the following parametrs are needed (DRX cycle, Timer x( onDuration-like), and Timer y(inactivitytimer like))
+For WUS we assume the following timer (WUS cycle, Timer x (PDCCH monitor timer), Timer y (inactivitytimer)
+For the study of C-DRX and WUS configured - FFS UE behavior if WUS is not received and DRX is configured.  FFS if the cycles can same or different.  FFS if the timers x and y can be same or different.
+
+NW and UE sleeping opportunities
+RAN2#133 agreements:
+Study what the UE would need to know to be able to operate in all RRC states if the network is going to sleep.
+As a starting point, for UL at least the UE need to know the UL resources and when it can send things in the UL
+As a starting point for DL, the UE needs to know when the NW may send something in the DL (e.g. resources, reference signals for measurements, etc).  
+
+RAN2#133bis agreements:
+For next meeting, look at both implicit and explicit mechanisms. For implicit mechanism, proponents should explain how it would work, which configuration would need to be changed for every transition, and how to ensure that the UE can benefit as well. For explicit mechanism, further details on how it would work and what level of flexibility to have. Also discuss UE behavior during the sleeping opportunities for both mechanisms 
+
+RAN2#134 agreements:
+For idle the aim is to have an implicit network sleeping opportunity mechanism (if possible)
+
+A.2.3.4Early reporting
+Common framework for AI/ML and Non-AI
+RNA2#133 agreements:
+Study early reporting of information useful for UL scheduling purposes.   FFS details of the information.
+
+RAN2#133bis agreements:
+How traffic prediction is done is up to UE implementation. FFS how aNB trusts (e.g. UE reporting is reliable/accurate), whether there is need for performance monitoring, LCM, etc.  These needs to be discussed based on the use case basis.
+
+Short term - reporting information:
+RAN2#133bis agreements:
+6GR supports early scheduling information for reporting of UL data not yet available in L2 
+Uplink early scheduling information can include at least timing information and data volume estimates. FFS whether both timing and volume information are always reported together, how it is reported, controlled and conditions when to report, what the timing information represents, and how to efficiently support at least delay-critical/senstive data.  FFS level of granularity of reporting
+A.3Mobility
+General:
+RAN2#131bis agreements:
+Study mobility with the following requirements in 6G mobility design:
+-Minimize interruption time and ensure service continuity (i.e. minimize throughput degradation during mobility). Consider complexity and gains when discussing solutions.
+-Robustness of mobility procedures
+-Energy efficiency for both UE and NW
+Study aspects related to mobility (e.g. early DL/UL synchronization, UE configuration processing, pre-configurations, conditional handover, early CSI acquisition)
+
+Inter-RAT mobility
+RAN2#132 agreements:
+For inter-RAT mobility (5G and 6G), the following is supported as a starting point:
+For RRC_CONNECTED state, both handover and re-direction can be supported for inter-RAT mobility
+Inter-RAT cell reselection information can be provided to UE.
+Wait for further mobility discussions on the intra-RAT solutions, before coming back to look at the need for further enhancements.  Consider MRSS. 
+
+A.3.1IDLE/INACTIVE mode mobility
+RAN2#132 agreements:
+NR cell (re) selection framework (e.g best cell principle, cell ranking, inter-freq/RAT prioritization, etc)  is the baseline of 6G cell reselection framework.  
+Understand the issues we want to address in 6G. Study further how other 6G related aspects with energy saving, spectrum aggregation, service awareness, features, deployment type (e.g. TN, NTN), slicing, speed dependent etc impact cell selection/reselection, etc.
+These discussions will resume once we have some progress/understanding from other WGs on cells, reference signals, measurement framework/requirements etc.
+
+A.3.2Connected mode mobility
+General
+RAN2#132 agreements:
+Study at least the following mobility schemes
+-NW configures and triggers the mobility without pre-configuration, and UE performs it immediately 
+-Pre-configured solutions and early UE configuration processing
+-UE triggered mobility based on some pre-configuration
+-CFRA, RACH-less, early UL/DL sync, early CSI.
+Schemes should consider the lower interruption, robustness requirements and throughput degradation while considering UE and NW complexity and resource efficiency.
+As first step, understand shortcomings/problems from 5G and how the schemes/solutions proposed can address the issues/requirements for 6G.   Aim to reduce the number of schemes required for 6G and consider how to unify after some initial discussions on the solutions
+DAPS as in NR is not considered in this study item.
+
+RAN2#133 agreements
+RAN2 to take into account in 6G discussions the following shortcomings of mobility in 5G. These shortcomings are not used a strict guideline for our solutions, but rather as observations to keep in mind in our discussions:
+Mobility procedures defined as standalone mechanisms, each with its own configuration and signalling. 
+Some mobility aspects handled across multiple protocol layers (RRC, MAC, L1) with overlapping responsibilities
+Similar or duplicated configurations defined at different levels of the RRC specification.
+Complex UE/Network signalling and signalling overhead (e.g. subsequent LTM)
+Mobility mechanisms targeting resilience (e.g., RLF avoidance) have limited scope.
+Use of reserved resources (e.g., only use configured grant, CFRA preamble allocations) leading to complex and inefficient resource usage.
+RAN2 to take into account the following shortcomings. This list doesn’t imply that we will solve all of these shortcomings and some of the issues may not happen in all cases.
+-Shortcomings of early DL sync:
+-complex UE/network signalling (pre-configuration of TCI states, short-lived)
+-UE power consumption and measurement complexity (many RS to measure)
+-RS overhead (when using TRS)
+-unnecessary early DL sync (e.g., if the UE does not go soon to the cell)
+-Shortcomings of early UL sync using RA:
+-complex UE/network signalling (RA to neighbour cell)
+-UE power consumption
+-RA resource usage (e.g., CFRA)
+-interruption for inter-frequency
+-unnecessary early UL sync (e.g., if the UE does not go soon to the cell)
+-Shortcoming of early UL sync using UE-determined TA:
+-only works when source and target are synchronized
+-unnecessary early UL sync (to cells the UE does not go)
+-Shortcoming of early CSI acquisition:
+-UE power consumption and measurement complexity
+-RS overhead (CSI-RS)
+-interruption for inter-frequency
+-unnecessary early CSI acquisition (e.g., if the UE does not go soon to the cell)
+-does not consider UL throughput
+Study how to reduce interruption time related to HO command processing 
+Study how to reduce data interruption time related to HO.
+Identify the components that contribute to the overall HO delay timeline and identify which WG is responsible for those components.
+ 
+HO command size/delta signalling
+RAN2#133bis agreements:
+For next meeting, can bring contributions on what parameters that are always changing, and scenarios, and what type of delays those parameters bring.  Next meeting we can determine if we ask RAN4 if new requirements are possible in the case where no RF parameters are changed.
+
+Fast/early RRC processing
+RAN2#133bis agreements:
+Pre-configuration of candidate RRC configuration can be supported in 6G.   FFS details and how to address the resource efficiency identified issue.
+The concept of fast RRC processing should be supported in 6G mobility procedure if candidate RRC configuration is pre-configured to the UE.   Assumption is that the feature is optional (not all UEs need to support).
+
+RAN2#134 agreements:
+Send LS to RAN4 to indicate that RAN2 has identified a mobility scenario, intra-frequency mobility without RF and baseband configuration change.  Ask RAN4 if they agree that in this scenario there is no RF and baseband configuration and if it is possible to reduce the UE processing delay. Explain that we’d just like an assessment if this direction is possible.
+
+Early UL sync/RACH-less HO
+RAN2#133bis agreements:
+Study support early UL/DL synchronization for 6G connected mode mobility for both with and without pre-configuration of candidate cells.   This is applicable to spectrum aggregation scenarios. FFS how to address some of short comings
+
+RAN2#134 agreements:
+In addition to CFRA baseline for early UL synchronization in 6G mobility, RAN2 studies also the feasibility of UE using CBRA based early UL synchronization.  For CBRA-based the assumption is that the UE still is configured with a preamble to use for this purpose.  
+NW-triggered early UL synchronization is supported. Study further the potential benefits and feasibility of UE-triggered early UL synchronization
+For NW-triggered early UL synchronization RAN2 considers the following steps to be a part of baseline procedure (FFS if any other enhancements are needed):
+-Source cell initiates the procedure by transmitting a command to the UE
+-UE transmits a RACH preamble to the indicated target cell
+-Target cell is responsible to calculate the TA value and transmits it to the source cell
+-Source cell is responsible to deliver the TA value to the UE
+-With a valid TA value, UE performs a RACH-less mobility procedure
+
+Pre-configuration
+RAN2#133 agreements:
+Pre-configuration based mobility is studied with the aim to address the resource reservation issues described above in coordination with RAN3
+
+RAN2#134 agreements:
+In mobility with pre-configuration, for network-triggered mobility, the resources for initial access to the target cell (e.g. CFRA, CG, SR): the following two cases are considered
+-Can be provided before cell switch command but be used upon cell switch command
+-Can be provided with cell switch command and be used.  
+
+Early CSI acquisition
+RAN2#133bis agreements:
+Early CSI acquisition is beneficial and can be supported.  Feasibility is up to RAN1 and any further discussions on simplifications from RAN2 perspective can be discussed after further RAN1 progress.  
+Inform RAN1 of this agreement and ask them to study it.  LS can be written in later meeting once we have some more agreements on mobility.  
+
+Resource reservation issue
+RAN2#133bis agreements:
+ Focus at least on the following essential resources that cause resource reservation problems 
+-CFRA resource for HO execution and for early RACH
+-Configured grant for HO execution
+-SR resources
+NOTE: after we design a solution other parameters can be considered if the same solution can be used.  
+
+A.3.3Measurements
+RAN2#133 agreements:
+RAN2 assumes for 6G Measurement framework at least the following are supported:
+ FFS Cell level and beam level measurements
+ Measurements for serving and non-serving cells
+ Measurements using different RS types (if agreed by RAN1) 
+ Measurements for different purposes 
+ Intra-F/Inter-F, Intra-RAT/inter-RAT measurements
+ Gap-assisted/non-gap-assisted measurements
+ Periodic and event triggered measurement reporting
+ FFS L1 and L3 measurements 
+NOTE: RAN2 will wait at least until RAN2#134 to resume this discussion
+
+
+A.4ISAC
+RAN2#133bis agreements:
+RAN2 can study what is required to support sensing functionalities/procedures assuming there will be a sensing function.  Where the sensing function is located is up to other WGs (e.g. SA2/RAN3). Study can consider where the functionalities/procedures would need to be logically located.  
+Study at least the following RAN2 aspects: 
+- UE capability reporting procedures,
+- Sensing configuration procedures
+- Sensing reporting procedures (e.g. measurements)
+- Transport of data/control signaling
+- Sensing Entity Selection (including re-selection)
+
+
+RAN2#134 agreements:
+From RAN2 perspective, study both UEs and TRPs operating as TX and/or RX Ses across all modes
+Further study what radio aspects/configuration/report, control aspects (and what is controlled) are done by SF/aNB 
+For SE selection need to further understand the criteria, which nodes (UE, aNB, SF) need to be involved, and what information is required to perform the selection and how aNB and SF coordinate.   Consider sensing entity selection/re-selection in the case of moving target mobility in this study. 
+Study service continuity in the case of UE sensing entity moving
+
+A.5NTN
+General
+RAN2#131bis agreements:
+For next meeting companies should identify essential requirements for NTN and identify which functionality should be considered in the  common design with TN and what are NTN specific and whether they are essential.  
+TN/NTN Integration
+RAN2#132 agreements:
+The basic assumption with 5G NTN deployment scenarios (LEO, MEO, GSO) and payload type can be adopted in 6G NTN.   FFS whether we will study with and/or without GNSS, depending on RANP and other WG discussion first.   
+For 6G NTN, RAN2 will consider at least the following features/procedures to treated together with the TN design (e.g. common features/procedures):
+-HARQ
+-L2 timer handling, e.g., the timer value range should cover both TN and NTN, adaptive UP timer start time based on RTT;
+-Measurement framework (including measurement gap)
+-Mobility framework (including TN and NTN mobility)
+-TAC. e.g., support multiple TACs per PLMN in one cell;
+-SIB acquisition/design
+-PWS (Public Warning System) services over an intended area;
+-Initial access framework (including network type indiciation)
+At least the following NTN features will be further studied in RAN2 (maybe treated in NTN specific AI).  Focus will be on RAN2 impacts. 
+-Uplink time and frequency pre-compensation;
+-TA reporting;
+-Satellite switch with re-sync;
+-Beam hopping.
+-Discontinuous coverage
+NOTE:  Common design can be considered if something can be applicable to TN as well later
+The following features can be discussed in RANP
+-MBS broadcast and multicast via NTN;
+-Dual connection;
+-Carrier Aggregation.
+-VLEO
+
+NTN mobility
+RAN2#133 agreements:
+RAN2 assumes that (all states) for GNSS based mobility, the 5G GNSS based mobility mechanism is considered as baseline.  Study further aspects of GNSS based mobility
+Study mobility aspects for GNSS free and resilient, including how to support TN and NTN mobility.
+For GNSS based, to support mobility between 6G TN and 6G NTN study at least the following:
+providing NTN assistance information in TN cells 
+if and how to provide TN coverage information in NTN cells 
+Study should also consider inter-RAT mobility (between 5G and 6G), but this discussion can take place later. 
+The mobility study should take into account multi-orbit scenario (e.g.  targeting efficient switch between different orbits). Study assumes same operator for now. NOTE: this is for single connectivity only. 
+
+RAN2#133bis agreements:
+Study location-based conditions (at least for cases where UE have location information) and timer based conditions for measurement report/triggers and UE triggered mobility (e.g., cell switch and cell reselection) (with or without radio conditions).  Study can consider aspects of both connected and idle/inactive mode mobility.  
+Study should consider at least inter-RAT 6G TN – 5G NTN mobility support. Companies are encouraged to only bring contributions if something specific for NTN would need to be considered when we discuss overall 6G inter-RAT framework.
+TN measurement skipping/relaxation in an NTN cell is beneficial. 
+At least the solution that 6G should be able to provide some form of TN coverage related information in the NTN cell as well as to provide NTN assistance information in TN e.g. ephemeris in TN cell is considered. Further discussion on how to better provide coverage related information can be discussed in WI phase.
+For multi-orbit mobility,  study aspects related to cell selection/reselection and understand what and if anything additional needs to be introduced for NTN.  An understanding of the problems that needs to be addressed should also be provided next meeting.
+Study the RAN2 impacts of GNSS-free/GNSS-less operation on overall NTN design (e.g. mobility, measurements, UP impacts, etc). Aspects still depending on RAN1 progess (e.g. initial access, pre-compensation, etc) will not be discussed next meeting.  Companies should provide an understanding of whether UE location information is available.  
+
+RAN2#134 agreements:
+Study NTN specific trigger conditions for measurement relaxation/initiation for idle/inactive and connected (e.g. S-measure, reference location, time, etc) for mobility between TN/NTN and NTN/NTN.  
+GNSS-free/GNSS-degraded
+RAN2#134 agreements:
+For GNSS free, study non UE-location-based mobility (including HO, cell selection/reselection, measurements). Wait for RAN1 and RAN plenary progress for location-based mobility solutions where the UE location can be determined without relying on non-3GPP systems like GNSS.
+For GNSS degraded, wait for RAN1 progress 
+Similar to 5G, L2 timer impacts are expected for NTN, but can discuss after RAN1 further progress.
+Multi-orbit 
+RAN2#134 agreements:
+Continue the discussion on multi-carrier idle mode in TN session and include multi-orbit as one of the scenarios to be discussed.
+Study service-based reselection at least for inter-frequency scenario.
+Understand the gains/benefits compared to option 1 and/or any specific NTN related problems/concerns after some discussions on TN session have taken place.
+
+Annex B: Performance evaluation
+Editor’s note: intended to capture the results of performance evalautions of the 6G protocol design, specifically UP and CP latency evaluation.
+
+Annex C: Change history
+Change history
+Date
+Meeting
+TDoc
+CR
+Rev
+Cat
+Subject/Comment
+New version
+2025-10
+RAN2 #131bis
+R2-2506903
+-
+-
+-
+Draft Skeleton TR
+0.0.1
+2026-02
+RAN2 #133
+R2-2601352
+
+
+
+Draft Skeleton TR with structure updated.The agreements made at RAN2 #131bis and RAN2 #132  are  capture in the Annex section.
+0.0.2
+2026-04
+RAN2 #133bis
+R2-2602619
+
+
+
+The agreements made at RAN2 #133 are capture in the Annex section.
+0.0.3
+2026-05
+RAN2 #134
+R2-264020
+
+
+
+The agreements made at RAN2 #133 are capture in the Annex section.
+0.0.4
+2026-08
+RAN2 #135
+R2-2605796
+
+
+
+-Addition of RAN2 agreements from RAN2 #134 meeting to Annex A;
+-Some of the TR structures are updated based on RAN2 in email discussion [#003] after RAN2 #134;
+-Capture contents in the draft TR per RAN2 conclusions.
+
+0.0.5
+2026-08
+RAN2 #135
+R2-2605822
+
+
+
+-TR update including some editorial changes.
+0.0.6
+2026-08
+RAN2 #135
+R2-2605797
+
+
+
+-Skeleton TR is updated based on RAN2 in email discussion [#003] after RAN2 #134;
+
+0.1.0
+2026-08
+RAN2 #135
+R2-2605823
+
+
+
+-Skeleton TR update including some editorial changes;
+
+0.1.1
+2026-08
+RAN2 #135
+R2-2606038
+
+
+
+- Capture contents in the Skeleton TR per RAN2 conclusions.
+0.2.0

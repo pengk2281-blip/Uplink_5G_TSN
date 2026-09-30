@@ -1,0 +1,1081 @@
+{
+  "audit_date": "2026-09-30",
+  "source_inventory": [
+    {
+      "path": "reproduction/core/system_model_v3.py",
+      "sha256": "e29ed8e3f4e661af6918b6c29d1471008b08b5fe0bb471d87921ecc02b105c55",
+      "definitions": [
+        {
+          "name": "FlowType",
+          "line": 16
+        },
+        {
+          "name": "FlowConfig",
+          "line": 24
+        },
+        {
+          "name": "SystemParameters",
+          "line": 40
+        },
+        {
+          "name": "__post_init__",
+          "line": 238
+        },
+        {
+          "name": "Flow",
+          "line": 284
+        },
+        {
+          "name": "Device",
+          "line": 304
+        },
+        {
+          "name": "ChannelModel",
+          "line": 312
+        },
+        {
+          "name": "__init__",
+          "line": 315
+        },
+        {
+          "name": "calculate_path_loss",
+          "line": 318
+        },
+        {
+          "name": "generate_channel_gain",
+          "line": 358
+        },
+        {
+          "name": "calculate_received_power",
+          "line": 364
+        },
+        {
+          "name": "calculate_sinr",
+          "line": 387
+        },
+        {
+          "name": "FrameStructure",
+          "line": 399
+        },
+        {
+          "name": "__init__",
+          "line": 402
+        },
+        {
+          "name": "get_cg_configurations",
+          "line": 405
+        },
+        {
+          "name": "assign_cg_to_flow",
+          "line": 455
+        },
+        {
+          "name": "SICDecoder",
+          "line": 471
+        },
+        {
+          "name": "__init__",
+          "line": 478
+        },
+        {
+          "name": "decode_rb_level",
+          "line": 482
+        },
+        {
+          "name": "create_system",
+          "line": 606
+        }
+      ],
+      "time_attribute_loads": {
+        "slot_duration_ms": [
+          250,
+          253
+        ]
+      }
+    },
+    {
+      "path": "reproduction/core/mcg_gf_noma_v3.py",
+      "sha256": "ea20a46b4c330012388186da1cae0bc2b088ca18b2bc785ca036fd97714c6257",
+      "definitions": [
+        {
+          "name": "CTUInfo",
+          "line": 26
+        },
+        {
+          "name": "status",
+          "line": 36
+        },
+        {
+          "name": "total_power",
+          "line": 45
+        },
+        {
+          "name": "TransmissionResult",
+          "line": 50
+        },
+        {
+          "name": "_decode_ctu_assignments",
+          "line": 64
+        },
+        {
+          "name": "_gb_eligibility_delay_slots",
+          "line": 97
+        },
+        {
+          "name": "_gb_result_latency_slots",
+          "line": 120
+        },
+        {
+          "name": "_reserved_ctu_capacity",
+          "line": 174
+        },
+        {
+          "name": "_allocate_ctu_counts",
+          "line": 222
+        },
+        {
+          "name": "project_cg_action_configs",
+          "line": 257
+        },
+        {
+          "name": "_build_ctu_pool",
+          "line": 346
+        },
+        {
+          "name": "GBEnhancedMCGGFNOMA",
+          "line": 378
+        },
+        {
+          "name": "__init__",
+          "line": 386
+        },
+        {
+          "name": "process_subframe",
+          "line": 402
+        },
+        {
+          "name": "_can_wait_for_gb",
+          "line": 594
+        },
+        {
+          "name": "_check_gb_eligibility_shared",
+          "line": 607
+        },
+        {
+          "name": "_process_gb_retransmission_shared",
+          "line": 629
+        },
+        {
+          "name": "_assign_flows_to_cg",
+          "line": 875
+        },
+        {
+          "name": "_gf_noma_access",
+          "line": 937
+        },
+        {
+          "name": "_process_gf_transmission",
+          "line": 1059
+        },
+        {
+          "name": "_calculate_wait_time",
+          "line": 1148
+        },
+        {
+          "name": "_update_cg_configs",
+          "line": 1189
+        },
+        {
+          "name": "MCGGFNOMANoGB",
+          "line": 1211
+        },
+        {
+          "name": "__init__",
+          "line": 1214
+        },
+        {
+          "name": "process_subframe",
+          "line": 1223
+        },
+        {
+          "name": "_build_scg_device_flow_pairs",
+          "line": 1318
+        },
+        {
+          "name": "_scg_latency_slots",
+          "line": 1342
+        },
+        {
+          "name": "_process_scg_gf_common",
+          "line": 1378
+        },
+        {
+          "name": "SCGGFNOMAWithGB",
+          "line": 1525
+        },
+        {
+          "name": "__init__",
+          "line": 1528
+        },
+        {
+          "name": "process_subframe",
+          "line": 1540
+        },
+        {
+          "name": "SCGGFNOMA",
+          "line": 1653
+        },
+        {
+          "name": "__init__",
+          "line": 1656
+        },
+        {
+          "name": "process_subframe",
+          "line": 1666
+        },
+        {
+          "name": "create_mcg_frameworks",
+          "line": 1690
+        }
+      ],
+      "time_attribute_loads": {
+        "slot_duration_ms": [
+          162,
+          1372,
+          600,
+          622,
+          1156,
+          904,
+          1566,
+          1716
+        ]
+      }
+    },
+    {
+      "path": "reproduction/core/cmappo_v3.py",
+      "sha256": "430f9593df7df7c155ddd73c6713a4c50fcfeda298fb5c979512843186dc8b41",
+      "definitions": [
+        {
+          "name": "PPOConfig",
+          "line": 21
+        },
+        {
+          "name": "ActorNetwork",
+          "line": 121
+        },
+        {
+          "name": "__init__",
+          "line": 149
+        },
+        {
+          "name": "forward",
+          "line": 173
+        },
+        {
+          "name": "_decode_indices",
+          "line": 178
+        },
+        {
+          "name": "_encode_indices",
+          "line": 193
+        },
+        {
+          "name": "get_action",
+          "line": 203
+        },
+        {
+          "name": "evaluate_action",
+          "line": 223
+        },
+        {
+          "name": "CriticNetwork",
+          "line": 244
+        },
+        {
+          "name": "__init__",
+          "line": 247
+        },
+        {
+          "name": "forward",
+          "line": 265
+        },
+        {
+          "name": "LocalCriticNetwork",
+          "line": 274
+        },
+        {
+          "name": "__init__",
+          "line": 283
+        },
+        {
+          "name": "forward",
+          "line": 299
+        },
+        {
+          "name": "ExperienceBuffer",
+          "line": 305
+        },
+        {
+          "name": "__init__",
+          "line": 308
+        },
+        {
+          "name": "push",
+          "line": 311
+        },
+        {
+          "name": "sample",
+          "line": 314
+        },
+        {
+          "name": "get_all",
+          "line": 317
+        },
+        {
+          "name": "clear",
+          "line": 321
+        },
+        {
+          "name": "__len__",
+          "line": 324
+        },
+        {
+          "name": "CMAPPOAgent",
+          "line": 328
+        },
+        {
+          "name": "__init__",
+          "line": 335
+        },
+        {
+          "name": "select_actions",
+          "line": 391
+        },
+        {
+          "name": "store_experiences",
+          "line": 436
+        },
+        {
+          "name": "_compute_gae",
+          "line": 455
+        },
+        {
+          "name": "update",
+          "line": 474
+        },
+        {
+          "name": "_apply_adaptive_lr",
+          "line": 750
+        },
+        {
+          "name": "decode_action",
+          "line": 803
+        },
+        {
+          "name": "decode_actions",
+          "line": 811
+        },
+        {
+          "name": "save",
+          "line": 815
+        },
+        {
+          "name": "load",
+          "line": 827
+        },
+        {
+          "name": "DDQNNetwork",
+          "line": 867
+        },
+        {
+          "name": "__init__",
+          "line": 883
+        },
+        {
+          "name": "forward",
+          "line": 902
+        },
+        {
+          "name": "MultiAgentDDQN",
+          "line": 906
+        },
+        {
+          "name": "__init__",
+          "line": 924
+        },
+        {
+          "name": "select_action",
+          "line": 1023
+        },
+        {
+          "name": "decode_action",
+          "line": 1032
+        },
+        {
+          "name": "decode_actions",
+          "line": 1043
+        },
+        {
+          "name": "update",
+          "line": 1046
+        },
+        {
+          "name": "save",
+          "line": 1124
+        },
+        {
+          "name": "load",
+          "line": 1131
+        },
+        {
+          "name": "train_cmappo",
+          "line": 1138
+        },
+        {
+          "name": "train_multi_ddqn",
+          "line": 1234
+        }
+      ],
+      "time_attribute_loads": {}
+    },
+    {
+      "path": "reproduction/core/simulation_v4.py",
+      "sha256": "bcd06f303689fb58b5eb0d8547a6d0662c77070e3e3f051975daa2ff3d5c6f23",
+      "definitions": [
+        {
+          "name": "_clone_flows",
+          "line": 26
+        },
+        {
+          "name": "_successful_flows_within_deadline",
+          "line": 30
+        },
+        {
+          "name": "_successful_transmission_count_within_deadline",
+          "line": 38
+        },
+        {
+          "name": "_successful_transmission_count",
+          "line": 99
+        },
+        {
+          "name": "fig67_success_count",
+          "line": 104
+        },
+        {
+          "name": "paper_aos_gate_allows",
+          "line": 123
+        },
+        {
+          "name": "_successful_flow_results_within_deadline",
+          "line": 163
+        },
+        {
+          "name": "_paper_e2e_successful_flows",
+          "line": 203
+        },
+        {
+          "name": "_apply_e2e_observation_override",
+          "line": 306
+        },
+        {
+          "name": "_advance_tsn_cycles",
+          "line": 348
+        },
+        {
+          "name": "TSNNetwork",
+          "line": 363
+        },
+        {
+          "name": "__init__",
+          "line": 383
+        },
+        {
+          "name": "_create_topology",
+          "line": 396
+        },
+        {
+          "name": "calculate_path",
+          "line": 418
+        },
+        {
+          "name": "_bfs_path",
+          "line": 454
+        },
+        {
+          "name": "calculate_tsn_delay",
+          "line": 478
+        },
+        {
+          "name": "process_injection",
+          "line": 487
+        },
+        {
+          "name": "advance",
+          "line": 509
+        },
+        {
+          "name": "reset",
+          "line": 548
+        },
+        {
+          "name": "AoSScheduler",
+          "line": 558
+        },
+        {
+          "name": "__init__",
+          "line": 561
+        },
+        {
+          "name": "update_aos",
+          "line": 564
+        },
+        {
+          "name": "schedule_flows",
+          "line": 573
+        },
+        {
+          "name": "StandardCQFScheduler",
+          "line": 606
+        },
+        {
+          "name": "__init__",
+          "line": 609
+        },
+        {
+          "name": "schedule_flows",
+          "line": 612
+        },
+        {
+          "name": "FlowGenerator",
+          "line": 624
+        },
+        {
+          "name": "__init__",
+          "line": 627
+        },
+        {
+          "name": "_generate_devices",
+          "line": 642
+        },
+        {
+          "name": "reset",
+          "line": 658
+        },
+        {
+          "name": "generate_flows",
+          "line": 661
+        },
+        {
+          "name": "_generate_beta_flows",
+          "line": 668
+        },
+        {
+          "name": "_generate_poisson_flows",
+          "line": 710
+        },
+        {
+          "name": "_create_flow",
+          "line": 731
+        },
+        {
+          "name": "CMAEnvironment",
+          "line": 789
+        },
+        {
+          "name": "__init__",
+          "line": 792
+        },
+        {
+          "name": "_get_stacked_observation",
+          "line": 846
+        },
+        {
+          "name": "reset",
+          "line": 867
+        },
+        {
+          "name": "step",
+          "line": 907
+        },
+        {
+          "name": "_reward_from_results",
+          "line": 1027
+        },
+        {
+          "name": "_compute_observations",
+          "line": 1080
+        },
+        {
+          "name": "FullSimulationV4",
+          "line": 1147
+        },
+        {
+          "name": "__init__",
+          "line": 1150
+        },
+        {
+          "name": "run_5g_side_comparison",
+          "line": 1194
+        },
+        {
+          "name": "run_5g_side_comparison_with_agent",
+          "line": 1478
+        },
+        {
+          "name": "run_tsn_comparison",
+          "line": 1724
+        },
+        {
+          "name": "run_end_to_end_comparison",
+          "line": 1813
+        },
+        {
+          "name": "run_beta_validation",
+          "line": 1989
+        },
+        {
+          "name": "run_cma_ppo_training",
+          "line": 2018
+        },
+        {
+          "name": "plot_fig6_7",
+          "line": 2226
+        },
+        {
+          "name": "plot_fig9_10",
+          "line": 2266
+        },
+        {
+          "name": "plot_fig11_12",
+          "line": 2308
+        },
+        {
+          "name": "run_all_simulations",
+          "line": 2342
+        },
+        {
+          "name": "main",
+          "line": 2401
+        }
+      ],
+      "time_attribute_loads": {
+        "slot_duration_ms": [
+          154,
+          159,
+          769,
+          944,
+          1002,
+          152,
+          589,
+          590,
+          1881,
+          1265,
+          1277,
+          1289,
+          1301,
+          1573,
+          1584,
+          1637,
+          1655,
+          777,
+          1058,
+          1074,
+          1761
+        ]
+      }
+    },
+    {
+      "path": "reproduction/fig910.py",
+      "sha256": "5f8476ec25e7b75e94d258ea64144e8c964592644aabd54c4f3198f137fedb08",
+      "definitions": [
+        {
+          "name": "fig910_profile_metadata",
+          "line": 232
+        },
+        {
+          "name": "resolve_fig910_assumption_profile",
+          "line": 250
+        },
+        {
+          "name": "_arrival_counts",
+          "line": 283
+        },
+        {
+          "name": "_make_tsn_flow",
+          "line": 305
+        },
+        {
+          "name": "gateway_aos_slots",
+          "line": 332
+        },
+        {
+          "name": "_build_tsn_arrivals",
+          "line": 409
+        },
+        {
+          "name": "_order_aos_admitted",
+          "line": 524
+        },
+        {
+          "name": "_select_batch_unbiased",
+          "line": 532
+        },
+        {
+          "name": "_tsn_hop_slots",
+          "line": 563
+        },
+        {
+          "name": "_gateway_arrival_slot",
+          "line": 570
+        },
+        {
+          "name": "_is_stale_by_deadline",
+          "line": 588
+        },
+        {
+          "name": "_utilization_modes",
+          "line": 620
+        },
+        {
+          "name": "pct",
+          "line": 630
+        },
+        {
+          "name": "_simulate_tsn_scheduler",
+          "line": 668
+        },
+        {
+          "name": "_passes_aos_gate",
+          "line": 725
+        },
+        {
+          "name": "_actual_tsn_latency_us",
+          "line": 753
+        },
+        {
+          "name": "_deadline_latency_us",
+          "line": 782
+        },
+        {
+          "name": "_meets_deadline",
+          "line": 814
+        },
+        {
+          "name": "run_tsn_per_flow_type",
+          "line": 1118
+        }
+      ],
+      "time_attribute_loads": {
+        "tsn_slot_duration_us": [
+          689
+        ],
+        "slot_duration_ms": [
+          826,
+          323,
+          397,
+          584,
+          703,
+          325,
+          807,
+          825,
+          699,
+          848
+        ]
+      }
+    },
+    {
+      "path": "extensions/legacy_5g/periodic_mechanism.py",
+      "sha256": "b28c54b03c0b734c12ef8a47d6fa6c95976009685c6f5aa87732753248233ac4",
+      "definitions": [
+        {
+          "name": "_load_probe",
+          "line": 46
+        },
+        {
+          "name": "periodic_schedule_config",
+          "line": 82
+        },
+        {
+          "name": "reserved_gb_factory",
+          "line": 91
+        },
+        {
+          "name": "run_static_cell",
+          "line": 98
+        },
+        {
+          "name": "recovery_pct",
+          "line": 144
+        },
+        {
+          "name": "identity_check",
+          "line": 151
+        },
+        {
+          "name": "build_mixed_sim",
+          "line": 181
+        },
+        {
+          "name": "build_agent_env",
+          "line": 192
+        },
+        {
+          "name": "expected_periodic_on_cg",
+          "line": 214
+        },
+        {
+          "name": "load_agent",
+          "line": 219
+        },
+        {
+          "name": "eval_agent",
+          "line": 224
+        }
+      ],
+      "time_attribute_loads": {}
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r222_gateway_vq_shaping_probe.py",
+      "sha256": "8d8deebb0f0bc7de4652baed40b2034379671069952815502eaacc41cde52a85",
+      "definitions": [
+        {
+          "name": "_load_tool",
+          "line": 95
+        },
+        {
+          "name": "_VirtualGateway",
+          "line": 161
+        },
+        {
+          "name": "__init__",
+          "line": 171
+        },
+        {
+          "name": "reset",
+          "line": 181
+        },
+        {
+          "name": "advance",
+          "line": 186
+        },
+        {
+          "name": "_install_shaping",
+          "line": 216
+        },
+        {
+          "name": "_shaped",
+          "line": 225
+        },
+        {
+          "name": "_reset",
+          "line": 250
+        },
+        {
+          "name": "train_arm",
+          "line": 259
+        },
+        {
+          "name": "load_agent",
+          "line": 296
+        },
+        {
+          "name": "eval_arm",
+          "line": 304
+        },
+        {
+          "name": "_paired_ci",
+          "line": 320
+        },
+        {
+          "name": "main",
+          "line": 331
+        }
+      ],
+      "time_attribute_loads": {
+        "slot_duration_ms": [
+          223,
+          175
+        ]
+      }
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r224_aggregate.py",
+      "sha256": "417cee282058614ab5330f5bb659449701d5a21920a0ad3fe651bb120a60dad4",
+      "definitions": [
+        {
+          "name": "t975",
+          "line": 50
+        },
+        {
+          "name": "cell_series",
+          "line": 54
+        },
+        {
+          "name": "mean_ci",
+          "line": 72
+        },
+        {
+          "name": "spearman",
+          "line": 87
+        },
+        {
+          "name": "rank",
+          "line": 88
+        },
+        {
+          "name": "load_runs",
+          "line": 101
+        },
+        {
+          "name": "main",
+          "line": 117
+        },
+        {
+          "name": "clean",
+          "line": 211
+        }
+      ],
+      "time_attribute_loads": {}
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r224_plot.py",
+      "sha256": "465378d3246b781cda4fc2ef0ca0fe894faa89e6a677752dc55f92e0884605a9",
+      "definitions": [
+        {
+          "name": "_find_root",
+          "line": 45
+        },
+        {
+          "name": "main",
+          "line": 59
+        }
+      ],
+      "time_attribute_loads": {}
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r224_regime_sweep_probe.py",
+      "sha256": "373309d89aa994f36df1576b52eb27ca996fabbef730425d05045b3e714ec8e0",
+      "definitions": [
+        {
+          "name": "_load_tool",
+          "line": 53
+        },
+        {
+          "name": "_flow_key",
+          "line": 140
+        },
+        {
+          "name": "make_gate",
+          "line": 145
+        },
+        {
+          "name": "penalty_norm_of",
+          "line": 153
+        },
+        {
+          "name": "_install_shaping",
+          "line": 166
+        },
+        {
+          "name": "_shaped",
+          "line": 174
+        },
+        {
+          "name": "_reset",
+          "line": 214
+        },
+        {
+          "name": "train_run",
+          "line": 223
+        },
+        {
+          "name": "eval_agent",
+          "line": 252
+        },
+        {
+          "name": "_paired_ci",
+          "line": 260
+        },
+        {
+          "name": "validate_phi",
+          "line": 277
+        },
+        {
+          "name": "validate_sigma",
+          "line": 314
+        },
+        {
+          "name": "run_dir",
+          "line": 359
+        },
+        {
+          "name": "_tag",
+          "line": 364
+        },
+        {
+          "name": "eval_cells_of",
+          "line": 369
+        },
+        {
+          "name": "run_one",
+          "line": 375
+        },
+        {
+          "name": "_e2e_of",
+          "line": 419
+        },
+        {
+          "name": "spearman",
+          "line": 430
+        },
+        {
+          "name": "rank",
+          "line": 431
+        },
+        {
+          "name": "main",
+          "line": 444
+        },
+        {
+          "name": "e2e",
+          "line": 551
+        }
+      ],
+      "time_attribute_loads": {
+        "slot_duration_ms": [
+          172
+        ]
+      }
+    }
+  ],
+  "missing_profile_values": {
+    "wireless": [
+      "access_mechanism",
+      "scheduling_interval_ms",
+      "bandwidth_mhz",
+      "available_rb_budget",
+      "mcs_bler_model",
+      "ack_delay_ms",
+      "retransmission_policy",
+      "channel_model"
+    ],
+    "tsn": [
+      "cqf_cycle_ms",
+      "batch_capacity_packets",
+      "phase_alignment_ms",
+      "forwarding_delay_ms"
+    ],
+    "traffic_and_observation": [
+      "packet_size_bytes",
+      "periods_ms",
+      "background_arrivals",
+      "timestamp_error_ms",
+      "downstream_observation_policy"
+    ]
+  },
+  "checkpoint_files": [
+    "artifacts/legacy_5g/models/cmappo_heavy_beta_d6phi75.pt",
+    "artifacts/legacy_5g/models/cmappo_heavy_poisson_d6phi75.pt"
+  ]
+}

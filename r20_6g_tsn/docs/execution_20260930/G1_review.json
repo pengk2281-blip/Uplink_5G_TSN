@@ -1,0 +1,36 @@
+{
+  "gate": "G1",
+  "passed": true,
+  "date": "2026-09-30",
+  "review_kind": "symbolic model and event contract review plus provenance check; not G3 numerical verification",
+  "input_hashes": {
+    "docs/MODEL_BOUNDARY.md": "077fb7767063908943e57e123abaf9b6922b8296214effa93a286c7de3e6705e",
+    "docs/EVENT_CONTRACT.md": "39083e36802d9f567b57c84833a2ce2e94811d9b33c0c20468a238a7c38e9530",
+    "configs/source_registry.json": "710c106923dbed5d6d9762b2d6a7982fb9e872d6ddc4129178dd23d205097e02",
+    "inherited/flow_types.py": "09c7b43c9d2b24e6a305c94da3f2e31f5a50d587b1a53899c77223b688e87a92",
+    "inherited/provenance.json": "123e3f319d33b427a5477be16a07ca9451bce3df9937df8d9c3f1ee1f24f3ee4"
+  },
+  "checks": [
+    {
+      "item": "Scope and source versions",
+      "result": "single aNB/InF-DL/configured service; RAN3 V0.7.0 and draft scope recorded"
+    },
+    {
+      "item": "Independent calendars",
+      "result": "physical slot, transmission window, decision interval and CQF cycle separated"
+    },
+    {
+      "item": "Packet lifecycle and information",
+      "result": "generation/decode/ACK/transfer/CQF/application completion separated; no future online state"
+    },
+    {
+      "item": "Service and deadline semantics",
+      "result": "strict next-cycle batch entry; cycle-end completion, finite capacity, deadline equality and tail denominator defined symbolically"
+    },
+    {
+      "item": "Unresolved numerical parameters",
+      "result": "G2 remains open; no numeric simulator, baseline or RL claim"
+    }
+  ],
+  "provenance_errors": []
+}

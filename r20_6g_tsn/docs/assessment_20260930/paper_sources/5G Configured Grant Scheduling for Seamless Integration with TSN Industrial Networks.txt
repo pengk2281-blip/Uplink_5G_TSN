@@ -1,0 +1,1134 @@
+
+=== PDF PAGE 1 ===
+5G Configured Grant Scheduling for Seamless Integration with TSN
+Industrial Networks
+Ana Larrañaga-Zumetaa, M. Carmen Lucas-Estañb, Javier Gozálvezb and Aitor Arriolac
+aCentre Tecnològic de Telecomunicacions de Catalunya (CTTC), Castelldefels 08860, Spain
+bUniversidad Miguel Hernández de Elche (UMH), Elche 03202, Spain
+cIkerlan Technology Research Centre, Arrasate 20500, Spain
+ARTICLE INFO
+Keywords:
+5G
+TSN
+5G-TSN integration
+Configured Grant scheduling
+Industry 4.0
+ABSTRACT
+The integration of 5G (5th Generation) and TSN (Time Sensitive Networking) networks is key for
+the support of emerging Industry 4.0 applications, where the flexibility and adaptability of 5G will
+be combined with the deterministic communications features provided by TSN. For an effective
+and efficient 5G-TSN integration both networks need to be coordinated. However, 5G has not
+been designed to provide deterministic communications. In this context, this paper proposes a 5G
+configured grant scheduling scheme that coordinates its decision with the TSN scheduling to satisfy
+thedeterministicandend-to-endlatencyrequirementsofindustrialapplications.Theproposedscheme
+avoids scheduling conflicts that can happen when packets of different TSN flows are generated with
+different periodicities. The proposed scheme efficiently coordinates the access to the radio resources
+of different TSN flows and complies with the 3GPP (Third Generation Partnership Project) standard
+requirements.
+1. Introduction
+Industry 4.0 seeks to digitalize conventional industries,
+turning them into intelligent, adaptable factories that opti-
+mize resource utilization and provide innovative, efficient,
+anderror-freeservices[1].Thisdigitalizationrequirescom-
+plete factory connectivity where cutting-edge technologies
+suchasaugmentedrealityandcooperativemobilerobotsare
+essential. To operate effectively, these technologies require
+highly reliable, deterministic, low latency, and easily adapt-
+ablecommunications.Nowadays,wiredTimeSensitiveNet-
+working (TSN) is used in factories to support communica-
+tions with these stringent requirements [2]. However, the
+use of wireless networks becomes essential to support mo-
+biledevicesandadaptableindustrialenvironments,enabling
+alignment with the evolving demands of the factory. 5th
+Generation (5G) networks have been developed to provide
+low latency and highly reliable communications. However,
+5G has not been designed to offer deterministic communi-
+cations. To achieve the level of flexibility required by the
+factories while ensuring the deterministic communications
+demanded by industrial applications, the efficient and ef-
+fective integration of 5G and TSN networks is necessary.
+To achieve this, the operation of both networks must be
+coordinated. Managing TSN data packets within the 5G
+networkiscrucialforthiscoordinationandthismanagement
+is handled by the scheduling scheme in 5G.
+Industrial applications predominantly generate periodic
+and deterministic traffic [3] that is best supported in 5G
+by the semi-static scheduling (e.g. [4, 5]), known as Con-
+figured Grant (CG) in the uplink (UL) and Semi-Persistent
+Scheduling (SPS) in the downlink (DL). These mechanisms
+allocate periodic radio resources to users (UE) and base
+∗Corresponding author: alarranaga@cttc.es
+ORCID(s): 0000-0002-5702-8982(A. Larrañaga-Zumeta)
+stations (gNB) in advance, enabling them to transmit data
+immediately, upon data generation, on the preassigned re-
+sources. This eliminates the need to request radio resources
+foreachpackettransmissionandreducesthelatency.Current
+proposalstocoordinate5GandTSNschedulershandleeach
+TSNflowgrantseparately,whichcanleadtoschedulingcon-
+flictswhentheTSNflowshavedifferentperiodicities.Figure
+1 illustrates a scenario where the 5G scheduler assigns an
+individualgrantorCGconfigurationforeachTSNflow.This
+scenarioinvolvestwoTSNflowswithdifferentperiodicities
+(𝑝1 and 𝑝2). Scheduling conflicts are then possible when
+both TSN flows share the same radio resources at a certain
+time (Figure 1) as a result of their different periodicities.
+In our previous works [6] and [7], we addressed this issue
+with two scheduling schemes: one based on optimization
+policiesandtheotheronaheuristicalgorithm,bothdesigned
+to manage TSN traffic in the 5G network. These schemes
+prevent scheduling conflicts by generating all the needed
+grants for each TSN flow, ensuring that each grant repeats
+periodically with a period equal to the minimum common
+periodicity of all transmitting TSN flows. However, these
+works do not comply with the limitation imposed by the
+Third Generation Partnership Project (3GPP) standard re-
+gardingthemaximumnumberofCGconfigurationsthatcan
+be assigned to a UE (i.e. 12 CGs per UE) [8].
+In this context, this work focuses on TSN flow man-
+agement within the 5G network to properly coordinate it
+with the TSN network and avoid possible conflicts between
+TSNflowswithdifferentperiodicities.Aschedulerhasbeen
+proposed for this, which limits the number of generated CG
+configurations, respecting the limit set by 3GPP standard.
+To comply with this limitation, we propose a vector for the
+activation and deactivation of CG configurations assigned
+to a UE. With this vector, the UE can identify which CG
+configuration is active at any given time without having
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 1 of 9
+This is the preprint version of the paper: A. Larrañaga-Zumeta, M.C. Lucas-Estañ, J.Gozálvez, A. Arriola, "5G configured grant 
+scheduling for seamless integration with TSN industrial networks", Computer Communications, 2024, 107930. 
+Available at https://authors.elsevier.com/c/1jgSOVwcQrr3R. DOI: https://doi.org/10.1016/j.comcom.2024.107930.  
+
+=== PDF PAGE 2 ===
+to exchange messages with the gNB. Consequently, this
+vector reduces the signaling messages for activating CG
+configurationswhileUEscanaccesstheradioresourcesina
+coordinatedmanneravoidingschedulingconflictswithother
+UEs (or TSN flows) and reducing the number of generated
+CGconfigurations.Thisarticlealsoproposeshowthisvector
+couldbeincludedinthe3GPPspecificationstobecompliant
+with the standard.
+The rest of the paper is structured as follows. Section
+2 explains the most important 5G-TSN integration and 5G
+configured grant scheduling scheme features. Section 3 in-
+troduces the state of the art on scheduling schemes in inte-
+grated 5G-TSN networks. Section 4 presents the proposed
+5G scheduler to manage TSN packets, while Sections 5
+and 6 explain the reference scheduling schemes used for
+comparisonandtheevaluatedscenario,respectively.Section
+7evaluatestheproposedschedulerandcomparesitwiththe
+reference scheduling schemes. Finally, Section 8 concludes
+the paper.
+Figure 1: Scheduling conflict when two TSN flows with
+different periodicities share the same radio resources at a
+certain time.
+2. 5G-TSN Integration Model
+TSNhasbeendevelopedasanextensionoftheEthernet
+link layer to support deterministic transmissions with real-
+time and high-reliability requirements [9] . A TSN network
+is composed of end devices (e.g. controllers and robots)
+that transmit TSN flows via TSN bridges. A TSN bridge
+works as a special Ethernet switch with the ability to de-
+termine the time intervals during which it can forward a
+packet to the next device. The time intervals are defined by
+the TSN scheduling. Based on 3GPP [10], 5G is going to
+be integrated within a fully centralized TSN network as a
+virtual TSN bridge. A virtual 5G bridge implements TSN
+translators (TT) on each input/output port for working as
+pointsofconnectionbetween5GandTSN.TheDevice-Side
+TSN Translators (DS-TT) are implemented on ports corre-
+sponding to UEs, while the Network-Side TSN Translators
+(NW-TT)areimplementedonportscorrespondingtothe5G
+Core Network (CN).
+ThefullycentralizedTSNnetworkusesCentralizedUser
+Configuration (CUC) and Centralized Network Configura-
+tion (CNC) to configure the complete 5G-TSN network.
+First, the TSN bridges, as well as the virtual 5G bridge,
+send their capabilities to the CNC. The application require-
+ments are transmitted from the end devices to the CUC and
+forwarded to the CNC. The CUC may modify the traffic
+requirementsbeforetransmittingthemtotheCNC.Whenthe
+CNC receives all the information, it calculates the path over
+which each TSN flow should be transmitted and determines
+the time intervals for packet forwarding between bridges
+(i.e. the TSN scheduling). Then, the CNC transmits this
+informationtoeachbridgeasTSNconfigurationcommands.
+After receiving the CNC commands, the virtual 5G bridge
+must schedule the packets to coordinate with the wired
+TSN network. The scheduling of different TSN flows must
+be done so that they align with the specified arrival and
+departure times of the packets to the virtual 5G bridge. This
+informationisdefinedbytheCNC,anditismappedtoTime
+Sensitive Communication Assistance Information (TSCAI)
+and 5G Quality of Service (QoS) information. TSCAI and
+5G QoS parameters are used to perform the scheduling in
+5G.TSCAIinformsaboutthepacketarrivaltimetotheinput
+port of the virtual 5G bridge, flow direction (UL or DL),
+packet periodicity, and survival time (i.e. the time that an
+application can work correctly without receiving a packet)
+for each TSN flow. The 5G QoS profile defines the resource
+type, flow’s priority level, Maximum Data Burst Volume
+(MDBV), required Packet Error Rate (PER), and the Packet
+DelayBudget(PDB),whichindicatesthemaximumlatency
+that a packet can experience within the 5G network.
+2.1. 3GPP 5G Configured Grant Scheduling
+5G introduces CG and SPS in addition to the use of
+dynamic scheduling for UL and DL, respectively. CG and
+SPS eliminate the need to request radio resources for each
+packet (as it is done with dynamic scheduling). With CG
+and SPS, radio resources are allocated periodically to gNBs
+or UEs, respectively, before data packets are generated, and
+this allocation is repeated with a given periodicity. When
+a data packet is generated, it can be transmitted using the
+pre-allocated resources eliminating the need for signaling
+exchange between the UE and gNB.
+In 5G New Radio (NR), a radio resource is equal to a
+Resource Block (RB) in the frequency domain and an Or-
+thogonalFrequencyDivisionMultiplexing(OFDM)symbol
+in the time domain. An RB contains 12 consecutive subcar-
+riers in the frequency domain. A slot consists of 14 OFDM
+symbols when using the Normal Cyclic Prefix (CP). The
+Sub-Carrier Spacing (SCS) and the slot duration depend on
+the numerology (𝜇), being 𝜇 = {0, 1, 2, 3, 4, 5, 6} which
+correspondstoSCS=15 ⋅2𝜇 kHzand 1∕2𝜇 msslotduration
+[11].
+Through CG configuration message, the gNB informs
+the UE of the first allocated radio resource and the peri-
+odicity of the allocated resources (periodicity). To indicate
+the first allocated radio resource, the gNB determines the
+timeReferenceSFN, timeDomainOffset, andS to identify the
+first allocated frame, slot, and symbol within the slot, re-
+spectively. Then, the UE knows which radio resources to
+use for each packet transmission based on the expression
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 2 of 9
+
+=== PDF PAGE 3 ===
+(1) given in [12] and, the information provided by the
+CG configuration. This expression determines the allocated
+radioresourcesforthe 𝑁 𝑡ℎ packet( 𝑁 ≥0)oftheTSNflow.
+[ (SFN⋅nSlotsPerFrame⋅nSymPerSlot)
++ (slot number in the f rame ⋅nSymPerSlot)
++ symbol number in the slot] =
+(timeReferenceSFN⋅nSlotsPerFrame⋅nSymPerSlot
++timeDomainOffset⋅nSymPerSlot + S + N⋅periodicity)
+modulo(1024⋅nSlotsPerFrame⋅nSymPerSlot)
+(1)
+The names of variables have been shortened to sim-
+plify reading the equation (1) (e.g.,numberOfSlotPerFrame
+in [12] is called nSlotSPerFrame in this paper). In (1),
+nSlotsPerFrameand nSymPerSlot represent the number of
+slots in a frame (a frame has a duration of 10 ms) and the
+number of symbols in a slot, respectively.nSlotsPerFrame
+isequalto10 ⋅1slotswhen 𝜇=0andequalto10 ⋅16slotsfor
+𝜇=4,while nSymPerSlotdependsonthenumberofsymbols
+intheslot.Therefore,totransmitthe 𝑁 𝑡ℎpacket,theUEuses
+theradioresourcesdefinedbytheparameters:SystemFrame
+Number (SFN), slot number in the frame, and symbol num-
+ber in the slot. A UE can receive several CG configurations.
+3GPP limits the number of CG configurations assigned to a
+UE to a maximum of 12 configurations in a Bandwidth Part
+(BWP) [8]. A BWP is defined as a set of consecutive RBs
+with specific numerology on a given carrier.
+3. State of the Art
+Thecoordinationofthe5GandTSNschedulersiskeyto
+achieve their effective and efficient integration and meet the
+requirements of Industry 4.0 applications. In the literature
+two main approaches can be identified for this integration.
+Firstly, some works are proposing to address the scheduling
+problemintheTSNnetworktogetherwithpacketscheduling
+in the 5G network. These works formulate an optimization
+problem for joint 5G-TSN scheduling considering the con-
+straintsthatbothnetworksmustmeet[13,14,15].However,
+jointly addressing the scheduling in both networks entails
+a high computational time. For this reason, other studies
+proposetoexecutetheschedulingoftheTSNandthe5Gnet-
+worksinacoordinatedmanner(andnotintegrated),meaning
+they consider shared information between both networks.
+In this case, firstly, the scheduling of the TSN network is
+performed considering the capabilities of the 5G network.
+Subsequently,the5Gnetworkwillschedulethetransmission
+ofTSNpacketsovertheradiochanneltoalignwiththeTSN
+schedulepreviouslydeterminedbytheCNC.Inthiscontext,
+severalstudiesfocusonthedevelopmentofthe5Gscheduler
+to properly manage TSN flows [4, 5, 16, 17, 18].
+Most of the aforementioned works highlight that CG
+and SPS are the optimal scheduling mechanisms to support
+TSN traffic within the 5G network. In the case of UL
+transmissions, a UE may have multiple CG configurations
+to support various services or enhance communication re-
+liability. The 3GPP standards propose creating multiple CG
+configurationswithdifferent timeDomainOffsetforthesame
+UE, and the UE can select the closest CG configuration to
+starttransmittingapacketwithoutwaitingforthenextperiod
+[19, 21]. However, this method involves significant control
+signalingoverheadforactivating/deactivatingdifferentcon-
+figurations. The study reported in [22] proposes to create
+multiple CG configurations to improve the communications
+reliability using k repetitions. The resources used for trans-
+mitting replicas are shared by a limited subset of UEs. In
+[20], an optimal CG selection method is proposed to meet
+both latency and reliability requirements.
+In all the aforementioned studies, the same radio re-
+sources can be allocated to different TSN flows if the pe-
+riodicities of different CGs are not multiples of each other.
+This can lead to simultaneous transmission attempts by dif-
+ferentflows,therebycreatingaschedulingconflictorpacket
+collision (see Figure 1). A predictive scheduler is proposed
+in [23] to avoid conflicts between resource allocations of
+different SPS configurations with different periodicities. It
+dividesthebandwidthintodifferentconsecutivesetsofRBs,
+allowingonlyoneSPSconfigurationwithineachsettoavoid
+scheduling conflicts between different SPS configurations.
+Although these sets are dynamically adjusted, this proposal
+could restrict the number of configurations that can be
+supportedsimultaneously.Thestudyin[24]proposestoop-
+timizethenumberofcreatedCGconfigurationsconsidering
+multipleperiodicities,butspecificdetailsonitsoperationare
+not provided. In [6] and [7], we propose two CG scheduling
+schemesformanagingTSNtrafficinthe5Gnetwork,oneis
+basedonoptimizationpolicies,andtheotheroneisaheuris-
+ticalgorithm.Bothsolutionsaredesignedtoavoidcollisions
+between packets with different periodicities, maximize the
+number of supported TSN flows, and minimize the latency.
+However, both proposals may generate a higher number of
+CG configurations than the limit imposed by the 3GPP [8]
+(12 CG configurations per UE).
+4. 5G NR CG Scheduling for TSN Traffic
+Thissectionpresentsanovel5Gschedulingschemethat
+aimstoguaranteethelatencyanddeterministicrequirements
+of the maximum number of TSN flows in an integrated 5G-
+TSNnetwork.Theproposedschedulingschemeexploitsthe
+information transmitted by the CNC to avoid scheduling
+conflicts among TSN flows with different periodicities. To
+this end, it can configure several CGs for each TSN flow.
+The proposed scheme considers the maximum number of
+CGs that can be configured per UE. To avoid exceeding the
+established maximum number, the scheme proposes the use
+of an activation vector for each CG, enabling the activation
+and deactivation of various CGs configured for each flow.
+This approach helps to avoid conflicts while satisfying the
+maximumnumberofCGconfigurationsthatcanbeassigned
+to a UE following the 3GPP standard and it also reduces
+the signaling messages between the gNB and the UEs. The
+proposed scheme assigns, whenever possible, the same CG
+configurationtopacketsofthesameTSNflow.Inthisway,it
+is possible to reduce the total amount of CG configurations
+required for a single TSN flow, respecting the limit set
+by 3GPP [8]. The proposed new scheduling scheme has
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 3 of 9
+
+=== PDF PAGE 4 ===
+been named Heuristic 3GPP-Compliant Flexible configured
+grAnt Scheduling for TSN traffic (C-FAST).
+In an integrated 5G-TSN network, CNC determines the
+arrival and the departure times of each TSN flow at each
+bridge.GiventhemaximumlatencythateachTSNflowmust
+experienceinthe5Gnetwork( 𝑙5𝐺
+𝑖 ),C-FASTallocatesradio
+resources to ensure packets are received at the output port
+of the virtual 5G bridge before the departure time specified
+by the CNC. We consider𝑁𝐹 TSN flows are transmitted
+through the virtual 5G bridge. Each TSN flow 𝐹𝑖 (with
+𝑖=1,..,𝑁𝐹) transmits packets with size𝑠𝑖𝑧𝑒𝑖 bytes every𝑝𝑖
+ms period. The packet𝑠𝑖𝑧𝑒𝑖 and 𝑝𝑖 can be different for each
+TSN flow. Each packet demands𝑑𝑖 radio resources. The
+packets to be transmitted in a TSN flow𝐹𝑖 are represented
+as 𝑝𝑘𝑡𝑖,𝑗 where 𝑖 indicates the TSN flow𝐹𝑖 and 𝑗 indicates
+the packet number within TSN flow𝐹𝑖 (being 𝑗 ≥ 1). The
+arrival and departure times of a packet𝑝𝑘𝑡𝑖,𝑗 are given by
+𝐴𝑖,𝑗 =𝐴𝑖 + (𝑗 − 1) ⋅ 𝑝𝑖 and 𝐷𝑖,𝑗 = 𝐴𝑖,𝑗 + 𝑙5𝐺
+𝑖 , respectively,
+being 𝐴𝑖 the arrival time of the first packet of flow𝐹𝑖. The
+packet processing time in the UE and gNB are represented
+by 𝑡𝑈 𝐸,𝑡𝑥 and 𝑡𝑔𝑁𝐵,𝑟𝑥, respectively.
+4.1. Activation Vector
+Toavoidaschedulingconflict(Figure1),weproposethe
+use of an activation vector in order to coordinate the access
+toradioresourcesallocatedtomorethanoneTSNflow.The
+proposed activation vector is defined for a period of time
+called Period and the number of elements of the vector is
+equaltothenumberofpacketsforaTSNflowwithin Period
+(𝑁 𝑖
+𝑝𝑘𝑡).Eachelementcantakeavalueequalto1or0.When
+the 𝑗𝑡ℎ elementofthevectorisequalto1(with 𝑗=1,..,𝑁 𝑖
+𝑝𝑘𝑡),
+itmeansthatthisCGconfigurationisusedtotransmitthe 𝑗𝑡ℎ
+packet. If the value of the𝑗𝑡ℎ element of the vector is equal
+to 0, this CG configuration is not used for the transmission
+of the𝑗𝑡ℎ packet.
+We define a CG configuration assigned to a TSN flow
+as 𝐶𝐺 𝑖
+𝑐𝑖
+= {𝑠𝑖
+0,𝑐𝑖
+, 𝑝𝑖
+𝑐𝑖
+, 𝑉 𝑖
+𝑐𝑖
+}, where 𝑠𝑖
+0,𝑐𝑖
+indicates the first
+symbolassignedtothefirstpacketoftheTSNflow 𝐹𝑖within
+Period (with 𝑠𝑖
+0,𝑐𝑖
+≥ 1), 𝑝𝑖
+𝑐𝑖
+indicates the periodicity at
+which the radio resource reservation is repeated, and𝑉 𝑖
+𝑐𝑖
+is
+the activation/deactivation vector. The parameter𝑐𝑖 is the
+cardinal that identifies the CG configuration assigned to the
+TSN flow𝐹𝑖 and it can take a value from 1 to the number
+of CG configurations assigned to that flow (limited to 12).
+The first symbol assigned to the𝑁 𝑡ℎ packet of the TSN
+flow 𝐹𝑖 is calculated as: 𝑠𝑖
+𝑁,𝑐 𝑖
+= ( 𝑠𝑖
+0,𝑐𝑖
++ 𝑁 ⋅ 𝑝𝑖
+𝑐𝑖
+) ⋅ 𝑉 𝑖
+𝑐𝑖
+.
+The parameter𝑝𝑖
+𝑐𝑖
+is equal to the periodicity𝑝𝑖 at which the
+packets of TSN flow𝐹𝑖 arrive at the virtual 5G bridge. The
+vector is defined as𝑉 𝑖
+𝑐𝑖
+= {𝑎𝑖
+𝑐𝑖,𝑗} and𝑗 can be related to𝑁
+as 𝑗 = 𝑁 + 1 − 𝑁 𝑖
+𝑝𝑘𝑡 ⋅ ⌊ 𝑁
+𝑁 𝑖
+𝑝𝑘𝑡
+⌋.
+The use of the activation vector is illustrated in Figure
+2. Figure 2.a shows an example of radio resource allocation
+to different TSN flows. The arrival times of the packets of
+the TSN flow 𝐹1 are represented by an arrow, and their
+𝑑1 radio resource assignment is represented by different
+colors; each color represents the radio resource allocation
+foradifferentCGconfiguration.Theradioresourcesingray
+are assigned to other flows different from flow𝐹1. In this
+example, the TSN flow𝐹1 has received two CG configu-
+rations as illustrated in Figure 2.b and 2.c:𝐶𝐺 1
+1 = {2, 3,
+[110]}representedwithgreencolorand 𝐶𝐺 1
+2 ={3,3,[001]}
+representedwithbluecolor.Whilethe 1𝑠𝑡 and 2𝑛𝑑 packetsof
+𝐹1 are transmitted using the radio resources indicated in the
+𝐶𝐺 1
+1 configuration, the 3𝑟𝑑 packet is transmitted based on
+the radio resources stated by𝐶𝐺 1
+2 configuration.
+Figure 2: Example of the CG configuration definition and the
+use of the activation vector.
+The activation vector is established by the gNB taking
+into account the radio resources allocated for all the TSN
+flows,anditissenttotheUEtogetherwiththeperiodicity 𝑝𝑖
+𝑐𝑖
+and the information about the first assigned OFDM symbol
+𝑠𝑖
+0,𝑐𝑖
+. The UE uses this data to determine the allocated radio
+resources for the transmission of each packet. To this end,
+the UE will use the following expression:
+[ (SFN⋅nSlotsPerFrame⋅nSymPerSlot)
++ (slot number in the f rame ⋅nSymPerSlot)
++ symbol number in the slot] =
+[(timeReferenceSFN⋅nSlotsPerFrame⋅nSymPerSlot
++timeDomainOffset⋅nSymPerSlot + S + N⋅periodicity)
+modulo(1024⋅nSlotsPerFrame⋅nSymPerSlot)]⋅𝑎𝑖
+𝑐𝑖,𝑗
+(2)
+The expression in (2) incorporates the activation vector
+to (1) to indicate which CG configuration is used for the
+transmission of each packet of the TSN flow𝐹𝑖. The acti-
+vation vector allows better and more efficient coordination
+for accessing radio resources across multiple UEs. It also
+minimizes signaling between the UE and the gNB when
+activating or deactivating the CG configurations for each
+UE. Expression (2) incorporates into expression (1) the
+component 𝑎𝑖
+𝑐𝑖,𝑗 of the vector𝑉 𝑖
+𝑐𝑖
+. 𝑎𝑖
+𝑐𝑖,𝑗 corresponds to the
+packet 𝑝𝑘𝑡𝑖,𝑗 of the flow 𝐹𝑖 within Period. As 𝑗 can be
+related to 𝑁, 𝑎𝑖
+𝑐𝑖,𝑗 corresponds to packet 𝑁. When a UE
+has to transmit a new packet, it calculates the𝑠𝑖
+𝑁,𝑐 𝑖
+for all
+𝑐𝑖 defined by flow𝐹𝑖. Then, the UE will use the resources
+allocated by𝐶𝐺 𝑖
+𝑐𝑖
+only if𝑎𝑖
+𝑐𝑖,𝑗 = 1. In Figure 2, for𝑁 = 5,
+𝑠1
+5,1 = (2+5 ⋅3)⋅𝑎1
+1,2 = 17 ⋅0 = 0 and 𝑠1
+5,2 = (3+5 ⋅3)⋅𝑎1
+2,2 =
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 4 of 9
+
+=== PDF PAGE 5 ===
+18⋅1 = 18,then 𝑑1 = 2 radioresourcesinOFDMsymbol18,
+determined by𝐶𝐺 1
+2, are used to transmit the𝑁 = 5 packet.
+4.2. C-FAST
+The operation of C-FAST is described in Algorithm 1.
+First, the duration ofPeriod is calculated considering the
+packetsarrivalpatternthatisrepeatedovertime.Thispattern
+iscalculatedastheleastcommonmultipleofthetransmitted
+packets periodicities in each TSN flow𝐹𝑖 and it is called
+Hyperperiod or HP, i.e., HP=lcm(𝑝𝑖) and Period = HP.
+Sincethepacketarrivalstothevirtual5Gbridgerepeatevery
+HP, C-FAST allocates radio resources to packets within the
+firstHP.Theschedulingsolutionachievedforthefirst HPis
+repeated in the following periods of durationHP.
+In order to reduce the computational time, C-FAST
+divides the scheduling problem into several sub-problems
+(line 1 in Algorithm 1). To this end, it separates the packets
+within HP in 𝐺𝑧 groups (with 𝑧 = 1,..,𝑁𝐺). Each group
+contains the packets whose transmission could overlap in
+time according to their arrival and departure time to the 5G
+network. The maximum departure time of packet𝑝𝑘𝑡𝑖,𝑗 is
+equalto 𝐴𝑖,𝑗 + 𝑙5𝐺
+𝑖 .Then,twopackets 𝑝𝑘𝑡𝑖,𝑗 and 𝑝𝑘𝑡𝑚,𝑛 from
+different flows 𝐹𝑖 and 𝐹𝑚 can overlap if 𝐴𝑖,𝑗 ≤ 𝐴𝑚,𝑛 ≤
+𝐴𝑖,𝑗 + 𝑙5𝐺
+𝑖 or 𝐴𝑖,𝑗 ≤ 𝐴𝑚,𝑛 + 𝑙5𝐺
+𝑚 ≤ 𝐴𝑖,𝑗 + 𝑙5𝐺
+𝑖 .
+C-FAST performs the allocation of radio resources to
+the packets contained in each𝐺𝑧 group separately. First,
+it calculates the number𝑑𝑖 of radio resources required by
+each packet based on the Modulation and Coding Scheme
+(MCS) to be used (see equation (3)). The amount of data to
+transmitiscalculatedasthesumoftheTransportBlockSize
+(TBS) and the Cyclic Redundancy Check (CRC). The TBS
+(inbytes)isthesmallestsizeintable5.1.3.2of[25]capable
+of transmitting a packet of𝑠𝑖𝑧𝑒𝑖+header, where theheader
+refers to the Ipv4 header. The MCS is defined by the coding
+rate 𝑅andthemodulationorder 𝑄𝑚. 𝑁𝑠𝑐,𝑅𝐵 isthenumberof
+subcarrierswithinanRBinthe5GNRgridwhichisequalto
+12. Once𝑑𝑖 is known, C-FAST calculates the number𝑑𝑆
+𝑖 of
+OFDM symbols and the number𝑑𝑅
+𝑖 of RBs it must allocate
+to each packet in the TSN flow𝐹𝑖 to satisfy the demanded
+radio resources𝑑𝑖.
+𝑑𝑖 =
+⌈ [𝑡𝑏𝑠𝑖(𝑠𝑖𝑧𝑒𝑖+ℎ𝑒𝑎𝑑𝑒𝑟)+𝐶𝑅𝐶 ]⋅8
+𝑅⋅𝑄𝑚⋅𝑁𝑠𝑐,𝑅𝐵
+⌉
+(3)
+In order to minimize the experienced latency, we con-
+sider that the number of symbols allocated for packet trans-
+mission is the minimum possible based on𝑑𝑖. Therefore, it
+allocates 𝑑𝑅
+𝑖 = 𝑑𝑖 RBs in an OFDM symbol (𝑑𝑆
+𝑖 = 1 with
+𝑡𝑠𝑦𝑚 ms OFDM symbol duration) when𝑑𝑖 is less than the
+numberofRBsavailableinthebandwidth( 𝑅𝐵𝑊),i.e.,when
+𝑑𝑖 ≤ 𝑅𝐵𝑊. Whereas, if𝑑𝑖 > 𝑅 𝐵𝑊, C-FAST will assign
+𝑑𝑅
+𝑖 = 𝑅𝐵𝑊 RBs in𝑑𝑆
+𝑖 = ⌈𝑑𝑖∕𝑅𝐵𝑊 ⌉OFDM symbols.
+Subsequently,C-FASTtriestofindaschedulingsolution
+in which all packets in the𝐺𝑧 group receive radio resources
+for transmission while meeting their latency requirements
+𝑙5𝐺
+𝑖 . To reduce the amount of created CG configurations,
+C-FAST tries to serve the maximum number of packets of
+a TSN flow 𝐹𝑖 using the same CG configuration. In this
+context, C-FAST allocates radio resources for each packet
+within 𝐺𝑧 group through an iterative process (lines 6-34 of
+Algorithm1).Inthefirstiteration,C-FASTgoesthroughall
+theTSNflowsin 𝐺𝑧 accordingtotheirlatencyrequirements
+𝑙5𝐺
+𝑖 from lowest to highest (lines 8-11 of Algorithm 1). For
+each TSN flow𝐹𝑖, C-FAST allocates to the first packet the
+first available𝑑𝑅
+𝑖 RBs in 𝑑𝑆
+𝑖 consecutive symbols after the
+packetisreceivedintheUEanditisprocessed( 𝐴𝑖,𝑗 +𝑡𝑈 𝐸,𝑡𝑥).
+Based on the allocated resources, C-FAST creates𝐶𝐺 𝑖
+1 and
+reservesradioresourcesperiodicallywithaperiodicityequal
+to 𝑝𝑖
+𝑐𝑖
+(line 5 of Algorithm 2) for this TSN flow. C-FAST
+checks if other packets of the same TSN flow𝐹𝑖 can be
+transmitted using𝐶𝐺 𝑖
+1, i.e., it checks if the radio resources
+reservedwith 𝐶𝐺 𝑖
+1forthetransmissionofthe 𝑗𝑡ℎpackethave
+been allocated to a different TSN flow previously (lines 15-
+24 of Algorithm 2). If this is the case, the𝑎𝑖
+𝑐𝑖,𝑗 element of
+the activation vector is set to 0, and to 1 otherwise (line 19
+of Algorithm 2). The packets of the TSN flow𝐹𝑖 that can
+betransmittedwiththeradioresourcesindicatedinthe 𝐶𝐺 𝑖
+1
+configuration are removed from𝐺𝑧.
+After going through all the TSN flows in𝐺𝑧, C-FAST
+checks if there are packets within𝐺𝑧 that have not allocated
+radio resources (lines 11-14 of Algorithm 1). If this is the
+case, C-FAST selects the packet within𝐺𝑧 with the most
+restrictive 𝑙5𝐺
+𝑖 that arrives first at the virtual 5G bridge.
+Then, C-FAST allocates the first available radio resources
+to this packet following Algorithm 2 and creates a new
+𝐶𝐺 𝑖
+𝑐𝑖
+configuration. Then, it checks whether the rest of the
+packets of the same TSN flow𝐹𝑖 can be transmitted using
+𝐶𝐺 𝑖
+𝑐𝑖
+configuration. If yes, the activation vector is updated,
+otherwise, this packet is added again to the𝐺𝑧 group. This
+processisrepeateduntilallpacketsofallTSNflowsincluded
+in 𝐺𝑧 group have a CG configuration assigned to them.
+Ifitisnotpossibletoallocateradioresourcestoapacket
+𝑝𝑘𝑡𝑖,𝑗 complying with the latency requirement (lines 12-14
+of Algorithm 2), C-FAST tries to find a different solution
+that can serve all the packets of all TSN flows. To this
+end,theproposedschedulingrestartstheschedulingprocess
+(executes a new iteration). Only those packets that received
+radio resources just before the deadline will maintain the
+radio resources previously allocated. When this happens,
+these packets are included in the 𝐺𝐹𝑧 group (line 26 in
+Algorithm 2). Then, at the beginning of a new iteration, C-
+FASTreestablishestheinitialgroup 𝐺𝑧ofpackets.Fromthis
+initial group, it deletes the packets included in𝐺𝐹𝑧 (lines
+25-26 in Algorithm 1). Subsequently, it deletes all the CG
+configurations and associated vectors for all the packets in-
+cludedin 𝐺𝑧(lines27-28ofAlgorithm1).Consequently,the
+packets included in𝐺𝑧 must receive radio resources again.
+Inthisnewiteration,thefirstpackettoreceiveresourceswill
+be the packet that could not receive radio resources in the
+previous iteration, which is also included in the𝐺𝐹𝑧 group.
+The rest of the packets will be attended in order based on
+theirlatencyrequirement 𝑙5𝐺
+𝑖 .OnceC-FASTfindsasolution
+that meets the requirements of all packets in the current𝐺𝑧
+group,itstartsallocatingresourcesforthepacketsofthenext
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 5 of 9
+
+=== PDF PAGE 6 ===
+Algorithm 1:C-FAST Scheduling
+Input : TSN flows𝐹𝑖 ∀𝑖
+Output: Created 𝐶𝐺 𝑖
+𝑐𝑖 ∀𝑖, 𝑐𝑖
+1 Calculate HPand create𝐺𝑧 groups
+2 for 𝑧 ← 1to 𝑁𝐺
+3 Calculate 𝑑𝑅
+𝑖 and 𝑑𝑆
+𝑖 for each packet in𝐺𝑧
+4 Initialize 𝑖𝑡𝑒𝑟 = 0, 𝐺𝐹𝑧 = ∅, 𝑚 = {𝑖}, 𝑐𝑖 = 1 ∀ 𝑖in 𝐺𝑧
+5 𝑁𝑝𝑘𝑡 = number of packets in𝐺𝑧
+6 while 𝑖𝑡𝑒𝑟 < ∞
+7 while (𝑚 ≠ ∅) ∣ (𝐺𝑧 ≠ ∅)
+8 if 𝑚 ≠ ∅
+9 𝑝𝑘𝑡𝑖,𝑗 = first packet with lower𝑙5𝐺
+𝑖 in 𝐺𝑧 with 𝑖 ∈ 𝑚
+10 𝑚 = 𝑚 − {𝑖}
+11 else
+12 𝑝𝑘𝑡𝑖,𝑗 = first packet with lower𝑙5𝐺
+𝑖 in 𝐺𝑧
+13 Find new CG for𝐹𝑖 (𝑐𝑖++)
+14 end
+15 [𝐺𝑧, 𝐶𝐺𝑖
+𝑐𝑖 , 𝑁𝑝𝑘𝑡, 𝐺𝐹𝑧] = NewCG (Algo. 2)
+16 if 𝐶𝐺 𝑖
+𝑐𝑖 = ∅
+17 𝑖𝑡𝑒𝑟++ and Goto line 20
+18 end
+19 end
+20 if 𝐶𝐺 𝑖
+𝑐𝑖= ∅
+21 if number of packet in𝐺𝐹𝑧 + 𝐺𝑧 = 𝑁𝑝𝑘𝑡
+22 Goto line 35
+23 else
+24 𝐺𝐹𝑧 = 𝐺𝐹𝑧 + {𝑝𝑘𝑡𝑖,𝑗 }
+25 Reinitiate 𝐺𝑧 and 𝑁𝑝𝑘𝑡
+26 𝐺𝑧 = 𝐺𝑧 − 𝐺𝐹𝑧
+27 Free allocated resources to packets in𝐺𝑧
+28 Update all𝐶𝐺 𝑖
+𝑐𝑖 (erase 𝐶𝐺 𝑖
+𝑐𝑖 if 𝑉 𝑖
+𝑐𝑖 = ∅)
+29 Goto line 13
+30 end
+31 else
+32 Goto line 35
+33 end
+34 end
+35 if 𝐺𝑧 ≠ ∅
+36 No feasible, then stop scheduling, Goto line 38
+37 end
+38 end
+𝐺𝑧 group. The scheduling process is finalized either when
+there is no feasible solution to the problem (i.e. there are
+not enough radio resources available to allocate all packets
+meeting their latency requirements) or when all the packets
+in theHP are scheduled.
+5. Reference Schemes
+The study reported in [6] proposes O-FAST (Optimum
+FlexibleconfiguredgrAntSchedulingforTSNtraffic),a5G
+CG scheduling scheme that uses optimization processes to
+increase the number of TSN flows supported within the 5G
+network while reducing the experienced latency. The same
+objective is sought with the H-FAST (Heuristic Flexible
+configured grAnt Scheduling for TSN traffic) proposal in
+[7], but H-FAST is based on a heuristic problem and has,
+therefore,alowercomputationaltime.SimilarlytoC-FAST,
+both scheduling schemes calculate theHP and address the
+scheduling for packets withinHP; the solution achieved is
+repeated in successive periods of durationHP. Both ref-
+erence schemes allocate the available radio resources that
+minimize the experienced latency for each packet. From the
+allocatedresourcesforeachpacket,anewCGconfiguration
+iscreatedthatreservesradioresourceswithaperiodicity HP
+for packets of the same flow𝐹𝑖. As a result, the reference
+schemes generate as many CG configurations for each TSN
+Algorithm 2:New CG
+Input : 𝑝𝑘𝑡𝑖,𝑗, 𝑐𝑖, 𝐺𝑧, 𝑑𝑅
+𝑖 and 𝑑𝑆
+𝑖
+Output: 𝐺𝑧, 𝐶𝐺𝑖
+𝑐𝑖 , 𝑁𝑝𝑘𝑡, 𝐺𝐹𝑧
+1 Initialize 𝐺𝑎𝑢𝑥 = ∅
+2 𝑠𝑎𝑢𝑥 = first OFDM symbol after𝐴𝑖,𝑗 + 𝑡𝑈 𝐸,𝑡𝑥
+3 while (𝑠𝑎𝑢𝑥 + 𝑑𝑆
+𝑖 − 1)⋅𝑡𝑠𝑦𝑚 ≤ 𝐴𝑖,𝑗 + 𝑙5𝐺
+𝑖 − 𝑡𝑔𝑁𝐵,𝑟𝑥
+4 if there are free𝑑𝑅
+𝑖 RBs in𝑠𝑎𝑢𝑥 until 𝑠𝑎𝑢𝑥 + 𝑑𝑆
+𝑖 − 1 symbols
+5 Create 𝐶𝐺 𝑖
+𝑐𝑖 = {𝑠𝑖
+0,𝑐𝑖
+, 𝑝𝑖
+𝑐𝑖 , 𝑉 𝑖
+𝑐𝑖} with
+𝑠𝑖
+0,𝑐𝑖
+= 𝑠𝑎𝑢𝑥 − (𝑗 − 1) ⋅ 𝑝𝑖, 𝑝𝑖
+𝑐𝑖 = 𝑝𝑖, 𝑎𝑖
+𝑐𝑖 ,𝑗 = 1 and
+𝑎𝑖
+𝑐𝑖,𝑚 = 0, ∀𝑚 ≠ 𝑗
+6 𝐺𝑧 = 𝐺𝑧 − {𝑝𝑘𝑡𝑖,𝑗 }
+7 Goto line 15
+8 else
+9 𝑠𝑎𝑢𝑥++
+10 end
+11 end
+12 if (𝑠𝑎𝑢𝑥 + 𝑑𝑆
+𝑖 − 1)⋅𝑡𝑠𝑦𝑚 > 𝐴 𝑖,𝑗 + 𝑙5𝐺
+𝑖 − 𝑡𝑔𝑁𝐵,𝑟𝑥
+13 𝐶𝐺 𝑖
+𝑐𝑖 = ∅ and Goto line 30
+14 end
+15 while there are𝐹𝑖 packets in𝐺𝑧
+16 𝑝𝑘𝑡𝑖,𝑗 = packet from𝐹𝑖 with lower𝐴𝑖,𝑗 in 𝐺𝑧
+17 𝑠𝑎𝑢𝑥 = 𝑠𝑖
+0,𝑐𝑖
++ (𝑗 − 1) ⋅ 𝑝𝑖
+𝑐𝑖
+18 if there are free𝑑𝑅
+𝑖 RBs in𝑠𝑎𝑢𝑥 until 𝑠𝑎𝑢𝑥 + 𝑑𝑆
+𝑖 − 1 symbols
+19 Update 𝑉 𝑖
+𝑐𝑖 with 𝑎𝑖
+𝑐𝑖,𝑗 = 1
+20 else
+21 𝐺𝑎𝑢𝑥 = 𝐺𝑎𝑢𝑥 + {𝑝𝑘𝑡𝑖,𝑗 }
+22 end
+23 𝐺𝑧 = 𝐺𝑧 − {𝑝𝑘𝑡𝑖,𝑗 }
+24 end
+25 if (𝑠𝑖
+0,𝑐𝑖
++ 𝑑𝑆
+𝑖 − 1)⋅𝑡𝑠𝑦𝑚 = 𝐴𝑖,1 + 𝑙5𝐺
+𝑖 − 𝑡𝑔𝑁𝐵,𝑟𝑥
+26 𝐺𝐹𝑧 = 𝐺𝐹𝑧 + {the 𝑝𝑘𝑡𝑖,𝑗 packets in𝐹𝑖 with 𝑎𝑖
+𝑐𝑖,𝑗 = 1 ∀ 𝑗}
+27 else
+28 𝑁𝑝𝑘𝑡 = 𝑁𝑝𝑘𝑡−(number of packets in𝐹𝑖 with 𝑎𝑖
+𝑐𝑖,𝑗 = 1 ∀ 𝑗)
+29 end
+30 𝐺𝑧 = 𝐺𝑧 + 𝐺𝑎𝑢𝑥
+flow as the number of TSN flow𝐹𝑖 packets are inHP. This
+behavior is very different from that proposed by C-FAST;
+C-FAST sacrifices latency in order to meet the maximum
+number of CG configurations that can be allocated to a UE
+following 3GPP standard.
+Figure 3 illustrates the difference between O-FAST, H-
+FAST, and C-FAST. In this example, H-FAST and O-FAST
+create two CG configurations with anHP periodicity for
+flow𝐹1.Withthisresourceallocation,H-FASTandO-FAST
+minimize the average latency experienced by packets. On
+theotherhand,C-FASTgeneratesasingleCGconfiguration
+for both packets of TSN flow𝐹1 within theHP since it is
+designed with the objective of reducing the number of CG
+configurations.Inthiscase,theradioresourcesassignedvia
+Figure 3: Example of scheduling solution when applying H-
+FAST, O-FAST and C-FAST.
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 6 of 9
+
+=== PDF PAGE 7 ===
+this CG configuration are repeated with a periodicity equal
+to 𝑝1, which is the rate at which TSN flow𝐹1 packets arrive
+at the virtual 5G bridge.
+The proposed scheduling scheme is also compared with
+acommon5Gconfiguredgrantschedulingscheme(referred
+toasreferenceschemeorRef.).Thisschemecreatesonlyone
+CGconfigurationforeachTSNflow 𝐹𝑖,andtheresourcesare
+repeated with a periodicity equal to𝑝𝑖 (e.g. [4, 5]).
+6. Evaluation Scenario
+Weconsidera5Gprivatenetworkdeployedinanindus-
+trialplantthatmustcoordinateitsoperationwithaTSNnet-
+work to provide connectivity for a closed-loop supervisory
+controller application. Within this context, sensors (𝑆1, 𝑆2,
+...) periodically transmit TSN flows containing monitoring
+datatoaProgrammableLogicController(PLC),whichthen
+generates commands for the actuator A [26]. The sensors
+create 𝑁𝐹 TSN flows (ranging between 10 and 30) that are
+transmitted to the PLC through TSN bridges and the virtual
+5G bridge (in the UL direction) (see Figure 4).
+EachTSNflow 𝐹𝑖 transmitspacketsof 𝑠𝑖𝑧𝑒𝑖 ∈[40,250]
+bytes every 𝑝𝑖 ∈ [4, 9] ms period, and these packets must
+bereceivedatthePLCwithinaboundedend-to-endlatency
+(𝑙𝑒2𝑒
+𝑖 ) which is equal to 4 ms. Based on the analysis in [27],
+the time instant at which the TSN packet arrives at the 5G
+bridge 𝐴𝑖,𝑗 and the maximum latency that this packet may
+experiencewithinthe5Gbridge 𝑙5𝐺
+𝑖 arecalculatedusingthe
+formulas (4) and (5), respectively.
+𝐴𝑖,𝑗 = 𝑙𝑠𝑒𝑛𝑠𝑜𝑟 + 𝑙𝑙𝑖𝑛𝑘𝑖 + 𝑙𝑇 𝑆𝑁 𝑖 + 𝑙𝐷𝑆−𝑇 𝑇 (4)
+𝑙5𝐺
+𝑖 ≤ 𝑙𝑒2𝑒
+𝑖 − 𝐴𝑖,𝑗 − 𝑙𝑙𝑖𝑛𝑘𝑖 − 𝑙𝑇 𝑆𝑁 𝑖 − 𝑙𝑁𝑊 −𝑇 𝑇 − 𝑙𝐿𝑃 𝐶 (5)
+where 𝑙𝑠𝑒𝑛𝑠𝑜𝑟 and 𝑙𝐿𝑃 𝐶 denote the application process-
+ing time at the sensor and PLC, respectively,𝑙𝐷𝑆−𝑇 𝑇 and
+𝑙𝑁𝑊 −𝑇 𝑇 are the processing times at the DS-TT and NW-
+TT, while 𝑙𝑙𝑖𝑛𝑘𝑖 and 𝑙𝑇 𝑆𝑁𝑖 are the latency experienced by
+a TSN flow due to propagation across links and traversing
+TSN bridges.
+Figure 4: Evaluation scenario.
+The private 5G network is set up with a bandwidth of
+20 MHz and a numerology of 1 (SCS = 30 kHz) [28]. The
+UEs maintain Line of Sight conditions with the gNB and a
+fixedMCSvalueof12fromTable1in[25]isselected.This
+choice guarantees a favorable balance between robustness
+and spectral efficiency.
+7. Evaluation
+This section compares the performance of the C-FAST
+proposalagainst thereferenceschemes describedinSection
+5. This analysis has been performed in a computer with an
+Intel(R)Core(TM)i7-1165G7CPU@2.80GHzand32GB
+RAM using Matlab.
+7.1. Reliability
+Figure5.adepictsthepercentageofsatisfactoryschedul-
+ing solutions as a function of the number of TSN flows
+(𝑁𝐹). A solution is satisfactory if all data packets of all
+TSN flows have radio resources allocated that satisfy their
+latency requirements and avoid scheduling conflicts. Figure
+5.ashowsthatC-FASTsolvesanequalnumberofscheduling
+problemscomparedwithH-FASTandO-FAST(thenumber
+ofsatisfactoryschedulingsolutionsisslightlyhigherwithO-
+FAST only when𝑁𝐹=30 thanks to the use of the optimiza-
+tion techniques). Furthermore, C-FAST obtains solutions
+for a greater number of scheduling problems compared to
+commonly used 5G configured grant scheduling schemes
+(denoted as Ref.). This difference is due to the fact that the
+resource allocations made with the third reference scheme
+(Ref.) ensures no overlap in time and frequency for radio
+resourcesassignedonlyforthefirstpacketofeachTSNflow.
+However, the lack of scheduling conflict cannot be guaran-
+teed for the subsequent packets. This can lead to conflicts in
+the allocation of radio resources to packets transmitted with
+different periodicities.
+Figure5.bshowsthepercentageofpacketsexperiencing
+collisions due to simultaneous assignments for different
+scheduling schemes. C-FAST, O-FAST, and H-FAST solve
+the problem of scheduling conflicts but not the reference
+5G CG scheduling scheme. For example, with the reference
+scheme, 13% of the packets experience packet collisions
+whenthereare25TSNflows,sincethereferenceschemecre-
+atesasingleCGconfigurationforeachflow.Thispercentage
+is considerably high considering that industrial applications
+mayrequirecommunicationserrorprobabilitiesbelow 10−9
+[26].
+10 15 20 25 30
+0
+50
+100%
+Ref.
+O-FAST
+H-FAST
+C-FAST
+10 15 20 25 30
+0
+10
+20
+30
+40%
+Ref.
+O-FAST
+H-FAST
+C-FAST
+Figure 5: a) Percentage of satisfactory scheduling solutions; b)
+Percentage of packet collisions.
+7.2. Created CG configurations
+Table 1 shows the maximum number of CG configu-
+rations generated per TSN flow using different scheduling
+schemes, and the percentage of UEs that are assigned with
+more than 12 CGs, and hence do not comply with the
+limit established by 3GPP [8]. Table 1 shows that C-FAST
+complieswiththeupperlimitofCGconfigurationsimposed
+by 3GPP in all evaluated scenarios, while the maximum
+numberofCGconfigurationsassignedtoUEusingO-FAST
+and H-FAST increases to 72, significantly surpassing the
+limit (12 CGs).
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 7 of 9
+
+=== PDF PAGE 8 ===
+Table 1
+Created CG configurations as a function of𝑁𝐹
+Scheduling
+Schemes
+Number of TSN flows (NF)
+10 15 20 25 30
+Max 𝐶𝐺 𝑖
+𝑐𝑖
+assigned to UE
+O-FAST 72 72 72 72 72
+H-FAST 72 72 72 72 72
+C-FAST 3 4 5 6 7
+% of UEs with
+𝑐𝑖 >12
+O-FAST 26 32 26 30 20
+H-FAST 15 21 20 23 17
+C-FAST 0 0 0 0 0
+Figure 6 shows a box plot representing the number of
+CG configurations created for the UEs when transmitting
+𝑁𝐹 = 25 TSN flows. The red line plot represents the
+median number of created CGs, while the lower and upper
+edgesoftheboxcorrespondtothe25thand75thpercentiles,
+respectively. The red crosses represent the number of CGs
+created when it is above the 75th percentile. The black stars
+represent the upper limit set by 3GPP (12 CGs). Figure 6
+showsthatthemediannumberofCGconfigurationscreated
+per UE by O-FAST and H-FAST meet the limit established
+by 3GPP when transmitting𝑁𝐹 = 25 TSN flows. However,
+upto30%and23.3%ofUEs,respectively,receivemoreCG
+configurations than the limit specified in 3GPP standards
+when using O-FAST and H-FAST. On the other hand, C-
+FAST complies with this limit for all UEs.
+O-FAST H-FAST C-FAST
+20
+40
+60#CGs
+Figure 6: Number of created CG configurations when trans-
+mitting 𝑁𝐹=25 TSN flows.
+7.3. Latency
+Figure 7 compares the average latency experienced by
+the TSN packets when using the proposed and reference
+scheduling schemes as a function of the number of TSN
+flows. The figure also depicts the most restrictive𝑙5𝐺 la-
+tency requirement. Results in Figure 7 only consider the
+schedulingproblemsforwhichthe5GCGreferencescheme
+achieves a conflict-free solution to ensure a fair comparison
+between the different scheduling schemes. Figure 7 shows
+that, although O-FAST and H-FAST result in lower laten-
+cies, C-FAST satisfies the latency requirement𝑙5𝐺 for all
+TSN flows. The lower latencies observed with H-FAST are
+due to the fact that H-FAST employs more CG configura-
+tions than C-FAST to avoid scheduling conflicts. O-FAST
+alsoachieveslowerlatencyvaluessinceO-FASTisbasedon
+anoptimizationproblemdesignedtominimizethelatencyat
+the cost of the number of CG configurations (Table 1) and
+computational time (Section 7.4).
+Figure 7 shows that C-FAST and the 5G CG reference
+scheme achieve the same latency. This outcome was antic-
+ipated because if the reference scheme provides a satisfac-
+tory solution, then C-FAST will solely utilize a single CG
+configuration for each TSN flow and will hence experience
+thesamelatencyaswiththereferencescheme.However,we
+should remind that Figure 7 is derived only considering the
+schedulingproblemswherethereferenceschemeachievesa
+satisfactory solution, and this is achieved for a significantly
+lowerpercentageofschedulingproblemsthanC-FAST(Fig-
+ure 5).
+10 15 20 25 30
+0
+0.5
+1
+1.5
+2
+2.5
+Figure 7: Average latency as a function of𝑁𝐹 flows.
+7.4. Computational Time
+It is important to highlight that TSN networks can be
+reconfigured in runtime to enable a faster reconfiguration
+and facilitate the dynamic inclusion of new devices into the
+TSN network [2]. In this context, the time required for 5G
+scheduling schemes to find a solution is crucial for the inte-
+gration of 5G networks with a runtime reconfigurable TSN
+network. Figure 8 reports the average computational time
+necessary for each scheduling scheme to solve the resource
+allocation problems. The figure shows that the reference
+scheme presents the lowest computational time while O-
+FASTexhibitsthehighestcomputationaltime.Figure8also
+shows that C-FAST incurs a slightly higher computational
+time than H-FAST; however, this time remains low. For
+instance,inthescenariowhere15TSNflowsaretransmitted,
+C-FAST and H-FAST solve the scheduling problem in 37
+ms and 30 ms, respectively, while O-FAST needs 309 s. As
+the number of flows increases, the average computational
+time also increases. In the case of C-FAST and H-FAST,
+the average computational time reaches 80 ms and 52 ms,
+respectively, when 30 TSN flows are transmitted, while O-
+FAST reaches up to 6h 44 minutes.
+Thereferenceschemeachievesthelowestcomputational
+time but exhibits significantly lower performance in terms
+of satisfactorily solving the resource allocation problems.
+While O-FAST achieves slightly better satisfaction perfor-
+mance than H-FAST and C-FAST (Figure 5) in scenarios
+with a higher number of TSN flows and lower latency, H-
+FAST, and C-FAST offer a much better compromise be-
+tween performance and computational time, in particular as
+thenumberofTSNflowsincrease.C-FASTrequiresslightly
+more computational time than H-FAST, although the time
+remainslow[2].Mostimportantly,C-FASTrequiresalower
+number of CG configurations and is the scheduling solution
+that fully complies with 3GPP requirements concerning the
+maximumnumberofCGconfigurationscreatedforeachUE.
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 8 of 9
+
+=== PDF PAGE 9 ===
+10 15 20 25 30
+100
+105
+Figure 8: Average computational time (in seconds) to allocate
+radio resources based on different scheduling schemes.
+8. Conclusions
+Thispaperhaspresentedandevaluatedanewconfigured
+grant 5G scheduling scheme C-FAST for an effective inte-
+gration of 5G and TSN while respecting the 3GPP standard
+in terms of the maximum number of configured grants per
+UE possible. C-FAST defines an activation vector that is
+usedbytheUEstoactivatetheCGconfigurationsonlywhen
+needed, avoiding possible scheduling conflicts between the
+same radio resource assignment for different UEs or TSN
+flows.TheresultsdemonstratethatC-FASTenablesmultiple
+UEs transmitting TSN flows with different periodicities to
+access radio resources in a coordinated manner reducing
+scheduling conflicts and improving the reliability of 5G
+communications supporting TSN. C-FAST offers the best
+compromise in terms of reliability, latency, computational
+time, and the required number of CG configurations, and
+is the only proposal that is compliant with the limitation in
+termsofthenumberofCGsperUEestablishedbythe3GPP
+standard.
+Acknowledgement
+ThisworkwasfundedbytheGrantPID2021-126431OB-
+I00fromMCIN/AEI/10.13039/501100011033andby“ERDF
+A way of making Europe.” Additionally, it received support
+from the Generalitat de Catalunya through grant 2021 SGR
+00770, the European Union’s Horizon Europe Research
+and Innovation Programme under the ZeroSWARM project
+(No.101057083),andMCIN/AEI/10.13039/501100011033
+through project PID2020-115576RB-I00. Further funding
+wasprovidedbytheGeneralitatValenciana(CIGE/2022/17)
+and the SONETO project under the ELKARTEK research
+programme of the Basque Government (Spain).
+References
+[1] 5G-ACIA, 5G for Connected Industries and Automation, 2019.
+[2] M. L. Raagaard, et al., “Runtime reconfiguration of time-sensitive
+networking (TSN) schedules for Fog Computing,” in proc.IEEE Fog
+World Congress (FWC), Santa Clara, CA, USA, 2017, pp. 1-6.
+[3] J. García-Morales, et al., “Latency-Sensitive 5G RAN Slicing for
+Industry 4.0,” inIEEE Access, vol. 7, pp. 143139-143159, 2019.
+[4] Y. Cai,et al., “Dynamic QoS mapping and adaptive semi-persistent
+scheduling in 5G-TSN integrated networks,” inChina Communica-
+tions, vol. 20, no. 4, pp. 340-355, 2023.
+[5] M. Yang,et al., “An Uplink Transmission Scheme for TSN Service
+in 5G Industrial IoT,” in proc.IEEE International Conference on
+Information and Communication Technology Convergence (ICTC),
+Jeju, Korea (South), 2020, pp. 902-904.
+[6] M. C. Lucas-Estañ, et al., “Configured Grant Scheduling for the
+Support of TSN Traffic in 5G and Beyond Industrial Networks,” in
+proc. 98th IEEE Vehicular Technology Conference (VTC2023-Fall),
+Hong Kong, Hong Kong, 2023, pp. 1-5.
+[7] A. Larrañaga, et al., “5G Configured Grant Scheduling for 5G-TSN
+IntegrationfortheSupportofIndustry4.0,”inproc. 18thIEEEWire-
+lessOn-DemandNetworkSystemsandServicesConference(WONS) ,
+Madonna di Campiglio, Italy, 2023, pp. 72-79.
+[8] 3GPP TSG RAN, “NR and NG-RAN Overall Description; Stage 2,”
+Rel. 17, TS 38.300, v17.5.0, 2023.
+[9] IEEE, IEEE 802.1Q: Standard for Local and Metropolitan Area
+Networks – Bridges and Bridged Networks, 2018.
+[10] 3GPP TSG RAN, “System Architecture for the 5G System (5GS),”
+Rel. 17, TS 23.501, v17.3.0, 2023.
+[11] 3GPP TSG RAN, “Physical channels and modulation,” Rel. 17, TS
+38.211, v17.5.0, 2023.
+[12] 3GPP TSG RAN, “Medium Access Control (MAC) protocol specifi-
+cation,” Rel. 17, TS 38.321, v17.6.0, 2023.
+[13] D. Ginthör,et al., “End-to-end Optimized Joint Scheduling of Con-
+verged Wireless and Wired Time-Sensitive Networks,” in proc.25th
+IEEE International Conference on Emerging Technologies and Fac-
+tory Automation (ETFA), Vienna, Austria, 2020, pp. 222-229.
+[14] D. Ginthor,et al., “Robust End-to-End Schedules for Wireless Time-
+Sensitive Networks under Correlated Large-scale Fading,” in17th
+IEEE International Conference on Factory Communication Systems
+(WFCS), Linz, Austria, 2021, pp. 115–122.
+[15] X.Wang, etal.,“ReinforcementLearning-BasedParticleSwarmOp-
+timization for End-to-End Traffic Scheduling in TSN-5G Networks,”
+inIEEE/ACMTransac.onNetworking ,vol.31,no.6,pp.3254-3268,
+2023.
+[16] J.Yang, etal.,“TrafficSchedulingfor5G-TSNIntegratedSystems,”in
+proc. International Symposium on Wireless Communication Systems
+(ISWCS), Hangzhou, China, 2022, pp. 1-6.
+[17] D. Ginthör, et al., “5G RAN Slicing for Deterministic Traffic,” in
+proc. IEEE Wireless Communications and Networking Conference
+(WCNC), Nanjing, China, 2021, pp. 1-6.
+[18] D. Krummacker,et al., “Analysis of 5G Channel Access for Collab-
+oration with TSN Concluding at a 5G Scheduling Mechanism,” in
+Network, vol. 2, no. 3, pp. 440–455, 2022.
+[19] 3GPP TSG RAN WG1 #97, “Enhanced UL configured grant trans-
+missions for URLLC,” R1-1906151, Reno, USA, 2019.
+[20] A. Gunturu, et al., “Optimal Configured Grant Selection Method
+for NR Rel-16 Uplink URLLC,” in proc.IEEE GLOBECOM,Taipei,
+Taiwan, 2020, pp. 1-6.
+[21] 3GPP TSG RAN WG1, “Enhanced UL transmission with configured
+grant for URLLC,” R1-1809165, Gothenburg, Sweden, 2018.
+[22] Trung-Kien Le,et al., “Enhancing URLLC Uplink Configured-grant
+Transmissions,” in proc.IEEE VTC2021-Spring, Helsinki, Finland,
+2021, pp. 1-5.
+[23] Y. Feng,et al., “Intelligent Radio Resource Allocation for Human-
+Robot Collaboration,” inIEEE Open Journal of the Communications
+Society, vol. 3, pp. 144-158, 2022.
+[24] Yungang Pan, et al., “Resource Optimization with 5G Configured
+Grant Scheduling for Real-Time Applications,” in proc.Design,
+Automation & Test in Europe Conference & Exhibition (DATE),
+Antwerp, Belgium, 2023, pp. 1-2.
+[25] 3GPP TSG RAN, “Physical layer procedures for data,” Rel. 18, TS
+38.214, v18.0.0, 2023.
+[26] K. Montgomery,et al., “Wireless User Requirements for the Factory
+Workcell,” inNIST Advanced Manufacturing Series, 300-8, 2019.
+[27] A. Larrañaga, et al., “Analysis of 5G-TSN Integration to Support
+Industry 4.0,” in proc.25th IEEE ETFA, Vienna, Austria, 2020, pp.
+1111-1114.
+[28] 3GPP TSG RAN, “Study on physical layer enhancements for NR
+ultra-reliable and low latency case (URLLC),” Rel. 16, TR 38.824,
+v16.0.0, 2019.
+Ana Larrañaga-Zumeta et al.:Preprint submitted to Elsevier Page 9 of 9

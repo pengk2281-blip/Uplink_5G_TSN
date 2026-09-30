@@ -1,0 +1,909 @@
+
+=== PDF PAGE 1 ===
+End-to-end Flow Scheduling Optimization
+for Industrial 5G and TSN Integrated Networks
+Houling Liu ∗, Mingyan Li ∗†, Fuqiang Gu ∗, Qihao Li ‡, Weiting Zhang §, Songtao Guo ∗
+∗ College of Computer Science, Chongqing University, Chongqing 400044, P. R. China
+† Key Laboratory of System Control and Information Processing, Ministry of Education of China, Shanghai , P. R. China
+‡ College of Communication Engineering, Jilin University, Changchun 130015, P. R. China
+§ School of Electronic and Information Engineering, Beijing Jiaotong University, Beijing 100091, P. R. China
+Emails: bluecatcat@outlook.com,{limy2021, gufq, guosongtao}@cqu.edu.cn, qihaol@jlu.edu.cn, wtzhang@bjtu.edu.cn
+Abstract—The integrated of the fifth generation (5G) and time-
+sensitive networking (TSN) is a promising approach to meet
+the requirements of deterministic forwarding with extremely low
+latency and high flexibility for the Industrial Internet of Things
+(IIoT). However, due to the large dissimilarity of protocol stacks,
+the 5G system normally serves as a logical bridge for TSN,
+performing hold-and-forward operations in Base Stations (BSs)
+under the current 5G-TSN frameworks. To provide ubiquitous
+and seamless connectivity for IIoT devices, this paper focuses
+on the integrated enhancement of 5G and TSN by optimizing
+the scheduling of time-sensitive flows with end-to-end latency of
+5G-TSN transmission taken into consideration. Specifically, we
+propose a novel architecture named GF-CQF, which combines 5G
+Grant-free (GF) access with TSN Cyclic Queuing and Forwarding
+(CQF). Subsequently, the distributed flow scheduling problem
+based on GF-CQF architecture is established due to the high
+timeliness demands. To alleviate the impact of the uncertainty
+inherent in 5G channels on end-to-end deterministic transmission,
+a feature-aware decentralized real-time scheduling (FDRS) policy
+based on Multi-agent Reinforcement Learning is proposed. FDRS
+allows each agent at BS to adaptively allocate TSN injection slots
+for flows mainly based on dynamic 5G transmission performance
+and TSN network resource state so that TSN queue overflow can
+be avoided and flow delay constraints can be guaranteed. Sim-
+ulations show that FDRS offers superior scheduling capabilities
+under the limited TSN queue resources.
+Index Terms—5G-TSN flow scheduling, grant-free transmis-
+sion, cyclic queuing and forwarding.
+I. I NTRODUCTION
+With the increasing need for ubiquitous sensing and smart
+manufacturing, the Internet of Things (IIoT) imposes the
+requirements of flexibility and real-time performance on net-
+working infrastructure [1]. In this background, the integrated
+of the fifth generation (5G) and Time-Sensitive Networking
+(TSN) emerges as a promising solution. On the one hand, 5G
+can provide significant flexibility and scalability through wire-
+less communication and is capable of supporting the required
+levels of network latency through Ultra-Reliable Low-Latency
+Communications (URLLC) services. On the other hand, IEEE
+802.1 TSN delivers deterministic transport services for time-
+sensitive data streams through a series of traffic scheduling
+This work was supported in part by the National Key Research and Devel-
+opment Program of China under Grant 2022YFB3304500, and the National
+Natural Science Foundation of China under Grant 62203077, 62322601, and
+the Open Project of Key Laboratory of System Control and Information
+Processing, Ministry of Education (Corresponding author: Mingyan Li).
+mechanisms, called traffic time-aware shapers (TAS) like IEEE
+802.1Qbv, Qbu [2], [3].
+In 3GPP Release-16, 5G enablers for the industry were pro-
+posed to support time-sensitive communications by integrating
+the 5G system as a logical bridge to TSN [4]. However, the
+independent Quality of Service (QoS) mechanisms of 5G and
+TSN networks and the scheduling resolution mismatch call
+for a hold-and-forward scheme, where traffic may wait at the
+edge of the 5G system for TSN injection. This scheme is
+quite restrictive and inapplicable to cases with strict timeliness
+demands. Furthermore, the research on 5G-TSN integration
+is still in its infancy, mainly focusing on timing information
+[5] and architectural analysis [6]–[8]. Enhancements in end-to-
+end traffic scheduling require the immediate attention of the
+community to achieve a deterministic and seamless flow of
+transport within 5G-TSN [9].
+This paper focuses on the end-to-end network latency and
+addresses the flow scheduling problem of a 5G-TSN integrated
+networks, where 5G Grant-Free (GF) uplink transmission and
+the TSN Cyclic Queuing and Forwarding (CQF) [10] protocol
+are considered. For the upstream 5G uplinks, GF transmission
+in URLLC allows devices to transmit data to the BSs without
+grant, effectively reducing latency and increasing the number
+of devices served. As for the downstream TSN network,
+CQF is adopted. CQF ensures deterministic flow forwarding
+through cyclic enqueuing and dequeuing operations, which
+can significantly simplify the configuration of Gate Control
+Lists on TSN switch queues, compared to other traditional
+TAS [2]. Since many flows would converge in parts of CQF-
+based queues if being forwarded without elaborated planning
+of sending time, several injection time planning strategies were
+proposed to avoid queue overflow [11]–[13]. Motivated by
+these works, this paper elaborates on integrating GF with CQF
+by carefully delaying the injection time of flows so that the
+GF-CQF system can guarantee deterministic end-to-end flow
+forwarding in a heterogeneous network environment.
+Challenge and Contribution: The major concern that hin-
+ders the integrated of GF-CQF lies in the severe impact
+of uncertainty brought by stochastic 5G transmission on the
+deterministic forwarding of 5G-TSN. Therefore, we propose
+to adaptively and seamlessly inject flows into TSN at the
+user plane of BSs in a distributed manner based on the local
+observation of the 5G transmission feature. The challenges
+2024 IEEE Global Communications Conference: Communication QoS, Reliability and Modeling
+1797
+GLOBECOM 2024 - 2024 IEEE Global Communications Conference | 979-8-3503-5125-5/24/$31.00 ©2024 IEEE | DOI: 10.1109/GLOBECOM52923.2024.10901200
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on September 18,2026 at 04:13:53 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 2 ===
+Destination 
+Devices
+DecodeUE
+Source
+Devices
+(a) 5G Proactive GF Scheme
+DS-TT
+Scheduling
+Policy FDRS 
+  
+1 0
+0
+5
+3
+4
+2
+3
+0 2
+4
+1 3 3
+2
+2
+Ping-Pong
+Queue
+Allocated Queue Matrix 
+Time slot offset
+TSN network CQF Forwarding
+Deadline
+Retransmission Num.
+...
+Packet length
+Feature
+2
+0 1
+... ...
+TSN Switch
+TSN Gateway
+Injection
+NW
+TT
+(c) CQF-based TSN Network (b) Flow Decoding and Injection
+Collision Detection
+UPF
+BS
+Channel 3
+Channel 2
+Channel 1
+Fig. 1: Illustration of 5G-TSN integrated networks.
+of this dynamic flow scheduling problem are twofold: 1) the
+stochasticity of traffic arrival and 5G transmission, and 2) the
+transmission uncertainty brought by decentralized scheduling
+since the features of a pending flow can only be perceived by
+the 5G BS that decodes it.
+To address these challenges, this paper proposes a feature-
+aware decentralized real-time scheduling (FDRS) policy for
+5G-TSN integrated networks based on Multi-agent Reinforce-
+ment Learning (MARL). The major contributions of this paper
+are summarized as follows:
+• Dynamic flow scheduling for 5G-TSN integration:
+A 5G-TSN integrated network based on GF and CQF
+protocols is estabilished. Based on the GF-CQF system,
+we innovatively propose to compensate for the 5G trans-
+mission latency by carefully designing TSN flow injection
+and formulating the dynamic flow injection problem.
+• MARL-based decentralized flow scheduling: For timely
+flow injection, we transform the flow scheduling problem
+into a Decentralized Partially Observable Markov Deci-
+sion Process (Dec-POMDP) and propose a feature-aware
+decentralized real-time scheduling policy, namely FDRS,
+to seek the optimal solution based on MARL. To deal
+with the unstable learning issue in MARL, decomposable
+value functions in local agents are trained under the cen-
+tralized training with decentralized execution framework.
+II. S YSTEM MODEL AND PROBLEM FORMULATION
+A. 5G-TSN Integrated Networks
+A heterogeneous 5G-TSN integrated networks is abstracted
+as an undirected graph G = {V, E}, where V is a set of
+vertices including multiple BSs and TSN switches. E is the
+set of edges that are wired links connecting any two vertices.
+Assume there are Na industrial applications serviced by Nb
+BSs in the 5G-TSN integrated networks, each containing a
+source-destination device pair. Specifically, the source devices
+serve as 5G UEs and follow the independent Bernoulli traffic
+arrival process. In other words, a UE generates a data flow
+with the probability of Pa at each time slot and transmits the
+flow to the BS via 5G wireless uplink. Then the BS injects
+all the received data flows into the downstream TSN network,
+which delivers them to the corresponding remote destinations
+through multi-hop CQF-based wired paths, as shown in Fig.1.
+Formally, the wired path of any flow is represented by an
+edge sequence as ω = (e 1, e2, . . . , eh), ∀e ∈ E. Before
+flow injection, the BS acts as a TSN logical gateway to re-
+encapsulate the packets from 5G UEs.
+Both 5G and TSN are time-slotted, where GF uplink trans-
+missions occur in a slotted-Aloha system based on OFDM (Or-
+thogonal Frequency Division Multiplexing) within short-TTI
+(Transmission Time Interval). In short-TTI, a mini-slot with
+time duration shorter than the typical coherence times, which
+are in the order of 10 −100µs ranging according to the size of
+subcarrier spacing and number of symbols. TSN traditionally
+relies on time-domain access on the physical medium with
+transmission windows as short as 10 − 20µs. Moreover, the
+TSN slot size should respect the minimal constraint concerning
+link bandwidth, processing and propagation delay, and clock
+synchronization precision of TSN switches. The detail can be
+seen in the work [11]. For ease of calculation, we set the time
+slots in both 5G and TSN with the slot size Tslot for slot
+alignment, generally referred to as τ.
+B. 5G Grant-free Uplink Transmission
+For uplink transmission, each UE accesses the geograph-
+ically closest BS using the proactive scheme of contention-
+based GF transmission. In this scheme, each BS pre-configures
+Nc time-frequency uplink resources, referred to as channels,
+and broadcasts the related parameters by radio resource control
+signaling to the UEs in its serving cell. At each time slot,
+an UE randomly selects a channel to send a packet if traffic
+arrives, and the UEs that select the same channel will collide
+and may fail to be detected and decoded by the BS.
+To improve reliability, the proactive retransmission scheme
+is considered, where a UE can consecutively send up to K
+packet repetition at each time slot and terminate retransmission
+when receiving an ACK from the BS. When the maximum
+number of retransmissions is reached without being success-
+fully decoded by the BS, the packet is dropped. When the
+signal-to-noise interference ratio (SINR) of a UE at the BS is
+greater than the threshold, the decoding is successful. To focus
+on the collision-avoiding design, this paper assumes that all
+non-colliding flows can be successfully decoded.
+C. Ping-pong Queue based TSN Forwarding
+The set of flows successfully decoded by BSs at a time slot
+τ is denoted as Fτ , wherein each flow is defined as
+fi = {ω, c, d, k, ∆}, ∀fi ∈ Fτ . (1)
+Since flows are statistically decoded by BSs, Fτ is a random
+variable that varies with τ. Eq.(1) depicts the feature of flows,
+where fi.c and fi.d are the packet length and deadline, re-
+spectively. The serving BS will configure a delayed send time
+slot to make fi wait for ∆ time slots (offset) at the BS before
+being injected into the TSN network if ∆ ≥ 01; Otherwise,
+the BS will choose not to inject fi. Lastly, fi.k indicates that
+the kth packet repetition of this flow is successfully decoded.
+1When ∆ = 0, the packet will be immediately injected into TSN network.
+2024 IEEE Global Communications Conference: Communication QoS, Reliability and Modeling
+1798
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on September 18,2026 at 04:13:53 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 3 ===
+According to CQF, there are two Ping-Pong queues in each
+TSN gateway and switch periodically performing en-queue and
+de-queue operations in a cyclic manner. In this way, the packet
+enqueued in the previous slot will be dequeued in the current
+slot and received in the next-hop TSN switch at the same
+time, and thus forwarded to the next-hop every time slot. To
+capture queue resources, the TSN forwarding path of flow fi
+is re-written as a spatio-temporal sequence if injected at τ0,
+Ωτ0
+i = ((e1, τ1)(e2, τ2), . . . ,(ehi , τhi)) , ∀e ∈ fi.path
+where (e, τ) indicates that fi will occupy the sending queue
+of link e at time slot τ and hi is the hop number. Since the
+injection time is mainly decided by the decoding time and time
+offset, we re-write the flow path as Ω∆
+i in the next for ease
+of notation. Based on CQF, the arriving time slots τhi can be
+deterministically deduced as, τhi = τ0 + hi.
+End-to-end latency: Accordingly, the 5G-TSN end-to-end
+latency of this flow can be calculated as,
+Te2e,i = (fi.k + 1) · Tslot
+| {z }
+5G lantecy
++ fi.∆ · Tslot
+| {z }
+time offset
++ hi · Tslot| {z }
+TSN latency(fixed)
+. (2)
+For 5G latency, there is an additional time slot for packet
+decoding and re-encapsulation. The end-to-end latency should
+not exceed flows’ deadlines, i.e.,Te2e,i ≤ fi.d, ∀fi ∈ F . Since
+the latency of CQF forwarding is known prior, the offset fi.∆
+should be carefully designed to meet the deadline constraint
+based on the statistic property of fi.k in 5G transmission.
+To ensure the injected flows are deterministically forwarded
+to the destination without queue overflow in the TSN network,
+the constraint of queue resources should be satisfied. Based
+on CQF, we abstract the queue resource into a time-evolution
+virtual queue matrix Qτ ∈ R|E|×M
++ , where the element
+qe,m stands for the queue length in queue resource block
+(e, m) of the receiving queue e at time slot τ + m. It is
+worth noting that the real queue resource state will not be
+immediately loaded when BSs make scheduling decisions due
+to the partial observability issue. Therefore, we introduce the
+allocated queue matrix Qn
+τ that indicates the virtual queue
+resource state deduced by BS n, which is updated based on
+the flows injected by n at slot τ, i.e., Qn
+τ , the incremental
+packet load contributed by n. Formally, the evolution process
+of the queue resources can be described as follows.
+ˆqe,m =
+X
+fi∈F nτ,e,m
+fi.size, ∀ˆqe,m ∈ Q n
+τ ,
+Qτ =
+NbX
+n=1
+Qn
+τ , Qn
+τ = Qn
+τ −1T + Qn
+τ , T =
+
+0 I
+0 0
+
+(3)
+where F n
+τ,e,m = {fi|fi ∈ F n
+τ , (e, τ + m) ∈ Ω∆
+i } denotes
+the flows at BS n that will occupy the queue resource block
+(e, τ + m). And I is an (M − 1)-dimensional identity matrix,
+which represents CQF slot-shifting operation by pushing a
+time slot ahead to reload the queue length based on CQF.
+To have a unified time dimension of Qn
+τ , we set M =
+max(d[f ])
+Tslot
+(d[f] is the set of deadlines of all flows) since the
+currently injected flows leave the 5G-TSN integrated networks
+within the maximum of their deadlines.
+D. Problem Formulation
+We define the scheduling orchestrator as a flow injection
+policy π, which determines the set of injection decisions ∆τ =
+{fi.∆|fi ∈ Fτ } based on the flow feature and the current
+queue resource state Q(τ −1), denoted as
+π(Fτ , Qτ −1) → ∆τ . (4)
+Let F SU C
+τ denote the successfully arrived flows scheduled at
+time slot τ, and the optimization objective of the dynamic
+flow injection problem is to find a scheduling strategy π
+to maximum the number of successfully arrived flows time-
+ergodically, given as,
+P1 : lim
+T →∞
+max
+π
+1
+T
+TX
+τ =0
+|F SU C
+τ (π)| (5)
+s.t. ∆i ∗ Tslot ≤ fi.ddl − (fi.k + 1 + hi) ∗ Tslot, ∀fi ∈ Fτ
+(5a)
+qe,τ ≤ Nq, ∀e, ∀τ (5b)
+To support deterministic transmission, (5a) ensures that all
+injected flows meet their latency requirement. (5b) denotes
+the queue constraint with the limit of queue length Nq, which
+means that the queue overflow should not happen along the
+forwarding path. It turns out that the problem of injection flows
+injection into the CQF queue is equivalent to the bin packing
+problem and is NP-hard. Moreover, the flow scheduling deci-
+sions are determined in the presence of stochastic traffic arrival
+and 5G transmission performance, which further complicates
+the decision-making process. This makes P1 a stochastic and
+constrained problem with environment uncertainty.
+III. FDRS: F EATURE -AWARE DECENTRALIZED
+REAL -TIME SCHEDULING
+Considering the high timeliness requirement, the flow injec-
+tion decisions should be instantly made by on-site BSs based
+on dynamic information, and thus decentralized policies for
+P1 are needed. Therefore, we first transform the scheduling
+problem as a Dec-POMDP and opt for MDRL to solve this
+long-term optimization problem in an ergodic manner.
+A. Dec-POMDP based Dynamic Flow Injection Problem
+Recall that there are Nb BSs considered as scheduling agents
+for multi-agent fully collaborative decision-making at each
+decision making step indexed by t, which can be described
+as a Dec-POMDP with the tuples detailed as follows.
+1) Observation and State: Since the feature on pending
+flows is only available at their decoding BS n as well as
+the further resource occupation of the TSN network, we first
+introduce the agent’s observations intrinsically defined as:
+on
+t = O(st, n) = [ f n
+t ∥ Qn
+t ] (6)
+where st = [ {f 1
+t , f 2
+t , . . . , fNb
+t } ∥ Qt ∥ τ ].
+Here, abusing the notation a bit, f n
+t is also referred to as the
+flow waiting for injection at the BS n at each t. The local
+observation is a partial representation (denoted by the function
+O(·)) of the global state st of the entire CQF-GF environment.
+2024 IEEE Global Communications Conference: Communication QoS, Reliability and Modeling
+1799
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on September 18,2026 at 04:13:53 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 4 ===
+2) Action: The action un ∈ U of agent n is denoted as the
+scheduling decision of its pending flow fi,
+∆i = un
+t ∈ {−1, 0, . . . , M − 2}. (7)
+where the offset limit M − 2 is deduced according to the
+end-to-end latency constraints as in (5a). This means that if
+un
+t = −1, then flow i will not be injected; otherwise, it will be
+injected into the TSN network after un
+t time slots. All agent ac-
+tions are constituted into a joint action ut = {u1
+t , u2
+t , ..., uNb
+t }.
+3) Reward: In fully cooperative multi-agent reinforcement
+learning, all agents aim to optimize a common goal and thus
+share a global reward rt. As the optimization objective in (5)
+is to maximize the number of successfully injected flows, the
+reward is designed as follows:
+rt = R(st, ut) = |F SU C
+t | + µte
+t ∗ rte + µdone
+t ∗ rdone, (8)
+where the reward function R(st, ut) is to capture the reward
+that can be got by performing the joint actionut under the state
+st. rte, rdone correspond to the termination and completion
+rewards which are small positive constants. When the TSN
+queue constraint in (5b) is violated, a penalty rte will be
+imposed to promote the satisfaction of this constraint and thus,
+µte
+t =
+(
+−1, if Qt+1 > Nq,
+0, otherwise.
+Furthermore, we give an additional reward rdone when the
+agent completes the flow scheduling of T time slots to set an
+ending point of this training episode and thus speed up the
+policy convergence as,
+µdone
+t =
+(
+1, if τ = T ;
+0, otherwise.
+4) Objective: By this time, P1 can be reformulated to seek-
+ing distributed scheduling policies (π1, π2, . . . , πNb) which
+take local observations as inputs and output scheduling de-
+cisions for flows so that the cumulative long-term reward with
+discount factor γ ∈ [0, 1) can be maximized:
+P2 : max
+π
+∞X
+t=0
+γtR(st, ut). (9)
+Note that the primal problem with the time-average objective
+in (5) can be well approximated by the cumulative discounted
+reward in (9) when the discount factor approaches 1 [14].
+Accordingly, the global action-value function Qtotal(s, u) is
+introduced to estimate the objective in (9), also denoted as
+Qtotal. Qtotal represents the long-term reward that will be
+achieved if the joint action ut is performed under the state of
+st at step t. All the BS agents aim to collaboratively learn and
+maximize Qtotal in a decentralized manner.
+B. MARL-based Decentralized Real-time Scheduling
+In MARL, instability is a notable challenge compared with
+single-agent settings due to the partial observability of agents.
+To deal with it, the centralized training with decentralized exe-
+cution (CTDE) architecture is leveraged to train Qtotal. Firstly,
+we decompose Qtotal into individual action-value functions
+MLP
+Interfencen
+item
+GRU MLP
+. . .
+Agent 1...
+Global Mixing Network 
+Allocated Queue Matrix 
+Observation Wrapper
+.
+1 0
+0
+5
+3
+4
+2
+3
+0 2
+4
+1 3 3
+2
+2
+GF-CQF Environment
+...
+Flow Buffer
+Local Flow Injector
+: Concatenate
+.
+Hypernetworks
+DRQN
+0.11
+0.23
+0.07
+0.64
+...
+0.45
+warp1 2 3 2
+2
+2
+2
+2
+3 3
+3
+1
+1
+1
+1
+1
+4
+4
+42
+2
+22
+1
+Agent n
+Fig. 2: Framework of FDRS.
+Qn(ξn, un), also denoted as Qn, which conditions on local
+action-observation histories. Note that Qn is accessible for
+each BS agent n for on-site decision-making. To ensure those
+individual Q value-based decentralized policies are fully con-
+sistent with their centralized counterpart, the FDRS algorithm
+is proposed using the CTDE architecture based on QMIX [15],
+which consists of multiple local flow injectors for BS agents
+and a global mixing network.
+1) Local flow injector: The local flow injection agent n
+located at BS is in charge of making flow scheduling decisions
+un,t at each step t based on the distributed policy πn. It
+mainly takes the allocated queue matrix Qn
+t and its pending
+flow information as the observation input. Due to the quantity
+inconsistency of the queue matrix and the feature of pending
+flows, we propose to firstly get the normalized ˆon
+t . Then, each
+agent n utilizes a DRQN (Deep Recurrent Q-Networks) [16]
+to learn the individual action-value function Qn(ˆon
+t , un
+t ). As
+depicted in Fig.2, DRQN takes the current observation ˆon
+t
+as well as the previous observations and scheduling actions
+un
+t−1, denoted as the past action-observation history ξn
+t =
+{ˆon
+0 , un
+0 , . . . ,ˆon
+t−1, un
+t−1, ˆon
+t }, as input to alleviate the impact
+associated with partial observability.
+To accelerate the training process, we share parameters
+across all agents during the training phase by inputting the
+agent’s ID into DRQN. Furthermore, to achieve the balance
+between exploitation and exploration in the RL paradigm, the
+ϵ-greedy method is utilized, wherein agents choose actions
+based on a stochastic policy described by Eq.(10).
+ua
+t =
+(
+argmaxun
+t
+Qn(ξn
+t , un
+t ) if rand ≥ ϵ,
+randint(−1, M − 2) otherwise . (10)
+2) Global mixing network: The mixing network serves to
+integrate each agent’s local Q-values Qn into a comprehensive
+global Q-value Qtotal. Considering the dynamic relationship
+between Qn and Qtotal in various states, a hypernetwork
+employs the state st as input to generate the weights and
+biases for the mixing network. To satisfy the Individual Global
+Maximization (IGM) condition (described next), the mixing
+network’s weights are non-negative, hypernetwork outputs
+weights using an absolute value activation function.
+The DNN parameters of the global mixing network and local
+DRQN networks are denoted by θ and their target network is
+denoted as θ−. The parameters θ are end-to-end updated using
+2024 IEEE Global Communications Conference: Communication QoS, Reliability and Modeling
+1800
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on September 18,2026 at 04:13:53 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 5 ===
+Algorithm 1 FDRS for Scheduling Flows in CQF-GF System
+Input: Initial parameters θ and θ−; Replay buffer D; Replay buffer
+size Db; Batch size b; Target Network update frequency Y ;
+Maximum time slot T .
+Output: Optimal Policy π
+1: θ− = θ, D = {}.
+2: for epsiode = 1, 2, . . . do
+3: Initialization: st = s0, τ = 0, t = 0, done = False,
+terminated = False.
+4: while not done and terminated do
+5: step = 0 ; F n
+τ ← flows decoded by BS n; updating Qn
+τ
+and Qτ by Eq.(3).
+6: while step ≤ max(|F 0
+τ |, |F 1
+τ |, . . . ,|F n
+τ |) do
+7: Each agent n gets observation on
+t , and select action
+according Eq.(10), forming the joint-action un
+t .
+8: Receive reward rt and collect the next state st+1.
+9: Store the experience tuple (st, ut, rt, st+1) into replay
+buffer, replace the oldest experience if |D| > D b.
+10: step = step + 1;t = t + 1;st = st+1.
+11: end while
+12: τ = τ + 1; done = True if τ > T ; terminated = True if
+Eq.(5b) is not satisfied.
+13: end while
+14: if |D| > b then
+15: Sample b experiences from D.
+16: Calculate Qtotal and target Qtotal with θ and θ−.
+17: Update θ according Eq.(11), θ− = θ every Y steps.
+18: end if
+19: end for
+the RMSProp optimizer according to Eq.(11).
+θt+1 = θt − λRMS∇θ(Lq(θt))2 (11)
+Lq(θt) = ytarget
+t − Qtotal(ξt, ut, st; θt) (12)
+where λRMS ∈ (0, 1] is RMSProp learning rate and the target
+value is calculated as
+ytarget
+t = rt + γ max
+ut+1
+Qtotal(ξt+1, ut+1, st+1; θ−
+t ).
+3) FDRS Algorithm: The detailed pseudocode of FDRS is
+given by Algorithm 1. At the beginning of each τ, each BS
+pushes the decoded flows into the flow buffer and updates
+the virtual queue resource matrix (line 5). Due to the variable
+number of flows decoded by different BS, we set each BS to
+schedule only one flow per time step and define the number of
+steps within a time slot as the maximum of flows decoded by
+all BSs, denoted as step (line 6) for consistency. Lines 14-18
+describe the training procedure, where experience replay and
+off-policy skills of MARL are utilized.
+Based on the framework of FDRS introduced above, it can
+be observed that FDRS satisfies ∂Qtot
+∂Qn
+≥ 0 and thus the IGM
+[15] condition holds. As a result, the global maximization
+performed on Qtotal yields the same result as a set of indi-
+vidual operations performed on each Qn. In other words, the
+monotonic property of FDRS allows each agent to participate
+in a decentralized execution solely by choosing greedy actions
+concerning its Q value. The detail can be seen in the Theorem
+1 in [15].
+IV. P ERFORMANCE EVALUTION
+We evaluate the performance of flow scheduling on the
+GF-CQF simulator constructed with Python. To validate the
+TABLE I: Simulation Parameters
+Network Parameters. Value. Hyperparameters. Value.
+Time slot duration Tslot 0.125 ms Termination reward rte 10
+Channel number Nc {8, 16, 20} Done reward rdo 10
+Packet arrival rate Pa 4 Learning rate λRM S 0.0005
+5G BS number Nb 2 Minimum ϵ 0.05
+5G UE number Na 80 Batch size b 32
+TSN Queue length Nq {6, 8, 10} Replay buffer size Db 5000
+TSN switch number 4 RNN hidden layer size 128
+device number 6 Mixing hidden layer size 64
+Deadline {0.6, 0.9, 1.2} ms Hyper hidden layer size 128
+Flow packet length {1, 2} Discount factor γ 0.99
+Target network update frequency Y 200
+effectiveness of our proposed algorithm, we compare FDRS
+with four different policies, i.e., NA (Naive), RA (Random),
+and LB (Load Balancing), under environments with varying
+numbers of channels and queue lengths. NA injects decoded
+flows without offset. RA randomly chooses an action from
+the action space. Inspired by [13], LB selects the action that
+minimizes the standard deviation of the virtual queue matrix
+to uniformly distribute the flow across all queues.
+A. Experimental Setups
+All of our simulations are conducted on a high-performance
+computer powered by an Intel(R) Core(TM) i7-11700 CPU at
+2.50GHz, with 64GB of memory and an NVIDIA GeForce
+RTX 3090Ti GPU.
+1) Setting for GF-CQF Enviroment: The parameters of the
+5G+TSN system are listed in Table I, wherein the time slot
+duration Tslot is set to 0.125 ms, comprising 7 OFDM symbols
+in the 5G framework. The 5G network encompasses two BS,
+each serving 40 UEs, and a TSN network is established with
+a loop topology that includes 4 TSN switches and 6 devices.
+Users generate data packets in each slot with a traffic arrival
+rate of 0.2, and the deadlines and packet lengths are randomly
+selected from the sets {0.6, 0.9, 1.2} and {1, 2}, respectively.
+2) Setting for FDRS: The FDRS employs the original
+neural network structures from QMIX as detailed in [15], with
+the RNN network, the Mixing network, and the Hypernetwork
+having hidden layer dimensions of 128, 64, and 128, respec-
+tively. The simulations utilize other hyperparameters described
+in Table I, which are set based on our experience. For the
+training process, we configure 500 episodes, each consisting of
+1,000 steps of iteration. Performance evaluation is conducted
+by averaging the results over 16 episodes.
+B. Simulation Results
+1) Learning performance comparison: Two baselines,
+DDQN [17] 2 and IQL [?], are compared to assess the train-
+ing process of our FDRS, running with/without global state
+information, respectively. As shown in Fig.3a, the reward
+levels attained by FDRS are closely proximate to DDQN
+and substantially exceed IQL. This notable enhancement is
+attributed to FDRS’s sensitivity in discerning and averting
+queue overflows, thereby accommodating a more substantial
+influx of flows without the consequences of negative rewards
+associated with such overflows. In contrast, IQL tends towards
+a conservative approach, opting to scale down injections to
+2Running on the centralized version of the GF-CQF simulator.
+2024 IEEE Global Communications Conference: Communication QoS, Reliability and Modeling
+1801
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on September 18,2026 at 04:13:53 UTC from IEEE Xplore.  Restrictions apply. 
+
+=== PDF PAGE 6 ===
+avoid sanctions and, consequently poor performance. Concern-
+ing convergence rate, FDRS exhibits a reduced speed relative
+to IQL, reflecting the complexity of how agents understand the
+state of the environment. The expedited convergence of IQL
+is attributed to its simplicity in operation and the disregard of
+global state considerations, but this results in lower rewards.
+0 100 200 300 400 500
+Episodes
+1000
+1 100
+1200
+1300
+A verage Rewards
+DMRS
+IQL
+DDQN
+(a)
+8 12 16 20 24
+Channel Number
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+Inject Rate
+50.82%
+43.28%
+81.10%
+61.58%
+44.80%
+97.53%
+73.26%
+62.88%
+54.97% 55.54%
+NA
+RA
+LB
+FDRS (b)
+6 8 10
+Queue Length
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+Inject Rate
+NA
+RA
+LB
+FDRS
+(c)
+6 8 10
+Queue  Length
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35
+0.40
+0.45
+0.50
+Resource Utilization
+NA
+RA
+LB
+FDRS (d)
+Fig. 3: Performance results of different scheduling policies.
+2) Schedulability comparison: The injection rate is utilized
+to assess the scheduling capabilities in Fig.3b With a limited
+number of 5G channels, the quantity of flows decoded by BS
+increases as more channels are added, leading to increasing
+queue resource pressure and a consequent reduction in the in-
+jection rate. In scenarios where channel availability is high, the
+number of decoded flows approximates the number of sending
+flows, hence the flow quantity remains largely unchanged, and
+the injection rate exhibits negligible variation. In all scenarios,
+the injection rate of FDRS consistently surpasses that of other
+methodologies, exhibiting an average improvement of 21%,
+22%, and 13% against NA, RA, and LB respectively.
+3) Impact of TSN queue length: Fig.3c presents the vari-
+ation in injection rate with increasing queue lengths under
+8 5G channels, where FDRS achieves an injection rate of
+99.9% with a queue length of 10. As resources become more
+abundant compared to NA, FDRS achieves improved perfor-
+mance by 33%, 15%, and 7% respectively, showing that FDRS
+exhibits more satisfactory performance in terms of resource-
+shortage. Fig.3d elucidates a positive correlation between
+resource utilization and injection rate to a certain extent. While
+LB reaches maximum resource utilization with fewer queue
+resources, its injection rate does not surpass that of FDRS.
+This discrepancy arises because LB considers only the current
+flow in isolation, while FDRS takes into account additional
+flows across both time and space dimensions. Consequently,
+with sufficient queue resources, the resource utilization rate of
+FDRS surpasses that of LB.
+V. C ONCLUSION
+In this paper, we develop a decentralize policy named FDRS
+to deal with end-to-end flow scheduling problem with the
+GF-CQF architecture for 5G-TSN integrated networks. FDRS
+utilizes the centralized training with decentralized execution
+technique to tackle the environment uncertainty issue during
+multi-agent learning, which is shown to be productive in terms
+of flow schedubility. In the future, we aim to combine wireless
+resource allocation into flow scheduling to further enhance the
+5G-TSN end-to-end performance.
+REFERENCES
+[1] H. Xu, J. Wu, and et al., “A survey on digital twin for industrial internet
+of things: Applications, technologies and tools,” IEEE Communications
+Surveys & Tutorials, vol. 25, no. 4, pp. 2569–2598, 2023.
+[2] “IEEE standard for local and metropolitan area networks – bridges and
+bridged networks – amendment 25: Enhancements for scheduled traffic,”
+IEEE Std 802.1Qbv-2015, pp. 1–57, 2016.
+[3] “IEEE standard for local and metropolitan area networks – bridges
+and bridged networks – amendment 26: Frame preemption,” IEEE Std
+802.1Qbu-2016, pp. 1–52, 2016.
+[4] M. Pope, “Technical specification (TS 23.501): System architecture for
+the 5G system (5GS),” 3GPP, 2017.
+[5] M. Gundall et al., “Integration of 5G with TSN as prerequisite for a
+highly flexible future industrial automation: Time synchronization based
+on 802.1 as,” in IECON 2020 The 46th Annual Conference of the IEEE
+Industrial Electronics Society. IEEE, 2020, pp. 3823–3830.
+[6] A. Larra ˜naga, M. C. Lucas-Esta ˜n, I. Martinez, I. Val, and J. Gozalvez,
+“Analysis of 5G-TSN integration to support industry 4.0,” in 2020 25th
+IEEE International conference on emerging technologies and factory
+automation (ETFA), vol. 1. IEEE, 2020, pp. 1111–1114.
+[7] Y . Kang, S. Lee, S. Gwak, T. Kim, and D. An, “Time-sensitive network-
+ing technologies for industrial automation in wireless communication
+systems,” Energies, vol. 14, no. 15, p. 4497, 2021.
+[8] Y . Zhang, Q. Xu, and et al., “QoS-aware mapping and scheduling for
+virtual network functions in industrial 5G-TSN network,” in 2021 IEEE
+Global Communications Conference (GLOBECOM), 2021.
+[9] Z. Satka, M. Ashjaei, H. Fotouhi, M. Daneshtalab, M. Sj ¨odin, and
+S. Mubeen, “A comprehensive systematic review of integration of
+time sensitive networking and 5G communication,” Journal of systems
+architecture, vol. 138, p. 102852, 2023.
+[10] “IEEE standard for local and metropolitan area networks–bridges and
+bridged networks–amendment 29: Cyclic queuing and forwarding,” Feb
+2020.
+[11] J. Yan, W. Quan, X. Jiang, and Z. Sun, “Injection time planning: making
+CQF practical in time-sensitive networking,” in IEEE Conf. Comput.
+Commun. (INFOCOM), 2020, pp. 616–625.
+[12] Z. Cheng et al. , “DeepCQF: Making CQF scheduling more intelligent
+and practicable,” in ICC 2022-IEEE International Conference on Com-
+munications. IEEE, 2022, pp. 1–6.
+[13] D. Yang, Z. Cheng, W. Zhang, H. Zhang, and X. Shen, “Burst-aware
+time-triggered flow scheduling with enhanced multi-cqf in time-sensitive
+networks,” IEEE/ACM Transactions on Networking, 2023.
+[14] W. Wu, N. Chen, C. Zhou, M. Li, X. Shen, W. Zhuang, and X. Li,
+“Dynamic RAN slicing for service-oriented vehicular networks via con-
+strained learning,” IEEE Journal on Selected Areas in Communications,
+vol. 39, no. 7, pp. 2076–2089, 2021.
+[15] T. Rashid, M. Samvelyan, C. S. De Witt, G. Farquhar, J. Foerster,
+and S. Whiteson, “Monotonic value function factorisation for deep
+multi-agent reinforcement learning,” The Journal of Machine Learning
+Research, vol. 21, no. 1, pp. 7234–7284, 2020.
+[16] M. Hausknecht and P. Stone, “Deep recurrent Q-learning for partially
+observable MDPs,” in Proceedings of the AAAI conference on artificial
+intelligence (AAAI), 2015.
+[17] H. Van Hasselt, A. Guez, and D. Silver, “Deep reinforcement learning
+with double Q-learning,” in Proceedings of the AAAI conference on
+artificial intelligence (AAAI), vol. 30, no. 1, 2016.
+2024 IEEE Global Communications Conference: Communication QoS, Reliability and Modeling
+1802
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on September 18,2026 at 04:13:53 UTC from IEEE Xplore.  Restrictions apply. 

@@ -1,0 +1,361 @@
+3GPP TR 38.760-4 V0.0.1 (2026-05)
+Technical Report
+3rd Generation Partnership Project;
+Technical Specification Group Radio Access Network;
+Study on 6G Radio;
+RAN4 Aspects;
+(Release 20)
+The present document has been developed within the 3rd Generation Partnership Project (3GPP TM) and may be further elaborated for the purposes of 3GPP.The present document has not been subject to any approval process by the 3GPP Organizational Partners and shall not be implemented.This Specification is provided for future development work within 3GPP only. The Organizational Partners accept no liability for any use of this Specification.Specifications and Reports for implementation of the 3GPP TM system should be obtained via the 3GPP Organizational Partners' Publications Offices.
+3GPP
+Postal address
+3GPP support office address
+650 Route des Lucioles - Sophia Antipolis
+Valbonne - FRANCE
+Tel.: +33 4 92 94 42 00 Fax: +33 4 93 65 47 16
+Internet
+https://www.3gpp.org
+Copyright Notification
+No part may be reproduced except as authorized by written permission.The copyright and the foregoing restriction extend to reproduction in all media.
+© 2026, 3GPP Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA, TTC).
+All rights reserved.
+UMTS™ is a Trade Mark of ETSI registered for the benefit of its members
+3GPP™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational PartnersLTE™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational Partners
+GSM® and the GSM logo are registered and owned by the GSM Association
+Contents
+Foreword5
+Introduction6
+1Scope7
+2References7
+3Definitions of terms, symbols and abbreviations7
+3.1Terms7
+3.2Symbols7
+3.3Abbreviations8
+4Examples for styles8
+4.1Heading styles8
+4.2Other common styles8
+"TSG <Name>" on the front page9
+Page setup parameters9
+Proforma copyright release text block11
+X.1The right to copy11
+Abstract Test Suite (ATS) text block12
+YAbstract Test Suite (ATS)12
+Y.1Introduction12
+Y.2The TTCN Graphical form (TTCN.GR)12
+Y.3The TTCN Machine Processable form (TTCN.MP)12
+Annex <A> (normative): <Normative annex for a Technical Specification>13
+Annex <B> (informative): <Informative annex for a Technical Specification>14
+B.1Heading levels in an annex14
+Annex <C>: <Informative annex title for a Technical Report>15
+Annex <D> (informative): Bibliography16
+Annex <E> (informative): Index17
+Annex <X> (informative): Change history18
+For definitive guidance on drafting 3GPP TSs and TRs, see 3GPP TS 21.801.
+Ensure all blue guidance text is removed before submitting the TS/TR to the TSG for approval.
+Foreword
+This clause is mandatory; do not alter the text in any way other than to choose between "Specification" and "Report". 
+This Technical Specification|Report has been produced by the 3rd Generation Partnership Project (3GPP).
+The contents of the present document are subject to continuing work within the TSG and may change following formal TSG approval. Should the TSG modify the contents of the present document, it will be re-released by the TSG with an identifying change of release date and an increase in version number as follows:
+Version x.y.z
+where:
+xthe first digit:
+1presented to TSG for information;
+2presented to TSG for approval;
+3or greater indicates TSG approved document under change control.
+ythe second digit is incremented for all changes of substance, i.e. technical enhancements, corrections, updates, etc.
+zthe third digit is incremented when editorial only changes have been incorporated in the document.
+In drafting the TS/TR, pay particular attention to the use of modal auxiliary verbs! TRs shall not contain any normative provisions.
+In the present document, modal verbs have the following meanings:
+shallindicates a mandatory requirement to do something
+shall notindicates an interdiction (prohibition) to do something
+The constructions "shall" and "shall not" are confined to the context of normative provisions, and do not appear in Technical Reports.
+The constructions "must" and "must not" are not used as substitutes for "shall" and "shall not". Their use is avoided insofar as possible, and they are not used in a normative context except in a direct citation from an external, referenced, non-3GPP document, or so as to maintain continuity of style when extending or modifying the provisions of such a referenced document.
+shouldindicates a recommendation to do something
+should notindicates a recommendation not to do something
+mayindicates permission to do something
+need notindicates permission not to do something
+The construction "may not" is ambiguous and is not used in normative elements. The unambiguous constructions "might not" or "shall not" are used instead, depending upon the meaning intended.
+canindicates that something is possible
+cannotindicates that something is impossible
+The constructions "can" and "cannot" are not substitutes for "may" and "need not".
+willindicates that something is certain or expected to happen as a result of action taken by an agency the behaviour of which is outside the scope of the present document
+will notindicates that something is certain or expected not to happen as a result of action taken by an agency the behaviour of which is outside the scope of the present document
+mightindicates a likelihood that something will happen as a result of action taken by some agency the behaviour of which is outside the scope of the present document
+might notindicates a likelihood that something will not happen as a result of action taken by some agency the behaviour of which is outside the scope of the present document
+In addition:
+is(or any other verb in the indicative mood) indicates a statement of fact
+is not(or any other negative verb in the indicative mood) indicates a statement of fact
+The constructions "is" and "is not" do not indicate requirements.
+Introduction
+The motivation behind developing a 6G Radio Access Technology is deeply rooted in the growing demands and technological evolution expected in the coming decade. As 5G systems mature and become widely deployed, it is becoming increasingly clear that merely evolving existing technologies will not suffice to meet the full range of future use cases, particularly those requiring extreme performance, flexibility, and scalability. 6G study represents an opportunity to revisit the foundations of radio system design, free from the constraints of backward compatibility, and thus focusing on a transformative leap in capability, efficiency, and simplicity.
+The study emphasizes practical user experience, system extensibility, and performance excellence, which are essential to support the anticipated diverse service classes ranging from immersive multimedia and massive IoT to integrated communications and sensing. These ambitions require a holistic and optimized design across all layers of the radio interface and architecture, driving the need for this comprehensive study. With spectrum becoming more fragmented and devices more heterogeneous, a unified yet flexible technology framework will be essential. Minimizing optionality and configuration complexity directly supports the need to reduce cost and energy use, especially for consumer-grade UEs and power-constrained devices.
+6G architecture should ensures alignment with evolving service demands without the compromises imposed by legacy systems. Avoiding excessive configurations and minimizing multiple options for the same functionality directly addresses real-world concerns about implementation complexity, energy consumption, and UE burden. This is especially relevant given the expected wide adoption of 6G across both consumer and industrial verticals, where cost-efficiency and performance trade-offs are critical. Therefore, the radio access network innovations are vital for addressing growing demand for improved user experiences.
+The comprehensive scope and forward-looking nature of the 6G Radio Access Technology study are well justified by the need for a next-generation radio access system capable of addressing the full spectrum of future use cases, operational constraints, and deployment realities while enabling of key existing and new services. The outcome of the study will serve as the foundation of wireless communication for the next decade and beyond.
+1Scope
+The present document …
+2References
+The following documents contain provisions which, through reference in this text, constitute provisions of the present document.
+-References are either specific (identified by date of publication, edition number, version number, etc.) or nonspecific.
+-For a specific reference, subsequent revisions do not apply.
+-For a non-specific reference, the latest version applies. In the case of a reference to a 3GPP document (including a GSM document), a non-specific reference implicitly refers to the latest version of that document in the same Release as the present document.
+[1]3GPP TR 21.905: "Vocabulary for 3GPP Specifications".
+[2]RP-251881, “New SID: Study on 6G Radio”, NTT DOCOMO
+3Definitions of terms, symbols and abbreviations
+3.1Terms
+For the purposes of the present document, the terms given in TR 21.905 [1] and the following apply. A term defined in the present document takes precedence over the definition of the same term, if any, in TR 21.905 [1].
+<defined term>: <definition>.
+example: text used to clarify abstract rules by applying them literally.
+3.2Symbols
+For the purposes of the present document, the following symbols apply:
+<symbol><Explanation>
+3.3Abbreviations
+For the purposes of the present document, the abbreviations given in TR 21.905 [1] and the following apply. An abbreviation defined in the present document takes precedence over the definition of the same abbreviation, if any, in TR 21.905 [1].
+<ABBREVIATION><Expansion>
+4RAN4 Aspects
+4.1System Parameters
+4.1.1Waveform
+4.1.2Modulation
+4.1.2.1UL 1024QAM
+4.1.2.2DL 4096QAM
+4.1.2.3Constellation shaping
+4.1.3Channel Band Widths
+4.1.3.1Max channel bandwidth
+4.1.3.2Min channel bandwidth
+4.1.3.3Asymmetric bandwidth
+4.1.3.4Irregular channel bandwidth
+4.1.4Numerology
+4.1.5Spectrum utilization
+4.1.6Channel arrangement
+4.1.6.1Channel raster
+4.1.6.2Sync raster
+4.1.6.3Channel spacing
+4.1.7Device types
+4.1.7.1Smallest max channel bandwidth
+4.1.7.2Other
+4.2General RF and UE RF
+4.2.1Output power requirements
+4.2.2Transmitter requirements
+4.2.3Receiver requirements
+4.2.4Spectrum aggregation
+4.2.5Joint UE-BS RF issues
+4.2.6Others
+4.3BS RF and SAN RF
+4.3.1BS RF
+4.3.1.1General
+4.3.1.2BS type 1-H enhancement
+4.3.1.3TX requirements
+4.3.1.4RX requirements
+4.3.2SAN RF
+4.4Spectrum
+4.4.1Frequency range definitions
+4.4.2Band and band combination definition
+4.4.3Band combination simplification
+4.4.4Spectrum-related regulatory survey
+4.5RRM
+4.5.1Measurement gap design
+4.5.2Unified RRM measurement
+4.5.3UE group for RRM
+4.5.4Mobility related RRM
+4.5.5Synchronization signal periodicity assessment from RAN4 perspective
+4.6Demodulation
+4.7AI
+4.7.1General
+4.7.2RAN4-driven use cases
+4.7.2.1AI-based non-linearity compensation
+4.7.2.1.1AI-NC Sub-Case 1: AI-based DPoD (Digital Post-Distortion) at NW
+4.7.2.2AI-based SRS power imbalance compensation
+4.7.2.3AI-RRM use case
+4.7.2.3.1AI-RRM Sub-Case 1: FR2-1 L3 spatial domain beam-level prediction for Tx (intra-cell)
+4.7.2.3.2AI-RRM Sub-Case 2: FR1 L3 frequency domain (within the same FR) cell-level prediction (inter-cell, non-collocated)
+4.7.3RAN4 impacts of other WG driven use cases
+4.8Spectrum sharing
+4.8.1NR-6G spectrum sharing
+4.8.1.1Scenario
+4.8.1.2System parameter impact
+4.8.1.3RF impact
+4.8.1.4RRM impact
+4.8.1.5Demodulation impact
+4.8.2Coexistence between 6G and NB-IoT/eMTC
+4.9Sensing
+4.9.1General
+4.9.2Regulatory survey for 6G sensing
+4.9.3Feasibility analysis for 6G sensing
+4.9.4Adjacent channel co-existence evaluation
+4.9.5Impact on existing requirements
+4.9.6Potential new requirements for sensing
+4.9.7Testing aspects
+4.10OTA and testability
+4.10.1Testability methodology framework
+4.10.2Radiated performance metric
+4.10.3UE RF related testability
+4.10.4BS RF related testability
+4.10.5UE RRM/Demodulation related testability
+4.10.6Test efficiency improvement
+4.11RAN4 operation efficiency
+4.11.1General
+4.11.2Criteria on spectrum and non-spectrum items
+4.11.3Criteria for features claimed to be release independent
+4.11.4RAN4 running CR approach
+4.11.5Other aspects
+4.12Coexistence studies
+4.12.1TN coexistence study for ~7GHz
+4.12.2NTN-NTN coexistence study
+4.12.3NTN MEO coexistence study
+3GPP
+Proforma copyright release text block
+(e.g. for PICS and PIXIT Proformas)
+This text block shall immediately follow the heading of an element (i.e. clause or annex) containing a proforma or template which is intended to be copied by the user. Such an element shall always start on a new page.
+X.1The right to copy
+Notwithstanding the provisions of the copyright clause related to the text of the present document, the 3GPP Organizational Partners grant that users of the present document may freely reproduce the <proformatype> proforma in this clause|annex so that it can be used for its intended purposes and may further publish the completed <proformatype>.
+Abstract Test Suite (ATS) text block
+This text should be used for ATS using TTCN. The subdivision is recommended.
+YAbstract Test Suite (ATS)
+Y.1Introduction
+This ATS has been produced using the Tree and Tabular Combined Notation (TTCN) according to ISO/IEC 96463 [x].
+The ATS was developed on a separate TTCN software tool and therefore the TTCN tables are not completely referenced in the table of contents. The ATS itself contains a test suite overview part which provides additional information and references.
+Y.2The TTCN Graphical form (TTCN.GR)
+The TTCN.GR representation of this ATS is contained in an Adobe Portable Document Format™ file (<pdf_file_name>.PDF contained in archive <zip_file_name>.ZIP) which accompanies the present document.
+Y.3The TTCN Machine Processable form (TTCN.MP)
+The TTCN.MP representation corresponding to this ATS is contained in an ASCII file (<mp_file_name>.MP contained in archive <zip_file_name>.ZIP) which accompanies the present document.
+Annex <A> (normative):<Normative annex for a Technical Specification>
+Start each annex on a new page.
+Annexes are labelled A, B, C, etc. and designated either "normative" or "informative" depending on their content.
+Normative annexes only to appear in Technical Specifications. Use style "Heading 8".
+Annex <B> (informative):<Informative annex for a Technical Specification>
+Informative annexes may appear in both Technical Specifications and Technical Reports. Use style "Heading 8" for use in TSs.
+Informative annexes shall not contain requirements for the implementation of the Technical Specification.
+B.1Heading levels in an annex
+Heading levels within an annex are used as in the main document, but for Heading level selection, the "A.", "B.", etc. are ignored. e.g. B.1.2 is formatted using Heading 2 style.
+Annex <C>:<Informative annex title for a Technical Report>
+Informative annexes in Technical Reports do not use "(informative") in the title, since all annexes in TRs are informative. Use style "Heading 9" in TRs.
+Annex <D> (informative):Bibliography
+Use style "Heading 8" in TSs and "Heading 9" in TRs. Do not use "informative" in the title in TRs.
+The Bibliography is optional. If it exists, it shall follow the last technical annex in the document.
+The following material, though not specifically referenced in the body of the present document (or not publicly available), gives supporting information.
+Bibliography format
+<Publication>: "<Title>".
+Annex <E> (informative):Index
+Use style "Heading 8" in TSs and "Heading 9" in TRs. Do not use "informative" in the title in TRs.
+The Index is optional. If it exists, it shall immediately precede the Changes history annex.
+Generate the index using MS Word's index field feature.
+Annex <F> (informative):Change history
+Use style "Heading 8" in TSs and "Heading 9" in TRs. Do not use "informative" in the title in TRs.
+This is the last annex for TS/TSs which details the change history using the following table.This table is to be used for recording progress during the WG drafting process till TSG approval of this TS/TR.For TRs under change control, use one line per approved Change RequestDate: use format YYYY-MMCR: four digits, leading zeros as necessaryRev: blank, or number (max two digits)Cat: use one of the letters A, B, C, D, FSubject/Comment: for TSs under change control, include full text of the subject field of the Change Request coverNew vers: use format [n]n.[n]n.[n]n
+Change history
+Date
+Meeting
+TDoc
+CR
+Rev
+Cat
+Subject/Comment
+New version
+Change history of this template:
+2001-07
+Copyright date changed to 2001; space character added before TTC in copyright notification; space character before first reference deleted.
+1.3.3
+2002-01
+Copyright date changed to 2002.
+1.3.4
+2002-07
+Extra Releases added to title area.
+1.3.5
+2002-12
+"TM" added to 3GPP logo.
+1.3.6
+2003-02
+Copyright date changed to 2003.
+1.3.7
+2003-12
+Copyright date changed to 2004. Chinese OP changed from CWTS to CCSA
+14.0
+2004-04
+North American OP changed from T1 to ATIS
+1.5.0
+2005-11
+Stock text of clause 3 includes reference to 21.905. 
+1.6.0
+2005-11
+Caters for new TSG structure. Minor corrections.
+1.6.1
+2006-01
+Revision marks removed.
+1.6.2
+2008-11
+LTE logo line added, © date changed to 2008, guidance on keywords modified; acknowledgement of trade marks; sundry editorial corrections and cosmetic improvements
+1.7.0
+2010-02
+3GPP logo changed for cleaner version, with tag line;LTE-Advanced logo line added; © date changed to 2010;editorial change to cover page footnote text;trade marks acknowledgement text modified;additional Releases added on cover page;proforma copyright release text block modified
+1.8.0
+2010-02
+Smaller 3GPP logo file used.
+1.8.1
+2010-07
+Guidance note concerning use of LTE-Advanced logo added.
+1.8.2
+2011-04-01
+Guidance of use of logos on cover page modified; copyright year modified.
+1.8.3
+2013-05-15
+Changed File Properties to MCC macro default. 
+Removed R99, added Rel-12/13.
+Modified Copyright year.
+Guidance on annex X Change history.
+1.8.4
+2014-10-27
+Updated Release selection on cover. In clause 3, added "3GPP" to TR 21.905.
+1.8.5
+2015-01-06
+New Organizational Partner TSDSI added to copyright block.Old Releases removed.
+1.9.0
+2015-12-03
+Provision for LTE Advanced Pro logo Update copyright year to 2016
+1.10.0
+2016-03-08
+Standarization of the layout of the Change History table in the last annex.(Unreleased)
+1.11.0
+2016-06-15
+Minor adjustment to Change History table heading
+1.11.1
+2017-03-13
+Adds option for 5G logo on cover
+1.12.0
+2017-05-03
+Smaller 5G logo to reduce file size
+1.12.1
+2019-02-25
+Replacement of frames on cover pages by in-line text.
+Clarification of help text on when to use 5G logo.Removal of defunct keywords frame on page 2.Add Rel-16, Rel-17 options, eliminated earlier, frozen, Releases (cover page, below title)Corrections to some guidance text, addition of guidance text concerning automatic page headers under Word 2016 ff.Use of modal auxiliary verbs added to Foreword.More explicit guidance on Bibliography and Index annexes.Converted to .docx format.
+1.13.0
+2019-09-12
+Cover page table outline shown dotted for ease of logo selection. (Author to hide outline after logo selection.) User now needs to delete whole table rows instead of individual cells, which proved to be tricky.
+Change of style for "notes" in the Foreword to normal paragraphs.
+Insertion of new bookmarks, correction of location of existing bookmarks. (To improve navigation.)
+Improvements to guidance text.
+1.13.1
+2021-06-18
+Provision for 5G Advanced logo Update copyright year to 2021Additional guidance on the use of Heading 8/9 in annexes C, D and X.
+1.14.0
+2022-04-01
+Correction of table formattingUpdate copyright year to 2022
+1.15.0
+2023-03-14
+Updated copyright year to 2023Updated URLs from HTTP to HTTPSUpdated FTP link to HTTP counterpartFixed numbering of annexes
+1.16.0
+2024-03-19
+Updated copyright year to 2024
+1.17.0
+2024-09-06
+Adds option for 6G logo on the cover page
+1.18.0
+2024-10-15
+Correction of table formatting to ease outline hiding after logo selection.
+1.18.1
+2024-10-18
+Addition/removal of spaces in Release indications and update of Release in the example within the body.
+Unlock "update field" for ToC.
+1.19.0
+2025-03-17
+Update copyright year to 2025.
+Emphasize guidelines to hide table borders on coversheet.
+Adds guidance on editor's notes.
+1.20.0
