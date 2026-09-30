@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-09-30",
+  "model_scope": "rel20_study_nr_starting_point",
+  "stage": "G1_defined_G2_parameters_pending",
+  "parameter_schema": "r20_6g_tsn.parameters.SPEC",
+  "parameters": {
+    "architecture": {
+      "value": "single_aNB_with_explicit_TSN_transfer",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STD_RAN3_070",
+      "version": "0.7.0",
+      "clause": "§5.2.3/§5.3",
+      "assumption_reason": "Limit the existing end-to-end scheduling question to one radio node; transfer latency is NOT assumed zero.",
+      "sensitivity_range": "Multi-cell and new bridging interfaces outside first-model scope",
+      "status": "selected",
+      "mapping_ids": [
+        "P01"
+      ]
+    },
+    "scenario": {
+      "value": "InF-DL",
+      "unit": "1",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "§4.13",
+      "assumption_reason": "Select the dense-clutter low-base-station evaluation subscenario; geometry still unresolved.",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P02"
+      ]
+    },
+    "carrier_frequency_ghz": {
+      "value": 4.0,
+      "unit": "GHz",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "§4.13 InF evaluation frequencies",
+      "assumption_reason": "Select the around-4-GHz evaluation configuration; not a universal operating band.",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P03"
+      ]
+    },
+    "duplex": {
+      "value": "TDD",
+      "unit": "1",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2",
+      "assumption_reason": "Selected sub-6-GHz study starting point",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P04"
+      ]
+    },
+    "subcarrier_spacing_khz": {
+      "value": 30,
+      "unit": "kHz",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2 sub-6-GHz TDD",
+      "assumption_reason": "",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P04"
+      ]
+    },
+    "cyclic_prefix": {
+      "value": "normal",
+      "unit": "1",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2 NR starting-point CP",
+      "assumption_reason": "",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P04"
+      ]
+    },
+    "frame_duration_ms": {
+      "value": 10,
+      "unit": "ms",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2 NR starting-point frame and RB structure",
+      "assumption_reason": "",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P07"
+      ]
+    },
+    "subframe_duration_ms": {
+      "value": 1,
+      "unit": "ms",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2 NR starting-point frame and RB structure",
+      "assumption_reason": "",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P07"
+      ]
+    },
+    "symbols_per_slot": {
+      "value": 14,
+      "unit": "symbol",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2 NR starting-point frame and RB structure",
+      "assumption_reason": "",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P05",
+        "P07"
+      ]
+    },
+    "subcarriers_per_rb": {
+      "value": 12,
+      "unit": "subcarrier",
+      "evidence_type": "3gpp_given",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2 NR starting-point frame and RB structure",
+      "assumption_reason": "",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P08"
+      ]
+    },
+    "physical_slot_ms": {
+      "value": 0.5,
+      "unit": "ms",
+      "evidence_type": "derived_from_3gpp",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "Tables 4.2-1 and 4.3.2-1",
+      "assumption_reason": "30 kHz -> mu=1 -> 2 normal-CP slots per 1 ms subframe -> 0.5 ms; used only as NR study starting point.",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P05"
+      ]
+    },
+    "rb_occupied_bandwidth_mhz": {
+      "value": 0.36,
+      "unit": "MHz",
+      "evidence_type": "derived_from_3gpp",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.2",
+      "assumption_reason": "12 subcarriers/RB * 30 kHz = 360 kHz = 0.36 MHz; excludes guards and does not determine TBS.",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P08"
+      ]
+    },
+    "application_deadlines_ms": {
+      "value": [
+        1,
+        2,
+        5
+      ],
+      "unit": "ms",
+      "evidence_type": "literature_model",
+      "source_id": "PAPER_JOINT_FLOW",
+      "version": "DOI:10.1109/TCCN.2025.3583193",
+      "clause": "Table III application configuration",
+      "assumption_reason": "Retain existing application deadline classes, independently of wireless KPI.",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ]
+    },
+    "cqf_cycle_ms": {
+      "value": 0.125,
+      "unit": "ms",
+      "evidence_type": "literature_model",
+      "source_id": "PAPER_JOINT_FLOW",
+      "version": "DOI:10.1109/TCCN.2025.3583193",
+      "clause": "§III TSN network model: TSN slot configured to 125 microseconds",
+      "assumption_reason": "Retain the paper CQF study cycle as an independent TSN parameter; do not force equality to the selected 0.5 ms physical slot.",
+      "sensitivity_range": null,
+      "status": "selected",
+      "mapping_ids": [
+        "P27"
+      ]
+    },
+    "access_mechanism": {
+      "value": "explicit_configured_service_opportunities",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STD_RAN2_020",
+      "version": "0.2.0",
+      "clause": "§6.2.1",
+      "assumption_reason": "Model scheduled/configured UL service opportunities; do not inherit CTU/SIC or original GF/GB partition.",
+      "sensitivity_range": "Dynamic granting, shared competitive access and multi-CG activation deferred",
+      "status": "selected",
+      "mapping_ids": [
+        "P17"
+      ]
+    },
+    "scheduling_interval_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P06"
+      ]
+    },
+    "bandwidth_mhz": {
+      "value": null,
+      "unit": "MHz",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P09"
+      ]
+    },
+    "available_rb_budget": {
+      "value": null,
+      "unit": "RB",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P10"
+      ]
+    },
+    "ul_resource_calendar": {
+      "value": null,
+      "unit": "ms/RB/symbol",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P10",
+        "P17"
+      ]
+    },
+    "transmission_symbols": {
+      "value": null,
+      "unit": "symbol",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P06"
+      ]
+    },
+    "packet_size_bytes": {
+      "value": null,
+      "unit": "byte",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P24"
+      ]
+    },
+    "l2_overhead_bytes": {
+      "value": null,
+      "unit": "byte",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P15",
+        "P24"
+      ]
+    },
+    "capacity_mapping": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P15"
+      ]
+    },
+    "periods_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P25"
+      ]
+    },
+    "traffic_phases_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P25"
+      ]
+    },
+    "link_abstraction": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P14",
+        "P16"
+      ]
+    },
+    "link_model_reference": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P16"
+      ]
+    },
+    "error_correlation": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P16",
+        "P21"
+      ]
+    },
+    "decode_delay_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P20"
+      ]
+    },
+    "ack_delay_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P20"
+      ]
+    },
+    "max_attempts": {
+      "value": null,
+      "unit": "attempt",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P21"
+      ]
+    },
+    "retransmission_policy": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P21"
+      ]
+    },
+    "forwarding_delay_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P29"
+      ]
+    },
+    "cqf_hops": {
+      "value": null,
+      "unit": "hop",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P27"
+      ]
+    },
+    "cqf_batch_capacity_packets": {
+      "value": null,
+      "unit": "packet/cycle",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P27"
+      ]
+    },
+    "cqf_buffer_capacity_packets": {
+      "value": null,
+      "unit": "packet",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P27"
+      ]
+    },
+    "cqf_phase_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P28"
+      ]
+    },
+    "hop_forwarding_delay_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P29"
+      ]
+    },
+    "background_arrivals": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P30"
+      ]
+    },
+    "timestamp_error_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P31"
+      ]
+    },
+    "downstream_observation_policy": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P32"
+      ]
+    },
+    "observation_delay_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Required model input remains unresolved.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P32"
+      ]
+    },
+    "channel_model": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P13"
+      ]
+    },
+    "geometry": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P02"
+      ]
+    },
+    "ue_power_dbm": {
+      "value": null,
+      "unit": "dBm",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P11"
+      ]
+    },
+    "noise_figure_db": {
+      "value": null,
+      "unit": "dB",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P12"
+      ]
+    },
+    "mcs_cqi_model": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P14"
+      ]
+    },
+    "dynamic_grant_wait_ms": {
+      "value": null,
+      "unit": "ms",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P19"
+      ]
+    },
+    "competitive_access_model": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P18"
+      ]
+    },
+    "six_g_qos_mapping": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P26"
+      ]
+    },
+    "prediction_calibration": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P33"
+      ]
+    },
+    "long_term_virtual_queue": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P34"
+      ]
+    },
+    "rl_interface": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P35"
+      ]
+    },
+    "reliability_sample_plan": {
+      "value": null,
+      "unit": "1",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "sensitivity_range": null,
+      "status": "deferred",
+      "mapping_ids": [
+        "P36"
+      ]
+    },
+    "tsn_link_rate_mbps": {
+      "value": null,
+      "unit": "Mbit/s",
+      "evidence_type": "unknown",
+      "source_id": null,
+      "version": null,
+      "clause": null,
+      "assumption_reason": "Link rate is required to check that a frozen CQF batch fits within one service cycle; no Ethernet line-rate default selected.",
+      "sensitivity_range": null,
+      "status": "pending",
+      "mapping_ids": [
+        "P27"
+      ]
+    }
+  },
+  "reference_only_kpis": [
+    {
+      "mapping_id": "P22",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "§5.1.7",
+      "description": "IC 4 ms / HRLLC 1 ms unloaded active small-IP radio user-plane reference; not all end-to-end deadlines"
+    },
+    {
+      "mapping_id": "P23",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "§5.1.10",
+      "description": "InF coverage edge: 32-byte L2 PDU within 1 ms with reliability 1-1e-5; not uniform application payload nor current empirical guarantee"
+    }
+  ],
+  "execution_constraints": [
+    "No simulator until G2 evidence and feasibility review closes.",
+    "Physical branch requires channel/geometry/power/NF/MCS evidence.",
+    "Sourced probability branch requires an executable table/trace and declared correlation; no default BLER or ACK RTT.",
+    "No RL/virtual queue during parameter closure."
+  ]
+}

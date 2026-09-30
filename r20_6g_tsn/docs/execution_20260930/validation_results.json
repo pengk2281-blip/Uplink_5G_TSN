@@ -1,0 +1,217 @@
+{
+  "date": "2026-09-30",
+  "checks": [
+    {
+      "name": "parameter_and_boundary_tests",
+      "command": [
+        "C:\\Users\\KPP\\miniconda3\\envs\\myenv\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "r20_6g_tsn/tests",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "passed": true,
+      "log": "parameter_and_boundary_tests.log"
+    },
+    {
+      "name": "migration_default",
+      "command": [
+        "C:\\Users\\KPP\\miniconda3\\envs\\myenv\\python.exe",
+        "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\run.py",
+        "migration"
+      ],
+      "cwd": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "passed": true,
+      "log": "migration_default.log"
+    },
+    {
+      "name": "migration_strict",
+      "command": [
+        "C:\\Users\\KPP\\miniconda3\\envs\\myenv\\python.exe",
+        "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\run.py",
+        "migration",
+        "--strict-ready"
+      ],
+      "cwd": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN",
+      "returncode": 2,
+      "expected_returncode": 2,
+      "passed": true,
+      "log": "migration_strict.log"
+    },
+    {
+      "name": "entrypoint_from_other_directory",
+      "command": [
+        "C:\\Users\\KPP\\miniconda3\\envs\\myenv\\python.exe",
+        "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\run.py",
+        "migration"
+      ],
+      "cwd": "C:\\Users\\KPP\\Desktop\\复现",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "passed": true,
+      "log": "entrypoint_from_other_directory.log"
+    }
+  ],
+  "legacy_source_integrity": [
+    {
+      "path": "reproduction/core/system_model_v3.py",
+      "unchanged": true
+    },
+    {
+      "path": "reproduction/core/mcg_gf_noma_v3.py",
+      "unchanged": true
+    },
+    {
+      "path": "reproduction/core/cmappo_v3.py",
+      "unchanged": true
+    },
+    {
+      "path": "reproduction/core/simulation_v4.py",
+      "unchanged": true
+    },
+    {
+      "path": "reproduction/fig910.py",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/legacy_5g/periodic_mechanism.py",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r222_gateway_vq_shaping_probe.py",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r224_aggregate.py",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r224_plot.py",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/legacy_5g/tools/r224_regime_sweep_probe.py",
+      "unchanged": true
+    }
+  ],
+  "readiness": {
+    "preparation_valid": true,
+    "stage": "model_boundary_frozen_parameters_pending",
+    "ready_for_system_model": false,
+    "ready_for_rl_adaptation": false,
+    "ready_for_wireless_training": false,
+    "validated_migration_baseline": false,
+    "verified_gates": {
+      "G1": true,
+      "G2": false,
+      "G3": false,
+      "G4": false,
+      "G5": false,
+      "G6": false,
+      "G7": false,
+      "G8": false
+    },
+    "registered_source_count": 12,
+    "inherited_application_deadlines_ms": [
+      1.0,
+      2.0,
+      5.0
+    ],
+    "legacy_unresolved_model_fields": [
+      "wireless.access_mechanism",
+      "wireless.scheduling_interval_ms",
+      "wireless.bandwidth_mhz",
+      "wireless.available_rb_budget",
+      "wireless.mcs_bler_model",
+      "wireless.ack_delay_ms",
+      "wireless.retransmission_policy",
+      "wireless.channel_model",
+      "tsn.cqf_cycle_ms",
+      "tsn.batch_capacity_packets",
+      "tsn.phase_alignment_ms",
+      "tsn.forwarding_delay_ms",
+      "traffic_and_observation.packet_size_bytes",
+      "traffic_and_observation.periods_ms",
+      "traffic_and_observation.background_arrivals",
+      "traffic_and_observation.timestamp_error_ms",
+      "traffic_and_observation.downstream_observation_policy"
+    ],
+    "study_parameter_check": {
+      "valid": true,
+      "errors": [],
+      "pending_required": [
+        "ack_delay_ms",
+        "available_rb_budget",
+        "background_arrivals",
+        "bandwidth_mhz",
+        "capacity_mapping",
+        "cqf_batch_capacity_packets",
+        "cqf_buffer_capacity_packets",
+        "cqf_hops",
+        "cqf_phase_ms",
+        "decode_delay_ms",
+        "downstream_observation_policy",
+        "error_correlation",
+        "forwarding_delay_ms",
+        "hop_forwarding_delay_ms",
+        "l2_overhead_bytes",
+        "link_abstraction",
+        "link_model_reference",
+        "max_attempts",
+        "observation_delay_ms",
+        "packet_size_bytes",
+        "periods_ms",
+        "retransmission_policy",
+        "scheduling_interval_ms",
+        "timestamp_error_ms",
+        "traffic_phases_ms",
+        "transmission_symbols",
+        "tsn_link_rate_mbps",
+        "ul_resource_calendar"
+      ],
+      "deferred": [
+        "channel_model",
+        "competitive_access_model",
+        "dynamic_grant_wait_ms",
+        "geometry",
+        "long_term_virtual_queue",
+        "mcs_cqi_model",
+        "noise_figure_db",
+        "prediction_calibration",
+        "reliability_sample_plan",
+        "rl_interface",
+        "six_g_qos_mapping",
+        "ue_power_dbm"
+      ],
+      "selected_parameter_count": 15,
+      "parameter_fields_complete": false,
+      "source_count": 12
+    },
+    "errors": []
+  },
+  "scope": "G1 symbolic boundary/source checks and G2 validation software only; no new radio simulation/baseline/RL performance claim",
+  "source_hash_storage_policy": "r20_6g_tsn/.gitattributes preserves exact registered evidence/contract bytes rather than auto-converting line endings on checkout.",
+  "import_smoke": {
+    "returncode": 0,
+    "modules": [
+      "reproduction.core.system_model_v3",
+      "reproduction.core.mcg_gf_noma_v3",
+      "reproduction.core.cmappo_v3",
+      "reproduction.core.simulation_v4",
+      "r20_6g_tsn.inherited.flow_types",
+      "r20_6g_tsn.parameters",
+      "r20_6g_tsn.check_migration"
+    ],
+    "passed": true
+  },
+  "model_source_commit": "a765af6",
+  "unit_tests_total": 23,
+  "unit_tests_passed": true
+}

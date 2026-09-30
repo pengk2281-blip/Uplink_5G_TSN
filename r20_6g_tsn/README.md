@@ -1,24 +1,38 @@
-# Rel-20 / Towards 6G-TSN独立工作目录
+# Rel-20 / Towards 6G-TSN迁移工作目录
 
-本目录用于在已固化的5G-TSN研究基础上开展迁移。当前完成的是差异梳理、来源登记及最小业务定义继承，尚未形成6G无线仿真器。
+本目录用于独立开展迁移评估、模型设计及后续验证。原论文复现保留在`../reproduction/`，既有5G扩展保留在`../extensions/legacy_5g/`。
 
-## 当前内容
+## 迁移材料
 
-- `inherited/flow_types.py`：原业务类型、期限和优先级定义；无numpy、torch或旧无线核心依赖。
-- `inherited/provenance.json`：复制内容的原路径、提交、校验与继承边界。
-- `configs/migration_profile.json`：候选研究场景、参数依据、尚未确定的无线参数及模型启动条件。
-- `MIGRATION_R16_TO_R20.md`：每项假设的去留、原因、来源和代码影响。
-- `docs/SOURCE_REGISTER.md`：本地标准全文提取和官方状态核查。
-- `check_migration.py`：检查资料、独立性、定义及参数缺口；通过仅表示准备材料完整。
+五份主要材料统一保存在`docs/`：
+
+1. [迁移可行性评估与执行方案](docs/R16到Rel20_迁移可行性评估与执行方案_20260930.md)
+2. [R20建模参数缺口清单](docs/R20建模参数缺口清单_20260930.md)
+3. [分阶段执行计划](docs/R16到Rel20_分阶段执行计划_20260930.md)
+4. [逐项迁移映射表](docs/R16到Rel20_逐项迁移映射表_20260930.md)
+5. [原迁移深度分析报告](docs/R16到R20_6G-TSN迁移深度分析报告.md)
+
+深度分析报告保留为既有研究记录；复核结论、修正及实施门槛以本次评估与执行方案为准。
+
+## 配套资料
+
+- [本轮核查证据与CSV/JSON表格](docs/assessment_20260930/README.md)
+- [迁移依据登记](docs/SOURCE_REGISTER.md)
+- [既有迁移准备清单](MIGRATION_R16_TO_R20.md)
+
+## 当前执行状态
+
+已完成G1模型/事件边界审查，G2参数闭合进行中。新无线模拟器与RL尚未建立，未知参数保留待确认。
+
+- [当前唯一执行主线](docs/DOCS_EXECUTION_INDEX.md)
+- [阶段结果与剩余缺口](docs/MIGRATION_PROGRESS.md)
+- [阶段2参数配置](configs/study_profile.json)
+- [稳定来源与版本](configs/source_registry.json)
 
 ```powershell
 python run.py migration
+python run.py migration --strict-ready
 python -m unittest discover -s r20_6g_tsn/tests -v
-python -m r20_6g_tsn.check_migration --strict-ready
 ```
 
-最后一个命令在未解决无线参数及时间尺度定义前返回2，避免把准备状态误认为可训练状态。检查不加载复现核心、检查点或PPO。
-
-## 下一步
-
-先统一物理slot、无线调度间隔、CQF服务周期与事件时间戳，再确定上行资源与成功概率模型。此后分别提交无线模型改动、状态/动作映射和虚拟队列反馈试验，保持与迁移清单编号对应。现阶段不复制整个旧项目，不扩展到其他6G热点技术。
+命令在项目根目录执行；`run.py`也支持从其他目录通过绝对路径调用。正常检查返回0表示已知记录有效，不表示可训练；严格检查在参数及模型/基线门槛未完成时返回2。
