@@ -1,14 +1,14 @@
 """Verify round-2 BUG#4-#7 fixes (train-eval consistency)."""
 import numpy as np
 import inspect
-from cmappo_v3 import CMAPPOAgent, PPOConfig
-from simulation_v4 import (
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig
+from reproduction.core.simulation_v4 import (
     CMAEnvironment, FullSimulationV4,
     _successful_transmission_count_within_deadline,
     _successful_transmission_count,
 )
 from reproduction.fig67 import make_sim_from_profile, paper_t_sub, scenario_devices
-from system_model_v3 import create_system
+from reproduction.core.system_model_v3 import create_system
 
 # === BUG#4 verify: state order consistency ===
 print("=== BUG#4: train-eval state order ===")
@@ -56,7 +56,7 @@ print(f"  BUG#5 (default=deadline_satisfied): {bug5_ok}")
 
 # === BUG#6 verify: run_training_curves default action_projection_mode ===
 print("\n=== BUG#6: run_training_curves default action_projection_mode ===")
-import generate_paper_figures_v2 as gpf
+from reproduction.entrypoints import generate_paper_figures_v2 as gpf
 sig6 = inspect.signature(gpf.run_training_curves)
 default_mode = sig6.parameters['action_projection_mode'].default
 print(f"  Default action_projection_mode: {default_mode}")

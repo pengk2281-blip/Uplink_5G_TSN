@@ -1,7 +1,7 @@
 """Quick comparison: cap=3 vs cap=2 for Fig.9/10 TSN simulation."""
 import sys, time, pickle, json, numpy as np
 sys.path.insert(0, '.')
-from system_model_v3 import SystemParameters
+from reproduction.core.system_model_v3 import SystemParameters
 from reproduction.fig910 import (
     _build_tsn_arrivals, _simulate_tsn_scheduler,
     TSN_GROUPS, UTILIZATION_MODE_IDS

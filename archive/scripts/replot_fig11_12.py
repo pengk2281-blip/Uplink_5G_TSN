@@ -67,9 +67,9 @@ def plot_fig11_12(output_dir, scenario, fig_num, curves):
 
 
 def main():
-    d = pickle.load(open("results/paper_figures_results.pkl", "rb"))
+    d = pickle.load(open("artifacts/legacy_5g/results/paper_figures_results.pkl", "rb"))
     fig11_12 = d["fig11_12"]
-    out_dir = Path("figures")
+    out_dir = Path("artifacts/legacy_5g/figures")
     out_dir.mkdir(exist_ok=True)
     # Fig.11 = light scenario, Fig.12 = heavy scenario
     if "light" in fig11_12:

@@ -1,0 +1,63 @@
+schema_version: 1
+request_id: 07802904-a907-4675-a709-92a53f4432d3
+created_at: 2026-09-12T11:02:00+08:00
+updated_at: 2026-09-12T11:32:00+08:00
+
+entry_type: full_pipeline
+stage_chain: [1, 2, 3]
+
+output_docx_path: "output/07802904-a907-4675-a709-92a53f4432d3/stage3/开题报告-v2.docx"
+output_docx_user_specified: false
+
+current_stage: completed
+
+stages:
+  stage_0:
+    status: completed
+    completed_at: 2026-09-12T11:02:00+08:00
+    decision: full_pipeline
+  stage_1:
+    status: completed
+    started_at: 2026-09-12T11:03:00+08:00
+    completed_at: 2026-09-12T11:10:00+08:00
+    output_path: "stage1/final_draft.md"
+    genre: "academic-paper"
+    expert_used: "academic-paper-expert"
+    route_tag: "expert_academic"
+    critic_decision: PASS
+  stage_2:
+    status: completed
+    started_at: 2026-09-12T11:11:00+08:00
+    completed_at: 2026-09-12T11:16:00+08:00
+    route: html
+    html_sub: template
+    output_path: "stage2/formatted-开题报告.html"
+    output_format: html
+    skills_invoked: [design-token, doc-typeset, html-review]
+    design_tokens_path: null
+    fallback: false
+    fallback_reason: null
+  stage_3:
+    status: completed
+    started_at: 2026-09-13T15:11:00+08:00
+    completed_at: 2026-09-13T15:12:00+08:00
+    executor: "doc-converter"
+    input_format: html
+    output_path: "stage3/开题报告.docx"
+    skill_used: ["html-to-docx"]
+    present_files_opened: true
+    fallback: false
+    fallback_reason: null
+    retry_note: |
+      2026-09-12 首跑失败（html-to-docx 托管 venv 无法创建：setup 脚本在 uv 装 Python 3.12 阶段中断 + pypi 不可达）。
+      2026-09-13 重试成功：清华镜像恢复可达（HTTP 200），将 html-to-docx 全部依赖
+      （python-docx / html-for-docx[html4docx] / beautifulsoup4 / lxml / httpx / click / Pillow）
+      装入隔离 venv（binaries/python/envs/default），绕过 setup 脚本的 uv 通道直接 python -m html_to_docx convert。
+      覆盖 3.17cm 左右页边距 + A4；产出高保真：157 段 / 6 表 / 2 节（封面无页脚、正文页脚 PAGE 域且页码从 1 起）。
+      后处理：为 582 个表格 run 补 eastAsia=宋体 字体声明（原转换表格 run 无 rFonts，避免 Word 中表格中文回退为西文字体）。
+
+consistency_check:
+  output_files_exist: pass
+  stage_chain_complete: pass
+  last_checked_at: 2026-09-13T15:12:00+08:00
+  errors: []

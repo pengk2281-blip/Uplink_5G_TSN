@@ -1,0 +1,25 @@
+critic_mode_hint: once
+force_mode: null
+
+rubrics_files:
+  - "params/rubrics_academic_proposal.md"
+pass_score: 85
+max_loops: 3
+
+full_params:
+  scope: "full"
+  min_issues: 2
+  min_instructions: 3
+  must_check:
+    - "每个数字是否带 R 登记号"
+    - "是否区分复现与增量"
+    - "是否含诚实负结果"
+    - "是否声明外部效度边界"
+
+revision_params:
+  scope: "revision"
+  min_issues: 2
+  min_instructions: 2
+
+reject_rule: null
+enable_external_critic: false

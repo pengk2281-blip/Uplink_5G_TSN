@@ -18,8 +18,8 @@ from collections import defaultdict
 
 sys.path.insert(0, r"C:\Users\Administrator\Desktop\test\Uplink_5G_TSN")
 
-from system_model_v3 import SystemParameters, FlowType, FLOW_CONFIGS, Flow
-from simulation_v4 import paper_aos_gate_allows
+from reproduction.core.system_model_v3 import SystemParameters, FlowType, FLOW_CONFIGS, Flow
+from reproduction.core.simulation_v4 import paper_aos_gate_allows
 from reproduction.fig910 import (
     _build_tsn_arrivals, _tsn_hop_slots, _order_aos_admitted,
     TSN_GROUPS,

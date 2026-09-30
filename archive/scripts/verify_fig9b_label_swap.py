@@ -1,6 +1,6 @@
 """Definitive verification of Fig.9(b) Beta/Poisson label swap hypothesis.
 
-Paper claim (paper.md line 2181):
+Paper claim (docs/literature/original_paper.md line 2181):
   "Fig. 9(b) shows that the AoS-enhanced CQF scheduling can significantly
    improve the number of successfully transmitted flows with Beta distribution
    and Poisson distribution by 82.22% and 70.29%, respectively"
@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from system_model_v3 import create_system
+from reproduction.core.system_model_v3 import create_system
 from reproduction.fig910 import (
     _build_tsn_arrivals, _simulate_tsn_scheduler,
     TSN_GROUPS, UTILIZATION_MODE_IDS,

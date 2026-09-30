@@ -16,13 +16,13 @@ import torch
 np.random.seed(42)
 torch.manual_seed(42)
 
-from cmappo_v3 import CMAPPOAgent, PPOConfig
-from simulation_v4 import (
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig
+from reproduction.core.simulation_v4 import (
     FullSimulationV4, _clone_flows, fig67_success_count,
     _successful_flow_results_within_deadline,
 )
-from mcg_gf_noma_v3 import create_mcg_frameworks, TransmissionResult
-from system_model_v3 import create_system
+from reproduction.core.mcg_gf_noma_v3 import create_mcg_frameworks, TransmissionResult
+from reproduction.core.system_model_v3 import create_system
 
 
 # ===== PATCHED eval counter that handles orphan GB with deadline_satisfied=False =====
@@ -229,10 +229,10 @@ def main():
     print("="*80)
 
     scenarios = {
-        "BeL": {"num_devices": 10000, "distribution": "beta",   "scenario": "light", "model": "models/cmappo_light_beta.pt"},
-        "PoL": {"num_devices": 10000, "distribution": "poisson", "scenario": "light", "model": "models/cmappo_light_poisson.pt"},
-        "BeH": {"num_devices": 50000, "distribution": "beta",   "scenario": "heavy", "model": "models/cmappo_heavy_beta.pt"},
-        "PoH": {"num_devices": 50000, "distribution": "poisson", "scenario": "heavy", "model": "models/cmappo_heavy_poisson.pt"},
+        "BeL": {"num_devices": 10000, "distribution": "beta",   "scenario": "light", "model": "artifacts/legacy_5g/models/cmappo_light_beta.pt"},
+        "PoL": {"num_devices": 10000, "distribution": "poisson", "scenario": "light", "model": "artifacts/legacy_5g/models/cmappo_light_poisson.pt"},
+        "BeH": {"num_devices": 50000, "distribution": "beta",   "scenario": "heavy", "model": "artifacts/legacy_5g/models/cmappo_heavy_beta.pt"},
+        "PoH": {"num_devices": 50000, "distribution": "poisson", "scenario": "heavy", "model": "artifacts/legacy_5g/models/cmappo_heavy_poisson.pt"},
     }
 
     results = {}

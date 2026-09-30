@@ -16,8 +16,8 @@ print("=" * 60)
 print("1. HIGH-A: 流目的地随机化")
 print("=" * 60)
 
-from simulation_v4 import TSNNetwork
-from system_model_v3 import SystemParameters, Flow, FlowType, FLOW_CONFIGS
+from reproduction.core.simulation_v4 import TSNNetwork
+from reproduction.core.system_model_v3 import SystemParameters, Flow, FlowType, FLOW_CONFIGS
 
 params = SystemParameters()
 tsn = TSNNetwork(params)
@@ -58,7 +58,7 @@ print("\n" + "=" * 60)
 print("2. HIGH-C: paper_aos_gate_allows 公式")
 print("=" * 60)
 
-from simulation_v4 import paper_aos_gate_allows
+from reproduction.core.simulation_v4 import paper_aos_gate_allows
 
 # flow.aos = 5 (5G delay in slots), hop_count = 3, deadline = 2ms
 # slot_duration = 0.125ms
@@ -136,7 +136,7 @@ print("\n" + "=" * 60)
 print("4. MEDIUM-E: DDQN gb=0")
 print("=" * 60)
 
-from cmappo_v3 import MultiAgentDDQN, PPOConfig
+from reproduction.core.cmappo_v3 import MultiAgentDDQN, PPOConfig
 
 config = PPOConfig()
 ddqn = MultiAgentDDQN(config)
@@ -159,8 +159,8 @@ print("=" * 60)
 
 from reproduction.assumptions import DEFAULT_FIG67_ASSUMPTION_PROFILE
 from reproduction.fig67 import make_sim_from_profile, paper_t_sub, scenario_devices
-from simulation_v4 import FullSimulationV4, CMAEnvironment
-from cmappo_v3 import CMAPPOAgent, PPOConfig, train_cmappo
+from reproduction.core.simulation_v4 import FullSimulationV4, CMAEnvironment
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig, train_cmappo
 
 sim = make_sim_from_profile(
     scenario_devices("light"),

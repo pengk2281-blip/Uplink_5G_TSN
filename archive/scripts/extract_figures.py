@@ -14,7 +14,7 @@ for i in range(doc.page_count):
         # 高分辨率渲染整页
         mat = fitz.Matrix(3.0, 3.0)  # 3x zoom
         pix = page.get_pixmap(matrix=mat)
-        out_path = f"figures/paper_page_{i+1}_fig567.png"
+        out_path = f"artifacts/legacy_5g/figures/paper_page_{i+1}_fig567.png"
         pix.save(out_path)
         print(f"  Saved to {out_path}")
 

@@ -7,12 +7,12 @@ from typing import Any, Dict, Set, Tuple
 
 PAPER_TARGETS: Dict[Tuple[str, str], Dict[str, float | str]] = {
     # R111 (2026-08-27) 参照口径裁决:
-    # 权威锚 = 论文正文自述数字 (paper.md L2095-2099, L2113-2122):
+    # 权威锚 = 论文正文自述数字 (docs/literature/original_paper.md L2095-2099, L2113-2122):
     #   - BeH: "more than about one and six times at the flow peak" —
     #     定性, 判据 value > 100% 即满足 "more than about one time".
     #   - PoH: "up to 40.13%" — 论文自己的精确数字, 保持数值锚.
     # 111.65 / 57.06 为 R105 分析期的一次性手工读图值 (仅出现于
-    # tools/r105_full_compare.py:35, 无数字化管线产出), 且 57.06 与
+    # archive/legacy_5g/tools/r105_full_compare.py:35, 无数字化管线产出), 且 57.06 与
     # 论文正文 40.13 矛盾 — 一律降级为无溯源次级参考 (digitized_
     # reference), 不作为判分锚. 详见 R111_BEH_POH_ANCHOR_ADJUDICATION.
     ("poisson", "heavy"): {"metric": "overall", "target": 40.13,
@@ -160,14 +160,14 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
             "unpublished_assumptions": [],  # R71 (2026-08-22): eta=4 published in Table III
             "paper_faithful_mechanisms": [
                 "mcg_ctu_window_flow_generation (slots 0-3, subframe-granular traffic model)",
-                "multi_subframe_gb_retry (Algorithm 1, paper.md L677-685)",
-                "k_repetition_gf (Eq.3, paper.md L745-748, gf_repetitions=1 default)",
-                "sic_singleton_only (Algorithm 2, paper.md L939-972, collision as interference)",
-                "gb_eligibility_cumulative_deadline (Eq.14, paper.md L636-638, fixed 2026-07-10)",
+                "multi_subframe_gb_retry (Algorithm 1, docs/literature/original_paper.md L677-685)",
+                "k_repetition_gf (Eq.3, docs/literature/original_paper.md L745-748, gf_repetitions=1 default)",
+                "sic_singleton_only (Algorithm 2, docs/literature/original_paper.md L939-972, collision as interference)",
+                "gb_eligibility_cumulative_deadline (Eq.14, docs/literature/original_paper.md L636-638, fixed 2026-07-10)",
             ],
             "evidence": (
                 "[R71 resolution, 2026-08-22] Table III (recovered, "
-                "Table_III_参数表.md/.json at repo root) publishes "
+                "reproduction/configs/Table_III_参数表.md/.json at repo root) publishes "
                 "'Path-loss parameter eta = 4'. Read directly as d^-eta this "
                 "CONFIRMS the production physics path_loss_exponent=4.0 "
                 "(d^-4) that was previously justified by the R43/R44 "
@@ -192,7 +192,7 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "[2026-07-10 diagnosis] Tested enabling Case 1 (slots 0-7) as a "
                 "paper-faithful fix; NormL1 regressed 0.7136->1.8361, confirming "
                 "the original subframe-granular interpretation (slots 0-3) is "
-                "correct. Case 1 handling remains in mcg_gf_noma_v3.py:690 but "
+                "correct. Case 1 handling remains in reproduction/core/mcg_gf_noma_v3.py:690 but "
                 "is not the typical traffic path. See "
                 "docs/mechanism_gap_diagnosis_2026-07-10.md. "
                 "[2026-07-10 deadline fix] Fixed _gb_eligibility_delay_slots to "
@@ -455,7 +455,7 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "Poisson' supports hypothesis that paper's GB implementation "
                 "has lower success rate than project's corrected implementation. "
                 "[2026-07-22 P5-1: 3D action space — offset_head removed] "
-                "ActorNetwork in cmappo_v3.py previously had 4 heads "
+                "ActorNetwork in reproduction/core/cmappo_v3.py previously had 4 heads "
                 "(ctu/offset/repetition/gb), but start_offset was fixed to "
                 "CG index i per Fig.3 (Round 33 fix), making offset_head "
                 "output ignored by project_cg_action_configs. The unused "
@@ -474,7 +474,7 @@ def fig67_profile_metadata(profile: str) -> Dict[str, Any]:
                 "retains N_r and N_GB control, so the fundamental mismatch "
                 "characterization still applies. "
                 "[2026-07-22 D6 fix: joint distribution replaces 3-head "
-                "factorial] ActorNetwork in cmappo_v3.py previously used 3 "
+                "factorial] ActorNetwork in reproduction/core/cmappo_v3.py previously used 3 "
                 "independent Categorical heads (ctu/repetition/gb), implicitly "
                 "assuming pi(a|s) = pi(N_CTU|s)*pi(N_r|s)*pi(N_GB|s) (factorial "
                 "approximation). Paper Eq.19/21/22/25/27 all use a single joint "
@@ -588,7 +588,7 @@ def validate_fig67_profile_for_figures(profile: str, selected_figures: Set[int])
 
 P7_5_DIAGNOSIS: Dict[str, Any] = {
     "issue": "P7-5: Fig.8 light_poisson +9.05% vs paper 'especially Poisson'",
-    "paper_reference": "paper.md L2148-2154",
+    "paper_reference": "docs/literature/original_paper.md L2148-2154",
     "paper_claim": "GB-enhanced improvement 'especially with the Poisson distribution'",
     "measured_fig8": {
         "light_beta": 15.44,
@@ -633,7 +633,7 @@ R67_FIG8_FIX: Dict[str, Any] = {
         "at R66) vs paper 'up to 24.02%' (L2148-2151)"
     ),
     "root_cause": (
-        "_fig8_tsn_success_count in generate_paper_figures_v2.py multiplied "
+        "_fig8_tsn_success_count in reproduction/entrypoints/generate_paper_figures_v2.py multiplied "
         "the BS-gateway egress capacity by an unpublished knob "
         "(heavy=4, light=2), originating from a misreading of paper "
         "L2158-2162 ('TSN has not reached the switch's forwarding "
@@ -654,7 +654,7 @@ R67_FIG8_FIX: Dict[str, Any] = {
     "fix": "multiplier = 1 for all scenarios (commit 6bcb3a4)",
     "validation_rounds": (
         "Two independent 1000sf diagnosis rounds "
-        "(tools/r67_e2e_transmission_diagnosis.py, logs/r67_e2e_diagnosis*.json): "
+        "(archive/legacy_5g/tools/r67_e2e_transmission_diagnosis.py, artifacts/legacy_5g/logs/r67_e2e_diagnosis*.json): "
         "mult=1 gives PoH +16.81->+16.88%, BeH +23.35->+23.84% across rounds; "
         "t_gb=0.76-0.78 vs t_mcg=0.96-0.98 (GB flows arrive later after "
         "retransmissions, suffer finite-capacity queueing); light scenarios "
@@ -728,15 +728,15 @@ R67C_CAPFIRST_FIG9B: Dict[str, Any] = {
     ),
     "evidence_chain": [
         (
-            "1. tools/r67c_fig9b_decomposition.py: counter-instrumented "
+            "1. archive/legacy_5g/tools/r67c_fig9b_decomposition.py: counter-instrumented "
             "scheduler copy verified bit-identical to production on the "
             "same arrivals (success/injected/arrived/discarded), then "
             "drop-path decomposition (gate/stale/cap) per distribution."
         ),
         (
-            "2. tools/r67c2_pipeline_variant.py (full production path, "
+            "2. archive/legacy_5g/tools/r67c2_pipeline_variant.py (full production path, "
             "1000sf x 2 trials x 12 injection counts x 2 groups x 2 "
-            "distributions, logs/r67c2_pipeline_variant.json): cap_first "
+            "distributions, artifacts/legacy_5g/logs/r67c2_pipeline_variant.json): cap_first "
             "gives es_cl Beta 81.61% > Poisson 75.43% @60k (direction "
             "correct at ALL 12 injection points), Beta within 0.61pp of "
             "the paper's 82.22%; cl_la AoS==CQF remains bit-identical 0.00 "
@@ -770,7 +770,7 @@ R67C_CAPFIRST_FIG9B: Dict[str, Any] = {
     "status": (
         "Decision adopted (user, 2026-08-06). Production fig9_10 rerun "
         "(1000sf x 10 tsn_trials, --figures 9-10) in progress; pkl "
-        "pre-rerun backup at results/backup_pre_r67c_capfirst/."
+        "pre-rerun backup at artifacts/legacy_5g/results/backup_pre_r67c_capfirst/."
     ),
     "diagnosis_date": "2026-08-06",
     "resolution": "fixed_paper_literal",
@@ -785,12 +785,12 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "0.96 in light load)."
     ),
     "root_cause": (
-        "Stage 1 decomposition (tools/scg_loss_decomposition.py, 200sf, "
-        "logs/scg_loss_decomposition.json) OVERTURNED the prior "
+        "Stage 1 decomposition (archive/legacy_5g/tools/scg_loss_decomposition.py, 200sf, "
+        "artifacts/legacy_5g/logs/scg_loss_decomposition.json) OVERTURNED the prior "
         "'latency-dominated' hypothesis. Loss split (beta_light): decode "
         "gap 267 flows (SCG decoded 738 vs MCG 1005) >> deadline gap 145 "
         "flows (all ES). Mechanism: SCG does a SINGLE decoding attempt "
-        "(repetition=1, mcg_gf_noma_v3.py L1442) while MCG uses "
+        "(repetition=1, reproduction/core/mcg_gf_noma_v3.py L1442) while MCG uses "
         "K-repetition with independent channel redraws "
         "(K=4/3/2/1 per CG). Even at light load with near-zero collisions "
         "the gap persists, proving repetition (not collision) is the "
@@ -820,8 +820,8 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "K-repetition decoding (K(slot s)=4-s, CTU fixed, channel "
         "redraw only — Round 7 semantics), KEEP the SCG latency model "
         "unchanged, no production code touched; vs-SCG recalculated "
-        "separately (tools/scg_v1_decode_parity.py, full 1000sf x 4 "
-        "cases completed, logs/scg_v1_decode_parity.json)."
+        "separately (archive/legacy_5g/tools/scg_v1_decode_parity.py, full 1000sf x 4 "
+        "cases completed, artifacts/legacy_5g/logs/scg_v1_decode_parity.json)."
     ),
     "v1_full_results": {
         "beta_light": {"ratio_prod": 0.5802, "ratio_krep": 0.8216,
@@ -869,7 +869,7 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "deliberately unchanged (_scg_latency_slots = wait + slot_index "
         "+ 1) since paper L2143-2147 attributes the SCG disadvantage ONLY "
         "to latency. Success at rep r records repetition=r. "
-        "(b) simulation_v4.py: SCG framework RNG isolation added at 3 "
+        "(b) reproduction/core/simulation_v4.py: SCG framework RNG isolation added at 3 "
         "sites (agent path save/restore around the SCG block; static path "
         "unconditional save before access / restore after scg_gb; "
         "run_end_to_end_comparison save before GB / restore after SCG) so "
@@ -877,14 +877,14 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "generation."
     ),
     "adoption_verification": (
-        "Control test (tools/scg_v1_adoption_control.py, seed=42, 80sf "
+        "Control test (archive/legacy_5g/tools/scg_v1_adoption_control.py, seed=42, 80sf "
         "full cases + 200sf equivalence) FINAL VERDICT PASS: (1) "
         "poisson_light and beta_heavy gb/mcg/flow_counts bit-identical to "
         "the isolation-aware old-SCG baseline (main target preserved, "
         "isolation effective); (2) scg improved +110/+102 successes "
         "(K-rep active); (3) new production SCG bit-equivalent to the V1 "
         "diagnostic logic: 200sf x 2 cases, 0 mismatches over 1961/9850 "
-        "flows. Leak probe (tools/scg_leak_probe.py): A_plain vs "
+        "flows. Leak probe (archive/legacy_5g/tools/scg_leak_probe.py): A_plain vs "
         "B_poisoned_scg vs C_plain_again all identical totals and state "
         "hashes (gb=479/mcg=444/scg=362, first_diff=None everywhere) — "
         "pipeline deterministic under correct seeding, isolation semantics "
@@ -907,8 +907,8 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "generate_paper_figures_v2 --figures 6-8 --skip-training "
         "--config-track calibration --num-subframes 1000 --eval-runs 10 "
         "--seed 42; pre-rerun pkl backed up to "
-        "results/backup_pre_r67c_scg_v1/. Verification "
-        "(tools/r67c_scg_v1_rerun_verify.py, verify_results.py): "
+        "artifacts/legacy_5g/results/backup_pre_r67c_scg_v1/. Verification "
+        "(archive/legacy_5g/tools/r67c_scg_v1_rerun_verify.py, reproduction/entrypoints/verify_results.py): "
         "(1) vs-MCG main targets preserved within run noise (official "
         "metric: BeL 15.25->14.36 PASS, PoL 8.65->8.90 PASS, PoH "
         "43.08->43.48 PASS, BeH 76.60->76.73 pre-existing FAIL; totals "
@@ -936,7 +936,7 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
         "<=33 flows. "
         "(4) carry-forward: fig5 diff=0, fig9_10 diff=0 (cap_first "
         "intact), fig11_12 0 value diffs (4 agent object refs). "
-        "Log: logs/r67c_fig678_rerun.log."
+        "Log: artifacts/legacy_5g/logs/r67c_fig678_rerun.log."
     ),
     "status": "v1_adopted_production_verified",
     "diagnosis_date": "2026-08-06",
@@ -946,7 +946,7 @@ R67C_SCG_ROOT_CAUSE: Dict[str, Any] = {
 # ── R68 (2026-08-14): B4 fix — GB-side partial_sic -> full_sic ──────────
 R68_FULL_SIC_ADOPTION: Dict[str, Any] = {
     "problem": (
-        "B4 diagnosis (2026-08-06, logs/b4_beh_diagnosis.json): under "
+        "B4 diagnosis (2026-08-06, artifacts/legacy_5g/logs/b4_beh_diagnosis.json): under "
         "partial_sic calibration factors (f=0.85 light / f=0.80 heavy, "
         "no paper basis), GB success was density-INVERTED — BeH 38.5% < "
         "PoH 42.9% at equal polling load, and per-RB density bins showed "
@@ -961,11 +961,11 @@ R68_FULL_SIC_ADOPTION: Dict[str, Any] = {
         "cancelled at FULL received power (P*|h|^2*L), no residual "
         "fraction. partial_sic f-factors removed. 4 production agents "
         "retrained on the new physics (300ep x 1000sf, 2026-08-14); "
-        "pre-change pkl backed up to results/backup_pre_full_sic/."
+        "pre-change pkl backed up to artifacts/legacy_5g/results/backup_pre_full_sic/."
     ),
     "adoption_verification": (
         "Production rerun 2026-08-15 (1000sf x 10runs, seed 42, "
-        "verify_results.py): BeH 76.73 -> 92.17 (-23.3 -> -7.8pp gap, "
+        "reproduction/entrypoints/verify_results.py): BeH 76.73 -> 92.17 (-23.3 -> -7.8pp gap, "
         "first time out of deep FAIL), PoL 8.90 -> 10.34 (PASS), but "
         "BeL 14.36 -> 8.70 (-5.0pp, regression) and PoH 43.48 -> 54.80 "
         "(+14.7pp overshoot). Fig.8: heavy_beta +30.11% breaks the paper "
@@ -1059,8 +1059,8 @@ R68D_EQ20_RETURN_BASELINE: Dict[str, Any] = {
         "collapses to A≈−V<0, independent of the action taken."
     ),
     "evidence": (
-        "P2a instrumentation (tools/p2a_eq20_instrumentation.py, "
-        "logs/p2a_eq20_instrumentation.json, beta_light seed=42): "
+        "P2a instrumentation (archive/legacy_5g/tools/p2a_eq20_instrumentation.py, "
+        "artifacts/legacy_5g/logs/p2a_eq20_instrumentation.json, beta_light seed=42): "
         "adv_pi_corr≈0.04 (advantage uncorrelated with the action), "
         "pi_mean≈0.0054 vs v_mean≈2.19, adv_mean≈−2.18 — structural no-"
         "learning-signal pathology. Compounding factor: D5 conditional lr "
@@ -1069,7 +1069,7 @@ R68D_EQ20_RETURN_BASELINE: Dict[str, Any] = {
     ),
     "decision": (
         "Adopted 2026-08-15 after P2b A/B validation "
-        "(tools/p2b_eq20_rb_validation.py, 30ep x 300sf, beta_light, "
+        "(archive/legacy_5g/tools/p2b_eq20_rb_validation.py, 30ep x 300sf, beta_light, "
         "seed=42, identical fidelity six-key per-step pipeline, "
         "adaptive_lr=False in BOTH arms): literal 1340.5→1334.4 (−0.46%, "
         "flat, adv_mean≈−4.0) vs return-baseline 1340.5→1511.0 (+6.60%, "
@@ -1079,8 +1079,8 @@ R68D_EQ20_RETURN_BASELINE: Dict[str, Any] = {
         "paper L1568-1571 requires the advantage to 'guarantee a_τ as the "
         "best action' — needs action-dependent sign, which the probability "
         "reading structurally cannot provide. Eq.19/21/22/25/26 unchanged. "
-        "Production wiring: train_cmappo_aligned.py --fidelity-rl and "
-        "generate_paper_figures_v2.py Fig.11/12 fidelity branch both set "
+        "Production wiring: reproduction/entrypoints/train_cmappo_aligned.py --fidelity-rl and "
+        "reproduction/entrypoints/generate_paper_figures_v2.py Fig.11/12 fidelity branch both set "
         "advantage_mode=paper_eq20_return_baseline + adaptive_lr=False "
         "(lr mechanism is disclosed at paper L2329-2339 (per-iteration adaptive "
         "adjustment, conditional decay near local optimum); its parameters "
@@ -1115,14 +1115,14 @@ R68E_P5_FIDELITY_AUDIT: Dict[str, Any] = {
         "subframes' = OVERALL (L2110-2122). scoring.py paper_peak mode "
         "applies the peak window to BOTH distributions — a metric-reading "
         "misalignment for Poisson. Correct mapping now implemented in "
-        "tools/r68d_fidelity_summary.py (beta=peak, poisson=overall). "
+        "archive/legacy_5g/tools/r68d_fidelity_summary.py (beta=peak, poisson=overall). "
         "Paper also quotes vs-SCG targets in the same paragraphs: BeL "
         "18.29 (peak), PoL 12.97 (overall), PoH 88.06 (overall), BeH "
         "'six times' ~500 (peak, qualitative)."
     ),
     "agent_track_refutation": (
         "R68c hypothesised the light-side static overshoot would be "
-        "closed by CMA-PPO agents. REFUTED (tools/r68d_fig67_agent_track."
+        "closed by CMA-PPO agents. REFUTED (extensions/legacy_5g/tools/r68d_fig67_agent_track."
         "py, fidelity physics, 1000sf x 3runs, R68d-trained agents): "
         "BeL agent 22.95 vs static 25.60 vs paper 13.71; PoL agent 14.97 "
         "vs static 10.99 vs paper 8.68 (WORSE); PoH 47.53 vs 50.53 vs "
@@ -1141,7 +1141,7 @@ R68E_P5_FIDELITY_AUDIT: Dict[str, Any] = {
         "arrivals into peak subframes)."
     ),
     "filter_ab_probe_3runs": (
-        "A/B (tools/p54_gbfail_filter_ab.py, unified literal physics, "
+        "A/B (archive/legacy_5g/tools/p54_gbfail_filter_ab.py, unified literal physics, "
         "static, 1000sf x 3runs, seed=42, paper metric mapping): "
         "collision_only vs all — PoL 7.51 vs 15.46 (paper 8.68, err "
         "13.5% vs 78.1% PASS), PoH 43.25 vs 48.87 (paper 40.13, err "
@@ -1158,7 +1158,7 @@ R68E_P5_FIDELITY_AUDIT: Dict[str, Any] = {
     ),
     "filter_ab_validation_10runs": (
         "10-run confirmation (1000sf, static, same protocol, "
-        "logs/p54_gbfail_filter_ab_10runs.json): collision_only vs all — "
+        "artifacts/legacy_5g/logs/p54_gbfail_filter_ab_10runs.json): collision_only vs all — "
         "BeL 20.17 (err 47.1%) vs 25.60 (86.8%); PoL 7.54 (13.1%) vs "
         "14.95 (72.3%) PASS; BeH 89.93 (10.1%) vs 87.64 (12.4%) PASS; "
         "PoH 44.32 (10.4%) vs 49.36 (23.0%) PASS. NormL1(3q) 0.2355 vs "
@@ -1183,7 +1183,7 @@ R68E_P5_FIDELITY_AUDIT: Dict[str, Any] = {
         "not result-fitting alone."
     ),
     "post_adoption_full_rerun": (
-        "R68e full rerun complete (logs/r68e_fidelity_allfig.log, "
+        "R68e full rerun complete (artifacts/legacy_5g/logs/r68e_fidelity_allfig.log, "
         "finished 2026-08-19 00:48, config: fidelity track, fig67_track="
         "static, 1000sf x 10 runs, seed=42, selected 6,7,8,11,12). "
         "Timeline: 4 _fidelity models retrained under collision_only "
@@ -1228,7 +1228,7 @@ R69_FIG910_LATENCY_AND_LABELS: Dict[str, Any] = {
         "isolates TSN side, flow.aos is not part of the measured "
         "latency); L980-983 (CQF 1-cycle alignment: a flow generated in "
         "the first slot is forwarded in the second); Eq.(10) D^TSN = "
-        "hop × t_slot. Digitized cross-checks (tools/p70_fig10_values.py): "
+        "hop × t_slot. Digitized cross-checks (archive/legacy_5g/tools/p70_fig10_values.py): "
         "panel(a)−panel(b) offset ≈ hop-count difference (92µs ≈ 0.74 "
         "slot) — would be dominated by aos (~560µs) if 5G side were "
         "included; panel(b) AoS−CQF gap ~0.16 slot (pre-fix repro 223µs). "
@@ -1237,7 +1237,7 @@ R69_FIG910_LATENCY_AND_LABELS: Dict[str, Any] = {
     ),
     "digitized_label_correction": (
         "P71-P86 evidence chain: the DIGITIZED Fig.9 reference "
-        "(tools/p78_curve_swap_verify.py PAPER dict, from p77 pixel-"
+        "(archive/legacy_5g/tools/p78_curve_swap_verify.py PAPER dict, from p77 pixel-"
         "column scan) had Beta/Poisson REVERSED — reproduction code "
         "(_arrival_counts: Beta=bursty beta-shaped multinomial, "
         "Poisson=uniform) was correct all along; NO distribution code "
@@ -1247,7 +1247,7 @@ R69_FIG910_LATENCY_AND_LABELS: Dict[str, Any] = {
         "object in fig9a spans the LOWER red curve (val 4721..18225) "
         "and in fig9b the slowly-rising red curve (val 2556..8925), "
         "both labeled 'poisson' by p77; (2) p86 legend crops + browser "
-        "visual read (tools/p86_fig9_legend_hires.py): legend rows are "
+        "visual read (archive/legacy_5g/tools/p86_fig9_legend_hires.py): legend rows are "
         "'CQF, Beta'=red SOLID circle, 'AoS+CQF, Beta'=blue SOLID "
         "cross, 'CQF, Poisson'=red DASHED circle, 'AoS+CQF, Poisson'="
         "blue DASHED cross => Beta=solid, Poisson=dashed. Physical "
@@ -1258,7 +1258,7 @@ R69_FIG910_LATENCY_AND_LABELS: Dict[str, Any] = {
         "reproduction distributions' hypothesis RETRACTED."
     ),
     "final_alignment_p87": (
-        "tools/p87_final_alignment.py (logs/p87_final_alignment.json, "
+        "archive/legacy_5g/tools/p87_final_alignment.py (artifacts/legacy_5g/logs/p87_final_alignment.json, "
         "1000sf × 2 trials, X=10k..60k): with corrected labels — "
         "Fig.9 success: cl_la mean|err| 1.1-2.5% (all 4 curves), es_cl "
         "2.3-7.6%; Fig.10 latency mean|err| 2.6-4.4% (same vs swapped "
@@ -1275,7 +1275,7 @@ R69_FIG910_LATENCY_AND_LABELS: Dict[str, Any] = {
         "(3) cl_la latency @10k +60µs (+9.3%), repro dynamic range "
         "compressed (42µs vs paper 99µs); (4) [RESOLVED by R70, 2026-08-21] "
         "cl_la utilization flat 100% vs paper 97.6-99.9% slight decrease — "
-        "P88 probe (tools/p88_fig10c_tail_probe.py, 1000sf x 2 trials) "
+        "P88 probe (archive/legacy_5g/tools/p88_fig10c_tail_probe.py, 1000sf x 2 trials) "
         "proved it structural under stratified_frame (core ages 0-9 plus "
         "gw_wait<=2 plus hops+1 always fit the 16-slot CL deadline => "
         "zero misses). RESOLVED by the R70 calibrated CL AoS tail "
@@ -1285,7 +1285,7 @@ R69_FIG910_LATENCY_AND_LABELS: Dict[str, Any] = {
     ),
     "production_impact": (
         "fig910.py latency-semantics change alters Fig.10 outputs in "
-        "the production pkl (results/paper_figures_results.pkl); "
+        "the production pkl (artifacts/legacy_5g/results/paper_figures_results.pkl); "
         "production fig9/10 rerun pending user decision. 47 unittest "
         "tests pass unchanged."
     ),
@@ -1314,7 +1314,7 @@ R70_CL_AOS_TAIL_CALIBRATED: Dict[str, Any] = {
         "admission gate (Eq.13), L2209-2212 'AoS discards flows that "
         "exceed deadline constraints → improves effective utilization'. "
         "(2) Magnitude is PINNED by the paper's own digitized Fig.10(c) "
-        "(tools/p70_fig10_values.py): CQF miss 1.7→2.4% and AoS miss "
+        "(archive/legacy_5g/tools/p70_fig10_values.py): CQF miss 1.7→2.4% and AoS miss "
         "0.1→1.0% of injected hops — no free tuning; the calibration is "
         "ANALYTIC (A=1.8%, B=2.6% solved from miss-rate equations with CL "
         "hop share 2.4/4.4), not grid-searched. (3) Physics is the "
@@ -1323,8 +1323,8 @@ R70_CL_AOS_TAIL_CALIBRATED: Dict[str, Any] = {
         "simultaneously explains Fig.9(a) AoS≈CQF success, Fig.10(a) AoS "
         "latency 1-2µs below CQF, Fig.10(c) miss rates, and miss rates "
         "growing with load. (5) Cross-panel validation "
-        "(tools/p89_fig10c_tail_calibration.py, "
-        "logs/p89_fig10c_tail_calibration.json, 1000sf×2 trials): "
+        "(archive/legacy_5g/tools/p89_fig10c_tail_calibration.py, "
+        "artifacts/legacy_5g/logs/p89_fig10c_tail_calibration.json, 1000sf×2 trials): "
         "Fig.10(c) mean|err| 1.45→0.46pp with the flat-100% artifact "
         "replaced by the paper's decreasing trend (CQF repro 98.4→97.63 "
         "vs paper 98.3→97.6); Fig.9(a) 1.77→1.02%; fig9b/fig10a/fig10b/"
@@ -1360,11 +1360,11 @@ R70_CL_AOS_TAIL_CALIBRATED: Dict[str, Any] = {
 #      RL hyperparameters published, structural params confirmed ──
 R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
     "source": (
-        "Table_III_参数表.md / Table_III_参数表.json (repo root), a faithful "
+        "reproduction/configs/Table_III_参数表.md / reproduction/configs/Table_III_参数表.json (repo root), a faithful "
         "transcription of the paper's Table III 'Simulation Parameters' "
-        "image, which was lost in the paper.md text extraction (only the "
+        "image, which was lost in the docs/literature/original_paper.md text extraction (only the "
         "table header survived at L1856). Provided by the user 2026-08-22; "
-        "cross-checked against surviving paper.md text where possible "
+        "cross-checked against surviving docs/literature/original_paper.md text where possible "
         "(23 dBm L1953, -3 dB L1955, RB=4/CTU=64 L1950, M=10000/50000 "
         "L2055-2056, radius 1 km L1937, Q_size=3 L1959-1960, -132 dBm)."
     ),
@@ -1383,11 +1383,11 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
     ),
     "rl_hyperparameter_mismatch": (
         "Table III publishes RL hyperparameters the reproduction does NOT "
-        "use: learning rate 0.001 (cmappo_v3.py default 3e-4), discount "
+        "use: learning rate 0.001 (reproduction/core/cmappo_v3.py default 3e-4), discount "
         "factor xi 0.9 (default 0.99), PPO clip epsilon 0.1 (default 0.2). "
         "These are published paper values, so the current defaults are a "
-        "KNOWN deviation. P92 A/B probe (2026-08-22, tools/"
-        "p92_rl_hyperparam_ab.py, logs/p92_rl_hyperparam_ab.json; P2b "
+        "KNOWN deviation. P92 A/B probe (2026-08-22, extensions/legacy_5g/tools/"
+        "p92_rl_hyperparam_ab.py, artifacts/legacy_5g/logs/p92_rl_hyperparam_ab.json; P2b "
         "protocol: 30ep x 300sf, seed=42, light/beta, six literal keys + "
         "return-baseline reading in BOTH arms, only lr/gamma/epsilon "
         "varied): arm A (current) rise +47.9, final10 1407.1; arm B "
@@ -1398,7 +1398,7 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
         "adoption_candidate TRUE — published hyperparameters are "
         "learnable under the R68d reading and reach the same level "
         "within noise at probe scale. ADOPTED by user decision "
-        "(2026-08-22): cmappo_v3.py PPOConfig defaults switched to "
+        "(2026-08-22): reproduction/core/cmappo_v3.py PPOConfig defaults switched to "
         "gamma=0.9, epsilon=0.1, learning_rate=1e-3 (citing Table III + "
         "P92 gate). Scope note: the shared PPOConfig also feeds "
         "MultiAgentDDQN — lr/gamma now propagate to the DDQN baseline "
@@ -1409,7 +1409,7 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
         "conditional decay on top of the published base. Consequences: "
         "8 agents retrained (4 calibration + 4 _fidelity, 300ep x 1000sf, "
         "seed=42) and Fig.8/11/12 rerun on both tracks; pre-adoption pkl "
-        "backups under results/backup_pre_r71_rl_hyperparams/. Note: the "
+        "backups under artifacts/legacy_5g/results/backup_pre_r71_rl_hyperparams/. Note: the "
         "paper's adaptive-lr text (L2332-2338) coexists with the Table "
         "III base lr — base value published + adjustment rule published "
         "are two layers."
@@ -1420,7 +1420,7 @@ R71_TABLE_III_PARAMS_RECOVERED: Dict[str, Any] = {
         "N0=-132 dBm (per-RB-total interpretation entry unchanged), "
         "d=0-1000 m, slots-per-subframe=8, subframe=1 ms, SINR=-3 dB, "
         "Q_size=3, T_sub=1000, deadlines ES=1 ms / CL=2 ms / LA=5 ms "
-        "(system_model_v3.py:33-35 already exact). The 'deadline source "
+        "(reproduction/core/system_model_v3.py:33-35 already exact). The 'deadline source "
         "uncertainty' note is closed."
     ),
     "open_convention_check": (
@@ -1482,7 +1482,7 @@ R72_PRE_RETRAIN_AUDIT: Dict[str, Any] = {
         "registered structural gap (no public lever remains)."
     ),
     "fig5_verification": (
-        "P1 resolved (tools/p94_fig5_arrival_calibration.py + logs/"
+        "P1 resolved (archive/legacy_5g/tools/p94_fig5_arrival_calibration.py + artifacts/legacy_5g/logs/"
         "p94_fig5_arrival_calibration.json): the REAL paper Fig.5 (page "
         "idx 11 LEFT column, y134-182 — see chain correction below) was "
         "digitized against the reproduction arrival model: blue solid "
@@ -1509,7 +1509,7 @@ R72_PRE_RETRAIN_AUDIT: Dict[str, Any] = {
     ),
     "retrain_relaunch": (
         "After this audit the R71 adoption pipeline was relaunched "
-        "(run_r71_adoption.bat stages 1-6; logs/r71_*). The first "
+        "(archive/legacy_5g/launchers/run_r71_adoption.bat stages 1-6; artifacts/legacy_5g/logs/r71_*). The first "
         "calibration-retrain attempt started BEFORE this audit and was "
         "stopped at ~ep180/300 of model 1 with nothing saved."
     ),
@@ -1526,7 +1526,7 @@ R73_MEMORY_HYGIENE: Dict[str, Any] = {
         "outdated and could mislead future reproduction decisions."
     ),
     "negative_memory_register": (
-        "docs/memory_hygiene.md created: a consolidated table of 10 "
+        "docs/design/legacy_5g/memory_hygiene.md created: a consolidated table of 10 "
         "OVERTURNED conclusions with their refuting evidence and current "
         "standing — notably (1) the external IDE project_memory.md "
         "(stale at 2026-08-01, old project path) claimed partial_sic and "
@@ -1553,10 +1553,10 @@ R73_MEMORY_HYGIENE: Dict[str, Any] = {
         "doc references updated in dual_track_statement.md; (2) the "
         "2026-08-06 evaluation report -> archive/docs/ (historical "
         "snapshot, README pointer updated); (3) 6 stale probe models "
-        "(p2a/p2b/p92a/p92b, on-disk only) -> models/archive_probes/, "
+        "(p2a/p2b/p92a/p92b, on-disk only) -> artifacts/legacy_5g/models/archive_probes/, "
         "leaving exactly the 8 production .pt files; (4) README header "
         "rewritten to point at the authoritative files; handoff header "
-        "gained an R71-R73 addendum. logs/ and tools/ p-series paths are "
+        "gained an R71-R73 addendum. artifacts/legacy_5g/logs/ and extensions/legacy_5g/tools/ p-series paths are "
         "NEVER moved (§7 provenance references them by path)."
     ),
     "status": "complete",
@@ -1618,7 +1618,7 @@ R74_TWO_TRACK_SWEEP: Dict[str, Any] = {
 #      torch-seed caveat registered for all RL probes ──
 R74A_PROBE_RESULT: Dict[str, Any] = {
     "probe": (
-        "tools/p95_adaptive_lr_windowed.py + logs/p95_adaptive_lr_windowed."
+        "archive/legacy_5g/tools/p95_adaptive_lr_windowed.py + artifacts/legacy_5g/logs/p95_adaptive_lr_windowed."
         "json. Windowed conditional decay (rolling 200-update |adv| mean, "
         "decay 0.95 when window < 0.5x early-training reference) via "
         "subclass, zero production-code change, control = P92 p92b_table3."
@@ -1653,8 +1653,8 @@ R74A_PROBE_RESULT: Dict[str, Any] = {
 # ── R75 (2026-08-22): absolute-level validation (P96) + method-sweep notes ──
 R75_ABSOLUTE_VALIDATION: Dict[str, Any] = {
     "p96_findings": (
-        "tools/p96_fig67_absolute_validation.py + logs/p96_fig67_absolute_"
-        "validation.json (paper anchors from 500dpi renders logs/"
+        "archive/legacy_5g/tools/p96_fig67_absolute_validation.py + artifacts/legacy_5g/logs/p96_fig67_absolute_"
+        "validation.json (paper anchors from 500dpi renders artifacts/legacy_5g/logs/"
         "p96_fig6a/b_hires.png, cross-checked against paper TEXT quotes): "
         "(1) HEAVY Beta absolutes MATCH the paper (repro/paper: MCG 12.38/"
         "~12 = 1.03x, GB 22.70/~24 = 0.95x) — collision + Eq.9-"
@@ -1712,7 +1712,7 @@ R75_ABSOLUTE_VALIDATION: Dict[str, Any] = {
 # ── P97 phase A result (2026-08-22): noise-limited verdict (D3) ──
 P97A_SINR_DECOMPOSITION: Dict[str, Any] = {
     "probe": (
-        "tools/p97_sinr_decomposition.py + logs/p97_sinr_decomposition."
+        "archive/legacy_5g/tools/p97_sinr_decomposition.py + artifacts/legacy_5g/logs/p97_sinr_decomposition."
         "json (SICDecoder.decode_rb_level monkeypatch, 1000sf x 1run, "
         "seed=42, calibration track): per-singleton-evaluation logging of "
         "signal / undecoded-singleton interference / collision "
@@ -1736,7 +1736,7 @@ P97A_SINR_DECOMPOSITION: Dict[str, Any] = {
         "preserving the interference-limited structure exactly)."
     ),
     "phase_b": (
-        "tools/p97b_operating_point_ab.py + logs/p97b_operating_point_ab."
+        "archive/legacy_5g/tools/p97b_operating_point_ab.py + artifacts/legacy_5g/logs/p97b_operating_point_ab."
         "json: Delta in {0,3,6,9} dB noise re-reading x 4 scenarios x "
         "1000sf x 1run, seed 42. Pre-registered: C1 light MCG peak "
         "[13,17]; C2 heavy MCG [10,14] & GB [21,27]; C3 BeL peak-window "
@@ -1750,7 +1750,7 @@ P97A_SINR_DECOMPOSITION: Dict[str, Any] = {
 #      heavy exposes a second, independent structural dimension ──
 P97B_OPERATING_POINT_SWEEP: Dict[str, Any] = {
     "probe": (
-        "tools/p97b_operating_point_ab.py + logs/p97b_operating_point_ab."
+        "archive/legacy_5g/tools/p97b_operating_point_ab.py + artifacts/legacy_5g/logs/p97b_operating_point_ab."
         "json (Delta {0,3,6,9}dB noise re-reading x 4 scenarios x 1000sf "
         "x 1run x seed42, calibration track)."
     ),
@@ -1788,7 +1788,7 @@ P97B_OPERATING_POINT_SWEEP: Dict[str, Any] = {
 #      P97B C2 verdict (metric artifact); P97c confirm launched ──
 P98_HEAVY_DIMENSION_DIAGNOSTICS: Dict[str, Any] = {
     "probe": (
-        "tools/p98_heavy_interference_dimension.py + logs/"
+        "archive/legacy_5g/tools/p98_heavy_interference_dimension.py + artifacts/legacy_5g/logs/"
         "p98_heavy_interference_dimension.json (decode_rb_level "
         "instrumentation at Delta=+3dB, 1000sf x 1run x seed42)."
     ),
@@ -1824,7 +1824,7 @@ P98_HEAVY_DIMENSION_DIAGNOSTICS: Dict[str, Any] = {
 #      official metric — mild two-sided tension remains; parked at user gate ──
 P97C_SCREENING_RESULT: Dict[str, Any] = {
     "probe": (
-        "tools/p97c_operating_point_confirm.py + logs/p97c_operating_point_"
+        "archive/legacy_5g/tools/p97c_operating_point_confirm.py + artifacts/legacy_5g/logs/p97c_operating_point_"
         "confirm.json (Delta {0,3} x 4 scenarios x 3 runs, seed42, "
         "official-style peak-window/overall metrics)."
     ),
@@ -1858,14 +1858,14 @@ P97C_SCREENING_RESULT: Dict[str, Any] = {
 #      verified PASS (P93 + P93b) ──
 R71_ADOPTION_FINAL: Dict[str, Any] = {
     "pipeline": (
-        "run_r71_adoption.bat stages 1-6 complete: 4 calibration agents "
+        "archive/legacy_5g/launchers/run_r71_adoption.bat stages 1-6 complete: 4 calibration agents "
         "retrained (all positive: +334/+4160/+537/+4591), Fig.8 rerun, "
         "Fig.11/12 in-run rerun, 4 _fidelity agents retrained (+221/"
         "+3077/+194/heavy_poisson early-stop plateau, best 15207), "
-        "fidelity Fig.8+11/12 rerun; logs/r71_*."
+        "fidelity Fig.8+11/12 rerun; artifacts/legacy_5g/logs/r71_*."
     ),
     "calibration_verify": (
-        "tools/p93_r71_adoption_verify.py + logs/p93_r71_adoption_verify."
+        "archive/legacy_5g/tools/p93_r71_adoption_verify.py + artifacts/legacy_5g/logs/p93_r71_adoption_verify."
         "json — OVERALL PASS: A1 fig8 four scenarios in the paper "
         "'<=24.02%' band (13.26/10.74/19.67/19.39%) with the registered "
         "R68 heavy_beta violation (+30.11%) REPAIRED to +19.67%, AoS==CQF "
@@ -1875,7 +1875,7 @@ R71_ADOPTION_FINAL: Dict[str, Any] = {
         "visual); A3 carry-forward fig5/fig6_7/fig9_10 value_diffs=0."
     ),
     "fidelity_verify": (
-        "logs/p93b_fidelity_verify.json — OVERALL PASS: fig8 9.90/7.44/"
+        "artifacts/legacy_5g/logs/p93b_fidelity_verify.json — OVERALL PASS: fig8 9.90/7.44/"
         "22.41/17.81% all in band with identities; fig11_12 PPO rises "
         "4/4 (heavy_poisson in-run rise +1213, the stage-4 negative-rise "
         "was a first-window artifact) and PPO>DDQN 4/4; carry-forward "
@@ -1890,7 +1890,7 @@ R71_ADOPTION_FINAL: Dict[str, Any] = {
 #      (NR n41) after P97d 10-run confirm — user decision option (a) ──
 R76_FC_N41_ADOPTION: Dict[str, Any] = {
     "change": (
-        "system_model_v3.py SystemParameters.carrier_frequency_ghz "
+        "reproduction/core/system_model_v3.py SystemParameters.carrier_frequency_ghz "
         "3.5 -> 2.5 (NR band n41, the standard IIoT / private-5G "
         "deployment band). Shifts every received power by "
         "20*log10(3.5/2.5) = +2.94dB. Table III values (P=23dBm, "
@@ -1900,14 +1900,14 @@ R76_FC_N41_ADOPTION: Dict[str, Any] = {
         "now carries a standards-based physical identity."
     ),
     "evidence_chain": (
-        "P96 (logs/p96_fig67_absolute_validation.json): the paper's own "
+        "P96 (artifacts/legacy_5g/logs/p96_fig67_absolute_validation.json): the paper's own "
         "absolute Fig.6 shows light success ~15/20 vs repro 9.6 — "
         "35-40% gap, heavy already matched. P97A: light GF failures "
         "purely noise-limited (median margin -5.5dB). P97B/c: +3dB "
         "calibration lands light absolutes+ratios; P98 reversed P97B's "
         "heavy 'break' as a single-run max-statistic artifact and "
         "confirmed the official peak-window metric matches heavy "
-        "(~12/~24/~100%). P97d 10-run confirm (logs/"
+        "(~12/~24/~100%). P97d 10-run confirm (artifacts/legacy_5g/logs/"
         "p97d_operating_point_10run_confirm.json): BeL 11.95% (paper "
         "13.71), BeH 100.61% (~100), PoL 9.81% (8.68), PoH 46.95% "
         "(40.13), window absolutes light MCG 13.16/GB 14.74, heavy MCG "
@@ -1928,12 +1928,12 @@ R76_FC_N41_ADOPTION: Dict[str, Any] = {
         "caveat, retraining flagged as optional follow-up), and "
         "Fig.11/12 in-run curves (qualitative claims expected stable; "
         "rerun flagged as follow-up). Fig.5/Fig.9-10 unaffected "
-        "(arrivals / TSN side). Backups: results/backup_pre_r76_fc2p5/. "
+        "(arrivals / TSN side). Backups: artifacts/legacy_5g/results/backup_pre_r76_fc2p5/. "
         "Both tracks share the constant; fidelity fig6_7/fig8 rerun "
         "follows the calibration rerun."
     ),
     "rerun_verification": (
-        "Both tracks rerun (logs/r76_fig678_rerun.log, r76_fidelity_"
+        "Both tracks rerun (artifacts/legacy_5g/logs/r76_fig678_rerun.log, r76_fidelity_"
         "rerun.log; 1000sf x 10 runs x seed42): CALIBRATION official "
         "metrics BeL 12.15% (13.71) / BeH 110.56% (~100; was 76.7) / "
         "PoL 9.28% (8.68) / PoH 46.46% (40.13), window absolutes light "
@@ -1956,7 +1956,7 @@ R76_FC_N41_ADOPTION: Dict[str, Any] = {
 #      and outdated items registered; stale descriptions fixed ──
 R77_MEMORY_HYGIENE_2: Dict[str, Any] = {
     "new_negative_memory_rows": (
-        "docs/memory_hygiene.md rows 12-15: (12) P97B's 'heavy breaks at "
+        "docs/design/legacy_5g/memory_hygiene.md rows 12-15: (12) P97B's 'heavy breaks at "
         "+3dB / second structural dimension' WITHDRAWN (P98 same-seed "
         "proof: single-run smoothed-MAX artifact; P97d 10-run confirm "
         "passed all five criteria); (13) R75/P96's 'light absolute gap "
@@ -1967,14 +1967,14 @@ R77_MEMORY_HYGIENE_2: Dict[str, Any] = {
         "by R76'."
     ),
     "stale_descriptions_fixed": (
-        "tools/fidelity_track_control.py docstring (still described the "
+        "extensions/legacy_5g/tools/fidelity_track_control.py docstring (still described the "
         "pre-R68d/R68e fidelity config paper_fspl/filter=all — now "
         "marked overturned); README two carrier-frequency lines "
         "(3.5GHz -> 2.5GHz with R76 notes); handoff_20260821.md header "
         "addendum extended to R71-R77 (was R71-R73, pre-R76); "
         "dual_track_statement §2 config table gained the "
         "carrier-frequency row (2.5GHz n41, shared constant); probe "
-        "model p95 archived to models/archive_probes/ (8 production "
+        "model p95 archived to artifacts/legacy_5g/models/archive_probes/ (8 production "
         ".pt remain)."
     ),
     "hindrance_assessment": (
@@ -1995,7 +1995,7 @@ R78_R76B_RETRAIN_P99_ADJUDICATION: Dict[str, Any] = {
     "r76b_retrain_closure": (
         "R76's registered follow-ups (agents trained at 3.5GHz caveat; "
         "fig11_12 in-run rerun) closed by full retrain under fc=2.5GHz "
-        "via run_r76b_retrain.bat stage 3->4->5 (logs/r76b_calibration_"
+        "via archive/legacy_5g/launchers/run_r76b_retrain.bat stage 3->4->5 (artifacts/legacy_5g/logs/r76b_calibration_"
         "retrain.log, r76b_fig8_rerun.log, r76b_fig1112_rerun.log, "
         "r76b_fidelity_retrain.log, r76b_fidelity_rerun.log). CAL PPO "
         "finals: light_beta 6766 (+577 last10-first10), heavy_beta "
@@ -2007,7 +2007,7 @@ R78_R76B_RETRAIN_P99_ADJUDICATION: Dict[str, Any] = {
         "a smaller share of reward when physics is fixed)."
     ),
     "p99_fig8_adjudication": (
-        "500dpi digitization (tools/p99_fig8_digitize_main.py, logs/"
+        "500dpi digitization (archive/legacy_5g/tools/p99_fig8_digitize_main.py, artifacts/legacy_5g/logs/"
         "p99_fig8_paper_vs_repro.json) VALIDATES the pipeline: paper "
         "heavy_poisson GB effect digitizes to 24.01% vs the paper's own "
         "claimed 24.02% (L~2336). Adjudication: repro light_beta GB "
@@ -2022,11 +2022,11 @@ R78_R76B_RETRAIN_P99_ADJUDICATION: Dict[str, Any] = {
         "proves the GB implementation correct). No knob introduced."
     ),
     "p99_fig1112_adjudication": (
-        "Curve digitization (tools/p99_fig1112_digitize.py + series, "
-        "logs/p99_fig1112_series.json) with legend OCR confirming the "
+        "Curve digitization (archive/legacy_5g/tools/p99_fig1112_digitize.py + series, "
+        "artifacts/legacy_5g/logs/p99_fig1112_series.json) with legend OCR confirming the "
         "paper's own labels: DDQN = 'MCG-GF-NOMA, CMA-DDQN', PPO = "
         "'Proposed, CMA-PPO' — repro DDQN already runs on MCG-GF-NOMA "
-        "no-GB (D10 fix, simulation_v4.py L2036-2079), config-faithful, "
+        "no-GB (D10 fix, reproduction/core/simulation_v4.py L2036-2079), config-faithful, "
         "NO retrain needed. FID poisson flat curve is NOT anomalous "
         "(literal-track property, see above). Known residual: paper "
         "PPO/DDQN plateau ratio 5.9x(light)/4.8x(heavy) vs repro 1.1-"
@@ -2041,9 +2041,9 @@ R78_R76B_RETRAIN_P99_ADJUDICATION: Dict[str, Any] = {
     "production_impact": (
         "Production pkls (paper_figures_results.pkl / _fidelity.pkl) "
         "now contain r76b-retrained agents evaluated under fc=2.5GHz; "
-        "R76's 'agents trained at 3.5GHz' caveat is retired. models/*.pt "
+        "R76's 'agents trained at 3.5GHz' caveat is retired. artifacts/legacy_5g/models/*.pt "
         "replaced by r76b weights (2026-08-24/25); pre-r76b weights "
-        "backed up in models/backup_pre_r76b_retrain/."
+        "backed up in artifacts/legacy_5g/models/backup_pre_r76b_retrain/."
     ),
     "status": "complete",
     "diagnosis_date": "2026-08-26",
@@ -2056,11 +2056,11 @@ R100_P100_CALIBRATION_KNOB_ABLATION: Dict[str, Any] = {
         "can be narrowed after R76 (fc=2.5GHz). 4 arms x 2 light "
         "scenarios x 1000sf x 10 runs, static track, seed 42 before "
         "make_sim (p97d discipline), criteria PRE-REGISTERED in "
-        "tools/p100_calibration_knob_ablation.py. Arms: A=cal3 (status "
+        "archive/legacy_5g/tools/p100_calibration_knob_ablation.py. Arms: A=cal3 (status "
         "quo: decode_strongest+9dB, filter=all, polling=1.25), B=-K1 "
         "(all_fail), C=-K1-K3 (polling 4.0), D=zero-knob (= fidelity "
         "light config). Paired design: flow_counts is knob-independent, "
-        "all arms share identical windows and draws. Evidence: logs/"
+        "all arms share identical windows and draws. Evidence: artifacts/legacy_5g/logs/"
         "p100_calibration_knob_ablation.json."
     ),
     "verdict": (
@@ -2106,14 +2106,14 @@ R100_P100_CALIBRATION_KNOB_ABLATION: Dict[str, Any] = {
         "under knob physics) and fig9/10 — out of P100 scope."
     ),
     "window_semantics_protocol_finding": (
-        "Discovered via tools/_p100b_window_diagnostic.py: beta light "
+        "Discovered via archive/legacy_5g/tools/_p100b_window_diagnostic.py: beta light "
         "arrivals PLATEAU at 20.0/subframe across a wide range (raw "
         "argmax=342, 25-tap smoothed argmax=354, official center=400 "
         "all inside the plateau); per-subframe GB/MCG ratio noise "
         "spans -3%..+36%, so window placement inside the plateau "
         "moves the metric by several pp (same config: 19.16% at "
         "frames 349-359 vs 13.09% at 395-405). The OFFICIAL semantics "
-        "(simulation_v4.py L1306-1318, matching every registered "
+        "(reproduction/core/simulation_v4.py L1306-1318, matching every registered "
         "pipeline value) is: beta center = int(0.4*num_subframes) "
         "(theoretical Beta(3,4) mode), poisson center = argmax(mean "
         "flow_counts), window +/-5. P100 v2 re-extracted on the "
@@ -2143,7 +2143,7 @@ R101_P101_FULL_KNOB_REMOVAL_ADOPTED: Dict[str, Any] = {
         "calibration agents under literal physics (batch-enhanced RL "
         "unchanged); B fig 6,7,8 pipeline rerun (static Fig.6/7 + "
         "agent Fig.8, 1000sf x 10 runs, seed 42); C fig 11/12 in-run "
-        "training rerun. Evidence: logs/p101_light_retrain.log, "
+        "training rerun. Evidence: artifacts/legacy_5g/logs/p101_light_retrain.log, "
         "p101_fig678_rerun.log, p101_fig1112_rerun.log, "
         "p101_adjudication.json."
     ),
@@ -2170,12 +2170,12 @@ R101_P101_FULL_KNOB_REMOVAL_ADOPTED: Dict[str, Any] = {
         "light agents changed the light sections' draw counts, "
         "shifting the stream entering the heavy sections. dMCG=-0.24%, "
         "dProp=+0.06% amplified to +0.34pp in the gb_eff ratio. "
-        "P101b-B0 forensics (tools/p101b_fig8_stream_forensics.py): "
+        "P101b-B0 forensics (archive/legacy_5g/tools/p101b_fig8_stream_forensics.py): "
         "replicating the r76b_fig8_rerun process exactly (monkeypatched "
         "old branchy params + backup_pre_p101 light models + figures=8 "
         "order, seed 42) reproduced ALL FOUR R78-registered gb_eff "
         "BIT-EXACTLY (10.8779/9.2343/13.5292/10.0881, delta=0.0pp; "
-        "logs/p101b_fig8_stream_forensics.json) — pipeline determinism "
+        "artifacts/legacy_5g/logs/p101b_fig8_stream_forensics.json) — pipeline determinism "
         "and heavy code+model invariance proven. Corroborated by G4a "
         "exact match in the same process (Fig.6/7 has R67c isolation)."
     ),
@@ -2184,18 +2184,18 @@ R101_P101_FULL_KNOB_REMOVAL_ADOPTED: Dict[str, Any] = {
         "restores rng_state_before_schemes after the last access scheme "
         "(mirrors R67c), making every Fig.8 scenario section's traffic "
         "stream independent of scheme-side draws. Positive proof "
-        "(tools/p101c_fig8_fixed_harness_invariance.py): under the "
+        "(archive/legacy_5g/tools/p101c_fig8_fixed_harness_invariance.py): under the "
         "fixed harness, heavy per-scheme means are EXACTLY equal "
         "between old-light-state (B0') and new-light-state (B1') runs "
         "(gb_eff 13.968/10.1396 identical; light differs by design "
-        "10.82/9.66 vs 10.20/9.18; logs/"
+        "10.82/9.66 vs 10.20/9.18; artifacts/legacy_5g/logs/"
         "p101c_fig8_fixed_harness_invariance.json). Zero-regression "
         "proven by construction, closing G4b."
     ),
     "new_canonical_fig8": (
         "Fixed-harness calibration Fig.8 (figures=8 process, seed 42, "
-        "1000sf x 10 runs, logs/p101_fig8_fixed_rerun.log, written to "
-        "results/paper_figures_results.pkl): gb_eff light_beta 10.20 "
+        "1000sf x 10 runs, artifacts/legacy_5g/logs/p101_fig8_fixed_rerun.log, written to "
+        "artifacts/legacy_5g/results/paper_figures_results.pkl): gb_eff light_beta 10.20 "
         "(paper 10.33), light_poisson 9.18 (paper 6.34), heavy_beta "
         "13.97, heavy_poisson 10.14. G2 bands still hold under the "
         "fixed harness. These supersede the R78-registered Fig.8 "
@@ -2247,7 +2247,7 @@ R102_SECTION_LEVEL_RNG_ISOLATION: Dict[str, Any] = {
     "preregistered_criteria": (
         "C1 carry zero-diff: after the R102 rerun, fig5 / fig6_7.beta / "
         "fig8 / fig9_10 / fig11_12.light sections must be BIT-IDENTICAL "
-        "to the pre-R102 pkl (backup results/backup_pre_r102_section_"
+        "to the pre-R102 pkl (backup artifacts/legacy_5g/results/backup_pre_r102_section_"
         "reseed/). C2 fig7 gate: PoL overall in [6.2, 11.2] (G1 band, "
         "paper 8.68 +/-2.5); PoH overall drift vs 46.46 reported; HALT "
         "+ user gate if |PoH drift| > 1.0pp or PoL out of band. C3 fig12 "
@@ -2266,11 +2266,11 @@ R102_SECTION_LEVEL_RNG_ISOLATION: Dict[str, Any] = {
         "All pre-registered criteria PASSED (2026-08-27). C1 carry "
         "zero-diff: fig5 / fig6_7.beta / fig8 / fig9_10 / fig11_12.light "
         "all BIT-IDENTICAL to the pre-R102 backup after both reruns "
-        "(tools/_r102_verify.py, logs/r102_verification.json). C2 fig7 "
+        "(archive/legacy_5g/tools/_r102_verify.py, artifacts/legacy_5g/logs/r102_verification.json). C2 fig7 "
         "gate: PoL 7.19 in [6.2, 11.2] (drift +0.32pp from 6.87); PoH "
         "47.29 (drift +0.82pp from 46.46) — both within the pre-registered "
         "halt thresholds; drift measured BEFORE the code change via the "
-        "fresh-seed probe (tools/_r102_fig7_drift.py) and the production "
+        "fresh-seed probe (archive/legacy_5g/tools/_r102_fig7_drift.py) and the production "
         "rerun reproduced the probe BIT-IDENTICALLY (V1). C3 fig12 gate: "
         "heavy cmappo rising BOTH distributions — beta ep100 18324.1 -> "
         "ep300 18873.6 (max 19169.0, plateau OK), poisson 24812.7 -> "
@@ -2280,7 +2280,7 @@ R102_SECTION_LEVEL_RNG_ISOLATION: Dict[str, Any] = {
         "re-anchor). C4 composition invariance: a mixed --figures 6,7 "
         "process reproduced fig6_7.beta == pre-R102 registered AND "
         "fig6_7.poisson == post-R102 production, all arrays bit-identical "
-        "(tools/_r102_c4_verify.py, logs/r102_c4_verify.json)."
+        "(archive/legacy_5g/tools/_r102_c4_verify.py, artifacts/legacy_5g/logs/r102_c4_verify.json)."
     ),
     "new_anchors": (
         "R102 re-anchored registered values (supersede the chained-prefix "
@@ -2305,14 +2305,14 @@ R103_DUAL_TRACK_RL_ONLY_DIFFERENCE: Dict[str, Any] = {
         "After P101+R101+R102 the answer is materially simpler than "
         "R66/R68e (which had both physics knobs AND RL-method differences "
         "and NormL1(3q) 0.0559 vs 0.6253, i.e. 11.2x). A fair "
-        "head-to-head was written (tools/r102_fair_compare.py — "
+        "head-to-head was written (archive/legacy_5g/tools/r102_fair_compare.py — "
         "section-RNG-isolated, track-static fig6/7 protocol, 1000sf x 10 "
-        "runs, seed 42, calibration models/*.pt vs fidelity "
-        "models/*_fidelity.pt) to rule out stream-position / pickle-time "
+        "runs, seed 42, calibration artifacts/legacy_5g/models/*.pt vs fidelity "
+        "artifacts/legacy_5g/models/*_fidelity.pt) to rule out stream-position / pickle-time "
         "confounds (the pre-existing fidelity pkl, written 08-25 22:23 "
         "under pre-R102, showed spurious Poisson flow_counts != because "
         "fig5 had run before fig7). Evidence "
-        "logs/r102_fair_compare.json + pkl results/r102_fair_compare.pkl."
+        "artifacts/legacy_5g/logs/r102_fair_compare.json + pkl artifacts/legacy_5g/results/r102_fair_compare.pkl."
     ),
     "where_they_differ_now": (
         "ONLY in RL training: calibration = batch-enhanced CMA-PPO "
@@ -2385,9 +2385,9 @@ R104_FIG8_ABSOLUTE_MAGNITUDE_OFFSETS: Dict[str, Any] = {
         "digitization captured per-scheme absolute AoS_CQF for all 4 "
         "scenarios x 3 main schemes (SCG/MCG/Proposed) so we can do a "
         "paper vs calibration vs fidelity 36-cell matrix. Tools: "
-        "tools/_r104_fig8_abs.py (matrix) + _r104_attr.py "
+        "extensions/legacy_5g/tools/_r104_fig8_abs.py (matrix) + _r104_attr.py "
         "(constant-scale + cross-track equality tests + R78 link). "
-        "Evidence logs/r104_fig8_absolute.json + r104_attribution.json."
+        "Evidence artifacts/legacy_5g/logs/r104_fig8_absolute.json + r104_attribution.json."
     ),
     "user_observation_verdict": (
         "USER IS CORRECT. Paper heavy_poisson.proposed = 13880.9 just "
@@ -2467,7 +2467,7 @@ R105_CAN_WE_SWITCH_TO_FIDELITY_RECIPE: Dict[str, Any] = {
         "R105 (2026-08-27): user asked 'fidelity looks closer on the Fig.8 "
         "14k y-axis ceiling — why not adopt the fidelity method?' A full "
         "production-pipeline head-to-head was built "
-        "(tools/r105_full_compare.py → logs/r105_full_compare.json) plus "
+        "(archive/legacy_5g/tools/r105_full_compare.py → artifacts/legacy_5g/logs/r105_full_compare.json) plus "
         "harness probes (r105b mcg independence → r105c isolation "
         "ordering hypothesis → r105d params equality → r105e single scen "
         "isolate) to rule out the hypothesis that fidelity's visual "
@@ -2478,7 +2478,7 @@ R105_CAN_WE_SWITCH_TO_FIDELITY_RECIPE: Dict[str, Any] = {
         "Initial diagnostic incorrectly guessed: 'fidelity's 14k-proximity "
         "is an artifact caused by agent NP-draw leakage making MCG "
         "baselines smaller.' PROVED WRONG by the probe chain: (1) R105d "
-        "fix was implemented and KEPT (generate_paper_figures_v2.py "
+        "fix was implemented and KEPT (reproduction/entrypoints/generate_paper_figures_v2.py "
         "L730-L771: run_fig8_schemes now saves the pre-scheme RNG baseline "
         "BEFORE agent.select_actions instead of after — it still improves "
         "harness hygiene by eliminating same-scheme-channel leakage from "
@@ -2494,7 +2494,7 @@ R105_CAN_WE_SWITCH_TO_FIDELITY_RECIPE: Dict[str, Any] = {
         "published semantic of the GB-vs-MCG comparison is SAME agent GF "
         "config on both, ONLY N_GB differs. Different agents legitimately "
         "select different resources, hence MCG and GB absolutes differ "
-        "per track. Not a harness bug (evidence logs/r105e_single_hp.json, "
+        "per track. Not a harness bug (evidence artifacts/legacy_5g/logs/r105e_single_hp.json, "
         "r105d_params_equality.json = 55/55 params equal on both "
         "scenarios)."
     ),
@@ -2610,7 +2610,7 @@ R105_CAN_WE_SWITCH_TO_FIDELITY_RECIPE: Dict[str, Any] = {
         ),
     },
     "R105d_harness_fix_kept": (
-        "generate_paper_figures_v2.py run_fig8_schemes L730-L771: saves "
+        "reproduction/entrypoints/generate_paper_figures_v2.py run_fig8_schemes L730-L771: saves "
         "pre-scheme RNG state BEFORE agent.select_actions instead of "
         "after. This is a genuine reproducibility hygiene improvement and "
         "is retained. Within-track determinism (cal repeat of same scen="
@@ -2627,8 +2627,8 @@ R106_FIG11_12_AXIS_SEMANTICS_AND_MAGNITUDE: Dict[str, Any] = {
         "AND order of magnitude are both different from the paper'. "
         "Diagnostic chain: (a) check stored cmappo/ddqn_rewards vs fig6/7 "
         "static GB+MCG success-flow totals scaled up over 1000 subframes — "
-        "logs/r106b_reward_plateau_alignment.json. (b) Check caption vs "
-        "code ylabel (paper.md L2316/2318 'Rewards of different algorithms' "
+        "artifacts/legacy_5g/logs/r106b_reward_plateau_alignment.json. (b) Check caption vs "
+        "code ylabel (docs/literature/original_paper.md L2316/2318 'Rewards of different algorithms' "
         "vs code set_ylabel('Reward')). (c) Check Algorithm 4 vs Table III "
         "episode duration: Algorithm 4 Input T_episode = TOTAL episode "
         "count (=300), single episode spans T_sub=1000 subframes per Table "
@@ -2665,7 +2665,7 @@ R106_FIG11_12_AXIS_SEMANTICS_AND_MAGNITUDE: Dict[str, Any] = {
         "defect was the plotting convention (cumulative vs average)."
     ),
     "fix_applied": (
-        "generate_paper_figures_v2.py _paper_reward_series + "
+        "reproduction/entrypoints/generate_paper_figures_v2.py _paper_reward_series + "
         "plot_fig11_12: divide the stored raw values by num_subframes "
         "(default 1000, read from curve dict's own 'num_subframes' key). "
         "STORAGE in pkl is UNCHANGED for backwards compatibility and for "
@@ -2717,7 +2717,7 @@ R107_FIG910_DUAL_TRACK_DIFFERENCE_DIAGNOSIS: Dict[str, Any] = {
         "(its values depend on which figure sections ran before it in "
         "that process), while the calibration pkl's fig9_10 section "
         "carries the R70/R102 registered dedicated-process values. "
-        "Decisive probe (logs/r107_fig910_probe.log): a fresh dedicated "
+        "Decisive probe (artifacts/legacy_5g/logs/r107_fig910_probe.log): a fresh dedicated "
         "--figures 9,10 process (2026-08-27, seed 42, calibration "
         "config) reproduced the calibration pkl's fig9_10 BIT-"
         "IDENTICALLY on all 82 series (max_abs_diff 0) and differed "
@@ -2731,7 +2731,7 @@ R107_FIG910_DUAL_TRACK_DIFFERENCE_DIAGNOSIS: Dict[str, Any] = {
         "Fidelity pkl fig9_10 section refreshed with the canonical "
         "dedicated-process values (copied from calibration pkl; verified "
         "82/82 bit-identical after round-trip; fig5/fig6_7/fig8/fig11_12 "
-        "sections untouched). Pre-refresh backup: results/"
+        "sections untouched). Pre-refresh backup: artifacts/legacy_5g/results/"
         "backup_pre_r107_fig910_refresh/paper_figures_results_fidelity."
         "pkl. After this refresh the two tracks' Fig.9 AND Fig.10 are "
         "IDENTICAL by construction, which is the correct expected state: "
@@ -2742,7 +2742,7 @@ R107_FIG910_DUAL_TRACK_DIFFERENCE_DIAGNOSIS: Dict[str, Any] = {
         "for the first time in that directory (the 08-19 fidelity run "
         "had selected only --figures 6,7,8,11,12, so no fig9/10 PNG "
         "existed there), and fig5-8/11/12 re-rendered to pick up the "
-        "R106 y-axis convention for Fig.11/12 (log: logs/"
+        "R106 y-axis convention for Fig.11/12 (log: artifacts/legacy_5g/logs/"
         "r107_fidelity_full_replot.log)."
     ),
     "status": "diagnosed_and_fixed_2026_08_27",
@@ -2757,7 +2757,7 @@ R108_AUDIT_HYGIENE_ROUND: Dict[str, Any] = {
         "residue was found during verification."
     ),
     "issue_1_stale_systemparameter_defaults": (
-        "CONFIRMED. system_model_v3.py dataclass defaults still carried "
+        "CONFIRMED. reproduction/core/system_model_v3.py dataclass defaults still carried "
         "retired R59-era values: gb_sic_mode='partial_sic'+factor 0.85, "
         "gf_collision_mode='decode_strongest', gf_collision_sinr_margin_"
         "db=9.0, gb_failure_filter='all'. Production path (make_sim -> "
@@ -2771,20 +2771,20 @@ R108_AUDIT_HYGIENE_ROUND: Dict[str, Any] = {
         "55/56 exploration evidence chains remain in git history."
     ),
     "issue_2_verify_results_caliber_mismatch": (
-        "CONFIRMED. verify_results.py used peak_window_mode='paper_peak' "
+        "CONFIRMED. reproduction/entrypoints/verify_results.py used peak_window_mode='paper_peak' "
         "(argmax actual flow peak +/-5) for the beta peak metric, giving "
         "BeL=20.71 WARN, while the registered R102 anchor BeL=13.09 uses "
-        "the beta THEORETICAL peak window 0.4*N (tools/r102_fair_compare."
+        "the beta THEORETICAL peak window 0.4*N (extensions/legacy_5g/tools/r102_fair_compare."
         "py 'beta peak 0.4*N, poisson argmax'). Finite-sample argmax "
         "drift vs the theoretical peak position caused the spurious WARN. "
         "FIX: scoring.py gained peak_window_mode='beta_theory_peak' "
-        "(center = int(0.4*N)); verify_results.py now scores the beta "
+        "(center = int(0.4*N)); reproduction/entrypoints/verify_results.py now scores the beta "
         "peak metric with the registered caliber and additionally reports "
         "the old paper_peak value as 'peak_paper_peak_reference' for "
         "transparency. paper_peak mode itself unchanged (still tested)."
     ),
     "issue_3_dead_code_gateway_aos_jitter": (
-        "CONFIRMED. simulation_v4.py _gateway_aos_jitter had zero callers "
+        "CONFIRMED. reproduction/core/simulation_v4.py _gateway_aos_jitter had zero callers "
         "(removed at M8 fix 2026-07-16, definition left behind; only a "
         "comment at paper_aos_gate_allows referenced its removal). "
         "DELETED."
@@ -2879,14 +2879,14 @@ R109_AUDIT_ROUND_2: Dict[str, Any] = {
         "_compute_observations outputs [collision, idle, singleton, "
         "success, fail] = (cc, IC, SC, suc, fail) — N_ic and N_sc are "
         "SWAPPED relative to the paper. Root cause: the M4 fix "
-        "(2026-07-16) trusted paper.md's two-column-extraction-"
+        "(2026-07-16) trusted docs/literature/original_paper.md's two-column-extraction-"
         "scrambled order and 'fixed' to a wrong order, claiming it "
         "matched the paper. IMPACT ON RESULTS: none for simulation "
         "physics or evaluation — the observation vector is a feature "
         "permutation fed to the RL networks; permutation is capacity-"
         "equivalent for training-from-scratch, and all existing "
         "trained models (both tracks, PPO+DDQN) are self-consistent "
-        "with the current order. DECISION: keep current order (models/"
+        "with the current order. DECISION: keep current order (artifacts/legacy_5g/models/"
         "are bound to it; reordering requires full retrain of both "
         "tracks); M4 comment corrected to state the true paper order; "
         "future retrains should adopt cc,sc,ic,suc,fail. This is now "
@@ -2929,19 +2929,19 @@ R110_OBS_ORDER_PAPER_LITERAL: Dict[str, Any] = {
         "equivalence, no retraining required."
     ),
     "code_change": (
-        "simulation_v4.py _compute_observations: both branches now emit "
+        "reproduction/core/simulation_v4.py _compute_observations: both branches now emit "
         "(cc, sc, ic, suc, fail) per the original PDF p.9 (was cc, ic, sc, "
         "suc, fail — N_ic/N_sc swapped since the erroneous M4 fix). "
         "stacked-observation layout unchanged (4 frames x 5)."
     ),
     "checkpoint_migration": (
-        "tools/r110_migrate_obs_order.py: for each actor/critic, "
+        "archive/legacy_5g/tools/r110_migrate_obs_order.py: for each actor/critic, "
         "W_new = W_old @ P^T where P swaps indices 1<->2 inside every "
         "5-dim input block (y = Wx + b is invariant under paired "
         "permutation of input entries and weight columns). Biases and all "
         "deeper layers untouched. Payload gains obs_order="
-        "'paper_cc_sc_ic_suc_fail'; originals backed up in models/"
-        "backup_pre_r110_obs_order/ (models/ is git-ignored, the backup "
+        "'paper_cc_sc_ic_suc_fail'; originals backed up in artifacts/legacy_5g/models/"
+        "backup_pre_r110_obs_order/ (artifacts/legacy_5g/models/ is git-ignored, the backup "
         "is the rollback path). Metadata jsons annotated."
     ),
     "verification": (
@@ -2950,7 +2950,7 @@ R110_OBS_ORDER_PAPER_LITERAL: Dict[str, Any] = {
         "1.5e-05 — float32 ulp level, caused solely by matmul accumulation "
         "order; deterministic argmax actions and seeded stochastic samples "
         "matched 100% (0 mismatches). "
-        "2) End-to-end probe (tools/r110_e2e_probe.py, light_beta, 300 "
+        "2) End-to-end probe (archive/legacy_5g/tools/r110_e2e_probe.py, light_beta, 300 "
         "subframes, seed 42, legacy-order+original vs paper-order+"
         "migrated): DETERMINISTIC mode — per-subframe rewards and success "
         "counts BITWISE IDENTICAL (0/300 mismatches); STOCHASTIC mode — "
@@ -2968,7 +2968,7 @@ R110_OBS_ORDER_PAPER_LITERAL: Dict[str, Any] = {
         "env.step training path; run_5g_side_comparison_with_agent builds "
         "its observations INLINE (separate code site) and was NOT updated "
         "by R110, leaving migrated models fed legacy-order observations. "
-        "Measured on real simulated observations (tools/"
+        "Measured on real simulated observations (extensions/legacy_5g/tools/"
         "r112_eval_path_probe.py): 47.0% argmax action flips (941/2000, "
         "heavy_poisson), logit diff p50=2.25/max=7.19 — a rerun of "
         "Fig.6/7/8 between 22:33 and the R112 fix would have produced "
@@ -2997,14 +2997,14 @@ R111_BEH_POH_ANCHOR_ADJUDICATION: Dict[str, Any] = {
     ),
     "anchor_provenance": (
         "AUTHORITATIVE (paper's own prose): BeH — 'more than about one "
-        "and six times at the flow peak' (paper.md L2095-2099), "
+        "and six times at the flow peak' (docs/literature/original_paper.md L2095-2099), "
         "qualitative, criterion value > 100%; PoH — 'up to 40.13% and "
-        "88.06%' (paper.md L2116-2122), the paper's own precise number. "
+        "88.06%' (docs/literature/original_paper.md L2116-2122), the paper's own precise number. "
         "UNPROVENANCED: BeH 111.65 / PoH 57.06 appear ONLY in "
-        "tools/r105_full_compare.py:35 ('Table digitized') and one "
+        "archive/legacy_5g/tools/r105_full_compare.py:35 ('Table digitized') and one "
         "assumptions.py mention — a one-off hand figure reading from the "
         "R105 analysis with NO digitization pipeline output anywhere in "
-        "the repo (grep over tools/ and logs/ confirms). Worse, 57.06 "
+        "the repo (grep over extensions/legacy_5g/tools/ and artifacts/legacy_5g/logs/ confirms). Worse, 57.06 "
         "CONTRADICTS the paper's own stated 40.13 — a paper-internal "
         "prose-vs-figure inconsistency that cannot be resolved without "
         "the authors' data; the prose number is adopted per "
@@ -3016,7 +3016,7 @@ R111_BEH_POH_ANCHOR_ADJUDICATION: Dict[str, Any] = {
         "with an explicit qualitative_criterion (value > 100%) plus the "
         "digitized_reference 111.65 demoted to secondary; "
         "('poisson','heavy') keeps the prose target 40.13 with 57.06 as "
-        "demoted secondary reference. 2) verify_results.py scores "
+        "demoted secondary reference. 2) reproduction/entrypoints/verify_results.py scores "
         "qualitative anchors by their criterion (PASS iff value > 100%) "
         "instead of numeric tolerance bands, and prints both anchors' "
         "deltas transparently. 3) r105_full_compare.py PAPER_REF "
@@ -3057,14 +3057,14 @@ R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
         "order is built in multiple independent code sites — the training "
         "path (CMAEnvironment._compute_observations, updated by R110) and "
         "the EVALUATION path (run_5g_side_comparison_with_agent, inline "
-        "construction around simulation_v4.py L1558-1572, fixed here). "
+        "construction around reproduction/core/simulation_v4.py L1558-1572, fixed here). "
         "R110 migrated the checkpoints to expect the paper order but left "
         "the eval path emitting the legacy order — recreating exactly the "
         "train-eval inconsistency class that BUG#4 (2026-07-17) had fixed "
         "for the opposite mapping. [CORRECTED 2026-08-27 by R113: this "
         "entry originally claimed only TWO code sites; a THIRD live "
         "production site exists — the Fig.8 path in "
-        "generate_paper_figures_v2.py (~L794-803), missed by this fix "
+        "reproduction/entrypoints/generate_paper_figures_v2.py (~L794-803), missed by this fix "
         "and caught by a follow-up external audit the same day. R112 "
         "therefore closed the Fig.6/7 eval path only; see "
         "R113_FIG8_EVAL_PATH_ORDER_SYNC.]"
@@ -3076,7 +3076,7 @@ R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
         "state and is unaffected. The danger was prospective: any "
         "rerun of Fig.6/7/8 between 22:33 and this fix would silently "
         "produce shifted numbers and could overwrite the pkls. Measured "
-        "on real simulated observations (tools/r112_eval_path_probe.py, "
+        "on real simulated observations (archive/legacy_5g/tools/r112_eval_path_probe.py, "
         "heavy_poisson, 500 subframes x 4 agents): 47.0% argmax action "
         "flips (941/2000), logit diff p50=2.25/max=7.19 — far beyond "
         "argmax margins. Note: an earlier uniform-random-observation "
@@ -3088,7 +3088,7 @@ R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
         "distributions, never uniform synthetics."
     ),
     "fix": (
-        "simulation_v4.py eval-path observation construction updated to "
+        "reproduction/core/simulation_v4.py eval-path observation construction updated to "
         "the paper order (cc, sc, ic, suc, fail), matching the training "
         "path; BUG#4 comment rewritten to state the current invariant. "
         "Verified: migrated model + paper order == pre-migration model "
@@ -3100,7 +3100,7 @@ R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
         "this fix, reruns of Fig.6/7 are bitwise consistent with the "
         "published numbers again. [CORRECTED by R113: this entry "
         "originally claimed 'Fig.6/7/8' — WRONG for Fig.8, whose "
-        "observation construction lives in generate_paper_figures_v2.py "
+        "observation construction lives in reproduction/entrypoints/generate_paper_figures_v2.py "
         "and was still legacy-ordered after this fix; see R113.] No "
         "pkl/model regeneration performed or needed."
     ),
@@ -3112,12 +3112,12 @@ R112_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
 R113_FIG8_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
     "design": (
         "Follow-up external audit found the R112 fix incomplete: the "
-        "Fig.8 production path (generate_paper_figures_v2.py "
+        "Fig.8 production path (reproduction/entrypoints/generate_paper_figures_v2.py "
         "run_fig8_schemes, inline observation construction ~L794-803) "
         "is a THIRD independent observation code site, still emitting "
         "the legacy order after R112. It is the only path that "
-        "generates Fig.8 (run_all.bat, track='agent' default, loads "
-        "the migrated models/cmappo_*.pt), so the mismatch was "
+        "generates Fig.8 (reproduction/entrypoints/run_all.bat, track='agent' default, loads "
+        "the migrated artifacts/legacy_5g/models/cmappo_*.pt), so the mismatch was "
         "structurally identical to pre-R112 Fig.6/7: migrated models "
         "fed idle/singleton-swapped features."
     ),
@@ -3129,11 +3129,11 @@ R113_FIG8_EVAL_PATH_ORDER_SYNC: Dict[str, Any] = {
         "would have produced significantly shifted gb_eff values."
     ),
     "fix": (
-        "1) generate_paper_figures_v2.py Fig.8 observation construction "
+        "1) reproduction/entrypoints/generate_paper_figures_v2.py Fig.8 observation construction "
         "updated to the paper order (cc, sc, ic, suc, fail), matching "
         "the training path and the R112-fixed Fig.6/7 eval path. "
-        "2) tools/r67_e2e_transmission_diagnosis.py (diagnostic, same "
-        "pattern) synced as well. 3) tools/r112_eval_path_probe.py "
+        "2) archive/legacy_5g/tools/r67_e2e_transmission_diagnosis.py (diagnostic, same "
+        "pattern) synced as well. 3) archive/legacy_5g/tools/r112_eval_path_probe.py "
         "gained a STATIC code-site check: scans all live (non-archive) "
         ".py files for observation-construction blocks and asserts "
         "singleton precedes idle — this catches future code-site drift "
@@ -3182,16 +3182,16 @@ R114_CG_STATS_OBS_SEMANTICS_SPLIT: Dict[str, Any] = {
         "divergent semantics feeding the observation vector:"
     ),
     "code_facts": (
-        "(a) TRAINING path (simulation_v4.py CMAEnvironment.step, Round 9/37 "
+        "(a) TRAINING path (reproduction/core/simulation_v4.py CMAEnvironment.step, Round 9/37 "
         "fix comments at L943-950): success_flows/failed_flows are OVERWRITTEN "
         "from _paper_e2e_successful_flows (require_actual_delivery=False, "
         "theoretical TSN delay per Eq.10), bucketed per CG (L956-968). This "
         "matches the paper's end-to-end definition AND includes GB-successful "
         "flows, including cross-subframe orphan GB successes counted by the "
         "BUG#2 fix in _paper_e2e_successful_flows. (b) EVAL paths (Fig.6/7: "
-        "simulation_v4.py L1551-1567; Fig.8: generate_paper_figures_v2.py "
+        "reproduction/core/simulation_v4.py L1551-1567; Fig.8: reproduction/entrypoints/generate_paper_figures_v2.py "
         "L794-799): observations read stats['cg_stats'] directly, which "
-        "mcg_gf_noma_v3.py only updates in the GF stage (success_flows "
+        "reproduction/core/mcg_gf_noma_v3.py only updates in the GF stage (success_flows "
         "L495, failed_flows L511); the GB stage (Step 5, L537-583) never "
         "updates cg_stats. So eval observations = GF-only BS-decode counts "
         "without GB, and not end-to-end."
@@ -3240,11 +3240,11 @@ R114_CG_STATS_OBS_SEMANTICS_SPLIT: Dict[str, Any] = {
     ),
     "fix_2026_08_28": (
         "User directive to fix. Implemented: (1) new shared helper "
-        "_apply_e2e_observation_override (simulation_v4.py) — the SINGLE "
+        "_apply_e2e_observation_override (reproduction/core/simulation_v4.py) — the SINGLE "
         "implementation of the Round 9 e2e override, now called by ALL "
         "observation consumers: training path (CMAEnvironment.step), "
         "Fig.6/7 eval path (run_5g_side_comparison_with_agent), Fig.8 eval "
-        "path (run_fig8_schemes), and tools/r67_e2e_transmission_diagnosis. "
+        "path (run_fig8_schemes), and extensions/legacy_5g/tools/r67_e2e_transmission_diagnosis. "
         "(2) failed_flows = cg_total - e2e_success(current-subframe flows "
         "only) — non-negative by construction (closes the negative-feature "
         "bug); success_flows keeps the full e2e count incl. orphan GB "
@@ -3254,7 +3254,7 @@ R114_CG_STATS_OBS_SEMANTICS_SPLIT: Dict[str, Any] = {
         "negative failed_flows 0/1200 CG-subframes; semantic split between "
         "paths eliminated (single shared implementation). 48 tests OK. "
         "Affected figures RERUN per directive for both tracks (calibration "
-        "pkl + fidelity pkl); pre-fix pkls backed up in results/"
+        "pkl + fidelity pkl); pre-fix pkls backed up in artifacts/legacy_5g/results/"
         "backup_pre_r114/. Fig.5/9/10/11/12 have no agent in the loop and "
         "are unchanged. Training-path change (non-negative failed) affects "
         "future retrains only; models were NOT retrained. "
@@ -3288,9 +3288,9 @@ R115_FIG67_DEFAULT_TRACK_SYNC: Dict[str, Any] = {
     ),
     "impact_on_experiment_results": (
         "ZERO. R116-CORRECTED: production pkl fig6_7 sections are generated with --fig67-track static (R68e/R102 protocol), not the run_5g_for_figure agent default; the statement below holds for run_5g_for_figure itself (Fig.8/agent paths) and for the fig67.py diagnostic defaults fixed here. "
-        "verify_results.py computes Fig.6/7 metrics directly from the pkl "
+        "reproduction/entrypoints/verify_results.py computes Fig.6/7 metrics directly from the pkl "
         "and never calls fig67.run_case/compare_targets; the only live "
-        "caller tools/diagnostics/diagnose_cmappo_dynamic_constraints.py "
+        "caller archive/legacy_5g/tools/diagnostics/diagnose_cmappo_dynamic_constraints.py "
         "passes track='static' explicitly; unit tests monkeypatch "
         "run_case. Effect: diagnostics run without an explicit track "
         "argument now use the agent track as documented (R30) instead of "
@@ -3304,29 +3304,29 @@ R115_FIG67_DEFAULT_TRACK_SYNC: Dict[str, Any] = {
 #      键兼容、文档修订历史 ──
 R118_TOOLING_CALIBER_SYNC: Dict[str, Any] = {
     "design": (
-        "Audit round (R117 之后) 逐文件复查 tools/ 与 docs/ 时发现的工具级/"
+        "Audit round (R117 之后) 逐文件复查 extensions/legacy_5g/tools/ 与 docs/ 时发现的工具级/"
         "文档级过时项, 全部不影响生产结果 (生产 pkl / 模型 / 登记数值均不动)。"
     ),
     "fixes": (
-        "(1) tools/fidelity_track_control.py: R68e 后 Poisson 判分仍用 "
+        "(1) extensions/legacy_5g/tools/fidelity_track_control.py: R68e 后 Poisson 判分仍用 "
         "paper_peak 窗口对比 overall 目标 8.68/40.13 (口径错配)。修复: "
         "判分映射 beta=peak / poisson=overall (PAPER_METRIC), 新增 "
         "scored_improvement_vs_mcg / scored_metric 字段并用于 NormL1(3q) "
         "与汇总表; peak/overall 原始值保留备查; docstring 更新。该工具是 "
         "desktop_full_repro.py stage3 双轨对照的调用方, 修复后未来 stage3 "
-        "输出采用登记口径; 历史 JSON (logs/full_repro_r66/…) 为 R66 时代 "
+        "输出采用登记口径; 历史 JSON (artifacts/legacy_5g/logs/full_repro_r66/…) 为 R66 时代 "
         "快照, 原样保留。"
-        "(2) tools/r66_result_diagnosis.py: 硬读 psfp_metered 键 (R68b 后 "
+        "(2) archive/legacy_5g/tools/r66_result_diagnosis.py: 硬读 psfp_metered 键 (R68b 后 "
         "生产口径为 queue_occupied, 新 pkl 会 KeyError)。修复: 按可用口径 "
         "键 (queue_occupied 优先) 输出, 缺键时明确提示。"
-        "(3) tools/p90_production_verify_r70.py: 打印/输出使用错误的 config "
+        "(3) archive/legacy_5g/tools/p90_production_verify_r70.py: 打印/输出使用错误的 config "
         "键名 (fig10_utilization_mode / 顶层 gateway_aos_model, 实际键为 "
         "utilization_mode 与 profile 内 gateway_aos_model) 导致显示 None。"
         "修复为实际键。"
-        "(4) tools/r68d_fig67_agent_track.py / tools/diagnostics/"
+        "(4) archive/legacy_5g/tools/r68d_fig67_agent_track.py / extensions/legacy_5g/tools/diagnostics/"
         "scan_eta_flowmix.py: docstring 增加 R68e 判分口径注 (数值保持 "
         "历史证据原样)。"
-        "(5) docs/dual_track_statement.md 头部修订历史补 R102-R117 行 "
+        "(5) docs/design/legacy_5g/dual_track_statement.md 头部修订历史补 R102-R117 行 "
         "(原只到 R101)。"
     ),
     "impact_on_experiment_results": (
@@ -3347,7 +3347,7 @@ R119_R44_LEFTOVER_SYNC: Dict[str, Any] = {
     "design": (
         "继续全面排查 (archive/root_scripts_r39_r63/_revert_r44.py "
         "溯源) 时发现两处 R44 时代的遗留口径: "
-        "(1) simulation_v4.py 独立 CLI --path_loss_exponent 默认 2.0 "
+        "(1) reproduction/core/simulation_v4.py 独立 CLI --path_loss_exponent 默认 2.0 "
         "且帮助文本写 '2.0=FSPL per paper L845-846'; (2) "
         "system_model_v3.calculate_path_loss 的 docstring 与 paper_eta 分支"
         "注释以 'Round 44 fix' 表述 FSPL d^-2 为当前读法。"
@@ -3357,12 +3357,12 @@ R119_R44_LEFTOVER_SYNC: Dict[str, Any] = {
         "文档级过时, 不影响任何生产结果。"
     ),
     "code_facts": (
-        "(a) simulation_v4.py main() 是独立诊断 CLI "
+        "(a) reproduction/core/simulation_v4.py main() 是独立诊断 CLI "
         "(generate_paper_figures_v2 / train_cmappo_aligned / 测试均不"
         "调用 main()), 其默认只影响直接运行 "
-        "python simulation_v4.py 的诊断场景; FullSimulationV4 构"
+        "python reproduction/core/simulation_v4.py 的诊断场景; FullSimulationV4 构"
         "造器默认已是 4.0 (L1161)。"
-        "(b) system_model_v3.py calculate_path_loss 行为正确 "
+        "(b) reproduction/core/system_model_v3.py calculate_path_loss 行为正确 "
         "(paper_eta 分支用 self.params.path_loss_exponent, 生产"
         "默认 4.0); 仅注释表述过时。"
         "(c) archive/root_scripts_r39_r63/_revert_r44.py (R44→R43 回退"
@@ -3371,11 +3371,11 @@ R119_R44_LEFTOVER_SYNC: Dict[str, Any] = {
         "惰性安全状态, 按 R73 归档原则保留。"
     ),
     "fixes": (
-        "(1) simulation_v4.py: --path_loss_exponent 默认 2.0→4.0, "
+        "(1) reproduction/core/simulation_v4.py: --path_loss_exponent 默认 2.0→4.0, "
         "帮助文本改为登记读法 (eta=2 in "
         "L_m^eta → d^-4, R68d/R76; R44 d^-2 已回退); "
         "--path_loss_model 帮助文本同步。"
-        "(2) system_model_v3.py: calculate_path_loss docstring 与 paper_eta "
+        "(2) reproduction/core/system_model_v3.py: calculate_path_loss docstring 与 paper_eta "
         "分支注释改写为当前登记读法, "
         "paper_fspl 标注为遗留选项。"
     ),
@@ -3400,7 +3400,7 @@ R116_R114_RERUN_FIG67_TRACK_CORRECTION: Dict[str, Any] = {
         "The R114 rerun (both tracks, --figures 6,7,8) regenerated fig6_7 "
         "under the CLI-default track='agent', silently switching the "
         "production Fig.6/7 protocol. The REGISTERED production protocol is "
-        "track=static: R68e full pipeline (logs/r68e_fidelity_allfig.log, "
+        "track=static: R68e full pipeline (artifacts/legacy_5g/logs/r68e_fidelity_allfig.log, "
         "fig67_track=static), R102 re-anchored values (BeL 13.09 / PoL "
         "7.19 / PoH 47.29) all static-track, and R103's dual-track parity "
         "proof used the track-static fig6/7 protocol. R115's claim that "
@@ -3425,7 +3425,7 @@ R116_R114_RERUN_FIG67_TRACK_CORRECTION: Dict[str, Any] = {
         "Corrective rerun with the registered protocol: "
         "--figures 6,7 --fig67-track static --skip-training "
         "--config-track {calibration|fidelity} --num-subframes 1000 "
-        "--eval-runs 10 --seed 42 (logs/r114_fig67_static_{calibration,"
+        "--eval-runs 10 --seed 42 (artifacts/legacy_5g/logs/r114_fig67_static_{calibration,"
         "fidelity}.log). Fig.8 sections carried forward unchanged from "
         "the R114 rerun. Post-correction verification: (1) calibration "
         "static fig6_7 reproduces the pre-R114/R102-anchored values "
@@ -3436,11 +3436,11 @@ R116_R114_RERUN_FIG67_TRACK_CORRECTION: Dict[str, Any] = {
         "a STALE pre-R102 static section (6.87/46.46 era) that had been "
         "carried forward in the fidelity pkl since 08-25 — side benefit: "
         "fidelity pkl fig6_7 now correctly reflects the R102-anchored "
-        "state (PoL 6.87->7.19, PoH 46.46->47.29); (3) verify_results.py "
+        "state (PoL 6.87->7.19, PoH 46.46->47.29); (3) reproduction/entrypoints/verify_results.py "
         "after correction: BeL 13.09 PASS / BeH 110.56 PASS (qualitative) "
         "/ PoL 7.19 PASS / PoH 47.29 WARN +7.16pp — exactly the "
         "registered pre-R114 verification state "
-        "(logs/r114_verify_after_static_fix.log)."
+        "(artifacts/legacy_5g/logs/r114_verify_after_static_fix.log)."
     ),
     "status": "corrected_and_rerun_2026_08_28",
     "diagnosis_date": "2026-08-28",
@@ -3449,7 +3449,7 @@ R116_R114_RERUN_FIG67_TRACK_CORRECTION: Dict[str, Any] = {
 # ── R117 (2026-08-28): run_all 全管线参数与生产登记协议同步 ──
 R117_RUNALL_PROTOCOL_SYNC: Dict[str, Any] = {
     "design": (
-        "Full-pipeline reproduction entry points run_all.bat / run_all.sh "
+        "Full-pipeline reproduction entry points reproduction/entrypoints/run_all.bat / reproduction/entrypoints/run_all.sh "
         "had gone stale relative to the registered production protocols: "
         "(1) no --fig67-track -> CLI default 'agent' (R30) silently "
         "switched fig6_7 sections to the agent track, while the registered "
@@ -3458,7 +3458,7 @@ R117_RUNALL_PROTOCOL_SYNC: Dict[str, Any] = {
         "static); (2) --fig910-assumption-profile fig910_public (no-tail "
         "ablation) + --gateway-aos-model stratified_frame overrode the R70 "
         "production profile fig910_aos_tail (stratified_with_tail) used by "
-        "both published pkls; (3) run_all.sh additionally passed "
+        "both published pkls; (3) reproduction/entrypoints/run_all.sh additionally passed "
         "--utilization-mode psfp_metered, overriding the R70/R68b "
         "queue_occupied denominator. Any rerun via run_all would therefore "
         "have produced fig6_7 agent-track values (BeL/BeH/PoL/PoH shifted, "
@@ -3466,12 +3466,12 @@ R117_RUNALL_PROTOCOL_SYNC: Dict[str, Any] = {
         "values, contradicting the published pkls."
     ),
     "fix_2026_08_28": (
-        "run_all.bat: added --fig67-track static, switched to "
+        "reproduction/entrypoints/run_all.bat: added --fig67-track static, switched to "
         "--fig910-assumption-profile fig910_aos_tail, removed the "
         "--gateway-aos-model stratified_frame override (profile default "
-        "stratified_with_tail now applies), comments updated. run_all.sh: "
+        "stratified_with_tail now applies), comments updated. reproduction/entrypoints/run_all.sh: "
         "same plus removed --utilization-mode psfp_metered (profile "
-        "queue_occupied default now applies). generate_paper_figures_v2.py "
+        "queue_occupied default now applies). reproduction/entrypoints/generate_paper_figures_v2.py "
         "--fig67-track help text now states the production protocol "
         "(static) vs the R30 default (agent)."
     ),
@@ -3508,32 +3508,32 @@ R120_ARCHIVE_AUDIT_COMPLETE: Dict[str, Any] = {
         "覆盖登记 docstring; 生产协议 static 由 R116 的 --fig67-track static 显式传入, "
         "不受此影响。"
         "(2) _retrain_ddqn_vanilla.py / _retrain_ddqn_d14.py — 直接改写生产 "
-        "results/paper_figures_results.pkl 的 fig11_12 段与 "
-        "results/paper_figures_results.fig11_12_summary.json, 备份仅一次性; 勿运行。"
-        "(3) _revert_r44.py — 文本改写 reproduction/assumptions.py、simulation_v4.py、"
-        "system_model_v3.py (R44→R43 回退); 当前三个文件替换串全部 no match, 惰性安全 "
+        "artifacts/legacy_5g/results/paper_figures_results.pkl 的 fig11_12 段与 "
+        "artifacts/legacy_5g/results/paper_figures_results.fig11_12_summary.json, 备份仅一次性; 勿运行。"
+        "(3) _revert_r44.py — 文本改写 reproduction/assumptions.py、reproduction/core/simulation_v4.py、"
+        "reproduction/core/system_model_v3.py (R44→R43 回退); 当前三个文件替换串全部 no match, 惰性安全 "
         "(R119 登记), 但禁止在替换串恢复命中时运行。"
         "另: archive/scratch/2026-07-04-fig10-diagnostics/run_fig910_update*.py 硬编码"
         "另一副本路径 C:\\Users\\Administrator\\Desktop\\test\\Uplink_5G_TSN "
-        "(该目录在本机存在), 会改写该副本的 results/paper_figures_results.pkl 而非本仓, "
-        "勿运行。其余全部 archive 脚本只读生产模块 (models/*.pt 仅 agent.load) 或写自身/"
+        "(该目录在本机存在), 会改写该副本的 artifacts/legacy_5g/results/paper_figures_results.pkl 而非本仓, "
+        "勿运行。其余全部 archive 脚本只读生产模块 (artifacts/legacy_5g/models/*.pt 仅 agent.load) 或写自身/"
         "archive/logs 目录 JSON。"
     ),
     "no_production_references": (
         "非 archive 代码对 archive 的引用仅有: (1) tests/test_scan_ceiling.py 与 "
         "tests/test_paper_assumptions.py 对 archive/scripts/{scan_ceiling,"
         "scan_5g_sensitivity,compare_fig67_profiles,probe_agent_fig67} 的条件导入 "
-        "(不可导入时整类 skip, 默认 sys.path 下不导入, 安全); (2) tools/p70_*.py 只读 "
+        "(不可导入时整类 skip, 默认 sys.path 下不导入, 安全); (2) extensions/legacy_5g/tools/p70_*.py 只读 "
         "archive/paper_versions/ 下论文 PDF; (3) assumptions.py R73/R119 与 "
-        "simulation_v4.py L1097 的描述性文字。archive/docs、archive/logs 无生产读取; "
+        "reproduction/core/simulation_v4.py L1097 的描述性文字。archive/docs、archive/logs 无生产读取; "
         "archive/models_backup 无生产加载路径 (rg models_backup 非 archive 为空), "
-        "生产加载仅 models/cmappo_*.pt。"
+        "生产加载仅 artifacts/legacy_5g/models/cmappo_*.pt。"
     ),
     "results_dir_clean": (
-        "results/ 下无 archive 脚本遗留产物 (beta_peak_window_scan.json、"
+        "artifacts/legacy_5g/results/ 下无 archive 脚本遗留产物 (beta_peak_window_scan.json、"
         "ceiling_coarse_scan.csv、path_loss_eta_scan.json、agent_fig67_probe.json 等均"
         "不存在); 生产 pkl 时间戳与 R116 静态轨纠正重跑一致 (2026-08-28 01:07:43/46)。"
-        "归档脚本默认输出 results/*.json 的 (scan_beta_peak_window、scan_ceiling、"
+        "归档脚本默认输出 artifacts/legacy_5g/results/*.json 的 (scan_beta_peak_window、scan_ceiling、"
         "scan_path_loss_eta、probe_agent_fig67 及 scratch 若干) 仅在显式运行时产生诊断 "
         "JSON, 不触碰生产 pkl。"
     ),
@@ -3554,7 +3554,7 @@ R120_ARCHIVE_AUDIT_COMPLETE: Dict[str, Any] = {
         "archive/docs 19 个 .md 指针级核对; archive/models_backup 16 个 .pt 引用级核对。"
         "非 archive 的生产/工具/测试文件 (simulation_v4、mcg_gf_noma_v3、cmappo_v3、"
         "system_model_v3、generate_paper_figures_v2、reproduction/*、train_cmappo_aligned、"
-        "verify_results、tests/*、tools/*) 已在 R109-R119 轮次逐文件审读。本轮零生产代码"
+        "verify_results、tests/*、extensions/legacy_5g/tools/*) 已在 R109-R119 轮次逐文件审读。本轮零生产代码"
         "改动 (仅本登记)。"
     ),
     "status": "audit_complete_2026_08_28",
@@ -3565,7 +3565,7 @@ R120_ARCHIVE_AUDIT_COMPLETE: Dict[str, Any] = {
 
 R121_DOC_HEADER_R118_SYNC: Dict[str, Any] = {
     "design": (
-        "2026-08-28 文档口径小修复 (零结果影响): docs/dual_track_statement.md 头部"
+        "2026-08-28 文档口径小修复 (零结果影响): docs/design/legacy_5g/dual_track_statement.md 头部"
         "修订历史行只列到 R114-R117, 未包含 R118 自身 (R118 工作项 (5) 当时补写的是"
         "R102-R117)。本轮全文重读该文档 (§1-§7 全部, 含头部修订史、§2 两轨配置表、"
         "§3 证据、§4 GAP-5 教训、§5 剩余差距 1-14 与修订记录、§6 复现命令、§7 数据溯源)"
@@ -3580,32 +3580,32 @@ R121_DOC_HEADER_R118_SYNC: Dict[str, Any] = {
 R122_LINE_AUDIT_CORE_SIMULATORS_AND_TOOLS: Dict[str, Any] = {
     "design": (
         "R114/R116/R117/R118 落地后对核心模拟器与工具的逐行审计。范围: "
-        "tools/desktop_full_repro.py（stage1/4 已含 R117 --fig67-track static、stage3 由 "
-        "_fidelity 模型齐全度决定、state.json 断点续跑正确，无问题）；tools/fidelity_track_control.py"
+        "archive/legacy_5g/tools/desktop_full_repro.py（stage1/4 已含 R117 --fig67-track static、stage3 由 "
+        "_fidelity 模型齐全度决定、state.json 断点续跑正确，无问题）；extensions/legacy_5g/tools/fidelity_track_control.py"
         "（R118 已修判分映射 beta=peak/poisson=overall，本地 PAPER_TARGETS/PAPER_METRIC 与 "
         "assumptions.py 一致，peak_window_mode=paper_peak 系刻意双口径对照，无问题）；"
-        "run_full_repro_r66.bat / run_r71_adoption.bat / run_r76b_retrain.bat（命令与登记协议一致，"
-        "fidelity stage5 均带 --fig67-track static，无问题）；verify_results.py（R108/R111/R117 "
+        "archive/legacy_5g/launchers/run_full_repro_r66.bat / archive/legacy_5g/launchers/run_r71_adoption.bat / archive/legacy_5g/launchers/run_r76b_retrain.bat（命令与登记协议一致，"
+        "fidelity stage5 均带 --fig67-track static，无问题）；reproduction/entrypoints/verify_results.py（R108/R111/R117 "
         "判分逻辑与登记一致，当前 pkl 实跑 BeL 13.09 PASS / BeH 110.56 PASS（定性）/ PoL 7.19 PASS / "
-        "PoH 47.29 WARN +7.16pp，SCG 列为次级，无问题）；tools/r110_migrate_obs_order.py（块内 1<->2 "
-        "列置换数学正确，8 checkpoint 全部 obs_order=paper_cc_sc_ic_suc_fail，logs/"
+        "PoH 47.29 WARN +7.16pp，SCG 列为次级，无问题）；archive/legacy_5g/tools/r110_migrate_obs_order.py（块内 1<->2 "
+        "列置换数学正确，8 checkpoint 全部 obs_order=paper_cc_sc_ic_suc_fail，artifacts/legacy_5g/logs/"
         "r110_obs_order_migration.json 8/8 verified，logit diff <=7.6e-6，0 mismatch）；"
-        "tools/r112_eval_path_probe.py（A/B/C 三态对比逻辑正确，47% flips B / 0 flips C 有 R110 "
+        "archive/legacy_5g/tools/r112_eval_path_probe.py（A/B/C 三态对比逻辑正确，47% flips B / 0 flips C 有 R110 "
         "等价性实测佐证）；SCG 系列探针（scg_loss_decomposition / scg_v1_decode_parity / "
         "scg_v1_adoption_control / scg_leak_probe / r67c_scg_v1_rerun_verify，RNG 对齐/等价比对正确）；"
-        "P97-P101 系列与 r66/r67/r68d 诊断探针（docstring vs 代码 vs 登记一致）；figures/ 与 "
+        "P97-P101 系列与 r66/r67/r68d 诊断探针（docstring vs 代码 vs 登记一致）；artifacts/legacy_5g/figures/ 与 "
         "figures_fidelity/ PNG 与 pkl 时间戳一致（fig6/7 01:07、fig8 0:35/0:52、fig5/9/10 08-27 20:29/20:39、"
-        "fig11/12 19:44/20:39），无陈旧图。全仓 tools/*.py 无 TODO/FIXME/NotImplementedError；"
+        "fig11/12 19:44/20:39），无陈旧图。全仓 extensions/legacy_5g/tools/*.py 无 TODO/FIXME/NotImplementedError；"
         "写入扫描确认无工具写生产 pkl/模型。"
     ),
     "fix_1_r110_e2e_probe_key": (
-        "CONFIRMED（纯工具，零结果影响）。tools/r110_e2e_probe.py L68 用 info.get('success_count', -1) "
-        "读取 env.step 返回的 info，但 simulation_v4.py L1023 的实际键是 success_5g —— success 通道恒为 "
+        "CONFIRMED（纯工具，零结果影响）。archive/legacy_5g/tools/r110_e2e_probe.py L68 用 info.get('success_count', -1) "
+        "读取 env.step 返回的 info，但 reproduction/core/simulation_v4.py L1023 的实际键是 success_5g —— success 通道恒为 "
         "-1，无比较力（该探针的实质比较由 per-subframe reward 逐位覆盖，reward 即 N_suc 本身，故零影响）。"
         "FIXED: 键名改为 success_5g。"
     ),
     "fix_2_r102_fair_compare_dotraining_signature": (
-        "CONFIRMED（纯工具，零结果影响）。tools/r102_fair_compare.py DO_TRAINING 分支（L136）调用 "
+        "CONFIRMED（纯工具，零结果影响）。archive/legacy_5g/tools/r102_fair_compare.py DO_TRAINING 分支（L136）调用 "
         "g.run_training_curves(num_episodes=300, num_subframes=1000, fig_num=fig, config_track=ct, "
         "random_seed=SEED)，与真实签名（scenario / num_subframes / train_episodes / train_eval_runs / "
         "config_track）不符：num_episodes/fig_num/random_seed 均不存在、缺 train_eval_runs。"
@@ -3619,9 +3619,9 @@ R122_LINE_AUDIT_CORE_SIMULATORS_AND_TOOLS: Dict[str, Any] = {
         "<=1.5e-5 —— R110 迁移在当前状态成立（训练与评估路径均论文序）。"
     ),
     "static_obs_order_site_check": (
-        "tools/r112_eval_path_probe.py::static_code_site_check 实测：5 个活观测构造点全部论文序 "
-        "collision->singleton->idle->success->failed（generate_paper_figures_v2.py:811、simulation_v4.py:1123/1612、"
-        "r112 探针、tools/r67_e2e_transmission_diagnosis.py:121），ALL_PAPER_ORDER。"
+        "archive/legacy_5g/tools/r112_eval_path_probe.py::static_code_site_check 实测：5 个活观测构造点全部论文序 "
+        "collision->singleton->idle->success->failed（reproduction/entrypoints/generate_paper_figures_v2.py:811、reproduction/core/simulation_v4.py:1123/1612、"
+        "r112 探针、archive/legacy_5g/tools/r67_e2e_transmission_diagnosis.py:121），ALL_PAPER_ORDER。"
     ),
     "scg_ratio_value_refresh": (
         "R67C 登记文字 'light SCG/MCG 0.83-0.90' 属 R102 重锚前范围。当前生产 pkl（R114 fix + R116 "
@@ -3633,7 +3633,7 @@ R122_LINE_AUDIT_CORE_SIMULATORS_AND_TOOLS: Dict[str, Any] = {
         "四项遗留问题（SCG 结构性差距、PoH 残余过冲 +7.16pp、GB K-repetition 未实现 T_retrans=1、"
         "GAE/critic 偏离为已登记工程选择）与 R110-R114 观测层修改正交，逐一复核后维持既有登记裁定："
         "（1）SCG 差距仍在且方向不变（见 scg_ratio_value_refresh）；（2）PoH 47.29 vs 40.13 与 R111 "
-        "登记逐位一致（logs/r114_verify_after_static_fix.log）；（3）mcg_gf_noma_v3.py "
+        "登记逐位一致（artifacts/legacy_5g/logs/r114_verify_after_static_fix.log）；（3）reproduction/core/mcg_gf_noma_v3.py "
         "_process_gb_retransmission_shared 实际行为单次 polling T_retrans=1、docstring 已由 R109 如实描述；"
         "（4）fidelity 六键（critic_mode=per_agent、advantage_mode=paper_eq20_return_baseline、batch=1 "
         "per-step、无 GAE）与 calibration 批量 GAE 的差异即 R68d/R71/R105 登记内容，R110 迁移仅做 "
@@ -3648,12 +3648,12 @@ R122_LINE_AUDIT_CORE_SIMULATORS_AND_TOOLS: Dict[str, Any] = {
 R123_LINE_AUDIT_DIGITIZATION_PROBES_AND_SUPPORT_MODULES: Dict[str, Any] = {
     "design": (
         "目标'检查范围覆盖每一行'的收尾轮。R119/R120（archive 全审）、R122（核心模拟器与工具）"
-        "之后剩余未逐行通读的集合本轮全部读完：tools/ 数字化探针 p70 系列 18 个（fig10 颜色/裁剪/"
+        "之后剩余未逐行通读的集合本轮全部读完：extensions/legacy_5g/tools/ 数字化探针 p70 系列 18 个（fig10 颜色/裁剪/"
         "曲线/OCR/像素/刻度/标定/时延分解等）、p71 系列 9 个、p72-p86 共 16 个（含 p74b，fig9 全"
         "对象/互换验证/图例/线型/虚线段分析）、p87-p89 共 3 个（Fig.9/10 对齐收口、fig10c 尾部探针"
         "与标定）、p90-p96 共 7 个（R70 生产验证/携带验证/RL 超参 A-B/采纳验证/Fig.5 到达标定/"
         "窗口化自适应 lr/Fig.6/7 绝对值验证）、p99 系列 5 个（fig8/fig11/12 数字化与对照，本轮"
-        "复核全部 5 个）；tools/diagnostics/ 3 个（fig67 静态矩阵扫描/eta-flowmix 扫描/动态动作"
+        "复核全部 5 个）；extensions/legacy_5g/tools/diagnostics/ 3 个（fig67 静态矩阵扫描/eta-flowmix 扫描/动态动作"
         "诊断）；b4_beh_gb_diagnosis.py（BeH GB 倒置机理+单变量对照）；_ 前缀私有脚本 14 个"
         "（_p100b/_p101c/_p71/_p99*/_probe_pathloss_check/_r101/_r102*）；reproduction/ 补读 "
         "diagnostics/grids/results/scoring/fig67_agent（assumptions/fig67/fig910 前几轮已读）；"
@@ -3661,8 +3661,8 @@ R123_LINE_AUDIT_DIGITIZATION_PROBES_AND_SUPPORT_MODULES: Dict[str, Any] = {
         "根目录 _probe_unified_literal.py（R68c 统一字面探针）。"
     ),
     "verdict": (
-        "全部为只读诊断/数字化脚本：无生产 pkl/模型写入（输出仅 logs/ 的 JSON/PNG，对比读取 "
-        "results/ 与 backup_pre_* 只读；p92/p95 经 run_cma_ppo_training 写出的模型均带 "
+        "全部为只读诊断/数字化脚本：无生产 pkl/模型写入（输出仅 artifacts/legacy_5g/logs/ 的 JSON/PNG，对比读取 "
+        "artifacts/legacy_5g/results/ 与 backup_pre_* 只读；p92/p95 经 run_cma_ppo_training 写出的模型均带 "
         "_p92a_current/_p92b_table3/_p95_windowed_adaptive 非生产后缀，不覆盖生产 checkpoint）；"
         "标定系数（p70 CALIB、p71/p72/p77/p83/p84 Y_FIT、p78/p73 PAPER 数字化值、p99 PAPER 表）"
         "与 R69/R71/R72/R78/P99 登记互相一致；monkeypatch 作用域正确（tests 中 fig67.run_case / "
@@ -3672,20 +3672,20 @@ R123_LINE_AUDIT_DIGITIZATION_PROBES_AND_SUPPORT_MODULES: Dict[str, Any] = {
         "_r102_verify 的不透明对象跳过均为无害写法。"
     ),
     "minor_findings_no_fix": (
-        "5 处纯诊断级微小瑕疵，零结果影响，不修改：(a) tools/p77_fig9_pixel_columns.py L105 "
-        "SCALE_PRE = SCALE 死代码；(b) tools/p76_legend_pixels.py L30 fig10ab 图例框为注释标注的 "
-        "placeholder（渲染一张无用裁剪图，输出不进入任何登记链）；(c) tools/_p71_inspect.py 与 "
-        "p85_fig9b_analyze.py 用相对路径读 logs/（依赖 CWD，一次性诊断可接受）；(d) tools/"
+        "5 处纯诊断级微小瑕疵，零结果影响，不修改：(a) archive/legacy_5g/tools/p77_fig9_pixel_columns.py L105 "
+        "SCALE_PRE = SCALE 死代码；(b) archive/legacy_5g/tools/p76_legend_pixels.py L30 fig10ab 图例框为注释标注的 "
+        "placeholder（渲染一张无用裁剪图，输出不进入任何登记链）；(c) archive/legacy_5g/tools/_p71_inspect.py 与 "
+        "p85_fig9b_analyze.py 用相对路径读 artifacts/legacy_5g/logs/（依赖 CWD，一次性诊断可接受）；(d) extensions/legacy_5g/tools/"
         "p84_fig9_all_objects.py color_key 存在先后两个 orange 判据，前一个更严格，行为等价；"
-        "(e) tools/p99_fig8_digitize.py docstring 声称含'阶段 2 (digitize)'，实际该阶段在 "
+        "(e) archive/legacy_5g/tools/p99_fig8_digitize.py docstring 声称含'阶段 2 (digitize)'，实际该阶段在 "
         "p99_fig8_digitize_main.py 实现（locate 脚本仅打印定位信息、无文件写入），docstring "
         "与代码分工不符但不影响任何登记链。"
     ),
     "coverage_ledger_update": (
-        "至此非 archive 全覆盖：tools/*.py 全部逐行（含 tools/diagnostics/ 3 个与全部 p/_/b4 探针）；"
+        "至此非 archive 全覆盖：extensions/legacy_5g/tools/*.py 全部逐行（含 extensions/legacy_5g/tools/diagnostics/ 3 个与全部 p/_/b4 探针）；"
         "reproduction/*.py 全部；tests/*.py 全部；根目录 *.py 全部（simulation_v4/mcg_gf_noma_v3/"
         "cmappo_v3/system_model_v3/generate_paper_figures_v2/train_cmappo_aligned/verify_results/"
-        "_probe_unified_literal）；run_all.bat/sh 与 3 个整线 bat（R117/R122）；archive 全审见 R120。"
+        "_probe_unified_literal）；reproduction/entrypoints/run_all.bat/sh 与 3 个整线 bat（R117/R122）；archive 全审见 R120。"
     ),
     "impact": "none_readonly_audit_no_code_change_no_rerun",
     "resolution": "digitization_and_support_modules_line_audited_2026_08_28",
@@ -3695,12 +3695,12 @@ R123_LINE_AUDIT_DIGITIZATION_PROBES_AND_SUPPORT_MODULES: Dict[str, Any] = {
 # ── R124 (2026-08-29): R114 修复后 calibration 轨模型重训 + Fig.8/11/12 重跑闭环 ──
 R124_R114_FIX_RETRAIN_CLOSURE: Dict[str, Any] = {
     "design": (
-        "R114 训练路径语义修复（failed_flows 非负构造 + 观测语义统一）登记时明确“仅影响未来重训，模型未重训”。本次按用户指令完成闭环：以生产协议重训 4 个 calibration 模型（light/heavy x beta/poisson），重跑 Fig.8（agent 轨评估用新模型）与 Fig.11/12（内部现场训练曲线，修复后训练路径生成），量化 R114 修复对结果的完整影响。新结果写入独立 pkl results/paper_figures_results_retrain_cal.pkl（生产 pkl results/paper_figures_results.pkl 未动）；重训前模型/pkl 备份于 models/backup_pre_retrain_r114fix/ 与 results/backup_pre_retrain_r114fix/。对照基线：旧 pkl 的 fig8 段为 R114 修复后评估语义 + 旧模型（R116 “Fig.8 sections carried forward from R114 rerun”），fig11_12 段为 R114 修复前代码生成（R114 明确 Fig.11/12 unchanged）——两侧各自只含 R114 修复这一变量，对比干净。"
+        "R114 训练路径语义修复（failed_flows 非负构造 + 观测语义统一）登记时明确“仅影响未来重训，模型未重训”。本次按用户指令完成闭环：以生产协议重训 4 个 calibration 模型（light/heavy x beta/poisson），重跑 Fig.8（agent 轨评估用新模型）与 Fig.11/12（内部现场训练曲线，修复后训练路径生成），量化 R114 修复对结果的完整影响。新结果写入独立 pkl artifacts/legacy_5g/results/paper_figures_results_retrain_cal.pkl（生产 pkl artifacts/legacy_5g/results/paper_figures_results.pkl 未动）；重训前模型/pkl 备份于 artifacts/legacy_5g/models/backup_pre_retrain_r114fix/ 与 artifacts/legacy_5g/results/backup_pre_retrain_r114fix/。对照基线：旧 pkl 的 fig8 段为 R114 修复后评估语义 + 旧模型（R116 “Fig.8 sections carried forward from R114 rerun”），fig11_12 段为 R114 修复前代码生成（R114 明确 Fig.11/12 unchanged）——两侧各自只含 R114 修复这一变量，对比干净。"
     ),
     "retrain_protocol": (
-        "train_cmappo_aligned.py --scenarios {light|heavy} --distributions {beta|poisson} "
+        "reproduction/entrypoints/train_cmappo_aligned.py --scenarios {light|heavy} --distributions {beta|poisson} "
         "--episodes 300 --subframes 1000 --profile paper_public --seed 42，与生产协议逐位一致；metadata 验证 training_episodes=300 / subframes=1000 / seed=42 / "
-        "reward_mode=paper_e2e_deadline / action_projection_mode=paper_dynamic_repetition / config_track=calibration / fidelity_rl=False。日志：logs/retrain_r114fix_{light_beta,light_poisson,heavy_beta,heavy_poisson}.log。"
+        "reward_mode=paper_e2e_deadline / action_projection_mode=paper_dynamic_repetition / config_track=calibration / fidelity_rl=False。日志：artifacts/legacy_5g/logs/retrain_r114fix_{light_beta,light_poisson,heavy_beta,heavy_poisson}.log。"
     ),
     "model_final_rewards": (
         "训练日志最终值（最后10集均）：light_beta 6198.60 / light_poisson 6941.80 / heavy_beta 18763.10 / heavy_poisson 25390.70；对比旧 pkl fig11_12 同协议同 seed 曲线 final_mean（6091.8 / 6905.6 / 18873.6 / 24936.2），分别 +106.8 / +36.2 / -110.5 / +454.5（+0.5%~+1.8%）——R114 训练语义修复后重训收敛值水平等同，heavy_poisson 提升最大。注意：train_cmappo_aligned 与 fig11_12 内部训练虽同协议参数，但 early_stop_patience 等设置不同（前者3/后者0），并非逐位相同运行，模型最终值差异（如 light_beta 6198.60 vs 6165.90）属实现差异范围。"
@@ -3711,12 +3711,12 @@ R124_R114_FIX_RETRAIN_CLOSURE: Dict[str, Any] = {
         "light_poisson +8.87->+8.11 (-0.76pp)、vsSCG +51.00->+51.27 (+0.27pp)；"
         "heavy_beta +13.36->+12.54 (-0.82pp)、vsSCG +114.58->+112.44 (-2.14pp)；"
         "heavy_poisson +9.71->+8.73 (-0.99pp)、vsSCG +79.00->+77.37 (-1.63pp)。"
-        "SCG/MCG 比 0.7208/0.7210/0.5283/0.6129 -> 0.7467/0.7147/0.5297/0.6130；SCG 绝对幅度 dSCG=0 全部（静态方案不受模型影响，RNG 隔离有效）。max |dGB_eff or dvsSCG| = 3.91pp。分析工具：tools/_retrain_compare.py。"
+        "SCG/MCG 比 0.7208/0.7210/0.5283/0.6129 -> 0.7467/0.7147/0.5297/0.6130；SCG 绝对幅度 dSCG=0 全部（静态方案不受模型影响，RNG 隔离有效）。max |dGB_eff or dvsSCG| = 3.91pp。分析工具：archive/legacy_5g/tools/_retrain_compare.py。"
     ),
     "fig11_12_delta": (
         "300ep 曲线对比（新=修复后训练路径）：CMA-PPO final 旧->新 light_beta 6091.8->6165.9 (+74.1)、light_poisson 6905.6->6929.9 (+24.3)、"
         "heavy_beta 18873.6->18989.9 (+116.3)、heavy_poisson 24936.2->25111.7 (+175.5)；DDQN final 5405.5->5404.2 (-1.3)、6121.9->6185.8 (+63.9)、"
-        "10862.0->10752.6 (-109.4)、14858.8->14946.5 (+87.7)。曲线中段 max|diff| 346~1237（早期探索阶段正常波动），收敛段一致；最终值偏移 CMA-PPO ≤175.5（≤1.2%）、DDQN ≤109.4（≤1.0%）。分析工具：tools/_retrain_compare_curves.py。"
+        "10862.0->10752.6 (-109.4)、14858.8->14946.5 (+87.7)。曲线中段 max|diff| 346~1237（早期探索阶段正常波动），收敛段一致；最终值偏移 CMA-PPO ≤175.5（≤1.2%）、DDQN ≤109.4（≤1.0%）。分析工具：archive/legacy_5g/tools/_retrain_compare_curves.py。"
     ),
     "verification": (
         "(1) fig8 段在 fig11/12 合并后保持不变（对比输出与独立 fig8 运行一致）；(2) fig11/12 内部训练用 try/finally 字节级恢复生产模型（run_training_curves L1037-1067），跑完后 4 个重训模型保持在位；(3) 新 pkl 仅含 fig8+fig11_12 段，生产 pkl 未触动；(4) 语义对照干净：fig8 两侧评估语义相同、fig11_12 两侧训练路径相同只差 R114 修复前后。"
@@ -3733,22 +3733,22 @@ R125_RETRAIN_RESULTS_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
     "design": (
         "R124 closed the retrain loop but deliberately left production "
         "untouched ('是否将新结果接纳为生产版由用户决定'). Pre-promotion "
-        "state was INCONSISTENT: models/ already held the 4 retrained "
-        "calibration models (backed up in models/backup_pre_retrain_r114fix/) "
-        "while results/paper_figures_results.pkl still carried old-model "
+        "state was INCONSISTENT: artifacts/legacy_5g/models/ already held the 4 retrained "
+        "calibration models (backed up in artifacts/legacy_5g/models/backup_pre_retrain_r114fix/) "
+        "while artifacts/legacy_5g/results/paper_figures_results.pkl still carried old-model "
         "fig8/fig11_12 sections — any fresh Fig.8 run would load retrained "
         "models and mismatch the production pkl. User gate (2026-08-29): "
         "ADOPT as production."
     ),
     "promotion_procedure": (
-        "tools/r125_promote_retrain_results.py: (1) backup production pkl -> "
-        "results/backup_pre_r125_promote/; (2) merge ONLY fig8 + fig11_12 "
+        "archive/legacy_5g/tools/r125_promote_retrain_results.py: (1) backup production pkl -> "
+        "artifacts/legacy_5g/results/backup_pre_r125_promote/; (2) merge ONLY fig8 + fig11_12 "
         "from paper_figures_results_retrain_cal.pkl into production pkl — "
         "retrain pkl's other sections are NOT carry-forwards (fig5 stale, "
         "fig6_7 EMPTY dict, fig9_10 None; R124 ran --figures 8,11,12 with "
         "output-dir figures_retrain_cal), so fig5/fig6_7/fig9_10/config are "
         "retained verbatim from production; (3) copy fig8/fig11/fig12 PNGs "
-        "from figures_retrain_cal/ -> figures/. Note: an initial one-way "
+        "from figures_retrain_cal/ -> artifacts/legacy_5g/figures/. Note: an initial one-way "
         "dict comparison falsely reported retrain fig6_7 as 'IDENTICAL' "
         "(iterating an empty dict yields no diffs); the promotion script's "
         "strict assertion caught it and the empty-section fact is now "
@@ -3760,22 +3760,22 @@ R125_RETRAIN_RESULTS_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
         "heavy_beta 12396.4->12272.6, heavy_poisson 16341.1->16192.5 "
         "(delta -1.6%..-2.6% except light_poisson +0.2%; matches R124's "
         "registered fig8_delta GB_eff column). fig11_12 = R124 retrained "
-        "curves. verify_results.py after promotion "
-        "(logs/r125_verify_after_promotion.log): BeL 13.09 PASS / BeH "
+        "curves. reproduction/entrypoints/verify_results.py after promotion "
+        "(artifacts/legacy_5g/logs/r125_verify_after_promotion.log): BeL 13.09 PASS / BeH "
         "110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN +7.16pp — IDENTICAL "
         "to pre-promotion (fig6/7 anchors untouched, static track has no "
         "agent in the loop). Models-pkl consistency restored: production "
-        "pkl now matches the retrained models in models/."
+        "pkl now matches the retrained models in artifacts/legacy_5g/models/."
     ),
     "post_promotion_obs_order_check": (
         "User check (same day): is the eval path synced to the PAPER obs "
         "order (cc, sc, ic, suc, fail) after promotion? YES. R113 static "
-        "code-site check (tools/r112_eval_path_probe.py): all 5 live "
+        "code-site check (archive/legacy_5g/tools/r112_eval_path_probe.py): all 5 live "
         "observation-construction sites emit paper order — training path "
-        "_compute_observations (simulation_v4.py:1123, also feeds the DDQN "
+        "_compute_observations (reproduction/core/simulation_v4.py:1123, also feeds the DDQN "
         "baseline via CMAEnvironment use_gb=False), Fig.6/7 agent-track "
-        "eval (simulation_v4.py:1612), Fig.8 eval "
-        "(generate_paper_figures_v2.py:811), r67 diagnosis tool. The "
+        "eval (reproduction/core/simulation_v4.py:1612), Fig.8 eval "
+        "(reproduction/entrypoints/generate_paper_figures_v2.py:811), r67 diagnosis tool. The "
         "R124-retrained production models were trained under paper-order "
         "obs (post-R110 training path) => train-eval order consistency "
         "holds. The probe's pre-fix OVERALL:FAIL was a STALE CRITERION: "
@@ -3787,7 +3787,7 @@ R125_RETRAIN_RESULTS_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
         "variance on a 256-way joint action space, carrying NO order "
         "information. Probe updated: retrain-era criterion = static check "
         "only; migration-era criterion unchanged. Post-fix OVERALL: PASS "
-        "(logs/r113_probe_check.log). Tool-only change, zero result impact."
+        "(artifacts/legacy_5g/logs/r113_probe_check.log). Tool-only change, zero result impact."
     ),
     "status": "promoted_2026_08_29",
     "diagnosis_date": "2026-08-29",
@@ -3798,13 +3798,13 @@ R125_RETRAIN_RESULTS_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
 R126_SUPPLEMENTAL_LINE_AUDIT_DOCSTRING_FIXES: Dict[str, Any] = {
     "design": (
         "R110-R125 之后对核心模拟器/生成器/复现模块的补充逐行覆盖轮（本轮亲自逐行 "
-        "通读 reproduction/fig67.py、fig910.py 全部、cmappo_v3.py 全部、"
-        "simulation_v4.py 全部、generate_paper_figures_v2.py 全部、mcg_gf_noma_v3.py "
-        "全部、system_model_v3.py 全部）。新发现仅限文档层注释陈旧（3 处，零结果影响）；"
+        "通读 reproduction/fig67.py、fig910.py 全部、reproduction/core/cmappo_v3.py 全部、"
+        "reproduction/core/simulation_v4.py 全部、reproduction/entrypoints/generate_paper_figures_v2.py 全部、reproduction/core/mcg_gf_noma_v3.py "
+        "全部、reproduction/core/system_model_v3.py 全部）。新发现仅限文档层注释陈旧（3 处，零结果影响）；"
         "其余为对既有登记裁定的复核确认（无新偏离）。"
     ),
     "fix_1_path_loss_exponent_field_comment": (
-        "system_model_v3.py L91 path_loss_exponent 字段注释仍写 'eta=2 in L_m^eta "
+        "reproduction/core/system_model_v3.py L91 path_loss_exponent 字段注释仍写 'eta=2 in L_m^eta "
         "-> d^-4 (urban macro, ref [31])'（R43/R44 推断读法），与 R71 登记裁定 "
         "（Table III 发布 'Path-loss parameter eta = 4'，直接读作 d^-eta 确证 "
         "path_loss_exponent=4.0，见本登记册 R71）冲突。数值相同（4.0），"
@@ -3812,27 +3812,27 @@ R126_SUPPLEMENTAL_LINE_AUDIT_DOCSTRING_FIXES: Dict[str, Any] = {
         "保留 R43/R44 历史读法为旁注。"
     ),
     "fix_2_calculate_path_loss_docstring": (
-        "system_model_v3.py calculate_path_loss docstring（L316-330）与 'paper_eta' "
+        "reproduction/core/system_model_v3.py calculate_path_loss docstring（L316-330）与 'paper_eta' "
         "分支内联注释（L340）同样停留在 'eta=2 in L_m^eta' 旧读法。FIXED: 同步为 "
         "R71 读法（η=4 published -> d^-4 directly），数值 path_loss_exponent=4.0 不变。"
     ),
     "fix_3_calculate_received_power_docstring": (
-        "system_model_v3.py calculate_received_power docstring（L368-370）末尾句 "
+        "reproduction/core/system_model_v3.py calculate_received_power docstring（L368-370）末尾句 "
         "'η是显式复现假设而非Table III公开值' 在 R71 后已不成立（η=4 已公开）。"
         "FIXED: 删除该过时句，改为 'η 见 Table III（R71 采纳为 d 的指数）'。"
     ),
     "adjudication_1_eq9_interference_scope": (
-        "CONFIRMED 不构成偏离。论文 Eq.9（paper.md L884-896）的干扰项 N^sc_{m,n,i} / "
+        "CONFIRMED 不构成偏离。论文 Eq.9（docs/literature/original_paper.md L884-896）的干扰项 N^sc_{m,n,i} / "
         "N^cc_{n,i} 按 'CG i 内、RB n 上' 定义（'the set of devices that choose the "
         "singleton CTUs of CG i on the n-th RB'）。代码 SICDecoder.decode_rb_level 按 "
         "每 CG 的 (slot_index, rb_id) 分组计算干扰、跨 CG 流互不干扰，与论文字面一致。"
         "本轮曾疑'跨 CG 同物理 (slot,RB) 无干扰'，经论文原文核对为论文字面语义，关闭。"
     ),
     "adjudication_2_case1_mac_layer_implemented": (
-        "CONFIRMED：Case 1（Fig.3，paper.md L577-583）在 MAC 层完整实现——"
+        "CONFIRMED：Case 1（Fig.3，docs/literature/original_paper.md L577-583）在 MAC 层完整实现——"
         "mcg_gf_noma_v3._assign_flows_to_cg 对 slot>=mcg_ctu_slots 的流写入 "
         "deferred_gf_buffer，下一子帧经 CG1 传输；仅 FlowGenerator._create_flow "
-        "（simulation_v4.py L753-790）在 slots 0-3 内生成流（论文 Eq.28-30 为子帧"
+        "（reproduction/core/simulation_v4.py L753-790）在 slots 0-3 内生成流（论文 Eq.28-30 为子帧"
         "粒度流量模型），故 deferred 路径实际不触发。维持 2026-07-10 裁决（启用 "
         "Case 1 全局流量铺展使 NormL1 0.71→1.84，登记为子帧粒度解释）。"
     ),
@@ -3858,8 +3858,8 @@ R127_ARCHIVE_LINE_AUDIT_COMPLETION_R125_TOOLS_REVIEW: Dict[str, Any] = {
         "R120 归档全量审计遗留项闭环：archive/diagnostics（54 文件 5493 行）与 "
         "archive/scratch（58 文件 6470 行）中中小文件此前仅'头部/导入/写路径/结论'级"
         "覆盖，本轮全部逐行通读（R120 coverage_ledger 明示'2026-08-29 起逐行补读'）。"
-        "同时复核 R125 期间新增/修改的两个非 archive 工具：tools/"
-        "r125_promote_retrain_results.py（R125 新增、未跟踪）与 tools/"
+        "同时复核 R125 期间新增/修改的两个非 archive 工具：extensions/legacy_5g/tools/"
+        "r125_promote_retrain_results.py（R125 新增、未跟踪）与 extensions/legacy_5g/tools/"
         "r112_eval_path_probe.py（R125 修改）。"
     ),
     "diagnostics_scratch_line_audit": (
@@ -3877,7 +3877,7 @@ R127_ARCHIVE_LINE_AUDIT_COMPLETION_R125_TOOLS_REVIEW: Dict[str, Any] = {
         "Case 1 裁决（NormL1 0.71→1.84）的原始证据脚本，与 R126 adjudication_2 一致。"
     ),
     "r125_promote_script_review": (
-        "tools/r125_promote_retrain_results.py（108 行，R125 新增、git 未跟踪）逐行复核："
+        "archive/legacy_5g/tools/r125_promote_retrain_results.py（108 行，R125 新增、git 未跟踪）逐行复核："
         "行为与 R125 登记完全一致（备份生产 pkl → 仅合入 fig8+fig11_12 段 → 断言 retrain "
         "pkl fig6_7 为空 dict → 写回 config.r125_promotion 标记 → 拷贝 3 张 PNG → 打印 "
         "fig8 gb_eff 前后对照）。唯一瑕疵：_equal 递归比较函数为死代码（未调用），属 "
@@ -3885,7 +3885,7 @@ R127_ARCHIVE_LINE_AUDIT_COMPLETION_R125_TOOLS_REVIEW: Dict[str, Any] = {
         "登记 + verify 复核），后续勿再运行（会再次改写生产 pkl）。"
     ),
     "r112_probe_modification_review": (
-        "tools/r112_eval_path_probe.py 的 R125 修改（+40 行）逐行复核：_obs_perm_matrix "
+        "archive/legacy_5g/tools/r112_eval_path_probe.py 的 R125 修改（+40 行）逐行复核：_obs_perm_matrix "
         "按 5 块每块交换 idx1/2（paper (cc,sc,ic,...) ↔ legacy (cc,ic,sc,...)），与 R110 "
         "迁移语义一致；_is_permuted_migration 检查全部 actor 首层权重是否等于旧权重经 perm "
         "置换（torch.equal(w_new[:, perm], w_old)），逻辑正确；retrain_era 分支下 OVERALL 仅"
@@ -3913,14 +3913,14 @@ R128_PATHLOSS_EQ8_SEMANTICS_AND_GB_KREPETITION_CLOSURE: Dict[str, Any] = {
         "维持既有登记，新增论文原文证据与定量支撑。"
     ),
     "adjudication_a_pathloss_eq8_semantics": (
-        "论文原文核对（paper.md L845-877）：Eq.7 L_m = lambda^2/(16*pi^2*d_m^2) "
+        "论文原文核对（docs/literature/original_paper.md L845-877）：Eq.7 L_m = lambda^2/(16*pi^2*d_m^2) "
         "为 FSPL 基准式；Eq.8 P = P|h|^2 * L_m^{-eta}，L875-876 'eta is the "
         "path-loss attenuation factor'。字面代入得 P 正比于 d^{+2eta}——功率随距离"
         "增大，物理荒谬，且与论文自身 'FSPL model [31]'、Table III 单标量 eta=4 的"
         "设定矛盾。因此 Eq.8 存在表述瑕疵（L_m^{-eta} 的 -eta 次幂作用于功率型 FSPL "
         "在物理上无意义），唯一物理合理读法：eta 直接为距离 d 的指数，FSPL 系数 "
         "(lambda/4pi)^2 恒在——即代码 calculate_path_loss paper_eta 分支"
-        "（system_model_v3.py L334-337，ref_gain/d^eta，eta=4）。该读法同时与 "
+        "（reproduction/core/system_model_v3.py L334-337，ref_gain/d^eta，eta=4）。该读法同时与 "
         "R71 的 Table III 公开 'Path-loss parameter eta = 4' 一致（R44 的 d^-2 "
         "FSPL 读法维持回退），裁定维持，正式关闭'eta 语义解释分歧'。"
     ),
@@ -3934,17 +3934,17 @@ R128_PATHLOSS_EQ8_SEMANTICS_AND_GB_KREPETITION_CLOSURE: Dict[str, Any] = {
         "是唯一能产生论文机制行为的实现。"
     ),
     "adjudication_b_gb_krepetition_closure": (
-        "论文原文核对：Algorithm 1（paper.md L661-712）伪代码是权威机制描述——"
+        "论文原文核对：Algorithm 1（docs/literature/original_paper.md L661-712）伪代码是权威机制描述——"
         "GF 失败后 'if (g_m(t)+N^GB_i)t_slot+T^pre_m <= T^D_m then: BS allocates "
         "the reserved CTU of CGi via polling to transmit flow m'，单次 GB polling "
         "重传，无任何 K-repetition 循环；正文 L601-609 同。'K-repetition' 术语"
         "（L124-126）专指 3GPP 的 GF 侧重复接入（'sending a predefined number of "
         "consecutive replicas... during successive time slots'），该机制已在代码实现"
-        "（mcg_gf_noma_v3.py L450-498，H2 fix：k_repetition_count = max_repetitions "
+        "（reproduction/core/mcg_gf_noma_v3.py L450-498，H2 fix：k_repetition_count = max_repetitions "
         "绑定 agent 动作 N_r_i，后续重复保持原 CTU 只重抽 channel，L868 h_{m,n}(k)）。"
         "N^GB_i（L620-624 'configured GB repetition slot number'）在 Algorithm 1 "
         "中仅用于门控条件（配置值预留时间），与代码 '门控用 N_GB_i 上界、容量用 "
-        "total_reserved_slots' 语义一致（mcg_gf_noma_v3.py L654-662 注释）。"
+        "total_reserved_slots' 语义一致（reproduction/core/mcg_gf_noma_v3.py L654-662 注释）。"
         "因此 GB 侧 T_retrans=1 单次 polling 是 Algorithm 1 字面实现，不再属 A 类"
         "未实现项。历史 A/B 实证（Round 28 跨 CTU 重传 → Fig.8 Heavy +47% vs 论文 "
         "+24% 过冲回退；Round 51 同 CTU HARQ-style K-rep → GB success 50%→88% "
@@ -3965,7 +3965,7 @@ R129_RL_METHOD_FIDELITY_ADJUDICATIONS: Dict[str, Any] = {
         "（Fig.3 静态结构 vs action 字面）。"
     ),
     "fix_cma_acronym_wording": (
-        "cmappo_v3.py L883 注释原写 'CMA (Cognitive Multi-Agent)'，与论文定义"
+        "reproduction/core/cmappo_v3.py L883 注释原写 'CMA (Cognitive Multi-Agent)'，与论文定义"
         "不符：论文 L194-196 'utilize the cooperative multi-agent (CMA) "
         "reinforcement learning (RL) algorithm'，L1307 章节标题 'COOPERATIVE "
         "MULTI-AGENT PROXIMAL POLICY OPTIMIZATION APPROACH'——CMA = Cooperative "
@@ -3979,10 +3979,10 @@ R129_RL_METHOD_FIDELITY_ADJUDICATIONS: Dict[str, Any] = {
         "集中式 critic）；而 Algorithm 4（L1890-1906）'for CG i do ... Estimate "
         "advantage function A^i based on the current value function V^i_phi' + "
         "Eq.26（L1717-1739 形式上带索引 i）为 per-agent V^i。代码两轨各取一读法："
-        "校准轨 critic_mode=global（cmappo_v3.py L97/146-149，注释依据 L1482-1486）"
+        "校准轨 critic_mode=global（reproduction/core/cmappo_v3.py L97/146-149，注释依据 L1482-1486）"
         "= 论文正文读法；忠实轨 critic_mode=per_agent（L98-100，依据 Algorithm 4 + "
         "Eq.26）= 算法伪代码读法。两读法均有论文支撑，均不构成不忠；D7 audit"
-        "（cmappo_v3.py L146）在登记册无集中条目，本轮升级为正式裁定：论文自身"
+        "（reproduction/core/cmappo_v3.py L146）在登记册无集中条目，本轮升级为正式裁定：论文自身"
         "矛盾，两轨分别对应正文读法与算法读法，维持现状，无需修改。"
     ),
     "adjudication_nsi_action_dimension": (
@@ -3992,7 +3992,7 @@ R129_RL_METHOD_FIDELITY_ADJUDICATIONS: Dict[str, Any] = {
         "数 = N_CTU 与 (16b) TSN 转发容量，无任何 N^s_i 约束；Fig.3 + L547-565 "
         "展示 4 种 CG 为预设计结构（'The four subframe structures are designed "
         "to transmit flows generated before different start offsets'）。代码"
-        "Round 33 fix 将 start_offset 固定为 CG index i（mcg_gf_noma_v3.py "
+        "Round 33 fix 将 start_offset 固定为 CG index i（reproduction/core/mcg_gf_noma_v3.py "
         "L296-311：防 agent 自由选 offset 导致 ΣN_GB 膨胀至 2x Fig.3；P5-1 "
         "L448-466 移除 offset_head），R72 已裁定 Table III {1,2,3,4} 为 1 基 CG "
         "标签。裁定：论文对 N^s_i 的字面 action 化与 Fig.3 静态结构矛盾且无约束"
@@ -4017,14 +4017,14 @@ R130_OBS_PDF_RECHECK_HISTORY_LEN_D_AUDITS: Dict[str, Any] = {
         "s_tau = {N^cc_tau, N^sc_tau, N^ic_tau, N^suc_tau, N^fail_tau}，展开顺序 "
         "同为 collision -> singleton -> idle -> success -> fail。CONFIRMED：R110 "
         "（2026-08-27）的 paper-literal 顺序正确，代码当前顺序（cc, sc, ic, suc, "
-        "fail）与原始 PDF 字面一致。paper.md（L1356-1373）呈现的 cc, sc, suc, "
+        "fail）与原始 PDF 字面一致。docs/literature/original_paper.md（L1356-1373）呈现的 cc, sc, suc, "
         "fail, ic 顺序为双栏排版文本流伪影（'the number of the idle CTUs' 被流到"
         "段尾），非论文原文顺序；R110 依据 PDF 裁定已正确处理，无需修改。"
     ),
     "observation_history_length_registration": (
         "未公开参数登记：论文 L1324-1329 仅说状态 'contains a set of previous "
         "state observations O^old_tau = {s_1, ..., s_{tau-1}}'，未指定帧数。"
-        "代码 history_length=4（simulation_v4.py L807 默认参数 / L1531 评估路径，"
+        "代码 history_length=4（reproduction/core/simulation_v4.py L807 默认参数 / L1531 评估路径，"
         "观测 = 4 帧 x 5 维 = 20 维，R110 迁移亦按 4 帧块内 5 维置换）。该值属"
         "论文未公开的工程选择，影响观测维度与历史依赖，无论文依据可改；"
         "维持现状并正式登记（与 D5 adaptive_lr 同类未公开参数）。"
@@ -4033,11 +4033,11 @@ R130_OBS_PDF_RECHECK_HISTORY_LEN_D_AUDITS: Dict[str, Any] = {
         "D1-D7 audits 集中登记（全部为 2026-07 代码注释级历史记录，本轮升级为"
         "登记册条目）：D1（2026-07-17）Algorithm 4 per-step 更新 vs 校准轨 "
         "update_interval=50 批量——忠实轨开关 update_interval=1/batch=1 已提供"
-        "论文字面模式（cmappo_v3.py L1196-1207）；D2（2026-07-17）Eq.20 advantage "
+        "论文字面模式（reproduction/core/cmappo_v3.py L1196-1207）；D2（2026-07-17）Eq.20 advantage "
         "字面 vs 校准轨 GAE-λ——忠实轨 advantage_mode=paper_eq20_return_baseline"
         "（R68d）；D3 观测历史 4 帧截断（见 observation_history_length_registration，"
         "论文未公开帧数）；D4（2026-07-17）Eq.26 critic 目标 r_hat（折扣回报）——"
-        "代码 critic 目标即折扣回报，两轨一致（cmappo_v3.py L565-571/L633）；"
+        "代码 critic 目标即折扣回报，两轨一致（reproduction/core/cmappo_v3.py L565-571/L633）；"
         "D5（2026-07-24）条件性 LR 衰减 vs cosine annealing——校准轨保留、忠实轨 "
         "adaptive_lr=False（R68d 已登记，lr 调度为论文未公开细节）；D6（2026-07-24）"
         "联合分布替代 3-head 因子化——已修复，匹配论文 Eq.19/21/22/25/27 单一联合"
@@ -4072,7 +4072,7 @@ R131_LATENCY_MODEL_AND_BACKGROUND_MECHANISMS: Dict[str, Any] = {
         "（mu=2, Nsys=7, L343/L423）一致。"
     ),
     "signaling_guard_band_registration": (
-        "信令时隙/保护带参数存在（system_model_v3.py L61-62 signaling_slots=3 "
+        "信令时隙/保护带参数存在（reproduction/core/system_model_v3.py L61-62 signaling_slots=3 "
         "slots 4-6、guard_band_slots=1 slot 7，与论文 L547-554 子帧结构一致）；"
         "无显式 ACK/NACK 信令信道建模——论文未要求（信令反馈假设总是成功），"
         "GB 重传 next_subframe 时序（L142，论文 L715-716）隐含了反馈时延；"
@@ -4090,7 +4090,7 @@ R131_LATENCY_MODEL_AND_BACKGROUND_MECHANISMS: Dict[str, Any] = {
     "tsn_eight_queue_pingpong_boundary": (
         "论文 L475-476 'eight queues... two dual ping-pong queues (Q6/Q7)' 为 "
         "CQF 标准背景描述，未公开各队列优先级映射/流到队列分配规则；代码单队列"
-        "容量 Q_size=3/交换机（simulation_v4.py TSNNetwork L388-395/503）是 "
+        "容量 Q_size=3/交换机（reproduction/core/simulation_v4.py TSNNetwork L388-395/503）是 "
         "Eq.11/16b 容量约束（每时隙每交换机 <= Q_size）的直接实现，R67 已裁定"
         "mult=1（L1959-1961 队列长度=3）。CQF 每 slot 一跳（advance L512-549，"
         "MEDIUM-D no-cache 丢弃）与论文 L980-983 一致（R109 粒度澄清）。"
@@ -4108,13 +4108,13 @@ R132_CASE1_SLOT3_DEFER_PROBE: Dict[str, Any] = {
         "'the end of the MCG CTUs'（slot 3）及信令/保护带时隙（4-7）的流推迟到下一"
         "子帧 CG1（'the start of the next subframe's MCG CTUs, i.e., the CG1'）；"
         "Case 2（L596-598）仅 slots 0-2 -> CG2/CG3/CG4。生产代码 assign_cg_to_flow"
-        "（system_model_v3.py L440-453）把 slot 3 映射到 CG1 并在当前子帧 slot-3 "
+        "（reproduction/core/system_model_v3.py L440-453）把 slot 3 映射到 CG1 并在当前子帧 slot-3 "
         "窗口立即传输，defer 仅对 slot>=4 触发（生成侧 slots 0-3 均匀随机，故 "
         "slot 3 流约 25%）。2026-07-10 的 Case 1 测试只测了全 8 时隙铺展"
         "（NormL1 0.71->1.84），未单独测 slot 3 defer。"
     ),
     "probe": (
-        "tools/r132_slot3_defer_probe.py（新增，只读仿真不碰生产 pkl/模型）："
+        "archive/legacy_5g/tools/r132_slot3_defer_probe.py（新增，只读仿真不碰生产 pkl/模型）："
         "变体 A=生产（slot 3 立即 CG1）；变体 B=论文 Case 1 字面（slot 3 进 "
         "deferred_gf_buffer，下一子帧 CG1，wait = T_frame - position = 5，Eq.4 "
         "else 分支）。fig67_assumption_profile=paper_public，4 场景，seed 42。"
@@ -4171,10 +4171,10 @@ R133_BETA_CG_PERIOD_READING_AND_PROBE_TOOL_REVIEW: Dict[str, Any] = {
         "'close-loop control is the main aperiodic flow'，未给具体比例；代码 "
         "flow_type_probabilities=(0.3, 0.6, 0.1)（ES/CL/LA，CL 60% 主流与论文"
         "一致），已作为 fig67 profile 元数据登记（assumptions.py L147/L489/L510）"
-        "并有 sim.params 校验（system_model_v3.py L234-241）。维持现状。"
+        "并有 sim.params 校验（reproduction/core/system_model_v3.py L234-241）。维持现状。"
     ),
     "r132_probe_tool_review": (
-        "tools/r132_slot3_defer_probe.py（R132 新增，108 行）逐行审查：只读仿真"
+        "archive/legacy_5g/tools/r132_slot3_defer_probe.py（R132 新增，108 行）逐行审查：只读仿真"
         "（make_sim_from_profile + run_5g_side_comparison，不写任何 pkl/模型）；"
         "变体 B patch 经 create_mcg_frameworks 包装安装到每 run 新建的 "
         "gb_enhanced 框架，finally 恢复模块级原函数；_assign_flows_to_cg 包装"
@@ -4193,7 +4193,7 @@ R133_BETA_CG_PERIOD_READING_AND_PROBE_TOOL_REVIEW: Dict[str, Any] = {
 R134_TRACK_UNITY_VERIFICATION_LR_MECHANISM_ADJUDICATION: Dict[str, Any] = {
     "design": (
         "四项收尾核对：(1) 实证复核 R101 '两轨物理配置完全归一'声明——逐项对比 "
-        "_set_calibration_params（generate_paper_figures_v2.py L115-139）与 "
+        "_set_calibration_params（reproduction/entrypoints/generate_paper_figures_v2.py L115-139）与 "
         "_set_fidelity_params（L186-220）；(2) 裁定论文 LR 调整机制的公开程度并"
         "修正 R68d 登记表述；(3) 清理 R126 遗漏的 eta=2 陈旧注释（6 处）；"
         "(4) DDQN 基准工程增强集中登记。"
@@ -4213,7 +4213,7 @@ R134_TRACK_UNITY_VERIFICATION_LR_MECHANISM_ADJUDICATION: Dict[str, Any] = {
         "can adjust the learning rate at each iteration to speed up the "
         "convergence' + 'decreasing the learning rate when the updated policy "
         "approximates the local optimal solution'——机制（每迭代调整、条件性"
-        "衰减）公开，具体参数（阈值/衰减率/下限）未公开。代码 cmappo_v3.py "
+        "衰减）公开，具体参数（阈值/衰减率/下限）未公开。代码 reproduction/core/cmappo_v3.py "
         "L46-48 注释自 2026-07-16 起即引用该论文段作为 D5 依据（adaptive_lr："
         "|adv_mean|<5 时 lr x0.95 至下限 1e-5）。裁定：校准轨 adaptive_lr=True "
         "= 论文公开机制的条件性实例化（参数为未公开选择）；忠实轨 adaptive_lr="
@@ -4224,11 +4224,11 @@ R134_TRACK_UNITY_VERIFICATION_LR_MECHANISM_ADJUDICATION: Dict[str, Any] = {
         "校准轨实例化，忠实轨因 per-step 病理关闭'。"
     ),
     "eta_comment_cleanup": (
-        "R126 只修正了 system_model_v3.py 的 3 处 eta 注释，遗漏同类陈旧注释 "
-        "6 处：generate_paper_figures_v2.py L189-203（_set_fidelity_params "
+        "R126 只修正了 reproduction/core/system_model_v3.py 的 3 处 eta 注释，遗漏同类陈旧注释 "
+        "6 处：reproduction/entrypoints/generate_paper_figures_v2.py L189-203（_set_fidelity_params "
         "docstring R68d 漂移记录）、L206（exponent 内联注释）、L227-230"
         "（apply_fidelity_track_params docstring）、L244（'校准轨 light 用 "
-        "1.25'——与 R101/P101 撤销矛盾）；simulation_v4.py L1161（构造参数注释）、"
+        "1.25'——与 R101/P101 撤销矛盾）；reproduction/core/simulation_v4.py L1161（构造参数注释）、"
         "L2428（CLI help）。全部修正为 R71/R128 读法（eta=4 Table III 直接为"
         "d 的指数，R43/R44 历史读法保留为旁注）。纯注释层，零行为影响。"
     ),
@@ -4240,7 +4240,7 @@ R134_TRACK_UNITY_VERIFICATION_LR_MECHANISM_ADJUDICATION: Dict[str, Any] = {
         "reward_scale=100 / target_update_freq 500->200 / HuberLoss；D11 Polyak "
         "软更新 tau=0.005；D12 lr 5e-4->1e-3（= Table III 公开值，R72 已核对）；"
         "D14 hidden 128->256、batch 64->128。vanilla mode flags（use_hard_target_"
-        "update/use_mse_loss，cmappo_v3.py L1002-1006）可回退 D9/D11。全部为"
+        "update/use_mse_loss，reproduction/core/cmappo_v3.py L1002-1006）可回退 D9/D11。全部为"
         "论文未公开的 DQN 工程细节（论文仅命名 CMA-DDQN），目的均为让 DDQN 在 "
         "300ep 内展现论文 L2328-2332 描述的 'converges slower than PPO' 可见"
         "慢收敛；无结果驱动旋钮（Fig.11/12 基准是公平对比对象而非锚）。"
@@ -4258,8 +4258,8 @@ R135_FIG1112_EPISODE_AXIS_ADJUDICATION: Dict[str, Any] = {
         "ep100 段数值与论文数字化曲线平台；(4) 决定呈现层对齐与训练长度处置。"
     ),
     "evidence_paper_x_axis": (
-        "论文 Fig.11/12 x 轴标签 OCR = 'Episode index'（logs/p99_fig1112_full.png "
-        "500dpi 扫描 + pytesseract，psm 6），刻度 0/20/40/60/80/100（logs/"
+        "论文 Fig.11/12 x 轴标签 OCR = 'Episode index'（artifacts/legacy_5g/logs/p99_fig1112_full.png "
+        "500dpi 扫描 + pytesseract，psm 6），刻度 0/20/40/60/80/100（artifacts/legacy_5g/logs/"
         "p99_fig1112_raw.json xticks 7 个），数字化曲线点 x 范围 [-0.47, 102.99]"
         "（p99_fig1112_series.json）——论文训练曲线横跨 0-100 episode。y 轴标签 "
         "OCR（fig12 旋转 -90 度）= 'Average rewards'，与 R106 修复的 per-subframe "
@@ -4267,8 +4267,8 @@ R135_FIG1112_EPISODE_AXIS_ADJUDICATION: Dict[str, Any] = {
         "heavy ~16.4（ep22 起，binned mean）；DDQN：light ~1.2-1.9、heavy ~3.0-3.6。"
     ),
     "evidence_paper_no_tepisode": (
-        "Table III（paper.md L1856-1939 / Table_III_参数表.md 21 项）无 "
-        "T_episode/episode 数；Algorithm 4（paper.md L1849）输入仅符号 Tepisode；"
+        "Table III（docs/literature/original_paper.md L1856-1939 / reproduction/configs/Table_III_参数表.md 21 项）无 "
+        "T_episode/episode 数；Algorithm 4（docs/literature/original_paper.md L1849）输入仅符号 Tepisode；"
         "论文全文无 '300' 数值。R106 登记表述 'T_episode = TOTAL episode count "
         "(=300)' 中的 300 无论文出处——实为项目工程约束（README L487 '300 "
         "episodes (project_memory hard constraint)'；历史：2026-07-11 最初 "
@@ -4308,19 +4308,19 @@ R135_FIG1112_EPISODE_AXIS_ADJUDICATION: Dict[str, Any] = {
     "resolution": "fig1112_axis_span_matched_to_paper_2026_08_29",
 }
 
-# -- R136 (2026-08-29): 生产训练入口 torch seed 缺口 (train_cmappo_aligned.py) --
+# -- R136 (2026-08-29): 生产训练入口 torch seed 缺口 (reproduction/entrypoints/train_cmappo_aligned.py) --
 R136_TRAIN_ENTRY_TORCH_SEED_GAP: Dict[str, Any] = {
     "design": (
-        "R135 收尾复核时检查生产训练入口的随机性纪律：train_cmappo_aligned.py "
+        "R135 收尾复核时检查生产训练入口的随机性纪律：reproduction/entrypoints/train_cmappo_aligned.py "
         "(R124/R125/run_all 的模型训练入口，校准轨与忠实轨共用) 是否与 "
         "generate_paper_figures_v2.seed_all 一样完整 seed 包括 torch。"
     ),
     "evidence": (
-        "train_cmappo_aligned.py train_one_model 仅 random.seed(seed) + "
+        "reproduction/entrypoints/train_cmappo_aligned.py train_one_model 仅 random.seed(seed) + "
         "np.random.seed(seed)，无 torch.manual_seed —— CMAPPOAgent 网络初始权重为 "
         "进程熵随机；同命令重跑会得到不同模型（初始权重不同）。对照："
         "generate_paper_figures_v2.seed_all（L95-101）含 torch.manual_seed（Fig.11/12 "
-        "pkl 曲线路径，可逐位复现）；simulation_v4.py 自带 CLI main（L2450）也含 "
+        "pkl 曲线路径，可逐位复现）；reproduction/core/simulation_v4.py 自带 CLI main（L2450）也含 "
         "torch.manual_seed(args.seed)；R74A（2026-08-22）已登记 'All future RL A/B "
         "probes MUST torch.manual_seed(SEED)' 纪律但只覆盖探针工具，未覆盖本生产"
         "训练入口。模型元数据 metadata.json 记录 seed=42 但该 seed 从未作用于 torch。"
@@ -4333,7 +4333,7 @@ R136_TRAIN_ENTRY_TORCH_SEED_GAP: Dict[str, Any] = {
         "路径在本修复前不成立，修复后成立。"
     ),
     "fix_applied": (
-        "train_cmappo_aligned.py train_one_model 在 np.random.seed(seed) 后补 "
+        "reproduction/entrypoints/train_cmappo_aligned.py train_one_model 在 np.random.seed(seed) 后补 "
         "torch.manual_seed(seed)（try/except ImportError，与 seed_all 语义对齐）。"
         "零行为影响现有产物；未来重训（包括 R135b 若采纳）可逐位复现。"
     ),
@@ -4344,11 +4344,11 @@ R136_TRAIN_ENTRY_TORCH_SEED_GAP: Dict[str, Any] = {
 # -- R137 (2026-08-29): Fig.9/10 hop 哈希分布登记完备性 + 审计收尾三项小点 --
 R137_FIG910_HOP_HASH_AND_AUDIT_CLOSURE_NOTES: Dict[str, Any] = {
     "design": (
-        "R136 后继续全仓逐行收尾：cmappo_v3.py 全文（1339 行）、reproduction/fig910.py "
-        "全文（1226 行）、fig67.py/fig67_agent.py、train_cmappo_aligned.py 全文、"
-        "simulation_v4.py L1-366 与 L1481-2502、verify_results.py 全文（689 行）、"
-        "reproduction/scoring.py 全文、tools/desktop_full_repro.py、fidelity_track_control.py、"
-        "r125_promote_retrain_results.py、r132_slot3_defer_probe.py、run_all.bat/sh —— "
+        "R136 后继续全仓逐行收尾：reproduction/core/cmappo_v3.py 全文（1339 行）、reproduction/fig910.py "
+        "全文（1226 行）、fig67.py/fig67_agent.py、reproduction/entrypoints/train_cmappo_aligned.py 全文、"
+        "reproduction/core/simulation_v4.py L1-366 与 L1481-2502、reproduction/entrypoints/verify_results.py 全文（689 行）、"
+        "reproduction/scoring.py 全文、archive/legacy_5g/tools/desktop_full_repro.py、fidelity_track_control.py、"
+        "r125_promote_retrain_results.py、r132_slot3_defer_probe.py、reproduction/entrypoints/run_all.bat/sh —— "
         "未发现新的不忠于论文的行为偏差；发现三项登记/文档完备性小点，零行为影响，"
         "逐项登记如下。"
     ),
@@ -4371,11 +4371,11 @@ R137_FIG910_HOP_HASH_AND_AUDIT_CLOSURE_NOTES: Dict[str, Any] = {
         "的 6 处 eta 注释清理未含本文件）。零生产影响，不修改（archive 只读纪律）。"
     ),
     "finding_3_run_all_sh_missing_fidelity_metadata_check": (
-        "run_all.bat（L50-60）对 fidelity 轨 _fidelity 模型检查 metadata "
-        "（config_track=fidelity 且 training_episodes=300），run_all.sh 仅检查 .pt 文件 "
+        "reproduction/entrypoints/run_all.bat（L50-60）对 fidelity 轨 _fidelity 模型检查 metadata "
+        "（config_track=fidelity 且 training_episodes=300），reproduction/entrypoints/run_all.sh 仅检查 .pt 文件 "
         "存在（无 metadata 校验）；desktop_full_repro.py::fidelity_models_ready 有完整 "
         "校验。影响：Linux 用户跑 fidelity 轨时旧 checkpoint 不会被识别为过期重训，"
-        "但 Windows 生产路径（run_all.bat/desktop_full_repro.py）校验完整。零生产影响"
+        "但 Windows 生产路径（reproduction/entrypoints/run_all.bat/desktop_full_repro.py）校验完整。零生产影响"
         "（项目生产协议以 Windows 为准，R117 登记）。"
     ),
     "impact": (
@@ -4420,7 +4420,7 @@ R138_AUDIT_CLOSURE_ROUND2: Dict[str, Any] = {
         "b4（Part A GBStatsSink 钩子 + Part B RNG 恢复单变量对照，变体均有论文依据标注）、"
         "scg_v1_decode_parity（process_scg_krep 为诊断副本，K(s)=num_slots-s 与 MCG 4/3/2/1 对等，"
         "时延保持生产公式）、r67 系列（冒烟/doomed-fraction/CAP_FIRST 反事实/生产-备份对照/E2E 透过率分解）"
-        "全部只读诊断、仅写 logs/ JSON；r67_e2e_transmission_diagnosis 已同步 R113/R114 观测序与 "
+        "全部只读诊断、仅写 artifacts/legacy_5g/logs/ JSON；r67_e2e_transmission_diagnosis 已同步 R113/R114 观测序与 "
         "_apply_e2e_observation_override。"
     ),
     "verify_5_caliber_consistency": (
@@ -4431,7 +4431,7 @@ R138_AUDIT_CLOSURE_ROUND2: Dict[str, Any] = {
     "verdict": (
         "未发现任何新的不忠于论文的行为偏差或未登记结论；连同 R119/R120/R122/R123/R126/R127/R136/R137 "
         "既有登记，'覆盖每一行代码' 目标实证闭环完成。验证基线复核：单测 48 OK / 10 skipped / 1 xfail；"
-        "verify_results.py BeL 13.09 PASS / BeH 110.56 PASS（定性）/ PoL 7.19 PASS / PoH 47.29 WARN "
+        "reproduction/entrypoints/verify_results.py BeL 13.09 PASS / BeH 110.56 PASS（定性）/ PoL 7.19 PASS / PoH 47.29 WARN "
         "（+7.16pp，唯一硬 WARN，登记维持）。"
     ),
     "impact": "none_readonly_audit_no_code_change_no_rerun",
@@ -4443,25 +4443,25 @@ R138_AUDIT_CLOSURE_ROUND2: Dict[str, Any] = {
 R139_DEAD_CODE_SCAN_AND_CLEANUP: Dict[str, Any] = {
     "design": (
         "R138 审计闭合后按目标要求做死代码专项排查：AST 静态扫描全部非 archive .py 的未引用定义/导入，"
-        "再以 rg 全仓交叉验证（含 tests/ 与 tools/ 的跨文件引用）。清理 3 处真死代码 + 8 个死导入，"
+        "再以 rg 全仓交叉验证（含 tests/ 与 extensions/legacy_5g/tools/ 的跨文件引用）。清理 3 处真死代码 + 8 个死导入，"
         "全部零行为影响；并记录一条重要审计方法学发现（legacy alias 兼容层）。"
     ),
     "cleanup_1_plot_fig5_removed": (
-        "generate_paper_figures_v2.py 删除 plot_fig5(output_dir, num_subframes) —— 全仓（含 tests/tools/archive）"
+        "reproduction/entrypoints/generate_paper_figures_v2.py 删除 plot_fig5(output_dir, num_subframes) —— 全仓（含 tests/tools/archive）"
         "无任何调用，实际入口为 plot_fig5_from_data（run_fig5_data 分离后遗留的旧包装器）。"
     ),
     "cleanup_2_dead_imports_removed": (
-        "generate_paper_figures_v2.py 删除 5 个死导入：FLOW_CONFIGS / FlowType（system_model_v3，文件内未用且"
+        "reproduction/entrypoints/generate_paper_figures_v2.py 删除 5 个死导入：FLOW_CONFIGS / FlowType（system_model_v3，文件内未用且"
         "无外部经本模块转发引用）、AoSScheduler / StandardCQFScheduler / paper_aos_gate_allows（simulation_v4）。"
-        "simulation_v4.py 删除 4 个死导入：dataclass / datetime / json（标准库未用）、SCGGFNOMA（mcg_gf_noma_v3，"
+        "reproduction/core/simulation_v4.py 删除 4 个死导入：dataclass / datetime / json（标准库未用）、SCGGFNOMA（mcg_gf_noma_v3，"
         "文件内未用且无外部经本模块引用；scg_leak_probe 直接从 mcg_gf_noma_v3 导入）。"
     ),
     "cleanup_3_lr_total_steps_field_removed": (
-        "cmappo_v3.py PPOConfig 删除 lr_total_steps 字段（D5 fix 改条件性 lr 后注释自述'保留用于诊断'，"
+        "reproduction/core/cmappo_v3.py PPOConfig 删除 lr_total_steps 字段（D5 fix 改条件性 lr 后注释自述'保留用于诊断'，"
         "实测全仓无任何代码读取该字段——真死字段）。"
     ),
     "finding_legacy_alias_layer_protected_by_tests": (
-        "重要审计方法学发现：generate_paper_figures_v2.py 的 fig910 转发导入（DEFAULT_GATEWAY_AOS_MODEL / "
+        "重要审计方法学发现：reproduction/entrypoints/generate_paper_figures_v2.py 的 fig910 转发导入（DEFAULT_GATEWAY_AOS_MODEL / "
         "TSN_GROUPS / arrival_counts as _arrival_counts / build_tsn_arrivals as _build_tsn_arrivals / "
         "make_tsn_flow as _make_tsn_flow / order_aos_admitted as _order_aos_admitted / tsn_hop_slots as "
         "_tsn_hop_slots / utilization_modes as _utilization_modes）看似 in-file 未使用的死导入，实为 tests 锁定的 "
@@ -4476,13 +4476,13 @@ R139_DEAD_CODE_SCAN_AND_CLEANUP: Dict[str, Any] = {
         "（simulation_v4.run_cma_ppo_training 调用，L2083/L2141）；reproduction.grids.parse_window_half_widths "
         "（test_paper_assumptions.py:233 调用）；paper_aos_gate_allows（fig910.py L751 与 tests 使用）；"
         "validate_fig67_profile_for_figures / resolve_fig910_assumption_profile / compare_targets / "
-        "parse_float_grid 等（tools/tests 使用）；simulation_v4.AoSScheduler.update_aos 为空方法但被 "
+        "parse_float_grid 等（extensions/legacy_5g/tools/tests 使用）；simulation_v4.AoSScheduler.update_aos 为空方法但被 "
         "schedule_flows 调用（接口占位，注释已说明）；generate_paper_figures_v2.cqf_gate_alignment_slots / "
         "aos_gate_saving_slots 恒返回 0 但构成 _paper_e2e_count 审计专用链（注释已说明）。"
     ),
     "impact": (
         "仅删除无引用代码/导入/字段，零行为差异、零重跑、生产 pkl 与模型只读未动。验证：全仓 15 个生产模块"
-        "import OK；单测 48 OK / 10 skipped / 1 xfail；verify_results.py 锚点逐项不变（BeL 13.09 PASS / "
+        "import OK；单测 48 OK / 10 skipped / 1 xfail；reproduction/entrypoints/verify_results.py 锚点逐项不变（BeL 13.09 PASS / "
         "BeH 110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN +7.16pp）。"
     ),
     "impact_scope": "dead_code_cleanup_no_behavior_change_no_rerun",
@@ -4500,12 +4500,12 @@ R140_AUDIT_REMAINDER_PROBES: Dict[str, Any] = {
         "scg_leak_probe、scg_loss_decomposition。复核方式：AST 批量扫描全部写路径 + 关键实现段抽查。"
     ),
     "verify_1_write_paths_readonly": (
-        "12 个文件全部写路径仅 logs/ JSON：p97_sinr_decomposition.json / p97b_operating_point_ab.json / "
+        "12 个文件全部写路径仅 artifacts/legacy_5g/logs/ JSON：p97_sinr_decomposition.json / p97b_operating_point_ab.json / "
         "p97c_operating_point_confirm.json / p97d_operating_point_10run_confirm.json / "
         "p98_heavy_interference_dimension.json / p100_calibration_knob_ablation.json / p101_adjudication.json / "
         "r67c_fig9b_decomposition.json（--out 默认）/ scg_loss_decomposition.json（--out 默认）/ "
-        "scg_leak_probe.json；p101b/p101c 的 TMP_MODELS 为 logs/_p101b_models_oldstate / "
-        "logs/_p101c_models_oldstate 非生产目录（p101c 另有 PKL 常量仅作只读输入）。"
+        "scg_leak_probe.json；p101b/p101c 的 TMP_MODELS 为 artifacts/legacy_5g/logs/_p101b_models_oldstate / "
+        "artifacts/legacy_5g/logs/_p101c_models_oldstate 非生产目录（p101c 另有 PKL 常量仅作只读输入）。"
         "生产 pkl / models / figures 全部只读。"
     ),
     "verify_2_monkeypatch_hygiene": (
@@ -4523,8 +4523,8 @@ R140_AUDIT_REMAINDER_PROBES: Dict[str, Any] = {
     ),
     "verify_4_p97_p101_no_new_findings": (
         "p97/p97b/p97c/p97d 判分口径（peak 0.4N 窗口 / overall、PASS 5pp、WARN 15pp、ADOPT 全达标）与 "
-        "reproduction/scoring 及 verify_results.py 一致；p101b/p101c 的 old_set_calibration_params 为取证用"
-        "历史标定副本，build_tmp_models 只写 logs/ 临时模型，不覆盖生产 checkpoint；p100 标定旋钮消融与 "
+        "reproduction/scoring 及 reproduction/entrypoints/verify_results.py 一致；p101b/p101c 的 old_set_calibration_params 为取证用"
+        "历史标定副本，build_tmp_models 只写 artifacts/legacy_5g/logs/ 临时模型，不覆盖生产 checkpoint；p100 标定旋钮消融与 "
         "P101 撤销登记一致。未发现任何新的不忠于论文的行为偏差或未登记结论。"
     ),
     "impact": "none_readonly_audit_no_code_change_no_rerun",
@@ -4535,7 +4535,7 @@ R140_AUDIT_REMAINDER_PROBES: Dict[str, Any] = {
 # -- R141 (2026-08-30): 论文未引用区段通读 + 类方法级死代码清理 + Fig.9b 注释更新 --
 R141_PAPER_SECTIONS_DEADCODE_FIG9B_NOTE: Dict[str, Any] = {
     "design": (
-        "R140 后继续补齐两项审计缺口：(1) paper.md 中登记引用行号之外的未引用技术区段逐字通读；"
+        "R140 后继续补齐两项审计缺口：(1) docs/literature/original_paper.md 中登记引用行号之外的未引用技术区段逐字通读；"
         "(2) 用函数级可达性分析（call-graph 从模块 main 入口出发 + 全仓含 archive 出现次数交叉验证）"
         "升级 R139 死代码扫描的类方法盲区。"
     ),
@@ -4553,12 +4553,12 @@ R141_PAPER_SECTIONS_DEADCODE_FIG9B_NOTE: Dict[str, Any] = {
         "全部与代码实现及既有登记一致，无新偏差。"
     ),
     "dead_code_1_scggfnoma_is_within_deadline_removed": (
-        "mcg_gf_noma_v3.py 删除 SCGGFNOMA._is_within_deadline（2026-07-17 移除跨子帧 GB 重传后的遗留，"
+        "reproduction/core/mcg_gf_noma_v3.py 删除 SCGGFNOMA._is_within_deadline（2026-07-17 移除跨子帧 GB 重传后的遗留，"
         "其语义 current_time-generation_time<deadline 与 Algorithm 1 一次 GB 重传语义矛盾；全仓含 archive "
         "仅定义无任何调用；同类 _can_retry_next_subframe 已于 2026-07-17 审计移除）。"
     ),
     "dead_code_2_experiencebuffer_sample_by_indices_removed": (
-        "cmappo_v3.py 删除 ExperienceBuffer.sample_by_indices（'用于跨智能体对齐'的接口未落地，全仓含 "
+        "reproduction/core/cmappo_v3.py 删除 ExperienceBuffer.sample_by_indices（'用于跨智能体对齐'的接口未落地，全仓含 "
         "archive 仅定义无任何调用；push/sample/get_all/clear/__len__ 均为活方法）。"
     ),
     "fig9b_note_updated": (
@@ -4577,7 +4577,7 @@ R141_PAPER_SECTIONS_DEADCODE_FIG9B_NOTE: Dict[str, Any] = {
     ),
     "verification": (
         "删除/注释更新后：全仓 15 个生产模块 import OK；单测 48 OK / 10 skipped / 1 xfail；"
-        "verify_results.py 锚点逐项不变（BeL 13.09 PASS / BeH 110.56 PASS / PoL 7.19 PASS / "
+        "reproduction/entrypoints/verify_results.py 锚点逐项不变（BeL 13.09 PASS / BeH 110.56 PASS / PoL 7.19 PASS / "
         "PoH 47.29 WARN +7.16pp）。生产 pkl/模型只读未动。"
     ),
     "impact": "dead_code_cleanup_plus_doc_note_no_behavior_change_no_rerun",
@@ -4588,7 +4588,7 @@ R141_PAPER_SECTIONS_DEADCODE_FIG9B_NOTE: Dict[str, Any] = {
 # -- R142 (2026-08-31): Fig.8 heavy 端到端 GB 增量压缩分解 (只读) --
 # 背景: Fig.8 heavy 5G 侧 GB 增益过冲 (PoH 47.29% / BeH 110.56%, 见 verify 锚),
 # 但端到端 GB_eff 欠冲 (PoH ~8.7-9.0% / BeH ~12.2-12.5% vs 论文数字化 24.01%/21.88%),
-# 即 GB 增量在 TSN 段被大量淘汰。R142 用逐环节分桶探针 (tools/r142_fig8_e2e_decomposition.py)
+# 即 GB 增量在 TSN 段被大量淘汰。R142 用逐环节分桶探针 (extensions/legacy_5g/tools/r142_fig8_e2e_decomposition.py)
 # 在 R125+ 生产语义 (calibration agent, R105d RNG 隔离, R114 观测覆盖, gateway mult=1)
 # 下分解压缩来源, 并做 gb-scale A/B (同一批 5G arrivals, 只重放 TSN) 检验过冲级联假说。
 R142_FIG8_E2E_GB_COMPRESSION_DECOMPOSITION: Dict[str, Any] = {
@@ -4629,10 +4629,10 @@ R142_FIG8_E2E_GB_COMPRESSION_DECOMPOSITION: Dict[str, Any] = {
         "(轻载漏斗略宽松, 次要)。"
     ),
     "evidence": (
-        "logs/r142_fig8_e2e_decomposition.json (全量 4 场景), logs/r142_poisson_heavy_"
-        "scale{100,085,070,050,030}.json + logs/r142_beta_heavy_scale100.json (A/B), "
-        "logs/r142_poisson_heavy_arrivals.pkl / r142_beta_heavy_arrivals.pkl (arrivals 缓存), "
-        "logs/r142_smoke.json (300sf 冒烟)。"
+        "artifacts/legacy_5g/logs/r142_fig8_e2e_decomposition.json (全量 4 场景), artifacts/legacy_5g/logs/r142_poisson_heavy_"
+        "scale{100,085,070,050,030}.json + artifacts/legacy_5g/logs/r142_beta_heavy_scale100.json (A/B), "
+        "artifacts/legacy_5g/logs/r142_poisson_heavy_arrivals.pkl / r142_beta_heavy_arrivals.pkl (arrivals 缓存), "
+        "artifacts/legacy_5g/logs/r142_smoke.json (300sf 冒烟)。"
     ),
     "impact": "read_only_diagnosis_no_production_change_no_rerun",
     "impact_scope": "probe_tools_and_logs_only_no_production_config_code_result_change",
@@ -4646,7 +4646,7 @@ R142_FIG8_E2E_GB_COMPRESSION_DECOMPOSITION: Dict[str, Any] = {
 #   offset3 (单偏移语义, 偏移=slot 3):        wait + 3 + 1
 R143_SCG_LATENCY_ACCOUNTING_AB: Dict[str, Any] = {
     "design": (
-        "tools/r143_scg_latency_ab.py: 3 场景 (beta_light/poisson_light/poisson_heavy) x "
+        "archive/legacy_5g/tools/r143_scg_latency_ab.py: 3 场景 (beta_light/poisson_light/poisson_heavy) x "
         "3 模式 (prod/offset0/offset3), 1000sf x 1run, seed=42 同流量 A/B (每模式前 "
         "np.random.seed(42), 只对 scg 结果的 latency_slots 做浅拷贝覆盖, MCG/GB 逐位一致 "
         "assert PASS); 5G 阶段语义 = R142 (R125+ 生产, calibration agent, R105d RNG 隔离, "
@@ -4689,7 +4689,7 @@ R143_SCG_LATENCY_ACCOUNTING_AB: Dict[str, Any] = {
         "offset3 在 light scg_ratio 略优), 且属生产行为变更需全量重跑 + verify 锚重核。"
     ),
     "evidence": (
-        "logs/r143_scg_latency_ab.json (全量 3 场景 x 3 模式), logs/r143_smoke.json (200sf 冒烟)。"
+        "artifacts/legacy_5g/logs/r143_scg_latency_ab.json (全量 3 场景 x 3 模式), artifacts/legacy_5g/logs/r143_smoke.json (200sf 冒烟)。"
     ),
     "impact": "read_only_diagnosis_no_production_change_no_rerun",
     "impact_scope": "probe_tool_and_logs_only_no_production_config_code_result_change",
@@ -4707,8 +4707,8 @@ R144_ADAPTIVE_LR_WINDOWED_FULL_AB: Dict[str, Any] = {
         "early_stop_patience=0 双臂 (避免早停截断机制表达)."
     ),
     "evidence": (
-        "tools/r144_adaptive_lr_full_ab.py + logs/r144_adaptive_lr_full_ab.json + "
-        "logs/r144_smoke.json. 配对自检 PASS: 两臂 training_stats 前 500 次更新逐位一致, "
+        "archive/legacy_5g/tools/r144_adaptive_lr_full_ab.py + artifacts/legacy_5g/logs/r144_adaptive_lr_full_ab.json + "
+        "artifacts/legacy_5g/logs/r144_smoke.json. 配对自检 PASS: 两臂 training_stats 前 500 次更新逐位一致, "
         "episode1 奖励逐位一致, first_divergence_episode=1 (机制生效点 = episode 1 末)."
     ),
     "findings": (
@@ -4746,10 +4746,10 @@ R146_LIGHT_PLATFORM_GAP_REFERENCE_REVIEW: Dict[str, Any] = {
         "其 Fig.8 柱状图上的数字化值，并对照复现两图一致性。全部使用既有数据文件，无新读图。"
     ),
     "evidence_data": (
-        "论文 Fig.8 数字化（logs/p99_fig8_digitize.json, proposed_aos_cqf 柱高/1000sf）: "
+        "论文 Fig.8 数字化（artifacts/legacy_5g/logs/p99_fig8_digitize.json, proposed_aos_cqf 柱高/1000sf）: "
         "light_beta 6.400, light_poisson 6.884, heavy_beta 9.157, heavy_poisson 13.881 (per-sf). "
-        "论文 Fig.11/12 数字化（logs/p99_fig1112_series.json, PPO 平台 binned）: light 8.15, "
-        "heavy 16.4 (per-sf). 复现生产 pkl（results/paper_figures_results.pkl, R125 版）: "
+        "论文 Fig.11/12 数字化（artifacts/legacy_5g/logs/p99_fig1112_series.json, PPO 平台 binned）: light 8.15, "
+        "heavy 16.4 (per-sf). 复现生产 pkl（artifacts/legacy_5g/results/paper_figures_results.pkl, R125 版）: "
         "Fig.8 proposed_aos_cqf 6198.2/7195.4/12272.6/16192.5 (6.198/7.195/12.273/16.192 per-sf); "
         "Fig.11/12 cmappo_rewards final10 6165.9/6929.9/18989.9/25111.7 (6.166/6.930/18.990/25.112 per-sf)."
     ),
@@ -4776,7 +4776,7 @@ R146_LIGHT_PLATFORM_GAP_REFERENCE_REVIEW: Dict[str, Any] = {
 
 
 # -- R147 (2026-09-01): R136 确定性重训闭环 — 生产协议 4 模型 + 确定性逐位验证 + Fig.8 量化 --
-# R136 (2026-08-29 提交 e6163f7) 修复 train_cmappo_aligned.py 缺失 torch.manual_seed 的
+# R136 (2026-08-29 提交 e6163f7) 修复 reproduction/entrypoints/train_cmappo_aligned.py 缺失 torch.manual_seed 的
 # 纪律缺口（此前 torch 权重随进程熵, 同命令重跑得不同模型）。本次按用户指令以修复后代码
 # 执行完整确定性重训（calibration 轨, 生产协议）。
 R147_R136_DETERMINISTIC_RETRAIN_CLOSURE: Dict[str, Any] = {
@@ -4785,19 +4785,19 @@ R147_R136_DETERMINISTIC_RETRAIN_CLOSURE: Dict[str, Any] = {
         "以 R136 修复后代码按生产协议重训 4 个 calibration 模型（light/heavy x beta/poisson, "
         "300ep x 1000sf, seed 42, profile paper_public），验证 (1) 确定性：同命令两次独立运行 "
         "逐位一致；(2) 与 R124 时代 pkl 内嵌 agent 的关系；(3) 对 Fig.8（agent 轨）结果的影响。"
-        "重训前生产模型备份 models/backup_pre_r136_retrain/（含 8 ckpt + 8 metadata + R144 探针模型）；"
-        "重训产物备份 models/backup_r136_retrained/。生产 pkl/图片未动。日志："
-        "logs/retrain_r136_cal.log（4 模型全量）、logs/retrain_r136_determinism.log（light_beta 复跑）、"
-        "logs/r136_fig8.log（Fig.8 评估）。"
+        "重训前生产模型备份 artifacts/legacy_5g/models/backup_pre_r136_retrain/（含 8 ckpt + 8 metadata + R144 探针模型）；"
+        "重训产物备份 artifacts/legacy_5g/models/backup_r136_retrained/。生产 pkl/图片未动。日志："
+        "artifacts/legacy_5g/logs/retrain_r136_cal.log（4 模型全量）、artifacts/legacy_5g/logs/retrain_r136_determinism.log（light_beta 复跑）、"
+        "artifacts/legacy_5g/logs/r136_fig8.log（Fig.8 评估）。"
     ),
     "retrain_protocol": (
-        "train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42 "
+        "reproduction/entrypoints/train_cmappo_aligned.py --episodes 300 --subframes 1000 --profile paper_public --seed 42 "
         "（4 模型依次训练，2026-08-31 23:24 启动，2026-09-01 03:27 完成，err=0）；"
         "确定性验证：同命令 --scenarios light --distributions beta 复跑（03:43-04:30），"
-        "与第一次产物逐位对比。Fig.8 评估：generate_paper_figures_v2.py --figures 8 --eval-runs 10 "
+        "与第一次产物逐位对比。Fig.8 评估：reproduction/entrypoints/generate_paper_figures_v2.py --figures 8 --eval-runs 10 "
         "--tsn-trials 10 --config-track calibration --fig67-track static --fig67-assumption-profile "
         "paper_public --fig910-assumption-profile fig910_aos_tail --seed 42 --skip-training，"
-        "独立 pkl results/paper_figures_results_r136_fig8.pkl。"
+        "独立 pkl artifacts/legacy_5g/results/paper_figures_results_r136_fig8.pkl。"
     ),
     "model_final_rewards": (
         "训练日志最后10集均值（train_cmappo_aligned 入口）：light_beta 6165.90 / light_poisson "
@@ -4822,13 +4822,13 @@ R147_R136_DETERMINISTIC_RETRAIN_CLOSURE: Dict[str, Any] = {
         "max |dGB_eff or dvsSCG| = 2.74pp（与 R124 的 3.91pp 同量级），四场景方向不变，"
         "GB_eff 全部仍处论文区间（8.12~11.47% vs 论文峰值 24.02%）；SCG 静态方案 per-run 逐位不变"
         "（dSCG=0，RNG 隔离有效）。分析工具：$env:TEMP\\compare_r136_fig8.py（已归档逻辑，同 "
-        "tools/_retrain_compare.py 口径）。"
+        "archive/legacy_5g/tools/_retrain_compare.py 口径）。"
     ),
     "conclusion": (
         "R136 确定性重训闭环成立：修复后生产训练入口确定性复现（逐位一致），模型收敛值与 R124 "
         "同水平（±1.2%），Fig.8 关键指标偏移 ≤2.74pp 且方向不变；beta 场景两入口（train_cmappo_aligned "
-        "vs generate_paper_figures_v2 seed_all）确定性等价。重训模型已替换 models/（备份在 "
-        "models/backup_r136_retrained/）；生产 pkl/图片未更新（保留登记结果），是否接纳为生产版由用户决定。"
+        "vs generate_paper_figures_v2 seed_all）确定性等价。重训模型已替换 artifacts/legacy_5g/models/（备份在 "
+        "artifacts/legacy_5g/models/backup_r136_retrained/）；生产 pkl/图片未更新（保留登记结果），是否接纳为生产版由用户决定。"
     ),
     "impact": "models_replaced_with_r136_deterministic_retrain_production_pkl_untouched",
     "impact_scope": "models_dir_replaced_results_and_figures_unchanged_pending_user_gate",
@@ -4841,23 +4841,23 @@ R148_R136_DETERMINISTIC_RETRAIN_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
     "design": (
         "R147 closed the R136 retrain loop but left production untouched "
         "('是否将 R136 模型接纳为生产版由用户决定'). User gate (2026-09-01): "
-        "ADOPT as production. Pre-promotion state: models/ already held the 4 "
-        "R136 deterministic models (backed up in models/backup_r136_retrained/) "
-        "while results/paper_figures_results.pkl still carried the R124-model "
+        "ADOPT as production. Pre-promotion state: artifacts/legacy_5g/models/ already held the 4 "
+        "R136 deterministic models (backed up in artifacts/legacy_5g/models/backup_r136_retrained/) "
+        "while artifacts/legacy_5g/results/paper_figures_results.pkl still carried the R124-model "
         "fig8 section — a fresh Fig.8 run would load R136 models and mismatch "
         "the production pkl (same inconsistency class R125 fixed)."
     ),
     "promotion_procedure": (
-        "tools/r148_promote_r136_results.py: (1) backup production pkl -> "
-        "results/backup_pre_r136_promote/paper_figures_results_20260901_104850.pkl; "
-        "(2) merge ONLY fig8 from results/paper_figures_results_r136_fig8.pkl "
+        "archive/legacy_5g/tools/r148_promote_r136_results.py: (1) backup production pkl -> "
+        "artifacts/legacy_5g/results/backup_pre_r136_promote/paper_figures_results_20260901_104850.pkl; "
+        "(2) merge ONLY fig8 from artifacts/legacy_5g/results/paper_figures_results_r136_fig8.pkl "
         "(R136 evaluation, --figures 8: fig5 None / fig6_7 EMPTY / fig9_10 None / "
         "fig11_12 EMPTY, asserted) into production pkl; fig5/fig6_7/fig9_10/"
         "fig11_12/config retained verbatim (fig11_12 = R125 promoted R124 curves, "
         "unchanged — R136 trains train_cmappo_aligned models, fig11_12 section is "
         "the independent seed_all training-curve entry and was already "
         "bit-verified against production in the 8/31 full rerun); "
-        "(3) copy fig8 PNG from figures_r136/ -> figures/; (4) config.r136_promotion "
+        "(3) copy fig8 PNG from figures_r136/ -> artifacts/legacy_5g/figures/; (4) config.r136_promotion "
         "field added."
     ),
     "post_promotion_state": (
@@ -4865,11 +4865,11 @@ R148_R136_DETERMINISTIC_RETRAIN_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
         "light_beta 6198.2->6312.3 (+1.84%), light_poisson 7195.4->7163.9 (-0.44%), "
         "heavy_beta 12272.6->12341.2 (+0.56%), heavy_poisson 16192.5->16423.2 (+1.42%) "
         "— all within R147's registered <=2.74pp / direction-unchanged band. "
-        "verify_results.py after promotion (logs/r148_verify_after_promotion.log): "
+        "reproduction/entrypoints/verify_results.py after promotion (artifacts/legacy_5g/logs/r148_verify_after_promotion.log): "
         "BeL 13.09 PASS / BeH 110.56 PASS / PoL 7.19 PASS / PoH 47.29 WARN +7.16pp — "
         "IDENTICAL to pre-promotion (fig6/7 static-track anchors have no agent in "
         "the loop; fig8 carries no verify anchor). Models-pkl consistency restored: "
-        "production fig8 section now matches the R136 models in models/."
+        "production fig8 section now matches the R136 models in artifacts/legacy_5g/models/."
     ),
     "impact": "production_pkl_fig8_and_png_updated_to_r136_models_anchors_unchanged",
     "impact_scope": "results_paper_figures_results_pkl_fig8_section_and_figures_fig8_png_only",
@@ -4880,13 +4880,13 @@ R148_R136_DETERMINISTIC_RETRAIN_PROMOTED_TO_PRODUCTION: Dict[str, Any] = {
 R149_FIG8_AOS_CQF_ZERO_GAP_ROOT_CAUSE: Dict[str, Any] = {
     "design": (
         "用户报告: 论文 Fig.8 的 AoS+CQF 与 CQF 柱有小差距, 复现图为零差距, 要求排查。"
-        "数字化基线 (logs/p99_fig8_paper_vs_repro.json 'aos_eff'): 论文四场景 +1.17%/"
+        "数字化基线 (artifacts/legacy_5g/logs/p99_fig8_paper_vs_repro.json 'aos_eff'): 论文四场景 +1.17%/"
         "+0.72%/+0.80%/+1.12% (LB/LP/HB/HP) —— 论文差距真实非零。复现生产 pkl 实测: "
         "4 场景 x 3 框架 = 12 组合的 cqf 与 aos_cqf 曲线逐位相同 (maxdiff=0)。"
     ),
     "probe": (
-        "tools/r149_fig8_aos_gap_probe.py + r149b_gate_margin_probe.py (log: "
-        "logs/r149_fig8_aos_gap_probe.log)。复用 r67 的 5G 阶段 (calibration agent, "
+        "archive/legacy_5g/tools/r149_fig8_aos_gap_probe.py + r149b_gate_margin_probe.py (log: "
+        "artifacts/legacy_5g/logs/r149_fig8_aos_gap_probe.log)。复用 r67 的 5G 阶段 (calibration agent, "
         "heavy_poisson 300sf + heavy_beta 600sf) 产出网关到达流, 重放生产 Fig.8 TSN "
         "调度器分支 (carry_gateway_pending, multiplier=1) 加计数器。"
     ),
@@ -4932,7 +4932,7 @@ R150_INJECTION_GATE_SEMANTICS_RETEST: Dict[str, Any] = {
         "能否同时满足 Fig.9(b) (+82.22%/+70.29%) 与 Fig.8 (+0.7-1.2%)。"
     ),
     "probe": (
-        "tools/r150_injection_gate_ab.py + logs/r150_injection_gate_ab.{log,json}。"
+        "archive/legacy_5g/tools/r150_injection_gate_ab.py + artifacts/legacy_5g/logs/r150_injection_gate_ab.{log,json}。"
         "重放引擎为生产 carry_gateway_pending 分支的忠实副本, 已对生产 pkl 逐位验证: "
         "cl_la@60k cqf 18075/arr 18431、es_cl@60k beta cqf 7824/arr 14449、poisson "
         "cqf 11455/arr 20270 —— 与 pkl 值 (18075.2/18431.2/7824.1/14449.4/11455.1/"
@@ -4974,7 +4974,7 @@ R151_FIG8_ZERO_GAP_FULL_CLOSURE: Dict[str, Any] = {
         "代码 (R114/R148 之前), 按 R150 教训需在当前代码复测。"
     ),
     "probe": (
-        "tools/r151_mult_gate_matrix.py + logs/r151_mult_gate_matrix.{log,json}。"
+        "archive/legacy_5g/tools/r151_mult_gate_matrix.py + artifacts/legacy_5g/logs/r151_mult_gate_matrix.{log,json}。"
         "r143 重放引擎 (已对生产 pkl 逐位验证) 参数化 multiplier 与门控时序: 4 场景 "
         "(heavy 300/600sf, light 300sf) x 2 框架 (mcg/gb) x multiplier {1,2,4} x "
         "门控 {cqf, arrival, injection} = 24 格。mult=2 x injection 近似 V7.0 时代"
@@ -5007,16 +5007,16 @@ R151_FIG8_ZERO_GAP_FULL_CLOSURE: Dict[str, Any] = {
 # -- R153 (2026-09-02): 扰动 D 跨规模泛化交叉评估 — 无信号, 方向关闭 (roadmap §4.2) --
 R153_PERTURB_D_CROSS_SCALE_GENERALIZATION: Dict[str, Any] = {
     "design": (
-        "roadmap (docs/paper_innovation_roadmap.md §4.2) 扰动 D: 量化 CMA-PPO 策略跨规模"
-        "迁移的泛化崩塌。预注册 (tools/perturb_d_cross_eval.py docstring, 运行前写死): "
+        "roadmap (docs/design/legacy_5g/paper_innovation_roadmap.md §4.2) 扰动 D: 量化 CMA-PPO 策略跨规模"
+        "迁移的泛化崩塌。预注册 (archive/legacy_5g/tools/perturb_d_cross_eval.py docstring, 运行前写死): "
         "机制=绝对计数观测分布逸出训练分布; 采纳阈值 cliff>=15%/weak 5-15%/no-signal<5%。"
     ),
     "method": (
         "eval-only 零重训: models_cross_heavy/ (light 模型替 heavy 位) 与 models_cross_light/ "
         "(heavy 模型替 light 位), 对角场景保留原模型作对照; 生产 harness run_fig8_schemes "
         "(1000sf x 10 runs x seed 42, --models-dir 指向交叉目录), 与生产 pkl fig8 段 "
-        "(R148/R136 模型, 同 seed 同协议) 配对比较。输出 results/perturb_D_cross_{heavy,"
-        "light}.pkl + logs/perturb_D_cross_{heavy,light}.log。"
+        "(R148/R136 模型, 同 seed 同协议) 配对比较。输出 artifacts/legacy_5g/results/perturb_D_cross_{heavy,"
+        "light}.pkl + artifacts/legacy_5g/logs/perturb_D_cross_{heavy,light}.log。"
     ),
     "findings": (
         "全部 4 个交叉单元格 |delta| <= 3.29% (light->heavy: gb -2.47/-3.29%, mcg "
@@ -5041,7 +5041,7 @@ R153_PERTURB_D_CROSS_SCALE_GENERALIZATION: Dict[str, Any] = {
 R154_PERTURB_B_BLOCKAGE_SENSITIVITY: Dict[str, Any] = {
     "design": (
         "roadmap §4.1 扰动 B: 量化论文方案在工业遮挡下的 SIC/GB 鲁棒性。预注册 "
-        "(tools/perturb_b_blockage.py docstring, 运行前写死): 机制=均匀功率塌陷经噪声"
+        "(archive/legacy_5g/tools/perturb_b_blockage.py docstring, 运行前写死): 机制=均匀功率塌陷经噪声"
         "项传导至 SINR (排序不变但解码裕度收窄); 预期 GB 掉幅快于 GF (选择效应)、"
         "gb_gain 随遮挡收缩、heavy 快于 light; 阈值 cliff>=30% 相对掉幅@<=9dB / "
         "gradual<30%@9dB / robust<10%@12dB。定位按 roadmap: B 为合并分集修复方向的 "
@@ -5051,8 +5051,8 @@ R154_PERTURB_B_BLOCKAGE_SENSITIVITY: Dict[str, Any] = {
         "patch-before-construct (roadmap rev3 时序修正): monkeypatch ChannelModel."
         "calculate_path_loss 叠加常数损耗 10^(-L/10) 后再 make_sim_from_profile; "
         "L_extra {0,3,6,9,12} dB x 4 场景 x 300sf, static 轨 (无 agent, 隔离物理"
-        "效应), seed_all(42)/cell, bs_decoded 口径。证据: tools/perturb_b_blockage.py "
-        "+ logs/perturb_B_blockage.{log,json}。"
+        "效应), seed_all(42)/cell, bs_decoded 口径。证据: archive/legacy_5g/tools/perturb_b_blockage.py "
+        "+ artifacts/legacy_5g/logs/perturb_B_blockage.{log,json}。"
     ),
     "findings": (
         "(1) 悬崖确认 (预注册阈值): 全部 4 场景在 3dB 即掉 ~21-23%, 6dB ~43-45%, "
@@ -5084,7 +5084,7 @@ R154_PERTURB_B_BLOCKAGE_SENSITIVITY: Dict[str, Any] = {
 R155_PERTURB_C_MIXED_TRAFFIC: Dict[str, Any] = {
     "design": (
         "roadmap §4.4 扰动 C: TSN 典型负载是周期流, 论文只有事件流; 混合后 MCG/GB 配置"
-        "是否失配。预注册 (tools/perturb_c_mixed.py docstring): 机制=周期流固定落 slot-0 "
+        "是否失配。预注册 (extensions/legacy_5g/tools/perturb_c_mixed.py docstring): 机制=周期流固定落 slot-0 "
         "造成结构性碰撞集中, 静态 MCG 配置无法跟踪; 阈值 mismatch>=15% 掉幅@phi>=0.5 / "
         "weak 5-15% / no-signal<5%。"
     ),
@@ -5094,7 +5094,7 @@ R155_PERTURB_C_MIXED_TRAFFIC: Dict[str, Any] = {
         "周期 {1,2,5} 子帧 (0.3/0.6/0.1, 对应 ES/CL/LA), 固定 slot-0 到达; 事件流按 "
         "(1-phi) 缩放。phi {0,0.25,0.5,0.75} x 4 场景 x 300sf, static 轨, seed_all(42)/"
         "cell, bs_decoded。phi=0 与扰动 B 的 0dB 基线逐位一致 (1972/2197/5409/7231)。"
-        "证据: tools/perturb_c_mixed.py + logs/perturb_C_mixed.{log,json}。"
+        "证据: extensions/legacy_5g/tools/perturb_c_mixed.py + artifacts/legacy_5g/logs/perturb_C_mixed.{log,json}。"
     ),
     "findings": (
         "(1) heavy 双场景失配确认 (预注册阈值): heavy_beta gb 5409->4368 (-19.3%@phi="
@@ -5122,7 +5122,7 @@ R155_PERTURB_C_MIXED_TRAFFIC: Dict[str, Any] = {
 R156_AGENT_ON_MIXED_ATTRIBUTION: Dict[str, Any] = {
     "design": (
         "R155 的归因补充实验: 区分 H1 (策略失配, 修复=混合流重训/周期感知策略) vs "
-        "H2 (机制饱和, 修复=GB 容量机制)。预注册 (tools/perturb_c_agent_mixed.py "
+        "H2 (机制饱和, 修复=GB 容量机制)。预注册 (archive/legacy_5g/tools/perturb_c_agent_mixed.py "
         "docstring): d_agent/d_static >= 0.8@phi=0.5 判 H1; <= 0.4 判 H2; 中间为混合"
         "归因。预期 agent-on-mixed 介于 static-on-mixed 与纯事件 agent 基线之间。"
     ),
@@ -5130,8 +5130,8 @@ R156_AGENT_ON_MIXED_ATTRIBUTION: Dict[str, Any] = {
         "与 R155 完全同构 (同 MixedFlowGenerator, 同 seed_all(42)/cell, 同 300sf "
         "bs_decoded), 仅 track 换为 agent (生产 R136 模型, paper_dynamic_repetition)。"
         "字段差异修正: agent 轨返回 gb_total/mcg_total (非静态轨的 gb_enhanced_total)。"
-        "heavy_beta/heavy_poisson x phi {0,0.25,0.5,0.75}。证据: tools/"
-        "perturb_c_agent_mixed.py + logs/perturb_C_agent_mixed.{log,json}。"
+        "heavy_beta/heavy_poisson x phi {0,0.25,0.5,0.75}。证据: extensions/legacy_5g/tools/"
+        "perturb_c_agent_mixed.py + artifacts/legacy_5g/logs/perturb_C_agent_mixed.{log,json}。"
     ),
     "findings": (
         "H1 确认 (双场景一致): d_agent/d_static @phi=0.5 = 0.87 (heavy_beta, "
@@ -5163,7 +5163,7 @@ R157_D5_MECHANISM_CEILING_PROBE: Dict[str, Any] = {
         "守恒, Eq.16a) 回收。2^3 因子设计, 三杠杆: L1 stagger=周期流按类落不同 MCG slot "
         "(ES/CL/LA -> slot 0/1/2, R155 为全落 slot-0 最坏情形); L2 realloc=per-CG GF CTU "
         "预算按实现类需求比例重分配; L3 partition=同 CG 内周期/事件流分池隔离 (类专属"
-        "前缀 CTU)。预注册阈值 (tools/perturb_d5_period_reservation.py docstring): 机制可行"
+        "前缀 CTU)。预注册阈值 (extensions/legacy_5g/tools/perturb_d5_period_reservation.py docstring): 机制可行"
         "= 最大回收 >= 50%; partial = 20-50%; 机制弱 = < 20%。"
     ),
     "method": (
@@ -5175,8 +5175,8 @@ R157_D5_MECHANISM_CEILING_PROBE: Dict[str, Any] = {
         "slot 份额, round + drift 保 Σ=64。heavy_beta/heavy_poisson x phi=0.75 x 8 cells, "
         "300sf, static 轨, bs_decoded, seed_all(42)/cell。identity 断言: srp 格必须逐位复现"
         "R155 log (2958/3053) —— PASS。中途发现并修复 stagger+realloc 需求->CG 映射的 "
-        "off-by-one (键位差一档导致预算错配到空转 CG), 修复后为最终数。证据: tools/"
-        "perturb_d5_period_reservation.py + logs/perturb_D5_period_reservation.json。"
+        "off-by-one (键位差一档导致预算错配到空转 CG), 修复后为最终数。证据: extensions/legacy_5g/tools/"
+        "perturb_d5_period_reservation.py + artifacts/legacy_5g/logs/perturb_D5_period_reservation.json。"
     ),
     "findings": (
         "(1) 身份断言 PASS: 基线格与 R155 逐位一致, 探针机制机器零扰动。(2) 单杠杆: "
@@ -5204,7 +5204,7 @@ R157_D5_MECHANISM_CEILING_PROBE: Dict[str, Any] = {
 R158_D6_FULL_RETRAIN_VERDICT: Dict[str, Any] = {
     "design": (
         "roadmap §5.2 D5-D8 的 D6 全量执行: 周期特征入观测 (20->21 维) + 混合流重训, "
-        "300ep x 1000sf, seed 42, calibration 配方 (tools/perturb_d6_mixed_retrain.py, "
+        "300ep x 1000sf, seed 42, calibration 配方 (extensions/legacy_5g/tools/perturb_d6_mixed_retrain.py, "
         "stagger=False 保持 R155 slot-0 集中最坏情形)。本地 8 核 CPU 实测 ~12-18s/ep, "
         "双场景总耗时 ~4h (含 import/初始化)。40ep 远程探针 (R158 前身, 2026-09-02) 曾报 "
         "heavy_beta +51.6% story-confirmed@ep40; 全量 300ep 复评。"
@@ -5224,7 +5224,7 @@ R158_D6_FULL_RETRAIN_VERDICT: Dict[str, Any] = {
         "单独恢复 R155 heavy 损失的 65.2%/41.7%, 捕获 D5 机制上界的 ~81-84%。论文主方案 "
         "= D6 特征 agent; D5 SRp 静态配置作可解释机制对照/上界。"
     ),
-    "impact": "eval_only_no_production_change (models/cmappo_*_d6phi75.pt 为 gitignore 新产物; 生产 pkl/models 未动)",
+    "impact": "eval_only_no_production_change (artifacts/legacy_5g/models/cmappo_*_d6phi75.pt 为 gitignore 新产物; 生产 pkl/models 未动)",
     "resolution": "d6_full_300ep_story_confirmed_both_scenarios_2026_09_03",
 }
 # -- R159 (2026-09-03): D7-A 机制 x 策略叠加探针 — realloc 静态机制在 agent 轨不生效（负向/澄清结论） --
@@ -5256,11 +5256,11 @@ R159_D7_MECH_POLICY_COMBO: Dict[str, Any] = {
     "resolution": "d7a_realloc_channel_inactive_on_agent_track_policy_self_contained_2026_09_03",
 }
 
-# -- R160 (2026-09-03): D8 机制生产化 — reproduction/periodic_mechanism.py 正式模块落地 --
+# -- R160 (2026-09-03): D8 机制生产化 — extensions/legacy_5g/periodic_mechanism.py 正式模块落地 --
 R160_D8_MECHANISM_LANDING: Dict[str, Any] = {
     "design": (
-        "roadmap §5.2 D5-D8 的 D8: 把周期感知 MCG 机制 (stagger+realloc) 从 tools/ 探针 "
-        "提升为正式可复现入口。新模块 reproduction/periodic_mechanism.py 是薄 API, 以 "
+        "roadmap §5.2 D5-D8 的 D8: 把周期感知 MCG 机制 (stagger+realloc) 从 extensions/legacy_5g/tools/ 探针 "
+        "提升为正式可复现入口。新模块 extensions/legacy_5g/periodic_mechanism.py 是薄 API, 以 "
         "R155/R157/R158/R159 探针实现为单一事实来源 (importlib 复用, 不复制逻辑), 供 "
         "E4 phi 扫描与 D9-D12 全场景对比矩阵调用。"
     ),
@@ -5274,7 +5274,7 @@ R160_D8_MECHANISM_LANDING: Dict[str, Any] = {
         "E4/D9 矩阵默认列: 生产基线 (无机制) / D5 静态 SRp (机制上界) / D6 特征 agent "
         "(无 stagger) / D7-B 特征 agent (stagger 训练, 待判词)。"
     ),
-    "impact": "new_module_only_no_production_change (新增 reproduction/periodic_mechanism.py; 生产管线与探针未动)",
+    "impact": "new_module_only_no_production_change (新增 extensions/legacy_5g/periodic_mechanism.py; 生产管线与探针未动)",
     "resolution": "d8_mechanism_landing_identity_pass_2026_09_03",
 }
 
@@ -5283,12 +5283,12 @@ R161_D7B_STAGGER_POLICY_COMBO: Dict[str, Any] = {
     "design": (
         "roadmap §5.2 D7 收口: D7-A (R159) 证明 realloc 静态机制在 agent 轨不生效; "
         "唯一不冲突的机制通道是 stagger (flow-generator 层, 周期流按类错峰 ES/CL/LA -> "
-        "slot 0/1/2)。D7-B = stagger-aware 特征 agent 300ep x 2 重训 (tools/"
+        "slot 0/1/2)。D7-B = stagger-aware 特征 agent 300ep x 2 重训 (extensions/legacy_5g/tools/"
         "perturb_d6_mixed_retrain.py --stagger), 评估同环境 stagger=True, 与 D6 无 "
         "stagger (slot-0 集中最坏情形) 对比。统一标尺: recovery 相对 R155 损失 (beta "
         "base 2958/phi0 5409; poisson 3053/7231)。"
     ),
-    "method": "stagger=True 训练 + bs_decoded 300sf x 3 runs eval + control (R136 生产 agent 同 stagger 环境)。模型 cmappo_*_d6phi75_stg.pt; 证据 logs/perturb_D6_mixed_retrain_stg.json。",
+    "method": "stagger=True 训练 + bs_decoded 300sf x 3 runs eval + control (R136 生产 agent 同 stagger 环境)。模型 cmappo_*_d6phi75_stg.pt; 证据 artifacts/legacy_5g/logs/perturb_D6_mixed_retrain_stg.json。",
     "findings": (
         "(1) heavy_beta (stagger): d6_gb=5524 recovery=+104.7% (runs 5782/5234/5555) "
         "-- 绝对 gb 超过 R155 事件流基线 5409, 即机制+策略完整修复混合流损失且反超 "
@@ -5306,19 +5306,19 @@ R161_D7B_STAGGER_POLICY_COMBO: Dict[str, Any] = {
         "证据 (论文 robustness 点)。论文三列对比: 生产基线 / D5 静态 SRp 上界 / D7-B "
         "主方案 (agent), 加 control 对照。"
     ),
-    "impact": "eval_only_no_production_change (新增 models/cmappo_*_d6phi75_stg.pt, gitignore; JSON 双版本留档: perturb_D6_mixed_retrain.json=无 stagger, perturb_D6_mixed_retrain_stg.json=stagger)",
+    "impact": "eval_only_no_production_change (新增 artifacts/legacy_5g/models/cmappo_*_d6phi75_stg.pt, gitignore; JSON 双版本留档: perturb_D6_mixed_retrain.json=无 stagger, perturb_D6_mixed_retrain_stg.json=stagger)",
     "resolution": "d7b_stagger_policy_combo_story_confirmed_2026_09_03",
 }
 
 # -- R162 (2026-09-03): E4 phi-sweep x scenario matrix — D9 全矩阵消融（D8 模块驱动） --
 R162_E4_PHI_SWEEP_MATRIX: Dict[str, Any] = {
     "design": (
-        "roadmap D9-D12 的 E4 消融: 用 D8 模块 reproduction/periodic_mechanism.py 跑 "
+        "roadmap D9-D12 的 E4 消融: 用 D8 模块 extensions/legacy_5g/periodic_mechanism.py 跑 "
         "phi 全扫描 x 场景矩阵 (heavy_beta/heavy_poisson), 列 = static levers-off 基线 "
         "/ D5 SRp 静态上界 / D6 特征 agent(无 stagger) / D7-B 特征 agent(stagger) / "
         "control x 2 (R136 生产 agent, stagger 无/有)。预注册 C1-C4 (脚本 docstring)。"
     ),
-    "method": "tools/perturb_e4_phi_matrix.py: phi in {0, .25, .5, .75, 1}, 静态格 300sf x 1 run (seed 42), agent 格 300sf x 3 runs (seed 42+r); 证据 logs/perturb_E4_phi_matrix.json。",
+    "method": "archive/legacy_5g/tools/perturb_e4_phi_matrix.py: phi in {0, .25, .5, .75, 1}, 静态格 300sf x 1 run (seed 42), agent 格 300sf x 3 runs (seed 42+r); 证据 artifacts/legacy_5g/logs/perturb_E4_phi_matrix.json。",
     "findings": (
         "(1) identity 全 PASS (phi=0.75 static_base 2958/3053, SRp 4937/5139 逐位)。"
         "(2) C2 主方案成立: phi=0.75 处 d7b gb 5524/5665 >= SRp 4937/5139 (R161 复核一致)。"
@@ -5336,7 +5336,7 @@ R162_E4_PHI_SWEEP_MATRIX: Dict[str, Any] = {
         "(事件流主导区生产 agent 或 SRp 更优, 周期主导崩塌区 D7-B 完胜), 为后续 'phi 感知方案"
         "选择' 叙事留口。verify 锚点复核 (E6) 单独登记 R163。"
     ),
-    "impact": "eval_only_no_production_change (新 tools/perturb_e4_phi_matrix.py + logs/perturb_E4_phi_matrix.json; D8 模块扩展 load_agent/eval_agent 薄 API)",
+    "impact": "eval_only_no_production_change (新 archive/legacy_5g/tools/perturb_e4_phi_matrix.py + artifacts/legacy_5g/logs/perturb_E4_phi_matrix.json; D8 模块扩展 load_agent/eval_agent 薄 API)",
     "resolution": "e4_phi_sweep_matrix_d9_complete_2026_09_03",
 }
 
@@ -5346,7 +5346,7 @@ R163_E6_VERIFY_ANCHORS_RECHECK: Dict[str, Any] = {
         "roadmap D9-D12 的 E6: 用当前生产管线重跑 Fig.6/7 四锚点 (BeL/BeH/PoL/PoH), "
         "确认 R125/R138 登记值在 D9 创新实验时点仍然成立 (基线与扰动证据同源)。"
     ),
-    "method": "tools/perturb_e6_verify_anchors.py: static 轨 (R68e/R117 生产口径), 1000sf x 10 runs, seed_all(42) 按 fig6/beta 段 (light->heavy 共享流) 与 fig7/poisson 段复刻 build_result_package 编排; 指标口径 R108 (beta=beta_theory_peak, poisson=overall)。",
+    "method": "archive/legacy_5g/tools/perturb_e6_verify_anchors.py: static 轨 (R68e/R117 生产口径), 1000sf x 10 runs, seed_all(42) 按 fig6/beta 段 (light->heavy 共享流) 与 fig7/poisson 段复刻 build_result_package 编排; 指标口径 R108 (beta=beta_theory_peak, poisson=overall)。",
     "findings": (
         "四锚点与生产 pkl 逐位一致 (drift 0.00pp): BeL 13.09 (paper 13.71, PASS -0.62pp) / "
         "BeH 110.56 (paper ~100 定性, PASS) / PoL 7.19 (paper 8.68, PASS -1.49pp) / "
@@ -5360,15 +5360,15 @@ R163_E6_VERIFY_ANCHORS_RECHECK: Dict[str, Any] = {
         "E4 消融/扰动实验可与生产基线同源对比。E6 程序 (static 轨 + 固定 ANCHOR_ORDER) 定为 "
         "今后锚点复核的标准入口。"
     ),
-    "impact": "eval_only_no_production_change (新 tools/perturb_e6_verify_anchors.py + logs/perturb_E6_verify_anchors.json)",
+    "impact": "eval_only_no_production_change (新 archive/legacy_5g/tools/perturb_e6_verify_anchors.py + artifacts/legacy_5g/logs/perturb_E6_verify_anchors.json)",
     "resolution": "e6_verify_anchors_static_recheck_bitwise_2026_09_03",
 }
 
 # -- R164 (2026-09-03): E5 chase 合并 smoke 探针 — 实现 + identity 校验（D12 设计 §6） --
 R164_E5_CHASE_SMOKE_PROBE: Dict[str, Any] = {
     "design": (
-        "docs/d12_merge_diversity_design.md 方案 B 模型 A (相干功率叠加) 评估侧探针; "
-        "工具 tools/perturb_e5_chase_combining.py (--smoke/--full/--alpha-sweep)。"
+        "docs/design/legacy_5g/d12_merge_diversity_design.md 方案 B 模型 A (相干功率叠加) 评估侧探针; "
+        "工具 archive/legacy_5g/tools/perturb_e5_chase_combining.py (--smoke/--full/--alpha-sweep)。"
     ),
     "method": (
         "纯事件 static 轨 (paper_public, bs_decoded, paired=True, 300sf x 1 run, seed_all 42) x "
@@ -5377,7 +5377,7 @@ R164_E5_CHASE_SMOKE_PROBE: Dict[str, Any] = {
         "P_gf 由探针侧 wrapper 缓存 GF 阶段最后尝试副本功率 (flow_id 键), 生产代码零改动。"
     ),
     "findings": (
-        "identity 4/4 逐位 PASS (0dB + chase off 与 logs/perturb_B_blockage.json 全字段一致; "
+        "identity 4/4 逐位 PASS (0dB + chase off 与 artifacts/legacy_5g/logs/perturb_B_blockage.json 全字段一致; "
         "hooked 实现 chase off 亦与生产逐位一致 -> 复制实现无漂移)。"
         "chase on (alpha=1): heavy_beta 0dB GB 成功率 40.14%->55.31% (+15.2pp, rescue 782), "
         "12dB 10.73%->16.21% (ratio 1.51x, rescue 283)。"
@@ -5386,7 +5386,7 @@ R164_E5_CHASE_SMOKE_PROBE: Dict[str, Any] = {
         "预注册判词: H2 (0dB 变化 <=|1|pp) FAIL (+15.2pp 越界); H1 (12dB >= 2x) FAIL (1.51x)。"
         "探针基础设施 PASS 但模型 A 无遮挡下增益过冲、深遮挡下不足 -> 转 R165 α 敏感性。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_e5_chase_combining.py + logs/perturb_E5_chase_combining.json)",
+    "impact": "eval_only_no_production_change (archive/legacy_5g/tools/perturb_e5_chase_combining.py + artifacts/legacy_5g/logs/perturb_E5_chase_combining.json)",
     "resolution": "e5_chase_smoke_probe_identity_pass_h1h2_fail_2026_09_03",
 }
 
@@ -5397,7 +5397,7 @@ R165_E5_CHASE_ALPHA_SWEEP: Dict[str, Any] = {
         "heavy_beta {0, 12}dB (R164 工具 --alpha-sweep), 找同时满足 H2 (0dB <=1pp) 与 "
         "H1 方向 (12dB ratio 最大) 的工作点。"
     ),
-    "method": "10 cells (off 0/12dB + on 4 alpha x 2 dB), 300sf x 1 run, seed_all 42; 证据 logs/perturb_E5_chase_alpha_sweep.json。",
+    "method": "10 cells (off 0/12dB + on 4 alpha x 2 dB), 300sf x 1 run, seed_all 42; 证据 artifacts/legacy_5g/logs/perturb_E5_chase_alpha_sweep.json。",
     "findings": (
         "alpha=0.25/0.5/0.75/1.0: 0dB pp_delta +6.52/+10.65/+13.27/+15.17 (全 > 1pp 限); "
         "12dB ratio 1.17/1.30/1.41/1.51 (全 < 2x)。identity PASS (off 0dB 与 R154 逐位)。"
@@ -5412,7 +5412,7 @@ R165_E5_CHASE_ALPHA_SWEEP: Dict[str, Any] = {
         "方向价值降级; 新方向候选 = 负载自适应重传门控 (SINR 失败入 GB 资格 + 动态容量, roadmap "
         "§6.1 机制层)。主线维持 D7-B 周期感知调度不变 (roadmap §5.2)。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_e5_chase_combining.py --alpha-sweep 扩展 + logs/perturb_E5_chase_alpha_sweep.json)",
+    "impact": "eval_only_no_production_change (archive/legacy_5g/tools/perturb_e5_chase_combining.py --alpha-sweep 扩展 + artifacts/legacy_5g/logs/perturb_E5_chase_alpha_sweep.json)",
     "resolution": "e5_chase_alpha_single_param_no_solution_scope_gate_2026_09_03",
 }
 
@@ -5421,9 +5421,9 @@ R166_E5_QUAL_GATING_AB: Dict[str, Any] = {
     "design": (
         "R165 建议方向 A 的评估侧闸门: gb_failure_filter collision_only(生产, R68e) vs all "
         "(Algorithm 1 字面 'failed flows') x {0, 12}dB x 4 场景, 判词: 12dB recovery >=30% "
-        "(>=2/4 场景) 且 0dB overreach <=1% (全场景)。工具 tools/perturb_e5_qual_gating.py。"
+        "(>=2/4 场景) 且 0dB overreach <=1% (全场景)。工具 archive/legacy_5g/tools/perturb_e5_qual_gating.py。"
     ),
-    "method": "300sf x 1 run, seed_all 42, paper_public static 轨 bs_decoded paired=True; 仅切 freshly-built sim 的 params.gb_failure_filter, 生产零改动; 证据 logs/perturb_E5_qual_gating.json。",
+    "method": "300sf x 1 run, seed_all 42, paper_public static 轨 bs_decoded paired=True; 仅切 freshly-built sim 的 params.gb_failure_filter, 生产零改动; 证据 artifacts/legacy_5g/logs/perturb_E5_qual_gating.json。",
     "findings": (
         "identity 4/4 逐位 PASS。12dB: filter=all 恢复几乎为零 (light_beta +4.7% / light_poisson "
         "+7.1% / heavy_beta -0.8% / heavy_poisson -0.2%); 0dB overreach 全场景越界 (+2.27% ~ "
@@ -5441,7 +5441,7 @@ R166_E5_QUAL_GATING_AB: Dict[str, Any] = {
         "E5 系 (chase + 资格扩展) 负结果收口, 入论文鲁棒性/讨论节与 future work; 主线回归 "
         "D7-B 收尾 (roadmap D13-D14)。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_e5_qual_gating.py + logs/perturb_E5_qual_gating.json)",
+    "impact": "eval_only_no_production_change (archive/legacy_5g/tools/perturb_e5_qual_gating.py + artifacts/legacy_5g/logs/perturb_E5_qual_gating.json)",
     "resolution": "e5_qual_gating_all_filter_double_fail_scope_gate_2026_09_03",
 }
 
@@ -5453,7 +5453,7 @@ R167_PHI_AWARE_ADAPTIVE_ORACLE: Dict[str, Any] = {
         "特征 agent 相对 ctrl_stg 的增量仅在 φ>=0.5-0.75 显著 (β φ0.5 差 +238<cv≈5%, "
         "φ0.75 +1046)。P0-1 = 用 E4 数据闭合解量化'φ 感知自适应选择'上界, 无新训练。"
     ),
-    "method": "tools/d13_adaptive_oracle.py: 读 logs/perturb_E4_phi_matrix.json rows (φ 0..1 x 6 列 x 3 runs), oracle=per-φ max{ctrl, ctrl_stg, d7b}, 阈值规则 φ<τ→ctrl_stg else d7b, τ∈{0.25,0.5,0.75}; 证据 logs/d13_adaptive_oracle.json + figures/paper_d13/fig_adaptive_gate.png。",
+    "method": "archive/legacy_5g/tools/d13_adaptive_oracle.py: 读 artifacts/legacy_5g/logs/perturb_E4_phi_matrix.json rows (φ 0..1 x 6 列 x 3 runs), oracle=per-φ max{ctrl, ctrl_stg, d7b}, 阈值规则 φ<τ→ctrl_stg else d7b, τ∈{0.25,0.5,0.75}; 证据 artifacts/legacy_5g/logs/d13_adaptive_oracle.json + artifacts/legacy_5g/figures/paper_d13/fig_adaptive_gate.png。",
     "findings": (
         "heavy_beta: always-d7b 26370 -> 规则(τ=0.5) 27809 (+5.5% vs d7b) = oracle (余量 0.0%); "
         "heavy_poisson: 27687 -> 31040 (+12.1%) = oracle (余量 0.0%)。关键机制: "
@@ -5465,7 +5465,7 @@ R167_PHI_AWARE_ADAPTIVE_ORACLE: Dict[str, Any] = {
         "(φ=0 退化、增量 regime 依赖、无统一方案)。论文呈现需声明: oracle=格点上界; 连续 φ 与 "
         "φ 估计误差鲁棒性留 P1 (φ 在线估计误差扫描 / 训练域随机化 φ∈[0,1] 单 agent)。"
     ),
-    "impact": "eval_only_no_production_change (tools/d13_adaptive_oracle.py + logs/d13_adaptive_oracle.json + 图)",
+    "impact": "eval_only_no_production_change (archive/legacy_5g/tools/d13_adaptive_oracle.py + artifacts/legacy_5g/logs/d13_adaptive_oracle.json + 图)",
     "resolution": "p01_phi_aware_adaptive_oracle_closed_form_2026_09_03",
 }
 
@@ -5481,11 +5481,11 @@ R168_MAINLINE_E2E_GATE: Dict[str, Any] = {
         "e2e_replay 自检 vs 生产 simulate_tsn_scheduler) -> e2e 成功。"
     ),
     "method": (
-        "tools/d13_e2e_agent_gate.py: 5G 阶段逐 run 复刻 _d6.eval_agent 确定性 roll-out "
+        "extensions/legacy_5g/tools/d13_e2e_agent_gate.py: 5G 阶段逐 run 复刻 _d6.eval_agent 确定性 roll-out "
         "(seed 42+run; build_sim + D5MixedFlowGenerator(phi, stagger); PeriodEnv "
         "reward_mode=bs_decoded), 仅在 env.mcg_framework.process_subframe 挂只读收集器; "
         "cells = (d7b/d7b50/ctrl/ctrl_stg) x phi in {0.75,0.5,0} x 2 场景 x 3 runs; "
-        "TSN 段复用 r142.e2e_replay (cqf/aos_cqf, mult=1)。证据 logs/d13_e2e_agent_gate.json。"
+        "TSN 段复用 r142.e2e_replay (cqf/aos_cqf, mult=1)。证据 artifacts/legacy_5g/logs/d13_e2e_agent_gate.json。"
     ),
     "findings": (
         "5G 锚点逐位复现 (18 cells 全 0.00% rel err)。e2e (aos_cqf): phi=0.75 d7b vs ctrl "
@@ -5505,19 +5505,19 @@ R168_MAINLINE_E2E_GATE: Dict[str, Any] = {
         "(Fig 新增/Fig.10 扩展), Discussion 显式声明 TSN 段压缩 (stale 主导) 与 future "
         "work = TSN 网关联合调度 (roadmap §6.1 已有候选)。"
     ),
-    "impact": "eval_only_no_production_change (tools/d13_e2e_agent_gate.py + logs/d13_e2e_agent_gate.json)",
+    "impact": "eval_only_no_production_change (extensions/legacy_5g/tools/d13_e2e_agent_gate.py + artifacts/legacy_5g/logs/d13_e2e_agent_gate.json)",
     "resolution": "p02_mainline_e2e_gate_pass_2026_09_03",
 }
 
 # -- R170 (2026-09-03): 负载守恒 + 相位可控混合生成器 — TCCN G1/G2 首证 --
-# 审稿审计（docs/TCCN_positive_contribution_standard.md G1/G2、红队 Q1/Q2）
+# 审稿审计（docs/design/legacy_5g/TCCN_positive_contribution_standard.md G1/G2、红队 Q1/Q2）
 # 指出 R155 混合生成器两个混淆：① n_periodic = round(phi*M*avg_period/T_sub)
 # 用 avg_period = E[p] = 2.0 而非 E[1/p] = 0.62（Jensen），负载随 phi 漂移
 # （原估 12-24%）；② 周期流全部固定 slot 0（人为最坏情形），stagger 机制
 # 恰好撤除该对齐，C1 损失与恢复有循环论证风险。R170 把两条轴参数化并首证。
 R170_LOAD_PHASE_CONTROL_PROBE: Dict[str, Any] = {
     "design": (
-        "新探针 tools/perturb_load_phase_control.py（只读子类 LoadPhaseFlowGenerator, "
+        "新探针 extensions/legacy_5g/tools/perturb_load_phase_control.py（只读子类 LoadPhaseFlowGenerator, "
         "生产代码不动）: load_mode ∈ {r155_legacy（R155 原公式, 锚定对照）, "
         "budget_constant（n=round(phi*lambda0/E[1/p]), lambda0=M/T_sub, "
         "E[1/p]=0.62 —— 期望到达守恒）}; phase_mode ∈ {slot0_r155, stagger, "
@@ -5530,7 +5530,7 @@ R170_LOAD_PHASE_CONTROL_PROBE: Dict[str, Any] = {
         "统计到达（periodic/event/by-slot, snapshot-restore np+phase RNG, 与 sim "
         "flow_counts 逐位核对）+ run_5g_side_comparison; 守恒扫描 phi∈{0,.25,.5,.75,1} "
         "x 2 load x 2 场景（audit-only）+ 多 seed(42/43/44) budget 守恒段; "
-        "证据 logs/perturb_load_phase_control.json。identity 锚: phi=0 → 5409/7231; "
+        "证据 artifacts/legacy_5g/logs/perturb_load_phase_control.json。identity 锚: phi=0 → 5409/7231; "
         "legacy/slot0 phi=0.75 → 2958/3053; audit==sim offered。"
     ),
     "findings": (
@@ -5559,7 +5559,7 @@ R170_LOAD_PHASE_CONTROL_PROBE: Dict[str, Any] = {
         "后续实验默认 budget_constant + 随机/抖动相位, legacy/slot0 仅作 R155 "
         "锚定对照。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_load_phase_control.py + logs/perturb_load_phase_control.json; 标准文档 v0.2 G1/G2/§4.2/§12/§13 同步)",
+    "impact": "eval_only_no_production_change (extensions/legacy_5g/tools/perturb_load_phase_control.py + artifacts/legacy_5g/logs/perturb_load_phase_control.json; 标准文档 v0.2 G1/G2/§4.2/§12/§13 同步)",
     "resolution": "r170_load_phase_control_first_evidence_2026_09_03",
 }
 
@@ -5569,7 +5569,7 @@ R170_LOAD_PHASE_CONTROL_PROBE: Dict[str, Any] = {
 # + realloc, R157/D5）是否仍恢复对齐损失，且是否胜过"免结构知识的随机相位"。
 R171_BUDGET_LOAD_MECH_RECHECK: Dict[str, Any] = {
     "design": (
-        "tools/perturb_load_phase_mech_recheck.py: 在 R170 的 budget_constant "
+        "extensions/legacy_5g/tools/perturb_load_phase_mech_recheck.py: 在 R170 的 budget_constant "
         "生成器上重测 D5/R157 静态机制。列 = base_slot0（slot-0 对齐, levers "
         "off, C1 最坏情形）/ srp（stagger+realloc, 机制上限）/ random_base "
         "（random_per_device, 免机制免知识的'免费解'）/ jitter_base; φ 网格 "
@@ -5581,7 +5581,7 @@ R171_BUDGET_LOAD_MECH_RECHECK: Dict[str, Any] = {
         "复用 R170.run_cell（audit==sim offered 逐位核对）; SRp 格另注入 per-φ "
         "realloc（工厂 patch 仅 gb_enhanced）。identity: φ0 锚 5409/7231 PASS; "
         "budget/slot0 φ=0.75 复现 R170 格 3085/3286 PASS。证据 "
-        "logs/perturb_load_phase_mech_recheck.json。"
+        "artifacts/legacy_5g/logs/perturb_load_phase_mech_recheck.json。"
     ),
     "findings": (
         "heavy_beta（φ0 锚 5409, 成功率 36.5%）: aligned base φ0.25/0.5/0.75/1.0 "
@@ -5604,7 +5604,7 @@ R171_BUDGET_LOAD_MECH_RECHECK: Dict[str, Any] = {
         "部署的论证 + e2e 延迟证据）。若 P1/P2 均不成立 → 转模板 B/C（机理/"
         "边界研究或基准研究）, 主线改判为'相位对齐失配的边界与免费解优先性'。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_load_phase_mech_recheck.py + logs/perturb_load_phase_mech_recheck.json; 标准文档 G2/G7/§12/§13 同步)",
+    "impact": "eval_only_no_production_change (extensions/legacy_5g/tools/perturb_load_phase_mech_recheck.py + artifacts/legacy_5g/logs/perturb_load_phase_mech_recheck.json; 标准文档 G2/G7/§12/§13 同步)",
     "resolution": "r171_budget_static_mechanism_recheck_2026_09_04",
 }
 
@@ -5615,7 +5615,7 @@ R171_BUDGET_LOAD_MECH_RECHECK: Dict[str, Any] = {
 # 在 e2e 反超随机。
 R172_STATIC_E2E_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_static_e2e_gate.py: R168 收集语义（gp._best_"
+        "extensions/legacy_5g/tools/perturb_static_e2e_gate.py: R168 收集语义（gp._best_"
         "transmission_results -> _fig8_tsn_flow_from_result -> r142."
         "e2e_replay, aos_cqf 主判词）应用于 R171 静态格; 5G 阶段逐子帧复刻 "
         "run_5g_side_comparison 的 gb_enhanced 轨（R67c RNG 隔离, seed42, "
@@ -5625,7 +5625,7 @@ R172_STATIC_E2E_GATE: Dict[str, Any] = {
     "method": (
         "复用 R170 生成器 + R171 mechanism_config（φ 参数化 SRp 注入）; e2e "
         "identity: 每格 5G gb 与 R171 JSON 逐位一致（34 格 rel=0）。证据 "
-        "logs/perturb_static_e2e_gate.json。"
+        "artifacts/legacy_5g/logs/perturb_static_e2e_gate.json。"
     ),
     "findings": (
         "(1) 34 格 5G identity 全 PASS; cqf==aos_cqf 全同构（与 R168 一致, "
@@ -5651,7 +5651,7 @@ R172_STATIC_E2E_GATE: Dict[str, Any] = {
         "e2e 增量）; P2 = 对齐/等时部署约束论证（随机相位不可部署的系统级理由"
         "+ e2e 延迟证据）。P1b/P2 皆不成立 → 按标准 §13 转模板 B/C。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_static_e2e_gate.py + logs/perturb_static_e2e_gate.json; 标准文档 v0.4 G4/G5/§4.2/§12/§13 同步)",
+    "impact": "eval_only_no_production_change (extensions/legacy_5g/tools/perturb_static_e2e_gate.py + artifacts/legacy_5g/logs/perturb_static_e2e_gate.json; 标准文档 v0.4 G4/G5/§4.2/§12/§13 同步)",
     "resolution": "r172_static_e2e_gate_free_remedy_survives_2026_09_04",
 }
 
@@ -5663,7 +5663,7 @@ R172_STATIC_E2E_GATE: Dict[str, Any] = {
 # 逐位复核 R172 seed42 值（跨进程确定性证明），并按 seed 配对差给 t-95% CI。
 R173_MULTISEED_STATIC_E2E_CI: Dict[str, Any] = {
     "design": (
-        "tools/perturb_static_e2e_gate_multiseed.py（读 R172 工具与 R170 "
+        "extensions/legacy_5g/tools/perturb_static_e2e_gate_multiseed.py（读 R172 工具与 R170 "
         "生成器，只读子类; 130 格 = 26 格/seed x 5 seed; 2 场景 x phi "
         "{0,0.25,0.5,0.75,1.0} x 列 {base_slot0, srp, random_base}, phi0 仅锚列; "
         "每格 r172.run_static_e2e_cell(seed) 全同机制; 统计: 配对 t-95% CI "
@@ -5674,7 +5674,7 @@ R173_MULTISEED_STATIC_E2E_CI: Dict[str, Any] = {
         "(ii) 块内 (seed,scen,phi) 三列 audit 到达数全等（同流仅相位换 slot）; "
         "(iii) budget 守恒结构带 ±15%（R170 legacy 漂移 +6~+25% 必须触发; "
         "300sf 单 seed 周期抽取噪声实测达 ±11%）。证据 "
-        "logs/perturb_static_e2e_gate_multiseed.json。"
+        "artifacts/legacy_5g/logs/perturb_static_e2e_gate_multiseed.json。"
     ),
     "findings": (
         "(1) 130 格 identity 全 PASS（seed42 5G+e2e 对 R172 逐位 0 失配; "
@@ -5703,7 +5703,7 @@ R173_MULTISEED_STATIC_E2E_CI: Dict[str, Any] = {
         "机制主线静态轨（含多 seed）三维确认全败, 仅剩 P1b（agent 轨守恒重训）与 "
         "P2（对齐/等时部署约束）两条 rescue, 皆败转模板 B/C（标准 §13）。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_static_e2e_gate_multiseed.py + logs/perturb_static_e2e_gate_multiseed.json; 标准文档 v0.5 G1/G2/G3/§4.2/§12/§13 同步)",
+    "impact": "eval_only_no_production_change (extensions/legacy_5g/tools/perturb_static_e2e_gate_multiseed.py + artifacts/legacy_5g/logs/perturb_static_e2e_gate_multiseed.json; 标准文档 v0.5 G1/G2/G3/§4.2/§12/§13 同步)",
     "resolution": "r173_multiseed_ci_static_gate_2026_09_04",
 }
 
@@ -5716,7 +5716,7 @@ R173_MULTISEED_STATIC_E2E_CI: Dict[str, Any] = {
 # 学习层在对齐区对 SRp/随机相位是否有 e2e 增量。
 R174_AGENT_BUDGET_REGATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_p1b_agent_budget_regate.py（eval-only; 复用 R170 生成器 + "
+        "extensions/legacy_5g/tools/perturb_p1b_agent_budget_regate.py（eval-only; 复用 R170 生成器 + "
         "d6.PeriodEnv + R168 TSN 收集; 每格 3 runs rs=42..44; 16 格/场景 x 2 场景; "
         "静态参照 = R173 同 seed 42..44 的 base_slot0/srp/random_base）。身份锚: "
         "φ0 下 budget==legacy，ctrl/d7b 3-run 值须对 E4/d13 日志逐位一致（<=0.5%）。"
@@ -5758,7 +5758,7 @@ R174_AGENT_BUDGET_REGATE: Dict[str, Any] = {
         "重写（SRp/学习 ≈ φ0 恢复仅 beta 成立, poisson 高 φ 残差仍 -23~-37%）; P2 不"
         "成立 → 按标准 §13 转模板 B/C。"
     ),
-    "impact": "eval_only_no_production_change (tools/perturb_p1b_agent_budget_regate.py + logs/perturb_p1b_agent_budget_regate.json; 标准文档 v0.6 G2/G4/G5/§4.2/§12/§13 同步)",
+    "impact": "eval_only_no_production_change (extensions/legacy_5g/tools/perturb_p1b_agent_budget_regate.py + artifacts/legacy_5g/logs/perturb_p1b_agent_budget_regate.json; 标准文档 v0.6 G2/G4/G5/§4.2/§12/§13 同步)",
     "resolution": "r174_agent_budget_regate_no_learning_increment_2026_09_04",
 }
 
@@ -5768,12 +5768,12 @@ R174_AGENT_BUDGET_REGATE: Dict[str, Any] = {
 # 是：在修正生成器（budget_constant + stagger）下重训的 D7-B 特征 agent 是否
 # 改变判词或在对齐区给出超过静态 SRp 的 e2e 增量。R175 把 R161 训练配方
 # （300ep x 1000sf x seed42，reward=paper_e2e_deadline）移植到 R170 守恒生成器，
-# 两场景各训 1 个模型（checkpoint 只入 models_budget_p1b/，不碰生产 models/）。
+# 两场景各训 1 个模型（checkpoint 只入 artifacts/legacy_5g/models_budget_p1b/，不碰生产 artifacts/legacy_5g/models/）。
 R175_BUDGET_RETRAIN: Dict[str, Any] = {
     "design": (
-        "tools/perturb_p1b_retrain_budget.py（训练 2 x 300ep x 1000sf, phi=0.75 "
+        "extensions/legacy_5g/tools/perturb_p1b_retrain_budget.py（训练 2 x 300ep x 1000sf, phi=0.75 "
         "aligned, load_mode=budget_constant, phase_mode=stagger, seed42; "
-        "checkpoint models_budget_p1b/cmappo_{heavy_beta,heavy_poisson}_"
+        "checkpoint artifacts/legacy_5g/models_budget_p1b/cmappo_{heavy_beta,heavy_poisson}_"
         "d6phi75_stg_budget.pt + .metadata.json; 两场景并行壁钟 ~2.7h/模型）。"
     ),
     "method": (
@@ -5781,7 +5781,7 @@ R175_BUDGET_RETRAIN: Dict[str, Any] = {
         "x 3 runs seed42..44（300sf, e2e aos_cqf）；参照 = R173 静态 SRp（同 seed "
         "均值）与 R174 legacy d7b。phi0 锚为跨模型参照（非逐位 identity；phi0 下 "
         "budget==legacy 环境 identity 成立）。证据 "
-        "logs/perturb_p1b_retrain_budget_heavy_{beta,poisson}.json。"
+        "artifacts/legacy_5g/logs/perturb_p1b_retrain_budget_heavy_{beta,poisson}.json。"
     ),
     "findings": (
         "(1) phi0 锚: beta gb 4937.3 vs legacy d7b 4907.0（+0.6% 近似）；poisson "
@@ -5807,7 +5807,7 @@ R175_BUDGET_RETRAIN: Dict[str, Any] = {
         "beta phi0.75 对齐可≈phi0、poisson 高 phi 残差 -23~-37% 明示边界）, P2 不"
         "成立 -> 按标准 §13 转模板 B/C。"
     ),
-    "impact": "train_only_in_models_budget_p1b_no_production_change (tools/perturb_p1b_retrain_budget.py + logs/perturb_p1b_retrain_budget_heavy_{beta,poisson}.json; 标准文档 v0.7 G4/G5/§4.2/§12/§13 同步)",
+    "impact": "train_only_in_models_budget_p1b_no_production_change (extensions/legacy_5g/tools/perturb_p1b_retrain_budget.py + artifacts/legacy_5g/logs/perturb_p1b_retrain_budget_heavy_{beta,poisson}.json; 标准文档 v0.7 G4/G5/§4.2/§12/§13 同步)",
     "resolution": "r175_budget_retrain_p1b_closed_2026_09_04",
 }
 
@@ -5818,16 +5818,16 @@ R175_BUDGET_RETRAIN: Dict[str, Any] = {
 # budget_constant, cols base_slot0/srp/random_base, e2e aos_cqf).
 R176_BOUNDARY_RECHECK: Dict[str, Any] = {
     "design": (
-        "tools/perturb_static_e2e_gate_boundary.py; grid = heavy_beta/heavy_poisson x "
+        "extensions/legacy_5g/tools/perturb_static_e2e_gate_boundary.py; grid = heavy_beta/heavy_poisson x "
         "phi {0.375, 0.875} x {base_slot0 (slot0_r155), srp (stagger+realloc), "
         "random_base (random_per_device)} x seeds 42..46, 300 sf; wall 232 s / 60 cells; "
-        "evidence logs/perturb_static_e2e_gate_boundary_0375_0875.json."
+        "evidence artifacts/legacy_5g/logs/perturb_static_e2e_gate_boundary_0375_0875.json."
     ),
     "method": (
         "Same driver as R172/R173 (run_static_e2e_cell); same-seed paired diffs vs the "
         "R173 phi=0 anchor per seed; merged 7-point regime curve regenerated by "
-        "tools/paper_conserved_regime_figs.py -> logs/conserved_regime_summary.json + "
-        "figures/paper_d13/fig12_conserved_regime.png (5-seed paired 95% CI)."
+        "extensions/legacy_5g/tools/paper_conserved_regime_figs.py -> artifacts/legacy_5g/logs/conserved_regime_summary.json + "
+        "artifacts/legacy_5g/figures/paper_d13/fig12_conserved_regime.png (5-seed paired 95% CI)."
     ),
     "findings": (
         "(1) Beta: no aligned collapse at phi 0.375/0.5 (base vs phi0 e2e +214+-114 / "
@@ -5849,8 +5849,8 @@ R176_BOUNDARY_RECHECK: Dict[str, Any] = {
         "remaining writing item)."
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_static_e2e_gate_boundary.py + "
-        "logs/perturb_static_e2e_gate_boundary_0375_0875.json; conserved_regime_summary.json/"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_static_e2e_gate_boundary.py + "
+        "artifacts/legacy_5g/logs/perturb_static_e2e_gate_boundary_0375_0875.json; conserved_regime_summary.json/"
         "fig12 regenerated with R173+R176 merged; standard v0.9 G7/§12/§14.4 + manuscript "
         "v3.1 Intro + roadmap rev10 synced)"
     ),
@@ -5864,10 +5864,10 @@ R176_BOUNDARY_RECHECK: Dict[str, Any] = {
 # the identical R172 driver (seeds 42..46, cols base_slot0/srp/random_base).
 R177_1000SF_MAIN_VERDICT_CI: Dict[str, Any] = {
     "design": (
-        "tools/perturb_static_e2e_gate_1000sf.py; grid = heavy_beta/heavy_poisson x "
+        "extensions/legacy_5g/tools/perturb_static_e2e_gate_1000sf.py; grid = heavy_beta/heavy_poisson x "
         "phi {0, 0.5, 0.75, 1.0} x cols {base_slot0, srp, random_base} x seeds 42..46, "
         "sf=1000, budget_constant, e2e aos_cqf; 100 cells, wall 1107.4 s; evidence "
-        "logs/perturb_static_e2e_gate_1000sf.json (aggregates + paired verdicts + "
+        "artifacts/legacy_5g/logs/perturb_static_e2e_gate_1000sf.json (aggregates + paired verdicts + "
         "conservation expectation written by --reprocess)."
     ),
     "method": (
@@ -5900,8 +5900,8 @@ R177_1000SF_MAIN_VERDICT_CI: Dict[str, Any] = {
         "codified in standard v0.10 Sec.4.1."
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_static_e2e_gate_1000sf.py + "
-        "logs/perturb_static_e2e_gate_1000sf.json; standard v0.10 G1/G3/Sec.4.1/Sec.12/"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_static_e2e_gate_1000sf.py + "
+        "artifacts/legacy_5g/logs/perturb_static_e2e_gate_1000sf.json; standard v0.10 G1/G3/Sec.4.1/Sec.12/"
         "Sec.14.4; manuscript v3.2 Sec.III-A confirmation paragraph; roadmap rev11; "
         "repro_time_table regenerated)"
     ),
@@ -5916,16 +5916,16 @@ R177_1000SF_MAIN_VERDICT_CI: Dict[str, Any] = {
 # as the gb_enhanced audit chain (R172/R173/R176/R177).
 R178_EXTERNAL_SCHEME_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_external_scheme_gate.py; grid = heavy_beta/heavy_poisson x "
+        "extensions/legacy_5g/tools/perturb_external_scheme_gate.py; grid = heavy_beta/heavy_poisson x "
         "phi {0, 0.5, 0.75, 1.0} x schemes {scg, mcg_no_gb, gb_enhanced} x phases "
         "{slot0_r155 aligned, random_per_device} x seeds 42..46, 300 sf; 210 cells, "
-        "wall 681.8 s; evidence logs/perturb_external_scheme_gate.json + "
-        "logs/external_scheme_summary.json (tools/paper_external_scheme_summary.py)."
+        "wall 681.8 s; evidence artifacts/legacy_5g/logs/perturb_external_scheme_gate.json + "
+        "artifacts/legacy_5g/logs/external_scheme_summary.json (extensions/legacy_5g/tools/paper_external_scheme_summary.py)."
     ),
     "method": (
         "Each cell reuses the R172 static driver semantics (same sim, generator, "
         "identity rules) but instantiates the target framework from "
-        "create_mcg_frameworks (SCG/SCG-no-GB classes in mcg_gf_noma_v3.py) and "
+        "create_mcg_frameworks (SCG/SCG-no-GB classes in reproduction/core/mcg_gf_noma_v3.py) and "
         "patches its process_subframe identically for bs_decoded counting and TSN "
         "arrival collection; e2e = r142 replay (cqf/aos_cqf).  gb_enhanced cells "
         "are bitwise identity-checked against R173 (40 aligned + 30 random cells "
@@ -5952,8 +5952,8 @@ R178_EXTERNAL_SCHEME_GATE: Dict[str, Any] = {
         "and B3 (same-environment DRL variants, optional under template B)."
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_external_scheme_gate.py "
-        "+ logs/perturb_external_scheme_gate.json + logs/external_scheme_summary.json; "
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_external_scheme_gate.py "
+        "+ artifacts/legacy_5g/logs/perturb_external_scheme_gate.json + artifacts/legacy_5g/logs/external_scheme_summary.json; "
         "standard v0.11 G6/5.2/12/14.4; manuscript v3.3 Sec.III-D; roadmap rev12; "
         "repro_time_table regenerated)"
     ),
@@ -5970,13 +5970,13 @@ R178_EXTERNAL_SCHEME_GATE: Dict[str, Any] = {
 # phase, seeds 42..46 and 300 sf as R173/R178.
 R179_DEDICATED_GRANT_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_dedicated_grant_gate.py; grid = heavy_beta/heavy_poisson x "
+        "extensions/legacy_5g/tools/perturb_dedicated_grant_gate.py; grid = heavy_beta/heavy_poisson x "
         "phi {0, 0.5, 0.75, 1.0} x mode {det_lo_align, det_hi_align, det_hi_bal} x "
         "seeds 42..46, 300 sf, phase = slot0_r155 aligned; 120 cells, wall 595.7 s, "
         "issues = 0, identity_all_pass = True (every mode bitwise-identical to the "
         "R173 base_slot0 phi=0 anchor at phi=0); evidence "
-        "logs/perturb_dedicated_grant_gate.json + logs/dedicated_grant_summary.json "
-        "(tools/paper_dedicated_grant_summary.py)."
+        "artifacts/legacy_5g/logs/perturb_dedicated_grant_gate.json + artifacts/legacy_5g/logs/dedicated_grant_summary.json "
+        "(archive/legacy_5g/tools/paper_dedicated_grant_summary.py)."
     ),
     "method": (
         "Read-only overlay on the R172 static driver: det_lo_align keeps event "
@@ -6022,8 +6022,8 @@ R179_DEDICATED_GRANT_GATE: Dict[str, Any] = {
         "manuscript v3.4 Sec.III-E; roadmap rev13."
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_dedicated_grant_gate.py "
-        "+ logs/perturb_dedicated_grant_gate.json + logs/dedicated_grant_summary.json; "
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_dedicated_grant_gate.py "
+        "+ artifacts/legacy_5g/logs/perturb_dedicated_grant_gate.json + artifacts/legacy_5g/logs/dedicated_grant_summary.json; "
         "standard v0.12 G6/5.2/8.3/12/14.4; manuscript v3.4 Sec.III-E; roadmap "
         "rev13; repro_time_table regenerated)"
     ),
@@ -6043,14 +6043,14 @@ R179_DEDICATED_GRANT_GATE: Dict[str, Any] = {
 # first).  Merged with R173/R176 heavy into one load x phi boundary dataset.
 R180_LOAD_DIMENSION_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_load_dimension_gate.py; grid = light(10000)/mid(25000) x "
+        "extensions/legacy_5g/tools/perturb_load_dimension_gate.py; grid = light(10000)/mid(25000) x "
         "beta/poisson x phi {0, 0.25, 0.5, 0.75, 1.0} x cols {base_slot0, srp, "
         "random_base} x seeds 42..46, 300 sf, phase = slot0_r155 aligned; 260 "
         "cells, wall 411.6 s, issues = 0 (smoke 3 cells); merged summary + "
-        "Fig.14 from tools/paper_load_dimension_summary.py -> "
-        "logs/load_dimension_summary.json/md + "
-        "figures/paper_d13/fig14_load_phi_boundary.png; R180 cells evidence "
-        "logs/perturb_load_dimension_gate.json."
+        "Fig.14 from extensions/legacy_5g/tools/paper_load_dimension_summary.py -> "
+        "artifacts/legacy_5g/logs/load_dimension_summary.json/md + "
+        "artifacts/legacy_5g/figures/paper_d13/fig14_load_phi_boundary.png; R180 cells evidence "
+        "artifacts/legacy_5g/logs/perturb_load_dimension_gate.json."
     ),
     "method": (
         "Read-only probe on the R172 static driver with num_devices override "
@@ -6093,10 +6093,10 @@ R180_LOAD_DIMENSION_GATE: Dict[str, Any] = {
         "8; roadmap rev16)."
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_load_dimension_"
-        "gate.py + tools/paper_load_dimension_summary.py + "
-        "logs/perturb_load_dimension_gate.json + logs/load_dimension_summary."
-        "json + logs/load_dimension_summary.md + figures/paper_d13/"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_load_dimension_"
+        "gate.py + extensions/legacy_5g/tools/paper_load_dimension_summary.py + "
+        "artifacts/legacy_5g/logs/perturb_load_dimension_gate.json + artifacts/legacy_5g/logs/load_dimension_summary."
+        "json + artifacts/legacy_5g/logs/load_dimension_summary.md + artifacts/legacy_5g/figures/paper_d13/"
         "fig14_load_phi_boundary.png; standard v0.15; manuscript v3.6; "
         "roadmap rev16; repro_time_table regenerated)"
     ),
@@ -6106,12 +6106,12 @@ R180_LOAD_DIMENSION_GATE: Dict[str, Any] = {
 
 R181_STAGGER_COVERAGE_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_stagger_coverage_gate.py; grid = heavy_beta/heavy_poisson "
+        "extensions/legacy_5g/tools/perturb_stagger_coverage_gate.py; grid = heavy_beta/heavy_poisson "
         "x phi {0.75, 1.0} x cover {0.0, 0.25, 0.5, 0.75, 0.9, 1.0} x seeds "
         "42..46, 300 sf, 120 cells, wall ~603 s (full re-run), issues = 0, "
         "identity_all_pass = True (seed-42 cover=1.0 cell bitwise == R173 srp "
         "cell on gb_total_5g AND e2e aos_cqf; block offered counts equal "
-        "across covers); evidence logs/perturb_stagger_coverage_gate.json "
+        "across covers); evidence artifacts/legacy_5g/logs/perturb_stagger_coverage_gate.json "
         "(standard Sec.15.2 optional strengthening -> executed; manuscript "
         "Sec.V-C; roadmap rev16; repro_time_table regenerated)."
     ),
@@ -6120,7 +6120,7 @@ R181_STAGGER_COVERAGE_GATE: Dict[str, Any] = {
         "are configured exactly as the full SRp column of R173, while only a "
         "coverage fraction c of periodic devices actually receive the class-"
         "stagger offset (the rest stay on the aligned slot 0).  Generator "
-        "phase_mode 'stagger_cover' (additive in tools/perturb_load_phase_"
+        "phase_mode 'stagger_cover' (additive in extensions/legacy_5g/tools/perturb_load_phase_"
         "control.py): per-device coverage draw u_i from a dedicated RNG seeded "
         "by (phase_seed, scenario, phi population) -> same u_i across covers -> "
         "nested monotone subsets; c=1.0 reproduces 'stagger', c=0.0 reproduces "
@@ -6167,7 +6167,7 @@ R181_STAGGER_COVERAGE_GATE: Dict[str, Any] = {
     ),
     "impact": (
         "read_only_probe_no_production_change (generator phase_mode additive; "
-        "tools/perturb_stagger_coverage_gate.py + logs/perturb_stagger_"
+        "extensions/legacy_5g/tools/perturb_stagger_coverage_gate.py + artifacts/legacy_5g/logs/perturb_stagger_"
         "coverage_gate.json; manuscript v3.6 Sec.V-C/Table V.2; standard "
         "v0.15 Sec.2 G0/G9 + Sec.9 + Sec.12 + Sec.15.2 + Sec.15.5; roadmap "
         "rev16; README; repro_time_table regenerated; chain driver steps "
@@ -6185,7 +6185,7 @@ R181_STAGGER_COVERAGE_GATE: Dict[str, Any] = {
 # closes that gap with a MECHANISM result: the repair lever is subframe-level
 # ARRIVAL BALANCE through the TSN bridge, not class semantics / randomisation /
 # dedicated grants.  ABP (phase_mode "balance4", EXTENDED mode in
-# tools/perturb_load_phase_control.py, NOT in the R170 audit grid) assigns
+# extensions/legacy_5g/tools/perturb_load_phase_control.py, NOT in the R170 audit grid) assigns
 # slot(device) = device_idx mod mcg_ctu_slots: deterministic, no RNG, no
 # dedicated grant, no per-CG budget realloc, no signalling (the phase table is
 # derivable from the device index).  Period classes are i.i.d. over device
@@ -6194,7 +6194,7 @@ R181_STAGGER_COVERAGE_GATE: Dict[str, Any] = {
 # 60% of the population) and stays unbalanced.
 R182_ARRIVAL_BALANCE_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_gate.py; grid = heavy_beta/heavy_poisson "
+        "extensions/legacy_5g/tools/perturb_arrival_balance_gate.py; grid = heavy_beta/heavy_poisson "
         "x phi {0, 0.5, 0.75, 1.0} x seeds 42..46, 300 sf, mode = balance4 "
         "(device_idx mod mcg_ctu_slots), realloc = False, budget_constant; 40 "
         "cells, wall 227 s (full re-run after verdict split), issues = 0; "
@@ -6202,8 +6202,8 @@ R182_ARRIVAL_BALANCE_GATE: Dict[str, Any] = {
         "phi=0 anchor on gb_total_5g AND e2e aos_cqf; audit offered totals equal "
         "the R173 same-(scenario,phi,seed) rows under every phase - flow counts "
         "are phase-independent by construction); evidence "
-        "logs/perturb_arrival_balance_gate.json + logs/arrival_balance_summary."
-        "json/md (tools/paper_arrival_balance_summary.py)."
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_gate.json + artifacts/legacy_5g/logs/arrival_balance_summary."
+        "json/md (extensions/legacy_5g/tools/paper_arrival_balance_summary.py)."
     ),
     "method": (
         "Same driver as R173 run_static_e2e_cell (production code untouched); "
@@ -6241,16 +6241,16 @@ R182_ARRIVAL_BALANCE_GATE: Dict[str, Any] = {
         "result: no randomisation is needed at all.  Standard G2/G5/G6 wording, "
         "Sec.14.2 C2'/C5' and manuscript contribution list are updated to the "
         "ABP mechanism claim; the 1000-sf x 5-run main-point upgrade (R182b, "
-        "logs/perturb_arrival_balance_gate_1000sf.json, 30 cells / wall 549.7 s / "
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_gate_1000sf.json, 30 cells / wall 549.7 s / "
         "issues = 0, U1-U3 PASS) is closed; light/mid population extension remains the "
         "only scheduled robustness item."
     ),
     "impact": (
         "read_only_probe_no_production_change (phase_mode additive as EXTENDED "
-        "mode; tools/perturb_arrival_balance_gate.py + tools/paper_arrival_"
-        "balance_summary.py + logs/perturb_arrival_balance_gate.json + "
-        "logs/arrival_balance_summary.json/md + tools/perturb_arrival_balance_"
-        "gate_1000sf.py + logs/perturb_arrival_balance_gate_1000sf.json (R182b); "
+        "mode; extensions/legacy_5g/tools/perturb_arrival_balance_gate.py + extensions/legacy_5g/tools/paper_arrival_"
+        "balance_summary.py + artifacts/legacy_5g/logs/perturb_arrival_balance_gate.json + "
+        "artifacts/legacy_5g/logs/arrival_balance_summary.json/md + extensions/legacy_5g/tools/perturb_arrival_balance_"
+        "gate_1000sf.py + artifacts/legacy_5g/logs/perturb_arrival_balance_gate_1000sf.json (R182b); "
         "standard v0.16 Sec.2 G2/G5/G6 + "
         "Sec.14.2 + Sec.15.3; manuscript v3.7 title/C2'/Sec.III-F/V/VI/VII-F + "
         "G0 268 tokens 0 diffs; roadmap "
@@ -6270,16 +6270,16 @@ R182_ARRIVAL_BALANCE_GATE: Dict[str, Any] = {
 # all K slots for ANY index<->class pairing (per-class per-slot deviation
 # <= 1).  order_mode probes ("random"/"grouped"/"residue", same period
 # multiset, hence identical conservation/identity) are added to
-# tools/perturb_load_phase_control.py::from_generator and threaded through
+# extensions/legacy_5g/tools/perturb_load_phase_control.py::from_generator and threaded through
 # run_static_e2e_cell.
 R182C_ARRIVAL_BALANCE_CLASS_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_class_gate.py; grid = heavy_beta/"
+        "extensions/legacy_5g/tools/perturb_arrival_balance_class_gate.py; grid = heavy_beta/"
         "heavy_poisson x phi {0.5, 0.75, 1.0} x seeds 42..46, 300 sf, mode = "
         "balance_class (in-class rank mod mcg_ctu_slots), realloc = False, "
         "order_mode = random; 30 cells, wall 175.6 s, issues = 0; U1-U4 PASS; "
-        "evidence logs/perturb_arrival_balance_class_gate.json + logs/"
-        "arrival_balance_class_summary.json/md (tools/paper_arrival_balance_"
+        "evidence artifacts/legacy_5g/logs/perturb_arrival_balance_class_gate.json + artifacts/legacy_5g/logs/"
+        "arrival_balance_class_summary.json/md (extensions/legacy_5g/tools/paper_arrival_balance_"
         "class_summary.py)."
     ),
     "method": (
@@ -6303,7 +6303,7 @@ R182C_ARRIVAL_BALANCE_CLASS_GATE: Dict[str, Any] = {
         "balance_class per-class per-slot maxdev = 1 under random/grouped/"
         "residue orderings; balance4 maxdev = 2-4 (random), 1 (grouped), "
         "9-21 (residue) - the index-mod rule's per-class mix is expectation-"
-        "only.  (4) Residue-ordering e2e probe (logs/perturb_arrival_ordering_"
+        "only.  (4) Residue-ordering e2e probe (artifacts/legacy_5g/logs/perturb_arrival_ordering_"
         "probe.json, 40 cells / wall 226.5 s): P1 residue balance_class - "
         "residue balance4 = +16/+67/+62/+76 (all positive; Poisson phi0.75 "
         "+62+-49 CI excluding 0); P2 residue balance_class - random-order "
@@ -6326,9 +6326,9 @@ R182C_ARRIVAL_BALANCE_CLASS_GATE: Dict[str, Any] = {
     "impact": (
         "read_only_probe_no_production_change (phase_mode balance_class "
         "additive as EXTENDED mode + order_mode additive default 'random'; "
-        "tools/perturb_load_phase_control.py / perturb_static_e2e_gate.py "
-        "default paths bit-identical; new gates tools/perturb_arrival_balance_"
-        "class_gate.py / tools/perturb_arrival_ordering_probe.py + logs/"
+        "extensions/legacy_5g/tools/perturb_load_phase_control.py / perturb_static_e2e_gate.py "
+        "default paths bit-identical; new gates extensions/legacy_5g/tools/perturb_arrival_balance_"
+        "class_gate.py / extensions/legacy_5g/tools/perturb_arrival_ordering_probe.py + artifacts/legacy_5g/logs/"
         "perturb_arrival_balance_class_gate.json / perturb_arrival_ordering_"
         "probe.json + arrival_balance_class_summary.json/md; manuscript "
         "Sec.III-F/V wording; standard v0.16 changelog; G0 tokens extension; "
@@ -6345,11 +6345,11 @@ R182C_ARRIVAL_BALANCE_CLASS_GATE: Dict[str, Any] = {
 # x seeds 42..46, 300 sf, 40 cells.
 R182D_ABP_LOADDIM_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_loaddim_gate.py; grid = light 10k / "
+        "extensions/legacy_5g/tools/perturb_arrival_balance_loaddim_gate.py; grid = light 10k / "
         "mid 25k x beta/poisson x phi {0.75, 1.0} x seeds 42..46, 300 sf, "
         "mode = balance4, realloc = False, num_devices = 10000/25000 "
         "(R180 driver); wall_total_s = 100.9 s, issues = 0; evidence "
-        "logs/perturb_arrival_balance_loaddim_gate.json"
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_loaddim_gate.json"
     ),
     "method": (
         "Same driver as R173/R180 run_static_e2e_cell with num_devices "
@@ -6377,7 +6377,7 @@ R182D_ABP_LOADDIM_GATE: Dict[str, Any] = {
     ),
     "impact": (
         "read_only_probe_no_production_change (new gate + "
-        "logs/perturb_arrival_balance_loaddim_gate.json; chain step r182d "
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_loaddim_gate.json; chain step r182d "
         "(25->26 steps); repro_time_table 19->20 rows; manuscript C2'/"
         "Sec.VI wording; standard/roadmap changelog R182d)"
     ),
@@ -6400,15 +6400,15 @@ R182D_ABP_LOADDIM_GATE: Dict[str, Any] = {
 # construction theorem, not a statistical one.
 R182E_DUAL_BALANCE_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_dual_gate.py; phase_mode = "
-        "balance_dual (EXTENDED, tools/perturb_load_phase_control.py "
+        "extensions/legacy_5g/tools/perturb_arrival_balance_dual_gate.py; phase_mode = "
+        "balance_dual (EXTENDED, extensions/legacy_5g/tools/perturb_load_phase_control.py "
         "_dual_balanced_slots); grid A = heavy_beta/heavy_poisson x phi "
         "{0.5, 0.75, 1.0} x seeds 42..46, 300 sf, order_mode = random (30 "
         "cells); grid B = same scenarios x phi {0.75, 1.0} x seeds 42..46, "
         "order_mode = residue (20 cells); realloc = False, budget_constant; "
         "50 cells, wall 233.8 s, issues = 0; evidence "
-        "logs/perturb_arrival_balance_dual_gate.json + logs/"
-        "arrival_balance_dual_summary.json/md (tools/paper_arrival_balance_"
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_dual_gate.json + artifacts/legacy_5g/logs/"
+        "arrival_balance_dual_summary.json/md (extensions/legacy_5g/tools/paper_arrival_balance_"
         "dual_summary.py)."
     ),
     "method": (
@@ -6458,8 +6458,8 @@ R182E_DUAL_BALANCE_GATE: Dict[str, Any] = {
     ),
     "impact": (
         "read_only_probe_no_production_change (new EXTENDED phase_mode + "
-        "helper in tools/perturb_load_phase_control.py; new gate + summary + "
-        "logs/perturb_arrival_balance_dual_gate.json + logs/"
+        "helper in extensions/legacy_5g/tools/perturb_load_phase_control.py; new gate + summary + "
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_dual_gate.json + artifacts/legacy_5g/logs/"
         "arrival_balance_dual_summary.json/md; R170 audit grid untouched; "
         "chain step r182e/sum-r182e; repro_time_table row; manuscript "
         "Sec.III-F/I-E; standard/roadmap changelog R182e)"
@@ -6481,15 +6481,15 @@ R182E_DUAL_BALANCE_GATE: Dict[str, Any] = {
 # mechanism choice dominate execution fidelity?
 R183_BALANCE_COVERAGE_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_balance_coverage_gate.py; phase_mode = "
-        "balance_dual_cover / balance4_cover (EXTENDED, tools/"
+        "extensions/legacy_5g/tools/perturb_balance_coverage_gate.py; phase_mode = "
+        "balance_dual_cover / balance4_cover (EXTENDED, extensions/legacy_5g/tools/"
         "perturb_load_phase_control.py; the balance4_cover mode was routed to "
         "the mod-K table in R183 -- it previously fell through to the DBP "
         "table); grid = heavy_beta/heavy_poisson x phi {0.75, 1.0} x cover "
         "{0.0, 0.25, 0.5, 0.75, 0.9, 1.0} x seeds 42..46, 300 sf, realloc = "
         "False, budget_constant; 240 cells, wall 1020 s, issues = 0; "
-        "evidence logs/perturb_balance_coverage_gate.json + logs/"
-        "balance_coverage_summary.json/md (tools/paper_balance_coverage_"
+        "evidence artifacts/legacy_5g/logs/perturb_balance_coverage_gate.json + artifacts/legacy_5g/logs/"
+        "balance_coverage_summary.json/md (extensions/legacy_5g/tools/paper_balance_coverage_"
         "summary.py)."
     ),
     "method": (
@@ -6537,10 +6537,10 @@ R183_BALANCE_COVERAGE_GATE: Dict[str, Any] = {
     ),
     "impact": (
         "read_only_probe_no_production_change (EXTENDED phase modes + "
-        "additive coverage draws; one mode-routing fix in tools/"
+        "additive coverage draws; one mode-routing fix in extensions/legacy_5g/tools/"
         "perturb_load_phase_control.py for balance4_cover, EXTENDED only, "
-        "official grids untouched; new gate + summary + logs/"
-        "perturb_balance_coverage_gate.json + logs/balance_coverage_summary."
+        "official grids untouched; new gate + summary + artifacts/legacy_5g/logs/"
+        "perturb_balance_coverage_gate.json + artifacts/legacy_5g/logs/balance_coverage_summary."
         "json/md; chain step r183/sum-r183; repro_time_table row; manuscript "
         "Sec.V-C; standard/roadmap changelog R183)"
     ),
@@ -6556,14 +6556,14 @@ R183_BALANCE_COVERAGE_GATE: Dict[str, Any] = {
 # universes, adversarial numbering families and adversarial censuses.  R184 is
 # a simulation-free STRUCTURAL gate over that parameter space: it re-uses the
 # production implementations (balance4 = index mod k, balance_class = in-class
-# rank mod k, _dual_balanced_slots / DBP from tools/perturb_load_phase_control.
+# rank mod k, _dual_balanced_slots / DBP from extensions/legacy_5g/tools/perturb_load_phase_control.
 # py, whose new universe / class_order parameters default to the R182e table
 # bitwise) and asserts the F1/F2 bounds by direct counting over the slot
 # vectors.  No e2e simulation is involved; the e2e anchor stays K = 4 and the
 # gate closes the K-generalisation wording gap with counting evidence.
 R184_KSWEEP_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_ksweep_gate.py; structural grid = "
+        "extensions/legacy_5g/tools/perturb_arrival_balance_ksweep_gate.py; structural grid = "
         "k in {2,3,4,5,6,8,16,32} x 5 period universes ({1,2}, {1,2,5}, {2,5}, "
         "{2,5,11}, {1,2,5,11,20}) x 4 census shapes (uniform / real_heavy "
         "(probs 0.3/0.6/0.1 on {1,2,5}) / dominant (80% in one class) / "
@@ -6571,7 +6571,7 @@ R184_KSWEEP_GATE: Dict[str, Any] = {
         "k-1)) x 4 numbering orderings (random / grouped / residue / blocked) "
         "x 10 draws, N random in 1..40000 -> 5120 cells, in-log wall_total_s = "
         "102.1 s, generated 2026-09-04 06:49:01; evidence "
-        "logs/perturb_arrival_balance_ksweep_gate.json."
+        "artifacts/legacy_5g/logs/perturb_arrival_balance_ksweep_gate.json."
     ),
     "method": (
         "Direct counting over the slot vectors returned by the production "
@@ -6616,8 +6616,8 @@ R184_KSWEEP_GATE: Dict[str, Any] = {
     "impact": (
         "read_only_probe_no_production_change (two optional parameters - "
         "universe, class_order - added to the _dual_balanced_slots helper in "
-        "tools/perturb_load_phase_control.py; defaults reproduce the R182e "
-        "table bitwise, official grids untouched; new gate + logs/"
+        "extensions/legacy_5g/tools/perturb_load_phase_control.py; defaults reproduce the R182e "
+        "table bitwise, official grids untouched; new gate + artifacts/legacy_5g/logs/"
         "perturb_arrival_balance_ksweep_gate.json; chain step r184; "
         "repro_time_table row; manuscript Sec.III-F propositional block + "
         "covering sentence; standard/roadmap changelog R184)"
@@ -6629,7 +6629,7 @@ R184_KSWEEP_GATE: Dict[str, Any] = {
 # -- R185 (2026-09-04): membership-change maintenance via the O(P*K) index --
 # P5 / Section VII-D claim that a join/leave needs only a census re-index and
 # no O(N) phase-table rewrite, but the claim was not implemented or measured.
-# R185 closes it with two additive helpers in tools/perturb_load_phase_control.
+# R185 closes it with two additive helpers in extensions/legacy_5g/tools/perturb_load_phase_control.
 # py (dbp_index_from_counts / dbp_slot_of): DBP's per-device slot is an O(1)
 # on-demand function of (class, in-class rank) plus the per-class residual
 # choice tuple; the residual choices depend only on the per-class census, so a
@@ -6639,11 +6639,11 @@ R184_KSWEEP_GATE: Dict[str, Any] = {
 # numbering) plus a large-population end-of-list scenario.
 R185_CHURN_INDEX_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_churn_index_gate.py; 20 churn streams "
+        "extensions/legacy_5g/tools/perturb_arrival_balance_churn_index_gate.py; 20 churn streams "
         "(k = 4 and 8 x 10 seq, N ~= 3000, 300 random-position join/leave ops "
         "each = 6000 ops, real_heavy {1,2,5}, residue numbering) + 1 scale "
         "scenario (k = 4, N ~= 30000, 200 end-of-list ops); in-log wall = "
-        "36.3 s; evidence logs/perturb_arrival_balance_churn_index_gate.json."
+        "36.3 s; evidence artifacts/legacy_5g/logs/perturb_arrival_balance_churn_index_gate.json."
     ),
     "method": (
         "Each op recomputes the O(P*K) census index from the changed counts, "
@@ -6682,8 +6682,8 @@ R185_CHURN_INDEX_GATE: Dict[str, Any] = {
     ),
     "impact": (
         "read_only_probe_no_production_change (two additive helpers in "
-        "tools/perturb_load_phase_control.py, defaults reproduce the "
-        "R182e/R184 behaviour; new gate + logs/"
+        "extensions/legacy_5g/tools/perturb_load_phase_control.py, defaults reproduce the "
+        "R182e/R184 behaviour; new gate + artifacts/legacy_5g/logs/"
         "perturb_arrival_balance_churn_index_gate.json; chain step r185; "
         "repro_time_table row; manuscript Sec.III-F/Sec.VII-D wording; "
         "standard/roadmap changelog R185)"
@@ -6708,10 +6708,10 @@ R185_CHURN_INDEX_GATE: Dict[str, Any] = {
 # _dual_balanced_slots device-level table with its rate view.
 R186_RATECOST_GATE: Dict[str, Any] = {
     "design": (
-        "tools/perturb_arrival_balance_ratecost_gate.py; 460 cells (k in "
+        "extensions/legacy_5g/tools/perturb_arrival_balance_ratecost_gate.py; 460 cells (k in "
         "{2,3,4,8,16} x universes {1,2,5}/{1,2}/{2,5} x shapes real_heavy/"
         "uniform/dominant/rate_dominant x 10 draws, N uniform in 40..40000); "
-        "in-log wall = 8.2 s; evidence logs/perturb_arrival_balance_"
+        "in-log wall = 8.2 s; evidence artifacts/legacy_5g/logs/perturb_arrival_balance_"
         "ratecost_gate.json."
     ),
     "method": (
@@ -6745,12 +6745,12 @@ R186_RATECOST_GATE: Dict[str, Any] = {
         "margin in that interval loses arrivals under SRp and nothing under "
         "DBP.  Manuscript Sec.III-F adds the P6 block (rate-domain "
         "class-grouping penalty) with the two numeric tokens (1.94x, "
-        "1.01x, unique source logs/perturb_arrival_balance_ratecost_gate."
+        "1.01x, unique source artifacts/legacy_5g/logs/perturb_arrival_balance_ratecost_gate."
         "json, registered in G0); assumptions R186 entry; roadmap/standard "
         "changelog R186."
     ),
     "impact": (
-        "read_only_probe_no_production_change (new gate + logs/perturb_"
+        "read_only_probe_no_production_change (new gate + artifacts/legacy_5g/logs/perturb_"
         "arrival_balance_ratecost_gate.json; manuscript Sec.III-F P6 block; "
         "G0 token extension; standard/roadmap changelog R186)"
     ),
@@ -6764,10 +6764,10 @@ R187_GATEWAY_WCTT_UTILIZATION_ADJUDICATION: Dict[str, Any] = {
         "用户要求把创新点从'可辩护'推向'毫无疑问'(算法/机制层)。评估提出两条升级"
         "路径: 路径2 = ABP 可证 WCTT 界 (C7 候选); 路径1 = AoS 索引准入 (C6 候选)。"
         "本轮预注册执行路径2, 并以探针1顺带检验路径1的前提。推导草案+诚实裁决: "
-        "docs/wctt_bound_derivation_R187.md。"
+        "docs/design/legacy_5g/wctt_bound_derivation_R187.md。"
     ),
     "probe_1_production_regime": (
-        "tools/perturb_wctt_bound_probe.py + logs/perturb_wctt_bound_probe.json "
+        "extensions/legacy_5g/tools/perturb_wctt_bound_probe.py + artifacts/legacy_5g/logs/perturb_wctt_bound_probe.json "
         "(48 格: heavy x phi{0,0.5,0.75,1.0} x {balance4,slot0} x seeds{42,43,44}, "
         "300sf)。预注册 W-V1..V4。冒烟(8 格 sf=60)先行: W-V1/W-V3 PASS 但界恒真"
         "不绑定 (W<=2 vs 界 23); W-V2 FAIL — 对齐不产生网关排队, 相位坍缩在 5G "
@@ -6775,7 +6775,7 @@ R187_GATEWAY_WCTT_UTILIZATION_ADJUDICATION: Dict[str, Any] = {
         "按设计仅全量 enforce。全量证据见 JSON。"
     ),
     "probe_2_saturated_regime": (
-        "tools/perturb_gateway_utilization_probe.py + logs/perturb_gateway_"
+        "extensions/legacy_5g/tools/perturb_gateway_utilization_probe.py + artifacts/legacy_5g/logs/perturb_gateway_"
         "utilization_probe.json (40 格: heavy x phi{0.75,1.0} x {det_hi_align,"
         "det_hi_bal} x seeds 42..46, 300sf, R179 run_det_cell + r142 shim 捕获"
         "arrivals + R143 已验证重放引擎扩展 cap/stale 计数)。预注册 V-U1..V-U5。"
@@ -6807,7 +6807,7 @@ R187_GATEWAY_WCTT_UTILIZATION_ADJUDICATION: Dict[str, Any] = {
     ),
     "impact": (
         "read_only_probes_no_production_change (2 probes + 2 logs JSON + "
-        "docs/wctt_bound_derivation_R187.md 诚实裁决版; 正文 §III-E/§VI 增补"
+        "docs/design/legacy_5g/wctt_bound_derivation_R187.md 诚实裁决版; 正文 §III-E/§VI 增补"
         "建议待写作轮)"
     ),
     "resolution": "r187_gateway_wctt_falsified_freshness_cap_confirmed_2026_09_04",
@@ -6819,7 +6819,7 @@ R188_GB_RESCUE_AND_GATEWAY_EDF_ADJUDICATION: Dict[str, Any] = {
     "design": (
         "执行 R187 §2.4 裁决建议 (5G GB 救援层 EDF 重传调度), 并补上 R187 未测的"
         "网关'服务顺序'自由度 (R187 只关闭了网关'准入': R149/R150/W<=2)。预注册"
-        "探针 tools/perturb_gb_edf_probe.py (判据 V0-V8 全文在 docstring, 全量"
+        "探针 extensions/legacy_5g/tools/perturb_gb_edf_probe.py (判据 V0-V8 全文在 docstring, 全量"
         "运行前落盘): 5G 层臂 A0 polling(生产)/A1 EDF(最早绝对 deadline)/A2 "
         "SAVE(救援后 slack 降序, 可救优先) — monkeypatch eligible 排序, agent "
         "动作与 GF 实现跨臂逐位一致 (per-subframe RNG 恢复 + 观测跟随 A0); 网关"
@@ -6827,10 +6827,10 @@ R188_GB_RESCUE_AND_GATEWAY_EDF_ADJUDICATION: Dict[str, Any] = {
         "min(gw_arrival+2, e2e deadline) 升序服务 + 到达即清不可行流); 叠加 A2xG1;"
         "MCG 轨道在 G0/G1 下配对重放。网格 {poisson,beta}_heavy x seeds 42..46 x "
         "300sf, calibration agent, r142 5G 阶段语义。机制推导+预注册+裁决: "
-        "docs/gb_edf_scheduling_R188.md。"
+        "docs/design/legacy_5g/gb_edf_scheduling_R188.md。"
     ),
     "premise": (
-        "V0 容量绑定前提 PASS (结构性冒烟 tools/_smoke_gb_capacity.py 先行): PoH "
+        "V0 容量绑定前提 PASS (结构性冒烟 archive/legacy_5g/tools/_smoke_gb_capacity.py 先行): PoH "
         "22.2%/BeH 55.7% 的 GB 调用 eligible>gb_capacity (容量 4-12/CG) — 5G 侧"
         "选择杠杆结构性存在, 探针非空转。"
     ),
@@ -6868,9 +6868,9 @@ R188_GB_RESCUE_AND_GATEWAY_EDF_ADJUDICATION: Dict[str, Any] = {
         "claim ('freshness-aware EDF bridge injection')。"
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_gb_edf_probe.py + "
-        "tools/_smoke_gb_capacity.py + logs/perturb_gb_edf_probe{,_smoke}.json + "
-        "docs/gb_edf_scheduling_R188.md; 正文/标准/roadmap 同步待采纳决策)"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_gb_edf_probe.py + "
+        "archive/legacy_5g/tools/_smoke_gb_capacity.py + artifacts/legacy_5g/logs/perturb_gb_edf_probe{,_smoke}.json + "
+        "docs/design/legacy_5g/gb_edf_scheduling_R188.md; 正文/标准/roadmap 同步待采纳决策)"
     ),
     "resolution": "r188_5g_selection_null_gateway_fedf_strong_2026_09_04",
 }
@@ -6881,7 +6881,7 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
     "design": (
         "用户批准 R188 采纳路径后执行。架构决策: f-EDF 按 ABP 同款架构进入创新"
         "轨 (eval 门+登记+正文 claim), 复现轨 _select_batch_unbiased 保持论文忠实"
-        "不动 (硬约束: 复现只用论文公开方法)。预注册探针 tools/perturb_fedf_"
+        "不动 (硬约束: 复现只用论文公开方法)。预注册探针 extensions/legacy_5g/tools/perturb_fedf_"
         "extension_gate.py (判据 S1-V1/S2-V1..V3/S3-V1..V4 全文在 docstring, 全量"
         "运行前落盘), 三阶段: S1 light 无害性 (agent 轨 {PoL,BeL} x 300sf x seeds"
         " 42..46); S3 ABP x f-EDF 叠加 (static 守恒轨 phi=0.75 x phase{slot0,"
@@ -6889,7 +6889,7 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
         "run_static_e2e_cell, G0 与 R173/R182 已登记行逐位可比); S2 heavy 1000sf"
         "稳定性 (agent 轨 seeds 42..46)。R188 探针 run_5g_stage 增加默认不变的"
         "arms 子集参数 (R180/R181 对 run_static_e2e_cell 的同款扩展先例, A0-only"
-        " arrivals 与全臂调用逐位一致)。结果: docs/gb_edf_scheduling_R188.md §5。"
+        " arrivals 与全臂调用逐位一致)。结果: docs/design/legacy_5g/gb_edf_scheduling_R188.md §5。"
     ),
     "s1_light": (
         "S1-V1 PASS 且超出无害预期: PoL +11.0 [8.4,13.6] retention 0.951->1.000;"
@@ -6928,8 +6928,8 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
         "机制正贡献 (两层确定性修复叙事的网关侧)。"
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_fedf_extension_gate."
-        "py + logs/perturb_fedf_extension_gate{,_smoke}.json + docs/gb_edf_"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_fedf_extension_gate."
+        "py + artifacts/legacy_5g/logs/perturb_fedf_extension_gate{,_smoke}.json + docs/gb_edf_"
         "scheduling_R188.md §5 + run_5g_stage arms 参数扩展默认不变)"
     ),
     "resolution": "r189_fedf_adopted_innovation_track_composes_2026_09_04",
@@ -6940,7 +6940,7 @@ R189_FEDF_ADOPTION_EXTENSION_GATE: Dict[str, Any] = {
 R190_FEDF_BRIDGE_OPTIMALITY_THEOREM: Dict[str, Any] = {
     "design": (
         "用户要求创新点达到 TCCN 算法/机制级别。把 C8 从'经验验证的排序规则'升格为"
-        "可证明最优: docs/fedf_optimality_R190.md 给出模型归约(时隙批服务桥: 单位"
+        "可证明最优: docs/design/legacy_5g/fedf_optimality_R190.md 给出模型归约(时隙批服务桥: 单位"
         "作业 + release r_f + 有效到期 e_f=min(r_f+2, l_f); deadline_miss=0/purge~0"
         "实证支持 freshness 窗先绑定 -> agreeable deadlines)、定理 1(交换论证: 每槽"
         "服务 e_f 最小的 <=C 个可服务 pending 流, 对任意到达序列最大化按期服务数)、"
@@ -6951,8 +6951,8 @@ R190_FEDF_BRIDGE_OPTIMALITY_THEOREM: Dict[str, Any] = {
         "交换论证; 双约束塌缩 + 过载 regime + 容量证书为本文新增。"
     ),
     "verification": (
-        "预注册探针 tools/r190_fedf_optimality_verify.py (判据 V1-V4 运行前落盘) "
-        "-> logs/r190_fedf_optimality_verify.json (40 格 = R189 S3 六格 x seeds "
+        "预注册探针 extensions/legacy_5g/tools/r190_fedf_optimality_verify.py (判据 V1-V4 运行前落盘) "
+        "-> artifacts/legacy_5g/logs/r190_fedf_optimality_verify.json (40 格 = R189 S3 六格 x seeds "
         "42..46 + R188 heavy agent 两场景 x seeds 42..46, 300sf, wall 167.4s; "
         "离线最优 = scipy maximum_bipartite_matching, 流 x 槽副本 x C)。"
     ),
@@ -6975,8 +6975,8 @@ R190_FEDF_BRIDGE_OPTIMALITY_THEOREM: Dict[str, Any] = {
         "Q11/§VII-C 刷新 (P2), PNG 嵌入/模板/盲测 (P2)。"
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/r190_fedf_optimality_verify."
-        "py + logs/r190_fedf_optimality_verify{,_smoke}.json + docs/fedf_"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/r190_fedf_optimality_verify."
+        "py + artifacts/legacy_5g/logs/r190_fedf_optimality_verify{,_smoke}.json + docs/fedf_"
         "optimality_R190.md + 正文/标准/G0 同步)"
     ),
     "resolution": "r190_fedf_provably_optimal_40of40_capacity_certificate_2026_09_04",
@@ -6987,8 +6987,8 @@ R190_FEDF_BRIDGE_OPTIMALITY_THEOREM: Dict[str, Any] = {
 R191_FEDF_STACKING_FULLGRID_UPGRADE: Dict[str, Any] = {
     "design": (
         "关闭 R190 裁决登记的 P1 缺口: composes 判定此前仅 300sf x phi0.75 单格"
-        "(自家 G3 标准要求主判词点 1000sf)。预注册探针 tools/r191_fedf_stacking_"
-        "fullgrid.py (判据 V1-V8 运行前落盘) -> logs/r191_fedf_stacking_fullgrid."
+        "(自家 G3 标准要求主判词点 1000sf)。预注册探针 extensions/legacy_5g/tools/r191_fedf_stacking_"
+        "fullgrid.py (判据 V1-V8 运行前落盘) -> artifacts/legacy_5g/logs/r191_fedf_stacking_fullgrid."
         "json: Stage A static 守恒轨 90 格 ({beta,poisson}_heavy x phi{0.5,0.75,"
         "1.0} x 相位{aligned,random,abp} x seeds 42..46, 1000sf; G0 经包裹重放与"
         " G1 同格配对, 离线最优/定理 EDF/容量证书用 R190 机制); Stage B light "
@@ -7021,8 +7021,8 @@ R191_FEDF_STACKING_FULLGRID_UPGRADE: Dict[str, Any] = {
     "integration": (
         "正文 §III-G 追加 1000sf phi 网格段 (12/12 CI 排除 0, 90/90 定理逐位, "
         "all-90 无害, 证书平坦 + corr 0.94) + Fig.15 (两层修复瀑布 + phi 网格"
-        "叠加, tools/paper_fedf_fig15.py -> figures/paper_d13/fig15_fedf_two_"
-        "layer.png + logs/fedf_fig15_summary.json, 数字 token 不取自图); 红队 "
+        "叠加, extensions/legacy_5g/tools/paper_fedf_fig15.py -> artifacts/legacy_5g/figures/paper_d13/fig15_fedf_two_"
+        "layer.png + artifacts/legacy_5g/logs/fedf_fig15_summary.json, 数字 token 不取自图); 红队 "
         "Q11 刷新 (AoS 准入空转但桥服务顺序为真实杠杆) + Q13 新增 (EDF 教科书"
         "定位: 不同模型/独立交换论证/容量证书); 标准 §11 问题清单 12->13 + "
         "§15.4 第 11 条源登记 + §15.5 第 2/6 项更新; G0 verify_manuscript_"
@@ -7031,9 +7031,9 @@ R191_FEDF_STACKING_FULLGRID_UPGRADE: Dict[str, Any] = {
         "fig15); roadmap rev18 十五度追记。"
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/r191_fedf_stacking_fullgrid."
-        "py + tools/paper_fedf_fig15.py + logs/r191_fedf_stacking_fullgrid{,_smoke}"
-        ".json + logs/fedf_fig15_summary.json + 链/时长表扩展 + 红队/标准/正文同步)"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/r191_fedf_stacking_fullgrid."
+        "py + extensions/legacy_5g/tools/paper_fedf_fig15.py + artifacts/legacy_5g/logs/r191_fedf_stacking_fullgrid{,_smoke}"
+        ".json + artifacts/legacy_5g/logs/fedf_fig15_summary.json + 链/时长表扩展 + 红队/标准/正文同步)"
     ),
     "resolution": "r191_composes_full_phi_axis_inflow_scaled_certificate_2026_09_04",
 }
@@ -7052,9 +7052,9 @@ R191_FEDF_STACKING_FULLGRID_UPGRADE: Dict[str, Any] = {
 # (Table V.2) 机会损失反事实表 vs 无阈值规则后悔恒 0。
 R192_INPUT_FREE_DOMINANCE_AND_ESTIMATOR: Dict[str, Any] = {
     "design": (
-        "用户要求创新点继续突破并完美达到 TCCN 标准。预注册探针 tools/"
+        "用户要求创新点继续突破并完美达到 TCCN 标准。预注册探针 extensions/legacy_5g/tools/"
         "perturb_phi_estimator_gate.py (判词 A1-A3/B1-B5/C1 运行前落盘) -> "
-        "logs/perturb_phi_estimator_gate.json: Stage A 54 格 300sf 5-seed "
+        "artifacts/legacy_5g/logs/perturb_phi_estimator_gate.json: Stage A 54 格 300sf 5-seed "
         "(balance4, realloc=False, R173/R180/R182/R182d 同驱动; A2=φ0 锚点与 "
         "R180 base 逐位; A3=audit 与同 (tier,law,φ,seed) base 参考行守恒); "
         "Stage B 估计器网格 {beta,poisson}x{light,mid,heavy}xφ{0,0.25,0.5,"
@@ -7099,8 +7099,8 @@ R192_INPUT_FREE_DOMINANCE_AND_ESTIMATOR: Dict[str, Any] = {
         "与复跑; roadmap changelog R192。"
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_phi_estimator_"
-        "gate.py + logs/perturb_phi_estimator_gate.json + 正文/红队/标准/"
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_phi_estimator_"
+        "gate.py + artifacts/legacy_5g/logs/perturb_phi_estimator_gate.json + 正文/红队/标准/"
         "roadmap/G0 同步)"
     ),
     "resolution": "r192_input_free_dominance_exact_estimator_2026_09_06",
@@ -7116,8 +7116,8 @@ R192_INPUT_FREE_DOMINANCE_AND_ESTIMATOR: Dict[str, Any] = {
 #   offset+1              全部子帧戳 +1 (可校准时钟偏移, 预测无害)。
 R193_ESTIMATOR_CORRUPTION_ROBUSTNESS: Dict[str, Any] = {
     "design": (
-        "预注册探针 tools/perturb_phi_estimator_robustness_gate.py (判词 "
-        "W1-W5 运行前落盘于 docstring) -> logs/perturb_phi_estimator_"
+        "预注册探针 extensions/legacy_5g/tools/perturb_phi_estimator_robustness_gate.py (判词 "
+        "W1-W5 运行前落盘于 docstring) -> artifacts/legacy_5g/logs/perturb_phi_estimator_"
         "robustness_gate.json: 网格 = R192 Stage-B 逐位重放 {beta,poisson}x"
         "{light,mid,heavy}xφ{0,0.25,0.5,0.75,1.0}xseeds 42..46 = 150 格; "
         "臂 = clean/drop{.05,.10,.20}/stamp{.05,.10,.20}/offset+1 (损坏 RNG "
@@ -7161,8 +7161,8 @@ R193_ESTIMATOR_CORRUPTION_ROBUSTNESS: Dict[str, Any] = {
         "入 r193; G0 扩展 (若正文引用具体数字); roadmap changelog R193。"
     ),
     "impact": (
-        "read_only_probe_no_production_change (tools/perturb_phi_estimator_"
-        "robustness_gate.py + logs/perturb_phi_estimator_robustness_gate.json "
+        "read_only_probe_no_production_change (extensions/legacy_5g/tools/perturb_phi_estimator_"
+        "robustness_gate.py + artifacts/legacy_5g/logs/perturb_phi_estimator_robustness_gate.json "
         "+ 正文/红队/标准/roadmap 同步)"
     ),
     "resolution": "r193_estimator_corruption_robustness_2026_09_07",
@@ -7187,10 +7187,10 @@ R194_THEORY_HARDENING_CORRECTIONS: Dict[str, Any] = {
     "design": (
         "非实验性理论订正。触发于顶刊投稿前的独立数学复核（复核以随机相位"
         "分配 ~4.7e4 组 + 加权碰撞琴生不等式 162000 组随机拆分实证, 0 反例）。"
-        "订正范围: docs/paper_manuscript_draft.md (v4.1: 摘要/§V P0/贡献/"
-        "Theorem 2(ii))、docs/Q1_theoretical_foundations.md（Theorem A.1、"
-        "§3.4.2、§5.2 定理A.5→命题A.5）、docs/paper_innovation_roadmap.md"
-        "（rev22 支柱一/二/四）、docs/Q1_advancement_strategy_and_audit.md"
+        "订正范围: docs/design/legacy_5g/paper_manuscript_draft.md (v4.1: 摘要/§V P0/贡献/"
+        "Theorem 2(ii))、docs/design/legacy_5g/Q1_theoretical_foundations.md（Theorem A.1、"
+        "§3.4.2、§5.2 定理A.5→命题A.5）、docs/design/legacy_5g/paper_innovation_roadmap.md"
+        "（rev22 支柱一/二/四）、docs/reports/legacy_5g/Q1_advancement_strategy_and_audit.md"
         "（支柱一/二 + Q1 防守矩阵）。"
     ),
     "verdicts": (
@@ -7211,7 +7211,7 @@ R194_THEORY_HARDENING_CORRECTIONS: Dict[str, Any] = {
         "致命的硬伤；主动订正把攻击面收编为已澄清事实。"
     ),
     "integration": (
-        "G0 门禁 (tools/verify_manuscript_numbers.py) 不校验凸性/96.5/4.050/"
+        "G0 门禁 (extensions/legacy_5g/tools/verify_manuscript_numbers.py) 不校验凸性/96.5/4.050/"
         "5-nines 等 token（已核实），故本次订正不影响 443 tokens 0 diffs 基线；"
         "复跑 G0 确认仍 0 diffs。roadmap / 标准 changelog 同步。"
     ),
@@ -7228,12 +7228,12 @@ R194_THEORY_HARDENING_CORRECTIONS: Dict[str, Any] = {
 # 避免过度主张。
 R195_ABSTRACT_CONDENSATION_AND_EXTERNAL_VALIDITY: Dict[str, Any] = {
     "design": (
-        "纯编辑性变更。(1) docs/paper_manuscript_draft.md 摘要由 534 词压缩至 "
+        "纯编辑性变更。(1) docs/design/legacy_5g/paper_manuscript_draft.md 摘要由 534 词压缩至 "
         "260 词（保留全部 claim-critical 数字: -68.1%/-77.3%、<=3.050ms、"
         "K_max=3 包络 4.050ms、83.8%->26.1%、gap=0 40/40、+87.6%/+75.9%、"
         "92.9%、+27.2pp、-36.7%、+4.3%）; 被删的具体 CI token（+1121+-42 等）"
         "在正文 §I/§III-F 及表格中仍保留, 故 G0 全局 token 检查不受影响。"
-        "(2) docs/Q1_advancement_strategy_and_audit.md 新增 §六「外部效度评估与"
+        "(2) docs/reports/legacy_5g/Q1_advancement_strategy_and_audit.md 新增 §六「外部效度评估与"
         "补强计划」: L1 参数标准锚定 / L2 解析-仿真-文献对账 / L3 公开数据集回放 "
         "/ L4 真实试验床, 四级分层 + 阻塞条件 + 诚实边界（L1/L2 完成前禁止以"
         "'实测'指代仿真输出）。仅登记计划, 不伪造数据。"
@@ -7275,13 +7275,13 @@ R195_ABSTRACT_CONDENSATION_AND_EXTERNAL_VALIDITY: Dict[str, Any] = {
 #      等中性词(0 残留); 理论文档 §2.3 的 "<=3.0ms" 统一为 3.050ms。
 R196_SNC_RIGOR_PHASE_ONSET_EXTERNAL_VALIDITY: Dict[str, Any] = {
     "design": (
-        "文档+探针改动, 无生产模型改动. (1) docs/paper_manuscript_draft.md §V "
-        "Theorem 2(i) 与 docs/Q1_theoretical_foundations.md §2.2-2.3 重构 SNC "
-        "归因; (2) docs/Q1_theoretical_foundations.md 新增 §2.5 相位坍缩半解析"
-        "刻画; (3) docs/Q1_advancement_strategy_and_audit.md §六 L1 对照表 + L2 "
-        "结果; (4) 新探针 tools/q1_phase_onset_characterization.py 与 "
-        "tools/q1_gfnoma_analytic_crosscheck.py, 落盘 logs/q1_phase_onset_"
-        "characterization.json 与 logs/q1_gfnoma_analytic_crosscheck.json; "
+        "文档+探针改动, 无生产模型改动. (1) docs/design/legacy_5g/paper_manuscript_draft.md §V "
+        "Theorem 2(i) 与 docs/design/legacy_5g/Q1_theoretical_foundations.md §2.2-2.3 重构 SNC "
+        "归因; (2) docs/design/legacy_5g/Q1_theoretical_foundations.md 新增 §2.5 相位坍缩半解析"
+        "刻画; (3) docs/reports/legacy_5g/Q1_advancement_strategy_and_audit.md §六 L1 对照表 + L2 "
+        "结果; (4) 新探针 archive/legacy_5g/tools/q1_phase_onset_characterization.py 与 "
+        "archive/legacy_5g/tools/q1_gfnoma_analytic_crosscheck.py, 落盘 artifacts/legacy_5g/logs/q1_phase_onset_"
+        "characterization.json 与 artifacts/legacy_5g/logs/q1_gfnoma_analytic_crosscheck.json; "
         "(5) 手稿 §VII-D 第 9 条局限补 numerology 偏差说明; 23 处 measured 用词"
         "中性化。"
     ),
@@ -7306,13 +7306,13 @@ R196_SNC_RIGOR_PHASE_ONSET_EXTERNAL_VALIDITY: Dict[str, Any] = {
     ),
     "impact": (
         "doc_probe_no_production_change (无 simulation_v4/system_model 参数改动; "
-        "新探针只读 logs/conserved_regime_summary.json)"
+        "新探针只读 artifacts/legacy_5g/logs/conserved_regime_summary.json)"
     ),
     "resolution": "r196_snc_rigor_phase_onset_external_validity_2026_09_11",
 }
 
 # -- R197 (2026-09-11): 相位坍缩 onset 的闭式模型（零拟合常数 + 样本外验证）
-# 用户要求"做闭式 φ* 的建模"。基于 R173/R176 逐时隙审计数据（logs/perturb_
+# 用户要求"做闭式 φ* 的建模"。基于 R173/R176 逐时隙审计数据（artifacts/legacy_5g/logs/perturb_
 # static_e2e_gate_multiseed.json 的 audit.by_slot）:
 #   (1) 结构律 w0(phi) = 1/K + phi(1-1/K) 对全部 10 个 (律,phi) 单元成立,
 #       最大残差 0.0043 ⇒ 对齐 slot-0 负荷有闭式 M0(phi)=Lambda*w0(phi)。
@@ -7320,7 +7320,7 @@ R196_SNC_RIGOR_PHASE_ONSET_EXTERNAL_VALIDITY: Dict[str, Any] = {
 #   (3) 闭式 onset: phi*(thr)=(M0*/Lambda-1/K)/(1-1/K), M0* 为显式标量方程
 #       M0(1-q(M0)) = Lambda[1-(1-thr)q(Lambda/K)] 在 (1,Lambda] 的唯一根。
 #   零拟合常数: Lambda 实测(~49.7-50.1 flows/sf), N_CTU/K/K_max 来自平台参数。
-# 新探针 tools/q1_phase_onset_closedform.py → logs/q1_phase_onset_closedform.json。
+# 新探针 archive/legacy_5g/tools/q1_phase_onset_closedform.py → artifacts/legacy_5g/logs/q1_phase_onset_closedform.json。
 # 结果: 模型 gap vs 实测 gb gap 的 RMSE 0.030(beta)/0.026(poisson); onset 误差
 # (模型曲线) <=0.050、(闭式) <=0.060 (均 vs gb onset)。**新结论**: 5G 解码层
 # 近似律无关（由结构律 w0(phi) 支配: phi=0.25 时 gb gap 0.108 vs 0.096）,
@@ -7331,7 +7331,7 @@ R197_PHASE_ONSET_CLOSED_FORM: Dict[str, Any] = {
         "解析建模 + 新探针, 无生产改动。模型: 结构律 w0(phi) (实测精确) + 删尾碰撞"
         "响应 q(m) + 闭式 phi*(thr) (显式标量方程求根)。数据源: R173/R176 逐时隙"
         "审计 (perturb_static_e2e_gate_multiseed.json) + conserved_regime_summary"
-        ".json。文档: docs/Q1_theoretical_foundations.md §2.6 新增。"
+        ".json。文档: docs/design/legacy_5g/Q1_theoretical_foundations.md §2.6 新增。"
     ),
     "verdicts": (
         "S1 结构律最大残差 0.0043(10 单元) ✓; 模型 gap vs 实测 gb gap RMSE "
@@ -7349,8 +7349,8 @@ R197_PHASE_ONSET_CLOSED_FORM: Dict[str, Any] = {
         "(无正文数字 token 变更; 探针数字只在理论文档)。"
     ),
     "impact": (
-        "analytic_model_plus_probe_no_production_change (新 tools/q1_phase_onset_"
-        "closedform.py + logs/q1_phase_onset_closedform.json + 理论文档 §2.6)"
+        "analytic_model_plus_probe_no_production_change (新 extensions/legacy_5g/tools/q1_phase_onset_"
+        "closedform.py + artifacts/legacy_5g/logs/q1_phase_onset_closedform.json + 理论文档 §2.6)"
     ),
     "resolution": "r197_phase_onset_closed_form_2026_09_11",
 }
@@ -7370,14 +7370,14 @@ R197_PHASE_ONSET_CLOSED_FORM: Dict[str, Any] = {
 #            e2e onset 律间差异的来源。
 #   实测 @5%: beta e2e-onset 0.250 落入 [0.238,0.311](偏差 -0.012);
 #            poisson 0.321 略越闸门 B(偏差 +0.015) ⇒ 闸门界定精度 ~0.015。
-# 新探针 tools/q1_e2e_snc_joint_characterization.py → logs/q1_e2e_snc_joint_
+# 新探针 archive/legacy_5g/tools/q1_e2e_snc_joint_characterization.py → artifacts/legacy_5g/logs/q1_e2e_snc_joint_
 # characterization.json; 理论文档 §2.7。
 R198_E2E_SNC_JOINT_CHARACTERIZATION: Dict[str, Any] = {
     "design": (
         "解析建模 + 新探针, 无生产改动。双闸门: 闸门 A(5G 解码, R197) + 闸门 B"
         "(CQF 可容许性, 源自 SNC 积压界) = phi_adm。阈值交叉 thr* 闭式。修复因子 "
         "rho(phi)=e2e_gap/gb_gap 实测报告。数据源: R173/R176 审计 + conserved_"
-        "regime_summary。文档: docs/Q1_theoretical_foundations.md §2.7。"
+        "regime_summary。文档: docs/design/legacy_5g/Q1_theoretical_foundations.md §2.7。"
     ),
     "verdicts": (
         "phi_adm=0.3105(beta)/0.3059(poisson) 闭式 ✓; thr*=0.1023/0.0996 ≈ 0.10 ✓;"
@@ -7394,7 +7394,7 @@ R198_E2E_SNC_JOINT_CHARACTERIZATION: Dict[str, Any] = {
         "roadmap rev26 / 标准 v0.23 changelog 同步; 理论文档 §2.7。G0 不受影响。"
     ),
     "impact": (
-        "analytic_model_plus_probe_no_production_change (新 tools/q1_e2e_snc_joint_"
+        "analytic_model_plus_probe_no_production_change (新 extensions/legacy_5g/tools/q1_e2e_snc_joint_"
         "characterization.py + logs json + 理论文档 §2.7)"
     ),
     "resolution": "r198_e2e_snc_joint_characterization_2026_09_11",
@@ -7411,14 +7411,14 @@ R198_E2E_SNC_JOINT_CHARACTERIZATION: Dict[str, Any] = {
 #     (beta ≤0.034)。即便先闭 e2e gap, rho 误差仍达 0.327(Poisson@phi=0.25, 因
 #     gb_gap=0.096 很小, 除法放大)。⇒ rho 不宜作独立建模目标。R198 观察到的
 #     rho 律间差异部分来自 1/gb_gap 放大而非纯物理差异。
-# 新探针 tools/q1_tsn_repair_factor_closedform.py → logs/q1_tsn_repair_factor_
+# 新探针 archive/legacy_5g/tools/q1_tsn_repair_factor_closedform.py → artifacts/legacy_5g/logs/q1_tsn_repair_factor_
 # closedform.json; 理论文档 §2.8。
 R199_TSN_REPAIR_FACTOR_CLOSEDFORM: Dict[str, Any] = {
     "design": (
         "解析建模 + 新探针, 无生产改动。分解 e2e_gap=1-xy (x=G_b/G_r 解码比, "
         "y=f_b/f_r TSN 转发率比); 用实测数据确立 (T1) 律无关单变量 f(D)、"
         "(T2) 单参数指数形式; 先闭 e2e gap 再导出 rho。数据源: R173 单元 gb/e2e/"
-        "n_arrivals_tsn 字段。文档: docs/Q1_theoretical_foundations.md §2.8。"
+        "n_arrivals_tsn 字段。文档: docs/design/legacy_5g/Q1_theoretical_foundations.md §2.8。"
     ),
     "verdicts": (
         "f(D)=exp(-D/D0), D0=58.35, 拟合 RMSE 0.0419(26 单元) ✓; e2e gap 闭式最大"
@@ -7434,7 +7434,7 @@ R199_TSN_REPAIR_FACTOR_CLOSEDFORM: Dict[str, Any] = {
         "roadmap rev27 / 标准 v0.24 changelog 同步; 理论文档 §2.8。G0 不受影响。"
     ),
     "impact": (
-        "analytic_model_plus_probe_no_production_change (新 tools/q1_tsn_repair_"
+        "analytic_model_plus_probe_no_production_change (新 extensions/legacy_5g/tools/q1_tsn_repair_"
         "factor_closedform.py + logs json + 理论文档 §2.8)"
     ),
     "resolution": "r199_tsn_repair_factor_closedform_2026_09_11",
@@ -7456,10 +7456,10 @@ R199_TSN_REPAIR_FACTOR_CLOSEDFORM: Dict[str, Any] = {
 # 未做: L3 公开数据集回放 / L4 真实试验床（需外部数据/硬件, 用户明确暂不做）。
 R200_L1L2_INTO_MANUSCRIPT_AND_EVIDENCE_INVENTORY: Dict[str, Any] = {
     "design": (
-        "纯文档改动, 无生产代码/参数改动。(1) docs/paper_manuscript_draft.md "
+        "纯文档改动, 无生产代码/参数改动。(1) docs/design/legacy_5g/paper_manuscript_draft.md "
         "§II-A 增 Table II.1「标准锚定」+ numerology 偏差 note + L2 解析对账段; "
         "(2) 新增「Appendix A. Reproduction provenance and evidence inventory」; "
-        "(3) docs/Q1_advancement_strategy_and_audit.md §六 L1 表行处置明确化。"
+        "(3) docs/reports/legacy_5g/Q1_advancement_strategy_and_audit.md §六 L1 表行处置明确化。"
     ),
     "verdicts": (
         "L1 表 10 行锚定完成（含 1 处原论文继承偏差, 已声明且证数值惰性）; L2 对账"
@@ -7486,10 +7486,10 @@ R200_L1L2_INTO_MANUSCRIPT_AND_EVIDENCE_INVENTORY: Dict[str, Any] = {
 # 加权碰撞泛函 F(M)=M*P_coll(M), P_coll(M)=1-(1-1/N_CTU)^{M-1}。
 R201_COVERAGE_CAPTURE_ENVELOPE: Dict[str, Any] = {
     "design": (
-        "(1) tools/derive_capture_envelope.py: 推导闭式捕获包络 R(c) = "
+        "(1) archive/legacy_5g/tools/derive_capture_envelope.py: 推导闭式捕获包络 R(c) = "
         "[bar_P(0)-bar_P(c)]/[bar_P(0)-bar_P(1)], bar_P(c) 为部分部署下的流权重"
-        "平均碰撞 (K=4, N_CTU=16); 输出 logs/capture_envelope_theory.json/md。"
-        "(2) docs/paper_manuscript_draft.md §IV-B 新增命题 P6「coverage-saturating "
+        "平均碰撞 (K=4, N_CTU=16); 输出 artifacts/legacy_5g/logs/capture_envelope_theory.json/md。"
+        "(2) docs/design/legacy_5g/paper_manuscript_draft.md §IV-B 新增命题 P6「coverage-saturating "
         "capture envelope」: 操作域 M<=2*N_CTU 内 R(c) 单调非减且饱和 "
         "(R(1/4)~0.40, R(1/2)~0.71-0.74, R(3/4)~0.92-0.93), 为 Table VI.3 的 "
         "c*=0.5 地板提供饱和形状解释。"
@@ -7511,8 +7511,8 @@ R201_COVERAGE_CAPTURE_ENVELOPE: Dict[str, Any] = {
         "不覆盖的硬数字)。"
     ),
     "impact": (
-        "theory_new_prop_plus_docs (tools/derive_capture_envelope.py + "
-        "logs/capture_envelope_theory.json/md + 手稿 §IV-B); read_only, 无生产改动"
+        "theory_new_prop_plus_docs (archive/legacy_5g/tools/derive_capture_envelope.py + "
+        "artifacts/legacy_5g/logs/capture_envelope_theory.json/md + 手稿 §IV-B); read_only, 无生产改动"
     ),
     "resolution": "r201_coverage_capture_envelope_2026_09_14",
 }
@@ -7522,13 +7522,13 @@ R201_COVERAGE_CAPTURE_ENVELOPE: Dict[str, Any] = {
 # 均衡相位时若有一格 slot 偏移, 修复保持率是多少。
 R202_PHASE_JITTER_ENVELOPE: Dict[str, Any] = {
     "design": (
-        "(1) tools/derive_phase_jitter_envelope.py: 对称一格抖动模型 (每设备以 "
+        "(1) archive/legacy_5g/tools/derive_phase_jitter_envelope.py: 对称一格抖动模型 (每设备以 "
         "q/2 概率偏移 ±1 slot); slot 负载 = 三项二项卷积 B0~Bin(n,1-q)+"
         "B1~Bin(n,q/2)+B2~Bin(n,q/2), n=N/K; 操作域 N<=2*N_CTU 上精确枚举 "
         "E[F(M)] (F 为负载加权碰撞泛函), 并与二阶 Taylor/Jensen 闭式 "
         "bar_P(q) = bar_P(0+) + (1/2)F''(n)Var[M], Var[M]=n(2q-1.5q^2) 互验; "
-        "输出 logs/phase_jitter_envelope.json/md。"
-        "(2) docs/paper_manuscript_draft.md §IV-B 新增命题 P8「phase-jitter "
+        "输出 artifacts/legacy_5g/logs/phase_jitter_envelope.json/md。"
+        "(2) docs/design/legacy_5g/paper_manuscript_draft.md §IV-B 新增命题 P8「phase-jitter "
         "retention envelope」+ 贡献2 末尾覆盖声明。"
     ),
     "verdicts": (
@@ -7546,8 +7546,8 @@ R202_PHASE_JITTER_ENVELOPE: Dict[str, Any] = {
         "(92.4/88.3/2.6e-4 为推导产物数字, 非 logs 覆盖 token)。"
     ),
     "impact": (
-        "theory_new_prop_plus_docs (tools/derive_phase_jitter_envelope.py + "
-        "logs/phase_jitter_envelope.json/md + 手稿 §IV-B); read_only, 无生产改动"
+        "theory_new_prop_plus_docs (archive/legacy_5g/tools/derive_phase_jitter_envelope.py + "
+        "artifacts/legacy_5g/logs/phase_jitter_envelope.json/md + 手稿 §IV-B); read_only, 无生产改动"
     ),
     "resolution": "r202_phase_jitter_envelope_2026_09_14",
 }
@@ -7596,7 +7596,7 @@ R203_HP_ABP_FRAME_SLOT_BALANCE: Dict[str, Any] = {
 # 多少全量两层修复。
 R204_PARTIAL_DEPLOYMENT_STACKING: Dict[str, Any] = {
     "design": (
-        "(1) tools/perturb_partial_stacking_gate.py: R183 coverage 设施 "
+        "(1) archive/legacy_5g/tools/perturb_partial_stacking_gate.py: R183 coverage 设施 "
         "(balance_dual_cover/balance4_cover x stagger_cover, realloc=False) x "
         "R189 S3 replay 包装 (monkey-patch r142.e2e_replay 注入 G1_fedf, "
         "深拷贝到达) 正交组合——r142 是 static_e2e 模块级属性, patch 对 "
@@ -7636,8 +7636,8 @@ R204_PARTIAL_DEPLOYMENT_STACKING: Dict[str, Any] = {
         "在流 x2)。"
     ),
     "impact": (
-        "new_experiment_plus_docs (tools/perturb_partial_stacking_gate.py + "
-        "logs/perturb_partial_stacking_gate.json + 手稿 Table VI.3a); "
+        "new_experiment_plus_docs (archive/legacy_5g/tools/perturb_partial_stacking_gate.py + "
+        "artifacts/legacy_5g/logs/perturb_partial_stacking_gate.json + 手稿 Table VI.3a); "
         "read_only, 无生产改动"
     ),
     "resolution": "r204_partial_deployment_stacking_2026_09_14",
@@ -7657,8 +7657,8 @@ R205_P_ONSET_MANUSCRIPT_ANCHOR: Dict[str, Any] = {
         "0.66->0.91 Beta / 0.30->0.92 Poisson)。"
         "(2) §I-C 贡献1 末尾新增理论锚声明 (本次新增): 边界不仅实测且 "
         "零拟合闭式, 引用 R196-R198。"
-        "(3) 数字逐字复核: 与 logs/q1_phase_onset_closedform.json + "
-        "logs/q1_e2e_snc_joint_characterization.json 全对 (0.0043 / RMSE "
+        "(3) 数字逐字复核: 与 artifacts/legacy_5g/logs/q1_phase_onset_closedform.json + "
+        "artifacts/legacy_5g/logs/q1_e2e_snc_joint_characterization.json 全对 (0.0043 / RMSE "
         "0.0302->0.030, 0.0258->0.026 / onset 误差 0.0598-><=0.06 / "
         "phi_adm 0.3105->0.310, 0.3059->0.306 / thr* 0.1023,0.0996->≈0.10 / "
         "括号偏差 0.0119,0.0146-><=0.015 / rho 0.661->0.914, 0.301->0.918 / "
@@ -7706,8 +7706,8 @@ R206_PAP_HARDNESS_AND_PRODUCTION_DOMAIN_OPTIMALITY: Dict[str, Any] = {
         "把人口 N 与竞争池 N_CTU 混同）+ 显式声明凸窗口 Mbar<2N_CTU；"
         "1.5.4 一般加权情形边界（Graham 只约束 makespan、K=2 即 PARTITION、"
         "局部搜索只主张有限终止，不主张 NKT 步）；1.5.5 定位段。"
-        "(2) 新探针 tools/derive_pap_gap_envelope.py（simulation-free，复用 "
-        "R184 的 census/ordering/slot 构造器）-> logs/pap_gap_envelope.json/md。"
+        "(2) 新探针 archive/legacy_5g/tools/derive_pap_gap_envelope.py（simulation-free，复用 "
+        "R184 的 census/ordering/slot 构造器）-> artifacts/legacy_5g/logs/pap_gap_envelope.json/md。"
     ),
     "verdicts": (
         "ARM A（生产周期全集 {1,2,5}、凸窗口内 Mbar<=16、256 cell）：ABP 最大"
@@ -7730,10 +7730,10 @@ R206_PAP_HARDNESS_AND_PRODUCTION_DOMAIN_OPTIMALITY: Dict[str, Any] = {
         "须限定于窗口内，高负载区 e2e 收益归 TSN 侧转发容量机制（P9/R179）。"
     ),
     "integration": (
-        "docs/Q1_theoretical_foundations.md §1.5（新增）; "
-        "docs/paper_manuscript_draft.md §IV-B 定理 1 + 命题 P10 + 定位段; "
-        "roadmap rev33; 新探针 tools/derive_pap_gap_envelope.py + "
-        "logs/pap_gap_envelope.json/md。"
+        "docs/design/legacy_5g/Q1_theoretical_foundations.md §1.5（新增）; "
+        "docs/design/legacy_5g/paper_manuscript_draft.md §IV-B 定理 1 + 命题 P10 + 定位段; "
+        "roadmap rev33; 新探针 archive/legacy_5g/tools/derive_pap_gap_envelope.py + "
+        "artifacts/legacy_5g/logs/pap_gap_envelope.json/md。"
     ),
     "impact": (
         "theory_plus_probe_only（理论文档 + 手稿命题 + 新探针）; 零仿真、"
@@ -7752,7 +7752,7 @@ R207_ALGORITHM_ARTEFACT_LAYER: Dict[str, Any] = {
         "O(P*K+N)，含 residual least-loaded greedy）、Algorithm 3（f-EDF 桥排序，"
         "O(F log F)/子帧，有效截止期 min(a+W,l)）；并新增 Table VII.1：层×规则×"
         "信令×持久状态×RNG×时间复杂度（phase 5 行 + bridge 5 行）。"
-        "(2) 新探针 tools/derive_algo_cost_profile.py -> logs/algo_cost_profile.json/md，"
+        "(2) 新探针 archive/legacy_5g/tools/derive_algo_cost_profile.py -> artifacts/legacy_5g/logs/algo_cost_profile.json/md，"
         "**实测**而非纸面声明三件事：全部构造器逐位确定性（零 RNG）、log-log 斜率vs N、"
         "以及 40000 设备设计上限下的绝对一次性代价。三个相位构造器均复用生产函数"
         "（_balance_class_slots / _dual_balanced_slots + index-mod），测的是部署代码本身。"
@@ -7773,8 +7773,8 @@ R207_ALGORITHM_ARTEFACT_LAYER: Dict[str, Any] = {
         "的代价』，即无状态规则成为部署选择的机械原因，把该选择从偏好升格为可量化结论。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md §VII-B（Algorithm 1-3 + Table VII.1）; "
-        "tools/derive_algo_cost_profile.py + logs/algo_cost_profile.json/md; "
+        "docs/design/legacy_5g/paper_manuscript_draft.md §VII-B（Algorithm 1-3 + Table VII.1）; "
+        "archive/legacy_5g/tools/derive_algo_cost_profile.py + artifacts/legacy_5g/logs/algo_cost_profile.json/md; "
         "verify_manuscript_numbers.py 新增 R207 chk 块（**范围断言**：确定性 + 线性 + "
         "量级，不断言 wall-clock 精确值，因墙钟随机器变化）。"
     ),
@@ -7799,7 +7799,7 @@ R208_APPROX_RATIO_REDUCTION_AUDIT_AND_LAYER_DECOUPLING: Dict[str, Any] = {
         "表述为『我们的算法难』）、R3 K=1 硬度来自生产锁死的 φ（已补槽维度归约）、"
         "R4 归约多项式性、R5 单位权重下硬度消失；G1 逐字复核、G2 **独立数值自证**、"
         "G3 术语编号、G4 贡献句限定（待人工）、G5 作者独立审定（待人）。"
-        "(3) 新探针 tools/verify_pap_reduction_bruteforce.py -> logs/"
+        "(3) 新探针 archive/legacy_5g/tools/verify_pap_reduction_bruteforce.py -> artifacts/legacy_5g/logs/"
         "pap_reduction_bruteforce.json/md：**执行 G2**——同 (m,B) 下同时放可解与不可解"
         "实例，暴力枚举全部 φ/s 指派，核对『最优值=mF(B)』与 3-PARTITION 可解性**双向一致**。"
         "(4) §3.5 新增**方向 B：两层可解耦条件与联合次优间隙**——引理 B0（f-EDF 对任意"
@@ -7827,9 +7827,9 @@ R208_APPROX_RATIO_REDUCTION_AUDIT_AND_LAYER_DECOUPLING: Dict[str, Any] = {
         "是两个不同问题，前者不影响 B1。"
     ),
     "integration": (
-        "docs/Q1_theoretical_foundations.md §1.5.6 + §1.5.7 + §3.5 + §1.5.4 第1条同步"
+        "docs/design/legacy_5g/Q1_theoretical_foundations.md §1.5.6 + §1.5.7 + §3.5 + §1.5.4 第1条同步"
         "（原『不主张新近似比』与新增 §1.5.6 矛盾，已改为指向 §1.5.6）；"
-        "tools/verify_pap_reduction_bruteforce.py + logs/pap_reduction_bruteforce.json/md。"
+        "archive/legacy_5g/tools/verify_pap_reduction_bruteforce.py + artifacts/legacy_5g/logs/pap_reduction_bruteforce.json/md。"
     ),
     "impact": (
         "theory_plus_audit_probe_only; 零仿真、零生产代码/配置/结果改动、零重跑"
@@ -7842,15 +7842,15 @@ R208_APPROX_RATIO_REDUCTION_AUDIT_AND_LAYER_DECOUPLING: Dict[str, Any] = {
 # L3/L4 需外部数据/硬件而阻塞，故做其**本地可行的版本**。
 R209_CROSS_MODEL_ROBUSTNESS_AND_TRANSFER_LAW: Dict[str, Any] = {
     "design": (
-        "(A) 方向1：新探针 tools/crosscheck_collapse_onset_robustness.py "
-        "-> logs/collapse_onset_robustness.json/md。**不重推**（重推同假设无意义），"
+        "(A) 方向1：新探针 archive/legacy_5g/tools/crosscheck_collapse_onset_robustness.py "
+        "-> artifacts/legacy_5g/logs/collapse_onset_robustness.json/md。**不重推**（重推同假设无意义），"
         "而是**逐项扰动建模选择、测 onset 移动多少**——这才是外部效度质疑的可证伪"
         "版本。Part A 给出 S1 残差的**闭式离散残差界** "
         "w0(0)-1/K = sum_p((-n_p) mod K)/(K N) <= C(K-1)/(K N)（律在 K|n_p 时精确），"
         "反推 census N>=523；Part B 三子集扫描：合理核心(2 碰撞统计 x 2 有上限重传 x "
         "SIC in {0,0.05})、全模型族(+single_attempt +SIC=0.10)、平台参数(K,N_CTU,Lambda)。"
-        "(B) 方向3：新探针 tools/derive_collapse_transfer_law.py -> "
-        "logs/collapse_transfer_law.json/md。**拒绝编造别系统的参数**，改为约化为"
+        "(B) 方向3：新探针 archive/legacy_5g/tools/derive_collapse_transfer_law.py -> "
+        "artifacts/legacy_5g/logs/collapse_transfer_law.json/md。**拒绝编造别系统的参数**，改为约化为"
         "无量纲群 mu = Lambda/(K*N_CTU)，使 onset 只经 (mu, K_max, thr) 依赖平台；"
         "扫描 mu 求左边界 mu_min，并给出 5 条必要结构条件清单(C1-C5)。"
     ),
@@ -7876,9 +7876,9 @@ R209_CROSS_MODEL_ROBUSTNESS_AND_TRANSFER_LAW: Dict[str, Any] = {
         "**必须回查其单调方向**，不能凭直觉。"
     ),
     "integration": (
-        "docs/Q1_theoretical_foundations.md §2.9（2.9.1 跨模型稳健性 + 2.9.2 无量纲迁移律）; "
-        "tools/crosscheck_collapse_onset_robustness.py + logs/collapse_onset_robustness.json/md; "
-        "tools/derive_collapse_transfer_law.py + logs/collapse_transfer_law.json/md。"
+        "docs/design/legacy_5g/Q1_theoretical_foundations.md §2.9（2.9.1 跨模型稳健性 + 2.9.2 无量纲迁移律）; "
+        "archive/legacy_5g/tools/crosscheck_collapse_onset_robustness.py + artifacts/legacy_5g/logs/collapse_onset_robustness.json/md; "
+        "archive/legacy_5g/tools/derive_collapse_transfer_law.py + artifacts/legacy_5g/logs/collapse_transfer_law.json/md。"
         "**手稿暂未改动**——用户要求先做看效果，待其判断后再决定是否入正文"
         "（故 G0 保持 503 tokens 不变）。"
     ),
@@ -7901,7 +7901,7 @@ R210_CENSUS_NECESSITY_SEPARATION_THEOREM: Dict[str, Any] = {
         "故每类偏差 = M(1-1/K) >= (N/K)(1-1/K) = Omega(N)。因对抗者对每个 census-free "
         "规则都可用，无一幸免。**上界侧**：DBP 对任意 census 达每类偏差 <=1（P3/R182e）。"
         "故对固定 K>=2，最优 census-free 规则在最坏 census 下是 Theta(N) 而 DBP 是 O(1)。"
-        "新探针 tools/derive_census_separation.py -> logs/census_separation.json/md。"
+        "新探针 archive/legacy_5g/tools/derive_census_separation.py -> artifacts/legacy_5g/logs/census_separation.json/md。"
     ),
     "verdicts": (
         "5 个 census-free 规则（index-mod / 连续块 / 步长 / 2 个随机固定）× "
@@ -7920,8 +7920,8 @@ R210_CENSUS_NECESSITY_SEPARATION_THEOREM: Dict[str, Any] = {
         "构成**同一枚硬币两面**：census 既是均衡质量来源，也是腐蚀入口。"
     ),
     "integration": (
-        "docs/Q1_theoretical_foundations.md §1.6（定理 A.3 + 数值表 + 意义）；"
-        "tools/derive_census_separation.py + logs/census_separation.json/md。"
+        "docs/design/legacy_5g/Q1_theoretical_foundations.md §1.6（定理 A.3 + 数值表 + 意义）；"
+        "archive/legacy_5g/tools/derive_census_separation.py + artifacts/legacy_5g/logs/census_separation.json/md。"
         "**手稿暂未改动**（候选落点：§III-F 命题区或 §VII-B Table VII.1 附注），"
         "待用户决定是否入正文。"
     ),
@@ -7936,7 +7936,7 @@ R210_CENSUS_NECESSITY_SEPARATION_THEOREM: Dict[str, Any] = {
 # (a) 成功；(b) **仅半成功**，如实登记。
 R211_UNIFIED_DESIGN_ENVELOPE_AND_CHURN: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_design_envelope.py -> logs/design_envelope.json/md，两臂。"
+        "新探针 archive/legacy_5g/tools/derive_design_envelope.py -> artifacts/legacy_5g/logs/design_envelope.json/md，两臂。"
         "**ARM A（合并 P6/P8）**：R201/R202 的保留率包络在近二次区制（Mbar << N_CTU）有"
         "精确闭式：覆盖偏差和 sum_k d_k^2 = (1-c)^2 N^2 (K-1)/K，故 R(c) = 1-(1-c)^2，"
         "**与 N、K、N_CTU、流量律均无关**；并给出反演设计律 c = 1-sqrt(1-R)。"
@@ -7971,7 +7971,7 @@ R211_UNIFIED_DESIGN_ENVELOPE_AND_CHURN: Dict[str, Any] = {
         "（单次修复不够），这正是算法层目前最薄的一环，已列为后续项。"
     ),
     "integration": (
-        "tools/derive_design_envelope.py + logs/design_envelope.json/md。"
+        "archive/legacy_5g/tools/derive_design_envelope.py + artifacts/legacy_5g/logs/design_envelope.json/md。"
         "**理论文档与手稿本轮均未改**（ARM A 已成熟可入 §VI-F/P6；ARM B 需先补齐），"
         "待用户决定落点。"
     ),
@@ -7985,8 +7985,8 @@ R211_UNIFIED_DESIGN_ENVELOPE_AND_CHURN: Dict[str, Any] = {
 # 触发: 用户要求做 (c) 留出验证——把 onset 从"拟合好"变成"能预测"。
 R212_ONSET_HELD_OUT_PREDICTION_TEST: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_onset_prediction_test.py -> "
-        "logs/onset_prediction_test.json/md。R196 闭式**零拟合常数**，此前仅与 3 个阈值"
+        "新探针 archive/legacy_5g/tools/derive_onset_prediction_test.py -> "
+        "artifacts/legacy_5g/logs/onset_prediction_test.json/md。R196 闭式**零拟合常数**，此前仅与 3 个阈值"
         "（0.05/0.10/0.20）比较过。本探针预测**整条 onset 曲线**（19 个阈值），"
         "并把它分成**复现点**（此前比过）与**留出点**（从未比过）；模型常数按登记值取用、"
         "**不再调参**，故每个留出点都是真预测。模型是 5G 解码层模型（R196 自述），"
@@ -8008,8 +8008,8 @@ R212_ONSET_HELD_OUT_PREDICTION_TEST: Dict[str, Any] = {
         "**比较点**而不是新的**实验**；真正的对外检验仍需 L3/L4。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md §III-A P-ONSET 补一句留出预测结果；"
-        "tools/derive_onset_prediction_test.py + logs/onset_prediction_test.json/md；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md §III-A P-ONSET 补一句留出预测结果；"
+        "archive/legacy_5g/tools/derive_onset_prediction_test.py + artifacts/legacy_5g/logs/onset_prediction_test.json/md；"
         "verify_manuscript_numbers.py 新增 R212 门禁块。"
     ),
     "impact": (
@@ -8022,7 +8022,7 @@ R212_ONSET_HELD_OUT_PREDICTION_TEST: Dict[str, Any] = {
 # 触发: 用户要求按建议继续（把 P6/P8 合并收尾为单一设计方程）。
 R213_UNIFIED_DESIGN_EQUATION: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_design_equation.py -> logs/design_equation.json/md。"
+        "新探针 archive/legacy_5g/tools/derive_design_equation.py -> artifacts/legacy_5g/logs/design_equation.json/md。"
         "R211 已把覆盖一支并入 R(c)=1-(1-c)^2；本轮证明抖动一支走的是**同一个对象**。"
         "统一对象 = 每槽负载二阶矩 Sigma-d2；二阶精度下损失修复为 "
         "d_bar_p = (1/N)(1/2)Fpp(Mbar)*Sigma-d2，两个来源："
@@ -8046,8 +8046,8 @@ R213_UNIFIED_DESIGN_EQUATION: Dict[str, Any] = {
         "不进入同一个 Sigma-d2，故不强行并入，如实声明为剩余支。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md 命题 P8 补一段同源可加交叉引用；"
-        "tools/derive_design_equation.py + logs/design_equation.json/md；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md 命题 P8 补一段同源可加交叉引用；"
+        "archive/legacy_5g/tools/derive_design_equation.py + artifacts/legacy_5g/logs/design_equation.json/md；"
         "verify_manuscript_numbers.py 新增 R213 门禁块。"
     ),
     "impact": (
@@ -8061,8 +8061,8 @@ R213_UNIFIED_DESIGN_EQUATION: Dict[str, Any] = {
 # Jensen 凸性作用在**帧轴**而非槽轴）。本轮实测**否决**该猜想，如实登记。
 R214_THREE_AXIS_UNIFICATION_REJECTED: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_three_axis_unification.py -> "
-        "logs/three_axis_unification.json/md。猜想：代价 sum_t sum_k F(L(t,k)) 对两个"
+        "新探针 archive/legacy_5g/tools/derive_three_axis_unification.py -> "
+        "artifacts/legacy_5g/logs/three_axis_unification.json/md。猜想：代价 sum_t sum_k F(L(t,k)) 对两个"
         "下标各用一次 Jensen，故 P6/P8 是**槽轴**罚、P7 是**帧轴**罚，三者同一律。"
         "检验：对生产周期全集 {1,2,5} 的真实 census 精确算帧级 Jensen 间隙 "
         "sum_t K[F(L(t)/K) - F(Lbar/K)]，与二阶式 0.5*Fpp(Lbar/K)*Var_t[L]*T 比较；"
@@ -8086,7 +8086,7 @@ R214_THREE_AXIS_UNIFICATION_REJECTED: Dict[str, Any] = {
         "**结构计数界**，**不是**那些负载下的 Jensen 罚——因为那里的 F 是凹的。"
     ),
     "integration": (
-        "tools/derive_three_axis_unification.py + logs/three_axis_unification.json/md。"
+        "archive/legacy_5g/tools/derive_three_axis_unification.py + artifacts/legacy_5g/logs/three_axis_unification.json/md。"
         "**手稿未改**：P7 的正文陈述本就未主张 Jensen 罚，无需回退；本否定结果作为"
         "内部证据登记，供写作时避免误并入。"
     ),
@@ -8101,8 +8101,8 @@ R214_THREE_AXIS_UNIFICATION_REJECTED: Dict[str, Any] = {
 # 与 R210 的分离定理配对。
 R215_DUAL_BALANCE_MINIMAX_OPTIMALITY: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_dual_balance_optimality.py -> "
-        "logs/dual_balance_optimality.json/md。**下界（与规则无关）**：固定 census 与类 c，"
+        "新探针 archive/legacy_5g/tools/derive_dual_balance_optimality.py -> "
+        "artifacts/legacy_5g/logs/dual_balance_optimality.json/md。**下界（与规则无关）**：固定 census 与类 c，"
         "任意指派下该类 K 个槽计数是和非负整数且和等于 n_c；若 K 不整除 n_c 则它们不可能"
         "全相等，故 max-min >= 1。对总量用同一论证得 K 不整除 N 时 max-min >= 1。"
         "两式**都不含规则**，故任何规则（含随机与无 census 的）在整除失败时都无法优于 1。"
@@ -8125,8 +8125,8 @@ R215_DUAL_BALANCE_MINIMAX_OPTIMALITY: Dict[str, Any] = {
         "升格为\"可证明的正确选择\"。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md 命题 P3 补一句 minimax 最优性；"
-        "tools/derive_dual_balance_optimality.py + logs/dual_balance_optimality.json/md；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md 命题 P3 补一句 minimax 最优性；"
+        "archive/legacy_5g/tools/derive_dual_balance_optimality.py + artifacts/legacy_5g/logs/dual_balance_optimality.json/md；"
         "verify_manuscript_numbers.py 新增 R215 门禁块。"
     ),
     "impact": (
@@ -8166,7 +8166,7 @@ R216_DESIGN_EQUATION_AND_DEPLOYMENT_PRESCRIPTION: Dict[str, Any] = {
         "指出的最大短板（理论只是解释性）的正面修补。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md §IV-B（DE-1 紧接 P8，DE-2 在 §VII-B 复杂度小节前）；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md §IV-B（DE-1 紧接 P8，DE-2 在 §VII-B 复杂度小节前）；"
         "verify_manuscript_numbers.py 新增 DE-1/DE-2 门禁块（5 chk + 2 need）。"
     ),
     "impact": (
@@ -8179,8 +8179,8 @@ R216_DESIGN_EQUATION_AND_DEPLOYMENT_PRESCRIPTION: Dict[str, Any] = {
 # 触发: 用户选定做"分布式自选择"（我在一区评估中推荐的提档路径 ③）。
 R217_DISTRIBUTED_SELF_SELECTION_EQUILIBRIUM: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_distributed_self_selection.py -> "
-        "logs/distributed_self_selection.json/md。**关键观察**：目标 sum_k F(M_k) "
+        "新探针 archive/legacy_5g/tools/derive_distributed_self_selection.py -> "
+        "artifacts/legacy_5g/logs/distributed_self_selection.json/md。**关键观察**：目标 sum_k F(M_k) "
         "**只依赖每槽总量**，不依赖哪个周期类落在哪个槽 -> DBP 费力达到的类内均衡 F2 只是"
         "槽均衡的**无需 census 的可得代理（充分非必要）**。故只观察拥塞的设备可直接优化"
         "真正的目标，**完全不需要 census**。"
@@ -8208,8 +8208,8 @@ R217_DISTRIBUTED_SELF_SELECTION_EQUILIBRIUM: Dict[str, Any] = {
         "那个点**。这既给出新算法，又**强化**而非削弱零信令主叙事。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md §IV-B 命题 P3 区补一段自选择均衡；"
-        "tools/derive_distributed_self_selection.py + logs/distributed_self_selection.json/md；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md §IV-B 命题 P3 区补一段自选择均衡；"
+        "archive/legacy_5g/tools/derive_distributed_self_selection.py + artifacts/legacy_5g/logs/distributed_self_selection.json/md；"
         "verify_manuscript_numbers.py 新增 R217 门禁块。"
     ),
     "impact": (
@@ -8222,8 +8222,8 @@ R217_DISTRIBUTED_SELF_SELECTION_EQUILIBRIUM: Dict[str, Any] = {
 # 触发: 用户选定做"跨系统落地"（一区评估推荐路径 ②）。
 R218_COLLAPSE_FREE_LOAD_CERTIFICATE: Dict[str, Any] = {
     "design": (
-        "新探针 tools/derive_collapse_free_certificate.py -> "
-        "logs/collapse_free_certificate.json/md。把 R209-B 的 mu 窗口变成**一条不等式证书**："
+        "新探针 archive/legacy_5g/tools/derive_collapse_free_certificate.py -> "
+        "artifacts/legacy_5g/logs/collapse_free_certificate.json/md。把 R209-B 的 mu 窗口变成**一条不等式证书**："
         "坍塌存在 当且仅当 mu = Lambda/(K*N_CTU) > mu_min(K_max, thr)，故**无坍塌负载**为 "
         "Lambda_safe = mu_min(K_max, thr)*K*N_CTU；等价地（不需要帧约定）每槽形式 "
         "(Lambda/K)_safe = mu_min(K_max, thr)*N_CTU。"
@@ -8251,8 +8251,8 @@ R218_COLLAPSE_FREE_LOAD_CERTIFICATE: Dict[str, Any] = {
         "而本文无需测量其中任何一个。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md §VII-B（DE-2 之后）补证书段；"
-        "tools/derive_collapse_free_certificate.py + logs/collapse_free_certificate.json/md；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md §VII-B（DE-2 之后）补证书段；"
+        "archive/legacy_5g/tools/derive_collapse_free_certificate.py + artifacts/legacy_5g/logs/collapse_free_certificate.json/md；"
         "verify_manuscript_numbers.py 新增 R218 门禁块。"
     ),
     "impact": (
@@ -8305,10 +8305,10 @@ R219_POTENTIAL_CORRECTION_RENUMBERING_AND_ALGORITHM4: Dict[str, Any] = {
         "函数。这条已写入门禁，成为可回归的检查项。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md（P3b 全面重写 + PAP 定理改 Theorem 4 + "
+        "docs/design/legacy_5g/paper_manuscript_draft.md（P3b 全面重写 + PAP 定理改 Theorem 4 + "
         "新增 Algorithm 4 与 DESYNC increment）；"
-        "tools/derive_distributed_self_selection.py（改为自利规则 + Rosenthal 势 + "
-        "势函数恒等式审计）；logs/distributed_self_selection.json/md 重生成；"
+        "archive/legacy_5g/tools/derive_distributed_self_selection.py（改为自利规则 + Rosenthal 势 + "
+        "势函数恒等式审计）；artifacts/legacy_5g/logs/distributed_self_selection.json/md 重生成；"
         "verify_manuscript_numbers.py 门禁块扩充。"
     ),
     "impact": (
@@ -8349,8 +8349,8 @@ R220_P10_WEIGHTED_UNIFICATION_AND_G5_CHECKLIST: Dict[str, Any] = {
         "本轮改为交付**能解锁 G5 的检查表**，使 ② 的前置条件尽快满足。"
     ),
     "integration": (
-        "docs/paper_manuscript_draft.md（P10 加权统一子句）；"
-        "docs/Q1_theoretical_foundations.md（§1.5.7 G5 审定检查表 11 项）；"
+        "docs/design/legacy_5g/paper_manuscript_draft.md（P10 加权统一子句）；"
+        "docs/design/legacy_5g/Q1_theoretical_foundations.md（§1.5.7 G5 审定检查表 11 项）；"
         "verify_manuscript_numbers.py（+1 need token）。"
     ),
     "impact": (
@@ -8365,14 +8365,14 @@ R220_P10_WEIGHTED_UNIFICATION_AND_G5_CHECKLIST: Dict[str, Any] = {
 # 浪费流）注入 CMA-PPO 奖励整形，检验机理注入是否能让学习控制器提升 e2e
 # 成功流数。注入形式（最小、预注册）：reward' = N_suc − λ·(N_dec − N_suc)，
 # λ∈{0.5, 1.0}；A0 = 同配方全新无注入基线（公平配对，不复用 R175 检查点）。
-# 判据 V0-V3 在运行前冻结于 tools/r221_mechanism_injection_rl_probe.py 的
+# 判据 V0-V3 在运行前冻结于 archive/legacy_5g/tools/r221_mechanism_injection_rl_probe.py 的
 # PREREG 块（V0 训练健康 rising gate / V1 无害 CI 下界 / V2 增益 CI>0 /
-# V3 决策规则）。与复现轨零耦合：训练输出仅入 models_budget_p1b/r221/，
-# 生产代码与 models/ 不动。
+# V3 决策规则）。与复现轨零耦合：训练输出仅入 artifacts/legacy_5g/models_budget_p1b/r221/，
+# 生产代码与 artifacts/legacy_5g/models/ 不动。
 R221_MECHANISM_INJECTION_RL_PROBE: Dict[str, Any] = {
     "design": (
         "用户授权（2026-09-17 '先做机理注入 RL 的预注册小探针'）。预注册探针 "
-        "tools/r221_mechanism_injection_rl_probe.py -> logs/r221_mechanism_"
+        "archive/legacy_5g/tools/r221_mechanism_injection_rl_probe.py -> artifacts/legacy_5g/logs/r221_mechanism_"
         "injection_rl_probe.json: 3 臂 {A0 λ=0 / A1 λ=0.5 / A2 λ=1.0} × "
         "heavy_beta；训练 = R175 预算配方减半 (episodes=150, train_sf=500, "
         "phi=0.75, stagger, budget_constant, seed=42, torch 种子钉死 P95 "
@@ -8382,7 +8382,7 @@ R221_MECHANISM_INJECTION_RL_PROBE: Dict[str, Any] = {
         "reward 实现，复现轨零改动。"
     ),
     "verdicts": (
-        "已跑（2026-09-17, wall 2x~1080s 训练 + 评估, logs/r221_mechanism_"
+        "已跑（2026-09-17, wall 2x~1080s 训练 + 评估, artifacts/legacy_5g/logs/r221_mechanism_"
         "injection_rl_probe.json）。**取证结论：探针测到的是结构性空信号，"
         "不是经验负结果**——A1/A2 训练 75000 次子帧整形调用的 waste_sum "
         "恒为 0.0，三臂奖励曲线逐位相同 (6540.32→8401.3)，三臂评估全部 "
@@ -8408,8 +8408,8 @@ R221_MECHANISM_INJECTION_RL_PROBE: Dict[str, Any] = {
                    "freshness 机理被证明是 RL 训练层**结构性不可达**的信息，"
                    "故网关层必须有确定性机制（C3 的必要性证据）。",
     "impact": (
-        "new_probe (tools/r221_mechanism_injection_rl_probe.py + logs/r221_*.json"
-        " + models_budget_p1b/r221/ 检查点 gitignored); 零生产代码/配置改动"
+        "new_probe (archive/legacy_5g/tools/r221_mechanism_injection_rl_probe.py + artifacts/legacy_5g/logs/r221_*.json"
+        " + artifacts/legacy_5g/models_budget_p1b/r221/ 检查点 gitignored); 零生产代码/配置改动"
     ),
     "resolution": "r221_mechanism_injection_rl_prereg_2026_09_17",
 }
@@ -8430,13 +8430,13 @@ R221_MECHANISM_INJECTION_RL_PROBE: Dict[str, Any] = {
 # 该修正发生在全量运行与登记之前，属冒烟迭代的正当用途）。
 # A0 = 直接复用 R221 A0 检查点（同配方同种子，逐位配对基线，省 ~22min）。
 # 判据 V0/V0b/V1/V2/V3 在运行前冻结于
-# tools/r222_gateway_vq_shaping_probe.py 的 PREREG 块（V0b = 信号密度门，
+# extensions/legacy_5g/tools/r222_gateway_vq_shaping_probe.py 的 PREREG 块（V0b = 信号密度门，
 # R221 教训：waste_sum==0 则探针作废而非负结果）。复现轨零耦合：
-# 训练输出仅入 models_budget_p1b/r222/，生产代码与 models/ 不动。
+# 训练输出仅入 artifacts/legacy_5g/models_budget_p1b/r222/，生产代码与 artifacts/legacy_5g/models/ 不动。
 R222_GATEWAY_VQ_SHAPING_PROBE: Dict[str, Any] = {
     "design": (
         "用户授权（2026-09-17）。预注册探针 "
-        "tools/r222_gateway_vq_shaping_probe.py -> logs/r222_gateway_vq_"
+        "extensions/legacy_5g/tools/r222_gateway_vq_shaping_probe.py -> artifacts/legacy_5g/logs/r222_gateway_vq_"
         "shaping_probe.json: 3 臂 {A0 复用 R221 A0 / A1 λ=0.5 / A2 λ=1.0} × "
         "heavy_beta；训练 = R175 预算配方减半 (episodes=150, train_sf=500, "
         "phi=0.75, stagger, budget_constant, seed=42, torch 种子钉死)；"
@@ -8447,7 +8447,7 @@ R222_GATEWAY_VQ_SHAPING_PROBE: Dict[str, Any] = {
     ),
     "verdicts": (
         "已跑（2026-09-17, wall 2360s = A1 1078s + A2 1103s 训练 + 三臂评估, "
-        "logs/r222_gateway_vq_shaping_probe.json）。**V3 PASS：机理注入 RL "
+        "artifacts/legacy_5g/logs/r222_gateway_vq_shaping_probe.json）。**V3 PASS：机理注入 RL "
         "有效（预注册判据全过）**。V0 PASS（A1 奖励 6668.99→8115.15、A2 "
         "6049.94→7472.00，rising gate 均过）；V0b PASS（信号密度非零："
         "waste_sum = 103116/73690 次丢弃 over 75000 次调用 ≈ 1.37/0.98 "
@@ -8478,8 +8478,8 @@ R222_GATEWAY_VQ_SHAPING_PROBE: Dict[str, Any] = {
                    "整形 RL 作用在 5G 资源层，ABP/f-EDF 作用在到达/网关层，"
                    "用户已明确本阶段不做与纯 ABP+f-EDF 的比较。",
     "impact": (
-        "new_probe (tools/r222_gateway_vq_shaping_probe.py + logs/r222_*.json"
-        " + models_budget_p1b/r222/ 检查点 gitignored); 零生产代码/配置改动"
+        "new_probe (extensions/legacy_5g/tools/r222_gateway_vq_shaping_probe.py + artifacts/legacy_5g/logs/r222_*.json"
+        " + artifacts/legacy_5g/models_budget_p1b/r222/ 检查点 gitignored); 零生产代码/配置改动"
     ),
     "resolution": "r222_gateway_vq_shaping_prereg_2026_09_17",
 }
@@ -8499,7 +8499,7 @@ R223_SHADOW_QUEUE_CONDITIONS_AND_RESIDUAL_DECOMPOSITION: Dict[str, Any] = {
         "第①条为'把 V.1/V.2 从命题做成充要条件定理'，且不依赖新测量，故先做。"
     ),
     "design": (
-        "文档 docs/shadow_queue_conditions_R223.md。模型：桥为时隙批服务（容量 C），"
+        "文档 docs/design/legacy_5g/shadow_queue_conditions_R223.md。模型：桥为时隙批服务（容量 C），"
         "真实入队分解为 e_t = a_t + x_t——a_t 为决策点可重构分量，x_t >= 0 为不可核算分量；"
         "真实积压 B(t+1)=max(0,B(t)+a_t+x_t-C)，推演 R(t+1)=max(0,R(t)+a_t-C)，两侧同一 C。"
         "推演输入仅 a_t 与部署期公开参数 C，**无运行期跨域交互**。"
@@ -8522,7 +8522,7 @@ R223_SHADOW_QUEUE_CONDITIONS_AND_RESIDUAL_DECOMPOSITION: Dict[str, Any] = {
         "对应风险 R2/R3/R7。"
     ),
     "impact": (
-        "新增文档 docs/shadow_queue_conditions_R223.md（纯推导）；手稿 §V 由"
+        "新增文档 docs/design/legacy_5g/shadow_queue_conditions_R223.md（纯推导）；手稿 §V 由"
         "三条 Proposition 改为 Theorem V.1 / Corollary V.2 / Theorem V.3 / Corollary V.4，"
         "并新增 §V-G 残余分解；I-C 第 2 项同步。"
         "**零生产代码/配置改动，无新测量，无新 logs。**"
@@ -8548,8 +8548,8 @@ R223_SHADOW_QUEUE_CONDITIONS_AND_RESIDUAL_DECOMPOSITION: Dict[str, Any] = {
 # 触发: 论文主线改 RL 后，一区门槛第②条「跨工况增益曲线 + 归一化捕获率」，
 #       用于检验 R223 推论 V.2（优点随不可核算份额 sigma 单调不增、sigma->1 归零）
 #       与 R223 §8（分层交互项 I <= 0 的符号预测）。
-# 预注册工具: tools/r224_regime_sweep_probe.py（其 PREREG 在首次训练前冻结）
-# 启动器: run_r224_sweep.bat（可断点续跑）
+# 预注册工具: extensions/legacy_5g/tools/r224_regime_sweep_probe.py（其 PREREG 在首次训练前冻结）
+# 启动器: extensions/legacy_5g/launchers/run_r224_sweep.bat（可断点续跑）
 R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
     "trigger": (
         "一区门槛第②条；且 RL 侧增益目前只有 phi=0.75 对齐态单点 +2.6~3.1%（R222），"
@@ -8580,9 +8580,9 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
         "读法": "V-C1/V-C3/V-I 为主判词；任一被证伪即按 R223 §5 退路改写为「工况域内的适用声明」",
     },
     "impact": (
-        "新增 tools/r224_regime_sweep_probe.py + run_r224_sweep.bat + logs/r224_sigma_validation.json"
-        " + logs/r224_runs/*.json（逐条）+ logs/r224_regime_sweep_probe.json（汇总）。"
-        "**零生产代码/配置改动**；检查点写入 models_budget_p1b/r224/（gitignored）。"
+        "新增 extensions/legacy_5g/tools/r224_regime_sweep_probe.py + extensions/legacy_5g/launchers/run_r224_sweep.bat + artifacts/legacy_5g/logs/r224_sigma_validation.json"
+        " + artifacts/legacy_5g/logs/r224_runs/*.json（逐条）+ artifacts/legacy_5g/logs/r224_regime_sweep_probe.json（汇总）。"
+        "**零生产代码/配置改动**；检查点写入 artifacts/legacy_5g/models_budget_p1b/r224/（gitignored）。"
     ),
     "runtime_calibration": (
         "**事后补登（2026-09-17 21:35，此时尚无任何判词产出）**：预注册的 9.1 h 是按 R221/R222 探针的 "
@@ -8597,7 +8597,7 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
     "known_summary_gap": (
         "main() 的 gain_ci_excludes_zero 只判 (gm-hl)>0，**无法表达 V-C2 需要的「区间含 0」**"
         "（σ=1 时预期 gain≈0）。⇒ 汇总文件的该项**不得直接下判词**；"
-        "最终判词由独立聚合脚本从 logs/r224_runs/*.json 的逐次 eval 原始数据重算"
+        "最终判词由独立聚合脚本从 artifacts/legacy_5g/logs/r224_runs/*.json 的逐次 eval 原始数据重算"
         "（配对差与区间、Spearman、捕获率、交互项 I）。汇总文件可再生。"
     ),
     "amendment_2026_09_18": {
@@ -8636,11 +8636,11 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
             "what": ("追加种子 **47-51**，**覆盖全部 5 个 σ 点** ⇒ 每点 n=10（含 A0 每种子 1 次复用）"
                      "⇒ 新增 5 A0 + 25 A1 = 30 次训练，串行约 4.6 h。命令："
                      "r224_regime_sweep_probe.py --sweep --seeds 47,48,49,50,51；"
-                     "产出于同一 logs/r224_runs/（文件名含种子号，与 42-46 无冲突），可断点续跑。"),
+                     "产出于同一 artifacts/legacy_5g/logs/r224_runs/（文件名含种子号，与 42-46 无冲突），可断点续跑。"),
             "analysis_rule": (
                 "① **pooled（n=10）与 original（n=5）并列报告**，不得只报其中一套；"
                 "② **不因结果增删任何 σ 点**；σ=1 的管道检查结论单列；"
-                "③ 主判词仍走 tools/r224_aggregate.py（seed-level 口径）；"
+                "③ 主判词仍走 extensions/legacy_5g/tools/r224_aggregate.py（seed-level 口径）；"
                 "④ 若 pooled 与 original 结论不一致，**两者都写进结论并说明**，不得择优。"
             ),
             "baseline_sensitivity_note": (
@@ -8651,17 +8651,17 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
             ),
         },
         "summary_artifact_caveat": (
-            "logs/r224_regime_sweep_probe.json **不代表全量**：主扫描进程在内存中加载的是修正前的"
+            "artifacts/legacy_5g/logs/r224_regime_sweep_probe.json **不代表全量**：主扫描进程在内存中加载的是修正前的"
             "代码 ⇒ 其末次汇总会崩、不产出该文件；随后挂上的**种子扩展会创建该文件，但内容只覆盖"
             "种子 47-51**（main() 只遍历本次传入的 seeds）。⇒ 该文件仅供管道自检；"
-            "**权威汇总一律是 logs/r224_aggregate.json（tools/r224_aggregate.py 产出，覆盖全部落盘记录）**。"
+            "**权威汇总一律是 artifacts/legacy_5g/logs/r224_aggregate.json（extensions/legacy_5g/tools/r224_aggregate.py 产出，覆盖全部落盘记录）**。"
         ),
         "tool_fixes": (
             "修 r224 汇总路径的**已知缺陷**（`e2e()` 误把 eval[col] 当 dict ⇒ 会在 30 次训练后"
             "AttributeError；`gain_ci_excludes_zero` 只判 >0 无法表达「区间含 0」）。"
             "取数提到模块级 `_e2e_of()` 并单测两种形态。**只动汇总路径，训练路径与 PREREG 未变**；"
             "且**主扫描进程已在内存中加载旧代码 ⇒ 本轮末次汇总仍会崩，属预期**，"
-            "判词一律以 tools/r224_aggregate.py 从逐条文件重算为准。"
+            "判词一律以 extensions/legacy_5g/tools/r224_aggregate.py 从逐条文件重算为准。"
         ),
     },
     "amendment2_2026_09_18_confound": {
@@ -8725,13 +8725,13 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
             "expected_sigma_hat": [0.0, 0.31, 0.50, 0.64, 0.75],
             "knob_validation": ("--validate-phi 四项判词**全过**：V-P1 φ=1 全喂（excluded=0）｜"
                                 "V-P2 φ=0 机制关闭（seen=0 且 waste=0，与 σ=1 同为恒等）｜"
-                                "V-P3 σ̂ 随 φ 单调不增｜V-P4 φ=1 信号非零。日志 logs/r224_phi_validation.json"),
+                                "V-P3 σ̂ 随 φ 单调不增｜V-P4 φ=1 信号非零。日志 artifacts/legacy_5g/logs/r224_phi_validation.json"),
         },
         "scenario_note": ("⚠️ φ 是**场景旋钮**，不是「同场景」旋钮：实测单步可解码到达数随 φ 变化"
                           "（φ=0 约 9.4/步、φ=1 约 5.1/步）⇒ **跨 φ 比较绝对水平会被场景变化混淆**；"
                           "**有意义的是同 φ 内的配对对照 (A1−A0)**，跨 φ 只读该配对差的变化。"),
         "design_cost": ("φ 5 点 × 种子 42-46 × 2 臂 = **50 次训练**（A0 依赖 φ，不可复用）"
-                        "≈ 7.8 h 串行。产物 logs/r224pa_runs/（文件名含 phi）。"),
+                        "≈ 7.8 h 串行。产物 artifacts/legacy_5g/logs/r224pa_runs/（文件名含 phi）。"),
         "verdicts": {
             "V-A1": "增益随 σ̂ 单调不增（Spearman rho <= -0.8，评估域为 5 个 φ 点）",
             "V-A2": "σ̂→max 处增益显著下降（与 σ̂=0 点的配对差区间分离）",
@@ -8745,9 +8745,9 @@ R224_REGIME_SWEEP_PROBE: Dict[str, Any] = {
     },
     "results_A_2026_09_18": {
         "when": "2026-09-18 19:48，A 设计扫描 50/50 收工之后（预注册先于结果冻结于 amendment3）",
-        "artifacts": ("新增 tools/r224_plot.py（作图，幂等）→ 开题汇报/fig_r224_gain_vs_sigma.png；"
-                      "权威汇总 logs/r224pa_runs_aggregate.json（tools/r224_aggregate.py 产出，50/50，无缺失种子）；"
-                      "逐条 logs/r224pa_runs/*.json 已入库。"),
+        "artifacts": ("新增 extensions/legacy_5g/tools/r224_plot.py（作图，幂等）→ 开题汇报/fig_r224_gain_vs_sigma.png；"
+                      "权威汇总 artifacts/legacy_5g/logs/r224pa_runs_aggregate.json（extensions/legacy_5g/tools/r224_aggregate.py 产出，50/50，无缺失种子）；"
+                      "逐条 artifacts/legacy_5g/logs/r224pa_runs/*.json 已入库。"),
         "seedlevel_paired": {
             "phi=1.00（shat=0.0000）": "A0=3024  gain=+4.9   95%CI[-78.4, +88.2]  rel=+0.19%  gap=+0.0023  waste=84141",
             "phi=0.90（shat=0.2013）": "A0=3331  gain=-2.2   95%CI[-55.4, +51.0]  rel=-0.06%  gap=-0.0017  waste=46819",

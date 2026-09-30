@@ -1,7 +1,7 @@
 """Test gateway capacity=2 vs capacity=3 for Fig.10(c/d)."""
 import sys, numpy as np
 sys.path.insert(0, '.')
-from system_model_v3 import SystemParameters
+from reproduction.core.system_model_v3 import SystemParameters
 from reproduction.fig910 import (
     _build_tsn_arrivals, _simulate_tsn_scheduler, TSN_GROUPS
 )

@@ -110,6 +110,6 @@ if __name__ == "__main__":
         json.dump({
             "config": "R27: agent + deadline_satisfied + per-flow RTT + NON-SIC GB + single polling",
             "norm_l1": norm_l1,
-            "results": results,
+            'results': results,
         }, f, indent=2, ensure_ascii=False, default=str)
     print(f"\nResults saved to {out}", flush=True)

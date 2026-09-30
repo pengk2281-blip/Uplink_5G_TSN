@@ -173,7 +173,7 @@ def main():
             "paper_targets": {
                 "BeL": 13.71, "PoL": 8.68, "BeH": 100.0, "PoH": 40.13,
             },
-            "results": all_results,
+            'results': all_results,
         }, f, indent=2, ensure_ascii=False)
     print(f"\nResults saved to {out_path}", flush=True)
 

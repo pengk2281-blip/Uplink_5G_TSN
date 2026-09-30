@@ -23,7 +23,7 @@ from reproduction.scoring import (
     peak_window_indices,
     window_improvement as improvement_for_window,
 )
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 
 BETA_TARGETS = {
@@ -207,7 +207,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gb-polling-ctus", type=int, default=1)
     parser.add_argument("--flow-mix", default="0.3/0.6/0.1")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path, default=Path("results/beta_peak_window_scan.json"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/legacy_5g/results/beta_peak_window_scan.json"))
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

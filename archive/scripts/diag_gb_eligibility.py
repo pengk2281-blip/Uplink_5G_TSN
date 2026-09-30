@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 NUM_SUBFRAMES = 200
 NUM_RUNS = 3

@@ -103,5 +103,5 @@ if __name__ == "__main__":
     results, nl1 = run_current(num_subframes=1000, seed=42)
     out = Path("verify_r27_current_results.json")
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"results": results, "norm_l1_current": nl1}, f, indent=2, ensure_ascii=False, default=str)
+        json.dump({'results': results, "norm_l1_current": nl1}, f, indent=2, ensure_ascii=False, default=str)
     print(f"\nResults saved to {out}", flush=True)

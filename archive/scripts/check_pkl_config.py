@@ -1,7 +1,7 @@
 """Check pkl configuration to understand what metric/track was used."""
 import pickle
 
-p = pickle.load(open('results/paper_figures_results.pkl', 'rb'))
+p = pickle.load(open('artifacts/legacy_5g/results/paper_figures_results.pkl', 'rb'))
 f67 = p['fig6_7']
 
 for dist in ['beta', 'poisson']:

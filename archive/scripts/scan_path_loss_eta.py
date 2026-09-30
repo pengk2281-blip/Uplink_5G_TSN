@@ -20,7 +20,7 @@ from reproduction.assumptions import PAPER_TARGETS
 from reproduction.grids import parse_float_grid
 from reproduction.scoring import improvement_metrics as _improvement_metrics
 from reproduction.scoring import normalized_abs_error
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 
 def run_case(
@@ -120,7 +120,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--num-subframes", type=int, default=200)
     parser.add_argument("--eval-runs", type=int, default=1)
-    parser.add_argument("--output", type=Path, default=Path("results/path_loss_eta_scan.json"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/legacy_5g/results/path_loss_eta_scan.json"))
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

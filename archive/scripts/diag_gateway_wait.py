@@ -28,9 +28,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from system_model_v3 import SystemParameters, ChannelModel, FrameStructure, SICDecoder, create_system
-from mcg_gf_noma_v3 import GBEnhancedMCGGFNOMA, TransmissionResult
-from simulation_v4 import FlowGenerator, AoSScheduler, TSNNetwork, _successful_flows_within_deadline
+from reproduction.core.system_model_v3 import SystemParameters, ChannelModel, FrameStructure, SICDecoder, create_system
+from reproduction.core.mcg_gf_noma_v3 import GBEnhancedMCGGFNOMA, TransmissionResult
+from reproduction.core.simulation_v4 import FlowGenerator, AoSScheduler, TSNNetwork, _successful_flows_within_deadline
 
 
 class InstrumentedTSNNetwork(TSNNetwork):

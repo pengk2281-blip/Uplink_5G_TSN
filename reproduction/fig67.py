@@ -27,7 +27,7 @@ from reproduction.assumptions import (
     fig67_profile_metadata,
 )
 from reproduction.scoring import improvement_metrics, score_cases
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 
 def paper_t_sub(distribution: str, scenario: str) -> int:
@@ -89,7 +89,7 @@ def run_case(
     paired_framework_randomness: bool = False,
     quiet: bool = True,
     track: str = "agent",
-    models_dir: str = "models",
+    models_dir: str = "artifacts/legacy_5g/models",
     success_metric: str = "deadline_satisfied",
 ) -> Dict[str, float]:
     """Run one Fig. 6/7 target case and return improvement metrics.
@@ -132,13 +132,13 @@ def run_case(
 
     if track == "agent":
         # Lazy import to keep fig67.py lightweight for static-only callers.
-        from cmappo_v3 import CMAPPOAgent, PPOConfig
+        from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig
         model_path = _agent_model_path(scenario, distribution, models_dir)
         from pathlib import Path
         if not Path(model_path).exists():
             raise FileNotFoundError(
                 f"track='agent' requires trained model at {model_path}. "
-                f"Run train_cmappo_aligned.py first, or use track='static'."
+                f"Run reproduction/entrypoints/train_cmappo_aligned.py first, or use track='static'."
             )
         # Match training mode (3D action space per P5-1 fix).
         sim.params.cmappo_action_projection_mode = "paper_dynamic_repetition"
@@ -183,7 +183,7 @@ def compare_targets(
     paired_framework_randomness: bool = False,
     quiet: bool = True,
     track: str = "agent",
-    models_dir: str = "models",
+    models_dir: str = "artifacts/legacy_5g/models",
     success_metric: str = "deadline_satisfied",
 ) -> Dict:
     """Run the four public Fig. 6/7 targets for one assumption profile.

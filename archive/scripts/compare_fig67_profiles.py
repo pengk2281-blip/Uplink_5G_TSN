@@ -111,7 +111,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--output",
-        default="results/fig67_profile_comparison.json",
+        default="artifacts/legacy_5g/results/fig67_profile_comparison.json",
         help="JSON output path.",
     )
     parser.add_argument(

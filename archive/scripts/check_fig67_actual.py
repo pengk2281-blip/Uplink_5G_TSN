@@ -2,7 +2,7 @@
 import pickle
 import numpy as np
 
-p = pickle.load(open('results/paper_figures_results.pkl', 'rb'))
+p = pickle.load(open('artifacts/legacy_5g/results/paper_figures_results.pkl', 'rb'))
 f67 = p['fig6_7']
 
 paper_targets = {

@@ -2,7 +2,7 @@
 """Visualize ceiling exploration scan results as response surface heatmaps.
 
 Usage:
-    python plot_ceiling_response.py --input results/ceiling_coarse_scan.csv
+    python plot_ceiling_response.py --input artifacts/legacy_5g/results/ceiling_coarse_scan.csv
 """
 
 from __future__ import annotations
@@ -131,8 +131,8 @@ def plot_hit_count_heatmap(df: pd.DataFrame, output_dir: Path) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Plot ceiling exploration response surfaces.")
-    parser.add_argument("--input", type=Path, default=Path("results/ceiling_coarse_scan.csv"))
-    parser.add_argument("--output-dir", type=Path, default=Path("figures"))
+    parser.add_argument("--input", type=Path, default=Path("artifacts/legacy_5g/results/ceiling_coarse_scan.csv"))
+    parser.add_argument("--output-dir", type=Path, default=Path("artifacts/legacy_5g/figures"))
     return parser.parse_args()
 
 

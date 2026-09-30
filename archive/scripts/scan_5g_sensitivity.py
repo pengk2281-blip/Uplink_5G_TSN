@@ -32,7 +32,7 @@ from reproduction.scoring import (
     select_peak_window,
 )
 from reproduction.results import build_result_metadata
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 
 def case_seed(base_seed: int, case_index: int) -> int:
@@ -182,7 +182,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--peak-window-half-width", type=int, default=2)
     parser.add_argument("--ctu-allocation-mode", choices=["mcg_only", "shared"], default="mcg_only",
                         help="CTU allocation: mcg_only (64 CTU for MCG, GB separate) or shared (64 CTU across MCG+reserved)")
-    parser.add_argument("--output", type=Path, default=Path("results/5g_sensitivity_scan.json"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/legacy_5g/results/5g_sensitivity_scan.json"))
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

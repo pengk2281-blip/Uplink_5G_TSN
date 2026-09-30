@@ -1,14 +1,14 @@
 """One-shot v4.0 cross-reference + audit-terminology sweep (task 7).
 
-Every (old, new) pair must match exactly once in docs/paper_manuscript_draft.md.
+Every (old, new) pair must match exactly once in docs/design/legacy_5g/paper_manuscript_draft.md.
 Chinese NOTE comments, the header changelog, and file paths
-(reproduction/assumptions.py, tools/run_templateB_repro.py) are intentionally
+(reproduction/assumptions.py, extensions/legacy_5g/tools/run_templateB_repro.py) are intentionally
 left untouched.
 """
 import io
 import sys
 
-MANU = "docs/paper_manuscript_draft.md"
+MANU = "docs/design/legacy_5g/paper_manuscript_draft.md"
 
 REPL = [
     # ---- I-D: audit wording ----

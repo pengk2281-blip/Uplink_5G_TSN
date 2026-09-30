@@ -12,7 +12,7 @@ import pickle
 import sys
 from pathlib import Path
 
-PKL_PATH = Path("results/paper_figures_results.pkl")
+PKL_PATH = Path("artifacts/legacy_5g/results/paper_figures_results.pkl")
 
 def load_results():
     with open(PKL_PATH, "rb") as f:

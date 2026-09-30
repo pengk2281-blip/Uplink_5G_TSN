@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from system_model_v3 import create_system, FlowType
+from reproduction.core.system_model_v3 import create_system, FlowType
 from reproduction.fig910 import (
     run_tsn_per_flow_type, _build_tsn_arrivals, _simulate_tsn_scheduler,
     TSN_GROUPS, UTILIZATION_MODE_IDS,

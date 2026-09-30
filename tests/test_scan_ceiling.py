@@ -5,7 +5,7 @@ import unittest
 from reproduction.grids import parse_int_grid
 from reproduction.assumptions import fig67_profile_metadata, FIG67_ASSUMPTION_PROFILES
 from reproduction.fig67 import make_sim_from_profile
-from system_model_v3 import SystemParameters, ChannelModel, SICDecoder
+from reproduction.core.system_model_v3 import SystemParameters, ChannelModel, SICDecoder
 
 # scan_ceiling.py was archived to archive/scripts/ during project cleanup.
 # Tests that depend on it are skipped unless the module is importable.
@@ -127,7 +127,7 @@ class TestFullSlotFlowGeneration(unittest.TestCase):
     @unittest.expectedFailure
     def test_flows_can_use_all_slots(self):
         """Diagnostic mechanism hypothesis: full-slot arrivals are not in the main reproduction."""
-        from simulation_v4 import FlowGenerator
+        from reproduction.core.simulation_v4 import FlowGenerator
         import numpy as np
 
         np.random.seed(42)

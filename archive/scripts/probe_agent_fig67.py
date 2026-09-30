@@ -18,12 +18,12 @@ from typing import Dict, Tuple
 
 import numpy as np
 
-from cmappo_v3 import CMAPPOAgent, PPOConfig
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig
 from scan_path_loss_eta import PAPER_TARGETS, normalized_abs_error
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 
-def agent_model_path(scenario: str, distribution: str, models_dir: Path = Path("models")) -> Path:
+def agent_model_path(scenario: str, distribution: str, models_dir: Path = Path("artifacts/legacy_5g/models")) -> Path:
     return models_dir / f"cmappo_{scenario}_{distribution}.pt"
 
 
@@ -139,8 +139,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--num-subframes", type=int, default=80)
     parser.add_argument("--eval-runs", type=int, default=1)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--models-dir", type=Path, default=Path("models"))
-    parser.add_argument("--output", type=Path, default=Path("results/agent_fig67_probe.json"))
+    parser.add_argument("--models-dir", type=Path, default=Path("artifacts/legacy_5g/models"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/legacy_5g/results/agent_fig67_probe.json"))
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

@@ -1,9 +1,9 @@
 """Verify all H1-H7, M4, M8, H4 fixes."""
 import numpy as np
-from mcg_gf_noma_v3 import project_cg_action_configs, _allocate_ctu_counts
-from system_model_v3 import create_system, Flow, FlowType, FLOW_CONFIGS
-from cmappo_v3 import CMAPPOAgent, PPOConfig
-from simulation_v4 import TSNNetwork, CMAEnvironment, paper_aos_gate_allows
+from reproduction.core.mcg_gf_noma_v3 import project_cg_action_configs, _allocate_ctu_counts
+from reproduction.core.system_model_v3 import create_system, Flow, FlowType, FLOW_CONFIGS
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig
+from reproduction.core.simulation_v4 import TSNNetwork, CMAEnvironment, paper_aos_gate_allows
 
 params, channel_model, frame, sic_decoder = create_system()
 
@@ -105,7 +105,7 @@ print(f"  H7 (hop_count == len(path)-1): {h7_ok}")
 
 # H1 verify: reward = float(raw)
 print("\n=== H1: reward = float(raw) ===")
-print(f"  (Verified by code inspection - simulation_v4.py L787)")
+print(f"  (Verified by code inspection - reproduction/core/simulation_v4.py L787)")
 print(f"  H1 (no /100, no bonus): True")
 
 print("\n=== All fixes verified ===")

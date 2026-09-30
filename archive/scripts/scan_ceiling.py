@@ -22,7 +22,7 @@ import numpy as np
 from reproduction.assumptions import PAPER_TARGETS
 from reproduction.grids import FlowMix, parse_flow_mix_grid, parse_float_grid, parse_int_grid
 from reproduction.scoring import improvement_metrics, normalized_abs_error
-from simulation_v4 import FullSimulationV4
+from reproduction.core.simulation_v4 import FullSimulationV4
 
 TOL_PP = 5.0  # tolerance in percentage points
 
@@ -149,7 +149,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--num-subframes", type=int, default=100)
     parser.add_argument("--eval-runs", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path, default=Path("results/ceiling_coarse_scan.csv"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/legacy_5g/results/ceiling_coarse_scan.csv"))
     return parser.parse_args()
 
 

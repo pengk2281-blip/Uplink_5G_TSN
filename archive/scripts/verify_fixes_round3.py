@@ -17,7 +17,7 @@ print("=" * 60)
 print("1. 静态检查: deadline_satisfied=True 已移除")
 print("=" * 60)
 
-mcg_path = Path("mcg_gf_noma_v3.py")
+mcg_path = Path("reproduction/core/mcg_gf_noma_v3.py")
 source = mcg_path.read_text(encoding="utf-8")
 tree = ast.parse(source)
 
@@ -29,7 +29,7 @@ for node in ast.walk(tree):
             print(f"  FAIL: Found deadline_satisfied=True at line {node.lineno}")
 
 if deadline_satisfied_true_count == 0:
-    print("  PASS: No deadline_satisfied=True found in mcg_gf_noma_v3.py")
+    print("  PASS: No deadline_satisfied=True found in reproduction/core/mcg_gf_noma_v3.py")
 else:
     print(f"  FAIL: {deadline_satisfied_true_count} deadline_satisfied=True still present")
     sys.exit(1)
@@ -59,7 +59,7 @@ print("\n" + "=" * 60)
 print("3. 静态检查: 默认 reward_mode = paper_e2e_deadline")
 print("=" * 60)
 
-sim_path = Path("simulation_v4.py")
+sim_path = Path("reproduction/core/simulation_v4.py")
 sim_source = sim_path.read_text(encoding="utf-8")
 
 # Check CMAEnvironment.__init__ default
@@ -83,8 +83,8 @@ print("=" * 60)
 
 from reproduction.assumptions import DEFAULT_FIG67_ASSUMPTION_PROFILE
 from reproduction.fig67 import make_sim_from_profile, paper_t_sub, scenario_devices
-from simulation_v4 import FullSimulationV4, CMAEnvironment
-from cmappo_v3 import CMAPPOAgent, PPOConfig, train_cmappo
+from reproduction.core.simulation_v4 import FullSimulationV4, CMAEnvironment
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig, train_cmappo
 
 sim = make_sim_from_profile(
     scenario_devices("light"),
@@ -125,7 +125,7 @@ print("\n" + "=" * 60)
 print("5. 验证: GB 流现在经过实际 deadline 检查")
 print("=" * 60)
 
-from mcg_gf_noma_v3 import GBEnhancedMCGGFNOMA, TransmissionResult
+from reproduction.core.mcg_gf_noma_v3 import GBEnhancedMCGGFNOMA, TransmissionResult
 
 # Create a fake GB result and verify deadline_satisfied=False
 fake_result = TransmissionResult(

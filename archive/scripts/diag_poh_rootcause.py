@@ -1,6 +1,6 @@
 import pickle, numpy as np
 
-with open('results/paper_figures_results.pkl', 'rb') as f:
+with open('artifacts/legacy_5g/results/paper_figures_results.pkl', 'rb') as f:
     data = pickle.load(f)
 f67 = data['fig6_7']
 

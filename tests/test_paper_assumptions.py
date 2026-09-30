@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from generate_paper_figures_v2 import (
+from reproduction.entrypoints.generate_paper_figures_v2 import (
     build_plot_metadata,
     fig67_profile_metadata,
     gateway_aos_slots,
@@ -9,7 +9,7 @@ from generate_paper_figures_v2 import (
     parse_injection_counts,
     validate_fig67_profile_for_figures,
 )
-from mcg_gf_noma_v3 import TransmissionResult
+from reproduction.core.mcg_gf_noma_v3 import TransmissionResult
 from reproduction.grids import (
     parse_float_grid,
     parse_flow_mix_grid,
@@ -22,8 +22,8 @@ from reproduction.scoring import (
     peak_window_indices,
     select_peak_window,
 )
-from simulation_v4 import fig67_success_count, paper_aos_gate_allows
-from system_model_v3 import Flow, FlowType, SystemParameters, create_system
+from reproduction.core.simulation_v4 import fig67_success_count, paper_aos_gate_allows
+from reproduction.core.system_model_v3 import Flow, FlowType, SystemParameters, create_system
 
 # scan_5g_sensitivity.py and compare_fig67_profiles.py were archived to
 # archive/scripts/ during project cleanup. Tests that depend on them are
@@ -45,7 +45,7 @@ except ImportError:
 # These trivial helpers were previously imported from archived scan scripts
 # (archive/scripts/probe_agent_fig67.py and scan_5g_sensitivity.py).
 # Inlined here to avoid depending on archived modules.
-def agent_model_path(scenario: str, distribution: str, models_dir: Path = Path("models")) -> Path:
+def agent_model_path(scenario: str, distribution: str, models_dir: Path = Path("artifacts/legacy_5g/models")) -> Path:
     return models_dir / f"cmappo_{scenario}_{distribution}.pt"
 
 
@@ -56,7 +56,7 @@ def case_seed(base_seed: int, case_index: int) -> int:
 def create_system_for_test(params=None):
     if params is None:
         return create_system()
-    system_model = __import__("system_model_v3")
+    system_model = __import__("reproduction.core.system_model_v3", fromlist=["*"])
     channel_model = system_model.ChannelModel(params)
     frame_structure = system_model.FrameStructure(params)
     sic_decoder = system_model.SICDecoder(params, channel_model)
@@ -102,7 +102,7 @@ class PaperAssumptionTests(unittest.TestCase):
         import contextlib
         import io
         import numpy as np
-        from simulation_v4 import FullSimulationV4
+        from reproduction.core.simulation_v4 import FullSimulationV4
 
         np.random.seed(1)
         sim = FullSimulationV4(
@@ -217,7 +217,7 @@ class PaperAssumptionTests(unittest.TestCase):
     def test_agent_probe_helpers(self):
         self.assertEqual(
             str(agent_model_path("heavy", "beta")).replace("\\", "/"),
-            "models/cmappo_heavy_beta.pt",
+            "artifacts/legacy_5g/models/cmappo_heavy_beta.pt",
         )
         metrics = improvement_metrics(
             {
@@ -283,8 +283,8 @@ class PaperAssumptionTests(unittest.TestCase):
     def test_plot_metadata_records_actual_fig10_plot_mode_separately(self):
         metadata = build_plot_metadata(
             selected_figures={10},
-            output_dir="figures",
-            results_path="results/paper_figures_results.pkl",
+            output_dir="artifacts/legacy_5g/figures",
+            results_path="artifacts/legacy_5g/results/paper_figures_results.pkl",
             utilization_mode="queue_occupied",
             gateway_aos_model="stratified_with_tail",
             fig910_assumption_profile={"profile": "fig910_aos_tail"},
@@ -297,15 +297,15 @@ class PaperAssumptionTests(unittest.TestCase):
             metadata["fig910_assumption_profile"]["profile"],
             "fig910_aos_tail",
         )
-        self.assertEqual(metadata["source_results_file"], "results/paper_figures_results.pkl")
-        self.assertEqual(metadata["output_dir"], "figures")
+        self.assertEqual(metadata["source_results_file"], "artifacts/legacy_5g/results/paper_figures_results.pkl")
+        self.assertEqual(metadata["output_dir"], "artifacts/legacy_5g/figures")
         self.assertIn("plotted_at", metadata)
 
     def test_plot_metadata_records_fig910_profile_for_fig9_only_plots(self):
         metadata = build_plot_metadata(
             selected_figures={9},
-            output_dir="figures",
-            results_path="results/paper_figures_results.pkl",
+            output_dir="artifacts/legacy_5g/figures",
+            results_path="artifacts/legacy_5g/results/paper_figures_results.pkl",
             utilization_mode="psfp_metered",
             gateway_aos_model="stratified_frame",
             fig910_assumption_profile={"profile": "fig910_public"},
@@ -347,7 +347,7 @@ class PaperAssumptionTests(unittest.TestCase):
     def test_generator_does_not_keep_inline_fig67_profile_fallback(self):
         from pathlib import Path
 
-        source = Path("generate_paper_figures_v2.py").read_text(encoding="utf-8")
+        source = Path("reproduction/entrypoints/generate_paper_figures_v2.py").read_text(encoding="utf-8")
 
         self.assertIn("from reproduction.assumptions import", source)
         self.assertNotIn("Inline fallbacks", source)
@@ -371,7 +371,7 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertAlmostEqual(metrics["peak_scg"], 200.0)
 
     def test_fig910_helpers_live_in_reproduction_module_with_legacy_aliases(self):
-        import generate_paper_figures_v2 as generator
+        from reproduction.entrypoints import generate_paper_figures_v2 as generator
         import reproduction.fig910 as fig910
 
         self.assertIs(generator._build_tsn_arrivals, fig910.build_tsn_arrivals)
@@ -831,7 +831,7 @@ class PaperAssumptionTests(unittest.TestCase):
         )
 
     def test_cmappo_action_projection_can_use_paper_dynamic_repetition(self):
-        from mcg_gf_noma_v3 import project_cg_action_configs
+        from reproduction.core.mcg_gf_noma_v3 import project_cg_action_configs
 
         params = SystemParameters()
         _, _, frame_structure, _ = create_system_for_test(params)
@@ -857,7 +857,7 @@ class PaperAssumptionTests(unittest.TestCase):
         self.assertEqual([c["reserved_ctu_slots"] for c in projected], [0, 1, 2, 3])
 
     def test_cmappo_environment_paper_reward_counts_e2e_deadline_success(self):
-        from simulation_v4 import CMAEnvironment
+        from reproduction.core.simulation_v4 import CMAEnvironment
 
         params, channel_model, frame_structure, sic_decoder = create_system_for_test()
         env = CMAEnvironment(
@@ -926,7 +926,7 @@ class PaperAssumptionTests(unittest.TestCase):
         with the baked physics (paper_eta, exponent 4.0 = eta=2)."""
         import numpy as np
 
-        import generate_paper_figures_v2 as g
+        from reproduction.entrypoints import generate_paper_figures_v2 as g
 
         np.random.seed(0)
         sim = g.make_sim(100, 50, "beta", "light", 1000, config_track="fidelity")

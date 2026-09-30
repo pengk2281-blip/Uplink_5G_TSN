@@ -24,7 +24,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 
 import reproduction.fig67 as fig67_mod
-from simulation_v4 import FlowGenerator
+from reproduction.core.simulation_v4 import FlowGenerator
 
 
 ORIGINAL_BETA = FlowGenerator._generate_beta_flows
@@ -150,7 +150,7 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         json.dump({
             "paper_targets": {"BeL": 13.71, "PoL": 8.68, "BeH": 100.0, "PoH": 40.13},
-            "results": all_results,
+            'results': all_results,
         }, f, indent=2, ensure_ascii=False)
     print(f"\nResults saved to {out}", flush=True)
 

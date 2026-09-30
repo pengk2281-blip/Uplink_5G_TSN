@@ -1,7 +1,7 @@
 """Check Fig.8 Round 31 results."""
 import pickle
 
-p = pickle.load(open('results/paper_figures_results.pkl', 'rb'))
+p = pickle.load(open('artifacts/legacy_5g/results/paper_figures_results.pkl', 'rb'))
 f8 = p['fig8']
 
 print("=== Fig.8 Round 31 results (after RB fix) ===")

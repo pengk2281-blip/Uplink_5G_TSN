@@ -9,7 +9,7 @@ from typing import Dict
 
 import numpy as np
 
-from cmappo_v3 import CMAPPOAgent, PPOConfig
+from reproduction.core.cmappo_v3 import CMAPPOAgent, PPOConfig
 from reproduction.assumptions import PAPER_TARGETS, PAPER_SCG_TARGETS
 from reproduction.fig67 import make_sim_from_profile, paper_t_sub, scenario_devices
 from reproduction.scoring import improvement_metrics, score_cases
@@ -28,7 +28,7 @@ def run_agent_case(
     fig67_assumption_profile: str = "paper_public",
     peak_window_mode: str = "default",
     peak_window_half_width: int = 5,
-    models_dir: Path = Path("models"),
+    models_dir: Path = Path("artifacts/legacy_5g/models"),
     quiet: bool = True,
     success_metric: str = "deadline_satisfied",
 ) -> Dict[str, float]:
@@ -81,7 +81,7 @@ def compare_agent_targets(
     fig67_assumption_profile: str = "paper_public",
     peak_window_mode: str = "default",
     peak_window_half_width: int = 5,
-    models_dir: Path = Path("models"),
+    models_dir: Path = Path("artifacts/legacy_5g/models"),
     quiet: bool = True,
     success_metric: str = "deadline_satisfied",
 ) -> Dict:

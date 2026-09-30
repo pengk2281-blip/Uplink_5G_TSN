@@ -7,8 +7,8 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 
-from simulation_v4 import paper_aos_gate_allows
-from system_model_v3 import FLOW_CONFIGS, Flow, FlowType, SystemParameters
+from reproduction.core.simulation_v4 import paper_aos_gate_allows
+from reproduction.core.system_model_v3 import FLOW_CONFIGS, Flow, FlowType, SystemParameters
 
 UTILIZATION_MODE_IDS = (
     "forwarding_only",
@@ -48,7 +48,7 @@ FIG910_ASSUMPTION_PROFILES = (
 # mechanism is paper-public (Eq.2 g_m(t), Algorithm 3 gate, L2209-2212, and
 # L261-266 GB-polling 4ms > CL 2ms deadline implies part of the flows cannot
 # retransmit in time), and the P89 validation probe
-# (tools/p89_fig10c_tail_calibration.py, logs/p89_fig10c_tail_calibration.json)
+# (archive/legacy_5g/tools/p89_fig10c_tail_calibration.py, artifacts/legacy_5g/logs/p89_fig10c_tail_calibration.json)
 # shows: Fig.10(c) mean|err| 1.45pp -> 0.46pp with the flat-100% structural
 # artifact replaced by the paper's decreasing trend; Fig.9(a) improves
 # 1.77% -> 1.02%; all other panels change by <= 0.04 (noise); composite
@@ -106,7 +106,7 @@ FIG910_PROFILE_DEFAULTS = {
         ),
         "evidence": (
             "The paper states Fig.10 effective utilization is for TSN-side "
-            "forwarding resources (paper.md L2200-2204), and L2209-2212 says "
+            "forwarding resources (docs/literature/original_paper.md L2200-2204), and L2209-2212 says "
             "'AoS-enhanced CQF scheduling can discard flows that exceed "
             "deadline constraints, thus... improving the effective utilization "
             "rate'. 'Effective utilization of forwarding resources' = "
@@ -199,7 +199,7 @@ FIG910_PROFILE_DEFAULTS = {
             "Fig.9(a) AoS==CQF success, Fig.10(a) AoS latency 1-2us below "
             "CQF, Fig.10(c) miss rates, and miss rates GROWING with load "
             "(= gateway wait growth, no extra knob). Calibration is "
-            "ANALYTIC (tools/p89_fig10c_tail_calibration.py): Band A = "
+            "ANALYTIC (archive/legacy_5g/tools/p89_fig10c_tail_calibration.py): Band A = "
             "1.8% of CL flows at aos=15-hop (gate-pass, misses iff "
             "gw_wait>=1), Band B = 2.6% at aos=17-hop (gate-blocked, "
             "CQF-only miss). P89 validation (1000sf x 2 trials): Fig.10(c) "
@@ -360,7 +360,7 @@ def gateway_aos_slots(
         return int((flow.flow_id * 7) % mod)
     if model == "stratified_with_tail":
         # R70 (2026-08-21): analytically calibrated CLOSED_LOOP tail (see
-        # tools/p89_fig10c_tail_calibration.py). Band A (1.8% of CL flows)
+        # archive/legacy_5g/tools/p89_fig10c_tail_calibration.py). Band A (1.8% of CL flows)
         # sits exactly at the deadline margin: aos = 15 - hop passes the
         # Algorithm 3 gate (aos+hop+1 = 16 <= CL deadline) but misses the
         # e2e deadline whenever the gateway wait is >= 1 slot — so the AoS
@@ -762,7 +762,7 @@ def _simulate_tsn_scheduler(
           first slot can be forwarded to the switch in the second slot") =
           +1 slot before hop forwarding starts.
         - Eq. (10): D^TSN_m = hop_m × t_slot.
-        - Digitized Fig.10 cross-checks (tools/p70_fig10_values.py):
+        - Digitized Fig.10 cross-checks (archive/legacy_5g/tools/p70_fig10_values.py):
           * panel(a)−panel(b) offset ≈ hop-count difference between cl_la
             (hop≈4.4) and es_cl (hop≈3.6): 92µs ≈ 0.74 slot. If latency
             included 5G-side aos (≈4.5 slots), both panels would shift by
