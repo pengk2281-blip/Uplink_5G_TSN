@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "model_path": "models\\cmappo_heavy_poisson_d6phi75.pt",
+  "distribution": "poisson",
+  "scenario": "heavy",
+  "config_track": "calibration",
+  "purpose": "D6 mixed-traffic structure-aware retrain (roadmap A)",
+  "phi": 0.75,
+  "stagger": false,
+  "state_dim": 21,
+  "feature_dim": 1,
+  "training_episodes": 300,
+  "subframes": 1000,
+  "reward_mode": "paper_e2e_deadline",
+  "action_projection_mode": "paper_dynamic_repetition",
+  "seed": 42,
+  "early_stop_patience": 0,
+  "eval_window": 50,
+  "wall_s": 3382.0,
+  "generated_at": "2026-09-02T23:25:38"
+}

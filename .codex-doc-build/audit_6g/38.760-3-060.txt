@@ -1,0 +1,464 @@
+The present document has been developed within the 3rd Generation Partnership Project (3GPP TM) and may be further elaborated for the purposes of 3GPP.
+The present document has not been subject to any approval process by the 3GPP Organizational Partners and shall not be implemented.
+This Specification is provided for future development work within 3GPP only. The Organizational Partners accept no liability for any use of this Specification.
+Specifications and Reports for implementation of the 3GPP TM system should be obtained via the 3GPP Organizational Partners' Publications Offices.
+Contents
+Foreword	5
+Introduction	6
+1	Scope	7
+2	Time Lines	7
+2.1	Expected Output and Time scale	7
+2.2	Interim Milestone	7
+3	References	8
+4	Definitions of terms, symbols and abbreviations	8
+4.1	Terms	8
+4.2	Symbols	8
+4.3	Abbreviations	8
+5	Objectives and requirements	9
+5.1	General Principles	9
+5.2	Deployment Scenarios	9
+5.2.1	General	9
+5.2.2	Shared RAN deployment	9
+5.2.3	Non-Centralized deployment	10
+5.2.4	Co-sited deployment with NR	10
+5.3	Overall RAN Architecture	11
+5.3.1	RAN-CN Functional Split	11
+5.3.2	RAN Functions	11
+5.4	Data Collection Framework	12
+6	RAN Architecture and Interfaces	12
+6.1	 RAN-CN Interface	12
+6.1.1	General Principles	12
+6.1.2	RAN-CN Interface Functions	13
+6.1.3	RAN-CN Interface Options	13
+6.1.3.1	 RAN-CN Control Plane	13
+6.1.3.1.0 	General	13
+6.1.3.1.1	 Point to Point (P2P)	13
+6.1.3.1.2 	Service Based Interface (SBI)	16
+6.1.3.2	RAN-CN User Plane	18
+6.1.4	Evaluation of RAN-CN Interface Options	18
+6.2	RAN Internal Interfaces	19
+6.2.1	Interface between aNBs	19
+6.2.1.0	 General	19
+6.2.1.1	General Principles	19
+6.2.1.3.1 Xa User Plane	20
+6.2.2	Disaggregated RAN Architecture	20
+6.2.2.1	General Principles	20
+6.2.2.2	 Separation of CU and DU	20
+6.2.2.3	Separation of CP and UP	21
+7	AI/ML for RAN	21
+7.1	High-level principles	21
+7.2	AI/ML use cases	21
+7.2.1	AI/ML-based Network Energy Saving	21
+7.2.1.1	Use Case Description	21
+7.2.2	AI/ML - based Mobility Optimization	22
+7.2.2.1	Use case description	22
+7.2.3	AI/ML-based Load Balancing	22
+7.2.3.1	Use Case Description	22
+7.3	AI/ML framework	22
+8	Radio access network procedures	22
+8.1 	Mobility	22
+8.1.1	Intra 6G Mobility	22
+8.1.2	Inter-RAT Mobility	22
+8.1.2.1	Mobility between 6GR and 5G NR	23
+9 	Automatic Configuration and Optimization	23
+9.1	ANR	23
+9.2	Collection of MDT Data	23
+X	Conclusions	23
+X.1	RAN-CN interface	23
+X.2	RAN internal interfaces	23
+Annex A: Void		24
+Annex B (informative): Change history	25
+Foreword
+This Technical Report has been produced by the 3rd Generation Partnership Project (3GPP).
+The contents of the present document are subject to continuing work within the TSG and may change following formal TSG approval. Should the TSG modify the contents of the present document, it will be re-released by the TSG with an identifying change of release date and an increase in version number as follows:
+Version x.y.z
+where:
+x	the first digit:
+1	presented to TSG for information;
+2	presented to TSG for approval;
+3	or greater indicates TSG approved document under change control.
+y	the second digit is incremented for all changes of substance, i.e. technical enhancements, corrections, updates, etc.
+z	the third digit is incremented when editorial only changes have been incorporated in the document.
+In the present document, modal verbs have the following meanings:
+shall	indicates a mandatory requirement to do something
+shall not	indicates an interdiction (prohibition) to do something
+The constructions "shall" and "shall not" are confined to the context of normative provisions, and do not appear in Technical Reports.
+The constructions "must" and "must not" are not used as substitutes for "shall" and "shall not". Their use is avoided insofar as possible, and they are not used in a normative context except in a direct citation from an external, referenced, non-3GPP document, or so as to maintain continuity of style when extending or modifying the provisions of such a referenced document.
+should	indicates a recommendation to do something
+should not	indicates a recommendation not to do something
+may	indicates permission to do something
+need not	indicates permission not to do something
+The construction "may not" is ambiguous and is not used in normative elements. The unambiguous constructions "might not" or "shall not" are used instead, depending upon the meaning intended.
+can	indicates that something is possible
+cannot	indicates that something is impossible
+The constructions "can" and "cannot" are not substitutes for "may" and "need not".
+will	indicates that something is certain or expected to happen as a result of action taken by an agency the behaviour of which is outside the scope of the present document
+will not	indicates that something is certain or expected not to happen as a result of action taken by an agency the behaviour of which is outside the scope of the present document
+might	indicates a likelihood that something will happen as a result of action taken by some agency the behaviour of which is outside the scope of the present document
+might not	indicates a likelihood that something will not happen as a result of action taken by some agency the behaviour of which is outside the scope of the present document
+In addition:
+is	(or any other verb in the indicative mood) indicates a statement of fact
+is not	(or any other negative verb in the indicative mood) indicates a statement of fact
+The constructions "is" and "is not" do not indicate requirements.
+Introduction
+The motivation behind developing a 6G Radio Access Technology is deeply rooted in the growing demands and technological evolution expected in the coming decade. As 5G systems mature and become widely deployed, it is becoming increasingly clear that merely evolving existing technologies will not suffice to meet the full range of future use cases, particularly those requiring extreme performance, flexibility, and scalability. 6G study represents an opportunity to revisit the foundations of radio system design, free from the constraints of backward compatibility, and thus focusing on a transformative leap in capability, efficiency, and simplicity.
+The study emphasizes practical user experience, system extensibility, and performance excellence, which are essential to support the anticipated diverse service classes ranging from immersive multimedia and massive IoT to integrated communications and sensing. These ambitions require a holistic and optimized design across all layers of the radio interface and architecture, driving the need for this comprehensive study. With spectrum becoming more fragmented and devices more heterogeneous, a unified yet flexible technology framework will be essential. Minimizing optionality and configuration complexity directly supports the need to reduce cost and energy use, especially for consumer-grade UEs and power-constrained devices.
+6G architecture should ensure alignment with evolving service demands without the compromises imposed by legacy systems. Avoiding excessive configurations and minimizing multiple options for the same functionality directly addresses real-world concerns about implementation complexity, energy consumption, and UE burden. This is especially relevant given the expected wide adoption of 6G across both consumer and industrial verticals, where cost-efficiency and performance trade-offs are critical. Therefore, the radio access network innovations are vital for addressing growing demand for improved user experience.
+The comprehensive scope and forward-looking nature of the 6G Radio Access Technology study are well justified by the need for a next-generation radio access system capable of addressing the full spectrum of future use cases, operational constraints, and deployment realities while enabling of key existing and new services. The outcome of the study will serve as the foundation of wireless communication for the next decade and beyond.
+1	Scope
+The present document covers the Radio Access Architecture and Interface aspects of the study item “Study on 6G Radio” [2].
+2	Time Lines
+2.1	Expected Output and Time scale
+TSG#115: March 2027, TSG#116 June 2027
+2.2	Interim Milestone
+TSG#112 (June/2026):
+RAN3 to provide interim study results to allow TSGs to make a decision on:
+-	RAN-CN interface: P2P vs SBI
+-	RAN internal interfaces: CU-DU split, CP-UP split.
+3	References
+The following documents contain provisions which, through reference in this text, constitute provisions of the present document.
+-	References are either specific (identified by date of publication, edition number, version number, etc.) or non-specific.
+-	For a specific reference, subsequent revisions do not apply.
+-	For a non-specific reference, the latest version applies. In the case of a reference to a 3GPP document (including a GSM document), a non-specific reference implicitly refers to the latest version of that document in the same Release as the present document.
+[1]	3GPP TR 21.905: "Vocabulary for 3GPP Specifications".
+[2]	3GPP RP-252912: “New SID: Study on 6G Radio”
+[3]	3GPP TR 38.914: “Study on 6G Scenarios and Requirements”
+[4]	3GPP TR 23.801-01: “Study on Architecture for 6G System; Stage 2”
+[5]	3GPP TS 38.413: "NG-RAN; NG Application Protocol (NGAP)”
+4	Definitions of terms, symbols and abbreviations
+4.1	Terms
+For the purposes of the present document, the terms given in TR 21.905 [1] and the following apply. A term defined in the present document takes precedence over the definition of the same term, if any, in TR 21.905 [1].
+example: text used to clarify abstract rules by applying them literally.
+Standalone 6G RAN: refers to the support of 6GR only, connecting exclusively with a 6G CN.
+Service characteristics awareness: refers to enabling the RAN to acquire and use service characteristics relevant information to appropriately handle a service.
+Resilience: refers to enabling the RAN to recover from failures and to ensure accessibility and service continuity.
+Connectivity services: services supported by protocol functions specified in 5GS in NGAP, i.e. concerning communication between an NG-RAN node and an AMF.
+4.2	Symbols
+For the purposes of the present document, the following symbols apply:
+<symbol>	<Explanation>
+4.3	Abbreviations
+For the purposes of the present document, the abbreviations given in TR 21.905 [1] and the following apply. An abbreviation defined in the present document takes precedence over the definition of the same abbreviation, if any, in TR 21.905 [1].
+6GR	6G Radio
+ANR	Automatic Neighbour Relation
+MDT	Minimization of Drive Tests
+MRO	Mobility Robustness Optimisation
+5	Objectives and requirements
+The detailed objectives of the study are:
+Single technology framework based on a stand-alone architecture to support the agreed existing and new services, and to satisfy the usage scenarios, requirements, deployment scenarios and design principles with acceptable performance/complexity trade-off, as determined by the RAN requirements in [RP-250810] and [TR38.914], including: [RAN1], [RAN2], [RAN3], [RAN4]
+5.1	General Principles
+All requirements of 3GPP TR 38.914 [3] will serve as the basis for RAN3 architecture design principles.
+NOTE 1:	If needed, RAN3 will check with relevant working groups on issues concerning security and data privacy.
+The 6G RAN architecture and interfaces shall allow for different RAN implementations, e.g. virtualized, cloud-based or dedicated hardware.
+The 6G RAN architecture shall enable the introduction of new services flexibly and efficiently, e.g., minimizing the impact on previously deployed 6G features and services where possible.
+The 6G RAN architecture shall support self-configuration and self-optimization, including ANR, MRO and collection of MDT data. FFS on which additional features should be recommended to be standardized from day1.
+The RAN shall support adaptation of RAN resources allocation based on service characteristics awareness to meet specific service requirements.
+The RAN shall support recovery mechanisms to ensure accessibility and service continuity under RAN disruption conditions. [FFS on other conditions].
+5.2	Deployment Scenarios
+5.2.1	General
+This section may be used to describe the details/solutions related to deployment scenarios as per 38.914.
+The 6G RAN architecture shall strive to support the deployment scenarios defined in 3GPP TR 38.914 [3].
+-	FFS on the implications of this requirement on 6G RAN architecture.
+-	FFS whether all deployment scenarios of 3GPP TR 38.914 [3] can be supported.
+5.2.2	Shared RAN deployment
+6GR should support shared RAN deployments, including support of multiple participating operators. A shared RAN should be able to efficiently interoperate with a non-shared RAN. Mobility and service continuity between the non-shared RAN and the shared RAN shall be supported.
+Figure 5.2.2-1: Shared RAN deployment
+5.2.3	Non-Centralized deployment
+In this scenario, the full protocol stack is supported at the aNB e.g. in a macro deployment or indoor hotspot environment (could be public or enterprise). The aNB can be connected to “any” transport. It is assumed that the aNB is able to connect to other aNB via an Xa Interface.
+Figure 5.2.2-2: Non-Centralized deployment
+5.2.4	Co-sited deployment with NR
+In this scenario the logical aNB is physically co-sited with the logical gNB either as part of the same physical base station or as multiple physical base stations deployed at the same site. The 6G system and the 5G system remain architecturally and logically separated as two independent entities. Such co-sited deployment can be applicable in all 6GR deployment scenarios e.g. Urban Macro.
+5.3	Overall RAN Architecture
+Editor’s Note: Figure 5.3-1 and title aim at providing a single framework based on a stand-alone architecture for existing and new services, taking into account legacy communication services, and is subject to study progress including new services.
+The 6G RAN consists of aNB logical nodes. An aNB logical node provides 6G U-plane and C-plane protocol terminations towards the UE.
+The aNB logical nodes may be connected with each other by means of an Xa interface.
+The aNB logical nodes are connected to the 6G CN by means of an Na interface. The aNB logical nodes may be connected to one or more 6G CN (s).
+NOTE 1: To what degree 6G CN can be considered as evolution of 5GC or as a new Core Network will be determined by SA2.
+The 6G RAN architecture is illustrated in Figure 5.3-1.
+Figure 5.3-1 The RAN Architecture
+5.3.1	RAN-CN Functional Split
+The aim of this section is to describe functions split between RAN and CN.
+For 5G legacy features which are to be supported in 6G, base the feature design on the RAN-CN functional split for the 5G RAN.
+The general aspects of RAN-CN functional split are captured in 3GPP TR 23.801-01 [4].
+The functions hosted by the 6G RAN node are elaborated in clause 5.3.2. The functions hosted by the CN is subject to SA2 decision.
+5.3.2	RAN Functions
+The aim of this section is to describe the functions supported in RAN.
+The aNB hosts the following functions:
+-	Selection of CN node for a UE;
+-	Routing of User Plane data towards CN;
+-	Routing of Control Plane information towards CN;
+-	Connection setup and release;
+-	Session Management;
+-	Support of Network Slicing;
+-	NAS message transfer;
+-	Radio access network sharing;
+-	Functions for Radio Resource Management;
+-	Mobility;
+-	Paging.
+5.4	Data Collection Framework
+Editor’s Note: The below general principles apply to 6G data collection. As a starting point, RAN3 agreed that 6G data collection supports data collection for RAN3-led AI/ML use cases. Other use cases are FFS.
+The 6G RAN architecture supports data collection according to the following principles:
+-	Reusability of collected data is supported.
+-	Data collected or generated by an aNB can be used by this aNB, and/or it can be made available to other aNBs, and/or to the 6G OAM system. Additional entities are FFS.
+-	An aNB can request data, and use the data collected from the UE, from other aNBs, and/or from the OAM system, when needed. Additional entities are FFS.
+NOTE 1:	The collection, storage, and usage of data follow the security principles which will be defined by relevant WGs.
+NOTE 2:	Configuration and transfer of UE data over Uu interface are in RAN2 scope.
+6	RAN Architecture and Interfaces
+The aim of this section is to describe all aspects related to the Interfaces between RAN and CN.
+6.1		RAN-CN Interface
+6.1.1	General Principles
+The aim of this section is to describe general design principles and requirements for RAN-CN Interface.
+The general principles for the specification of the 6G RAN-CN interface are as follows:
+-	the 6G RAN-CN interface supports the exchange of signalling information between the RAN and CN;
+-	the 6G RAN-CN interface supports control plane and user plane separation;
+-	the 6G RAN-CN interface supports future enhancements;
+-	the 6G RAN-CN interface supports all possible RAN deployment scenarios;
+-	the 6G RAN-CN interface supports RAN sharing between multiple operators;
+-	the 6G RAN-CN interface supports the operation of network slicing;
+-	the 6G RAN-CN interface supports enhanced service characteristics awareness in RAN;
+-	the 6G RAN-CN control plane interface supports reliable signalling transmission;
+-	the 6G RAN-CN interface is designed with a clear functional split between RAN and CN;
+-	the 6G RAN-CN interface supports Radio Network Layer and Transport Network Layer separation;
+-	the 6G RAN-CN interface Application Protocol supports independent procedures design and uses a syntax allowing optimized encoding /decoding efficiency.
+6.1.2	RAN-CN Interface Functions
+RAN-CN control plane interface supports following functions:
+-	UE context management	: The functionality to manage UE context between the RAN and CN;
+-	Transport of NAS messages: The functionality to transfer NAS messages between the CN and UE, subject to SA2 progress;
+-	PDU Session Management: The functionality to manage PDU sessions and respective RAN resources, subject to SA2 progress;
+-	Warning Message Transmission: The functionality to transfer warning messages via RAN-CN interface or cancel ongoing broadcast of warning messages;
+-	Paging: The functionality to send paging requests to the aNBs, subject to SA2 progress;
+-	UE mobility management: The functionality to manage the UE mobility for connected mode between the RAN and CN, subject to SA2 and RAN2 progress;
+-	Configuration Transfer: The functionality to transfer the RAN configuration information between two aNB via the CN.
+6.1.3	RAN-CN Interface Options
+This chapter includes description of RAN-CN interface options including protocol stacks, considering new and existing services.
+6.1.3.1	 RAN-CN Control Plane
+6.1.3.1.0 General
+For both P2P and SBI, the encoding of Na-AP is ASN.1 for connectivity services.
+6.1.3.1.1 Point to Point (P2P)
+A RAN-CN P2P interface refers to application layer communication between the aNB and the 6G CN entity by means of elementary procedures, either triggered by the aNB or by the 6G CN entity.
+A point-to-point logical interface is feasible even in the absence of a physical direct connection between the aNB and the 6G CN entity.
+NOTE 1: It is assumed that for connectivity service, an aNB connects with single type of 6G CN entity, details subject to SA2.
+NOTE 2: Whether a P2P interface is used to involve multiple CN entities for services other than connectivity services is subject to CN architecture discussion in SA2.
+Main characteristics of the P2P control plane interface option include:
+Communication is structured as elementary procedures, with defined procedure roles, information exchange and procedure result handling at RNL level;
+The procedure-oriented interaction applies to both UE-associated and non-UE-associated signalling exchanges corresponding to the supported control-plane protocol functions;
+It is assumed that 6G control plane protocol extension mechanisms are supported via introducing new elementary procedures and/or IEs. 5G mechanisms are used as baseline;
+A RNL level association is established per aNB and 6G CN node pair.
+Potential options for the 6G P2P protocol stack are as follows:
+-	Option 1: SCTP based
+The protocol stack of option 1 for RAN-CN P2P interface is shown as in Figure 6.1.3.1.1-X1:
+Figure 6.1.3.1.1-X1: Option 1 SCTP based
+-	Option 2: QUIC based
+The protocol stack of option 2 for RAN-CN P2P interface is shown as in Figure 6.1.3.1.1-X2:
+Figure 6.1.3.1.1-X2: Option 2 QUIC based
+-	Option 3: HTTP/3-based
+The protocol stack of option 3 for RAN-CN P2P interface is shown as in Figure 6.1.3.1.1-X3:
+Figure 6.1.3.1.1-X3: Option 3 HTTP/3-based
+In this option, HTTP/3 is logically a part of the TNL. The aNB establishes one or more bidirectional QUIC streams on the QUIC connection. On each QUIC stream, the aNB sends one HTTP/3 Request as the first payload, and it keeps the QUIC stream open for an unlimited time (e.g., the lifetime of the QUIC connection). The CN sends an HTTP/3 Response on the same QUIC stream where it received the HTTP/3 Request, and it also keeps the QUIC stream open.
+After each HTTP/3 Request and HTTP/3 Response, the respective aNB and 6G CN entity send HTTP/3 data frames over the QUIC stream, which carry the RNL messages.
+The RNL messages do not have dedicated HTTP/3 Request or HTTP/3 Response Headers. RNL messages can be initiated in either direction. A QUIC stream can be used for an unlimited number of RNL procedures throughout the lifetime of the QUIC stream.
+A high-level description of SCTP and QUIC/UDP is summarized in the following Table 6.1.3.1.1-1.
+Table 6.1.3.1.1-1 High-level description of SCTP and QUIC/UDP
+Editor's Note 4: The content of the table may need further discussion. Other features are not precluded.
+6.1.3.1.2 Service Based Interface (SBI)
+A RAN-CN SBI (service-based interface) refers to application layer communication between the aNB and the 6G CN entity by means of services provided/exposed by either the aNB or the 6G CN entity.
+Communication between aNB and 6G CN entity may be either direct or indirect.
+For the direct communication case, the aNB and the 6G CN entity are configured (including, e.g., service instance, service profiles, etc.) to directly communicate with each other.
+For the indirect communication case, the 6G CN entity and the aNB are configured to communicate indirectly via a communication proxy, with the service request containing request address and discovery and selection information so that the communication proxy is able to route the request to a suitable service producer. The communication proxy is either configured accordingly or can perform discovery with a discovery function.
+Below, the following aspects of RAN-CN SBI for connectivity services are addressed:
+Editor’s Note 1: Applicability of the descriptions below to services other than connectivity services need to be addressed later.
+Identification of services
+The term “service” refers to a set of service operations exposed by either an aNB or a 6G CN entity through a service-based interface and consumed by either a 6G CN entity or an aNB. A service entity in the context of the SBI based RAN-CN interface is either a 6G CN entity or an aNB. A service has the same producer and consumer for all its service operations. Examples of service and service operations are shown in Table 6.1.3.1.2-1.
+Editor’s Note 2: For the connectivity services examples captured in Table 6.1.3.1.2-1, 6G CN entity corresponds to a CN entity hosting 5G AMF like functionalities in 6G.
+For the identified services, identification of service consumer and service producer
+The service consumer refers to the service entity initiating a service operation by sending a service operation request, while the service producer refers to the service entity exposing the service by responding to the service operation request.
+For SBI based RAN-CN interface, an aNB and a 6G CN entity may act as producer or consumer depending on the service.
+Service registration, update and de-registration
+The service registration/update/de-registration enables the service producer to provide information about available services and their descriptors.
+Service authentication, service authorization
+Based on RAN3’s understanding, the service authentication/authorization is applied between service entities.
+Editor’s Note 3: Depending on the selection of the RAN-CN interface option, further details on the realization of service authentication and authorization would need to be discussed in SA3, especially in case of direct communication, also in SA5.
+Service exposure and service discovery
+Service exposure refers to the capability of a service producer to make a service available to service consumers.
+Service discovery enables a service consumer to discover the service producer which provide the expected service(s).
+Service request authorization
+Based on RAN3’s understanding, the service producer authorizes the service request from the service consumer, and, optionally, verifies the identity of consumer.
+For the study of the SBI solution for the connectivity services, only direct communication is considered. The support of above service operations (i.e., service registration/update/de-registration, service authentication, service authorization, service exposure, service discovery, service request authorization) are provided by OAM to all aNBs and all 6G CN entities communicating by means of a service-based RAN-CN interface.
+Table 6.1.3.1.2-1 Example of mapping between SBI connectivity services and NGAP procedures in TS 38.413 [5]
+Potential options for the 6G SBI protocol stack are as follows:
+Editor's Note 4: Other options are not precluded.
+-	Option 1: TCP+ HTTP/2 based SBI
+The protocol stack for TCP+HTTP/2 based SBI is shown below.
+Figure 6.1.3.1.2-1: SBI - Option1: TCP+HTTP/2 based SBI Protocol Stack
+-	Option 2: QUIC+HTTP/3 based SBI
+The protocol stack for QUIC+HTTP/3 based SBI is shown below.
+Figure 6.1.3.1.2-2: SBI - Option2: QUIC+HTTP/3 based SBI Protocol Stack
+6.1.3.2	RAN-CN User Plane
+Editor’s Note 1: The aim of this section is to describe the user plane protocol stack for the RAN-CN interface.
+Editor’s Note 2: On hold waiting for CT4 input.
+The user plane interface between the 6G RAN and 6G CN is based on a point-to-point tunnel.
+6.1.4	Evaluation of RAN-CN Interface Options
+This chapter includes evaluation and comparison of RAN-CN interface options described in clause 6.1.3.1
+To evaluate the RAN-CN interface options, the following criteria can be considered:
+Deployment
+Evaluate the capability of supporting diverse deployment environments. Evaluate the ease of upgrading the 5G RAN-CN interface to 6G. Routing flexibility can be considered here.
+Performance
+Evaluate the performance/efficiency by considering signalling latency, signalling efficiency, protocol overhead and processing load.
+Future proofness
+Evaluate efforts to accommodate new features/services.
+Standardization effort
+Evaluate the standardization impacts and the efforts spent for the standardization activities.
+Interoperability and testing efforts
+Evaluate the integration and testing efforts.
+Security
+Evaluate the security aspects for each interface option.
+Editor's Note 1: Security related aspects were considered within RAN3 only and will be coordinated with SA3 after June 2026.
+Operational consideration
+Evaluate the efforts for operation and maintenance, troubleshooting, etc.
+Interface robustness
+Evaluate the reliability and stability of signalling transmission and the guarantee of the transmission latency requirement.
+Evaluate the support of the accessibility and service continuity subject to failure.
+6.2	RAN Internal Interfaces
+This chapter shall comprehensively address study on CU-DU and CP-UP aspects including functional split considering interim milestone TSG#112 (June/2026) to take a decision during TSG#115: March 2027
+This chapter should also address the interfaces between aNBs
+6.2.1	Interface between aNBs
+6.2.1.0		General
+The encoding of Xa-AP is ASN.1 for connectivity services.
+6.2.1.1	General Principles
+The aim of this section is to describe general design principles and requirements for RAN Internal Interfaces
+The general principles for the specification of the aNB-aNB interface are as follows:
+-	the interface between aNBs supports the exchange of signalling information between aNBs, and the forwarding of user plane data to the respective tunnel endpoints;
+-	the interface between aNBs supports control plane and user plane separation;
+-	the interface between aNBs supports future enhancements;
+-	the interface between aNBs supports all possible RAN deployment scenarios;
+-	the control plane interface between aNBs supports reliable signalling transmission;
+-	the interface supports Radio Network Layer and Transport Network Layer separation;
+-	the interface Application Protocol supports independent procedures design and uses a syntax allowing optimized encoding /decoding efficiency.
+6.2.1.2	Functions
+The control plane interface between aNBs supports the following functions:
+-	UE mobility management: function to manage the UE mobility between aNBs;
+-	Xa interface management and error handling for connectivity services: function to manage the Xa interface between aNBs and report error situations;
+Editor’s Note: FFS for new services.
+-	Self-configuration and self-optimization: function to autonomously adapt radio parameters and optimize network performance based on information exchanged between aNBs.
+-	Load management function: function to allow exchanging resource status and traffic load information between two aNBs.
+The user plane interface between aNBs supports the following functions:
+-	Data forwarding.
+6.2.1.3		 Xa interface protocol structure
+6.2.1.3.1 Xa User Plane
+The user plane interface between aNBs is based on a point-to-point tunnel.
+Editor’s Note 1: On hold waiting for CT4 input.
+6.2.2	Disaggregated RAN Architecture
+6.2.2.1	General Principles
+-	6G HLS, if standardized, shall be transparent to the UE. It shall be agnostic to the UE whether it is connected to a split or non-split aNB.
+6.2.2.2	 Separation of CU and DU
+RAN3 acknowledges that depending on deployment scenarios, there are benefits of HLS:
+-	CU centralization and resource pooling: With HLS, it is possible to deploy CU and DU on cloud infrastructure. Multiple DUs may be connected to a single CU, allowing non-delay critical processing to be centralized at regional or central sites. This enables pooling of compute resources across cells.
+-	Elastic scalability: CU and DU can be scaled independently.
+-	Support for diverse deployment scenarios: HLS architecture supports flexible placement of DU, CU at cell sites, edge locations, or central data centers, according to deployment requirements.
+A standardized disaggregated RAN enables operators to select CU and DU components from multiple vendors.
+The main areas of study (as a starting point) RAN3 is going to address within this study item for HLS are:
+-	Handling of UE context and control plane signalling between CU and DU (e.g. RRC signalling transport and control plane latency);
+-	F1-U aspects (e.g. flow control);
+-	CU-DU capability exchange as well as coordination.
+6.2.2.3	Separation of CP and UP
+RAN3 acknowledges that depending on deployment scenarios, there are benefits of CU-CP and CU-UP separation in 5G deployments:
+-	Independent scaling: CU-CP and CU-UP can be scaled independently.
+-	Deployment flexibility: Separation of CU-CP and CU-UP support flexible placement of CU-CP and CU-UP according to the deployment requirements.
+-	Pooling gains: A centralized CU-CP can aggregate signalling across multiple CU-Ups
+The main areas of study (as a starting point) RAN3 is going to address within this study item for CP-UP separation are:
+-	Handling of UE context and control plane signalling between CU-CP and CU-UP (e.g. bearer context management, mobility);
+-	CU-CP and CU-UP capability exchange as well as coordination.
+7	AI/ML for RAN
+7.1	High-level principles
+The following high-level principles apply for the 6G RAN AI/ML study:
+-	The study focuses on AI/ML functionality and corresponding input/output/feedback data.
+-	The study focuses on data needed at the Model Training function. The aspects of how the Model Training function uses this data to train a model are out of RAN3 scope.
+-	The study focuses on data needed at the Model Inference function. The aspects of how the Model Inference function uses this data to derive outputs are out of RAN3 scope.
+-	The input/output/feedback data and the location of the Model Training and Model Inference function should be studied case-by-case.
+-	The design of AI/ML algorithms and models for RAN3-led use cases is implementation-specific and out of RAN3 scope.
+7.2	AI/ML use cases
+Identify Use Case(s) of interest (either existing or new) with compelling trade-off between e.g., performance, complexity, etc…
+Editor’s Note: Focus on clarifying the areas where AI/ML can be applied, the scenario description and the problem statement.
+7.2.1	AI/ML-based Network Energy Saving
+7.2.1.1	Use Case Description
+As future 6G networks are expected to support higher traffic volumes, dense deployments, an increasing number of connected devices, and diverse services, network energy consumption is a critical concern for sustainability, operational cost, and environmental impact. Currently, in 5G network, energy saving can be achieved by means of feature activation/deactivation based on network conditions. However, the following challenges are observed and can be potentially improved using AI/ML techniques:
+-	Trade‑off between system performance and energy efficiency. Improving system key performance indicators (KPIs) may reduce energy efficiency, while optimizing for energy savings can negatively impact performance. Therefore, it is essential to strike an appropriate balance between the two.
+-	Limitations of currently standardized energy saving mechanisms. Conventional standardized methods rely on fixed operational rules, such as enabling or disabling features based on network conditions, which can be inflexible and difficult to optimize.
+-	Risk of localized optimizations reducing overall network energy efficiency. Certain actions that enhance energy efficiency at a single aNB may unintentionally increase energy consumption across a wider area.
+In AI/ML-based Network Energy Saving, energy saving within an area (e.g., for a group of aNBs) is studied. Examples of how to achieve this include:
+AI/ML-based cell activation/deactivation.
+7.2.2	AI/ML - based Mobility Optimization
+7.2.2.1	Use case description
+A UE may be frequently handed over between aNBs, especially in case of high mobility scenarios. AI/ML can be leveraged to ensure service continuity, maximize performance, optimize resources, minimize service interruption time, and improve mobility robustness.
+In AI/ML-based Mobility Optimization, optimization of intra-6G Layer-3 handover is studied, including the following:
+-	AI/ML-based selection of target cell for handover.
+-	AI/ML-based determination of handover execution timing.
+Editor’s Note: RAN3 assumes that L3-based HO will be defined in 6G.
+7.2.3	AI/ML-based Load Balancing
+7.2.3.1	Use Case Description
+The objective of AI/ML-based load balancing is to redistribute load among neighbor aNBs.
+To support AI/ML-based load balancing, the following is studied:
+AI/ML-based cell-level resource status prediction.
+7.3	AI/ML framework
+8	Radio access network procedures
+The intention of this section is to describe as a minimum Mobility scenarios. The section might also cover migration options if agreed by the plenary.
+8.1 	Mobility
+8.1.1	Intra 6G Mobility
+8.1.2	Inter-RAT Mobility
+This section is to describe inter-RAT mobility, at least between the 6GR and NR.
+8.1.2.1	Mobility between 6GR and 5G NR
+9 	Automatic Configuration and Optimization
+9.1	ANR
+This section is to describe ANR.
+9.2	Collection of MDT Data
+This section is to describe collection of MDT Data.
+X	Conclusions
+This section is to provide interim study results to allow TSGs to make a decision during TSG#112.
+X.1	RAN-CN interface
+The following conclusion was reached by considering the evaluation criteria in Section 6.1.4:
+-	For connectivity services, the RAN-CN interface shall be specified as a point-to-point (P2P) interface.
+X.2	RAN internal interfaces
+Annex A: Void
+This section is intended to capture considerations related to aspects that fall outside the scope of 3GPP specifications but may nonetheless impact the content or conclusions of this Technical Report (TR).
+Annex B (informative):
+Change history
+3GPP TR 38.760-3 V0.6.0 (2026-05) | 3GPP TR 38.760-3 V0.6.0 (2026-05)
+Technical Report; ; ;  | Technical Report; ; ; 
+3rd Generation Partnership Project;; Technical Specification Group Radio Access Network;; Study on 6G Radio RAN3 aspects; (Release 20) | 3rd Generation Partnership Project;; Technical Specification Group Radio Access Network;; Study on 6G Radio RAN3 aspects; (Release 20)
+	 | 	
+ | ; 
+3GPP; Postal address; ; 3GPP support office address; 650 Route des Lucioles - Sophia Antipolis; Valbonne - FRANCE; Tel.: +33 4 92 94 42 00 Fax: +33 4 93 65 47 16; Internet; https://www.3gpp.org; 
+Copyright Notification; No part may be reproduced except as authorized by written permission.; The copyright and the foregoing restriction extend to reproduction in all media.; ; © 2025, 3GPP Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA, TTC).; All rights reserved.; ; UMTS™ is a Trade Mark of ETSI registered for the benefit of its members; 3GPP™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational Partners; LTE™ is a Trade Mark of ETSI registered for the benefit of its Members and of the 3GPP Organizational Partners; GSM® and the GSM logo are registered and owned by the GSM Association; 
+New specifications  | New specifications  | New specifications  | New specifications  | New specifications  | New specifications 
+Type  | TS/TR number | Title | For info ; at TSG#  | For approval at TSG# | Remarks
+External TR | 38.960 | Study on 6G Radio | TSG#115 | TSG#116 | This TR is led by RAN; TR editor: Kumagai, Shinya, NTT DOCOMO, shinya.kumagai.yw@nttdocomo.com; Note: The pCR(s) to this TR will be provided by RAN WGs at the end of the SI.
+Internal TR | 38.870-1 | Study on 6G Radio RAN1 aspects | TSG#114 | TSG#115 | This TR is led by RAN1; TR editor: Kumagai, Shinya, NTT DOCOMO, shinya.kumagai.yw@nttdocomo.com
+Internal TR | 38.870-2 | Study on 6G Radio RAN2 aspects | TSG#115 | TSG#116 | This TR is led by RAN2; TR editor: Chai, Li, China Mobile, chaili@chinamobile.com
+Internal TR | 38.870-3 | Study on 6G Radio RAN3 aspects | TSG#115 | TSG#116 | This TR is led by RAN3; TR editor: Kulakov, Alexey, Vodafone, Alexey.Kulakov1@vodafone.com
+Internal TR | 38.870-4 | Study on 6G Radio RAN4 aspects | TSG#115 | TSG#116 | This TR is led by RAN4; TR editor: Schumacher, Joseph, AT&T, jq304t@att.com
+Feature | SCTP | QUIC/UDP
+Standardization | RFC 4960 | RFC 9000-9002
+Core Design | Message-oriented ;  | Supports both stream-oriented mode and datagram mode. ; 
+Establishment of node level association/connection | 2-RTT ;  | 0-RTT/1-RTT ; 
+Security | External security (e.g., DTLS, IPSec);  | Integrated security (TLS 1.3) enables end to end security. Use of security is mandatory.
+Multi-stream Mechanism | Multiple streams within a single association.; Supports unordered/partial reliability.; Support concurrent streams.  | Multiple streams within a connection.; Stream ID self-assigned with no negotiation overhead.; Support concurrent streams.
+Multi-homing / Connection Migration | Active/standby-backup multi-homing with path failover.; ; Independent congestion windows per destination address | Connection ID decouples IP/port,; Single congestion window for the connection over a single path.; MP-QUIC maintains congestion-control state per path.; NOTE: MP QUIC including concurrent multipath is active internet draft. 
+Connection Identification | The SCTP association is identified by source/destination IP addresses and Port numbers. | The QUIC connection is identified by Connection ID(s).
+NGAP Procedure (TS 38.413 [5]) | Service | Producer | Consumer | Service operation | Data reference (TS 38.413 [5])
+Paging (clause 8.5.1) | Paging | aNB | 6G CN entity | PagingInvoke | PAGING IEs (clause 9.2.4.1)
+NAS Transport – Initial UE Message (clause 8.6.1) | NAS_Receive | 6G CN entity | aNB | NASReceiveInitialUE | INITIAL UE MESSAGE IEs (clause 9.2.5.1)
+NAS Transport – Uplink NAS Transport (clause 8.6.3) | NAS_Receive | 6G CN entity | aNB | NASReceiveUplinkTransport | UPLINK NAS TRANSPORT IEs (clause 9.2.5.3)
+NAS Transport – NAS Non Delivery Indication (clause 8.6.4) | NAS_Receive | 6G CN entity | aNB | NASReceiveNonDeliveryIndication | NAS NON DELIVERY INDICATION IEs (clause 9.2.5.4)
+NAS Transport – Downlink NAS Transport (clause 8.6.2) | NAS_Deliver | aNB | 6G CN entity | NASDeliverDownlink | DOWNLINK NAS TRANSPORT IEs (clause 9.2.5.2)
+UE Context Management – UE Context Release Request (NG-RAN node initiated, clause 8.3.2) | UE_Context_Release_CN | 6G CN entity | aNB | UEContextReleaseRequest | UE CONTEXT RELEASE REQUEST IEs (clause 9.2.2.4)
+UE Context Management – UE Context Release (AMF initiated, clause 8.3.3) | UE_Context_Release_RAN | aNB | 6G CN entity | UEContextReleaseCommand | UE CONTEXT RELEASE COMMAND / COMPLETE IEs (clauses 9.2.2.5 and 9.2.2.6)
+Change history | Change history | Change history | Change history | Change history | Change history | Change history | Change history
+Date | Meeting | TDoc | CR | Rev | Cat | Subject/Comment | New version
+Oct 2025 | RAN3#129bis | R3-257234 |  |  |  |  | 0.1.1
+Nov 2025 | RAN3#130 |  |  |  |  |  | 0.2.0
+Feb 2026 | RAN3#131 |  |  |  |  |  | 0.3.0
+Feb 2026 | RAN3#131 | R3-260820 |  |  |  | This version of the TR implements the following pCRs: ; R3-260663, R3-260775, R3-260777, R3-260778, R3-260779, R3-260780, R3-260781, R3-260783, R3-260784, R3-260788, R3-260789, R3-260812, R3-260813;  | 0.4.0
+March 2026 | RAN3#131bis |  |  |  |  | The term 6G RAN Node has been replaced with aNB in all relevant chapters and figures, in accordance with the agreement reached at RAN3#131. ; The interface between RAN nodes has been updated to the Xa interface throughout all applicable chapters and figures. ; Abbreviations for ANR and MDT have been introduced.;  | 0.4.1
+April; 2026 | RAN3#131bis |  |  |  |  | Mirror of version 0.4.1 without change marks | 0.4.2
+April; 2026 | RAN3#131bis |  |  |  |  | This version of the TR implements the following pCRs agreed during RAN3131bis: R3-261524, R3-261544, R3-261549; R3-261553, R3-261591, R3-261592, R3-261593, R3-261594; R3-261595, R3-261596, R3-261602 | 0.5.0
+May; 2026 | RAN3#132 |  |  |  |  | Mirror of version 0.5.0 with editorial corrections only | 0.5.1
+May ; 2026 | RAN3#132 |  |  |  |  | This version of the TR implements the following pCRs agreed:; R3-262479, R3-262493, R3-262531, R3-262544, R3-262551, R3-262552, R3-262567, R3-262568, R3-262569 | 0.6.0

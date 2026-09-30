@@ -1,0 +1,108 @@
+0002 研究生学位（毕业）论文文献综述
+0008 研 究 生 ：         彭坤鹏
+0009 指导教师 ：         陆以勤
+0010 学    号 ：       202521012763
+0011 院 （系）：      电子与信息学院
+0012 专    业 ：         电子信息
+0013 博士研究生               硕士研究生
+0019 华南理工大学研究生院
+0020 二〇二六年九月
+0022 研究生签名：       指导教师签名：        提交日期：    年  月  日
+0025 说  明
+0027 1、文献综述要有题目、作者姓名、摘要、关键词、正文及参考文献。题目由研究生结合学位（毕业）论文选题而定；摘要500字以下，关键词3～5个，参考文献不少于30篇，并应有一定的外文文献。
+0028 2、文献综述要求研究生本人撰写，请勿从网上直接下载，或者抄袭剽窃他人文章。
+0029 3、文献综述用A4纸双面打印。字体全部用宋体简体，题目要求用小二号字加粗，标题行要求用小四号字加粗，正文内容要求用小四号字；页边距左为3cm、右为2.5cm、上为2.5cm、下为2.5cm；其它格式请参照学位论文要求。
+0030 4、文献综述需指导教师签名。
+0033 面向6G-TSN混合流的虚拟队列引导强化学习调度研究
+0034 彭坤鹏
+0035 摘要：面向6G演进的无线接入与时间敏感网络（TSN）结合时，工业周期流和事件流的端到端及时交付取决于无线接入、网关批服务及应用截止期之间的耦合。本文按业务先验、决策时可见信息、可控资源和评价终点梳理配置授权、免授权接入、跨域联合调度及TSN混合流服务研究，重点比较FDRS的未来槽队列矩阵、DecAge的虚拟CQF推演和上行联合流调度的AoS与CMA-PPO机制。已有工作表明队列推演与强化学习的组合并非新问题；值得进一步检验的是，基站在不能即时读取真实网关队列时，报文级释放时刻和期限信息能否增加下游失期的判别能力，以及如何将局部影子风险纳入强化学习调度，并按预测可靠性调节辅助反馈。本文据此归纳可验证的研究切入点，并讨论未知入队、服务失配和不同动作空间下的对照边界。
+0036 关键词：6G-TSN；混合流；跨域调度；虚拟队列；强化学习
+0037 一、引言与比较维度
+0038 TSN通过同步、整形与调度约束以太网中的转发时刻。现有5G-TSN研究已将无线接入纳入工业确定性通信；3GPP Rel-20的6G无线研究为这些跨域时序关系提供了进一步研究的背景[43,44]。无线与TSN串联时，端到端按期交付不能分解为“无线成功率高”与“有线时延低”两个独立结论：无线竞争和重传改变报文进入网关的时间，网关的服务周期、容量与门控又决定报文能否获得截止期前的服务机会。周期采样与事件告警共存时，稳定的平均负载还可能伴随高度集中的瞬时到达。这一时序耦合是本文的综述对象[1-4]。
+0039 相关论文常用不同的业务先验和控制权，若仅按算法名或模拟结果排列，容易误判研究空白。本文采用四个比较维度：一是周期、相位、突发到达是否事先可知；二是决策时可见真实网关状态、局部解码历史还是训练期全局轨迹；三是动作控制授权位置、MCG资源、注入偏移抑或网关排序；四是以无线解码、流鲜度、端到端按期数还是队列界为终点。文献以近五年正式发表工作为主体，保留少量接入、优化与队列理论基础文献。
+0040 二、融合架构与端到端时效的定义
+0041 5G作为逻辑TSN桥的协议接口、时间同步和管理模型已在Sasiain等与Zanbouri等的综述中系统总结[2,3]。Rel-20的6G无线报告仍属研究文本，现有5G-TSN桥接模型可作参照，却不能直接作为已定型的6G-TSN接口[43,44]。Zhang等从工业自动化需求讨论TSN的标准演进[1]，Egger等指出无线时延分布与有线门控计划之间存在匹配问题[4]。这些研究表明，融合架构提供跨域传送能力，却不会自动保证每个报文在应用截止期前完成。Rodriguez-Martin等在下行试验中考察5G时延抖动对TAS计划的影响[5]，为时序耦合提供测量证据；其下行配置和设备条件不能直接代表上行共享免授权场景。
+0042 端到端指标的定义会改变算法结论。若只统计已成功解码的报文，空口失包被排除；若只报告已交付报文的时延，因过期丢弃而失败的样本又被排除。因此，评价应记录报文生成、解码确认、网关释放和完成转发四类时刻，以生成总数为分母计算按期交付率，并分别统计无线失包与网关失期。Nasrallah等梳理的TSN、DetNet和5G低时延研究[37]说明，“预先规划的确定性调度”“随机业务的违反概率”和“给定样本中的最大按期数”属于不同保证形式。跨域确定性研究中的周期映射与deadline curve[34,35]可提供建模参照，但不应直接当作局部信息场景的无条件保证。
+0043 三、无线接入路线及其先验边界
+0044 周期流的相位、报文大小和周期充分已知时，配置授权可提前为关键报文保留传输机会。Larrañaga-Zumeta等协调5G配置授权与TSN业务到达，处理不同周期流的冲突[6]；Zhang等将实时可调度性纳入工业5G排程，并以SMT与图方法寻求无冲突配置[30,31]；Lucas-Estañ等进一步使用TSN流先验决定授权位置[32]。这组方法的贡献来自可利用的先验与明确的可调度性目标。若在仿真中故意隐藏已知周期信息，再声称动态算法优于配置授权，比较本身便不公平。
+0045 共享免授权接入适于设备数量大、事件到达难以逐次预先安排的条件，但引入碰撞、重复发送和有限无线资源问题。Liu等分析免授权HARQ及多配置授权NOMA的接入配置[27,28]，Xu等使用随机网络演算研究无线段时延违反概率[7]，Popovski等概括了URLLC接入可靠性与时延的主要构件[36]。这些结果已说明学习型或优化型免授权资源配置并非空白。对面向6G演进的TSN跨域调度而言，新增困难在于无线成功的报文仍可能错过下游服务槽；无线资源增多甚至可能在短时间将更多报文送入同一有限容量网关。
+0046 因此，配置授权与免授权研究不宜抽象成“静态方法”和“动态方法”的优劣之争。前者依赖可预告的周期与相位，后者针对不确定事件与竞争资源。混合流实验应固定总生成预算，分别改变周期流相位集中度和事件流突发强度，再观察无线与网关损失的转移。国内针对周期及突发工业业务的切片调度[41]也显示，业务类别差异会改变资源预留与抢占关系，但其切片资源问题与本课题报文级下游失期表征仍属不同层次。
+0047 四、跨域联合调度中的状态与决策机制
+0048 FDRS是本课题最重要的近邻。该方法在基站侧维护链路×未来时隙的CQF队列矩阵，以待注入流信息和矩阵作为局部DRQN输入，选择注入时移，并用QMIX完成多智能体集中训练[10]。矩阵表示的是未来服务槽占用，不只是当前总积压；队列越界惩罚与按期流数共同影响策略。因此，若仅将虚拟队列作为RL的附加状态，而不改变报文风险的表征与反馈方式，就难以与FDRS清楚区分。可能存在的增量只能落在报文释放槽、最后服务槽和应用期限是否在同等信息条件下揭示了矩阵聚合后无法分辨的失期风险。
+0049 DecAge进一步利用虚拟CQF推演、配置授权偏移与对偶反馈处理跨域流调度[8]。这说明下游服务预测及其惩罚信号已有先例。与此同时，Hu等在延迟约束多用户调度中结合递归学习与队列/对偶机制[33]，PPO的裁剪更新是通用学习工具[39]，Lyapunov虚拟队列积累长期约束违反量也属于成熟理论[40]。本课题讨论的局部“虚拟队列”更准确地说是按已确认报文重演网关的影子状态；它保存服务机会信息，却并非约束债务过程。若不建立相应的更新式和稳定性证明，不宜借用Lyapunov理论声称长期可靠性保证。
+0050 上行联合流调度论文提供另一组直接对照。Zhao等以MCG子帧资源配置为无线动作，以AoS描述流到达透明桥后的鲜度，并采用CMA-PPO求解非平稳的联合问题，其目标已经包含截止期内成功流数[11]。该工作并非以固定启发式替代RL，其后续研究也延伸到自适应MCG-GF-NOMA[26]。本课题若采用相同的MCG配置动作，拟研究的增量须分别体现为下游报文服务机会的更细表示，以及预测不可靠时对策略状态和学习反馈的调节机制，而不能仅来自换用另一个策略网络。AoS反映流鲜度，报文可服务区间则关注给定服务规则下还能否赶上最后服务槽；两种状态可能相关，也可能在相同AoS值下对应不同容量竞争风险，需由匹配样本检验。
+0051 其他跨域研究从全路径AoI、QoS映射、负载均衡及联合深度强化学习优化5G-TSN资源[9,13-16]；无线TSN多链路学习和动态增量流调度分别处理链路选择与已有计划的增量调整[22,25]。这些研究丰富了方法库，也提示“采用深度强化学习”不能单独作为创新。完整算法之间的绝对性能受动作范围和可见信息影响较大：FDRS的注入时移、DecAge的配置偏移与联合流调度的MCG配置不具有天然同构关系。研究可分别设置原方法条件下的外部参照，以及固定动作和观测条件下的机制级适配对照；后者才适于归因状态或反馈的独立作用。
+0052 表1  与本课题最接近方法的决策条件比较
+0053 研究
+0054 关键状态
+0055 主要动作
+0056 与本文的边界
+0057 FDRS[10]
+0058 链路×未来槽CQF占用矩阵
+0059 注入时移
+0060 已有队列推演和RL；需验证报文期限增量
+0061 DecAge[8]
+0062 虚拟CQF及对偶状态
+0063 配置授权偏移
+0064 已有虚拟推演；需区分影子状态与约束债务
+0065 联合流调度[11]
+0066 AoS与业务认知信息
+0067 MCG资源配置
+0068 已有CMA-PPO；需检验可靠性反馈独立作用
+0069 本课题
+0070 报文期限、可靠性
+0071 MCG资源配置
+0072 失期判别与反馈调节
+0073 五、TSN批服务与混合流的可调度性
+0074 TSN服务规律决定局部预测能否成立。柔性CQF通过可变时隙适应动态流[29]，增强Multi-CQF研究周期时间触发与突发流共存[17]，PIFO整形及TAS鲁棒性研究则分别处理并发流规模与突发事件[12,18]。CQF规划、故障容忍和工厂层级调度[19-21]说明“网关策略”并非单一方案。国内关于TAS与CQF的混合流联合调度[42]进一步表明，周期与突发业务在可服务时间窗上的冲突值得显式考虑。各文献使用的门控规则、报文长度和容量设置不同，比较前应先固定本课题采用的服务模型。
+0075 在固定网关入队轨迹下，总积压相同仍可对应不同的按期可服务数。例如同一服务槽前有两个报文，若二者最后可服务槽相同，容量一时必有一条失期；若其中一条仍可在下一槽服务，则适当排序可使两条均按期。这类最小反例解释为何需要同时记录释放槽与期限。以单位作业为前提，可把每条报文连接到其释放槽和最后服务槽之间的可用位置，通过最大匹配求给定样本的离线可达值。该值可分解容量损失与排序损失，却不是在线调度规则的无条件最优性证明；非单位长度、权重差异或时变容量都可能改变结论。
+0076 另一类反例来自不可见入队。同一基站历史在有、无其他入口背景流时可能对应完全不同的真实网关占用。若未知背景入队没有可估计范围，影子积压与真实积压的差距会累积，报文级失期风险也可能不可辨识。可在无背景流时先校验影子状态与真实服务的对齐，再逐步增加未知入队、容量波动及转送时延偏差，分别考察预测校准和风险排序，而不预设误差单调扩大或学习收益必然下降。
+0077 六、总结与展望
+0078 现有研究已经覆盖了未来槽占用、虚拟CQF推演、流鲜度、MCG配置以及混合流服务，故这些要素的机械组合不是新的研究问题。更具体的空白在两个相连层次。首先，受限于基站本地历史和已知服务规则时，报文级释放/期限信息相对FDRS式矩阵、AoS摘要或DecAge式推演究竟有无独立失期判别价值；其次，若这种局部预测在不同负载和未知入队下可靠性变化，将影子风险纳入RL状态并使用固定权重惩罚会不会传递预测误差，能否通过事先校准的可靠性调节辅助反馈予以缓解。两项都应视为待检验假设。
+0079 两层问题的验证顺序不能倒置。状态研究先用相同可见历史比较表示能力，报告校准曲线、排序指标与失效反例；若既有状态足够，应如实收紧建模创新。随后固定MCG动作空间、策略网络、训练预算与评估轨迹，依次比较无下游辅助、只加状态、固定失期惩罚、队列惩罚与可靠性调节反馈，并检查动作变化和端到端按期交付。校准数据与最终评估数据应分离，权重只依赖当前可见特征，训练后得到的真实网关结果不得提前进入当前决策。
+0080 由此，本课题拟从报文级局部失期表征与虚拟队列引导的强化学习调度两个层面继续研究：前者考察报文服务窗口能否增加局部失期判别力，后者考察将影子风险纳入策略状态并按预测可靠性调节辅助反馈后，能否形成独立的端到端收益。离线可达值、失期原因分解及敏感性分析主要承担机制解释和适用边界判定；只有形成可证明的新界或阈值时，才适合提升为独立分析创新。
+0081 参考文献
+0082 [1] Zhang T, Wang G, Xue C, et al. Time-Sensitive Networking (TSN) for Industrial Automation: Current Advances and Future Directions[J]. ACM Computing Surveys, 2025, 57(2): 30:1–30:38. DOI: 10.1145/3695248.
+0083 [2] Sasiain J, Franco D, Atutxa A, et al. Toward the Integration and Convergence Between 5G and TSN Technologies and Architectures for Industrial Communications: A Survey[J]. IEEE Communications Surveys & Tutorials, 2025, 27(1): 259–321. DOI: 10.1109/COMST.2024.3422613.
+0084 [3] Zanbouri K, Noor-A-Rahim M, John J, et al. A Comprehensive Survey of Wireless Time-Sensitive Networking (TSN): Architecture, Technologies, Applications, and Open Issues[J]. IEEE Communications Surveys & Tutorials, 2025, 27(4): 2129–2155. DOI: 10.1109/COMST.2024.3486618.
+0085 [4] Egger S, Dürr F, Varga B, et al. Wireless-Aware TSN Engineering: Implications for 5G and Upcoming 6G Networks[J]. IEEE Network, 2025, 39(3): 99–107. DOI: 10.1109/MNET.2025.3556002.
+0086 [5] Rodriguez-Martin P, Adamuz-Hinojosa O, Muñoz P, et al. Impact of 5G Latency and Jitter on TAS Scheduling in a 5G-TSN Network: An Empirical Study[J]. IEEE Internet of Things Journal, 2026, 13(12): 25671–25688. DOI: 10.1109/JIOT.2026.3673410.
+0087 [6] Larrañaga-Zumeta A, Lucas-Estañ M C, Gozálvez J, et al. 5G configured grant scheduling for seamless integration with TSN industrial networks[J]. Computer Communications, 2024, 226–227: 107930. DOI: 10.1016/j.comcom.2024.107930.
+0088 [7] Xu C, Liu Y, Wang C, et al. Analysis of Grant-Free Access for URLLC Service: A Stochastic Network Calculus Perspective[J]. IEEE Transactions on Vehicular Technology, 2025, 74(9): 14949–14954. DOI: 10.1109/TVT.2025.3559324.
+0089 [8] Li M, Guo S, Chen C, et al. DecAge: Decentralized Flow Scheduling for Industrial 5G and TSN Integrated Networks[J]. IEEE Transactions on Network Science and Engineering, 2024, 11(1): 543–555. DOI: 10.1109/TNSE.2023.3301879.
+0090 [9] Zhang Y, Xu Q, Chen C, et al. Seamless Scheduling for NFV-Enabled 5G-TSN Network: A Full-Path AoI Based Method[J]. IEEE Transactions on Industrial Informatics, 2024, 20(12): 13513–13525. DOI: 10.1109/TII.2024.3396299.
+0091 [10] Liu H, Li M, Gu F, et al. End-to-End Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks[C]//IEEE GLOBECOM. 2024: 1797–1802. DOI: 10.1109/GLOBECOM52923.2024.10901200.
+0092 [11] Zhao J, Wang T, Tong H, et al. A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in Industrial Internet of Things Systems[J]. IEEE Transactions on Cognitive Communications and Networking, 2026, 12: 2339–2354. DOI: 10.1109/TCCN.2025.3583193.
+0093 [12] Ren J, Yang D, Zhang W, et al. PTAS: PIFO-Based Time-Aware Shaper for Massive Concurrent Flows in Time-Sensitive Networks[J]. IEEE Transactions on Network Science and Engineering, 2025, 12(1): 83–95. DOI: 10.1109/TNSE.2024.3486038.
+0094 [13] Li H, Duan S, Xu F, et al. Cross-Layer Scheduling Optimization of 5G-TSN Integrated Networks Based on QoS Mapping and Joint Scheduling[J]. IEEE Open Journal of the Communications Society, 2026, 7: 8714–8730. DOI: 10.1109/OJCOMS.2026.3716301.
+0095 [14] Su H, Jia J, Xue Y, et al. A hierarchical 5G-TSN integrated architecture with load-balancing oriented resource allocation[J]. Journal of Network and Computer Applications, 2026, 251: 104488. DOI: 10.1016/j.jnca.2026.104488.
+0096 [15] Wang D, Jin X, Feng Z, et al. Efficient load-and-contention-aware scheduling for 5G-TSN integrated networks[J]. Journal of Systems Architecture, 2025, 168: 103527. DOI: 10.1016/j.sysarc.2025.103527.
+0097 [16] Zhang Y, Sun L, Ma Z, et al. A 5G-TSN joint resource scheduling algorithm based on optimized deep reinforcement learning model for industrial networks[J]. Ad Hoc Networks, 2025, 170: 103783. DOI: 10.1016/j.adhoc.2025.103783.
+0098 [17] Yang D, Cheng Z, Zhang W, et al. Burst-Aware Time-Triggered Flow Scheduling With Enhanced Multi-CQF in Time-Sensitive Networks[J]. IEEE/ACM Transactions on Networking, 2023, 31(6): 2809–2824. DOI: 10.1109/TNET.2023.3264583.
+0099 [18] Ma Y, Zhang T, Feng X, et al. Improving Robustness of Time-Aware Shaper in Time-Sensitive Networking[J]. IEEE Internet of Things Journal, 2025, 12(13): 25211–25223. DOI: 10.1109/JIOT.2025.3557062.
+0100 [19] Wang J, Wang J. Planning Cyclic Queuing and Forwarding for Time-Sensitive Networking via Heuristic and Neurodynamic Optimization[J]. IEEE Transactions on Network Science and Engineering, 2025, 12(4): 2537–2548. DOI: 10.1109/TNSE.2025.3550174.
+0101 [20] Min J, Kim W, Paek J, et al. Effective Routing and Scheduling Strategies for Fault-Tolerant Time-Sensitive Networking[J]. IEEE Internet of Things Journal, 2024, 11(6): 11008–11020. DOI: 10.1109/JIOT.2023.3328626.
+0102 [21] Liu M, Yan R, Duan S, et al. Flexible flow scheduling for industrial TSN: A hierarchical factory network scheduling approach[J]. Computer Networks, 2025, 259: 111080. DOI: 10.1016/j.comnet.2025.111080.
+0103 [22] Wang X, Zhang J, Lu X, et al. Towards wireless time-sensitive networking: Multi-link deterministic scheduling via deep reinforcement learning[J]. Computer Networks, 2025, 261: 111119. DOI: 10.1016/j.comnet.2025.111119.
+0104 [23] Satka Z, Ashjaei M, Nord J, et al. Bridging TSN and 5G networks: Prototype design and evaluation for real-time embedded systems[J]. Journal of Systems Architecture, 2025, 168: 103531. DOI: 10.1016/j.sysarc.2025.103531.
+0105 [24] Wang Z, Luo F, Li Y, et al. Schedulability analysis in time-sensitive networking: A systematic literature review[J]. Ad Hoc Networks, 2025, 176: 103897. DOI: 10.1016/j.adhoc.2025.103897.
+0106 [25] Guo Y, Luo F, Tong Y, et al. A Deep Reinforcement Learning-Based Fast Scheduling Approach for Dynamic Incremental Flows in Time Sensitive Networking[J]. IEEE Internet of Things Journal, 2026, 13(14): 30905–30919. DOI: 10.1109/JIOT.2026.3687203.
+0107 [26] Zhao J, Wang T, Yang Z, et al. Deterministic Flow Scheduling in 5G-TSN for IIoT: A Learning-Based Adaptive MCG-GF-NOMA Approach[C]//IEEE/CIC International Conference on Communications in China. 2025: 1–6. DOI: 10.1109/ICCC65529.2025.11148637.
+0108 [27] Liu Y, Deng Y, Elkashlan M, et al. Optimization of Grant-Free NOMA With Multiple Configured-Grants for mURLLC[J]. IEEE Journal on Selected Areas in Communications, 2022, 40(4): 1222–1236. DOI: 10.1109/JSAC.2022.3143264.
+0109 [28] Liu Y, Deng Y, Elkashlan M, et al. Analyzing Grant-Free Access for URLLC Service[J]. IEEE Journal on Selected Areas in Communications, 2021, 39(3): 741–755. DOI: 10.1109/JSAC.2020.3018822.
+0110 [29] Huang Y, Wang S, Zhang X, et al. Flexible Cyclic Queuing and Forwarding for Time-Sensitive Software-Defined Networks[J]. IEEE Transactions on Network and Service Management, 2023, 20(1): 533–546. DOI: 10.1109/TNSM.2022.3198171.
+0111 [30] Zhang T, Wang J, Hu X S, et al. Real-Time Flow Scheduling in Industrial 5G New Radio[C]//IEEE Real-Time Systems Symposium. 2023: 371–384. DOI: 10.1109/RTSS59052.2023.00039.
+0112 [31] Zhang T, Hu X S, Han S. Contention-Free Configured Grant Scheduling for 5G URLLC Traffic[C]//ACM/IEEE Design Automation Conference. 2023: 1–6. DOI: 10.1109/DAC56929.2023.10247842.
+0113 [32] Lucas-Estañ M C, Larrañaga A, Gozalvez J, et al. Configured Grant Scheduling for the Support of TSN Traffic in 5G and Beyond Industrial Networks[C]//IEEE Vehicular Technology Conference Fall. 2023: 1–5. DOI: 10.1109/VTC2023-Fall60731.2023.10333523.
+0114 [33] Hu P, Chen Y, Pan L, et al. Multi-User Delay-Constrained Scheduling With Deep Recurrent Reinforcement Learning[J]. IEEE/ACM Transactions on Networking, 2024, 32(3): 2344–2359. DOI: 10.1109/TNET.2024.3359911.
+0115 [34] Ren J, Zhang W, Wang H, et al. Deterministic Cognition: Cross-Domain Flow Scheduling for Time-Sensitive Networks[J]. IEEE Transactions on Cognitive Communications and Networking, 2024, 10(4): 1481–1495. DOI: 10.1109/TCCN.2024.3362469.
+0116 [35] Ren J, Zhang W, Wang H, et al. Toward Deterministic Wide-Area Networks via Deadline-Aware Routing and Scheduling[J]. IEEE Transactions on Networking, 2025, 33(4): 1762–1778. DOI: 10.1109/TON.2025.3546678.
+0117 [36] Popovski P, Nielsen J J, Stefanovic C, et al. Wireless Access for Ultra-Reliable Low-Latency Communication: Principles and Building Blocks[J]. IEEE Network, 2018, 32(2): 16–23. DOI: 10.1109/MNET.2018.1700258.
+0118 [37] Nasrallah A, Thyagaturu A S, Alharbi Z, et al. Ultra-Low Latency (ULL) Networks: The IEEE TSN and IETF DetNet Standards and Related 5G ULL Research[J]. IEEE Communications Surveys & Tutorials, 2019, 21(1): 88–145. DOI: 10.1109/COMST.2018.2869350.
+0119 [38] Zhao L, Pop P, Steinhorst S. Quantitative Performance Comparison of Various Traffic Shapers in Time-Sensitive Networking[J]. IEEE Transactions on Network and Service Management, 2022, 19(3): 2899–2928. DOI: 10.1109/TNSM.2022.3180160.
+0120 [39] Schulman J, Wolski F, Dhariwal P, et al. Proximal Policy Optimization Algorithms[EB/OL]. arXiv:1707.06347, 2017.
+0121 [40] Neely M J. Stochastic Network Optimization with Application to Communication and Queueing Systems[M]. San Rafael: Morgan & Claypool, 2010. DOI: 10.2200/S00271ED1V01Y201006CNT007.
+0122 [41] 管婉青, 刘诺言, 李卫, 等. 面向工业时敏业务的5G TSN融合网络切片资源调度[J]. 电信科学, 2024, 40(3): 53-63. DOI: 10.11959/j.issn.1000-0801.2024073.
+0123 [42] 王颖, 庄智涵, 喻鹏, 等. 基于时间感知和循环排队转发的TSN联合路由和混合流量调度算法[J]. 通信学报, 2025, 46(4): 108-120. DOI: 10.11959/j.issn.1000-436x.2025073.
+0124 [43] 3GPP. TR 38.914 V20.0.0: Study on 6G Scenarios and Requirements (Release 20)[R]. 2026.
+0125 [44] 3GPP. TR 38.760-1: Study on 6G Radio RAN1 Aspects (Release 20, draft)[R]. 2026.
