@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "stage": "preparation_only",
+  "checked_on": "2026-09-30",
+  "source_files": [
+    {
+      "path": "docs/literature/standards/selected_20260929/38760-1-050_rm.txt",
+      "sha256": "2b39f8361a55af15f35ca8ee6c69fdab192b961f83f839ac0f9685783c0cc701"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/R1-2606929_TR update.txt",
+      "sha256": "aea69f63959cb10ad465a8168af53977cdf4e100d6f7cfbc0732aa287feb09e1"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/R2-2606038.txt",
+      "sha256": "d947e1e157671a20b897e771414b5ddc6e624953d5214ba1ff4f6f73d642a731"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/38.760-3-060.txt",
+      "sha256": "541eba3afd0bcd8434fd7a1c2783276b3b860b90ce9868cc11548cceb951e5d6"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/38760-4-001.txt",
+      "sha256": "812bfa5af1e5c955c85e11ee5ebb090aa15a27e150470e431670ac1d5e28586f"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/38914-k00.txt",
+      "sha256": "59bd8f98cac883ec998c8d33eb9c22117961e433ee7a254021ee6316f75dd9a6"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/21916-g20.txt",
+      "sha256": "a5484b0fffdba2a4109a50a8db51931a1ac05b374b937fe3c2c3ec03d9add1e1"
+    },
+    {
+      "path": "docs/literature/standards/selected_20260929/22870-k00.txt",
+      "sha256": "a5386c71080509008bf0f4048bfe343db3712659c1906ba64b3bc59c2ccd4ca2"
+    }
+  ],
+  "inherited_application_profile": {
+    "origin": "original paper Table III/application configuration",
+    "deadlines_ms": [
+      1.0,
+      2.0,
+      5.0
+    ],
+    "is_rel20_requirement": false
+  },
+  "candidate_wireless_profiles": [
+    {
+      "name": "InF_4GHz_TDD_study_candidate",
+      "carrier_frequency_ghz": 4.0,
+      "subcarrier_spacing_khz": 30.0,
+      "status": "study_configuration_candidate_not_selected",
+      "source": "S01: TR38.760-1 working draft §5.2 and evaluation tables"
+    }
+  ],
+  "wireless": {
+    "access_mechanism": null,
+    "scheduling_interval_ms": null,
+    "bandwidth_mhz": null,
+    "available_rb_budget": null,
+    "mcs_bler_model": null,
+    "ack_delay_ms": null,
+    "retransmission_policy": null,
+    "channel_model": null
+  },
+  "tsn": {
+    "cqf_cycle_ms": null,
+    "batch_capacity_packets": null,
+    "phase_alignment_ms": null,
+    "forwarding_delay_ms": null
+  },
+  "traffic_and_observation": {
+    "packet_size_bytes": null,
+    "periods_ms": null,
+    "background_arrivals": null,
+    "timestamp_error_ms": null,
+    "downstream_observation_policy": null
+  },
+  "planned_research": {
+    "packet_local_service_state": "release and latest-service time with application deadline",
+    "vq_guided_rl": "reliability-adjusted auxiliary feedback; mathematical update pending",
+    "analysis_role": "validation and mechanism explanation, not independent claimed innovation"
+  },
+  "legacy_reproduction_only": [
+    "MCG-GF-NOMA",
+    "CTU collision/SIC",
+    "N_CTU/N_r/N_GB action head",
+    "fixed -3 dB decoding threshold",
+    "original 8-tick/GB frame partition"
+  ],
+  "readiness_rule": "all required wireless/tsn/traffic_and_observation fields must be defined with evidence before wireless training"
+}
