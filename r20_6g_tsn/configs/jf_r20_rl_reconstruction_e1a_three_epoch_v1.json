@@ -1,0 +1,67 @@
+{
+  "protocol_id": "JF_R20_RL_RECONSTRUCTION_E1A_THREE_EPOCH_V1",
+  "date": "2026-10-23",
+  "scope": "no-training exact mechanism screen; not a deployment calibration",
+  "source_boundary": {
+    "scenario": "Joint Flow published massive-event and TSN/CQF benchmark",
+    "radio_abstraction": "6GR shared CB-PUSCH demand discovery with failed-UE re-attempts",
+    "claim_limit": "finite symbolic mechanism witness only"
+  },
+  "epochs": {
+    "decision_epochs": 2,
+    "terminal_cqf_drain_epochs": 1,
+    "configuration_lead_epochs": 1
+  },
+  "hidden_population": {
+    "low": 1,
+    "high": 3,
+    "high_prior_grid": ["1/4", "1/2", "3/4"],
+    "new_arrivals_after_first_epoch": 0,
+    "interpretation": "minimal burst root; not a population distribution claim"
+  },
+  "actions": {
+    "cb_time_frequency_opportunities": [1, 2],
+    "data_tb_capacity_by_action": {"1": 2, "2": 1},
+    "dmrs_choice_set": "frozen exogenous; not charged as an extra PRB-symbol opportunity",
+    "common_inner_scheduler": "debt-weighted event/periodic service rule"
+  },
+  "radio": {
+    "singleton_endpoint_success_grid": ["1/2", "3/4", "1"],
+    "collision_rule": "all UEs choosing the same opportunity collide; only singleton attempts can succeed",
+    "failure_rule": "all non-successful unreported UEs re-attempt in the next decision epoch"
+  },
+  "mixed_flow_contract": {
+    "periodic_arrivals_per_decision_epoch": 1,
+    "periodic_target_rho": "1/2",
+    "initial_debt_grid": ["0", "1/2", "1"],
+    "event_weight_grid": ["1"],
+    "periodic_base_weight_grid": ["1/4", "1/2", "3/4"],
+    "discount_grid": ["1/2", "3/4", "1"],
+    "endpoint": "one-TB complete message; served TB enters deterministic terminal CQF drain and counts only if delivered by the registered two-decision-epoch deadline"
+  },
+  "observation": {
+    "public": ["configured opportunity count", "successfully reported event count", "known reported-event queue", "periodic phase", "periodic VQ debt", "complete timely delivery reports"],
+    "hidden": ["initial high/low population root", "true number of colliding UEs", "remaining unreported re-attempt population"],
+    "forbidden": ["future outcomes", "counterfactual collision labels", "true hidden population"]
+  },
+  "comparators": [
+    "best constant CB configuration across both decision epochs",
+    "causal myopic public-state rule",
+    "exact causal belief dynamic program",
+    "matched no-VQ causal dynamic program"
+  ],
+  "gates": {
+    "strict_dynamic_value": "exact causal belief DP value > best constant value in at least one non-endpoint cell",
+    "strict_nonmyopic_value": "exact causal belief DP value > causal myopic value in at least one non-endpoint cell",
+    "vq_action_relevance": "same public belief and ordinary queue state but different debt yields a different first action in at least one non-endpoint coordinate",
+    "no_rl_dominance_requirement": true,
+    "interpretation": "exact DP coverage is an upper-bound result; it stops RL only if the resulting low-dimensional rule also covers the sourced target scale at comparable deployment cost"
+  },
+  "budgets": {
+    "training_updates": 0,
+    "random_business_episodes": 0,
+    "evaluation_tapes": 0,
+    "confirmation_tapes": 0,
+    "wall_clock_seconds": 120
+  }
+}

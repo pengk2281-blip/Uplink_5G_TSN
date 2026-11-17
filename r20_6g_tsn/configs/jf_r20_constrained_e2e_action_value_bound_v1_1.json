@@ -1,0 +1,90 @@
+{
+  "id": "JF_R20_CONSTRAINED_E2E_ACTION_VALUE_BOUND_V1_1_20261025",
+  "status": "FROZEN_COST_REPAIRED_NO_TRAINING_BOUND",
+  "purpose": "Cost-repaired minimal upper-bound test of the registered nine-profile action set under the constrained end-to-end delivery objective.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_constrained_e2e_action_value_bound_v1.json",
+    "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1/cost_stop_record.json"
+  ],
+  "repair_scope": {
+    "reason": "three target-blind development completions measured about 38.78 seconds per complete replay, so the v1 72-replay matrix projected to about 2792 seconds and exceeded its 1200-second hard gate",
+    "changes": [
+      "use one new development tape and two new Beta probe tapes",
+      "remove Poisson control from this minimal nonstationary action-value ceiling",
+      "use entirely new namespaces and tape identifiers",
+      "retain all nine actions, the objective, contract, effect threshold, confidence rule and no-harm rule unchanged"
+    ],
+    "business_endpoint_values_from_v1_inspected": false,
+    "v1_checkpoints_reused": false
+  },
+  "objective": {
+    "primary": "maximize the timely complete deliveries of A0, A1, B0, B1 and E2 together, with every generated message counted once",
+    "endpoint": "radio ACK followed by gateway admission and strict CQF delivery no later than the message deadline",
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "comparison_scope": "comparative no-harm only; not a deployment safety SLA",
+    "contract_rule": "freeze rho_c=max(0,R_anchor_dev_c-0.001) from development only; on probe also require every candidate class to lose no more than 0.001 against the paired anchor",
+    "hidden_population": "unreported event identities remain unavailable online and remain in the offline all-generated denominator"
+  },
+  "action_bound": {
+    "registered_actions": "all nine periodic-profile by reported-event-profile pairs from the parent profile protocol",
+    "anchor": "one fixed action selected on the new development tape by total timely delivery rate, then minimum class rate, class-rate sum and lower action index",
+    "upper_bound": "for each new Beta probe tape, an explicitly noncausal oracle selects the total-delivery-best registered static action among actions satisfying paired per-class no-harm",
+    "interpretation": "the oracle is an action-value ceiling, not a deployable controller and not evidence for VQ, learning or RL"
+  },
+  "data_split": {
+    "development": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_1_DEV",
+      "tapes": [1941100],
+      "arrival_family": "BETA10000"
+    },
+    "beta_probe": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_1_BETA_PROBE",
+      "tapes": [1951100, 1951101],
+      "arrival_family": "BETA10000"
+    },
+    "evaluation": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_1_EVALUATION",
+      "tapes": [1971100]
+    },
+    "confirmation": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_1_CONFIRMATION",
+      "tapes": [1981100]
+    }
+  },
+  "execution": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "expected_complete_replays": 27,
+    "measured_complete_replay_seconds": 38.777942366666426,
+    "projected_wall_clock_seconds": 1047.0044438999935,
+    "atomic_replay_reserve_seconds": 45,
+    "hard_wall_clock_seconds": 1200,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1_1/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1_1/results.json",
+    "progress_log": "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1_1/run.log"
+  },
+  "gate": {
+    "absolute_total_delivery_rate_gain": 0.005,
+    "maximum_class_rate_loss": 0.001,
+    "bootstrap_block_epochs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261025,
+    "confidence": "one-sided 95 percent paired moving-block lower bound above zero",
+    "contract_transportability": "the pooled probe anchor must satisfy every development-frozen rho_c",
+    "pass": "material total-delivery gain, positive confidence lower bound, frozen rho satisfaction and paired per-class no-harm",
+    "pass_scope": "authorize only a separate causal strong-rule and budget-matched short-planning probe; do not authorize VQ or training",
+    "fail_scope": "stop this action set before VQ, learning or RL"
+  },
+  "permissions": {
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "vq_controller_evaluations": 0,
+    "forbidden": [
+      "changing actions, endpoints, contracts, tapes or gates after successor business access",
+      "calling the noncausal oracle deployable",
+      "using unconstrained total delivery as a pass",
+      "adding a Poisson arm after observing the Beta result",
+      "VQ evaluation, learning or RL training"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "THESIS_R20_CG_RESOURCE_PROFILES_V1",
+  "date": "2026-10-20",
+  "stage": "E0_CONFIGURATION_ONLY_NO_E1_OR_TRAINING",
+  "purpose": "R20-native slow configured-resource profile selection above the canonical mixed-flow L1 message service",
+  "lineage": {
+    "parent_config": "r20_6g_tsn/configs/thesis_message_service_v1.json",
+    "parent_sha256": "75892845b23d582c4e716d1a28551acaa54e65f55d0f14c8dafa185cd675d14d",
+    "parent_semantics": [
+      "message/TB/fragment identity",
+      "shared first-transmission and retry resource ledger",
+      "strict CQF boundary and full-message timely completion",
+      "public ACK/report causality"
+    ],
+    "old_parent_files_are_immutable": true
+  },
+  "standards_position": {
+    "source_id": "STD_RAN2_020",
+    "document": "TR 38.760-2 V0.2.0 / R2-2606038",
+    "document_status": "Draft",
+    "clause": "6.2.1 Scheduling",
+    "supported_research_direction": [
+      "dynamic grant and configured grant",
+      "one or multiple configured-grant configurations, while a UE transmits on only one active configured grant per cell at a time",
+      "dynamic activation and deactivation",
+      "dynamic adjustment of resource allocation including MCS, TBS and start time"
+    ],
+    "not_claimed": [
+      "final normative 6GR procedure",
+      "legacy MCG-GF-NOMA/CTU/SIC adoption by Rel-20",
+      "zero-cost or instantaneous activation",
+      "complete RRC/DCI encoding"
+    ]
+  },
+  "fixed_system": {
+    "ticks_per_ms": 30720,
+    "configuration_period_ticks": 30720,
+    "windows_per_period": 2,
+    "lanes_per_window": 4,
+    "RB_per_lane": 12,
+    "symbols_per_lane": 2,
+    "capacity_bytes_per_TB": 43,
+    "fragment_header_bytes": 12,
+    "max_TB_attempts": 2,
+    "success_probability": 0.9,
+    "total_lane_credits_per_period": 8,
+    "fixed_total_resource": true,
+    "parameter_role": "environment constants inherited from the parent research profile, not policy actions and not Rel-20 normative values"
+  },
+  "mixed_flow_contract": {
+    "periodic_flows": ["A0", "A1", "B0", "B1"],
+    "aperiodic_event_flow": "E1",
+    "shared_UE_relation": "E1 shares the A1 UE in each cohort",
+    "all_classes_share_radio_and_CQF_resources": true,
+    "primary_endpoint": "complete original messages delivered by the application deadline",
+    "required_secondary_reports": [
+      "per-flow timely completion",
+      "timely bytes",
+      "TB attempts and RB-symbols",
+      "dead bytes and gateway drops",
+      "online decision and model cost"
+    ]
+  },
+  "slow_control": {
+    "actor": "aNB-side scheduler",
+    "decision": "select the complete two-window resource-protection profile for the next 1 ms period",
+    "activation_lead_periods": 1,
+    "initial_profile": [[2, 1, 1], [2, 1, 1]],
+    "service_pool_order": [
+      "periodic_only_fresh_TB",
+      "event_bearing_fresh_TB",
+      "feedback_eligible_retry_TB"
+    ],
+    "profile_definition": {
+      "shape": [2, 3],
+      "entry_type": "nonnegative_integer_lane_quota",
+      "per_window_sum": 4,
+      "generated_profile_count": 225,
+      "resource_creation_forbidden": true
+    },
+    "execution": {
+      "protected_selection": "within each service pool use causal f-EDF/completion-marginal ordering with the common legal-action generator",
+      "unused_quota": "after a pool has no eligible command in that window, return its remaining lanes to the same-window shared pool",
+      "shared_pool": "work-conserving causal f-EDF across all remaining eligible commands",
+      "per_UE_limit": "at most one TB command per UE in one wireless window",
+      "retry_definition": "only an immutable prior TB with a publicly released failed ACK and remaining attempt budget",
+      "event_bearing_definition": "a fresh TB containing at least one byte from an E1 message; it may also carry periodic bytes from the same UE",
+      "no_future_information": true
+    }
+  },
+  "vq_guided_rl_contract": {
+    "vq_object": "per-flow timely-service contract debt only",
+    "update": "Q_f(n+1)=max(0,Q_f(n)+rho_f*A_f(n)-D_f(n)) using newly released terminal reports",
+    "contract_targets": {
+      "status": "MUST_BE_SOURCED_AND_FROZEN_BEFORE_E1",
+      "values": null
+    },
+    "required_RL_input": [
+      "current per-flow contract debts",
+      "public backlog and immutable retry eligibility",
+      "current active profile and activation pipeline",
+      "public arrival/report history only"
+    ],
+    "declared_RL_role": "learn cross-period configuration under delayed activation and mixed-flow demand; no claim of value before E1",
+    "mandatory_ablations_after_E1": [
+      "same RL state without debt values",
+      "debt-aware non-learning rule",
+      "optimized static profile",
+      "causal threshold/profile rule",
+      "short model-predictive profile selection",
+      "small-scale exact upper bound"
+    ]
+  },
+  "forbidden_policy_knobs": [
+    "total bandwidth or total lane credits",
+    "packet size, arrival process or application deadline",
+    "CQF period, capacity or boundary semantics",
+    "radio success probability or future random outcomes",
+    "MCS/TBS/PRB size until a sourced resource-to-reliability relation and legal signalling timeline are closed",
+    "extra attempts, free retransmission capacity or hidden receiver state"
+  ],
+  "next_gate": {
+    "status": "E1_NOT_YET_PASSED",
+    "only_authorized_question": "whether causal state-adaptive profiles have a stable, practically meaningful advantage over optimized static, threshold and short-planning profiles under the same total resources",
+    "stop_if": [
+      "profile choices are outcome-equivalent after same-window borrowing",
+      "optimized static or simple debt threshold covers the material value",
+      "short planning covers the material value at deployable cost",
+      "configuration conflicts are too rare for the registered evidence budget",
+      "benefit requires changing a forbidden policy knob or using future information"
+    ],
+    "training_authorized": false,
+    "confirmation_data_authorized": false
+  }
+}

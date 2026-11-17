@@ -1,0 +1,47 @@
+{
+  "id": "THESIS_CANDIDATE_T_E1A_ACTIVATION_SCREEN_V1_1",
+  "date": "2026-10-20",
+  "stage": "FROZEN_FORMAL_NO_TRAINING_E1A_SUCCESSOR",
+  "scientific_contract": "identical roots, profiles, scheduler, endpoints, ordering and decisions to v1; only exact shared-suffix reuse changes",
+  "roots": ["EV_FRESH/g0", "EV_FRESH/g1", "EV_RETRY/g0", "EV_RETRY/g1"],
+  "profiles": 225,
+  "representative_old_new_checks": 15,
+  "decisions": {
+    "all_roots_one_vector": "STOP_PROFILE_OUTCOME_EQUIVALENT",
+    "zero_exact_primary_gap": "STOP_NO_ROOTWISE_PRIMARY_ADAPTATION_GAP",
+    "positive_exact_primary_gap_and_multiple_oracle_profiles": "PASS_E1A_STRUCTURAL_GAP_ONLY",
+    "budget": "E1A_INCOMPLETE_BUDGET",
+    "mismatch": "SETUP_FAILURE"
+  },
+  "limits": {
+    "formal_runs": 1,
+    "wall_seconds": 120,
+    "exact_transitions": 250000,
+    "training_updates": 0,
+    "random_seeds": 0
+  },
+  "not_authorized": [
+    "RL or policy training",
+    "confirmation data",
+    "causal E1-B before a structural pass",
+    "changing roots, weights, ordering, borrowing or physical parameters",
+    "treating a noncausal activation oracle as deployable"
+  ],
+  "preflight_table_sha256": {
+    "EV_FRESH/g0": "63c79ebc22ff83f057bdd8b7b1530814777954d588e66056fe546ff7088f47b7",
+    "EV_FRESH/g1": "8088e2eadbebbc773eea291c219af7c289fa4962513af24e892ec2b0f5fb8d21",
+    "EV_RETRY/g0": "8443070ba203b2d9af775146932dd29571e69877e45dcbdd1f4e6889015efeac",
+    "EV_RETRY/g1": "867a46189a34ed4096971ca701285e1dc9b99af8be772d99f88cc48a2d47ffa6"
+  },
+  "bindings": {
+    "closed_e1a_freeze_sha256": "05892ad982ea312444ef62db3036a2026f01e1241091cef13df000cc1bc78075",
+    "closed_e1a_script_sha256": "bd14ad341f086ca6d25148c761dedb10483df864b062c367fb8523a0cc3cb05d",
+    "cache_preflight_freeze_sha256": "c98dd45f3c298f8093a76ab70cd3cc222eb5b18847139105556e4f8825d90556",
+    "cache_preflight_script_sha256": "27ac3515cf001eaba3840545440c18dd826aadd90cde7080783dc87a56253c2d",
+    "cache_preflight_results_sha256": "c118e2088f6ff1a459f494a7ebaf3a44dc105004e13243a56be944142e8442ff",
+    "resource_profile_config_sha256": "bf7d1635f4a0e39df83deb57185979d0a334bd8b48a861f582609ea2e7e7c96d",
+    "resource_profile_module_sha256": "6e86c9d6175dd28d8343ae916b3834fab53bf66c5897285ccf6075358b73d1e6",
+    "registered_root_module_sha256": "b5ed4b3d0a08c79e415847473f9a31cba18f6ab49ee91cbd695474d5b5d825ba",
+    "engine_sha256": "d3596b1f94bac2cee8e873cc19d9fec0037ef9465e960fde30a41e6023d6aa10"
+  }
+}

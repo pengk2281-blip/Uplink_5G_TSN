@@ -1,0 +1,51 @@
+{
+  "id": "JF_R20_VQ_TDD_ADAPTATION_DIAGNOSTIC_V1",
+  "date": "2026-10-23",
+  "status": "REGISTERED_ANALYTIC_TDD_ADAPTATION_DIAGNOSTIC__NO_BUSINESS_EXECUTION",
+  "scope": "Exact timing and necessary-capacity comparison of a source-listed Rel-20 evaluation TDD pattern and a deadline-compatible industrial research adaptation; no traffic simulation, controller, optimizer, RL, training, or confirmation access",
+  "parents": [
+    "jf_r20_vq_parameter_precedence_v1.json",
+    "jf_r20_vq_capacity_matched_successor_diagnostic_v1.json"
+  ],
+  "time_grid": {
+    "ticks_per_ms": 30720,
+    "slots_per_ms": 2,
+    "ticks_per_slot": 15360,
+    "symbols_per_slot": 14,
+    "normal_cp_symbol_ticks": [1112, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096]
+  },
+  "source_pattern": {
+    "slots": ["D", "D", "D", "S", "U"],
+    "special_slot": {"downlink_symbols": 10, "guard_symbols": 2, "uplink_symbols": 2},
+    "source": "TR 38.760-1 v0.5.0 RAN1 evaluation assumptions: 4 GHz, at least 100 MHz, 30 kHz, TDD DDDSU, S-slot D:G:U=10:2:2",
+    "transfer_boundary": "The pattern is a source-backed 6GR evaluation sensitivity, not an Indoor Factory or 20 MHz default; bandwidth and deployment assumptions are not inherited."
+  },
+  "industrial_adaptation_candidate": {
+    "slots": ["S", "U"],
+    "special_slot": {"downlink_symbols": 10, "guard_symbols": 2, "uplink_symbols": 2},
+    "repeat_ms": 1.0,
+    "status": "explicit_source_informed_research_choice_not_rel20_default",
+    "reason": "Retain the source-listed special-slot split while ensuring every 1 ms mixed-flow period contains an uplink opportunity; this is an adaptation to the registered 1 ms deadlines, not a claim that Rel-20 prescribes SU."
+  },
+  "registered_deadlines_ms": [1, 2, 5],
+  "capacity_parameters": {
+    "controlled_rbs": 48,
+    "data_tb_prb_symbols": 24,
+    "minimum_positive_cb_prb_symbols_per_ul_capable_slow_period": 1,
+    "formula": "C_radio(U)=min(4*floor(U/2), floor((48*U-1)/24)) TB/ms"
+  },
+  "open_items": {
+    "cb_response_delay": "unregistered; the S-slot CB ending immediately before the U slot does not imply all U symbols are causally usable for event data",
+    "configuration_lead": "freeze one slow period for the next protocol, as a research controller timing assumption rather than a Rel-20 default",
+    "absolute_vq_targets": "unregistered",
+    "data_error_model": "unregistered"
+  },
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

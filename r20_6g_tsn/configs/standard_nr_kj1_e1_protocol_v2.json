@@ -1,0 +1,468 @@
+{
+  "id": "STANDARD_NR_KJ1_E1_PROTOCOL_V2_20261028",
+  "date": "2026-10-28",
+  "kind": "prospective exploratory E1 protocol; implementations bound, current execution gates failed; not business authorization",
+  "status": {
+    "business_authorized": false,
+    "execution_ready": false,
+    "E1_passed": false,
+    "training_authorized": false,
+    "old_experiments_reopened": false,
+    "NOMA_used": false,
+    "parameter_or_calendar_sweep_authorized": false,
+    "adapter_implemented_for_registered_subdomain": true,
+    "source_grounded_UE_profile_adopted": true,
+    "byte_RLC_and_HARQ_implemented": true,
+    "primary_controllers_implemented": true,
+    "component_and_integration_checks_passed": true,
+    "full_cost_gate_passed": false
+  },
+  "bindings": {
+    "parent_candidate": "K-J1",
+    "parent_design_path": "r20_6g_tsn/artifacts/standard_nr_joint_calendar_small_bsr_readonly_v1_20261027/review.json",
+    "parent_design_sha256": "012d8bff3fc062ae1bcf5ea073b5e3f9fa8baef474969ae7f3cffd71be121cea",
+    "goals_path": "goals.md",
+    "goals_sha256": "e498913f34e533322cb10e9dfde763a75ff7e8cd896c3a3f94a8726dcfb0dcf1",
+    "old_frozen_inputs": "parent provenance and its 147-input snapshot remain binding; this protocol does not change historical criteria or results",
+    "model_and_implementation_sha256": {
+      "r20_6g_tsn/configs/standard_nr_kj1_model_profile_v1.json": "8861988892704dc2d89c532e674ecd148fe3261cc4fa98846269e455c72d74e2",
+      "r20_6g_tsn/research/standard_nr_kj1_bearer_v1.py": "0d005480d4cc50b587063e29ea98e9e756422f4d4aadbe0a93624471d1d644a7",
+      "r20_6g_tsn/research/standard_nr_kj1_runtime_v1.py": "2d87a701b4933be19a0441bb1c97b456542cdf941e95fea116c5701be1105f2f",
+      "r20_6g_tsn/research/standard_nr_kj1_controllers_v1.py": "8485984e520b02e6b431576d43d354e0a0d8d0c5b638e49548df0f47537a685a",
+      "r20_6g_tsn/research/standard_nr_kj1_public_model_v1.py": "b3445bcb96a0255e4e48b314618ab63ef8a52e49a70af91c1d017e76acddcb7a",
+      "r20_6g_tsn/research/standard_nr_kj1_optimized_v1.py": "0a6c1d4395d5d281ff6cf6a5f5834fc05e0decee09795a1b9da9b8b72c251ffa",
+      "r20_6g_tsn/research/standard_nr_kj1_shared_preflight_v1.py": "c482f7dcc29865dc341935a30c36df425f11625dcba60e7412d7b0d0dd3fa157",
+      "r20_6g_tsn/research/standard_nr_kj1_lossless_cost_supplement_v1.py": "46b8058d782c242046e44ccb6cbc664a021bf44b7913b0df2d5cac78bee4d444"
+    },
+    "technical_result_sha256": "32142ff855aa82cdc28c877fc4e544f859bd7bf59a2bb1ef6e5e500517a2d2f2",
+    "lossless_supplement_sha256": "9ddfa5e8c5990ef512c0f2a92dbb7df94c9adf475ab5b72f767126317d381cd6"
+  },
+  "invariants": {
+    "event_UE_count": 10000,
+    "one_independent_event_per_UE": true,
+    "event_arrival_law": "inherited actual 1000-grid Beta(3,4) definition",
+    "generation_window_ms": 1000,
+    "payload_bytes": 20,
+    "event_deadline_ms": 2,
+    "periodic_deadline_ms": 1,
+    "periodic_classes": [
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "periodic_period_phase_and_UE_binding": "unchanged from parent K-J1 and its C1 source",
+    "gross_frame_PRB_symbols_per_ms": 1344,
+    "UL_PRB_symbols_per_ms": 768,
+    "DL_reserved_PRB_symbols_per_ms": 480,
+    "guard_reserved_PRB_symbols_per_ms": 96,
+    "fixed_SR_reserved_union_per_ms": 417,
+    "data_union_including_fragmentation_per_ms": 351,
+    "CQF": "inherited phase0, hop1, C125us, cap3frames and12500bits percycle, b+64, finite48frames/4032B and original overflow rule",
+    "full_generated_message_denominator": true,
+    "calendar_and_transport_profiles": "exactly parent K-J1; no parameter optimization in this probe"
+  },
+  "single_decision_question": "Do paid early information and complete-endpoint resource competition in fixed K-J1 leave important controllable net business value after optimized same-authority strong rules?",
+  "claim_boundary": {
+    "fixture_success_is_business_success": false,
+    "action_difference_is_delivery_gain": false,
+    "local_reachability_is_whole_mixed_feasibility": false,
+    "E1_result_is_VQ_RL_contribution": false,
+    "planner_timeout_is_RL_compute_advantage": false,
+    "C1_bounds_automatically_apply_to_KJ1": false
+  },
+  "shared_actor_contract": {
+    "action_menu": [
+      "causal paid complete-data DG including blind proactive selection",
+      "legal small-BSR grant without requiring that BSR must be generated",
+      "previous-epoch preauthorization including registered K2=2",
+      "legal original-TB HARQ recovery with unchanged buffer identity",
+      "idle or reserve control for future service when legal"
+    ],
+    "all_primary_controllers_have_identical_action_rights": true,
+    "small_BSR_is_not_mandatory_before_data": true,
+    "full_and_small_grants_share_CCE_and_reservation_cost": true,
+    "empty_or_skipped_grant_refunds_reservation": false,
+    "BSR_success_counts_as_business_delivery": false,
+    "private_fields_prohibited": [
+      "true application generation epoch or exact application deadline",
+      "unreported UE queue or future arrival tape",
+      "message identifiers that encode private generation time",
+      "true gateway or CQF occupancy",
+      "simulator failure-message identity oracle"
+    ],
+    "public_inputs": [
+      "registered business prior and static calendar",
+      "reports available by the actual decision time and their protocol resolution",
+      "issued grants, commitments and lawful HARQ state",
+      "CRC or DTX observations with their actual ambiguity",
+      "causal shadow estimates constructed under the shared observation contract"
+    ],
+    "cohort_equivalence": "merge UEs only when complete lawful history, future opportunity qualification, SR phase, report state, HARQ state and registered service model are equivalent",
+    "tie_break": "fixed public UE/grant order independent of private arrivals"
+  },
+  "controllers": {
+    "R-H": {
+      "role": "primary optimized strong rule",
+      "design": "posterior marginal complete-CQF-delivery benefit with explicit opportunity and reservation costs; considers full data, small report, recovery and future preauthorization under the full shared menu",
+      "implementation_sha256": "0a6c1d4395d5d281ff6cf6a5f5834fc05e0decee09795a1b9da9b8b72c251ffa",
+      "implementation": "standard_nr_kj1_optimized_v1.OptimizedRH",
+      "algorithm": "same R-H posterior endpoint benefit/resource lexicographic rule; exact first-key tie reduction only"
+    },
+    "R-E": {
+      "role": "primary same-authority endpoint-aware strong rule",
+      "design": "protect expiring complete-endpoint opportunities and compare current service with the opportunity cost of future control; include the same small-BSR and direct-DG choices rather than restricting either action family",
+      "implementation_sha256": "0a6c1d4395d5d281ff6cf6a5f5834fc05e0decee09795a1b9da9b8b72c251ffa",
+      "implementation": "standard_nr_kj1_optimized_v1.OptimizedRE",
+      "algorithm": "same R-E endpoint and control opportunity rule; exact first-key tie reduction only"
+    },
+    "P2": {
+      "role": "fixed two-millisecond contingent short planner",
+      "horizon": {
+        "start": "actual decision time tau",
+        "end": "tau+61440 ticks",
+        "scan": false
+      },
+      "design": "uses the identical posterior and legal transitions, branches on lawful report outcomes and continues causally; evaluates the full shared action menu",
+      "mean_trajectory_open_loop_is_complete_information_value_test": false,
+      "BSR_branch_reveals_private_generation_or_deadline": false,
+      "outside_horizon_commitments_are_free": false,
+      "terminal_rule": "no free terminal grants or disposal of commitments; only already-committed public-predictor completions inside the horizon are credited, remaining commitments carry to next root",
+      "terminal_rule_implementation_sha256": null,
+      "implementation_sha256": "0a6c1d4395d5d281ff6cf6a5f5834fc05e0decee09795a1b9da9b8b72c251ffa",
+      "classification_if_full_pipeline_exceeds_legal_positive_time_slack": "quality reference only, not a deployable strong baseline",
+      "implementation": "standard_nr_kj1_optimized_v1.OptimizedP2",
+      "algorithm": "complete-root-action contingent two-ms rollout with same-authority R-E closed-loop continuation",
+      "global_policy_optimum_claim": false,
+      "topK_or_beam_root_pruning": false,
+      "complete_rollout_achieved_in_cost_preflight": false,
+      "fallback_may_be_reported_as_a_complete_P2_business_result": false
+    },
+    "NO_SMALL_BSR": {
+      "role": "optional restricted-action ablation only",
+      "primary_strong_comparator": false,
+      "difference_against_P2_proves_planning_increment": false,
+      "execution_selected": null
+    }
+  },
+  "reception_model": {
+    "prospective_structural_branch": "explicit optimistic ideal-reception research branch may be registered to bound model-internal value; it is not a measured NR receiver or deployment claim",
+    "branch_adopted_for_business_execution": "planned IDEAL_STRUCTURE only, pending explicit business execution authorization; not a real BLER assignment",
+    "true_SR_detection_error_parameters": null,
+    "true_small_5B_BLER": null,
+    "true_full_32B_BLER": null,
+    "true_DTX_vs_empty_discrimination": null,
+    "unknown_parameters_replaced_with_standard_defaults": false,
+    "failure_branches_in_technical_fixtures": "explicit deterministic outcomes without assigning sampling probabilities",
+    "technical_failures": "explicit boolean CRC fixtures validate state; no sampled failure probability"
+  },
+  "technical_readiness": {
+    "component_fixture_result_ref": "r20_6g_tsn/artifacts/standard_nr_kj1_shared_adapter_cost_preflight_v1_20261028/results.json",
+    "component_fixture_passed": true,
+    "full_KJ1_actor_adapter_integrated": "yes for registered bounded CG/DG bearer subdomain; not an NR stack",
+    "full_KJ1_actor_adapter_sha256": "2d87a701b4933be19a0441bb1c97b456542cdf941e95fea116c5701be1105f2f",
+    "actual_PDCCH_monitoring_capability_adopted": "source-grounded research profile",
+    "monitoringAnyOccasions_adopted": "withoutDCI-Gap",
+    "actual_UE_multiple_different_TBs_per_slot_capability_adopted": 2,
+    "actual_per_slot_UE_processing_qualification": "profile fields and guards checked; not a physical-device measurement",
+    "actual_UE_PUSCH_preparation_capability_adopted": "inherited conditional processingType2 7124ticks",
+    "measured_snapshot_to_return_seconds_instrumented": {
+      "R-H": 0.2538349999813363,
+      "R-E": 0.29009929997846484,
+      "P2": 13.602220900007524
+    },
+    "return_time_qualification": "R-H and R-E returned complete decisions; P2 returned after budget exhaustion with zero complete root evaluations. P2 time is not a completed policy latency or upper bound. Detailed cost rows retain complete/status fields.",
+    "R-H_full_pipeline_cost": {
+      "controller": "R-H",
+      "complete": true,
+      "status": "COMPLETE_SHARED_MENU_RULE_EVALUATION",
+      "whole_snapshot_to_decision_seconds_instrumented": 0.2538349999813363,
+      "first_action_id": "12327504:11:402:0:3:36:2:0",
+      "first_action_matches_original": true,
+      "statistics": {
+        "calls": {
+          "actions": 1,
+          "describe": 817,
+          "branches": 144,
+          "terminal_value": 144
+        },
+        "call_seconds": {
+          "actions": 0.0836173000279814,
+          "describe": 0.031134098710026592,
+          "branches": 0.018272999906912446,
+          "terminal_value": 0.04228520003380254
+        },
+        "expanded_transitions": 144,
+        "enumerated_actions": 817,
+        "elapsed_seconds": 0.20731640001758933,
+        "peak_extra_live_traced_bytes": 1638661,
+        "memory_guard": "own peak when owning trace; live increment otherwise; external harness owns whole-path peak",
+        "horizon_ticks": 61440,
+        "topK_or_beam_pruning": false,
+        "includes_external_snapshot_construction": false,
+        "business_or_deployment_claim": false,
+        "controller": "R-H",
+        "ranking": [
+          43.87458818711611,
+          0.0,
+          0.4999953069756822,
+          -0.0,
+          -0.011396011396011397
+        ],
+        "optimality_claim": false,
+        "lossless_lexicographic_tie_evaluation": true,
+        "root_menu_count": 817,
+        "first_key_ties": 144
+      },
+      "public_model_fresh_computations": 288,
+      "within_registered_positive_slack": false,
+      "classification": "quality_reference_or_incomplete_only"
+    },
+    "R-E_full_pipeline_cost": {
+      "controller": "R-E",
+      "complete": true,
+      "status": "COMPLETE_SHARED_MENU_RULE_EVALUATION",
+      "whole_snapshot_to_decision_seconds_instrumented": 0.29009929997846484,
+      "first_action_id": "12327504:0:401:1:3:36:12:1",
+      "first_action_matches_original": true,
+      "statistics": {
+        "calls": {
+          "actions": 1,
+          "describe": 817,
+          "branches": 208,
+          "terminal_value": 208
+        },
+        "call_seconds": {
+          "actions": 0.08524949999991804,
+          "describe": 0.03317760012578219,
+          "branches": 0.02665470028296113,
+          "terminal_value": 0.06217909941915423
+        },
+        "expanded_transitions": 208,
+        "enumerated_actions": 817,
+        "elapsed_seconds": 0.24250940000638366,
+        "peak_extra_live_traced_bytes": 1514313,
+        "memory_guard": "own peak when owning trace; live increment otherwise; external harness owns whole-path peak",
+        "horizon_ticks": 61440,
+        "topK_or_beam_pruning": false,
+        "includes_external_snapshot_construction": false,
+        "business_or_deployment_claim": false,
+        "controller": "R-E",
+        "ranking": [
+          2.0,
+          1.0,
+          1.0,
+          -0.06837606837606838
+        ],
+        "optimality_claim": false,
+        "lossless_lexicographic_tie_evaluation": true,
+        "root_menu_count": 817,
+        "first_key_ties": 208
+      },
+      "public_model_fresh_computations": 624,
+      "within_registered_positive_slack": false,
+      "classification": "quality_reference_or_incomplete_only"
+    },
+    "P2_full_pipeline_cost": {
+      "controller": "P2",
+      "complete": false,
+      "status": "INCOMPLETE_ENGINEERING_BUDGET",
+      "whole_snapshot_to_decision_seconds_instrumented": 13.602220900007524,
+      "first_action_id": "12327504:0:401:1:3:36:12:1",
+      "first_action_matches_original": true,
+      "statistics": {
+        "controller": "P2",
+        "exhaustion_reason": "wall_seconds",
+        "calls": {
+          "actions": 34,
+          "branches": 1692,
+          "describe": 8541,
+          "terminal_value": 2792
+        },
+        "call_seconds": {
+          "actions": 2.315102000022307,
+          "branches": 0.5200691012432799,
+          "describe": 0.4343156989198178,
+          "terminal_value": 9.672063298348803
+        },
+        "expanded_transitions": 2793,
+        "enumerated_actions": 9358,
+        "elapsed_seconds": 13.557214600034058,
+        "peak_extra_live_traced_bytes": 23971820,
+        "legal_candidate_available": true,
+        "topK_or_beam_pruning": false,
+        "complete_decision": false,
+        "business_or_deployment_claim": false,
+        "root_action_count": 817,
+        "completed_root_actions": 0,
+        "search_lower_bound": null,
+        "search_upper_bound": null,
+        "global_policy_optimality_claim": false,
+        "fallback_is_solved_policy": false,
+        "lossless_implementation_reductions": true
+      },
+      "public_model_fresh_computations": 53736,
+      "within_registered_positive_slack": false,
+      "classification": "quality_reference_or_incomplete_only"
+    },
+    "real_RF_transition_and_common_DL_qualification": null,
+    "component_fixture_pass_implies_full_adapter_or_cost_readiness": false,
+    "inherited_processing_bounds_are_conditional_not_measured_capabilities": true
+  },
+  "technical_preflight_scope": {
+    "business_arrivals_sampled": false,
+    "formal_business_controllers_compared": false,
+    "old_experiments_replayed": false,
+    "one_hand_constructed_context_UE_count": 10000,
+    "engineering_stop_limits": {
+      "attempts": 1,
+      "wall_seconds": 60,
+      "expanded_transitions": 100000,
+      "additional_memory_MiB": 128,
+      "source": "inherited proposed one-shot profiling stop limits; not scientific defaults or realtime allowances"
+    },
+    "required_negative_and_boundary_checks": [
+      "PDCCH and UL cell occupancy including SSB cancellation and shared previous late-SS capacity",
+      "application-generation preparation distinct from PDCCH-to-PUSCH preparation",
+      "per-UE PUSCH and PUCCH overlap and adopted UE processing capability",
+      "BSR pending and UE-side cancellation despite report CRC failure",
+      "5B report retransmission distinct from new 32B data transmission",
+      "strict CQF admission, shared final three-frame batch and 104-tick boundary",
+      "unreleased and zero-slack observations excluded from actors",
+      "identical public history with different private truth produces identical first action"
+    ],
+    "single_cost_context_estimates_business_frequency_or_stability": false,
+    "limit_hit_interpretation": "technical readiness unresolved; no automatic conclusion about problem value or RL compute advantage"
+  },
+  "E1_business_registration": {
+    "primary_endpoint": "complete-message timely delivery among all generated messages at the inherited final CQF endpoint",
+    "mandatory_class_outputs": [
+      "A0",
+      "A1",
+      "B0",
+      "B1",
+      "E2"
+    ],
+    "additional_outputs": [
+      "delivered counts and rates",
+      "resource and CCE costs",
+      "empty probes",
+      "report and data HARQ cost",
+      "whole-pipeline computation",
+      "deadline and failure attribution"
+    ],
+    "rho": null,
+    "rho_independent_business_basis": null,
+    "minimum_meaningful_increment_delta": null,
+    "delta_independent_business_basis": null,
+    "parameter_domain_reporting": "predeclare full five-class outcome vector and empirical rho/delta domains; no selected absolute SLA or automatic E1 PASS while independent business meaning remains unspecified",
+    "comparison_primary_dimension": "complete-endpoint business value under preregistered class protection; do not switch to compute or adaptation claims after seeing business results",
+    "data_qualification": "planned new development-only synthetic namespace; no old released or sealed business tape reused",
+    "data_seed_or_frozen_generation_identifier": "KJ1_E1_STRUCTURAL_DEV_V2/0",
+    "common_termination_and_drain_rule": "1000 source epochs plus inherited5 charged drain epochs, no new source messages in drain, common terminal accounting for all11500 generated messages",
+    "drain_resource_accounting": "all methods share the same charged tail resources; no free extra service after the generation window",
+    "total_business_wall_seconds": null,
+    "total_business_transition_budget": null,
+    "total_business_memory_budget": null,
+    "held_out_or_confirmation_access_authorized": false,
+    "results_may_be_selected_posthoc": false,
+    "contract_or_meaningful_increment_may_be_lowered_posthoc": false,
+    "E1_PASS_allowed_while_required_fields_null": false,
+    "planned_source_generation": "once perdevice0..9999 using common namespace/device keyed SHA256 first64bits and the inherited float Beta CDF inverse; same generated tape for every actor, materialize and hash before actors only after authorization",
+    "data_materialized": false,
+    "data_tape_sha256": null,
+    "budget_status": "not responsibly freezeable from an incomplete P2 root; this protocol is not executable until a finite justified total budget and a complete policy path are registered"
+  },
+  "machine_readiness_blockers": [
+    {
+      "id": "FIXED_PARENT_PROFILE_IMPLEMENTATION_BINDINGS",
+      "satisfied": true
+    },
+    {
+      "id": "BOUNDED_COMPONENT_AND_LOCAL_INTEGRATION",
+      "satisfied": true
+    },
+    {
+      "id": "COMPLETE_P2_ROOT_ROLLOUT",
+      "satisfied": false,
+      "evidence": "0 of817 root actions fully evaluated under bounded preflight"
+    },
+    {
+      "id": "DEPLOYABLE_PRIMARY_ACTOR_PATH",
+      "satisfied": false,
+      "evidence": "measured R-H/R-E/P2 paths exceed the1096tick positive slack; instrumentation is not hardware impossibility evidence"
+    },
+    {
+      "id": "REGISTERED_LONG_LIFECYCLE_SCOPE",
+      "satisfied": false,
+      "evidence": "SR n4 fallback guard exists; successful cleanup/scope behavior over a full episode has not been established"
+    },
+    {
+      "id": "DATA_MATERIALIZATION_AND_COMMON_TAIL",
+      "satisfied": false,
+      "evidence": "namespace and5epoch drain planned; no business tape generated"
+    },
+    {
+      "id": "INDEPENDENT_CONTRACT_AND_MEANING_GATE",
+      "satisfied": false,
+      "evidence": "rho/delta intentionally unfilled; parameter domains are not an adopted contract"
+    },
+    {
+      "id": "JUSTIFIED_TOTAL_BUSINESS_BUDGET",
+      "satisfied": false
+    },
+    {
+      "id": "BUSINESS_EXECUTION_AUTHORIZATION",
+      "satisfied": false
+    }
+  ],
+  "readiness_rule": "execution_ready remains false until all applicable blockers are explicitly satisfied by evidence; null is unknown, never pass",
+  "stop_rule": "if optimized same-authority rules cover the meaningful value under the registered business and cost conditions, stop method investment in this successor; do not add mechanisms solely to preserve VQ or RL",
+  "supersedes_design_only": "r20_6g_tsn/configs/standard_nr_kj1_e1_probe_design_v1.json",
+  "shared_forecast_model": {
+    "implementation": "standard_nr_kj1_public_model_v1.Kj1PublicModel / decision-equivalent OptimizedPublicModel",
+    "identity": "explicit public approximation, distinct from exact byte/CQF validation runtime",
+    "source_law": "registered float1000-grid Beta(3,4), no traffic sampled in preflight",
+    "observations": "conditional SR count and BSR/data branches released only by advance; grant commit reveals no result",
+    "CQF": "causal FIFO shadow with percycle3-frame accounting and known periodic load; actual endpoint uses inherited private EDF engine",
+    "limitations": [
+      "four periodic UEs with unresolved event cross-LCG history use conservative event benefit until qualified report",
+      "unregistered ambiguous previous CRC payload/existence is not given a made-up probability",
+      "source-law/public-support estimator is a versioned approximation, not an optimal filtering theorem",
+      "a negative result cannot establish absence of value under every stronger estimator or planner"
+    ],
+    "actual_rewards_must_come_from_full_runtime": true
+  },
+  "registered_research_profile": {
+    "path": "r20_6g_tsn/configs/standard_nr_kj1_model_profile_v1.json",
+    "classification": "explicit source-grounded research selections, not standard defaults or actual hardware qualification",
+    "differentTB_PerSlot": 2,
+    "PDCCH_monitoring": "withoutDCI-Gap",
+    "UM_SN_bits": 6,
+    "t_Reassembly_ms": 5,
+    "periodic_BSR": "infinity",
+    "retx_BSR_ms": 10,
+    "skipUplinkTxDynamic": true
+  },
+  "protocol_scope_guards": {
+    "SR_exhaustion": "if pendingSR reaches inherited n4 and standard RA fallback is required, abort matrix as technical/model-scope stop; do not model RA as free or treat unobserved outcomes as business failure",
+    "future_extension": "do not increase n4, change SR period or add RA resources inside fixedKJ1 after observing results",
+    "PDCP_RLC_discard": "expiry may remove only unsubmitted SDUs; already-segmented RLC data and original HARQ buffers are not freely erased",
+    "small_grant": "actual MAC LCP decides report/fragment/skip; a5B grant is never a command that a report must exist",
+    "late_and_incomplete": "keep every generated message in denominator; timer5ms does not extendD1/E2",
+    "half_open_tail_accounting": "count frame reservations in the registered measurement interval, not merely how far a lookahead calendar was instantiated",
+    "quality_reference": "wallclock-infeasible or incomplete actor outputs cannot be reported as a deployable completed policy"
+  },
+  "measured_cost_summary": {
+    "total_timed_compute_seconds": 59.828307099989615,
+    "engineering_envelope_seconds": 60,
+    "actor_transitions": 10072,
+    "public_model_fresh_computations": 99708,
+    "root_menu_actions": 817,
+    "P2_completed_root_actions": 0,
+    "same_root_rule_actions_preserved": true,
+    "all_primary_within_positive_slack": false,
+    "scope": "instrumented singlehand10000UE root, not a business benchmark or universal hardware limit"
+  },
+  "next_decision": "do not extend the exhausted preflight or start business/training; review whether a substantial lossless reduction and an independently worthwhile value question justify a separately bounded successor"
+}

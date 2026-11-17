@@ -1,0 +1,116 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_PROFILE_COMPARATOR_AMENDMENT_V1_20261024",
+  "status": "FROZEN_PROSPECTIVE_COMPARATOR_IMPLEMENTATION__NO_BUSINESS_ENDPOINT_NO_TRAINING",
+  "purpose": "Close the executable behavior and cost contract for strong no-training profile comparators before any business Stage 1.",
+  "parents": [
+    "jf_r20_channel_aware_profile_e1_protocol_v1.json",
+    "jf_r20_channel_aware_profile_message_integration_preflight_v1.json"
+  ],
+  "sources": {
+    "legacy_olla_update": "Blanquez-Casado et al., eOLLA, EURASIP JWCN 2016, https://doi.org/10.1186/s13638-016-0518-3",
+    "urllc_olla_coordinate": "Outer Loop Link Adaptation Enhancements for URLLC in 5G, legacy OLLA uses 1 dB up step and target-related down step, https://researchportal.tuni.fi/files/72351855/Outer_Loop_Link_Adaptation_Enhancements.pdf",
+    "belief_parent": "jf_r20_recurrent_multi_cg_e1_comparators_v1.py; reuse only the public Gamma-Poisson discount 0.5 and source-known Beta phase principle, not its stopped action model"
+  },
+  "common_action_score": {
+    "candidate_information": [
+      "reported one-TB backlog and retry index",
+      "absolute deadline, generation epoch, pool and exchangeable id",
+      "last completed SRS estimated SINR and age",
+      "known periodic calendar"
+    ],
+    "forbidden": [
+      "true current or future channel",
+      "future ACK or BLER draw",
+      "unreported event identity or realized count",
+      "business outcome or method comparison result"
+    ],
+    "primary_cbs": "floor CBS curve",
+    "score": "sum predicted probabilities of complete one-TB messages whose profile-specific radio finish, decode, gateway forwarding and strict CQF path can meet their deadline",
+    "tie_break": [
+      "larger predicted timely completion mass",
+      "larger predicted radio success mass",
+      "more placed TBs",
+      "smaller sum of radio finish ticks",
+      "earlier registered action index"
+    ]
+  },
+  "comparators": {
+    "fixed_profile": {
+      "definition": "all nine constant two-pool vectors are evaluated only on the development tape; the frozen lexicographic business endpoint later selects one",
+      "online_state": "none beyond common EDF packing"
+    },
+    "delayed_srs_certainty_equivalent": {
+      "definition": "enumerate all nine actions each epoch and apply the common action score directly to last-completed SRS SINR"
+    },
+    "olla": {
+      "instances": "one scalar conservative SINR backoff per service pool",
+      "initial_backoff_db": 0.0,
+      "target_tbler_coordinates": [0.01, 0.10],
+      "nack_backoff_increment_db": 1.0,
+      "ack_backoff_release_db": "target/(1-target)",
+      "update": "for every causally released TB ACK/NACK, NACK adds 1 dB and ACK subtracts target/(1-target) dB",
+      "multiple_feedback": "process by release tick, then message id, fragment and attempt; without clipping the additive result is order invariant",
+      "clipping": "none in the registered finite horizon; finite three-profile action mapping supplies natural decision saturation",
+      "profile_mapping": "subtract the pool backoff from each candidate estimated SINR, then use the same exhaustive common action score"
+    },
+    "public_short_belief_mpc_h2": {
+      "horizon_epochs": 2,
+      "action_enumeration": "all 9 by 9 open-loop profile-vector pairs; return the first action",
+      "belief_samples": 2,
+      "belief_uniform_quantiles": [0.25, 0.75],
+      "current_backlog_transition": "placed first-attempt TB survives as a retry on sampled failure; placed retry exits on sampled failure; unplaced TB persists if deadline-feasible",
+      "periodic_prediction": "exact next-epoch releases from the public A0/A1/B0/B1 calendar and their latest SRS",
+      "event_report_prediction": "Poisson count with mean max(discounted Gamma-Poisson posterior of newly reported events, source-phase expected singleton detections)",
+      "event_source_phase": "Beta(3,4), population 10000 over 1000 epochs; expected singleton detections use lambda*exp(-lambda/40)*0.75 from the frozen conditional Q40 access cell",
+      "gamma_poisson": {
+        "initial_shape": 10.0,
+        "initial_rate": 1.0,
+        "discount": 0.5,
+        "observation": "number of newly reported event messages released in the completed epoch"
+      },
+      "unknown_future_event_channel": "fixed population-average floor-CBS success probability from 256 action-independent technical UE/SRS samples, common to all methods",
+      "stage_score": "common action score",
+      "terminal_value": 0.0,
+      "discount": 1.0,
+      "tie_break": "larger two-stage expected score, then earlier registered first-action index",
+      "qualification": "bounded public-belief surrogate and strong planning baseline, not an exact POMDP solution"
+    }
+  },
+  "cost_matrix": {
+    "development_replays": {
+      "nine_fixed_vectors": 9,
+      "certainty_equivalent": 1,
+      "olla_targets": 2
+    },
+    "beta_probe_replays": {
+      "primary_mpc": 4,
+      "frozen_best_nonplanning": 4
+    },
+    "poisson_control_replays": {
+      "primary_mpc": 2,
+      "frozen_best_nonplanning": 2
+    },
+    "total_complete_replays": 24,
+    "mpc_complete_replays": 6,
+    "dynamic_nonplanning_complete_replays_upper_bound": 9,
+    "qualification": "the nonplanning upper bound charges CE plus both OLLA development selectors and the six frozen-comparator probe/control runs even though only one nonplanning method continues after development"
+  },
+  "technical_cost_fixture": {
+    "namespace": "JF_R20_CHANNEL_PROFILE_COMPARATOR_COST_PREFLIGHT_V1",
+    "tape_index": 0,
+    "benchmark_epochs": 32,
+    "current_candidates_per_pool": 12,
+    "population_average_event_ues": 256,
+    "projection_epochs": 1005,
+    "safety_factor": 2.0,
+    "hard_wall_clock_seconds": 1200
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "business_endpoint_reads": 0,
+    "controller_business_evaluations": 0,
+    "training_updates": 0,
+    "development_probe_control_tape_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

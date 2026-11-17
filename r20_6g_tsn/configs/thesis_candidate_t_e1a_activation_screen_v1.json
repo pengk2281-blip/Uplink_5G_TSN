@@ -1,0 +1,67 @@
+{
+  "id": "THESIS_CANDIDATE_T_E1A_ACTIVATION_SCREEN_V1",
+  "date": "2026-10-20",
+  "stage": "FROZEN_NO_TRAINING_E1A",
+  "question": "Do the fixed-resource two-window profiles leave a root-dependent primary-endpoint gap over the optimized static profile after same-window borrowing?",
+  "scope": {
+    "registered_activation_roots": [
+      "EV_FRESH/g0",
+      "EV_FRESH/g1",
+      "EV_RETRY/g0",
+      "EV_RETRY/g1"
+    ],
+    "root_role": "activation-state diagnostic only; not a causal one-period-ahead selector and not a rerun of candidate S",
+    "profiles": 225,
+    "controlled_windows": 2,
+    "continuation": "empty legal actions to terminal after the two controlled windows",
+    "wireless_law": "exact complete independent branch enumeration using the single M0 probability source",
+    "root_weights": "equal diagnostic weight; not a deployment arrival distribution"
+  },
+  "fast_scheduler": {
+    "protected_stage": "lexicographically maximize fulfilled quotas in the frozen service_pool_order",
+    "borrow_stage": "then maximize used lanes",
+    "tie_break": "causal window_work f-EDF over the remaining tied legal joint actions",
+    "future_information": false
+  },
+  "selection_key": [
+    "expected total timely complete controllable messages",
+    "minimum normalized category completion across critical A0, other A0, mean B1 and E1",
+    "E1 completion",
+    "critical A0 completion",
+    "other A0 completion",
+    "B1 completion sum",
+    "negative expected attempts",
+    "profile tuple ascending deterministic tie break"
+  ],
+  "comparisons": {
+    "outcome_equivalence": "number of distinct exact business vectors across all profiles at each root",
+    "optimized_static": "one profile maximizing the registered aggregate key across all four roots",
+    "activation_oracle": "separately best profile at each activation root; noncausal upper bound only"
+  },
+  "decision": {
+    "stop_profile_equivalent": "all roots have one exact profile business vector",
+    "stop_no_primary_gap": "activation oracle has zero aggregate primary-endpoint advantage over optimized static",
+    "conditional_pass": "strict positive exact aggregate primary-endpoint gap and at least two root-wise selected profiles; authorizes only a separately frozen causal E1-B",
+    "not_authorized": [
+      "RL or policy training",
+      "confirmation data",
+      "claim that VQ or RL is useful",
+      "claim that activation-state oracle is implementable",
+      "changing contract targets or forbidden physical parameters"
+    ]
+  },
+  "budget": {
+    "formal_runs": 1,
+    "wall_seconds": 120,
+    "exact_transitions": 500000,
+    "training_updates": 0,
+    "random_seeds": 0
+  },
+  "bindings": {
+    "resource_profile_config_sha256": "bf7d1635f4a0e39df83deb57185979d0a334bd8b48a861f582609ea2e7e7c96d",
+    "resource_profile_module_sha256": "6e86c9d6175dd28d8343ae916b3834fab53bf66c5897285ccf6075358b73d1e6",
+    "registered_root_module_sha256": "b5ed4b3d0a08c79e415847473f9a31cba18f6ab49ee91cbd695474d5b5d825ba",
+    "engine_sha256": "d3596b1f94bac2cee8e873cc19d9fec0037ef9465e960fde30a41e6023d6aa10",
+    "m0_adapter_sha256": "191aa10f8223ed1b2f29873ae66de6098d6091fe4b22f891836349895748bd7d"
+  }
+}

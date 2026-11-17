@@ -1,0 +1,22 @@
+{
+  "id": "MAINLINE-BEHAVIOR-REPAIR-STATUS-IO-AUDIT-v1",
+  "date": "2026-10-09",
+  "scope": "封存已停止的有限试验后，仅验证Windows状态文件读取与替换冲突；无研究求解重试",
+  "parent_manifest": "r20_6g_tsn/artifacts/mainline_behavior_repair_timed_trial_v1/delivery_manifest.json",
+  "prospective_single_interface_change": "监督器状态文件只读句柄显式允许FILE_SHARE_DELETE；保留原原子替换写法与错误停止",
+  "synthetic_concurrent_generations": 200,
+  "execution_seconds": 120,
+  "review_seconds": 120,
+  "output_bytes": 2097152,
+  "scientific_solver_calls": 0,
+  "research_checkpoint_reads": 0,
+  "research_updates": 0,
+  "future_trial_authorized_by_this_audit": false,
+  "old_trial_resumed": false,
+  "training_permission": false,
+  "window_permission": false,
+  "G8_original": false,
+  "G8_claims_closure": true,
+  "V3": false,
+  "Stage8C5_allowed": false
+}

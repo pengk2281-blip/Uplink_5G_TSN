@@ -1,0 +1,32 @@
+{
+  "id": "JF_R20_JOINT_TEMPLATE_STRUCTURAL_WITNESS_V1_1_20261024",
+  "date": "2026-10-24",
+  "status": "PROSPECTIVE_CAUSAL_REPAIR_PROTOCOL__NOT_YET_EXECUTED",
+  "supersedes": "jf_r20_joint_template_structural_witness_v1.json",
+  "repair_reason": "v1 seeded reported backlog at the action-effective epoch while treating it as visible one epoch earlier; v1.1 uses previously generated 5-ms events reported by the decision tick and a common continuation calendar",
+  "scope": "E0-to-E1 causal structural witness only; no stochastic business claim, controller comparison, RL training, or evaluation/confirmation access",
+  "base_contract": "r20_6g_tsn/configs/jf_r20_joint_template_structural_witness_v1.json",
+  "causal_timing": {
+    "decision_tick": -30720,
+    "action_effective_tick": 0,
+    "reported_backlog_generation_tick": -92160,
+    "reported_backlog_ready_tick": -30720,
+    "reported_backlog_deadline_tick": 61440,
+    "reported_backlog_source_class": "Joint Flow 5-ms level-alarm class",
+    "future_event_generation_tick": 0,
+    "future_event_deadline_tick": 30720,
+    "horizon_epochs": 2,
+    "common_continuation": {
+      "q_cb": [1, 0, 1, 0, 1, 0, 1, 0],
+      "q_data": [3, 4, 3, 4, 3, 4, 3, 4]
+    }
+  },
+  "execution_bounds": {
+    "maximum_joint_actions": 6000,
+    "maximum_roots": 2,
+    "wall_clock_seconds": 120,
+    "traffic_samples": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

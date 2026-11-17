@@ -1,0 +1,74 @@
+{
+  "id": "THESIS_BATCH_GUIDANCE_V2_PILOT",
+  "date": "2026-10-17",
+  "status": "PROTOCOL_FROZEN_NOT_EXECUTED",
+  "training_authorized_this_turn": false,
+  "integration_spec": "thesis_batch_guidance_v2.json",
+  "profile": "main",
+  "seeds": [42,43,44],
+  "arms": ["history","VQ_plain","VQ_guided"],
+  "max_episodes_per_model": 32,
+  "checkpoints": [8,16,32],
+  "initial_guided_control": true,
+  "sampling_replicates": [0,1],
+  "datasets": {
+    "train_ranges_by_seed": {"42": [100000,100031], "43": [100032,100063], "44": [100064,100095]},
+    "reference_calibration_ids": [200000,200001,200002,200003,200004,200005,200006,200007],
+    "development_ids": [300000,300001,300002,300003,300004,300005],
+    "confirmation_ids": [400000,400001,400002,400003,400004,400005,400006,400007,400008,400009,400010,400011],
+    "train_replay": "first two training IDs per seed, fixed, two policy streams; evaluate selected and final checkpoints, exact duplicates reused"
+  },
+  "randomization": {
+    "version_namespace": "THESIS_BATCH_GUIDANCE_V2_PILOT",
+    "algorithm": "SHA256 midpoint high-53-bit quantiles; event interval=307200+ceil(-307200*log1p(-u)); full-256-bit iid decode threshold; each cohort independent event keys",
+    "pairing": "same raw arrival/decode table per environment across all arms/rules/initialization controls; same fixed policy quantile keys across paired methods and checkpoints; policy and environment streams independent",
+    "isolation": "No random scenario generation in integration or protocol preparation; confirmation materialized only after the final development gate; all final and selected checkpoint hashes locked before confirmation"
+  },
+  "rules": ["batch_EDF","paced_EDF","forecast_two_window","myopic_VQ","anchor_only"],
+  "reference": {
+    "selection": "highest calibration mean per-session P_s, ties by listed order; never select on development or confirmation",
+    "stochastic_rule": "anchor_only evaluated with two fixed policy streams, environmental cluster averaged before reference selection",
+    "flow_target": "conditional per-flow calibration mean minus 0.01, all ten flows; if a flow never appears in all calibration sessions, stop as target unknown, do not delete flow",
+    "uncertainty": "estimated training targets are not oracle population guarantees; final protection is paired against the locked rule on independent confirmation"
+  },
+  "ppo": {
+    "learning_rate": 0.0003, "epochs_per_episode": 4, "clip_ratio": 0.2,
+    "entropy_coefficient": 0.0, "value_coefficient": 0.5, "gradient_norm": 0.5,
+    "gamma": 1.0, "actor_normalizer": 128, "temperature": 0.25, "guidance_eta": 1.0,
+    "return": "raw public terminal D/N plus same conditional-presence-weighted ten-flow Lagrange components; no shaping or trajectory reward centering",
+    "dual_step": 0.05, "dual_update": "after each episode PPO update, nonnegative multiplier_step using available per-flow ratios; absent flow unchanged; log actual shortfalls and multipliers",
+    "checkpoint": "predeclared 8,16,32 plus seed-matched untrained guided controls; no best-seed/checkpoint substitution"
+  },
+  "quality_gate": {"total_noninferiority": 0.005, "each_flow_noninferiority": 0.01, "development": "point estimates against locked reference, all ten flows; each training seed judged separately", "confirmation": "paired one-sided 95% lower bound above -0.005 overall and -0.01 for every flow; NA sessions excluded only from that flow, confidence intervals and support counts reported"},
+  "stage16_gate": {
+    "continue_if": "guided passes development quality for all three seeds, OR guided at episode16 is >=0.005 better than plain on average, positive in >=2 seeds with remaining >=-0.01, no flow worse than plain by >0.01, and mean guided total >= locked rule minus 0.05",
+    "otherwise": "seal all nine episode16 checkpoints and fixed diagnostics, stop without confirmation or extra episodes; no requirement to beat the strong rule before a fair small trial"
+  },
+  "selection": {"learning": "first declared checkpoint passing the development quality gate per model; independently confirm that exact checkpoint; never choose a later better checkpoint after confirmation failure", "business": "equal-budget episode32 checkpoints only", "initial": "guided initialized policy evaluated on development and confirmation; initial quality is zero-sample prior/control benefit, not learned RL improvement", "duplicates": "same checkpoint hash and exact job key reused and charged once"},
+  "confirmation_admission": "all three guided selected checkpoints pass development quality, OR guided episode32 is >=0.005 above locked rule with all seed means >=0 and ten-flow point protection; otherwise stop with uncertainty, no confirmation access",
+  "claims": {
+    "learning_efficiency_primary": "selected checkpoints of guided and each comparator independently pass confirmation quality in all three seeds; guided nonzero crossing count <=0.70 times history and plain in every seed; no seed omission. Three-seed conditional finding, not universal convergence proof",
+    "censoring": "no quality checkpoint by32 is right-censored, not infeasible or an invented infinite score; report qualification rates/bounds, do not fabricate an exact percentage saving. Any initial guided quality at0 is separated as prior benefit",
+    "representation": "plain-history at the same episode32 and deployment kernel; positive paired effect, all seed effects >=0, ten-flow protection and leave-one-session-out direction; independent from guidance claim",
+    "business_secondary": "episode32 guided versus locked rule, anchor_only AND seed-matched untrained guided: total gain >=0.005, paired 95% lower bound >0, all three seed means >=0, each-flow protection, deleting any single confirmation environment leaves positive aggregate gain",
+    "guidance_learning_separation": "if anchor or initialization accounts for all gain, no independent RL business claim; comparisons of guided/plain isolate guidance, plain/history isolate representation",
+    "multiplicity": "claims reported separately with pointwise intervals; simultaneous claims use predeclared Bonferroni across learning/representation/business claim families, no joint-significance wording from pointwise tests",
+    "bootstrap": {"draws": 10000, "seed": 917003, "unit": "paired environment clusters, averaged policy replicates; crossed resampling training-seed rows and environment columns; report seedwise effects as well", "single_session": "delete one environment with every paired seed and policy replicate, never one favorable packet or quantile"}
+  },
+  "planned_execution_upper_bounds": {
+    "calibration_rules": 48,
+    "development_rules": 36,
+    "initial_guided_development": 36,
+    "training": 288,
+    "checkpoint_development": 324,
+    "selected_and_final_train_replay": 72,
+    "selected_and_final_confirmation_models": 432,
+    "initial_guided_confirmation": 72,
+    "confirmation_rules": 72,
+    "future_total": 1380,
+    "prior_integration_starts": 54,
+    "cumulative_planned_max": 1434
+  },
+  "budget": {"cumulative_start_cap_including_failures": 1500, "cumulative_worker_seconds": 7200, "prior_integration_seconds_conservative": 40, "future_wall_cap_seconds": 7160, "no_auto_retry": true, "no_auto_resume": true, "no_training_now": true, "hard_watchdog_required": true},
+  "stop": ["any source/physical/information/action/sampling/reward/constraint/numeric invariant fails", "start or hard elapsed cap including prior integration and failures", "stage16 or final development gate fails", "confirmation fails a claim: report that claim as failed/unknown, no checkpoint switching", "no additional epochs/seeds/scenes/temperature/eta tuning", "same bounded experiment performs necessary implementation checks first; no new chain of local repair studies"]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_SRS_ESTIMATION_ENVELOPE_V1_20261024",
+  "purpose": "target-blind realistic SRS estimation-error and aging envelope",
+  "decision_scope": "observation feasibility only; no BLER, traffic, policy or adaptive-value evaluation",
+  "sources": {
+    "six_gr_error_model": "3GPP TR 38.760-1 draft 0.5.0: H_tilde=gamma(H+E), E complex Gaussian with variance sigma_E^2, gamma=sqrt(1/(1+sigma_E^2)); example sigma_E^2=1/(SINR*Delta), Delta=9 dB",
+    "six_gr_sls_timing": "same draft Table A.7-21: 5/10/20/40/80/160 ms SRS periodicities and minimum 4 ms measurement-to-application scheduling delay; other reported assumptions and aperiodic triggering are allowed",
+    "link_parent": "jf_r20_channel_aware_link_srs_ledger_v1.json",
+    "aging_parent": "jf_r20_channel_aware_inf_srs_contract_v1.json"
+  },
+  "error_model": {
+    "delta_db": 9.0,
+    "underlying_srs_sinr": "conditionally equated to the noise-limited full-48-PRB UL link-budget SNR; inter-cell SRS interference remains outside the single-aNB slice",
+    "normalization": "gamma=sqrt(1/(1+sigma_E_squared))",
+    "derived_application_correlation": "gamma times Jakes temporal correlation, assuming independent estimation error and normalized unit-variance channel"
+  },
+  "timing_branches": [
+    {
+      "id": "industrial_one_epoch_adaptation",
+      "role": "project primary research adaptation",
+      "measurement_to_application_delay_ms": 1.0,
+      "srs_period_ms": 1.0
+    },
+    {
+      "id": "six_gr_sls_minimum_baseline",
+      "role": "source baseline sensitivity, not a replacement primary point",
+      "measurement_to_application_delay_ms": 4.0,
+      "srs_period_ms": 5.0
+    }
+  ],
+  "mobility_kmh": [3.0, 30.0],
+  "srs_n_prb": 48,
+  "execution_limits": {
+    "random_channel_draws": 0,
+    "business_replays": 0,
+    "bler_evaluations": 0,
+    "controller_evaluations": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

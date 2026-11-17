@@ -1,0 +1,70 @@
+{
+  "id": "JF_R20_VQ_SU_RESUMABLE_RUNNER_PREFLIGHT_V1",
+  "date": "2026-10-23",
+  "status": "PASS_RESUMABLE_RUNNER_MECHANICS__BLOCK_FORMAL_LAUNCH_SCENARIO_MANIFEST_INCOMPLETE",
+  "scope": "Validate fail-closed atomic checkpoint and restore mechanics on a reduced SU fixture without launching the formal bounded development static search",
+  "parents": [
+    "jf_r20_vq_su_static_pareto_protocol_v1.json",
+    "jf_r20_vq_su_bounded_static_protocol_v1.json",
+    "jf_r20_vq_su_tape_archive_preflight_v1.json",
+    "jf_r20_vq_su_keyed_replay_preflight_v1.json"
+  ],
+  "checkpoint_contract": {
+    "identity": [
+      "runner protocol, static-search parents, and executable-source SHA-256 hashes",
+      "resource/reclaim/probability/scenario cell identity",
+      "ordered four-development-tape ids",
+      "ordered candidate manifest digest"
+    ],
+    "commit_unit": "one calendar after all four development tapes finish and aggregate into one exact five-component metric vector",
+    "atomic_write": "write canonical JSON to a sibling temporary file and replace the checkpoint atomically",
+    "restore": "rebuild the replay ledger and exact Pareto archive from committed calendar records, then require exact equality with stored summaries",
+    "fail_closed": "reject identity mismatch, malformed state, duplicate replay charge, altered archive, altered budget, or a partial four-tape calendar"
+  },
+  "technical_dry_run": {
+    "scenario": "SU_RESUMABLE_RUNNER_TECHNICAL_V1",
+    "resource_branch": "frequency_disjoint_coexistence",
+    "reclaim_branch": "causal_work_conserving_reclaim",
+    "p_det": "1/2",
+    "p_data": "3/4",
+    "arrival_periods": 4,
+    "drain_periods": 2,
+    "development_tapes": 4,
+    "candidate_manifest": "three frozen primary constant calendars, two target-blind challenger calendars, and one challenger-local calendar",
+    "interrupt_after_commits": 3,
+    "qualification": "reduced technical service results only; no formal scenario, frontier, optimizer claim, or business interpretation"
+  },
+  "formal_scenario_manifest_audit": {
+    "already_frozen": [
+      "primary independent Poisson mean 10 per 1 ms",
+      "1000 arrival periods plus 5 drain periods",
+      "20-byte event and periodic payload",
+      "three event deadline classes declared as separate execution cells",
+      "A0/A1/B0/B1 periods, phases, one-ms deadline and one-hop periodic path",
+      "25 conditional p_det-by-p_data coordinates",
+      "28/31 resource branches and two common reclaim branches"
+    ],
+    "blocking_unclosed_fields": [
+      "whether the static event component is one separate frontier per event-class cell or an aggregate across the three mutually separate scenarios",
+      "primary event hop-count cell or a predeclared feasible hop sensitivity set",
+      "primary CQF phase-equivalence cell or a predeclared phase matrix",
+      "primary CB response-delay equivalence class or a predeclared response matrix"
+    ],
+    "decision": "do not materialize formal development business tapes or launch the long search until these fields form one finite machine-readable cell manifest"
+  },
+  "execution_bounds": {
+    "technical_candidates": 6,
+    "technical_full_calendar_commits_per_complete_run": 6,
+    "technical_complete_runs": 2,
+    "technical_interrupted_runs": 1,
+    "technical_partial_tapes_before_forced_failure": 2,
+    "business_traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "formal_static_calendars_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "evaluation_tape_accesses": 0,
+    "confirmation_accesses": 0
+  }
+}

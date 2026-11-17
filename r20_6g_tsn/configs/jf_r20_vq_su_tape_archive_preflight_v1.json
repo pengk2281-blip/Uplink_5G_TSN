@@ -1,0 +1,74 @@
+{
+  "id": "JF_R20_VQ_SU_TAPE_ARCHIVE_PREFLIGHT_V1",
+  "date": "2026-10-23",
+  "status": "FROZEN_TAPES_PROBABILITY_COORDINATES_AND_TECHNICAL_ARCHIVE_PREFLIGHT",
+  "scope": "Freeze target-blind random-tape namespaces, conditional probability coordinates, exact Pareto archive semantics, and indivisible replay accounting before any business endpoint is read",
+  "parents": [
+    "jf_r20_vq_su_bounded_static_protocol_v1.json",
+    "jf_r20_vq_stagea_paired_mc_contract_v1_5.json"
+  ],
+  "development_tapes": {
+    "namespace": "JF_R20_VQ_SU_TAPES_V1/dev",
+    "indices": [0, 1, 2, 3],
+    "count": 4,
+    "selection_rationale": "the largest small target-blind tape count that leaves at least half of the 595-replay primary budget after the mandatory 72-seed constant stage in the larger 31-TB branch",
+    "key_rule": "SHA-256 keyed exogenous uniforms include namespace, tape index, scenario, period, object, event kind, and attempt index; no mutable global RNG",
+    "reuse": "the same four base tapes are reused across all compared calendars, methods, probability coordinates, and resource-reclaim cells by monotone threshold mapping"
+  },
+  "evaluation_tapes": {
+    "namespace": "JF_R20_VQ_SU_TAPES_V1/eval",
+    "reserved_indices": {"first": 0, "last": 4095, "count": 4096},
+    "planned_prefix_looks": [256, 512, 1024, 2048, 4096],
+    "access_before_business_preflight": 0,
+    "rule": "immutable and disjoint from development; only registered prefixes may be read after development is frozen"
+  },
+  "probability_coordinates": {
+    "axes": ["p_det", "p_data"],
+    "role": "conditional sensitivity coordinates, not controller actions and not calibrated Rel-20 deployment probabilities",
+    "grid_rule": "Cartesian product of the uniform dyadic quarter grid on the full symbolic interval [0,1]",
+    "axis_fractions": ["0", "1/4", "1/2", "3/4", "1"],
+    "coordinate_count": 25,
+    "no_primary_point": true,
+    "claim_limit": "a grid result alone cannot establish a continuous probability interval or a deployment claim; any such claim requires a separately registered interval certificate or sourced operating region fixed before evaluation access"
+  },
+  "exact_pareto_archive": {
+    "components": ["event", "A0", "A1", "B0", "B1"],
+    "representation": "exact delivered-over-arrived rational counts aggregated across all four development tapes",
+    "dominance": "componentwise greater-or-equal in all five components and strict in at least one",
+    "duplicate_rule": "for identical vectors retain the lexicographically smallest immutable calendar id",
+    "order_rule": "archive contents must be invariant to insertion order"
+  },
+  "budget_accounting": {
+    "unit": "one calendar replayed on one complete development tape",
+    "calendar_atomicity": "a calendar enters the archive only after all four development tapes are charged and completed",
+    "caps": {
+      "primary": 595,
+      "challenger_seed": 296,
+      "challenger_local": 300,
+      "total": 1191
+    },
+    "whole_calendar_capacity": {
+      "primary": 148,
+      "challenger_seed": 74,
+      "challenger_local": 75,
+      "challenger_total": 149
+    },
+    "primary_seed_cost": {
+      "frequency_disjoint_coexistence": 288,
+      "conservative_cb_exclusive": 216
+    },
+    "unspendable_primary_residue": 3,
+    "transfer_rule": "no transfer between primary, challenger seed, and challenger local partitions after any business endpoint is read",
+    "late_challenger_window": "calendar ordinals 120 through 149 inclusive, the final 30 of 149 whole-calendar evaluations"
+  },
+  "execution_bounds": {
+    "synthetic_archive_vectors": 8,
+    "namespace_hashes_materialized": 4100,
+    "business_traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "static_calendars_evaluated": 0,
+    "controllers_evaluated": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "JF_R20_VQ_30KHZ_CQF_ALIGNMENT_AUDIT_V1",
+  "date": "2026-10-21",
+  "status": "FROZEN_TARGET_BLIND_ALIGNMENT_AUDIT",
+  "scope": "Verify the registered 30 kHz radio/CQF timing adapter and Stage A implementation readiness without evaluating business objectives or changing the SCS",
+  "parents": [
+    "jf_r20_vq_adapter_contract_v1_1.json",
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "study_profile.json"
+  ],
+  "decision": {
+    "primary_scs_khz": 30,
+    "cqf_cycle_ticks": 3840,
+    "keep_primary_profile": true,
+    "sixty_khz_role": "deferred Joint Flow alignment control requiring a separately frozen full timing/resource adapter",
+    "forbidden_shortcut": "do not change only the SCS field or choose an SCS after observing which one gives a positive oracle-static gap"
+  },
+  "required_checks": {
+    "common_tick_grid": true,
+    "integer_slot_to_cqf_ratio": true,
+    "strict_next_cqf_boundary": true,
+    "enumerate_all_induced_cqf_phase_classes": true,
+    "report_phase_classes_separately": true,
+    "detect_cross_period_contract_gaps_before_business_execution": true
+  },
+  "execution": {
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "formal_stage_a_executed": false
+  }
+}

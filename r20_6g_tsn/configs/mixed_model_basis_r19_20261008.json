@@ -1,0 +1,135 @@
+{
+  "id": "MIXED-MODEL-R19-20261008",
+  "settings": {
+    "id": "STRUCTURED-VQ-RL-3C-v1",
+    "title": "面向6G-TSN混合流的虚拟队列引导强化学习调度研究",
+    "ticks_per_ms": 30720,
+    "receiver_cycle_ticks": 3840,
+    "receiver_delay_ticks": 3840,
+    "report_source_type": "research_assumption",
+    "pending_mode": "last_reported_state; suppress uncertain action-dependent time opportunity",
+    "contracts": {
+      "A": {
+        "class": "A",
+        "payload_bytes": 20,
+        "period_ticks": 61440,
+        "deadline_ticks": 30720,
+        "epsilon": "1/10",
+        "survival_ticks": 61440,
+        "eta_time": "1/10000",
+        "scope": "mixed_aligned_research"
+      },
+      "B": {
+        "class": "B",
+        "payload_bytes": 20,
+        "period_ticks": 122880,
+        "deadline_ticks": 30720,
+        "epsilon": "1/5",
+        "survival_ticks": null,
+        "eta_time": null,
+        "scope": "mixed_aligned_research"
+      },
+      "B_legacy": {
+        "class": "B",
+        "payload_bytes": 20,
+        "period_ticks": 122880,
+        "deadline_ticks": 30720,
+        "epsilon": "1/10",
+        "survival_ticks": null,
+        "eta_time": null,
+        "scope": "legacy83_regression"
+      }
+    },
+    "opportunity": {
+      "depth": 4,
+      "max_candidates": 8,
+      "max_known_active_packets": 16,
+      "max_H_windows": 128,
+      "max_nodes": 10000,
+      "reference": "H-protected EDF; deadline then packet ID",
+      "reference_action": "idle",
+      "arithmetic": "Fraction",
+      "time_channel": "last-reported timer if no unreported transition can matter; otherwise identical zero action deltas"
+    },
+    "actor": {
+      "physical_dim": 20,
+      "hidden_dims": [
+        32,
+        16
+      ],
+      "dtype": "float64",
+      "initial_seed": 42,
+      "initial_readout": "zero immediate utility for neutral no-training mechanism audit; encoder random deterministic and trainable",
+      "constraint_encoder": "identity Z in packet units; Y/T with explicit class mask",
+      "guidance_gain": 1,
+      "optimizer_instantiated": false
+    },
+    "termination": "flush physical events; final canonical measurement at first cycle boundary at/after final physical event; release all reports; do not clear debts",
+    "first_development_training_plan": {
+      "seeds": [
+        42,
+        7
+      ],
+      "episodes_per_seed": 6,
+      "training_this_turn": false,
+      "selection": "last checkpoint, no result-based seed selection",
+      "requires": "passing 3C forward-only review then explicit Stage8C-4 execution"
+    },
+    "performance_gate": {
+      "primary": [
+        "overall_on_time_ratio",
+        "worst_flow_miss",
+        "positive_average_SLA_excess",
+        "positive_time_unavailability_excess",
+        "SLA_satisfied_flow_ratio"
+      ],
+      "secondary": [
+        "Jain_on_time_fairness",
+        "tail_delay",
+        "debt_trajectory",
+        "opportunity_regret_small_states",
+        "recovery"
+      ],
+      "primary_estimation": "paired scenario-balanced effects by seed; no packet-pooled significance",
+      "overall_loss_cap": "1/100",
+      "development": "both predeclared seeds no severe opposite deterioration; long-term primary no systematic regression; action-level legal repayable effects",
+      "certification": "paired 95% interval supporting long-term improvement, no >1pp overall loss, same-information E/C comparisons; multiplicity and metric direction registered before runs"
+    },
+    "G8": false
+  },
+  "historical_settings": "r20_6g_tsn/configs/stage8c3c.json",
+  "provenance": {
+    "A.payload_period_survival": {
+      "source_id": "STD_R19_22104_19_2_0",
+      "version": "19.2.0",
+      "clause": "Table 5.2-1 motion-control row: 20 bytes, transfer interval 2 ms, survival time 2 ms"
+    },
+    "A.deadline_epsilon_eta": "research contract: 1 ms, 1/10, 1/10000; not the stricter industrial availability target",
+    "B_and_B_legacy": "existing research/literature contracts; no normative claim",
+    "receiver_reports": "research reliable management reports; 3840-tick measurement plus 3840-tick release delay, no data-UL cost",
+    "tsn_integration": {
+      "source_id": "STD_R19_23501_19_9_0",
+      "version": "19.9.0",
+      "clause": "§5.27/§5.28; reference architecture, not implemented DS-TT/NW-TT/TSN AF/5QI stack"
+    },
+    "CQF": {
+      "reference": "IEEE 802.1Qch-2017 CQF; consolidated 802.1Q-2022 context",
+      "url": "https://1.ieee802.org/tsn/",
+      "enhancement_review": "P802.1Qdv remains draft; not enabled",
+      "local_configuration": "125 us from literature; single-hop/one-packet gate and cycle-end accounting are study assumptions"
+    },
+    "Z_Y_H_O_RL": "research method; no protocol mandates the controller or the learning objective"
+  },
+  "permissions": {
+    "shared": "same public calendar/model probability and local packet/deadline/attempt/feedback state; same delayed receiver reports and exogenous packet-attempt outcomes",
+    "forbidden": "unreleased receiver reports, future arrivals, private future TB outcomes, counterfactual realized future",
+    "B0": "public-state exact O computed online; not future ground truth",
+    "B1": "physical features only; deliberately no H/VQ guidance, physical action admission remains shared",
+    "B2": "same physical state, hard H mask",
+    "B3": "same causal state, H and VQ guidance; no O teacher target",
+    "B4": "same causal deployment state, H/VQ; O teacher target only during training/post-trajectory audit",
+    "B5": "same teacher data and deployment privileges as B4; supervised BC",
+    "B6": "same causal deployment privileges; reward-free on-policy supervised comparator",
+    "interpretation": "information privilege equality does not mean identical feature vectors in deliberate ablations; no training is authorized"
+  }
+}

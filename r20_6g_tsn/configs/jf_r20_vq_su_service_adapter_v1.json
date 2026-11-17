@@ -1,0 +1,75 @@
+{
+  "id": "JF_R20_VQ_SU_SERVICE_ADAPTER_V1",
+  "date": "2026-10-23",
+  "status": "TECHNICAL_PREFLIGHT_READY__NO_BUSINESS_EXECUTION",
+  "scope": "SU timing/resource successor of the frozen v1.5.1 message kernel; explicit outcomes only; no controller comparison or training",
+  "parents": [
+    "jf_r20_vq_adapter_contract_v1_1.json",
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "jf_r20_vq_e1_successor_protocol_v1.json",
+    "jf_r20_vq_su_endpoint_timing_diagnostic_v1.json"
+  ],
+  "time_grid": {
+    "ticks_per_ms": 30720,
+    "ticks_per_slot": 15360,
+    "cqf_cycle_ticks": 3840,
+    "su_repeat_ticks": 30720,
+    "cb_window": {
+      "start_tick": 13168,
+      "end_tick": 15360,
+      "symbols": 2,
+      "role": "CB occupies selected RBs while data may use disjoint RBs"
+    },
+    "data_windows": [
+      {"start_tick": 13168, "end_tick": 15360, "kind": "S_residual"},
+      {"start_tick": 15360, "end_tick": 17568, "kind": "U_pair_0"},
+      {"start_tick": 17568, "end_tick": 19760, "kind": "U_pair_1"},
+      {"start_tick": 19760, "end_tick": 21952, "kind": "U_pair_2"},
+      {"start_tick": 21952, "end_tick": 24144, "kind": "U_pair_3"},
+      {"start_tick": 24144, "end_tick": 26336, "kind": "U_pair_4"},
+      {"start_tick": 26336, "end_tick": 28528, "kind": "U_pair_5"},
+      {"start_tick": 28528, "end_tick": 30720, "kind": "U_pair_6"}
+    ],
+    "window_qualification": "seven non-overlapping two-symbol pairs cover the full U slot; overlapping adjacent pairs are timing choices, not simultaneous capacity"
+  },
+  "resource_ledger": {
+    "controlled_rbs": 48,
+    "data_lane_rbs": 12,
+    "data_tb_symbols": 2,
+    "data_tb_prb_symbols": 24,
+    "period_ul_prb_symbols": 768,
+    "cb_n_rb_options": [1, 2],
+    "cb_n_symbols": 2,
+    "cb_frequency_placement": "g adjacent non-overlapping units in the two S-slot UL symbols; no guard band",
+    "implemented_s_residual_branch": "frequency_disjoint_coexistence",
+    "s_residual_branches": {
+      "frequency_disjoint_coexistence": "floor((48-g*n_rb)/12); CB and already-eligible data use disjoint RBs in the same two UL symbols",
+      "conservative_cb_exclusive": "0; the two S-slot UL symbols are reserved entirely for CB"
+    },
+    "u_pair_lanes": 4,
+    "scalar_check": "2*g*n_rb + 24*sum_all_data_quotas <= 768",
+    "capacity_qualification": "n_rb=1,g=1 gives 31 TB/ms only in the frequency-disjoint coexistence branch; the conservative CB-exclusive branch gives 28 TB/ms",
+    "branch_status": "both are registered research sensitivity branches; the technical adapter implements coexistence and must report the CB-exclusive contrast before business execution"
+  },
+  "response_delay_coordinate": {
+    "minimum_ticks": 1,
+    "maximum_ticks": 153600,
+    "representation": "exact first-eligible-data-window equivalence classes generated from the registered eight-window calendar",
+    "no_default_value": true,
+    "reason": "Rel-20 source material does not provide a single calibrated CB-response value; classwise sensitivity avoids inventing one"
+  },
+  "radio_error_coordinates": {
+    "p_det": {"minimum": 0.0, "maximum": 1.0, "role": "conditional sensitivity axis"},
+    "p_data": {"minimum": 0.0, "maximum": 1.0, "role": "conditional sensitivity axis"},
+    "calibrated_primary_point": null,
+    "qualification": "technical execution uses explicit outcomes; later probabilistic conclusions must report a phase region or obtain an independent calibration"
+  },
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

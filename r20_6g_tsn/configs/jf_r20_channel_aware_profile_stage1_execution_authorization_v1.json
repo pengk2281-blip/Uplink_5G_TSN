@@ -1,0 +1,39 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_PROFILE_STAGE1_EXECUTION_AUTHORIZATION_V1_20261025",
+  "date": "2026-10-25",
+  "authorized": true,
+  "authorization_source": "User explicitly requested execution after the locked finite-SRS technical runner preflight passed",
+  "scope": "single_no_training_business_stage1",
+  "formal_protocol_path": "r20_6g_tsn/configs/jf_r20_channel_aware_profile_formal_stage1_v1.json",
+  "formal_protocol_sha256": "20a792deb605d75e893113c488bf95d88a5c5e63f5438431d5232fd03d605019",
+  "bound_files": {
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json": "74ac1842d22712314c5f5e389cf7ce6d5d8fce1095080588b21da4ccb743b648",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_comparator_amendment_v1.json": "8229dbda396605bcc40bb1bc079f65d6b2c3e60232d5ea7897508073973d5033",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_population_contract_v1.json": "5a6172f1d889ec2f069fa0fb2496d74714d9b39fb2cc6d244146b485eff957a1",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json": "f1fa6421424d385dd58d67e158929a58db8de643e98ab35f5cb54c2ced26def2",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json": "69df6c11c4b33bf433f298bd75cad19b1e293a163a5e8912e96c9f3d12b95c04",
+    "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_separability_v1/results.json": "b2fcbd4a0e567724f03f833afc8bdfaeb627b89d4d0d254bd1513c94af6455f2",
+    "r20_6g_tsn/artifacts/jf_r20_channel_aware_locked_runner_preflight_v1/results.json": "e251fe17ca9def1d120dde103b513060baf3237ae340eea357695b3690f42ffb",
+    "r20_6g_tsn/research/jf_r20_channel_aware_profile_formal_stage1_v1.py": "907a12d2ed365c087512b1ce3abff83f684551ad59bcfb51d4db9fc670f170c2",
+    "r20_6g_tsn/research/jf_r20_channel_aware_profile_comparator_cost_v1.py": "971516e76fb6f98a5fccfbaee65ca6b51d5fe8553dab64d3b586d3da9044e183",
+    "r20_6g_tsn/research/jf_r20_channel_aware_profile_message_integration_v1.py": "8d86c3c90ac4da69a4f57877bf07aa1e425e4cc3a79e4a8e49bbfc7ce2dd1f4a",
+    "r20_6g_tsn/research/jf_r20_channel_aware_channel_srs_kernel_v1.py": "c4b8fde7eb4d62846501bc003d89fdadf3ed0b7e8d80f5c5c29acccaf7b10165",
+    "r20_6g_tsn/research/jf_r20_channel_aware_profile_e1_cost_preflight_v1.py": "6900edcf8506309abf49958c042a6670033037d536738d635bb6d14062365f9b",
+    "r20_6g_tsn/research/jf_r20_recurrent_multi_cg_e1_formal_v1.py": "7cfd2cd0752b066c35fca4323a4f9ba0a1d99c58450aca617790bb1244d017f7"
+  },
+  "allowed": {
+    "complete_replays": 24,
+    "development_tapes": 1,
+    "beta_probe_tapes": 4,
+    "poisson_control_tapes": 2,
+    "hard_wall_clock_seconds": 1200,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_formal_stage1_v1/checkpoints"
+  },
+  "still_forbidden": [
+    "changing methods, endpoints, SRS capacity, data splits or gates after business access",
+    "evaluation or confirmation access",
+    "VQ Stage 2 unless Stage 1 passes and receives separate authorization",
+    "learning or RL training",
+    "parameter scans or extra tapes"
+  ]
+}

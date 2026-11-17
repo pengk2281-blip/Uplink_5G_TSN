@@ -1,0 +1,26 @@
+{
+  "rule_id": "G5-PAPER-v2",
+  "route": "A",
+  "authorization": "User's current Route A instruction: explicitly revise G5 and re-audit; do not enter Stage6.",
+  "revision_record": "docs/G5_ACCEPTANCE_REVISION.md",
+  "scope": "Readiness for a transparent, conditional paper-level R20-adapted comparator; not author-fidelity certification or original-paper performance reproduction.",
+  "author_equivalence_required": false,
+  "stage6_start_authorized_this_round": false,
+  "required_assumptions": ["matrix_direction", "queue_origin_phase_mapping", "reward_credit_terminal", "episode_clock", "target_update_counter", "recurrent_replay", "framework_defaults", "normalization", "early_termination", "training_traffic_and_agent_adapter", "seed"],
+  "requirements": {
+    "full_core_control": true,
+    "FIFO_EDF_shared_kernel": true,
+    "source_traceability": true,
+    "explicit_assumptions_and_known_deviations": true,
+    "both_matrix_branches_retained": true,
+    "independent_reward_clock_countermodels": true,
+    "no_performance_based_semantic_selection": true,
+    "no_future_information": true,
+    "all_generated_packet_denominator": true,
+    "fixed_trace_repeated_replay": true,
+    "frozen_recipe_and_weights": true,
+    "G1_G4_and_original_sources_preserved": true,
+    "all_regression_tests": true
+  },
+  "claim_limits": ["No official implementation claim", "No unique author implementation claim", "No equivalence claim for R1 terminal credit", "R2/R3 are semantic countermodels, not trained policies", "No original performance or reward-clock robustness claim"]
+}

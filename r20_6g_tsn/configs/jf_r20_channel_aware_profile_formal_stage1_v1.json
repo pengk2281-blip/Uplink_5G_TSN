@@ -1,0 +1,71 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_PROFILE_FORMAL_STAGE1_V1_20261025",
+  "purpose": "single no-training business Stage 1 for finite-SRS channel-aware profile control",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_comparator_amendment_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_population_contract_v1.json",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json"
+  ],
+  "business_matrix": {
+    "development": {
+      "namespace": "JF_R20_CHANNEL_PROFILE_E1_V1_DEV",
+      "tapes": [11000],
+      "methods": ["fixed_profile_0_through_8", "delayed_srs_ce", "olla_0.01", "olla_0.10"],
+      "complete_replays": 12
+    },
+    "beta_probe": {
+      "namespace": "JF_R20_CHANNEL_PROFILE_E1_V1_BETA_PROBE",
+      "tapes": [21000, 21001, 21002, 21003],
+      "methods": ["short_belief_mpc_h2", "frozen_best_nonplanning"],
+      "complete_replays": 8
+    },
+    "poisson_control": {
+      "namespace": "JF_R20_CHANNEL_PROFILE_E1_V1_POISSON_CONTROL",
+      "tapes": [31000, 31001],
+      "methods": ["short_belief_mpc_h2", "frozen_best_nonplanning"],
+      "complete_replays": 4
+    },
+    "total_complete_replays": 24
+  },
+  "development_selection": {
+    "rule": "lexicographically maximize E2 timely rate, then minimum A0/A1/B0/B1 timely rate, then their sum; exact ties keep earlier registered row",
+    "provenance": "inherited verbatim from jf_r20_recurrent_multi_cg_e1_formal_protocol_v1.json primary_selection_rule",
+    "nonplanning_order": ["best_fixed_profile", "delayed_srs_ce", "olla_0.01", "olla_0.10"]
+  },
+  "finite_srs_application": {
+    "periodic_entities": 4,
+    "reported_event_entities_per_epoch": 8,
+    "missing_event_observation": "fixed 256-UE action-independent technical population prior, with public ACK/NACK OLLA correction where applicable",
+    "selection_is_method_independent_given_public_live_state": true,
+    "unlimited_per_ue_srs": false
+  },
+  "execution": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "atomic_replay_reserve_seconds": 90,
+    "hard_wall_clock_seconds": 1200,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_formal_stage1_v1/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_formal_stage1_v1/results.json",
+    "progress_log": "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_formal_stage1_v1/run.log"
+  },
+  "gates": {
+    "event_class": "E2",
+    "periodic_classes": ["A0", "A1", "B0", "B1"],
+    "absolute_event_rate_gain": 0.005,
+    "relative_event_miss_reduction": 0.10,
+    "maximum_periodic_rate_loss": 0.001,
+    "bootstrap_block_epochs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261024,
+    "confidence": "one-sided 95 percent lower bound above zero"
+  },
+  "if_pass": "authorize a separate matched no-VQ versus VQ Stage 2 decision; do not train",
+  "if_fail": "stop this profile-control problem before VQ, learning or RL",
+  "still_forbidden": [
+    "changing the action, comparator, endpoint, gate, SRS budget or data split after business access",
+    "evaluation or confirmation access",
+    "VQ Stage 2 before Stage 1 passes",
+    "learning or RL training"
+  ]
+}

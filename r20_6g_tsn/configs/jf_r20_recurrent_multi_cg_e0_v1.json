@@ -1,0 +1,126 @@
+{
+  "id": "JF_R20_RECURRENT_MULTI_CG_E0_V1_20261024",
+  "date": "2026-10-24",
+  "status": "RECURRENT_E0_STRUCTURE_FROZEN__NUMERIC_E1_BLOCKED_BY_CAPACITY_SLICE",
+  "scope": "Prospective recurrent-control contract only. It freezes the question and fairness rules but does not implement an environment, execute E1, compare business performance, or authorize training.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_capacity_feasible_region_e0_v1.json",
+    "r20_6g_tsn/configs/jf_r20_vq_parameter_precedence_v1.json",
+    "r20_6g_tsn/configs/jf_r20_cross_period_e1_v1.json"
+  ],
+  "research_question": "Within one source-qualified fixed capacity slice, can repeated causal configuration of fixed CB and data resources across multiple CG/start times improve complete message-ACK-CQF delivery, and what independent value is added successively by adaptation, VQ state, learning and RL?",
+  "time_semantics": {
+    "decision_epoch_ms": 1,
+    "decision_frequency": "one decision every epoch throughout the arrival and drain horizon",
+    "configuration_lead_epochs": 1,
+    "application": "action a_t is committed from public history H_t and first applies in epoch t+1",
+    "no_cross_epoch_borrowing": true,
+    "deadline_role": "1/2/5 ms deadlines determine service and planning horizons; they do not create extra physical resources.",
+    "episode_target": "Joint Flow uses 1000 arrival subframes; any shorter mechanism preflight must be labeled technical and cannot support the business claim."
+  },
+  "traffic_roles": {
+    "poisson10": "Stationary source benchmark and capacity anchor. History cannot predict independent future new arrivals; value can only come from retries, reported backlog, service debt and radio feedback.",
+    "beta10000": "Primary nonstationary adaptation benchmark because it is a published Joint Flow burst family. The epoch/phase and source distribution are supplied equally to phase-aware static, model-based and learning methods.",
+    "population50000": "Published overload/stress sensitivity, not a substitute primary point.",
+    "event_classes": "Emergency-stop 1 ms, closed-loop 2 ms and level-alarm 5 ms are source-defined. Until a source class mixture is registered, report each event-class scenario separately rather than invent an aggregate mixture.",
+    "mixed_flow": "Every event scenario also contains the registered 2/4 ms periodic deterministic flows."
+  },
+  "fixed_environment_slice": {
+    "membership": "One prospectively registered numeric tuple theta in F_src from jf_r20_capacity_feasible_region_e0_v1.json",
+    "fixed_across_methods": [
+      "total PRB-symbol budget per epoch",
+      "receiver blind-decode budget",
+      "G and the allowed s/DMRS set",
+      "data MCS/TBS and reliability model",
+      "configuration/response/retry timing",
+      "CQF phase family and hop count",
+      "event and periodic traffic tape"
+    ],
+    "current_state": "No qualified numeric theta is yet registered."
+  },
+  "action_contract": {
+    "slow_action": "Allocate the fixed physical CB opportunities and fixed data-TB opportunities over a finite, source-qualified set of CG/start-time templates for epoch t+1.",
+    "fixed_totals": "sum_k G_tk=G and sum_k D_tk=D for every action; actions redistribute but do not create capacity.",
+    "dmrs_role": "s is fixed by the selected environment slice unless a later independent source establishes that it is a deployable dynamic control.",
+    "fast_service": "All methods share one causal work-conserving deadline-aware service rule; any VQ weighting or class reservation is preregistered and ablated, not silently method-specific.",
+    "excluded_actions": [
+      "MCS/TBS, power or repetition changes",
+      "fast report-format selection",
+      "future-aware response or retry delay",
+      "unbounded CB count or cross-epoch resource locking"
+    ]
+  },
+  "observation_contract": {
+    "public": [
+      "past configured templates",
+      "successful BSR/DSR reports and report class",
+      "positive responses and timeouts",
+      "data ACK/NACK and complete delivery feedback",
+      "reported backlog by remaining deadline",
+      "known periodic release calendar",
+      "registered-demand and periodic service-deficit VQs",
+      "pending one-epoch-ahead configuration",
+      "known epoch/Joint Flow Beta phase and CQF phase"
+    ],
+    "hidden": [
+      "true unreported current population and retry identities",
+      "future arrivals",
+      "future collision, detection and data outcomes",
+      "oracle-only per-opportunity idle/singleton/collision truth unless later source closes deployability"
+    ],
+    "vq_boundary": "Event VQ counts only causally registered demand unless a sourced delayed aggregate-arrival feedback is added. It is not an all-arrival SLA proxy; all-arrival timely delivery remains an evaluation endpoint."
+  },
+  "endpoint": {
+    "primary": "complete application message delivered through data ACK, gateway entry and strict CQF by its class deadline, with all generated messages retained in the denominator",
+    "periodic_protection": "preregistered per-flow no-harm relative to the matched optimized static baseline",
+    "resource_metrics": "collision, idle, blind-decode work and utilization are diagnostics, not substitutes for the primary endpoint"
+  },
+  "sequential_value_ladder": [
+    {
+      "stage": "ADAPTIVE_VALUE",
+      "question": "Does a causal adaptive method improve the protected endpoint over optimized static/phase-aware schedules?",
+      "minimum_comparators": ["optimized static", "phase-aware static", "EWMA/MLE", "Bayes filter", "short belief MPC"],
+      "stop": "If the same-information public ceiling has no material protected value, stop before VQ, learning or RL."
+    },
+    {
+      "stage": "VQ_INCREMENT",
+      "question": "Does adding the matched VQ state/objective improve over the same controller without VQ?",
+      "minimum_comparators": ["matched no-VQ rule/planner", "VQ-MaxWeight or VQ-DPP"],
+      "stop": "Do not call reachable debt or an action change a VQ performance contribution."
+    },
+    {
+      "stage": "LEARNING_VALUE",
+      "question": "Does a learned policy improve deployable performance, model dependence, compute or generalization over non-learning public methods?",
+      "minimum_comparators": ["matched non-learning methods", "behavior cloning or contextual learner when fair"],
+      "stop": "If analytic estimation or short planning covers the gap at acceptable cost, do not claim learning necessity."
+    },
+    {
+      "stage": "RL_INCREMENT",
+      "question": "Does sequential RL add value over matched non-RL learning and planning under the same information and training data?",
+      "minimum_comparators": ["no-VQ learner", "VQ learner without sequential RL when applicable", "BC/contextual bandit", "short belief MPC"],
+      "stop": "RL need not beat privileged oracles, but it must support the scoped paper claim rather than inherit lower-stage evidence."
+    }
+  ],
+  "diagnostic_upper_bounds": {
+    "public_information_ceiling": "Ex-post best action within identical public-history groups; nondeployable diagnostic only.",
+    "full_state_future_oracle": "Hidden state/future-aware upper bound; never a required deployable opponent.",
+    "role": "Bound remaining value and stop unnecessary investment, not provide training labels by default."
+  },
+  "data_and_budget_rules": {
+    "splits": "Development, evaluation and confirmation namespaces must be frozen before numerical execution.",
+    "common_randomness": "Use keyed paired tapes independent of candidate call order.",
+    "gates": "Effect-size, uncertainty and wall-clock gates must be preregistered for the recurrent horizon; old one-action thresholds are not mechanically inherited or relaxed after results.",
+    "no_parameter_hunting": "Capacity coordinates, class mix, deadlines, probabilities, VQ weights and seeds are not scanned to obtain a positive sign."
+  },
+  "entry_gate": {
+    "numeric_e1_requires": [
+      "one source-qualified numeric theta in F_src",
+      "finite recurrent action library and exact resource equality",
+      "closed end-to-end timing and service kernel at that theta",
+      "precommitted traffic scenarios and class-reporting rule",
+      "precommitted comparator permissions, endpoints, budget and stopping rules"
+    ],
+    "currently_satisfied": false,
+    "next_blocker": "Close a defensible numeric capacity slice, especially the s-p_det-blind-decode-cost relation and CB duration; do not implement or run E1 before that closure."
+  }
+}

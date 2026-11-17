@@ -1,0 +1,59 @@
+{
+  "id": "JF_R20_VQ_STAGEA_CERTIFIED_TAIL_CONTRACT_V1_4",
+  "date": "2026-10-21",
+  "status": "PASS_CERTIFIED_TAIL_CONTRACT__ALLOW_SPARSE_STATE_SCALE_PREFLIGHT",
+  "scope": "Certified Poisson-tail successor for target-blind Stage A feasibility only; no business execution, controller comparison, Stage B, RL, optimizer, or training authorization",
+  "parents": [
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "jf_r20_vq_stagea_cross_period_contract_v1_3.json",
+    "THESIS_JF_R20_VQ_STAGEA_FINITE_STATE_PREFLIGHT_V1_3_20261021.md",
+    "THESIS_JF_R20_VQ_POISSON_SEMANTICS_ADJUDICATION_20261021.md"
+  ],
+  "unchanged_scientific_model": {
+    "poisson_arrivals": "independent Poisson(lambda) per registered arrival period",
+    "maximum_lambda": 50,
+    "arrival_periods": 1000,
+    "beta_branch": "unchanged exact finite-total Beta-multinomial branch",
+    "failed_access": "same-message retention and retry from v1.3",
+    "radio_tsn_contract": "all v1.1/v1.2-S/v1.3 resource, timing, CQF, endpoint and fairness semantics unchanged"
+  },
+  "certified_tail": {
+    "cutoff_inclusive": 99,
+    "central_event": "N_t <= 99 in every one of the 1000 arrival periods",
+    "tail_event": "at least one arrival period has N_t > 99",
+    "single_period_tail_probability_at_lambda_50": 3.20006532458515e-10,
+    "session_union_probability_upper_bound": 3.20006532458515e-7,
+    "tail_first_moment_at_lambda_50": 3.230352014440261e-8,
+    "arrival_weighted_single_policy_error_upper_bound": 3.2033259632894456e-7,
+    "arrival_weighted_two_policy_gap_error_upper_bound": 6.406651926578891e-7,
+    "units": "rate fraction, not percentage points",
+    "proof_rule": "central event is propagated deterministically; original-model tail contribution is enclosed by best/worst outcome bounds and is never relabeled as N=99 or deleted",
+    "smaller_lambda_rule": "reuse K=99; Poisson upper-tail probability is monotone in lambda, so lambda=50 is the registered worst case"
+  },
+  "decision_rules": {
+    "primary_gate_absolute": 0.005,
+    "class_protection_tolerance": 0.001,
+    "certified_gap_error_must_be_below_both": true,
+    "pass_only_if_entire_interval_passes": true,
+    "stop_only_if_entire_interval_fails": true,
+    "otherwise": "E1A_INDETERMINATE_TAIL_BOUND",
+    "report": "point estimate on the central event plus original-model lower/upper interval and its certified width"
+  },
+  "sparse_state_preflight": {
+    "authorized": true,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "maximum_materialized_states": 2000000,
+    "maximum_estimated_memory_bytes": 4294967296,
+    "wall_clock_cap_seconds": 120,
+    "minimum_state_bytes_for_lower_bound": 32,
+    "if_any_lower_bound_exceeds_cap": "E1A_INCOMPLETE_BUDGET__SPARSE_STATE_LOWER_BOUND_EXCEEDS_CAP",
+    "forbidden_response": "do not merge distinct deadline-age vectors, suppress retrying colliders, loosen the tail bound, or evaluate business objectives"
+  },
+  "execution": {
+    "formal_stage_a_executed": false,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "confirmation_accesses": 0
+  }
+}

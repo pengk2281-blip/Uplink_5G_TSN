@@ -1,0 +1,31 @@
+{
+  "id": "JF_R20_SHADOW_VQ_FULL_MATRIX_COST_CLOSURE_V1_20261026",
+  "status": "FROZEN_TARGET_BLIND_FIXED_REPLAY_COST_MEASUREMENT",
+  "purpose": "complete the 31-replay matrix cost estimate after the 16 dynamic-replay incremental gate passed",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_incremental_reuse_cost_gate_v1.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_incremental_reuse_cost_gate_v1/results.json",
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_cost_matched_ce_reduced_v1.json"
+  ],
+  "fixed_source_shape": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "per_cell_reporting_limit_seconds": 120,
+    "cells": [
+      {"id": "fixed-beta", "arrival_family": "BETA10000", "namespace": "JF_R20_SHADOW_VQ_FULL_MATRIX_COST_TECH_BETA", "tape": 3, "static_action": 0},
+      {"id": "fixed-poisson", "arrival_family": "POISSON10", "namespace": "JF_R20_SHADOW_VQ_FULL_MATRIX_COST_TECH_POISSON", "tape": 4, "static_action": 0}
+    ]
+  },
+  "matrix": {
+    "fixed_beta_replays": 13,
+    "fixed_poisson_replays": 2,
+    "dynamic_projection_source": "r20_6g_tsn/artifacts/jf_r20_shadow_vq_incremental_reuse_cost_gate_v1/results.json",
+    "qualification": "report complete serial projection; do not introduce or change a business execution budget in this diagnostic"
+  },
+  "execution": {
+    "business_authorized": false,
+    "business_endpoint_accesses": 0,
+    "training_updates": 0,
+    "next": "use the measured complete projection to preregister an execution budget or stop; do not access business tapes here"
+  }
+}

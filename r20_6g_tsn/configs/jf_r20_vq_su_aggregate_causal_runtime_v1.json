@@ -1,0 +1,44 @@
+{
+  "id": "JF_R20_VQ_SU_AGGREGATE_CAUSAL_RUNTIME_V1",
+  "date": "2026-10-23",
+  "status": "TECHNICAL_PREFLIGHT_READY__NO_BUSINESS_EXECUTION",
+  "scope": "One-period-lead causal runtime for hierarchical SU aggregate resource actions; no controller optimization, business evaluation, or training",
+  "parents": [
+    "jf_r20_vq_su_aggregate_resource_action_v1.json",
+    "jf_r20_vq_su_causal_runtime_v1.json",
+    "jf_r20_vq_e1_successor_protocol_v1.json"
+  ],
+  "timing": {
+    "decision_period_ticks": 30720,
+    "configuration_lead_periods": 1,
+    "semantics": "the aggregate action selected at the start of period t becomes active in period t+1; period t uses the previously committed action",
+    "initial_action": "supplied before an episode and identical for all compared methods"
+  },
+  "fixed_episode_coordinates": [
+    "response_delay_ticks",
+    "frequency-disjoint-coexistence or conservative-CB-exclusive resource branch",
+    "p_det and p_data or the explicit paired outcome tape",
+    "deadline, hop count, and CQF phase"
+  ],
+  "public_observation": [
+    "deterministic periodic phase and pending periodic fragments",
+    "reported event fragments and recovery fragments",
+    "released CQF state and completed deliveries",
+    "completed previous-period CB idle, singleton, collision, and detection counts",
+    "completed previous-period ACK and NACK counts",
+    "previous applied aggregate action and current committed aggregate action"
+  ],
+  "hidden": [
+    "current unreported event count",
+    "future arrivals and outcomes",
+    "receiver-private state"
+  ],
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id":"FINAL-CLOSURE-CERTIFICATION-v1",
+  "authorization":"latest user: if Gated fails, return Final-RL conclusions, stop new RL routes and enter final held-out certification",
+  "data":"original six stage8c3c certification traces, unchanged, one frozen TB tape each",
+  "scope":"finite held-out evaluation of frozen structured controller, components and already frozen learned policies; not a replacement for original five-seed G8 performance gate",
+  "rules":["Teacher","H","RawVQ","EWMA_O","Cumulative_O"],
+  "learned":["B4","B5"],
+  "seeds":[42,7,19],
+  "checkpoint":6,
+  "metric_clock":"max generated deadline, then complete physical/report FLUSH; identical per-family horizon",
+  "primary":["average_excess","worst_flow_miss","time_excess"],
+  "comparators":["H","EWMA_O","Cumulative_O"],
+  "effects":"comparator minus Teacher; positive means Teacher benefit",
+  "intervals":"paired six-family equal-weight Student-t df5; unadjusted 95% and Bonferroni two-sided alpha .05/9 across three metrics x three comparisons; fixed finite family coverage, not population generalization",
+  "teacher_increment_gate":"same primary adjusted lower bound >0 against H, EWMA_O and Cumulative_O; every family effect nonnegative; all-family on-time loss <=.01 and overall paired95% lower bound >=-.01 against H",
+  "non_inferiority":{"on_time_ratio":0.01,"average_excess":0.005,"worst_flow_miss":0.01,"time_excess":0.0001,"satisfied_ratio":0.0},
+  "learned_reporting":"all config x seed endpoints, all NI components; no performance-selected seeds/checkpoints or pooling as 18 independent environments",
+  "policy_updates":0,
+  "G8_upgrade_allowed":false,
+  "Stage8C5_allowed":false,
+  "V3_allowed":false,
+  "forbidden":["training","algorithm or threshold change after held-out read","new architectures","new tapes or scenarios","seed expansion","certification feedback to development"]
+}

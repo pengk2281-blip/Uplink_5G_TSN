@@ -1,0 +1,129 @@
+{
+  "id": "JF_R20_RECURRENT_MULTI_CG_E1_V1_20261024",
+  "date": "2026-10-24",
+  "status": "FROZEN_CONDITIONAL_ENVELOPE_AND_IMPLEMENTATION_PROTOCOL__FORMAL_EXECUTION_LOCKED",
+  "scope": "Conditional no-training recurrent E1 implementation protocol. Cells are sensitivity conditions, not a calibrated Rel-20 deployment point. Technical causal preflight is allowed; formal business-value execution is locked until comparator and cost gates are completed.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_capacity_feasible_region_e0_v1.json",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e0_v1.json",
+    "r20_6g_tsn/configs/jf_r20_cross_period_e1_v1.json"
+  ],
+  "conditional_receiver_envelope": {
+    "cost_signature": "(G,Q) where G is the physical opportunity count and Q=G*s is the decoded choice-hypothesis count; no unsupported scalar conversion between radio cost and receiver work is assumed",
+    "comparison_rule": "Within each cell every method uses the same fixed G, s, p_det, Q, data budget and timing. Results are not compared across cells as if they had equal deployment cost.",
+    "families": [
+      {
+        "id": "IDEAL_DETECTION_BOUND_Q28",
+        "p_det": "1/1",
+        "Q": 28,
+        "qualification": "optimistic detection upper boundary, not a deployment claim",
+        "factor_pairs_G_s": [[4, 7], [7, 4], [14, 2], [28, 1]]
+      },
+      {
+        "id": "HISTORICAL_CONDITIONAL_Q40",
+        "p_det": "3/4",
+        "Q": 40,
+        "qualification": "historical conditional probability plus the smallest preregistered multiple-of-four Q strictly above the Poisson-10 threshold; not Rel-20 calibration",
+        "factor_pairs_G_s": [[4, 10], [5, 8], [8, 5], [10, 4], [20, 2], [40, 1]]
+      }
+    ],
+    "why_Q40": "At p_det=3/4 the strict discovery condition requires integer Q>=37. Q=40 is the smallest multiple of four at or above 37 and retains multiple G-s factorizations for a conditional geometry sensitivity; it is not selected from outcome data.",
+    "excluded": [
+      "interpolating a physical p_det(s) curve from these cells",
+      "calling Q or s free capacity",
+      "selecting a winning cell after observing endpoint results",
+      "promoting either family to a deployment main point"
+    ]
+  },
+  "fixed_ledger": {
+    "n_rb_per_cb": 1,
+    "n_symbol_per_cb": 2,
+    "windows": 8,
+    "window_prb_symbol_budget": 96,
+    "period_prb_symbol_budget": 768,
+    "data_opportunities_per_epoch": 28,
+    "data_prb_symbols_per_opportunity": 24,
+    "resource_branch": "frequency_disjoint_coexistence",
+    "qualification": "Registered two-symbol research branch used only for conditional E1; not a Rel-20 default."
+  },
+  "fixed_model": {
+    "decision_epoch_ms": 1,
+    "configuration_lead_epochs": 1,
+    "arrival_periods_formal": 1000,
+    "drain_periods": 5,
+    "arrival_families": [
+      {"id": "POISSON10", "kind": "poisson", "mean_per_epoch": 10, "role": "stationary capacity anchor"},
+      {"id": "BETA10000", "kind": "finite_beta", "alpha": 3, "beta": 4, "population": 10000, "epochs": 1000, "role": "primary published nonstationary adaptation family"}
+    ],
+    "event_class_scenarios": [
+      {"id": "E1", "deadline_periods": 1, "source_name": "emergency_stop"},
+      {"id": "E2", "deadline_periods": 2, "source_name": "closed_loop_control"},
+      {"id": "E5", "deadline_periods": 5, "source_name": "level_alarm"}
+    ],
+    "event_class_rule": "Run and report each event class separately; no unsupported class-mixture proportion is introduced.",
+    "payload_bytes": 20,
+    "payload_qualification": "one-TB conditional research payload inherited from the current service branch; Joint Flow does not source the event message size",
+    "hop_count": 1,
+    "cqf_phase_tick": 0,
+    "response_delay_ticks": 2209,
+    "p_data": "3/4",
+    "p_data_qualification": "historical conditional coordinate, not a calibrated deployment value",
+    "periodic_flows": [
+      {"id": "A0", "period": 2, "phase": 0, "deadline_periods": 1},
+      {"id": "A1", "period": 2, "phase": 1, "deadline_periods": 1},
+      {"id": "B0", "period": 4, "phase": 0, "deadline_periods": 1},
+      {"id": "B1", "period": 4, "phase": 2, "deadline_periods": 1}
+    ]
+  },
+  "action_bank": {
+    "cb_geometries": ["early_concentrated", "late_concentrated", "front_four_balanced", "back_four_balanced", "even_windows_balanced", "odd_windows_balanced", "all_windows_balanced"],
+    "data_placements_per_cb_geometry": ["earliest_legal", "latest_legal"],
+    "fixed_totals": "sum(q_cb)=G and sum(q_data)=28 in every action",
+    "maximum_actions_per_cell": 14
+  },
+  "causal_runtime": {
+    "decision": "At the start of epoch t, the controller sees only completed public history through t-1 and commits an action for t+1.",
+    "initial_action": "precommitted static action for epoch 0",
+    "decision_count": "one for every epoch with a following epoch",
+    "collision_choice": "each physical opportunity contains s keyed DMRS choices; collision occurs on the joint physical-opportunity and DMRS choice",
+    "public": ["past actions", "successful reports", "timeouts", "ACK/NACK", "reported backlog by deadline", "periodic calendar", "registered-demand and periodic VQ", "known Beta phase", "pending action"],
+    "hidden": ["unreported population", "retry identities", "future arrivals", "future radio outcomes"]
+  },
+  "comparator_ladder": {
+    "required_before_formal_execution": [
+      "optimized constant static",
+      "phase-aware static for Beta with the same phase information",
+      "public EWMA/MLE control",
+      "Bayes or equivalent public estimator",
+      "matched no-VQ and VQ-MaxWeight controls",
+      "bounded short-belief MPC",
+      "public-information and full-state diagnostic ceilings"
+    ],
+    "later_only_after_prior_gate": ["behavior cloning or contextual learning", "VQ learner", "sequential RL"]
+  },
+  "data_and_execution": {
+    "formal_development_split": "must be frozen after target-blind cost preflight and before formal business execution",
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0,
+    "formal_execution_authorized": false,
+    "technical_preflight": {
+      "arrival_periods": 4,
+      "drain_periods": 2,
+      "tapes": [0],
+      "cells": ["IDEAL_DETECTION_BOUND_Q28:G4:S7", "HISTORICAL_CONDITIONAL_Q40:G4:S10"],
+      "event_class": "E2",
+      "arrival_family": "POISSON10",
+      "maximum_wall_clock_seconds": 120
+    }
+  },
+  "formal_entry_gate": {
+    "conditions": [
+      "technical tests prove one-epoch lead and one decision per epoch",
+      "all actions preserve per-cell G, s, Q, data and ledger",
+      "Beta generator and phase-aware comparator are independently checked",
+      "strong comparator implementations and target-blind cost estimate are complete",
+      "effect-size, uncertainty, split, wall-clock and stopping gates are preregistered"
+    ],
+    "currently_open": false
+  }
+}

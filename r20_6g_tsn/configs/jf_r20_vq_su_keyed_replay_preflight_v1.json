@@ -1,0 +1,70 @@
+{
+  "id": "JF_R20_VQ_SU_KEYED_REPLAY_PREFLIGHT_V1",
+  "date": "2026-10-23",
+  "status": "PASS_REDUCED_KEYED_SU_REPLAY_PREFLIGHT__ALLOW_RESUMABLE_BOUNDED_SEARCH_RUNNER",
+  "scope": "Connect immutable action-independent keyed exogenous coordinates to the SU service kernel and verify reduced replay invariance before the bounded development static search reads any business endpoint",
+  "parents": [
+    "jf_r20_vq_su_tape_archive_preflight_v1.json",
+    "jf_r20_vq_su_factorized_static_evaluator_preflight_v1.json"
+  ],
+  "random_coordinate_contract": {
+    "hash": "SHA-256 over canonical JSON coordinates; the first 64 bits map to U[0,1)",
+    "prefix": ["tape_namespace", "tape_index", "scenario"],
+    "arrival": ["arrival", "period", "arrival_process"],
+    "event_class": ["event_class", "period", "event_ordinal"],
+    "access_choice": ["message", "message_id", "class_id", "access_choice", "attempt"],
+    "singleton_detection": ["message", "message_id", "class_id", "singleton_detection", "attempt"],
+    "data_tb": ["message", "message_id", "class_id", "fragment", "fragment_index", "data_tb", "attempt"],
+    "action_mapping": "access uses floor(U*g); detection and data success use the same U compared with p_det and p_data; no mutable RNG or policy-specific stream",
+    "controller_visibility": "controllers never observe raw uniforms or future outcomes"
+  },
+  "technical_fixture": {
+    "scenario": "SU_KEYED_REPLAY_TECHNICAL_V1",
+    "development_tape_indices": [0, 1, 2, 3],
+    "arrival_periods": 4,
+    "drain_periods": 2,
+    "event_poisson_mean": 2.0,
+    "event_payload_bytes": 20,
+    "event_hop_count": 1,
+    "event_classes": [
+      {"id": "technical_event_d1", "deadline_periods": 1},
+      {"id": "technical_event_d2", "deadline_periods": 2},
+      {"id": "technical_event_d5", "deadline_periods": 5}
+    ],
+    "periodic_flows": [
+      {"id": "A0", "period": 2, "phase": 0, "deadline_periods": 1},
+      {"id": "A1", "period": 2, "phase": 1, "deadline_periods": 1},
+      {"id": "B0", "period": 4, "phase": 0, "deadline_periods": 1},
+      {"id": "B1", "period": 4, "phase": 2, "deadline_periods": 1}
+    ],
+    "p_det": "1/2",
+    "p_data": "3/4",
+    "qualification": "small stochastic implementation fixture selected from the already frozen conditional grid; no endpoint is interpreted as business performance"
+  },
+  "replay_matrix": {
+    "resource_branches": ["frequency_disjoint_coexistence", "conservative_cb_exclusive"],
+    "reclaim_branches": ["no_cross_category_reclaim", "causal_work_conserving_reclaim"],
+    "technical_calendars": 2,
+    "calendar_selection": "one deterministic near-balanced seed calendar and one deterministic event-heavy/near-balanced alternating calendar from the frozen primary seed bank",
+    "checks": [
+      "reference and indexed backends have identical full state signatures",
+      "candidate A then B and B then A produce identical candidate-specific signatures",
+      "arrival materialization is unchanged by unrelated random-coordinate calls",
+      "detection and data-success sets are nested over the frozen probability axis",
+      "g=2 and g=4 access assignments use the same refined base uniform"
+    ]
+  },
+  "execution_bounds": {
+    "technical_development_tapes": 4,
+    "technical_candidate_backend_pairs": 32,
+    "technical_episode_replays": 96,
+    "business_traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "business_static_calendars_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "evaluation_tape_accesses": 0,
+    "confirmation_accesses": 0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "THESIS_CANDIDATE_T_E1A_ACTIVATION_SCREEN_V2",
+  "date": "2026-10-20",
+  "stage": "FROZEN_FORMAL_NO_TRAINING_E1A_HORIZON_REPAIR",
+  "scientific_question": "With the complete reachable event horizon restored, does the noncausal activation-state profile oracle have a strict exact primary-endpoint gap over one optimized static profile?",
+  "roots": ["EV_FRESH/g0", "EV_FRESH/g1", "EV_RETRY/g0", "EV_RETRY/g1"],
+  "profile_controlled_indices": [28, 29],
+  "common_continuation_indices": [30, 31],
+  "common_continuation": "causal window_work f-EDF",
+  "profiles": 225,
+  "decisions": {
+    "all_roots_one_vector": "STOP_PROFILE_OUTCOME_EQUIVALENT",
+    "zero_exact_primary_gap": "STOP_NO_ROOTWISE_PRIMARY_ADAPTATION_GAP",
+    "positive_exact_primary_gap_and_multiple_oracle_profiles": "PASS_E1A_STRUCTURAL_GAP_ONLY",
+    "budget": "E1A_INCOMPLETE_BUDGET",
+    "mismatch": "SETUP_FAILURE"
+  },
+  "limits": {
+    "formal_runs": 1,
+    "wall_seconds": 120,
+    "exact_transitions": 250000,
+    "training_updates": 0,
+    "random_seeds": 0
+  },
+  "not_authorized": [
+    "RL or policy training",
+    "confirmation data",
+    "claiming the activation oracle is causal or deployable",
+    "E1-B unless the structural gap passes",
+    "changing contract targets or physical resources"
+  ],
+  "preflight_table_sha256": {
+    "EV_FRESH/g0": "35f8c7c60e180819f9049d007f54747eb8212a1a1d6e3aa76c9f9e1b019df3d6",
+    "EV_FRESH/g1": "5e29ffee03e39f908c963aaf01cc80ea6a301b3085ff07384537c9bb59650278",
+    "EV_RETRY/g0": "2c51941eb146c3cd8367e5b8efa5fa6cb78baba4f3ccb25bdd3050fcf0ba3819",
+    "EV_RETRY/g1": "041daa14cab7636a3301ba34e08fb474d2226ff8b464d49e1a672263317daa88"
+  },
+  "bindings": {
+    "repair_preflight_freeze_sha256": "471f8853cf0203e4af63379b0bc7ea833310a0b40022bf31675f62b9d924b384",
+    "repair_preflight_script_sha256": "cd81e7fe327a3080cda58d921e50ed371d5e2afd5dbe18f73f5313ac3f2705ea",
+    "repair_preflight_results_sha256": "2926e175559f0358f11daab28d9fdf0d0b9cbd70a165b65b4acddf29161399f1",
+    "closed_v1_1_freeze_sha256": "0bd3c59970d615716522b8d93632cd7ca1ac4d619ebe38d9ca80fbee558f3f9a",
+    "closed_v1_1_script_sha256": "4b701a71eaaadde98d323ccd2cb9f12726a90d8ed092962684ca8e3370cd7245",
+    "resource_profile_config_sha256": "bf7d1635f4a0e39df83deb57185979d0a334bd8b48a861f582609ea2e7e7c96d"
+  }
+}

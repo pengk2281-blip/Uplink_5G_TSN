@@ -1,0 +1,34 @@
+{
+  "id": "THESIS_BATCH_SERVICE_V1",
+  "date": "2026-10-16",
+  "scope": "Independent RE-budget research abstraction; no new NR or legacy G2/G3 certification",
+  "base_profile": "r20_6g_tsn/configs/study_profile.json",
+  "base_sha256": "548701f76ffcc8729dcc0c6689ef10c2335eca57dccee462fc1a3148f338c57c",
+  "ticks_per_ms": 30720,
+  "generation_horizon_ticks": 1966080,
+  "flows": [
+    {"id": "A0", "ue": "ueA0", "kind": "periodic_control", "period": 61440, "phase": 0, "deadline": 30720, "payload": 20},
+    {"id": "A1", "ue": "ueA1", "kind": "periodic_control", "period": 61440, "phase": 30720, "deadline": 30720, "payload": 20},
+    {"id": "B0", "ue": "ueB0", "kind": "periodic_monitor", "period": 122880, "phase": 0, "deadline": 30720, "payload": 20},
+    {"id": "B1", "ue": "ueB1", "kind": "periodic_monitor", "period": 122880, "phase": 61440, "deadline": 30720, "payload": 20},
+    {"id": "E1", "ue": "ueA1", "kind": "independent_process_event", "minimum_interval": 307200, "exponential_mean": 307200, "deadline": 122880, "payload": 20}
+  ],
+  "event_generation": "first and subsequent intervals 10ms + Exp(mean 10ms); round each positive interval upward once to integer ticks; no random generation in integration stage",
+  "radio": {"lanes": 2, "rbs_per_lane": 12, "same_UE_parallel": false, "max_attempts": 2, "failure_probability": "1/10", "retain_25_percent_payload_headroom": true},
+  "cqf": {"main_packets_per_batch": 1, "zero_risk_control_packets_per_batch": 2, "cycle_ticks": 3840, "physical_cycle_bits": 12500, "buffer_equals_gate_quota": true, "meaning": "Reserved class budget, not full 100Mbps link capacity; K=1 inherited research quota, K=2 predeclared control; not a normative or measured deployment allocation"},
+  "feedback": {"terminal_report_delay_ticks": 3840, "report_payload_bytes": 24, "reverse_link_rate_mbps": 100, "reverse_serialization_ticks": 59, "meaning": "Dedicated reverse management link research assumption; one public report per generated packet at deadline plus delay plus serialized queue; not zero-cost or original no-signalling deployment"},
+  "shaping": {"gamma": "1", "lambda": "1", "normalizer": 102, "terminal_potential": "0", "formula": "Psi(next)-Psi(previous); terminal reward D/N from released reports only"},
+  "evaluation": {
+    "primary": "mean per-session P_s over all generated packets, full tail; fixed greedy deployment",
+    "secondary": ["per-flow P_s", "gateway drops", "radio RB-symbols", "attempts", "terminal report bytes and wait", "decision cost", "fixed sampling deployment", "train-confirmation gap", "leave-one-session-out effect"],
+    "business_protection": "same-information strongest predeclared nonlearning baseline: no per-flow mean P_s degradation exceeding 1 percentage point; N=0 flow session is NA; report class SLA qualification as unknown, not legacy A/B acceptance",
+    "success": "primary improvement >=0.5 percentage point, paired 95% interval lower bound >0, all three seed effects >=0, per-flow protection passed, leave-one-confirmation-session-out aggregate effect stays >0",
+    "VQ_claim": "separate same-capacity ordinary-history control and same-VQ no-shaping control; improvement over weak PPO alone is insufficient",
+    "baselines": ["batch EDF", "one-per-batch paced EDF", "probability/window aware public short planner with measured cost", "nonlearning VQ control", "BC if public planner labels used"],
+    "data": "technical fixtures never enter learning or confirmation; future seed namespaces train=1000+, development=2000+, confirmation=3000+; exact list and sampling-seed mapping frozen before learning; select last checkpoint, no best-seed selection",
+    "sampling": "same batch action enumerator and validation as greedy; no hidden quota repair or recent fallback"
+  },
+  "integration_budget": {"environment_starts_including_failures": 64, "wall_seconds": 600, "training_updates": 0, "random_trajectories": 0, "action_enumeration_limit": 4096, "probability_branch_limit": 256, "old_mutation_allowed": false},
+  "stop": ["any wrong event/order/resource/terminal count", "hidden information changes public history before release", "budget reached", "new scenario resource accounting fails", "joint branch computation exceeds frozen cap", "coupling absent in all justified profiles: record scope and reconsider, do not shrink quota", "two materially different failed attempts: value review, no iterative local patch chain"],
+  "learning_admission": "technical integration, causal feedback, objective correctness, common actions and nontrivial controllable coupling required; no prerequisite RL positive result; rule/planner coverage assessed before learning; technical admission is not execution authorization"
+}

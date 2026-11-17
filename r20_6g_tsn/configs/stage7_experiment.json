@@ -1,0 +1,185 @@
+{
+  "id": "G7-EVALUATION-v1",
+  "profile_sha256": "548701f76ffcc8729dcc0c6689ef10c2335eca57dccee462fc1a3148f338c57c",
+  "generation_horizon_ticks": 491520,
+  "termination": "complete_event_drain",
+  "trace_seeds": [
+    101,
+    202,
+    303
+  ],
+  "evaluation_seed": 0,
+  "methods": [
+    "FIFO",
+    "EDF",
+    "FDRS_A",
+    "FDRS_B",
+    "PPO_without_VQ"
+  ],
+  "definitions": [
+    {
+      "name": "low_load",
+      "spacing": 122880,
+      "p": "0.1"
+    },
+    {
+      "name": "medium_load",
+      "spacing": 30720,
+      "p": "0.1"
+    },
+    {
+      "name": "near_attempt_capacity",
+      "spacing": 17067,
+      "p": "0.1"
+    },
+    {
+      "name": "overload",
+      "spacing": 12800,
+      "p": "0.1"
+    },
+    {
+      "name": "no_failures",
+      "spacing": 30720,
+      "p": "0"
+    },
+    {
+      "name": "low_failures",
+      "spacing": 30720,
+      "p": "0.01"
+    },
+    {
+      "name": "high_failures",
+      "spacing": 30720,
+      "p": "0.3"
+    },
+    {
+      "name": "all_failures",
+      "spacing": 30720,
+      "p": "1"
+    },
+    {
+      "name": "multiflow_equal_deadline",
+      "spacing": 30720,
+      "flows": 2,
+      "p": "0.1"
+    },
+    {
+      "name": "multiflow_mixed_deadline",
+      "spacing": 30720,
+      "flows": 2,
+      "mixed_deadline": true,
+      "p": "0.1"
+    },
+    {
+      "name": "arrival_phase_shift",
+      "spacing": 30720,
+      "phase": 768,
+      "p": "0.1"
+    },
+    {
+      "name": "CQF_favorable",
+      "spacing": 30720,
+      "cqf_phase_ticks": 976,
+      "p": "0.1"
+    },
+    {
+      "name": "CQF_entry_boundary",
+      "spacing": 30720,
+      "cqf_phase_ticks": 2640,
+      "force_retry": true,
+      "p": "0.1"
+    },
+    {
+      "name": "CQF_unfavorable",
+      "spacing": 30720,
+      "cqf_phase_ticks": 2639,
+      "force_retry": true,
+      "p": "0.1"
+    },
+    {
+      "name": "retry_pressure",
+      "spacing": 30720,
+      "force_retry": true,
+      "p": "0.1"
+    },
+    {
+      "name": "deadline_tight",
+      "spacing": 30720,
+      "deadline": 19200,
+      "p": "0.1"
+    },
+    {
+      "name": "forwarding_plus_1us",
+      "spacing": 30720,
+      "forwarding_delta": 31,
+      "force_retry": true,
+      "p": "0.1"
+    },
+    {
+      "name": "feedback_plus_25us",
+      "spacing": 30720,
+      "feedback_delta": 768,
+      "force_retry": true,
+      "p": "0.1"
+    },
+    {
+      "name": "capacity_11PRB",
+      "spacing": 30720,
+      "prbs": 11,
+      "p": "0.1"
+    },
+    {
+      "name": "capacity_8PRB",
+      "spacing": 30720,
+      "prbs": 8,
+      "p": "0.1"
+    },
+    {
+      "name": "arrival_sync_plus_1us",
+      "spacing": 30720,
+      "phase": 31,
+      "force_retry": true,
+      "p": "0.1"
+    },
+    {
+      "name": "correlated_attempt_errors",
+      "spacing": 30720,
+      "correlated": true,
+      "p": "0.3"
+    },
+    {
+      "name": "CQF_background_burst",
+      "gateway": true,
+      "burst": 2,
+      "p": "0"
+    },
+    {
+      "name": "CQF_background_separated",
+      "gateway": true,
+      "burst": 1,
+      "p": "0"
+    }
+  ],
+  "legacy_suite": "scenarios/stage5_deterministic.json",
+  "legacy_suite_sha256": "67786b47593b620d2500fd8e5b57d4bfd1da08caa166f491170b57a3b9cd9e20",
+  "PPO_checkpoint": "artifacts/stage6/training/seed42/last.pt",
+  "PPO_checkpoint_sha256": "fb1247dfbae8eba7d091e6b745baecb5a6363a9af4df10bb1351d273bc2bf064",
+  "PPO_contract": "configs/stage6_ppo.json",
+  "PPO_contract_sha256": "268d1fa2637efc8855ee99fcad38e0a80a75b5e6525e9caedaa39f7c33fde365",
+  "FDRS_label": "FDRS (paper-level reimplementation; R20 adapter; R1 timing assumption)",
+  "source_classification": "finite research counterexamples, not replacement standard parameters",
+  "failure_probability_definition": "Probability to pre-generate a failed TB attempt; not post-hoc empirical BLER.",
+  "correlation_definition": "same Bernoulli draw reused for both attempts; explicit counterexample, not iid.",
+  "deadline_variation": "19200 ticks only as a labelled counterexample; study baseline remains 1 ms.",
+  "background_scope": "CQF-only ingress counterexamples, not simultaneous radio plus hidden background traffic",
+  "sync_scope": "arrival timestamp phase perturbation; no hidden clock-observation errors",
+  "capacity_scope": "same two-symbol/Qm/R/overhead abstraction, PRB reduction; single whole-TB reservation unchanged",
+  "PPO_scope": "registered max four current legal candidates; overflow must raise, never silent top-k",
+  "CPU_time_reproducibility_exclusions": [
+    "cpu_ns",
+    "decision_cost",
+    "gateway_decision_cost"
+  ],
+  "virtual_queue": false,
+  "performance_conclusions": false
+}

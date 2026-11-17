@@ -1,0 +1,42 @@
+{
+  "id": "JF_R20_RECURRENT_MULTI_CG_E1_STAGE1_EXECUTION_AUTHORIZATION_V1_2_20261024",
+  "date": "2026-10-24",
+  "authorized": true,
+  "authorization_source": "User explicitly authorized continuing with at most 900 additional cumulative seconds",
+  "protocol_id": "JF_R20_RECURRENT_MULTI_CG_E1_FORMAL_PROTOCOL_V1_20261024",
+  "protocol_path": "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_formal_protocol_v1.json",
+  "protocol_sha256": "72dcd58b2c9c5115d9808edc813b07c7d6d0cff565520ff92ec44325d50af874",
+  "prior_failure_records": [
+    "r20_6g_tsn/artifacts/jf_r20_recurrent_multi_cg_e1_formal_stage1_v1/failure_record.json",
+    "r20_6g_tsn/artifacts/jf_r20_recurrent_multi_cg_e1_formal_stage1_v1_1/failure_record.json"
+  ],
+  "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_recurrent_multi_cg_e1_formal_stage1_v1_2/checkpoints",
+  "allowed": {
+    "stage": "formal no-training Stage 1 problem-suitability E1 checkpointed retry",
+    "maximum_complete_replays": 74,
+    "hard_wall_clock_seconds": 1200,
+    "attempt_wall_clock_seconds": 900,
+    "development_tapes": 1,
+    "beta_probe_tapes": 4,
+    "poisson_control_tapes": 2
+  },
+  "cumulative_budget": {
+    "prior_reserved_seconds": 900,
+    "additional_authorized_seconds": 900,
+    "new_cumulative_hard_limit_seconds": 1800
+  },
+  "required_before_execution": [
+    "per-complete-replay atomic checkpoints with identity validation",
+    "replay resume support",
+    "reduced end-to-end smoke through simulation, endpoint attribution and gate"
+  ],
+  "still_forbidden": [
+    "using unpersisted v1 or v1.1 intermediate outcomes",
+    "VQ Stage 2",
+    "E1/E5 boundary sensitivity expansion",
+    "learning or RL training",
+    "parameter scans",
+    "evaluation or confirmation access",
+    "changing the primary method, comparator, endpoint or gate after outcomes"
+  ]
+}

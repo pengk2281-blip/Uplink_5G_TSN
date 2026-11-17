@@ -1,0 +1,96 @@
+{
+  "id": "JF_R20_VQ_E1_SUCCESSOR_PROTOCOL_V1",
+  "date": "2026-10-23",
+  "status": "FROZEN_DESIGN_ONLY__BLOCK_BUSINESS_EXECUTION_UNTIL_RESPONSE_AND_ERROR_COORDINATES_CLOSE",
+  "scope": "B-layer E1 successor for Rel-20/6GR two-stage massive-event access plus periodic mixed flows and periodic-service-debt-guided slow control; this file does not authorize controller evaluation or RL training",
+  "parents": [
+    "jf_r20_vq_parameter_precedence_v1.json",
+    "jf_r20_vq_capacity_matched_successor_diagnostic_v1.json",
+    "jf_r20_vq_tdd_adaptation_diagnostic_v1.json"
+  ],
+  "research_question": "Can causal cross-period resource configuration increase full-arrival timely event completions while preserving each periodic flow relative to an optimized static configuration under the same Rel-20 two-stage resources and public information?",
+  "scenario": {
+    "primary_tdd": {
+      "pattern": ["S", "U"],
+      "special_slot": "10D:2G:2U",
+      "repeat_ms": 1.0,
+      "uplink_symbols_per_ms": 16,
+      "necessary_radio_tb_upper_per_ms": 31,
+      "provenance": "source-informed research adaptation of the TR 38.760-1 DDDSU special-slot split; not a Rel-20 InF default"
+    },
+    "source_pattern_contrast": {
+      "pattern": ["D", "D", "D", "S", "U"],
+      "role": "timing and capacity sensitivity only",
+      "not_primary_reason": "contains UL-empty 1 ms periods and about 1.93 ms maximum no-UL gap"
+    },
+    "radio_context": "4 GHz, TDD, 30 kHz, 20 MHz, 48-RB controlled slice",
+    "event_primary": {
+      "arrival": "independent Poisson with mean 10 per 1 ms subframe",
+      "class_cells": ["emergency_stop_1ms", "closed_loop_control_2ms", "level_alarm_5ms"],
+      "application_payload_bytes": 20,
+      "payload_qualification": "Rel-20 InF 20-byte application anchor applied as an explicit successor research coordinate; Joint Flow itself does not specify event bytes",
+      "full_arrival_denominator": true
+    },
+    "event_sensitivities": [
+      "published beta-shaped 10000-device episode",
+      "Poisson mean 50 overload stress",
+      "larger payload/TB classes only if fixed before results"
+    ],
+    "periodic_extension": "retain A0/A1 period 2 ms and B0/B1 period 4 ms, 20-byte payload and 1 ms deadline from the registered mixed-flow contract"
+  },
+  "control_timing": {
+    "slow_period_ms": 1.0,
+    "configuration_lead_periods": 1,
+    "configuration_lead_qualification": "research controller contract, not a claimed Rel-20 default",
+    "fast_service": "common deterministic earliest-deadline feasible service within the active resource profile",
+    "pending_action_is_observed": true
+  },
+  "objective_and_protection": {
+    "primary_endpoint": "full-arrival timely event completion count and rate, reported separately for each event class",
+    "periodic_protection": "for every periodic flow f, candidate timely rate minus optimized-static timely rate >= -0.001",
+    "periodic_vq_target_rule": "rho_f=max(0, optimized_static_development_timely_rate_f-0.001), computed once from the frozen optimized-static development result before evaluating adaptive methods",
+    "event_absolute_vq_target": null,
+    "reason": "maximize the Joint Flow-like event success objective without inventing a 99.9% event SLA; use exactly observable periodic arrivals and completions for debt-guided mixed-flow protection",
+    "forbidden_reinterpretation": "the 0.001 value is relative no-harm protection, not an absolute miss-rate target"
+  },
+  "observation_and_vq": {
+    "periodic_debt_update": "Z_f(t+1)=max(0,Z_f(t)+rho_f*A_f(t)-D_f(t))",
+    "periodic_arrival_observation": "exact and causal from registered periodic schedules",
+    "event_state": "public previous-period CB idle/singleton/collision, reports, ACK/NACK, completed deliveries, arrival belief, active and pending configurations",
+    "event_true_unreported_arrivals": "evaluation only",
+    "event_debt": "not used in v1 because its all-arrival update is not causally observable",
+    "rl_guidance": "periodic debt vector enters the slow policy observation and/or constrained objective; deleting it is a preregistered ablation"
+  },
+  "fair_comparators": [
+    "optimized static calendar over the identical finite action set",
+    "same-information public-feedback load rule",
+    "periodic-debt VQ-DPP without RL",
+    "budget-matched short planning if the preceding comparators leave a material gap"
+  ],
+  "stage_gates": {
+    "E1A_progress": {
+      "tdd_timing_candidate": "closed by jf_r20_vq_tdd_adaptation_diagnostic_v1",
+      "nonzero_causal_endpoint_cell": "conditional pass by jf_r20_vq_su_endpoint_timing_diagnostic_v1; 1 ms is limited to hops 1-2, while 2/5 ms retain positive regions through hop 6",
+      "cb_response_value": "unclosed",
+      "p_det_and_p_data": "unclosed",
+      "su_service_adapter_validation": "unclosed"
+    },
+    "E1A_before_business_execution": [
+      "freeze a finite CB response-to-first-data timing coordinate without assuming zero delay",
+      "freeze p_det and p_data as sourced values or predeclared sensitivity coordinates",
+      "retain the proven class/hop feasibility boundary and reject impossible cells rather than attributing them to controllers",
+      "validate resource conservation, complete-message accounting and public observation causality"
+    ],
+    "E1B_value_probe": "Only after E1A passes, compare optimized static, public-feedback rule and VQ-DPP on paired development tapes; add short planning only when decision-relevant.",
+    "RL_admission": "Only if E1B leaves a stable, business-meaningful gap under equal information, action, resource and deployment-compute accounting.",
+    "stop": "Stop or remodel if no primary cell is causally feasible, optimized static/public rule covers the value, VQ-DPP adds no protection mechanism, or the result depends on hidden arrivals."
+  },
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

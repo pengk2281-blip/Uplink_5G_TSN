@@ -1,0 +1,107 @@
+{
+  "id": "JF_R20_VQ_STAGEA_SERVICE_CONTRACT_V1_2",
+  "date": "2026-10-21",
+  "status": "PASS_SERVICE_CONTRACT_FOR_IMPLEMENTATION__NOT_EXECUTED",
+  "scope": "Common service semantics for no-training Stage A only; no business result, Stage B, RL, optimizer, or training authorization",
+  "parents": [
+    "jf_r20_vq_adapter_contract_v1_1.json",
+    "THESIS_JF_R20_VQ_E1A_BOUND_LOGIC_AMENDMENT_V1_2_20261021.md",
+    "thesis_message_service_v1.json"
+  ],
+  "arrival_process": {
+    "episode_subframes": 1000,
+    "beta": {
+      "alpha": 3,
+      "beta": 4,
+      "count_model": "multinomial(M, normalized discrete beta weights over the 1000 registered subframes)",
+      "reason": "paper Eq.28-29 supplies the beta intensity; the existing Joint Flow reproduction resolves device counts by beta-shaped multinomial while preserving exactly M devices"
+    },
+    "poisson": {
+      "count_model": "independent Poisson(w) per subframe",
+      "light_w": 10,
+      "heavy_w": 50,
+      "heavy_qualification": "derived as M/1000, reported separately from the paper-explicit light w=10 branch",
+      "reason": "paper Eq.30 explicitly defines the per-subframe Poisson count; do not import the reproduction's post-hoc total-count correction into the migrated scientific contract"
+    },
+    "event_class_handling": "emergency_stop, closed_loop_control, and level_alarm remain separate scenarios with one class per execution cell",
+    "active_device_semantics": "one new application message per active device at the registered subframe boundary; failed access does not regenerate the message"
+  },
+  "periodic_extension": {
+    "source": "thesis_message_service_v1",
+    "flows": [
+      {"id": "A0", "period_ticks": 61440, "phase_ticks": 0},
+      {"id": "A1", "period_ticks": 61440, "phase_ticks": 30720},
+      {"id": "B0", "period_ticks": 122880, "phase_ticks": 0},
+      {"id": "B1", "period_ticks": 122880, "phase_ticks": 61440}
+    ],
+    "payload_bytes": 20,
+    "deadline_ticks": 30720,
+    "qualification": "explicit added mixed-flow component, not attributed to the Joint Flow paper"
+  },
+  "slow_action": {
+    "period_ticks": 30720,
+    "contention_occasions_per_period": 1,
+    "occasion_reason": "smallest aggregate CB-demand-discovery abstraction matching one subframe arrival count; multiple legacy MCGs remain a separate legacy arm rather than being silently renamed",
+    "cb_coordinates": ["slot", "start_symbol", "n_symbol", "n_rb", "g", "signature_branch"],
+    "data_quota_coordinates": "for each of the two retained data windows: nonnegative integer (d_periodic_new, d_event_data, d_recovery)",
+    "application_delay": "L_cfg and L_rsp remain first-eligible-window equivalence coordinates; no zero-delay default",
+    "oracle_information": "current/future true active count may be used only by the noncausal oracle",
+    "static_information": "scenario distribution, payload/TB class, hop/phase class and all registered protocol coordinates, but not realized active count or random outcomes"
+  },
+  "resource_and_packing": {
+    "controlled_rbs": 48,
+    "data_lane_rbs": 12,
+    "data_windows_per_ms": 2,
+    "data_tb_prb_symbols": 24,
+    "period_budget_prb_symbols": 192,
+    "ledger": "g*n_rb*n_symbol + 24*sum_all_data_quotas <= 192",
+    "geometry": "the CB rectangle and fixed 12-RB by 2-symbol data lanes must both fit; scalar ledger and geometry are jointly necessary",
+    "frequency_branch": "integer-RB exhaustive placement with adjacent equal-width CB units and no unregistered guard band; report this as a research best-packing branch",
+    "conservative_reclaim": "unused category quota and idle CB resource are not reclaimed inside the current slow period",
+    "optimistic_common_reclaim": "after eligibility and public outcomes are known, unused data quota may flow to the globally earliest-deadline eligible message; CB resource itself is not reclaimed after the occasion",
+    "reclaim_role": "common sensitivity branches, not different permissions for static and oracle"
+  },
+  "wireless_service": {
+    "within_category_order": "earliest absolute deadline, then generation tick, then exchangeable packet id",
+    "category_permissions": {
+      "periodic_new": "first attempt of an M0 periodic message",
+      "event_data": "first attempt of a fragment belonging to a successfully reported event message",
+      "recovery": "second attempt of any failed periodic or event TB"
+    },
+    "max_attempts_per_tb": 2,
+    "max_attempts_source": "retained M0 research service setting, not a Rel-20 default",
+    "feedback_and_prepare": "reuse the registered M0 feedback and per-attempt preparation ticks after the first data attempt",
+    "data_outcomes": "independent Bernoulli(p_data) first structural branch, common to all methods; correlated/common-cause errors require a successor",
+    "access_outcomes_shared_signature": "propagate the exact singleton-count distribution for uniform occupancy of g time-frequency units, followed by independent Bernoulli(p_det) detection per singleton",
+    "access_outcomes_collision_free": "actionwise upper branch only; detected count is Binomial(n,p_det) before response/data/CQF limits",
+    "message_completion": "all ceil(payload_bytes/31) fragment TBs must be ACKed; partial bytes, BSR, or one TB never count"
+  },
+  "cqf_service": {
+    "entry": "complete reassembled messages enter after registered decode and radio-to-gateway forwarding",
+    "strict_boundary": true,
+    "queue_order": "earliest absolute application deadline, then generation tick, then exchangeable packet id",
+    "per_switch_frame_cap": 3,
+    "per_cycle_bit_cap": 12500,
+    "hop_classes": [1, 2, 3, 4, 5, 6],
+    "buffer_model": "no extra M0 staging_frames=8; each switch applies the same cap and strict CQF cycle to the registered path",
+    "overflow": "a frame that cannot be admitted/served before its deadline is an application miss; it is not deleted from the arrival denominator"
+  },
+  "protection_and_endpoints": {
+    "primary": "arrival-weighted complete-message end-to-end miss rate",
+    "event_and_periodic_reporting": "each event scenario and each of A0, A1, B0, B1 reported separately",
+    "protection_scope": "distribution-level expected timely-delivery rate in each registered class",
+    "maximum_allowed_drop": 0.001,
+    "absolute_miss_reduction_gate": 0.005,
+    "relative_miss_reduction_gate": 0.10,
+    "static_definition": "best fixed complete action per registered scenario and structural coordinate cell",
+    "oracle_definition": "best state action using realized active count, under identical resources, outcome laws, fast rule, CQF and protection",
+    "valid_gap_stop_bound": "E[max_a U(s,a)] - max_a E[L(s,a)], never the within-U oracle-static gap alone"
+  },
+  "execution": {
+    "formal_stage_a_executed": false,
+    "wall_clock_cap_seconds": 1200,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "confirmation_accesses": 0
+  }
+}

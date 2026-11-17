@@ -1,0 +1,35 @@
+{
+  "id": "JF_R20_VQ_SU_CAUSAL_RECLAIM_V1",
+  "date": "2026-10-23",
+  "status": "TECHNICAL_PREFLIGHT_READY__NO_BUSINESS_EXECUTION",
+  "scope": "Common causal work-conserving reclaim sensitivity for aggregate P/E/R budgets",
+  "parents": [
+    "jf_r20_vq_su_aggregate_resource_action_v1.json",
+    "jf_r20_vq_su_aggregate_causal_runtime_v1.json",
+    "jf_r20_vq_su_static_pareto_protocol_v1.json"
+  ],
+  "branches": {
+    "primary": "no_cross_category_reclaim",
+    "sensitivity": "causal_work_conserving_reclaim"
+  },
+  "reclaim_rule": {
+    "trigger": "for one current physical data lane, no causally eligible fragment exists in any category with positive remaining aggregate budget",
+    "selection": "use common global EDF over all currently eligible fragments, including categories whose aggregate budget is exhausted",
+    "accounting": "a reclaimed transmission consumes the otherwise-idle physical lane but does not decrement a negative category budget",
+    "forbidden_information": [
+      "future arrivals",
+      "future event reports",
+      "future ACK/NACK or data outcomes",
+      "controller-specific lookahead"
+    ],
+    "fairness": "the identical fixed reclaim branch is used by every compared static or adaptive method inside one cell"
+  },
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

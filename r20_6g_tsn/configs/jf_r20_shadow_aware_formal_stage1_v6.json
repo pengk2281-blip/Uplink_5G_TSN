@@ -1,0 +1,100 @@
+{
+  "id": "JF_R20_SHADOW_AWARE_FORMAL_STAGE1_V6_20261026",
+  "status": "FROZEN_PROSPECTIVE_BUDGET_SUCCESSOR__SEPARATE_HASH_BOUND_AUTHORIZATION_REQUIRED",
+  "purpose": "one-time no-training Stage 1 using the exact v5 H2 successor under a 1800 second experimental wall clock",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_aware_formal_stage1_v2.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v5_full_length_cost_gate_v1/results.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v5_full_length_profile_v1/adjudication.json"
+  ],
+  "budget_rationale": {
+    "old_wall_clock_seconds": 1200,
+    "measured_raw_24_replay_projection_seconds": 832.7912448999559,
+    "retained_safety_multiplier": 2.0,
+    "safety_projection_seconds": 1665.5824897999119,
+    "new_wall_clock_seconds": 1800,
+    "interpretation": "the old 1200 second engineering contract stopped; no business endpoint was inspected before this prospective budget revision"
+  },
+  "business_matrix": {
+    "development": {
+      "namespace": "JF_R20_SHADOW_E1_V1_DEV",
+      "tapes": [41000],
+      "methods": ["fixed_profile_0_through_8", "delayed_srs_ce", "olla_0.01", "olla_0.10"],
+      "complete_replays": 12
+    },
+    "beta_probe": {
+      "namespace": "JF_R20_SHADOW_E1_V1_BETA_PROBE",
+      "tapes": [42000, 42001, 42002, 42003],
+      "methods": ["shadow_h2_exact_v5", "frozen_best_queue_unaware"],
+      "complete_replays": 8,
+      "mechanism_epoch": 400
+    },
+    "poisson_control": {
+      "namespace": "JF_R20_SHADOW_E1_V1_POISSON_CONTROL",
+      "tapes": [43000, 43001],
+      "methods": ["shadow_h2_exact_v5", "frozen_best_queue_unaware"],
+      "complete_replays": 4,
+      "mechanism_epoch": 500
+    },
+    "total_complete_replays": 24
+  },
+  "development_selection": {
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "rule": "unchanged from v1/v2: maximize all-class timely rate, then minimum class timely rate, then summed timely deliveries; exact ties retain earlier registered method",
+    "nonplanning_order": ["best_fixed_profile", "delayed_srs_ce", "olla_0.01", "olla_0.10"]
+  },
+  "shadow_h2": {
+    "belief_quantiles": [0.25, 0.75],
+    "second_stage_samples": 4,
+    "enumeration": "full 9 by 9",
+    "sampling": "unchanged keyed random rotation plus equal-width public stratification",
+    "actual_cqf_state_input": false,
+    "execution_mode": "single-process cached public draws and scenarios plus event-bucket CQF plus incremental causal shadow",
+    "scientific_semantics": "computationally exact successor; no action, sample, endpoint or gate reduction"
+  },
+  "mechanism_diagnostic": {
+    "shadow_ce_samples": 256,
+    "business_policy_replays": 0,
+    "pass": "unchanged from v1/v2",
+    "authority": "diagnostic only; cannot choose endpoints, replace H2 or rescue a failed primary gate"
+  },
+  "gates": {
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "absolute_total_timely_rate_gain": 0.005,
+    "maximum_class_timely_rate_loss": 0.001,
+    "bootstrap_block_epochs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261025,
+    "confidence": "paired moving-block one-sided 95 percent lower bound above zero",
+    "action_change": "candidate and frozen baseline differ on at least one applied action in beta probe",
+    "shadow_ranking_change": "mechanism diagnostic pass"
+  },
+  "execution": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "hard_wall_clock_seconds": 1800,
+    "cooperative_shutdown_guard_seconds": 15,
+    "deadline_checks": [
+      "before every replay",
+      "before every epoch",
+      "before every H2 decision",
+      "inside every second-action and public-sample branch",
+      "before result commit"
+    ],
+    "partial_replay_checkpointing": false,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_formal_stage1_v6/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_formal_stage1_v6/results.json",
+    "failure_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_formal_stage1_v6/failure.json"
+  },
+  "reuse_policy": "no v1 or v2 business checkpoint is imported; v5 TECH artifacts contain no endpoint values",
+  "if_pass": "authorize a separate VQ Stage 2 design decision, not training",
+  "if_fail": "stop before VQ, learning or RL",
+  "still_forbidden": [
+    "coverage-stress access during primary Stage 1",
+    "evaluation or confirmation access",
+    "VQ Stage 2 before Stage 1 passes",
+    "learning or RL training",
+    "changing methods, endpoints, gates or data splits after outcomes",
+    "extending the 1800 second wall clock after this authorization"
+  ]
+}

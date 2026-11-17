@@ -1,0 +1,56 @@
+{
+  "id": "JF_R20_VQ_SU_E1A_MECHANISM_SCREEN_V1",
+  "date": "2026-10-23",
+  "status": "FROZEN_DEVELOPMENT_MECHANISM_SCREEN__NO_RL_OR_EVALUATION_ACCESS",
+  "scope": "Exact no-training screen of the same-period contention-discovery/data-capacity value of knowing current event demand. It is deliberately narrower than the full E1-A business endpoint and cannot certify or reject backlog, recovery, VQ, or RL value by itself.",
+  "parents": [
+    "jf_r20_vq_e1_successor_protocol_v1.json",
+    "jf_r20_vq_stagea_paired_mc_contract_v1_5.json",
+    "jf_r20_vq_su_service_adapter_v1.json",
+    "jf_r20_vq_su_aggregate_resource_action_v1.json"
+  ],
+  "question": "Before paying for a full static Pareto search, does the migrated SU action geometry contain a business-scale same-period value-of-current-demand signal under the registered Poisson-10 event load and periodic protection reserve?",
+  "model_slice": {
+    "event_arrival": "Poisson mean 10 per 1 ms period",
+    "event_poisson_mean": 10,
+    "event_payload_tb": 1,
+    "periodic_first_attempt_reserve_by_phase": [2, 1, 2, 1],
+    "resource_branches": [
+      "frequency_disjoint_coexistence",
+      "conservative_cb_exclusive"
+    ],
+    "access_geometry": "all registered (n_rb,g) pairs with n_rb in {1,2} and g*n_rb<=48",
+    "singleton_model": "exact labelled-ball occupancy distribution followed by independent detection and first-data success",
+    "probability_grid": ["0", "1/4", "1/2", "3/4", "1"],
+    "poisson_support_max": 99,
+    "tail_treatment": "report a geometric upper bound on residual Poisson mass beyond N=99; the omitted value is negligible at lambda=10"
+  },
+  "comparators": {
+    "static": "one fixed (n_rb,g) geometry maximizing expected same-period completed event messages for a fixed resource branch, periodic reserve and p_det/p_data coordinate",
+    "current_demand_oracle": "selects (n_rb,g) after seeing current N; it sees no random access, detection or data outcomes",
+    "information_advantage": "E_N[max_a E[completed|N,a]] - max_a E_N[E[completed|N,a]]"
+  },
+  "registered_gates": {
+    "absolute_miss_reduction": 0.005,
+    "relative_miss_reduction": 0.10,
+    "normalization": "divide expected completion gain by Poisson mean 10; relative gate divides by the static miss rate",
+    "interpretation": "clearing both gates is same-period information-value evidence only; failing them removes current-new-demand prediction as the proposed RL role but does not reject cross-period backlog/debt value"
+  },
+  "exclusions": [
+    "no CQF or hop endpoint",
+    "no response-delay choice",
+    "no carried backlog or recovery",
+    "no VQ, causal controller, optimizer training, RL training, or evaluation tapes",
+    "no deployment claim for the uncalibrated probability grid"
+  ],
+  "next_decision": {
+    "if_gate_passes": "close the minimal end-to-end scenario manifest and test a same-information causal public-feedback rule before VQ or RL",
+    "if_gate_fails": "do not launch the full static search for a current-demand prediction claim; next perform a bounded cross-period backlog/recovery/debt actionability screen because that is the only remaining causal value channel"
+  },
+  "execution_bounds": {
+    "business_endpoint_evaluations": 0,
+    "evaluation_tape_accesses": 0,
+    "controllers_evaluated": 0,
+    "training_updates": 0
+  }
+}

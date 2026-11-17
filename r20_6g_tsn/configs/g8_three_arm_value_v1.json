@@ -1,0 +1,31 @@
+{
+  "id": "G8-THREE-ARM-EXPLICIT-VQ-VALUE-v1",
+  "seeds": [42, 43, 44],
+  "environment_seed": 2026101404,
+  "calendar_cycles": 64,
+  "accounting_horizon_ticks": 1966080,
+  "episodes": 100,
+  "checkpoints": [0, 25, 50, 75, 100],
+  "curve_episodes": [0, 50, 100],
+  "curve_tapes": 10,
+  "test_tapes": 100,
+  "epochs": 2,
+  "minibatch": 64,
+  "learning_rate": 0.001,
+  "adam_eps": 1e-8,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "entropy": 0.01,
+  "value_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "wall_seconds": 3600,
+  "main_checkpoint": 100,
+  "arms": {
+    "A": "same complete public relation table and released history, explicit Z/Y channels removed; aligned ordinary PPO",
+    "B": "same table plus explicit Z/Y; identical aligned ordinary PPO",
+    "C": "same numerical states as B, fixed H/O teacher labels, static unweighted BC from same seed initialization"
+  },
+  "phases": ["g8_three_arm_value_v1_training", "g8_three_arm_value_v1_curve", "g8_three_arm_value_v1_test"],
+  "interpretation": "3-learning-seed single-load value screen; no significance, universal necessity or original-G8 certification"
+}

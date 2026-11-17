@@ -1,0 +1,90 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_CG_PROFILE_E0_V1_20261024",
+  "date": "2026-10-24",
+  "decision": "PASS_INF_SCENARIO_AND_CAUSAL_SRS_AGING_ENVELOPE__BLOCK_REALISTIC_ESTIMATION_AND_LINK_BUDGET__NO_E1_NO_TRAINING",
+  "goal_alignment": {
+    "fixed_topic": "VQ-guided RL scheduling for 6G-TSN mixed flows",
+    "six_g_tsn": "Rel-20/6GR dynamic configured-grant MCS, TBS and start-time research direction plus strict ACK-CQF endpoint",
+    "mixed_flows": "Joint Flow massive event arrivals plus deterministic periodic flows sharing a fixed uplink ledger",
+    "vq_guidance": "causally observable per-class timely-service debt may guide the finite profile-vector decision",
+    "rl_status": "candidate only; no learning or RL execution authorized"
+  },
+  "why_new_e0_is_distinct": {
+    "closed_parent": "recurrent temporal CB/data placement with fixed G, Q, MCS, TBS and p_data",
+    "new_lever": "finite channel-aware data-CG reliability-capacity profiles under the same total PRB-symbol budget",
+    "not_allowed": [
+      "reopen the failed Stage 1 by tuning its methods or thresholds",
+      "restore legacy GF-NOMA or SIC",
+      "treat Joint Flow 24.02 percent framework gain as an RL gain",
+      "give online policies true instantaneous SINR or hidden event population"
+    ]
+  },
+  "frozen_inheritance": [
+    "Joint Flow population, Beta and Poisson arrivals, event classes and deadlines",
+    "Rel-20 contention-based demand discovery and retry abstraction",
+    "periodic mixed flows and complete message-ACK-CQF endpoint",
+    "fixed total PRB-symbol ledger and nonzero configuration lead time"
+  ],
+  "candidate_action": {
+    "form": "per-service-pool finite profile vector for the next epoch",
+    "profile_fields": ["MCS", "n_prb", "n_symbols", "start_time"],
+    "derived_not_independent": ["TBS", "coded payload capacity"],
+    "shared_fast_rule": "causal EDF or MaxWeight inside the committed profile",
+    "resource_rule": "every action has the same total PRB-symbol and the same contention-discovery contract"
+  },
+  "causal_observation_candidate": [
+    "source-qualified delayed gNB-side UL CSI derived from past SRS, including an explicit age tag; no artificial quantization in the optimistic technical screen",
+    "ACK and NACK",
+    "reported backlog and deadlines",
+    "periodic calendar",
+    "past actions",
+    "observable timely-service VQ"
+  ],
+  "source_closure": {
+    "in_f_channel": {
+      "status": "InF-DL primary and InF-SL/InF-DH bounded sensitivities frozen as a common-geometry single-aNB research slice; absolute link budget unresolved",
+      "source": "3GPP TR 38.901 V19.1.0 Indoor Factory channel family and large-scale calibration values"
+    },
+    "link_to_system": {
+      "status": "target-blind compatibility passed; curve-quantization gap remains an explicit applicability boundary",
+      "source": "CTTC 5G-LENA NR EESM Table 1 branch 5g-lena-v5.1.y at commit cedceadda17392c90587fb9400eb9b1f8c236713",
+      "required_preflight": [
+        "completed: bind exact source commit and SHA-256 fingerprints",
+        "completed: derive exact discrete TBS with TS 38.214 V19.2.0 separately from 5G-LENA AMC",
+        "completed: verify all 87 candidate combinations and retain 65 payload-and-EESM-compatible profiles",
+        "completed with boundary: reproduce the implementation's documented lower-CBS curve mapping and record every gap; forbid silent arbitrary substitution or extrapolation"
+      ]
+    },
+    "uplink_observation": {
+      "status": "0.5/1/2 ms periodic SRS and one-epoch causal aging frozen; zero sample-time error is only an optimistic upper bound",
+      "source": "Rel-20/6GR RAN1 uses SRS as baseline for network-side UL CSI acquisition and calls out SRS overhead and channel aging",
+      "online_value": "past SRS-derived UL channel estimate plus measurement age, never current or future true SINR"
+    }
+  },
+  "remaining_blockers": [
+    "use the completed compatibility output to preregister treatment of large CBS-curve quantization gaps",
+    "close a realistic SRS estimation-error implementation and charge SRS overhead to the fixed ledger",
+    "close the absolute UL link budget including UE power, aNB noise figure, antennas and interference"
+  ],
+  "entry_sequence": [
+    "completed: target-blind profile compatibility and exact-version binding preflight",
+    "completed: primary InF family and causal SRS-aging envelope",
+    "close target-blind link budget, SRS overhead, estimation error and finite profile envelope",
+    "run a channel-only action-separability and cost preflight without business endpoints",
+    "freeze a bounded no-training E1 comparing robust static, CQI or OLLA rule, VQ-DPP or MaxWeight and short MPC",
+    "only after residual registered value propose matched VQ and no-VQ learning"
+  ],
+  "stop_conditions": [
+    "no auditable channel-BLER-SRS-observation contract can be formed",
+    "all but one legal profile are pointwise dominated",
+    "different preferred profiles require unavailable instantaneous truth",
+    "a same-information deployable rule or short planner covers all registered value at similar complete cost"
+  ],
+  "execution": {
+    "environment_changes": 0,
+    "business_replays": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "currently_authorized": "target-blind absolute UL link budget, SRS overhead, realistic estimation-error and finite-profile closure only"
+  }
+}

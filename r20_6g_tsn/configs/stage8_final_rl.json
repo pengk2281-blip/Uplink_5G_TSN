@@ -1,0 +1,19 @@
+{
+  "id": "STAGE8-FINAL-RL-CONDITIONAL-NECESSITY-v1",
+  "training_updates": 0,
+  "flow_scales": [2, 4, 8],
+  "A_fractions": [0.25, 0.5, 0.75],
+  "scale_A_periods": 64,
+  "scale_source": "prospective-v2/dev-normal",
+  "variants": ["B1", "B3", "B4", "B5"],
+  "seeds": [42, 7, 19],
+  "checkpoint": 6,
+  "timing_states": 16,
+  "timing_repeats": 3,
+  "non_inferiority": {"on_time_ratio": 0.01, "average_excess": 0.005, "worst_flow_miss": 0.01, "time_excess": 0.0001, "satisfied_ratio": 0.0},
+  "scalability": {"teacher_growth_factor": 2.0, "mean_speedup": 3.0, "p95_speedup": 2.0, "all_cells_and_seeds_NI": true, "also_better_than_BC": true},
+  "generalization": {"primary_average_excess_superiority": 0.001, "repeated_validation_configs": 2, "all_seeds": true, "requires_actual_rule_redesign": true},
+  "state_pairs": {"max_pairs_per_config": 2, "debt_L1_min": 0.5, "selection": "first qualifying distinct normalized local geometries by earliest tick; action and outcome blind", "actions": "first two H-legal non-idle packet-ID slots", "CRN": [0, 1], "repeated_pairs_per_config": 2, "repeated_configs": 2, "switch_primary_average_excess_margin": 0.001, "predictability_min": 0.8, "predictability": "leave-one-configuration-out nearest-centroid on normalized public debt vector; no policy training", "requires_switch_not_captured_by_frozen_rule_or_BC": true},
+  "compression": {"near_tie_gap": "1/20", "significant_reduction_fraction": 0.25, "comparison_unit": "configuration; counts are finite census, not iid packets"},
+  "forbidden": ["new architecture", "new reward", "new critic", "VQ/H/O/kernel changes", "policy updates", "V3", "held-out semantics", "result-driven scenario or threshold edits", "fourth necessity route"]
+}

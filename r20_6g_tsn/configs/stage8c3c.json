@@ -1,0 +1,20 @@
+{
+  "id": "STRUCTURED-VQ-RL-3C-v1",
+  "title": "面向6G-TSN混合流的虚拟队列引导强化学习调度研究",
+  "ticks_per_ms": 30720,
+  "receiver_cycle_ticks": 3840,
+  "receiver_delay_ticks": 3840,
+  "report_source_type": "research_assumption",
+  "pending_mode": "last_reported_state; suppress uncertain action-dependent time opportunity",
+  "contracts": {
+    "A": {"class": "A", "payload_bytes": 20, "period_ticks": 61440, "deadline_ticks": 30720, "epsilon": "1/10", "survival_ticks": 61440, "eta_time": "1/10000", "scope": "mixed_aligned_research"},
+    "B": {"class": "B", "payload_bytes": 20, "period_ticks": 122880, "deadline_ticks": 30720, "epsilon": "1/5", "survival_ticks": null, "eta_time": null, "scope": "mixed_aligned_research"},
+    "B_legacy": {"class": "B", "payload_bytes": 20, "period_ticks": 122880, "deadline_ticks": 30720, "epsilon": "1/10", "survival_ticks": null, "eta_time": null, "scope": "legacy83_regression"}
+  },
+  "opportunity": {"depth": 4, "max_candidates": 8, "max_known_active_packets": 16, "max_H_windows": 128, "max_nodes": 10000, "reference": "H-protected EDF; deadline then packet ID", "reference_action": "idle", "arithmetic": "Fraction", "time_channel": "last-reported timer if no unreported transition can matter; otherwise identical zero action deltas"},
+  "actor": {"physical_dim": 20, "hidden_dims": [32, 16], "dtype": "float64", "initial_seed": 42, "initial_readout": "zero immediate utility for neutral no-training mechanism audit; encoder random deterministic and trainable", "constraint_encoder": "identity Z in packet units; Y/T with explicit class mask", "guidance_gain": 1, "optimizer_instantiated": false},
+  "termination": "flush physical events; final canonical measurement at first cycle boundary at/after final physical event; release all reports; do not clear debts",
+  "first_development_training_plan": {"seeds": [42, 7], "episodes_per_seed": 6, "training_this_turn": false, "selection": "last checkpoint, no result-based seed selection", "requires": "passing 3C forward-only review then explicit Stage8C-4 execution"},
+  "performance_gate": {"primary": ["overall_on_time_ratio", "worst_flow_miss", "positive_average_SLA_excess", "positive_time_unavailability_excess", "SLA_satisfied_flow_ratio"], "secondary": ["Jain_on_time_fairness", "tail_delay", "debt_trajectory", "opportunity_regret_small_states", "recovery"], "primary_estimation": "paired scenario-balanced effects by seed; no packet-pooled significance", "overall_loss_cap": "1/100", "development": "both predeclared seeds no severe opposite deterioration; long-term primary no systematic regression; action-level legal repayable effects", "certification": "paired 95% interval supporting long-term improvement, no >1pp overall loss, same-information E/C comparisons; multiplicity and metric direction registered before runs"},
+  "G8": false
+}

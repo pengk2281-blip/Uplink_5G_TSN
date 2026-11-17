@@ -1,0 +1,92 @@
+{
+  "id": "JF_R20_VQ_STAGEA_CROSS_PERIOD_CONTRACT_V1_3",
+  "date": "2026-10-21",
+  "status": "PASS_CROSS_PERIOD_SERVICE_CONTRACT__ALLOW_TARGET_BLIND_KERNEL_PREFLIGHT",
+  "scope": "Successor semantics for cross-period Stage A state evolution; no business execution, Stage B, RL, optimizer training, or confirmation access",
+  "parents": [
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "jf_r20_vq_30khz_cqf_alignment_audit_v1.json",
+    "jf_r20_vq_adapter_contract_v1_1.json"
+  ],
+  "time_and_horizon": {
+    "decision_period_ticks": 30720,
+    "arrival_periods": 1000,
+    "maximum_event_deadline_periods": 5,
+    "drain_periods": 5,
+    "total_evaluation_periods": 1005,
+    "new_arrivals_during_drain": false,
+    "radio_profile": "retain registered 30 kHz primary profile",
+    "cqf_phase_handling": "evaluate each of the three exact phase-equivalence classes separately for every event deadline"
+  },
+  "decision_evolution": {
+    "decision_time": "start of every 1 ms period before the registered CB occasion",
+    "action_effect": "the selected complete action governs that period's one CB occasion and two P/E/R data windows only",
+    "state_carry": "all still-live unreported, reported, TB-recovery, reassembly, gateway, and per-hop CQF states carry to the next period",
+    "period_order": [
+      "expire messages whose absolute deadline has passed",
+      "release current event and periodic arrivals",
+      "select the current period action",
+      "execute CB and data-window events in exact tick order",
+      "publish feedback and advance strict CQF events",
+      "carry every still-live state to the next period"
+    ]
+  },
+  "event_access_queue": {
+    "eligibility": "every unreported event message that can still finish its registered minimum remaining data/CQF path",
+    "attempt": "each eligible unreported message participates once in the current aggregate CB occasion and chooses uniformly among g time-frequency units",
+    "shared_signature_membership": "conditioned on singleton count, singleton message identities are exchangeable and propagated exactly across absolute-deadline cohorts",
+    "detection": "independent Bernoulli(p_det) per singleton after occupancy",
+    "failure": "a collision or failed singleton detection retains the same message and packet id for the next period if it remains endpoint-feasible",
+    "access_attempt_limit": "deadline feasibility only; the two-attempt limit applies to data TBs, not CB demand discovery"
+  },
+  "data_and_cqf_queues": {
+    "reported_event_queue": "successful BSR moves the same message to the event-data queue with its full fragment demand",
+    "periodic_queue": "periodic arrivals enter the periodic-new category in their release period",
+    "recovery_queue": "a failed first data-TB attempt enters recovery after registered feedback and preparation; a failed second attempt makes the parent message incomplete",
+    "ordering": "absolute deadline, generation tick, exchangeable packet id within every registered category and CQF queue",
+    "overlap": "new arrivals and carried messages share the same queues and fixed resource ledger; no batch isolation",
+    "endpoint": "only a fully reassembled message clearing every registered CQF hop by its absolute deadline is timely"
+  },
+  "comparison_policies": {
+    "optimized_static": {
+      "form": "a four-entry action calendar indexed only by the known M0 4 ms phase and repeated for all arrival periods",
+      "information": "scenario distribution, structural coordinates and deterministic phase only",
+      "forbidden": "current realized active count, collision/detection/data outcomes, queue-dependent switching, future arrivals"
+    },
+    "state_oracle": {
+      "form": "a state-feedback action at every period",
+      "extra_information": "the current period's realized new event-active count before CB",
+      "common_information": "the same public carried queues, ACK/CQF history, deterministic phase and registered coordinates available to all methods",
+      "forbidden": "future arrivals, future occupancy/detection/data outcomes, receiver-private future state",
+      "role": "nondeployable value-of-current-demand-information upper comparator, not an RL policy"
+    },
+    "fairness_reason": "the static four-phase calendar removes value due solely to the publicly known periodic traffic phase; remaining adaptation must depend on stochastic demand and carried state"
+  },
+  "exactness_and_budget": {
+    "formal_method": "exact finite-state probability propagation with certified loss-preserving aggregation only",
+    "monte_carlo_fallback": false,
+    "aggregation_rule": "counts may be capped only after proving that excess members are guaranteed misses with identical future action effects; overflow remains in arrival and miss denominators",
+    "preflight": "first implement a target-blind transition kernel and compare every transition/probability against exhaustive labeled-message enumeration on reduced populations and horizons",
+    "formal_wall_clock_cap_seconds": 1200,
+    "if_not_finite_or_not_within_budget": "E1A_INCOMPLETE_BUDGET",
+    "forbidden_budget_response": "do not isolate batches, suppress later arrivals, drop deadline classes, replace exact occupancy by its mean, switch to Monte Carlo, or change SCS"
+  },
+  "unchanged_gates": {
+    "maximum_allowed_class_drop": 0.001,
+    "absolute_miss_reduction_gate": 0.005,
+    "relative_miss_reduction_gate": 0.10,
+    "adjacent_discrete_classes_required": 2,
+    "continuous_probability_interval_required": true,
+    "stage_b_closed": true,
+    "rl_closed": true,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "confirmation_accesses": 0
+  },
+  "execution": {
+    "target_blind_kernel_preflight_authorized": true,
+    "formal_stage_a_executed": false,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0
+  }
+}

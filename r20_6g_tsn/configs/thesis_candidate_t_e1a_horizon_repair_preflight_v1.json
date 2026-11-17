@@ -1,0 +1,58 @@
+{
+  "id": "THESIS_CANDIDATE_T_E1A_HORIZON_REPAIR_PREFLIGHT_V1",
+  "date": "2026-10-20",
+  "stage": "NON_SCIENTIFIC_MODEL_REPAIR_PREFLIGHT",
+  "defect": "two controlled windows followed by empty actions make the 100-byte event endpoint unreachable",
+  "repair": {
+    "root_index": 28,
+    "profile_controlled_indices": [28, 29],
+    "common_causal_continuation_indices": [30, 31],
+    "continuation": "registered window_work f-EDF with the same public information and legal actions for every profile",
+    "terminal_after_index": 31,
+    "activation_oracle_role": "noncausal upper bound only; one-period lead remains mandatory in any E1-B"
+  },
+  "fixed": [
+    "four registered roots and 225 profiles",
+    "per-window lanes and all parent physical parameters",
+    "profile scheduler, same-window borrowing and tie break",
+    "complete wireless branch law, strict CQF and whole-message endpoint",
+    "static versus activation-oracle scientific question and exact decision rules"
+  ],
+  "setup_witness": {
+    "profile": [[0, 4, 0], [0, 4, 0]],
+    "required": "strictly positive exact E1 completion probability at all four roots",
+    "role": "endpoint observability only; not a selected or claimed scientific winner"
+  },
+  "pass": {
+    "complete_roots": 4,
+    "profiles_per_root": 225,
+    "event_endpoint_observable_roots": 4,
+    "maximum_total_seconds": 60,
+    "maximum_exact_transitions": 250000,
+    "meaning": "eligible for a separately frozen repaired E1-A; no scientific gate passes"
+  },
+  "hard_budget": {
+    "preflight_runs": 1,
+    "formal_runs": 0,
+    "wall_seconds": 120,
+    "exact_transitions": 500000,
+    "training_updates": 0,
+    "random_seeds": 0
+  },
+  "forbidden": [
+    "scientific profile selection or static-oracle comparison",
+    "emitting profile business values",
+    "modifying any prior protocol, result or machine decision",
+    "training, confirmation data or contract-target changes"
+  ],
+  "bindings": {
+    "closed_v1_1_freeze_sha256": "0bd3c59970d615716522b8d93632cd7ca1ac4d619ebe38d9ca80fbee558f3f9a",
+    "closed_v1_1_script_sha256": "4b701a71eaaadde98d323ccd2cb9f12726a90d8ed092962684ca8e3370cd7245",
+    "closed_v1_1_results_sha256": "195e5299c7640cdb3a4d5fb80cecbf628d2804dff8b83f1c52582f85bf609767",
+    "cache_preflight_freeze_sha256": "c98dd45f3c298f8093a76ab70cd3cc222eb5b18847139105556e4f8825d90556",
+    "cache_preflight_script_sha256": "27ac3515cf001eaba3840545440c18dd826aadd90cde7080783dc87a56253c2d",
+    "resource_profile_config_sha256": "bf7d1635f4a0e39df83deb57185979d0a334bd8b48a861f582609ea2e7e7c96d",
+    "registered_root_module_sha256": "b5ed4b3d0a08c79e415847473f9a31cba18f6ab49ee91cbd695474d5b5d825ba",
+    "controls_sha256": "f54ce3e0fb26c85f90eb3dd850483c47ebeef07a3f9f279347f03af1f0e27e59"
+  }
+}

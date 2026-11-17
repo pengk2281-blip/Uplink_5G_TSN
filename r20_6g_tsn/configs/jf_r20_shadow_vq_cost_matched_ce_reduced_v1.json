@@ -1,0 +1,82 @@
+{
+  "id": "JF_R20_SHADOW_VQ_COST_MATCHED_CE_REDUCED_V1_20261026",
+  "status": "FOUR_NODE_FIDELITY_PASS__FULL_LENGTH_COST_FAIL__BUSINESS_NOT_AUTHORIZED",
+  "purpose": "test a materially cheaper four-node scenario-reduced successor against the stopped sixteen-node matched CE",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_cost_matched_ce_v1.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_cost_matched_ce_preflight_v1/results.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_cost_matched_ce_cost_preflight_v1/results.json"
+  ],
+  "method_contract": {
+    "action_bank": "unchanged nine profile-pair actions",
+    "state": "same public radio candidates plus causal virtual-gateway shadow",
+    "projection": "one-step exhaustive nine-action CQF projection with four common stratified public scenarios",
+    "no_vq_objective": "maximize projected total timely deliveries",
+    "vq_objective": "maximize sum_c (V+Z_c) times projected timely deliveries of class c",
+    "difference_between_matched_arms": "estimated service debt weights only",
+    "tie_break": "smallest registered action index among actions tied on the arm's primary objective",
+    "horizon_qualification": "four-node scenario-reduced one-step comparator; not exact expectation, exact H2 or online-optimal planning",
+    "sample_count": 4,
+    "stability_reference_sample_count": 16
+  },
+  "information_contract": {
+    "periodic_arrivals": "registered deterministic calendars",
+    "event_arrivals": "source-known Beta or Poisson expected intensity",
+    "service": "causal gNB virtual-shadow reconstruction from local successful decodes",
+    "forbidden": [
+      "realized unreported event arrivals",
+      "actual gateway or CQF occupancy",
+      "future channel outcomes",
+      "V6 or predecessor gate tapes for method selection"
+    ]
+  },
+  "debt": {
+    "update": "Z_c(t+1)=max(0,Z_c(t)+rho_c*E[A_c(t)|source]-Dhat_c(t))",
+    "development_targets": "rho_c=max(0,R_fixed_dev_c-0.001)",
+    "utility_v_candidates": [1.0, 5.0, 20.0],
+    "selection": "on development only: require five-class no-harm, then maximize total timely rate, tie by larger V then registered order"
+  },
+  "fresh_data": {
+    "development": {"namespace": "JF_R20_SHADOW_VQ_CE_RED_V1_DEV", "tapes": [47000]},
+    "beta_primary": {"namespace": "JF_R20_SHADOW_VQ_CE_RED_V1_BETA", "tapes": [48000, 48001, 48002, 48003]},
+    "poisson_control": {"namespace": "JF_R20_SHADOW_VQ_CE_RED_V1_POISSON", "tapes": [49000, 49001]},
+    "unused_reserve": [47001],
+    "forbidden_previous_tapes": [
+      41000, 42000, 42001, 42002, 42003, 43000, 43001,
+      44000, 44001, 45000, 45001, 45002, 45003, 46000, 46001
+    ]
+  },
+  "prospective_business_matrix": {
+    "development": "nine fixed actions plus matched no-VQ reduced CE plus three VQ-reduced CE V candidates",
+    "primary_and_control": "development-frozen fixed action, matched no-VQ reduced CE, selected VQ-reduced CE",
+    "total_replays": 31,
+    "dynamic_replays": 16
+  },
+  "prospective_gate": {
+    "class_no_harm_vs_fixed": 0.001,
+    "vq_e2_gain_vs_no_vq_minimum": 0.005,
+    "vq_e2_gain_one_sided_95pct_lower_bound": "greater than zero",
+    "vq_total_gain_vs_fixed_one_sided_95pct_lower_bound": "greater than zero",
+    "minimum_fraction_of_positive_no_vq_total_gain_retained": 0.5,
+    "action_change": true,
+    "debt_ranking_change": true,
+    "claim_if_pass": "conditional VQ increment for the scenario-reduced cost-matched non-learning controller only"
+  },
+  "technical": {
+    "namespace_prefix": "JF_R20_SHADOW_VQ_CE_RED_TECH",
+    "short_periods": 32,
+    "sample_stability_minimum_action_agreement": 0.8,
+    "full_periods": 1000,
+    "drain_periods": 5,
+    "cost_wall_clock_seconds": 300,
+    "projected_dynamic_matrix_wall_clock_seconds": 1200,
+    "dummy_targets": {"A0": 0.5, "A1": 0.5, "B0": 0.5, "B1": 0.5, "E2": 0.3},
+    "dummy_v": 5.0
+  },
+  "execution": {
+    "business_authorized": false,
+    "training_updates": 0,
+    "business_endpoint_accesses": 0,
+    "next_allowed": "decision review only; do not reduce to one or two scenarios, rerun the same cost gate, access business tapes or train"
+  }
+}

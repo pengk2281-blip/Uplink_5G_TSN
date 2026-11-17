@@ -1,0 +1,135 @@
+{
+  "id": "JF_R20_SHADOW_AWARE_E1_SUCCESSOR_CONTRACT_V1",
+  "date": "2026-10-25",
+  "status": "FROZEN_DESIGN_ONLY__TARGET_BLIND_PREFLIGHT_ALLOWED__NO_BUSINESS_E1_NO_TRAINING",
+  "objective": "maximize the timely complete delivery rate over A0/A1/B0/B1/E2 under per-class comparative no-harm, using causal virtual-gateway shadow state rather than actual CQF telemetry",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json",
+    "r20_6g_tsn/configs/jf_r20_virtual_gateway_shadow_successor_contract_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json"
+  ],
+  "coverage_layers": {
+    "primary_service_informative": {
+      "role": "controlled provisioned periodic deployment used for the primary method gate",
+      "anb_xy_m": [150.0, 75.0],
+      "periodic_ue_manifest": {
+        "A0": {"xy_m": [0.0, 0.0], "shadow_db": 0.0},
+        "A1": {"xy_m": [300.0, 0.0], "shadow_db": 0.0},
+        "B0": {"xy_m": [0.0, 150.0], "shadow_db": 0.0},
+        "B1": {"xy_m": [300.0, 150.0], "shadow_db": 0.0}
+      },
+      "qualification": "All four periodic UEs share the worst geometric distance to the central aNB and the InF-DL median shadow coordinate. This is an explicit controlled research deployment, not a 3GPP default or a random seed selected by outcomes.",
+      "event_ue_geometry": "retain the frozen uniform 300 m by 150 m event population with action-independent keyed 7.2 dB fixed shadowing",
+      "admission_gate": "before business access, every periodic class must have strictly positive bound-EESM TB success for at least one registered profile under the large-scale reference; no endpoint, action or method result may enter admission"
+    },
+    "coverage_stress": {
+      "corner_plus_2sigma": "same four corners with +14.4 dB charged InF-DL shadow; report as an out-of-coverage stress and never pool it into the primary service-contract gate",
+      "unconditioned_random": {
+        "namespace": "JF_R20_SHADOW_E1_V1_COVERAGE_STRESS",
+        "tapes": [44000, 44001, 44002, 44003, 44004, 44005, 44006, 44007],
+        "rule": "report every preregistered deployment; do not discard, reorder or promote tapes by class or method result"
+      }
+    },
+    "common_zero_rule": "if baseline and candidate both provide zero service to a protected class, label CONTRACT_NOT_INFORMATIVE_FOR_CLASS; never call it a service guarantee"
+  },
+  "information_contract": {
+    "deployable_shadow_inputs": [
+      "locally known messages and deadlines",
+      "completed local decode results and decode times",
+      "static CQF cycle, phase, EDF, frame and bit capacities",
+      "public delayed SRS and ACK/NACK information",
+      "public action success beliefs"
+    ],
+    "forbidden": [
+      "actual gateway or switch occupancy",
+      "actual downstream delivery or drop before causal local acknowledgement",
+      "future arrivals, channel or TB outcomes",
+      "unreported event population",
+      "coverage-tape selection by business or method outcome"
+    ]
+  },
+  "comparator_ladder": {
+    "development": [
+      "all 9 fixed two-pool profile vectors",
+      "delayed-SRS certainty-equivalent rule with independent-message CQF proxy",
+      "registered OLLA 0.01 and 0.10"
+    ],
+    "primary_baseline": "strongest deployable queue-unaware nonlearning method selected on development data by the frozen constrained endpoint rule",
+    "development_selection_rule": [
+      "maximize all-class timely complete delivery rate",
+      "maximize the minimum timely rate across A0/A1/B0/B1/E2",
+      "maximize the sum of timely deliveries across A0/A1/B0/B1/E2",
+      "keep the earlier registered method on an exact tie"
+    ],
+    "shadow_methods": [
+      "virtual-shadow certainty-equivalent full 9-action enumeration as a technical mechanism and ranking diagnostic only",
+      "virtual-shadow two-epoch public-belief full 9-by-9 planning"
+    ],
+    "primary_candidate": "virtual-shadow two-epoch public-belief planning",
+    "formal_shadow_arms": "only the primary H2 candidate enters the six beta-probe/poisson-control business replays; shadow CE has zero policy replays, cannot replace H2 and cannot rescue a failed H2 gate",
+    "shadow_mechanism_probe": {
+      "beta_epoch": 400,
+      "beta_epoch_reason": "source-known Beta(3,4) mode at 0.4 of the 1000-epoch horizon",
+      "poisson_epoch": 500,
+      "poisson_epoch_reason": "precommitted midpoint under stationary Poisson-10",
+      "shadow_ce_samples": 256,
+      "comparison": "full nine-action ranking with the causal virtual shadow versus the registered queue-unaware independent-message score on the same public candidate state",
+      "pass": "at least one of the six preregistered tape-state comparisons changes an action ranking",
+      "role": "mechanism diagnostic only; no policy choice, endpoint selection, replacement or rescue authority"
+    },
+    "diagnostic_only": [
+      "actual-CQF-state oracle",
+      "true-current-channel oracle",
+      "full-state population oracle"
+    ],
+    "rule": "diagnostic oracles may bound information loss but cannot replace or rescue a failed deployable primary comparison"
+  },
+  "prospective_split": {
+    "development": {"namespace": "JF_R20_SHADOW_E1_V1_DEV", "tapes": [41000]},
+    "beta_probe": {"namespace": "JF_R20_SHADOW_E1_V1_BETA_PROBE", "tapes": [42000, 42001, 42002, 42003]},
+    "poisson_control": {"namespace": "JF_R20_SHADOW_E1_V1_POISSON_CONTROL", "tapes": [43000, 43001]},
+    "evaluation": {"namespace": "JF_R20_SHADOW_E1_V1_EVALUATION", "tapes": []},
+    "confirmation": {"namespace": "JF_R20_SHADOW_E1_V1_CONFIRMATION", "tapes": []}
+  },
+  "endpoint_and_gate": {
+    "primary_endpoint": "all-generated-message timely complete delivery rate over A0/A1/B0/B1/E2 after ACK, gateway and strict CQF",
+    "class_reporting": ["A0", "A1", "B0", "B1", "E2"],
+    "comparative_no_harm": "candidate timely rate loss versus the frozen primary baseline is at most 0.001 for every class",
+    "magnitude_gate": "absolute total timely-rate gain at least 0.005; this is an inherited research materiality threshold, not an industrial SLA",
+    "confidence_gate": "paired 20-epoch moving-block bootstrap one-sided 95 percent lower bound of total timely-rate gain above zero",
+    "action_mechanism_gate": "candidate must change at least one applied action and the shadow term must change at least one action ranking on the probe set",
+    "stage1_pass": "all magnitude, confidence, mechanism and five class no-harm conditions pass on the preregistered primary deployment",
+    "stage1_fail": "do not proceed to service-debt VQ, learning or RL; retain the technical shadow result without claiming business value"
+  },
+  "later_only_if_stage1_passes": [
+    "matched shadow-aware MaxWeight without service-debt VQ",
+    "matched shadow plus per-class service-debt VQ",
+    "matched no-VQ learner",
+    "VQ-guided learner",
+    "sequential RL incremental comparison"
+  ],
+  "remaining_before_business_authorization": [
+    "freeze and independently test H2 stratified public sampling at four second-stage samples, two belief quantiles and persistent 16-worker exact branch execution",
+    "hash-bind the final protocol, implementation, split and one-shot execution authorization"
+  ],
+  "shadow_h2_execution_freeze": {
+    "belief_quantiles": [0.25, 0.75],
+    "second_stage_public_samples": 4,
+    "sampling": "one keyed random rotation per candidate and equal-width stratified public draws; common across all second actions",
+    "action_enumeration": "complete 9 by 9 for each belief quantile",
+    "cqf_evaluation": "joint two-action exact virtual-shadow trajectory; first-stage delivery is counted once",
+    "parallelism": "persistent 16-worker process pool over independent first-action/belief branches; serial and parallel values must agree",
+    "technical_stability_gate": "the 32-epoch target-blind fixture must match the eight-sample first-action trace at every epoch",
+    "component_cap_seconds_per_1005_epoch_replay": 120,
+    "formal_total_cap_seconds": 1200
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "development_probe_control_tape_accesses": 0,
+    "coverage_stress_tape_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0,
+    "hard_wall_clock_seconds_if_later_authorized": 1200
+  }
+}

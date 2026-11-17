@@ -1,0 +1,33 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_CHANNEL_SRS_KERNEL_PREFLIGHT_V1_20261024",
+  "status": "FROZEN_TECHNICAL_PREFLIGHT__NO_BUSINESS_E1_NO_TRAINING",
+  "purpose": "Validate the keyed correlated channel and one-epoch delayed SRS observation kernel before any business replay is unlocked.",
+  "parent_protocol": "jf_r20_channel_aware_profile_e1_protocol_v1.json",
+  "technical_randomness": {
+    "namespace": "JF_R20_CHANNEL_PROFILE_CHANNEL_SRS_KERNEL_PREFLIGHT_V1",
+    "tape_indices": [0, 1],
+    "ue_count_per_tape": 4096,
+    "marginal_epoch": 31,
+    "correlation_lag_epochs": 1,
+    "qualification": "Synthetic technical coordinates only. They are disjoint from development, probe, control, evaluation and confirmation tapes and expose no traffic or business endpoint."
+  },
+  "pre_registered_tolerances": {
+    "complex_channel_mean_magnitude_max": 0.05,
+    "unit_channel_power_absolute_error_max": 0.05,
+    "one_step_complex_correlation_absolute_error_max": 0.01,
+    "shadow_mean_absolute_db_max": 0.4,
+    "shadow_std_absolute_error_db_max": 0.3,
+    "normalized_srs_error_power_absolute_error_max": 0.05,
+    "estimated_to_application_correlation_absolute_error_max": 0.03
+  },
+  "tolerance_rationale": "The marginal checks use 8192 independently keyed UE paths and the SRS-error checks use independently keyed errors. Bounds are implementation diagnostics, not confidence intervals or scientific endpoints.",
+  "execution_limits": {
+    "technical_channel_paths": 8192,
+    "business_replays": 0,
+    "business_endpoint_reads": 0,
+    "controller_business_evaluations": 0,
+    "training_updates": 0,
+    "development_probe_control_tape_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

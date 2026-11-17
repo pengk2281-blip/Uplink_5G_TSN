@@ -1,0 +1,198 @@
+{
+  "id": "JF_R20_VQ_PARAMETER_PRECEDENCE_V1",
+  "date": "2026-10-21",
+  "status": "PARAMETER_PRECEDENCE_CLOSED__BLOCK_CB_NUMERIC_CALIBRATION",
+  "scope": "Source and precedence overlay for the Joint Flow benchmark to Rel-20/6GR migration; not an executable environment or training authorization",
+  "precedence_rule": [
+    "Use a concrete Rel-20/6GR setting or semantic when the registered Rel-20 source addresses the object.",
+    "If Rel-20 identifies the mechanism but leaves a value or detailed procedure FFS, use the newest applicable normative NR release in order Rel-19, Rel-18, Rel-17, Rel-16.",
+    "If no release in that chain addresses the research-level scenario choice, retain the published Joint Flow or existing M0 setting and label its origin.",
+    "Never interpret silence, FFS, a range, or an evaluation example as a universal protocol default; keep a value symbolic when no defensible inherited setting exists."
+  ],
+  "registered_sources": [
+    {
+      "source_id": "STD_R20_RAN1_050",
+      "title": "3GPP TR 38.760-1 V0.5.0",
+      "release": 20,
+      "status": "Draft study report",
+      "path": "docs/literature/standards/selected_20260929/38760-1-050_cl.txt",
+      "use": "6GR RAN1 direction, sub-6 GHz TDD 30 kHz SCS, 20 MHz evaluation bandwidth, NR timing structure as starting point"
+    },
+    {
+      "source_id": "STD_R20_RAN2_020",
+      "title": "3GPP TR 38.760-2 V0.2.0 / R2-2606038",
+      "release": 20,
+      "status": "Draft study report; several details FFS",
+      "path": "docs/literature/standards/selected_20260929/R2-2606038.txt",
+      "use": "dynamic/configured grant, contention-based PUSCH for BSR, shared-resource collision semantics, typical Msg3 evaluation assumption of 1 or 2 PRBs with QPSK, scheduling and efficiency metrics"
+    },
+    {
+      "source_id": "STD_R20_SCENARIO_38914_20000",
+      "title": "3GPP TR 38.914 V20.0.0",
+      "release": 20,
+      "status": "Technical report",
+      "path": "docs/literature/standards/selected_20260929/38914-k00.txt",
+      "use": "Indoor Factory 4 GHz evaluation anchor and 32-byte L2 PDU within 1 ms reliability requirement with 20-byte application example"
+    },
+    {
+      "source_id": "STD_R19_38211_1940",
+      "title": "3GPP TS 38.211 V19.4.0",
+      "release": 19,
+      "status": "Normative NR specification",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/19.04.00_60/ts_138211v190400p.pdf",
+      "use": "30 kHz normal-CP slot and symbol structure"
+    },
+    {
+      "source_id": "STD_R19_38214_1920",
+      "title": "3GPP TS 38.214 V19.2.0",
+      "release": 19,
+      "status": "Normative NR specification",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/19.02.00_60/ts_138214v190200p.pdf",
+      "use": "PUSCH time-domain allocation, configured-grant MCS selection and transport-block-size procedure"
+    },
+    {
+      "source_id": "STD_R19_38321_1940",
+      "title": "3GPP TS 38.321 V19.4.0",
+      "release": 19,
+      "status": "Normative NR specification",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/19.04.00_60/ts_138321v190400p.pdf",
+      "use": "configured grant Type 1/2, periodicity, activation/deactivation and configured-grant/HARQ timers"
+    },
+    {
+      "source_id": "PAPER_JOINT_FLOW",
+      "title": "A Joint Flow Scheduling Scheme for the Uplink of 5G-TSN in IIoT Systems",
+      "release": null,
+      "status": "Published benchmark paper",
+      "path": "r20_6g_tsn/docs/assessment_20260930/paper_sources/A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems.txt",
+      "use": "device population, Beta/Poisson arrivals, event-flow classes, deadlines and TSN/CQF benchmark"
+    },
+    {
+      "source_id": "M0_RESEARCH_CONTRACT",
+      "title": "THESIS_MESSAGE_SERVICE_V1 and M0 consistency contract",
+      "release": null,
+      "status": "Explicit research abstraction",
+      "path": "r20_6g_tsn/configs/thesis_message_service_v1.json",
+      "use": "strict message/TB/ACK/CQF endpoint, periodic extension and candidate resource slice where standards do not choose a universal value"
+    }
+  ],
+  "adopted_profile": {
+    "radio_evaluation_context": {
+      "carrier_frequency_ghz": 4.0,
+      "duplex": "TDD",
+      "subcarrier_spacing_khz": 30,
+      "channel_bandwidth_mhz": 20,
+      "source": "STD_R20_RAN1_050 plus STD_R20_SCENARIO_38914_20000",
+      "qualification": "Rel-20/6GR evaluation profile, not a universal deployment band"
+    },
+    "nr_time_structure": {
+      "normal_cp": true,
+      "slots_per_subframe": 2,
+      "slot_duration_ms": 0.5,
+      "symbols_per_slot": 14,
+      "source": "STD_R19_38211_1940 Tables 4.3.2-1/2; used because Rel-20 keeps NR timing structure as starting point without replacing the numeric table"
+    },
+    "access_and_scheduling": {
+      "periodic_stream": "configured grant Type 1 baseline",
+      "adaptive_event_data": "configured grant Type 2 or dynamic grant baseline",
+      "event_demand_discovery": "Rel-20 CB-PUSCH carrying BSR",
+      "cb_collision": "all colliding PUSCHs fail when multiple UEs choose the same time/frequency resource and DMRS sequence",
+      "contention_based_pusch_evaluation_format": {
+        "prbs": [1, 2],
+        "modulation": "QPSK",
+        "source": "STD_R20_RAN2_020 lines 717-729",
+        "qualification": "Rel-20 study evaluation assumption using a typical Msg3 configuration; PUSCH symbol duration, DMRS choice count and final procedure remain unresolved"
+      },
+      "details_rule": "Rel-20 mechanism direction; Rel-19 TS 38.321 fills established CG activation, periodicity and timer semantics only where not contradicted by Rel-20. Rel-16-to-19 uses of CB-PUSCH meaning codebook-based PUSCH are not the same object as Rel-20 contention-based PUSCH."
+    },
+    "data_transport_unit": {
+      "controlled_rb_slice": 12,
+      "pusch_symbols": 2,
+      "mcs_table": "PUSCH table 6.1.4.1-1",
+      "mcs_index": 12,
+      "modulation_order": 4,
+      "target_code_rate_x1024": 434,
+      "data_re_per_prb": 18,
+      "tb_payload_bytes": 43,
+      "source": "M0 research slice retained; MCS row and TBS procedure updated to STD_R19_38214_1920 and found structurally unchanged for this selection",
+      "qualification": "A controlled scheduling slice inside the 20 MHz carrier, not the total cell capacity and not a Rel-20 default"
+    },
+    "application_and_traffic": {
+      "event_device_populations": [10000, 50000],
+      "event_arrivals": {
+        "beta": {"alpha": 3, "beta": 4},
+        "poisson_light_mean_per_subframe": 10
+      },
+      "event_classes": [
+        {"name": "emergency_stop", "deadline_ms": 1},
+        {"name": "closed_loop_control", "deadline_ms": 2},
+        {"name": "level_alarm", "deadline_ms": 5}
+      ],
+      "event_episode_subframes": 1000,
+      "source": "PAPER_JOINT_FLOW",
+      "qualification": "Published benchmark traffic, not a Rel-20 default or a newly measured deployment distribution"
+    },
+    "periodic_extension": {
+      "application_payload_bytes": 20,
+      "l2_pdu_bytes": 32,
+      "deadline_ms": 1,
+      "periods_ms": [2, 4],
+      "source": "Payload/deadline anchor from STD_R20_SCENARIO_38914_20000; periods retained from M0 research contract because no reviewed Rel-20/19 document sets a universal period",
+      "qualification": "The Rel-20 reliability statement is an end-to-end L2 target, not a per-TB Bernoulli success probability"
+    },
+    "tsn_cqf": {
+      "cycle_ms": 0.125,
+      "queue_length_frames": 3,
+      "strict_gate_boundary": true,
+      "source": "PAPER_JOINT_FLOW for cycle/queue; M0_RESEARCH_CONTRACT for strict event semantics",
+      "qualification": "No reviewed Rel-20-to-Rel-16 NR document replaces this TSN-side benchmark setting; CQF cycle is independent of the 0.5 ms NR slot"
+    },
+    "vq": {
+      "definition": "Z_c(t+1)=max(0,Z_c(t)+rho_c*A_c(t)-D_c(t))",
+      "delivery_count": "Only complete application messages delivered through strict CQF by deadline",
+      "source": "M0_RESEARCH_CONTRACT",
+      "qualification": "Research method object, not a 3GPP protocol field"
+    }
+  },
+  "retained_but_not_promoted_to_standard": {
+    "max_tb_attempts": {
+      "value": 2,
+      "origin": "M0 research contract",
+      "reason": "Rel-19 exposes configurable HARQ processes/timers but does not prescribe one universal attempt limit"
+    },
+    "periodic_phases_and_cohorts": {
+      "origin": "M0 research contract",
+      "reason": "No reviewed release prescribes a universal mixed-flow phase pattern"
+    },
+    "joint_flow_rl_hyperparameters": {
+      "origin": "PAPER_JOINT_FLOW",
+      "reason": "May initialize the legacy reproduction arm only; new VQ-guided method requires a separately frozen fair training protocol"
+    }
+  },
+  "explicitly_unresolved": {
+    "cb_pusch_prb_symbol_cost": "Rel-20 constrains the study format to a typical Msg3 configuration of 1 or 2 PRBs and QPSK, but leaves the PUSCH symbol duration and final resource format unresolved; represent cost as n_PRB*n_symbol with n_PRB in {1,2}",
+    "cb_choice_count_and_dmrs_set": "Rel-20 evaluation variable; no universal default",
+    "singleton_detection_probability": "No source-qualified value; do not reuse the data-TB success probability",
+    "cb_configuration_lead_time": "Rel-20 details FFS; do not assume zero",
+    "cb_response_and_retry_delay": "Rel-20 CB-PUSCH response/retry details remain FFS and are not filled by an older-release timer. Rel-19 timers apply only to established configured-grant/HARQ procedures after the migrated model enters those procedures.",
+    "data_bler_model": "The Rel-20 InF reliability target is not a per-attempt BLER; a link/error model or sensitivity coordinate is still required",
+    "event_message_size_bytes": "Joint Flow Table III does not specify message bytes; do not silently substitute M0 event sizes",
+    "total_controlled_uplink_budget_per_slow_period": "Must be derived after CB and data opportunity shapes are frozen",
+    "cqf_service_quota_and_link_rate": "Queue length and cycle are inherited, but service quota must be made consistent with the selected Ethernet/link abstraction"
+  },
+  "legacy_only_not_migrated": [
+    "60 kHz SCS and mu=2 as the new main profile",
+    "64 CTUs as a Rel-20 CB-PUSCH resource count",
+    "fixed -3 dB SIC threshold",
+    "MCG-GF-NOMA signatures and SIC decoding",
+    "N_CTU/N_s/N_r/N_GB as the new action head",
+    "the original four-CTU/three-signalling/one-guard slot frame as a 6GR frame"
+  ],
+  "terminology_guard": "In Rel-16-to-19 NR specifications, CB-PUSCH commonly denotes codebook-based PUSCH in contrast to non-codebook PUSCH. It must not be used as a fallback for Rel-20 contention-based PUSCH merely because the acronym matches.",
+  "adapter_correction": {
+    "contention_resource_units": "g time-frequency CB units; resource cost is g*c_cb",
+    "signature_choices": "s DMRS/signature choices per time-frequency unit; these affect collision/detection complexity and do not automatically add PRB-symbol cost",
+    "total_choices": "q=g*s only under the registered uniform-choice abstraction",
+    "cqf_alignment": "125 us is retained as a published/research TSN benchmark value, but its original alignment to a 60 kHz seven-symbol TTI is not inherited under the 30 kHz Rel-20 profile"
+  },
+  "next_gate": "Use the unexecuted v1.1 adapter-closure protocol THESIS_JF_R20_VQ_E1A_ADAPTER_CLOSURE_PROTOCOL_V1_1_20261021.md; Stage A only, no RL training."
+}

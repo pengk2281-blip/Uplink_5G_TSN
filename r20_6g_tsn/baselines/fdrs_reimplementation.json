@@ -1,0 +1,183 @@
+{
+  "status": "conditional_paper_reimplementation_NOT_fidelity_certified",
+  "author_model": false,
+  "horizon_slots": {
+    "value": 8,
+    "source": "frozen profile D=1ms / CQF cycle=.125ms",
+    "classification": "r20_adapter",
+    "reason": "8 is derived from frozen research deadline/cycle, not a standardized FDRS/6G value; diagnostic 2ms inputs do not expand the action window"
+  },
+  "agents": {
+    "value": 1,
+    "source": "MODEL_BOUNDARY single aNB",
+    "classification": "r20_adapter",
+    "reason": "one-agent specialization of QMIX, not original two-BS experiment"
+  },
+  "rnn_hidden": {
+    "value": 128,
+    "source": "FDRS Table I/Fig2",
+    "classification": "paper_explicit",
+    "reason": "source network"
+  },
+  "mixing_hidden": {
+    "value": 64,
+    "source": "FDRS Table I",
+    "classification": "paper_explicit",
+    "reason": "source network"
+  },
+  "hyper_hidden": {
+    "value": 128,
+    "source": "FDRS Table I",
+    "classification": "paper_explicit",
+    "reason": "source network"
+  },
+  "gamma": {
+    "value": 0.99,
+    "source": "FDRS Table I",
+    "classification": "paper_explicit",
+    "reason": "source discount"
+  },
+  "learning_rate": {
+    "value": 0.0005,
+    "source": "FDRS Table I",
+    "classification": "paper_explicit",
+    "reason": "RMSProp"
+  },
+  "batch_size": {
+    "value": 32,
+    "source": "FDRS Table I/Algorithm1",
+    "classification": "paper_explicit",
+    "reason": "batch transitions"
+  },
+  "replay_capacity": {
+    "value": 5000,
+    "source": "FDRS Table I",
+    "classification": "paper_explicit",
+    "reason": "transition count; whole-episode eviction may leave spare capacity"
+  },
+  "target_period": {
+    "value": 200,
+    "source": "FDRS Table I/Algorithm1",
+    "classification": "paper_explicit",
+    "reason": "interpreted as gradient-update steps, not PyMARL 200 episodes"
+  },
+  "episodes": {
+    "value": 500,
+    "source": "FDRS IV.A.2",
+    "classification": "paper_explicit",
+    "reason": "source episode count"
+  },
+  "clock_slots_per_episode": {
+    "value": 1000,
+    "source": "FDRS Algorithm1/IV.A.2",
+    "classification": "reproduction_assumption",
+    "reason": "T interpreted as CQF clock slots; iteration-step vs clock-slot ambiguity remains"
+  },
+  "evaluation_episodes": {
+    "value": 16,
+    "source": "FDRS IV.A.2",
+    "classification": "paper_explicit",
+    "reason": "held-out fixed trace evaluation"
+  },
+  "epsilon_min": {
+    "value": 0.05,
+    "source": "FDRS Table I",
+    "classification": "paper_explicit",
+    "reason": "source lower bound"
+  },
+  "epsilon_start": {
+    "value": 1.0,
+    "source": "QMIX authors PyMARL qmix.yaml",
+    "classification": "reference_default",
+    "reason": "not claimed FDRS author default"
+  },
+  "epsilon_anneal_decisions": {
+    "value": 50000,
+    "source": "QMIX authors PyMARL qmix.yaml",
+    "classification": "reference_default",
+    "reason": "decision steps; frozen reproduction recipe"
+  },
+  "rms_alpha": {
+    "value": 0.99,
+    "source": "QMIX authors PyMARL default.yaml",
+    "classification": "reference_default",
+    "reason": "verify primary downloaded reference"
+  },
+  "rms_eps": {
+    "value": 1e-05,
+    "source": "QMIX authors PyMARL default.yaml",
+    "classification": "reference_default",
+    "reason": "verify primary downloaded reference"
+  },
+  "gradient_clip": {
+    "value": 10,
+    "source": "QMIX authors PyMARL default.yaml",
+    "classification": "reference_default",
+    "reason": "numerical update setting"
+  },
+  "seed": {
+    "value": 42,
+    "source": "local reproducibility recipe",
+    "classification": "reproduction_assumption",
+    "reason": "not author seed"
+  },
+  "termination_reward": {
+    "value": 10,
+    "source": "FDRS Table I/Eq8",
+    "classification": "paper_explicit",
+    "reason": "minus when planned matrix capacity violated"
+  },
+  "done_reward": {
+    "value": 10,
+    "source": "FDRS Table I/Eq8",
+    "classification": "paper_explicit",
+    "reason": "completion reward, not an additional innovation"
+  },
+  "normalization": {
+    "value": "route onehot; size/1; deadline/(M*C); zero-based successful repetition; Q/buffer1",
+    "source": "FDRS normalized observation unspecified",
+    "classification": "reproduction_assumption",
+    "reason": "no added AoS or virtual-debt feature"
+  },
+  "reward_settlement": {
+    "value": "per decoded-flow action retrospectively label actual deadline delivery; terminal reward on final decision",
+    "source": "FDRS Eq8 and shared metrics",
+    "classification": "reproduction_assumption",
+    "reason": "source settlement timing unspecified; possible credit/discount semantic difference, blocks fidelity"
+  },
+  "recurrent_replay": {
+    "value": "full prefix recomputation, batch32 sampled transitions, detached prefix; no burn-in truncation",
+    "source": "FDRS history plus PyMARL",
+    "classification": "reproduction_assumption",
+    "reason": "source recurrent replay packing unspecified"
+  },
+  "early_termination": {
+    "value": "first planned matrix violation truncates training trajectory; kernel still drains all generated packets",
+    "source": "FDRS Algorithm1/Eq8",
+    "classification": "reproduction_assumption",
+    "reason": "accounting is never truncated; no claim literal while predicate is executable"
+  },
+  "matrix_interpretations": [
+    "interpretation_A",
+    "interpretation_B"
+  ],
+  "phase_mapping": {
+    "value": "at floor(t/C), reserve strict-service column Delta+1; release t+Delta*C",
+    "source": "G4 strict CQF boundary / FDRS Omega",
+    "classification": "r20_adapter",
+    "reason": "does not round release forward or compress processing; phase-preserving mapping not verified against author implementation"
+  },
+  "training_traffic": {
+    "value": "one periodic frozen 20-byte flow at 4ms, iid pre-generated p=.1, max2 attempts",
+    "source": "frozen profile",
+    "classification": "r20_adapter",
+    "reason": "same physical kernel, no original GF/ALOHA second simulator"
+  },
+  "unknowns": [
+    "author actual Eq3 matrix direction",
+    "original slot-to-decision reward settlement",
+    "original normalization and recurrent replay exact recipe"
+  ],
+  "not_stage6": true,
+  "own_virtual_queue": false
+}

@@ -1,0 +1,100 @@
+{
+  "id": "G8-VQ-PROBE-v1",
+  "route": "existing_predictive_service_plus_explicit_candidate_proxy_debt",
+  "variants": [
+    "A",
+    "A_pad",
+    "B",
+    "C",
+    "C_calibrated"
+  ],
+  "training_seeds": [
+    42,
+    7,
+    19
+  ],
+  "epsilon": "0.1",
+  "update_weight": "1",
+  "service_coefficient": "1",
+  "initial_debt": "0",
+  "penalty_coefficient": "1",
+  "calibrated_confidence": "loaded_from_independent_calibration",
+  "training_episodes": 24,
+  "expected_UL_steps_per_episode": 26,
+  "sanity_episodes": 2,
+  "training_trace_seed": 314159,
+  "calibration_trace_seed": 271828,
+  "calibration_episodes": 6,
+  "numerical_configuration": {
+    "contract_id": "G6-PPO-v1",
+    "algorithm": "single_agent_masked_PPO_GAE",
+    "virtual_queue": false,
+    "max_candidates": 4,
+    "observation_dim": 31,
+    "action_dim": 5,
+    "decision_clock": "every_UL_opportunity_including_empty",
+    "reward": "new_actual_on_time_deliveries",
+    "discount_unit": "UL_decision_step_not_CQF_cycle_or_ms",
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "activation": "ReLU_LayerNorm",
+    "optimizer": "Adam",
+    "adam_eps": 1e-08,
+    "learning_rate": 0.001,
+    "gamma": 0.9,
+    "gae_lambda": 0.95,
+    "clip_epsilon": 0.1,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "minibatch_size": 32,
+    "update_epochs": 4,
+    "episodes": 24,
+    "packets_per_episode": 4,
+    "training_seeds": [
+      42,
+      7
+    ],
+    "trace_seed": 314159,
+    "evaluation_seed": 0,
+    "checkpoint_selection": "last_not_best",
+    "device": "cpu_single_thread_deterministic",
+    "provenance": {
+      "PPO_clipped_objective": "Schulman et al., arXiv:1707.06347; existing reproduction/core/cmappo_v3.py CMAPPOAgent.update",
+      "GAE": "Schulman et al., arXiv:1506.02438; existing CMAPPOAgent._compute_gae; not Joint Flow Eq20 literal advantage",
+      "network_gamma_lr_clip": "Existing PPOConfig/ActorNetwork/CriticNetwork configuration; reused engineering values, not Rel20 parameters",
+      "action_observation_reward": "Stage6 R20 adapter/research design, causal G5 Context and actual G4 delivery events",
+      "remaining_hyperparameters": "Explicit small-run engineering recipe; no claim of author settings or convergence optimum",
+      "training_load": "Frozen periodic four-packet trace plus explicitly labelled two-flow/deadline finite counterexamples, not a changed study_profile"
+    }
+  },
+  "evaluation_suite": "configs/stage7_experiment.json",
+  "evaluation_suite_sha256": "b09d8bc1ca43aab13cc18a1a8495ed5aedb67d04d61b473d03190524b1215f13",
+  "evaluation_trace_sha256": "49437f8dd56bb6ef0850f5e45478d4a11c044dc999d8dbf08bc457d9b00ad587",
+  "sensitivity": {
+    "weight": [
+      "0.5",
+      "1",
+      "2"
+    ],
+    "service_coefficient": [
+      "0.5",
+      "1",
+      "2"
+    ],
+    "initial": [
+      "0",
+      "1"
+    ],
+    "penalty_coefficient": [
+      "0",
+      "0.5",
+      "1",
+      "2"
+    ],
+    "training_seed": 42
+  },
+  "new_parameter_sources": "research assumptions; mathematical intent registered in STAGE8_VIRTUAL_QUEUE_DESIGN.md",
+  "success_rule": "technical correctness is insufficient; original G8 also requires stable, attributable research increment",
+  "official_or_6G_parameter_claim": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "INNOVATION-READINESS-DIAGNOSTIC-20261007",
+  "purpose": "experiment-first frozen-student and teacher-label diagnosis; not a new RL necessity route",
+  "dataset": "r20_6g_tsn/artifacts/stage8c4n/teacher_data.pt",
+  "dataset_manifest": "r20_6g_tsn/artifacts/stage8c4n/teacher_dataset_manifest.json",
+  "variants": ["B3F", "B3", "B4", "B5", "B6"],
+  "seeds": [42, 7, 19],
+  "checkpoints": [0, 3, 6],
+  "batch_size": 256,
+  "dtype": "float64",
+  "threads": 1,
+  "tie_tolerance": 0.0,
+  "feature_equality": "exact serialized float64 row bytes; no rounding or distance search",
+  "grouping": "complete candidate feature list and mask in original order; per-state exact duplicate legal feature rows",
+  "strata": ["all", "multi_legal", "multi_legal_weight1", "multi_legal_weight0.1"],
+  "metrics": ["target_mask_violations", "exact_input_label_conflicts", "empirical_conflict_error_lower_bound", "duplicate_target_feature_count", "mean_teacher_probability", "mean_cross_entropy", "mean_weighted_CE", "strict_top1_agreement", "optimistic_argmax_set_coverage", "argmax_tie_fraction", "teacher_CE_gradient_norm"],
+  "gradient_scope": "one full static-teacher weighted-CE gradient per frozen checkpoint; no optimizer step, no PPO-gradient reconstruction",
+  "policy_updates": 0,
+  "environment_steps": 0,
+  "held_out_reads": 0,
+  "decision_scope": "descriptive learning-readiness diagnosis only; no NI, learning-benefit, G8 or innovation-success reclassification",
+  "forbidden": ["model or kernel changes", "new architecture/loss/reward/critic", "additional training", "checkpoint selection", "held-out data", "retroactive threshold changes", "population realizability claim from finite exact collisions"]
+}

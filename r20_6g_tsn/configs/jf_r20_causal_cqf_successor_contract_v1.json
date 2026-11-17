@@ -1,0 +1,61 @@
+{
+  "id": "JF_R20_CAUSAL_CQF_SUCCESSOR_CONTRACT_V1",
+  "date": "2026-10-25",
+  "status": "SUPERSEDED_BEFORE_EXECUTION__SEE_VIRTUAL_GATEWAY_SHADOW_SUCCESSOR_CONTRACT_V1",
+  "superseded_by": "r20_6g_tsn/configs/jf_r20_virtual_gateway_shadow_successor_contract_v1.json",
+  "parent_evidence": {
+    "calibration_report": "r20_6g_tsn/docs/PROFILE_ACTION01_CALIBRATION_AND_CONTRACT_SCOPE_20261025.md",
+    "calibration_result": "r20_6g_tsn/artifacts/profile_action01_calibration_diagnostic/results.json",
+    "static_action_counterfactual": "r20_6g_tsn/artifacts/profile_action01_calibration_diagnostic/static_counterfactual.json"
+  },
+  "problem": "The registered comparator scores every projected gateway frame independently and omits shared CQF frame/bit capacity, EDF competition, hop progression, and hopeless-frame removal. This proxy can rank an action with more radio successes above an action with more constrained end-to-end deliveries.",
+  "fixed_semantics": {
+    "cqf_cycle_ticks": 3840,
+    "cqf_phase_tick": 0,
+    "per_switch_frame_count_cap": 3,
+    "cycle_bit_budget": 12500,
+    "queue_order": "absolute deadline, generation tick, stable message id",
+    "strict_boundary": true,
+    "hop_count_classes": [1, 2, 3, 4, 5, 6],
+    "resource_changes": 0,
+    "deadline_changes": 0,
+    "profile_changes": 0
+  },
+  "internal_engine_state_not_controller_input": [
+    "stable message id",
+    "class id",
+    "generation tick",
+    "absolute deadline tick",
+    "payload bytes",
+    "total hop count",
+    "next hop index",
+    "next eligible CQF boundary"
+  ],
+  "forbidden_online_fields": [
+    "future radio success",
+    "future arrivals",
+    "future channel",
+    "offline final delivery",
+    "unreported event population"
+  ],
+  "technical_gates": {
+    "batch_equivalence": "For identical gateway entries, incremental records, deliveries, and deadline drops must equal the frozen batch schedule_cqf result message by message and hop by hop.",
+    "chunking_invariance": "Adding causally available gateway entries and advancing in chunks must equal adding the same entries before a final drain.",
+    "action01_counterexample": "A shared-queue score must be capable of ranking a radio-success-improving but end-to-end-delivery-reducing action below its alternative on a frozen technical witness.",
+    "old_evidence": "No parent result is overwritten or rejudged."
+  },
+  "coverage_and_service_scope": {
+    "paired_control_comparison": "same fixed deployment and common exogenous keys",
+    "primary_deployment": "must be fixed independently of method results and make every protected periodic class service-informative under the registered action menu",
+    "common_zero_rule": "CONTRACT_NOT_INFORMATIVE_FOR_CLASS",
+    "coverage_stress": "separate preregistered deployment strata; never screen seeds or pool coverage outage into controller value",
+    "absolute_sla": "UNRESOLVED_SOURCE_REQUIREMENT__DO_NOT_INVENT"
+  },
+  "execution_limits": {
+    "new_business_replays": 0,
+    "new_seed_or_tape_reads": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0,
+    "allowed_released_artifact": "PRED_REPAIR_V2_PROBE/2951100"
+  }
+}

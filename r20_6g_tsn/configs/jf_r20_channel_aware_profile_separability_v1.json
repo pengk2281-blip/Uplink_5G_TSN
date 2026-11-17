@@ -1,0 +1,40 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_PROFILE_SEPARABILITY_V1_20261024",
+  "purpose": "target-blind CBS-quantization robustness and fixed-payload EESM profile separability preflight",
+  "decision_scope": "perfect-current-SINR upper-bound link abstraction only; no traffic, deadline, controller, VQ, learning or RL evaluation",
+  "parents": {
+    "profile_compatibility": "jf_r20_channel_aware_profile_compatibility_v1.json",
+    "link_srs": "jf_r20_channel_aware_link_srs_ledger_v1.json",
+    "srs_estimation": "jf_r20_channel_aware_srs_estimation_envelope_v1.json"
+  },
+  "fixed_payload": {
+    "payload_bits": 256,
+    "pdus_per_tb": 1,
+    "aggregation_or_fragment_coalescing": false,
+    "rule": "surplus TBS above 256 bits is padding and must not be counted as delivered application goodput"
+  },
+  "resource_rule": {
+    "gross_prb_symbols_per_tb": 24,
+    "performance_coordinate": "expected delivered fixed-payload bits per 24 PRB-symbol equals 256*(1-TB_BLER)/24",
+    "geometry": "2/4/6-symbol rectangles remain separate latency/concurrency coordinates and are not scalarized without a business contract"
+  },
+  "cbs_robustness": {
+    "primary_mapping": "bound implementation floor: largest simulated CBS not exceeding computed CBS, else smallest",
+    "sensitivity_mapping": "smallest simulated CBS not below computed CBS",
+    "retention_rule": "two-sided robust set requires both floor and ceiling curves; no post-result absolute gap threshold",
+    "curve_evaluation": "exact step-function partition induced by the union of all retained SINR knots, including knot points and open-interval midpoints"
+  },
+  "separability_questions": [
+    "Within each identical resource rectangle, can more than one MCS avoid robust fixed-payload reliability dominance?",
+    "Across all shapes, does more than one profile become a robust reliability winner over any nontrivial SINR interval?",
+    "Do any profile pairs exhibit a two-sided CBS-robust reliability crossing?"
+  ],
+  "execution_limits": {
+    "channel_draws": 0,
+    "business_replays": 0,
+    "deadline_evaluations": 0,
+    "controller_evaluations": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

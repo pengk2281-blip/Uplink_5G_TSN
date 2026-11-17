@@ -1,0 +1,106 @@
+{
+  "id": "JF_R20_JOINT_TEMPLATE_STRUCTURAL_WITNESS_V1_20261024",
+  "date": "2026-10-24",
+  "status": "PROSPECTIVE_DETERMINISTIC_STRUCTURE_PROTOCOL__NOT_YET_EXECUTED",
+  "scope": "E0-to-E1 structural witness only; no stochastic business claim, controller comparison, RL training, or evaluation/confirmation access",
+  "parents": [
+    "r20_6g_tsn/docs/THESIS_JF_R20_ACTIVE_REPORTING_SERVICE_E0_SOURCE_AUDIT_20261024.md",
+    "r20_6g_tsn/configs/jf_r20_rl_successor_e1a0_temporal_allocation_v1.json",
+    "r20_6g_tsn/configs/jf_r20_vq_su_service_adapter_v1.json"
+  ],
+  "traffic_scope": {
+    "future_e1_primary": "Poisson aggregate arrivals with mean 10 per 1 ms epoch",
+    "future_e1_sensitivities": [
+      "Joint Flow beta-shaped 10000-device episode",
+      "Poisson mean 50 overload stress",
+      "Joint Flow beta-shaped 50000-device episode"
+    ],
+    "qualification": "published Joint Flow benchmark family, not a Rel-20 default or measured deployment distribution",
+    "structural_fixture": "a deterministic conditional root at the Poisson-10 mean; it is not a probability, population-performance, or RL-value result"
+  },
+  "time_and_endpoint": {
+    "parent_contract": "r20_6g_tsn/configs/jf_r20_rl_successor_e1a0_temporal_allocation_v1.json",
+    "service_contract": "r20_6g_tsn/configs/jf_r20_vq_su_service_adapter_v1.json",
+    "epoch_ticks": 30720,
+    "windows": 8,
+    "configuration_lead_epochs": 1,
+    "response_delay_ticks": 2209,
+    "cqf_phase_tick": 0,
+    "event_deadline_ticks": 30720,
+    "periodic_deadline_ticks": 30720,
+    "hop_count": 1,
+    "payload_bytes": 20,
+    "endpoint": "successful CB report if needed, one-TB data ACK, gateway entry, and strict CQF delivery by the message deadline"
+  },
+  "joint_action": {
+    "fixed_total_cb_units": 4,
+    "fixed_total_data_opportunities": 28,
+    "cb_prbs_per_unit": 1,
+    "cb_symbols_per_unit": 2,
+    "data_prbs_per_opportunity": 12,
+    "data_symbols_per_opportunity": 2,
+    "window_prb_symbol_budget": 96,
+    "period_prb_symbol_budget": 768,
+    "maximum_data_opportunities_per_window": 4,
+    "definition": "q_cb and q_data are eight-entry nonnegative integer vectors; sum(q_cb)=4, sum(q_data)=28, and 2*q_cb[k]+24*q_data[k]<=96 in every window",
+    "unused_resource_rule": "the same constant residual remains outside the controlled action for every legal template; no method can purchase extra capacity",
+    "report_profile": "fixed exogenous profile; BSR/DSR format is not an action"
+  },
+  "public_roots": [
+    {
+      "id": "LOW_REPORTED_BACKLOG",
+      "reported_event_backlog": 0,
+      "periodic_messages": ["A0", "B0"],
+      "periodic_vq": {"A0": 0, "B0": 0}
+    },
+    {
+      "id": "HIGH_REPORTED_BACKLOG",
+      "reported_event_backlog": 20,
+      "periodic_messages": ["A0", "B0"],
+      "periodic_vq": {"A0": 0, "B0": 0}
+    }
+  ],
+  "shared_hidden_future": {
+    "unreported_event_count": 10,
+    "qualification": "identical degenerate model coordinate in both roots and never part of the root observation; the witness evaluates conditional action structure, not a deployable policy reading the realized count"
+  },
+  "observation_contract": {
+    "main_public_fields": [
+      "already decoded BSR/DSR backlog",
+      "periodic release calendar",
+      "periodic VQ",
+      "previous ACK/timeouts",
+      "pending configuration",
+      "CQF phase"
+    ],
+    "not_main_observation": [
+      "true unreported event population",
+      "future outcomes",
+      "per-UE hidden retry identity",
+      "idle/singleton/collision labels unless a later source closes deployability"
+    ],
+    "event_vq": "not used; hidden all-arrival event debt is not causally observable",
+    "periodic_vq": "the only VQ object in v1; it represents observable periodic service-contract debt"
+  },
+  "comparison_and_gate": {
+    "enumeration": "all legal joint templates; no hand-picked action bank",
+    "common_fast_rule": "deadline, generation time, then message-id deterministic EDF",
+    "protected_action": "both periodic messages must complete by deadline",
+    "primary_rank": "maximize total timely event messages among protected actions; action identity is not a performance tie-break",
+    "minimum_distinct_complete_business_vectors_per_root": 2,
+    "require_no_common_optimal_joint_action": true,
+    "require_no_common_optimal_cb_projection": true,
+    "require_no_common_optimal_data_projection": true,
+    "pass_meaning": "only authorizes a separately frozen bounded stochastic E1 with optimized static, public rule/VQ-MaxWeight, short belief planning, and oracle references; it does not establish VQ or RL value",
+    "partial_meaning": "endpoint action value exists but the public-state conflict or joint CB-data conflict is not established; do not enter stochastic E1 without a new independent reason",
+    "stop_meaning": "the fixed-profile joint-template backup lacks the preregistered structural witness; stop this backup and review the B-layer path"
+  },
+  "execution_bounds": {
+    "maximum_joint_actions": 6000,
+    "maximum_roots": 2,
+    "wall_clock_seconds": 120,
+    "traffic_samples": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "INNOVATION-E6-BEHAVIOR-RISK-v1",
+  "variants": ["B4", "B5", "B6"], "seeds": [42, 7, 19], "checkpoint": 6,
+  "train_configs": ["prospective-v2/dev-normal", "prospective-v2/dev-joint", "prospective-v2/dev-stress"],
+  "records_per_config": 2560, "teacher_replays": 3, "baseline_units": 9, "probe_units": 54,
+  "directions": ["projected", "raw_control"], "multipliers": [1.0, 0.5, 0.25],
+  "high_regret": "1/20", "margin_tolerance": 1e-10, "identity_tolerance": 1e-10,
+  "batch_size": 256, "threads": 1, "dtype": "float64",
+  "replay_timeout_seconds": 600, "model_timeout_seconds": 300, "total_timeout_seconds": 5400,
+  "retry_count": 0, "policy_updates": 0, "persistent_updates": 0, "held_out_semantic_reads": 0,
+  "selection": "exact maximum logit, then original deadline and packet ID tie-break",
+  "budget": "execution and review each at most 90 minutes; no timeout retry or fallback",
+  "purpose": "static margin-to-action risk diagnosis and claim-scoped G8 review preparation, not E5 re-admission",
+  "G8": false, "training_permission": false, "V3": false, "Stage8C5": false
+}

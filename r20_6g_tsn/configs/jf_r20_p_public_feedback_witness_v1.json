@@ -1,0 +1,67 @@
+{
+  "id": "JF_R20_P_PUBLIC_FEEDBACK_WITNESS_V1_20261024",
+  "status": "PROSPECTIVE_DEVELOPMENT_PROTOCOL__AUTHORIZED_BY_CONTINUE__NOT_YET_EXECUTED",
+  "parent": "r20_6g_tsn/configs/jf_r20_rl_successor_e1a0_temporal_allocation_v1.json",
+  "purpose": "bounded positive witness for fixed-total temporal CB allocation; no global no-value authority",
+  "scenario": {
+    "family": "poisson",
+    "mean_per_epoch": 10,
+    "arrival_epochs": 1000,
+    "drain_epochs": 5,
+    "event_deadline_ms": 2,
+    "event_hops": 3,
+    "event_payload_bytes": 20,
+    "periodic_hops": 1,
+    "response_delay_ticks": 2209,
+    "p_det": "3/4",
+    "p_data": "1",
+    "cqf_phase_tick": 0,
+    "branch": "frequency_disjoint_coexistence",
+    "n_rb": 1
+  },
+  "development_tapes": {
+    "namespace": "JF_R20_P_WITNESS_DEV_V1",
+    "search_indices": [0, 1],
+    "report_indices": [0, 1, 2, 3],
+    "evaluation_or_confirmation_indices": []
+  },
+  "action_bank": {
+    "definition": "8 concentrated + 8 circular adjacent 2+2 + 8 circular contiguous four ones + 2 alternating four ones",
+    "expected_unique_count": 26,
+    "sphase_period": 4,
+    "coordinate_challengers": "current action plus 8 concentrated templates",
+    "coordinate_passes": 1
+  },
+  "baseline": {
+    "s0_selection": "maximize paired search-tape event timely count; tie by minimum periodic rate, total periodic timely count, then lexical calendar",
+    "sphase_selection": "one phase at a time; require every periodic flow rate no lower than S0 minus 0.001 on search tapes; maximize event timely with same ties",
+    "qualification": "bounded strongest-found baseline, not global optimum"
+  },
+  "public_feedback_rules": [
+    {"id": "EWMA_1_4", "alpha": "1/4"},
+    {"id": "EWMA_1_2", "alpha": "1/2"}
+  ],
+  "public_rule": {
+    "feedback": "per-window completed idle/singleton/collision-unit and detected-report counts only",
+    "attempt_lower_bound": "singleton_units + 2*collision_units",
+    "unobserved_window": "retain prior EWMA",
+    "action_choice": "maximize occupancy singleton surrogate over bank actions whose active-window count does not exceed the same-phase Sphase action; deterministic base-then-lexical ties",
+    "lead": "feedback through epoch t-1 selects the action committed during epoch t for epoch t+1",
+    "forbidden": ["true arrival count", "unreported population", "future outcomes", "raw keyed uniforms", "response or phase selection"]
+  },
+  "witness_gate": {
+    "mean_event_gain_per_arrival_ms": "1/10",
+    "each_periodic_flow_rate_drop_max": "1/1000",
+    "minimum_positive_report_tapes": 3,
+    "minimum_nonnegative_report_tapes": 4,
+    "meaning": "development witness only; passing authorizes wider causal strong-method validation, not RL training"
+  },
+  "budget": {
+    "wall_clock_seconds": 120,
+    "maximum_episode_replays": 160,
+    "business_families": 1,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "formal_e1a0_executed": false
+  }
+}

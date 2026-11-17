@@ -1,0 +1,74 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_SRS_POPULATION_CONTRACT_V1_20261025",
+  "purpose": "prospective finite-population SRS contract for the locked channel-aware profile runner",
+  "decision_scope": "measurement eligibility, finite multiplexing, identity and missing-measurement semantics only; no business endpoint or method-value claim",
+  "sources": {
+    "nr_srs": "3GPP TS 38.211 V16.4.0 clauses 6.4.1.4.1-6.4.1.4.3; table 6.4.1.4.2-1 gives 12 maximum cyclic shifts for transmission comb 4",
+    "six_gr": "3GPP TR 38.760-1 draft 0.5.0: comb 2/4/8 as starting points; TDM, frequency-domain CDM including cyclic shift, TD-OCC, FDM and combinations are studied together with capacity, correlation and complexity",
+    "version_precedence": "Rel-20/6GR supplies the study scope and comb-4 starting point; the unchanged NR cyclic-shift resource mapping is inherited from Release 16 under the registered backward version fallback",
+    "parent_protocol": "jf_r20_channel_aware_profile_e1_protocol_v1.json",
+    "parent_ledger": "jf_r20_channel_aware_link_srs_ledger_v1.json"
+  },
+  "resource_mapping": {
+    "srs_occasions_per_epoch": 1,
+    "occasion_prbs": 48,
+    "occasion_symbols": 1,
+    "transmission_comb": 4,
+    "maximum_cyclic_shifts": 12,
+    "single_port_ues_per_cyclic_shift": 1,
+    "maximum_measured_entities_per_occasion": 12,
+    "qualification": "one-port research mapping with one distinct cyclic shift per measured entity; this is a finite source-adapted convention, not a claim that arbitrary inter-UE channels remain perfectly orthogonal"
+  },
+  "periodic_allocation": {
+    "entities": ["A0", "A1", "B0", "B1"],
+    "cyclic_shifts": [0, 1, 2, 3],
+    "reserved_entities_per_occasion": 4,
+    "identity": "one stable one-port SRS entity per periodic flow"
+  },
+  "event_allocation": {
+    "cyclic_shifts": [4, 5, 6, 7, 8, 9, 10, 11],
+    "maximum_event_ues_per_occasion": 8,
+    "eligibility": "reported event UE with at least one live data fragment at the SRS allocation boundary",
+    "selection_key": [
+      "earliest message deadline",
+      "UE without a completed SRS before UE with one",
+      "oldest completed SRS epoch",
+      "stable UE identifier"
+    ],
+    "overflow": "unselected live reported UEs remain eligible at the next occasion; no additional SRS resource is created",
+    "missing_measurement": "use the registered population channel prior and public ACK/NACK history only; do not query the UE channel kernel until a charged SRS completes",
+    "event_srs_not_reserved_for_unreported_population": true
+  },
+  "identity_contract": {
+    "finite_beta": "retain the existing keyed per-device draw and use beta-device-{device_index} as the stable UE identifier from arrival through access, data, retry and CQF completion",
+    "poisson_control": "use poisson-{generation_epoch}-{ordinal} as a stable single-message UE identifier for the stationary control tape",
+    "periodic": "use periodic-flow-{flow_id}",
+    "message_to_ue_mapping_is_action_independent": true
+  },
+  "causal_timing": {
+    "epoch_ticks": 30720,
+    "cb_window_ticks": [13168, 15360],
+    "response_delay_ticks": 2209,
+    "report_public_tick_offset": 17569,
+    "srs_symbol_start_tick_offset": 17568,
+    "new_report_misses_same_epoch_srs_by_ticks": 1,
+    "first_eligible_srs": "the first occasion in a later epoch whose allocation boundary occurs after the report is public",
+    "srs_result_visible": "only at the first decision boundary after that SRS occasion completes",
+    "action_lead": "a decision at epoch t applies to epoch t+1; no SRS completed after the decision boundary can affect that action"
+  },
+  "fairness_and_boundaries": {
+    "same_measurement_schedule_for_all_methods": true,
+    "measurement_selection_is_not_a_controller_action": true,
+    "all_methods_receive_the_same_missing_measurement_marker_and_prior": true,
+    "true_current_or_future_channel_online": false,
+    "unreported_population_online": false,
+    "unlimited_per_ue_srs_role": "diagnostic information upper bound only; excluded from formal Stage 1 main methods"
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "business_endpoint_reads": 0,
+    "development_probe_control_tape_accesses": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

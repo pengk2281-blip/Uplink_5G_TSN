@@ -1,0 +1,97 @@
+{
+  "id": "JF_R20_SHADOW_VQ_PARETO_SUCCESSOR_V1_20261026",
+  "status": "TECHNICAL_PREFLIGHT_PASS__EXACT_WEIGHTED_H2_COST_ROUTE_STOPPED__NO_BUSINESS_AUTHORIZATION",
+  "purpose": "test whether causal estimated service debt can recover the E2 contract while retaining part of the total-delivery gain exposed by V6",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_aware_formal_stage1_v6.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_aware_formal_stage1_v6/results.json",
+    "r20_6g_tsn/configs/jf_r20_vq_capacity_contract_observation_diagnostic_v1.json"
+  ],
+  "scope_correction": {
+    "v6_remains_failed": true,
+    "new_question": "conditional VQ increment under an observed total-delivery versus E2-service tradeoff",
+    "not_claimed": [
+      "retroactive V6 pass",
+      "absolute deployment SLA",
+      "learning value",
+      "RL increment or necessity",
+      "online feasibility of exact H2"
+    ]
+  },
+  "information_contract": {
+    "periodic_arrivals": "exact registered calendars",
+    "event_arrivals": "source-known Beta or Poisson expected intensity only",
+    "service": "timely deliveries causally reconstructed by the gNB virtual gateway shadow",
+    "forbidden_online_inputs": [
+      "realized unreported event arrivals",
+      "true collision labels beyond the registered aggregate feedback abstraction",
+      "actual gateway or CQF occupancy",
+      "future channel or delivery outcomes"
+    ],
+    "qualification": "event debt is an estimated service debt, not a true-arrival SLA queue"
+  },
+  "debt": {
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "update": "Z_c(t+1)=max(0,Z_c(t)+rho_c*E[A_c(t)|public source model]-Dhat_c(t))",
+    "rho_selection": "on new development tapes only, rho_c=max(0,R_fixed_dev_c-0.001)",
+    "utility": "sum_c (V+Z_c) times projected timely deliveries of class c",
+    "v_candidates": [1.0, 5.0, 20.0],
+    "development_selection": "among candidates satisfying development class no-harm versus the frozen fixed comparator, maximize total timely rate; exact ties use larger V then registered order"
+  },
+  "fresh_data": {
+    "development": {
+      "namespace": "JF_R20_SHADOW_VQ_V1_DEV",
+      "tapes": [44000, 44001]
+    },
+    "beta_primary": {
+      "namespace": "JF_R20_SHADOW_VQ_V1_BETA",
+      "tapes": [45000, 45001, 45002, 45003]
+    },
+    "poisson_control": {
+      "namespace": "JF_R20_SHADOW_VQ_V1_POISSON",
+      "tapes": [46000, 46001]
+    },
+    "v6_tapes_forbidden_for_selection_or_gate": [41000, 42000, 42001, 42002, 42003, 43000, 43001]
+  },
+  "matched_methods": [
+    "development-frozen fixed queue-unaware comparator",
+    "exact shadow H2 without VQ",
+    "the same exact shadow H2 with estimated-debt class weights"
+  ],
+  "prospective_primary_gate": {
+    "class_no_harm_vs_fixed": 0.001,
+    "vq_e2_gain_vs_matched_no_vq_minimum": 0.005,
+    "vq_e2_gain_one_sided_95pct_lower_bound": "greater than zero",
+    "vq_total_gain_vs_fixed_one_sided_95pct_lower_bound": "greater than zero",
+    "minimum_fraction_of_positive_no_vq_total_gain_retained": 0.5,
+    "vq_changes_at_least_one_action": true,
+    "estimated_debt_changes_at_least_one_action_ranking": true,
+    "interpretation": "a pass establishes conditional VQ increment only; a fail stops this shadow-profile successor"
+  },
+  "execution": {
+    "business_authorized": false,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "next_allowed_step": "prospective design of a cost-matched strong non-learning VQ comparator; no exact-weighted-H2 rerun"
+  },
+  "technical_fixture": {
+    "namespace": "JF_R20_SHADOW_VQ_PARETO_TECH",
+    "tape": 17,
+    "arrival_family": "BETA10000",
+    "arrival_periods": 4,
+    "drain_periods": 0,
+    "utility_v": 5.0,
+    "targets": {"A0": 0.5, "A1": 0.5, "B0": 0.5, "B1": 0.5, "E2": 0.3}
+  },
+  "target_blind_cost_fixture": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "hard_wall_clock_seconds": 240,
+    "cells": [
+      {"namespace": "JF_R20_SHADOW_VQ_COST_BETA_TECH", "tape": 27, "arrival_family": "BETA10000"},
+      {"namespace": "JF_R20_SHADOW_VQ_COST_POISSON_TECH", "tape": 28, "arrival_family": "POISSON10"}
+    ],
+    "endpoint_accesses": 0,
+    "purpose": "measure one full source-shaped VQ-H2 replay per arrival family before designing a business matrix"
+  }
+}

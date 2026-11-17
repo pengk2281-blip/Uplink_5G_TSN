@@ -1,0 +1,44 @@
+{
+  "id": "JF_R20_SHADOW_VQ_ACTIONABILITY_DIAGNOSTIC_V1_20261026",
+  "status": "STOP_DENSE_ACTIONABILITY_ROUTE_AFTER_TWO_180S_TECHNICAL_TIMEOUTS__NO_SCIENTIFIC_RESULT",
+  "purpose": "test whether class-debt weights can change the selected action before any further cost engineering",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_cost_matched_ce_reduced_v1.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_cost_matched_ce_reduced_preflight_v1/results.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_cost_matched_ce_reduced_cost_preflight_v1/results.json"
+  ],
+  "geometry": {
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "action_bank": "unchanged nine profile-pair actions",
+    "sample_count": 4,
+    "utility_v_candidates": [1.0, 5.0, 20.0],
+    "technical_targets": {"A0": 0.5, "A1": 0.5, "B0": 0.5, "B1": 0.5, "E2": 0.3},
+    "target_envelope": [0.0, 1.0],
+    "strict_margin_tolerance": 1e-9,
+    "analysis": [
+      "deduplicate per-class delivery vectors",
+      "compute Pareto nondominated vectors",
+      "use linear programming to identify actions uniquely supported by nonnegative class weights",
+      "compare no-VQ and causal V+Z rankings without a second CQF projection",
+      "test an outer rho-in-[0,1] debt envelope without selecting a favorable rho"
+    ]
+  },
+  "technical_trajectories": [
+    {"arrival_family": "BETA10000", "namespace": "JF_R20_SHADOW_VQ_ACTIONABILITY_TECH_BETA", "tape": 0, "arrival_periods": 512},
+    {"arrival_family": "POISSON10", "namespace": "JF_R20_SHADOW_VQ_ACTIONABILITY_TECH_POISSON", "tape": 1, "arrival_periods": 128}
+  ],
+  "decision_rule": {
+    "pass": "at least one Beta state has a non-baseline action selected with positive margin by a registered V plus the causal technical debt",
+    "inconclusive": "a positive-weight or rho-envelope switching cone exists, but registered causal technical debt never enters it",
+    "stop": "no registered state contains a non-baseline action that can be uniquely optimal under positive class weights",
+    "qualification": "technical actionability only; not business value, VQ increment, learning value or RL value"
+  },
+  "execution": {
+    "hard_wall_clock_seconds": 180,
+    "business_authorized": false,
+    "business_endpoint_accesses": 0,
+    "training_updates": 0,
+    "next_if_pass": "target-blind per-cell and per-module cost observability diagnostic",
+    "next_if_not_pass": "stop dense actionability evaluation; only a separately frozen sparse phase witness may proceed"
+  }
+}

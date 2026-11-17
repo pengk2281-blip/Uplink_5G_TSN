@@ -1,0 +1,36 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_LOCKED_RUNNER_PREFLIGHT_AUTHORIZATION_V1_20261025",
+  "date": "2026-10-25",
+  "authorized": true,
+  "authorization_source": "User continued the currently authorized finite-SRS locked technical runner preflight; this receipt does not authorize business tapes or training",
+  "scope": "technical_preflight_only",
+  "preflight_config_path": "r20_6g_tsn/configs/jf_r20_channel_aware_locked_runner_preflight_v1.json",
+  "preflight_config_sha256": "c287ff63f0107f7050805105c989af424c5ae437350d14350c03d4e637d7e5b4",
+  "bound_files": {
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_population_contract_v1.json": "5a6172f1d889ec2f069fa0fb2496d74714d9b39fb2cc6d244146b485eff957a1",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json": "74ac1842d22712314c5f5e389cf7ce6d5d8fce1095080588b21da4ccb743b648",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_comparator_amendment_v1.json": "8229dbda396605bcc40bb1bc079f65d6b2c3e60232d5ea7897508073973d5033",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_message_integration_preflight_v1.json": "5e7fea4650f13352a910addfb6b298355c868e36a1a0888cbde8169d8132242b",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json": "f1fa6421424d385dd58d67e158929a58db8de643e98ab35f5cb54c2ced26def2",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json": "69df6c11c4b33bf433f298bd75cad19b1e293a163a5e8912e96c9f3d12b95c04",
+    "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_separability_v1/results.json": "b2fcbd4a0e567724f03f833afc8bdfaeb627b89d4d0d254bd1513c94af6455f2",
+    "r20_6g_tsn/research/jf_r20_channel_aware_channel_srs_kernel_v1.py": "c4b8fde7eb4d62846501bc003d89fdadf3ed0b7e8d80f5c5c29acccaf7b10165",
+    "r20_6g_tsn/research/jf_r20_channel_aware_profile_entry_audit_v1.py": "7b50eed1f7cb54700e8100e7005018019d9de611755dadec9fdce7636835fc57",
+    "r20_6g_tsn/research/jf_r20_channel_aware_locked_runner_preflight_v1.py": "d0f930b04b31fcb22ef2c4049e4d3b0a293027571a08f5ee06a186bc53809c77"
+  },
+  "allowed": {
+    "namespace": "JF_R20_CHANNEL_AWARE_LOCKED_RUNNER_PREFLIGHT_TECH_V1",
+    "technical_epochs": 6,
+    "maximum_srs_entities_per_epoch": 12,
+    "hard_wall_clock_seconds": 1200
+  },
+  "still_forbidden": [
+    "business tape access",
+    "business endpoint evaluation",
+    "development, Beta probe or Poisson control access",
+    "training",
+    "VQ Stage 2",
+    "evaluation or confirmation access",
+    "changing endpoints, comparators or gates after outcomes"
+  ]
+}

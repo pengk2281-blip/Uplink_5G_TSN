@@ -1,0 +1,45 @@
+{
+  "id": "JF_R20_VQ_SU_ENDPOINT_TIMING_DIAGNOSTIC_V1",
+  "date": "2026-10-23",
+  "status": "REGISTERED_ANALYTIC_CAUSAL_TIMING_DIAGNOSTIC__NO_BUSINESS_EXECUTION",
+  "scope": "Optimistic single-message causal endpoint timing under the frozen SU research adaptation; no traffic simulation, contention probability, controller, optimizer, RL, training, or confirmation access",
+  "parents": [
+    "jf_r20_vq_tdd_adaptation_diagnostic_v1.json",
+    "jf_r20_vq_e1_successor_protocol_v1.json",
+    "jf_r20_vq_adapter_contract_v1_1.json"
+  ],
+  "time_grid": {
+    "ticks_per_ms": 30720,
+    "ticks_per_slot": 15360,
+    "normal_cp_symbol_ticks": [1112, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096, 1096],
+    "cqf_cycle_ticks": 3840,
+    "cqf_phase_ticks": 0
+  },
+  "su_pattern": {
+    "special_slot": "10D:2G:2U",
+    "cb_uses_last_two_special_slot_uplink_symbols": true,
+    "first_period_cb_end_tick": 15360,
+    "data_uses_only_two_consecutive_symbols_inside_the_full_u_slot": true,
+    "repeat_ticks": 30720
+  },
+  "retained_processing_ticks": {
+    "decode": 1096,
+    "radio_to_gateway_forward": 1536
+  },
+  "endpoint_grid": {
+    "deadlines_ms": [1, 2, 5],
+    "hop_counts": [1, 2, 3, 4, 5, 6],
+    "response_delay_ticks": {"minimum": 1, "maximum": 153600},
+    "strict_cqf_external_boundary": true,
+    "one_cqf_cycle_per_hop": true
+  },
+  "qualification": "Necessary optimistic timing only: successful first access and data decoding, no contention or CQF congestion, and an already active resource profile. A positive timing region does not establish reliability or controller value.",
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

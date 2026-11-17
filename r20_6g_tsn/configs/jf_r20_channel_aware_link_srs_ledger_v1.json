@@ -1,0 +1,77 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_LINK_SRS_LEDGER_V1_20261024",
+  "purpose": "target-blind absolute UL link-budget and SRS-overhead envelope for the channel-aware data-CG candidate",
+  "decision_scope": "physical feasibility and fixed-resource accounting only; no BLER, traffic, controller or method-value claim",
+  "sources": {
+    "channel": "3GPP TR 38.901 V19.1.0, InF LOS and InF-DL NLOS path-loss models",
+    "six_gr": "3GPP TR 38.760-1 draft 0.5.0: 4 GHz indoor evaluation entries, 5 dB BS noise figure below 7 GHz, 23 dBm UE baseline, and SRS comb 2/4/8 study starting points",
+    "parent_contract": "jf_r20_channel_aware_inf_srs_contract_v1.json",
+    "resource_parent": "jf_r20_vq_su_service_adapter_v1.json"
+  },
+  "radio": {
+    "carrier_frequency_ghz": 4.0,
+    "channel_bandwidth_mhz": 20.0,
+    "subcarrier_spacing_khz": 30.0,
+    "controlled_prbs": 48,
+    "ul_symbols_per_epoch": 16,
+    "epoch_ms": 1.0,
+    "gross_ul_prb_symbols": 768,
+    "thermal_noise_density_dbm_per_hz": -174.0,
+    "anb_receiver_noise_figure_db": 5.0
+  },
+  "link_budget": {
+    "ue_max_total_power_dbm": 23.0,
+    "ue_and_anb_reference_gain_dbi": 0.0,
+    "implementation_loss_db": 0.0,
+    "inter_cell_interference": "zero by the registered single-aNB research-slice boundary; this is a noise-limited technical envelope, not a deployment interference calibration",
+    "distance_2d_anchors_m": [1.0, 10.0, 30.0, 75.0, 167.70509831248424],
+    "primary_anb_height_m": 1.5,
+    "ue_height_m": 1.5,
+    "path_loss_branches": [
+      {
+        "id": "inf_los_median",
+        "formula": "31.84 + 21.5*log10(d3D_m) + 19*log10(fc_GHz)",
+        "shadow_fading_sigma_db": 4.3
+      },
+      {
+        "id": "inf_dl_nlos_median",
+        "formula": "max(PL_InF_LOS, 18.6 + 35.7*log10(d3D_m) + 20*log10(fc_GHz))",
+        "shadow_fading_sigma_db": 7.2
+      }
+    ],
+    "power_branches": [
+      {
+        "id": "total_power_limited_upper_envelope",
+        "description": "the UE may use the 23 dBm total-power ceiling on the allocated data-CG PRBs"
+      },
+      {
+        "id": "fixed_20mhz_psd_reference",
+        "description": "23 dBm is spread uniformly over 20 MHz and only the allocated-band share is charged; registered as a conservative reference, not a standardized power-control rule"
+      }
+    ],
+    "profile_prbs": [4, 6, 12],
+    "shadow_fading_report_multipliers": [0.0, 2.0]
+  },
+  "srs_ledger": {
+    "sounding_prbs": 48,
+    "symbols_per_occasion": 1,
+    "comb_values": [2, 4, 8],
+    "period_ms": [0.5, 1.0, 2.0],
+    "primary_comb": 4,
+    "primary_period_ms": 1.0,
+    "lower_bound_accounting": "exact occupied SRS RE converted to PRB-symbol equivalents; requires later PUSCH rate matching or puncturing closure",
+    "upper_bound_accounting": "the full 48-PRB OFDM symbol is unavailable to data at each SRS occasion",
+    "conservative_primary_placement": "one exclusive SRS symbol is placed inside the 14-symbol U data region; the two-symbol CB region is unchanged",
+    "u_data_symbols_per_epoch": 14,
+    "baseline_two_symbol_lanes_per_epoch": 28,
+    "profile_time_lengths_symbols": [2, 4, 6],
+    "packing_status": "the primary exclusive-symbol branch is closed exactly; exact-RE coexistence still requires a source-qualified rate-matching rule and TBS recalculation"
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "bler_evaluations": 0,
+    "controller_evaluations": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

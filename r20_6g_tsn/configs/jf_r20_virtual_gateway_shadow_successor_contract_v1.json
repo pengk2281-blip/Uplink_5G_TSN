@@ -1,0 +1,63 @@
+{
+  "id": "JF_R20_VIRTUAL_GATEWAY_SHADOW_SUCCESSOR_CONTRACT_V1",
+  "date": "2026-10-25",
+  "status": "TECHNICAL_SUCCESSOR_ONLY__NO_NEW_BUSINESS_E1_NO_TRAINING",
+  "parent_evidence": {
+    "calibration_report": "r20_6g_tsn/docs/PROFILE_ACTION01_CALIBRATION_AND_CONTRACT_SCOPE_20261025.md",
+    "calibration_result": "r20_6g_tsn/artifacts/profile_action01_calibration_diagnostic/results.json",
+    "legacy_shadow_result": "r20_6g_tsn/docs/STAGE8_SHADOW_GATEWAY_RESULTS.md"
+  },
+  "problem": "The registered action scorer omits shared CQF capacity, EDF competition, hop progression and hopeless-frame removal. The successor must represent that coupling without giving the controller actual downstream queue telemetry.",
+  "role_separation": {
+    "actual_cqf": "Frozen environment truth and endpoint evaluator only.",
+    "incremental_cqf_engine": "Exact deterministic transition and equivalence validator internal to the shadow; not an online observation.",
+    "virtual_gateway_shadow": "gNB-local reconstruction from known messages, completed local decode results and static CQF parameters; candidate actions are projected through public success beliefs.",
+    "service_debt_vq": "Separate per-class long-run service-contract debt Z_c. It is not the gateway queue and is not replaced by the shadow."
+  },
+  "fixed_semantics": {
+    "cqf_cycle_ticks": 3840,
+    "cqf_phase_tick": 0,
+    "per_switch_frame_count_cap": 3,
+    "cycle_bit_budget": 12500,
+    "queue_order": "absolute deadline, generation tick, stable message id",
+    "strict_boundary": true,
+    "hop_count_classes": [1, 2, 3, 4, 5, 6],
+    "resource_changes": 0,
+    "deadline_changes": 0,
+    "profile_changes": 0
+  },
+  "causal_shadow_inputs": [
+    "locally known message id, class, generation, deadline, payload and hop count",
+    "completed local decode result and decode completion tick",
+    "fixed radio-to-gateway forwarding delay",
+    "static CQF cycle, phase, frame cap, bit budget and EDF rule",
+    "public candidate success probabilities for hypothetical action branches"
+  ],
+  "forbidden_online_fields": [
+    "actual gateway or switch occupancy",
+    "actual downstream delivery or drop result",
+    "future radio success",
+    "future arrivals or channel",
+    "unreported event population"
+  ],
+  "technical_gates": {
+    "engine_batch_equivalence": "For identical gateway entries, incremental records and deliveries equal the frozen batch schedule_cqf result message by message and hop by hop.",
+    "shadow_reconstruction": "With the current no-hidden-downstream-arrival model, the shadow reconstructed from locally completed decodes equals the frozen CQF result; this is a model-consistency qualification, not permission to read actual occupancy.",
+    "action_discrimination": "A fixed synthetic witness must show that the shadow can reverse an independent-message preference when the action changes shared CQF timing.",
+    "old_evidence": "The legacy Stage8 zero-signal result remains valid for its sparse single-packet action domain; it is not overwritten or generalized to the new batch profile action."
+  },
+  "coverage_and_service_scope": {
+    "paired_control_comparison": "same fixed deployment and common exogenous keys",
+    "primary_deployment": "fixed independently of method results and service-informative for every protected periodic class",
+    "common_zero_rule": "CONTRACT_NOT_INFORMATIVE_FOR_CLASS",
+    "coverage_stress": "separate preregistered deployment strata; never screen seeds or pool coverage outage into controller value",
+    "absolute_sla": "UNRESOLVED_SOURCE_REQUIREMENT__DO_NOT_INVENT"
+  },
+  "execution_limits": {
+    "new_business_replays": 0,
+    "new_seed_or_tape_reads": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0,
+    "allowed_released_artifact": "PRED_REPAIR_V2_PROBE/2951100"
+  }
+}

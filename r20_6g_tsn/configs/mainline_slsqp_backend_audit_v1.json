@@ -1,0 +1,48 @@
+{
+  "stage": "DATA_INDEPENDENT_BACKEND_AUDIT_ONLY",
+  "parent_manifest": "r20_6g_tsn/artifacts/mainline_binding_guard_repair_trial_v1_1/delivery_manifest.json",
+  "scipy_version": "1.15.3",
+  "solver": {"method": "SLSQP", "maxiter": 20, "ftol": 1e-9},
+  "controls": [
+    {"id": "n32_m4300", "n": 32, "m": 4300},
+    {"id": "n1153_m4300", "n": 1153, "m": 4300},
+    {"id": "n2305_m1", "n": 2305, "m": 1},
+    {"id": "n2305_m4300", "n": 2305, "m": 4300}
+  ],
+  "objective": "0.5*x.T*x; x0=0; exact gradient=x",
+  "constraints": "c(x)=ones(m); J=zeros(m,n); no bounds",
+  "attempts_per_control": 1,
+  "retries": 0,
+  "child_seconds": 30,
+  "execution_seconds_including_preparation": 90,
+  "review_seconds": 120,
+  "worker_memory_bytes": 2147483648,
+  "output_bytes": 8388608,
+  "sampling_seconds": 0.1,
+  "prototype": {
+    "scope": "standalone post-QR triangular transform; not integrated SLSQP",
+    "large_shape": [4300, 2305],
+    "large_E": "unit upper triangular; first upper diagonal=1/4; third=1/32",
+    "large_G": "((row+3*column)%17-8)/16",
+    "large_f": "(column%7-3)/16",
+    "large_h": "(row%11-5)/8",
+    "repetitions": 1,
+    "backward_error_limit": 1e-13,
+    "rank_threshold": 2.22e-16,
+    "exact_small_shapes": [[3,1],[4,3],[7,5]],
+    "cancellation_control": "E=[[1,1,1],[0,2,1],[0,0,1]], G=[[1e16,1e16+2,1e16]], f=0, h=0",
+    "integration_allowed": false,
+    "bitwise_equivalence_claim_allowed": false
+  },
+  "closed": {
+    "research_solver_calls": 0,
+    "research_checkpoint_reads": 0,
+    "teacher_or_O_calls": 0,
+    "environment_replays": 0,
+    "training_updates": 0,
+    "perturbed_checkpoint_saves": 0,
+    "new_research_trial_registered": false,
+    "G8_original": false,
+    "training_window_open": false
+  }
+}

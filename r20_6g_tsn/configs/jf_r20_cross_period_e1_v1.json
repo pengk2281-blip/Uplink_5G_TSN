@@ -1,0 +1,99 @@
+{
+  "id": "JF_R20_CROSS_PERIOD_E1_V1_20261024",
+  "date": "2026-10-24",
+  "status": "FROZEN_PROSPECTIVE_BOUNDED_E1__NO_TRAINING_OR_CONFIRMATION",
+  "scope": "One conditional, paired, no-training E1 value screen. It tests whether common-prehistory public feedback and naturally reachable service debt make a fixed-ledger joint CB/data action useful beyond optimized static and simple same-information controls. It is not a calibrated Rel-20 deployment result or RL evidence.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_adaptive_rl_value_admission_v1.json",
+    "r20_6g_tsn/configs/jf_r20_joint_template_structural_witness_v1.json",
+    "r20_6g_tsn/configs/jf_r20_vq_su_e1a2_cross_period_actionability_v1.json"
+  ],
+  "fixed_model": {
+    "arrival_family": "independent Poisson mean 10 per 1 ms epoch",
+    "event_classes": [
+      {"id": "E2", "deadline_periods": 2},
+      {"id": "E5", "deadline_periods": 5}
+    ],
+    "event_class_assignment": "uniform keyed assignment inherited from the registered technical generator; a research convention, not a Joint Flow measured class mix",
+    "arrival_periods": 6,
+    "drain_periods": 5,
+    "decision_period": 2,
+    "candidate_effective_period": 3,
+    "configuration_lead_periods": 1,
+    "payload_bytes": 20,
+    "hop_count": 1,
+    "cqf_phase_tick": 0,
+    "response_delay_ticks": 2209,
+    "p_det": "3/4",
+    "p_data": "3/4",
+    "probability_qualification": "existing preregistered interior conditional coordinate; not a calibrated deployment point",
+    "periodic_flows": [
+      {"id": "A0", "period": 2, "phase": 0, "deadline_periods": 1},
+      {"id": "A1", "period": 2, "phase": 1, "deadline_periods": 1},
+      {"id": "B0", "period": 4, "phase": 0, "deadline_periods": 1},
+      {"id": "B1", "period": 4, "phase": 2, "deadline_periods": 1}
+    ]
+  },
+  "fixed_ledger": {
+    "cb_units_per_period": 4,
+    "data_opportunities_per_period": 28,
+    "windows": 8,
+    "window_prb_symbol_budget": 96,
+    "cb_prb_symbols_per_unit": 2,
+    "data_prb_symbols_per_opportunity": 24,
+    "resource_branch": "frequency_disjoint_coexistence",
+    "common_fast_rule": "work-conserving EDF over causally ready fragments",
+    "candidate_bank": "six preregistered CB timing geometries crossed with earliest/latest legal greedy placement of the fixed 28 data opportunities; duplicates removed before any outcome is read"
+  },
+  "common_prehistory": {
+    "common_action_cb": [1, 0, 1, 0, 1, 0, 1, 0],
+    "common_action_data_rule": "earliest legal greedy placement of 28 opportunities",
+    "candidate_only_changes_effective_period": 3,
+    "all_other_periods_use_common_action": true,
+    "observation_at_period": 2,
+    "public": [
+      "completed per-period detected/collision and ACK/NACK history",
+      "reported backlog by event class and remaining deadline",
+      "periodic release phase",
+      "reachable periodic and registered-event service-deficit VQ"
+    ],
+    "hidden": [
+      "true unreported population and retry identities",
+      "future arrivals and future radio outcomes"
+    ],
+    "registered_event_vq": "Z_c=max(0,Z_c+A_registered,c-D_timely,c) over causally decoded reports only; it is a diagnostic service deficit with target one for registered demand, not an all-arrival SLA",
+    "periodic_vq": "Z_f=max(0,Z_f+A_f-D_timely,f) over known releases"
+  },
+  "development_split": {
+    "namespace": "JF_R20_CROSS_PERIOD_E1_V1",
+    "tuning_tapes": [0, 63],
+    "probe_tapes": [64, 191],
+    "evaluation_tapes": [],
+    "confirmation_tapes": []
+  },
+  "comparators": {
+    "optimized_static": "one action selected on tuning tapes and applied to every probe history",
+    "public_ewma_lookup": "coarse same-information feedback key with alpha=1/2; unseen keys fall back to optimized static",
+    "vq_maxweight_lookup": "the same public key plus naturally reachable VQ, selecting the action with maximum tuning-set debt-weighted timely service; unseen keys fall back to optimized static",
+    "short_belief_planner": "exact public-history group lookup over the bounded one-effective-period branch; it is a one-step belief planner because continuation is frozen; unseen histories fall back to the coarse public lookup then static",
+    "public_information_ceiling": "ex-post best action per identical probe public-history group; nondeployable diagnostic upper bound",
+    "full_state_oracle": "ex-post best action per probe tape with hidden state and future outcomes; nondeployable upper bound"
+  },
+  "gates": {
+    "periodic_relative_no_harm": 0.001,
+    "absolute_event_rate_gain": 0.005,
+    "relative_event_miss_reduction": 0.10,
+    "adaptive_value": "a deployable public method must satisfy periodic no-harm and both event gates against optimized static",
+    "vq_increment": "VQ lookup must satisfy the same gates against the matched no-VQ public lookup",
+    "rl_admission": "only if deployable comparators leave a stable business, online-compute, model-dependence, adaptation, or generalization gap; this E1 cannot itself authorize training",
+    "early_stop": "if the public-information ceiling has no protected material value over static, stop before adding methods; if simple public lookup or short planning covers the value, do not claim an RL gap"
+  },
+  "execution_bounds": {
+    "candidate_actions_max": 12,
+    "tuning_tapes": 64,
+    "probe_tapes": 128,
+    "wall_clock_seconds": 300,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

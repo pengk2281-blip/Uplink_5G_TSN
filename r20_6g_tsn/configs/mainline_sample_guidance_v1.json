@@ -1,0 +1,22 @@
+{
+  "id": "MAINLINE-ORIGINAL-FIRST-BATCH-SAMPLE-GUIDANCE-v1",
+  "variants": ["B4", "B5", "B6"], "seeds": [42, 7, 19], "checkpoint": 0,
+  "expected_cells": 9, "pairs_per_cell": 2996, "expected_pair_rows": 26964,
+  "streams_per_cell": 2, "occurrences_per_stream": 128, "expected_sample_occurrences": 2304,
+  "expected_analytic_teacher_states": 23040, "expected_analytic_own_states": 768,
+  "expected_analytic_candidate_embeddings": 214272,
+  "sample_coefficients": "original cp0 coefficient 0.5 per CE source; preserve weights and denominator128",
+  "numeric_identity": "all padded features, present, mask, target and original weight; signed zero canonicalized for identity only",
+  "physical_identity": "static record IDs exact; own versus teacher physical equality not claimed",
+  "seconds_per_cell": 80, "execution_seconds": 720, "review_seconds": 720,
+  "output_bytes_limit": 268435456, "scientific_attempts": 1, "retries": 0,
+  "engineering_tolerance": {"absolute": 1e-10, "relative": 1e-8},
+  "sign_tolerance": "1e-10 plus fixed floating sum/product error enclosure; raw float signs separately reported",
+  "high_regret_threshold": "1/20",
+  "policy_module_calls": 0, "autograd_calls": 0, "solver_calls": 0,
+  "environment_replays": 0, "exact_O_calls": 0, "optimizer_step_calls": 0,
+  "parameter_updates": 0, "checkpoint_saves": 0, "certification_semantic_reads": 0,
+  "training_permission": false, "repair_reopened": false, "second_gate_permission": false,
+  "original_G8": false, "G8_claims_closure": true, "V3": false, "Stage8C5": false,
+  "local_diagnosis_closes_after_this_audit": true
+}

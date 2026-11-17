@@ -1,0 +1,136 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_PROFILE_E1_PROTOCOL_V1_20261024",
+  "date": "2026-10-24",
+  "status": "FROZEN_NO_TRAINING_E1_CONTRACT__BUSINESS_EXECUTION_LOCKED_PENDING_CHANNEL_KERNEL_AND_INTEGRATED_COST",
+  "scope": "Prospective no-training E1 contract for the channel-aware profile candidate. This file freezes the causal action, resource geometry, channel abstraction, comparator ladder, endpoints and stop gates before business outcomes. It does not authorize business replay or RL training.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_separability_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_estimation_envelope_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json",
+    "r20_6g_tsn/configs/jf_r20_vq_su_service_adapter_v1.json"
+  ],
+  "frozen_problem": {
+    "decision_epoch_ms": 1,
+    "configuration_lead_epochs": 1,
+    "primary_arrival_family": "BETA10000",
+    "primary_event_class": "E2",
+    "stationary_control": {"arrival_family": "POISSON10", "event_class": "E2"},
+    "periodic_flows": ["A0", "A1", "B0", "B1"],
+    "access_cell": "HISTORICAL_CONDITIONAL_Q40:G4:S10",
+    "access_cell_qualification": "Inherited conditional demand-discovery coordinate, not a calibrated Rel-20 deployment point; it is fixed for every profile method and is not re-optimized.",
+    "payload": "one 256-bit L2 PDU per TB; TBS surplus is padding",
+    "retransmission": "at most two independent attempts using the profile selected for the service pool in the applied epoch; no HARQ combining gain is claimed",
+    "fast_scheduler": "causal earliest absolute deadline, then generation tick, then exchangeable message id; identical for every method"
+  },
+  "profile_action": {
+    "profiles": [
+      {"id": "p12s2m8", "mcs": 8, "n_prb": 12, "n_symbols": 2},
+      {"id": "p6s4m7", "mcs": 7, "n_prb": 6, "n_symbols": 4},
+      {"id": "p4s6m7", "mcs": 7, "n_prb": 4, "n_symbols": 6}
+    ],
+    "service_pools": ["periodic", "reported_event"],
+    "action": "one profile id per service pool for the next epoch",
+    "recovery_mapping": "a failed TB remains in its parent periodic or reported-event pool; recovery is not a third independently configurable pool",
+    "action_count": 9,
+    "forbidden": [
+      "per-packet profile action",
+      "independent TBS, BLER, MCS, PRB or symbol controls",
+      "true current or future SINR",
+      "unreported event population",
+      "changing CB demand-discovery resources",
+      "counting padding as goodput"
+    ]
+  },
+  "resource_and_time_geometry": {
+    "controlled_prbs": 48,
+    "gross_ul_symbols_per_epoch": 16,
+    "gross_prb_symbols_per_epoch": 768,
+    "cb_region": "the inherited two-symbol S region and Q40:G4:S10 access cell are fixed outside the profile action",
+    "u_region_symbols": 14,
+    "primary_srs": "comb-4, one occasion per 1 ms, 48 PRBs and one symbol",
+    "srs_placement_research_convention": "the SRS occupies the first symbol of the first full-U two-symbol pair; the other symbol in that pair is unavailable to even-duration profiles",
+    "placement_reason": "capacity-neutral target-blind comparison: the remaining six two-symbol pairs admit exactly 24 homogeneous TB rectangles for each registered profile; this is not a 3GPP default",
+    "data_grid": "48 PRBs by six non-overlapping two-symbol pairs after the reserved SRS pair",
+    "profile_area_prb_symbols": 24,
+    "homogeneous_tb_capacity_per_epoch": 24,
+    "mixed_profile_packing": "causal EDF request order followed by earliest-time then lowest-PRB first fit; unused fragments are charged and never converted to extra service",
+    "pair_end_ticks": [19760, 21952, 24144, 26336, 28528, 30720],
+    "cqf_cycle_ticks": 3840,
+    "cqf_phase_tick": 0
+  },
+  "channel_and_observation": {
+    "primary_geometry": "300 m by 150 m InF-DL hall, central single aNB, uniformly located UEs with minimum 2D distance 1 m",
+    "large_scale_primary": "InF-DL NLOS path loss with one fixed per-UE zero-mean Gaussian shadowing draw of sigma 7.2 dB",
+    "power_primary": "fixed 20 MHz PSD reference; total-power-limited branch is sensitivity-only if Stage 1 passes",
+    "inter_cell_interference": "zero by the registered single-aNB research-slice boundary",
+    "fast_fading_research_abstraction": "per-UE flat unit-variance complex Gauss-Markov process with one-epoch coefficient J0(2*pi*f_D*1ms) at 4 GHz and 3 km/h; this matches the registered one-step Jakes correlation but is not a full TR 38.901 cluster realization",
+    "srs_estimate": "H_tilde=gamma*(H+E), E complex Gaussian with variance 1/(SINR*Delta), Delta=9 dB; last completed 1 ms SRS only",
+    "online_visible": [
+      "last completed SRS-derived estimated SINR per reported UE or periodic flow",
+      "SRS timestamp and age",
+      "ACK/NACK and response timeout history",
+      "reported backlog and deadlines",
+      "periodic calendar and known Beta phase",
+      "past and pending profile actions",
+      "causally updated per-class timely-service VQ"
+    ],
+    "offline_only": ["true application-time channel", "true BLER draw", "unreported event population", "future arrivals and outcomes"],
+    "eesm": "bound 5G-LENA Table-1 step curves; floor-CBS mapping is primary and ceiling-CBS mapping is a preregistered robustness sensitivity",
+    "qualification": "The Gauss-Markov process is a transparent source-informed research abstraction. Its implementation and marginal/correlation tests must pass before any business E1 is unlocked."
+  },
+  "comparator_ladder": {
+    "stage_1_problem_suitability": [
+      "development-optimized fixed two-pool profile vector over all 9 actions",
+      "delayed-SRS certainty-equivalent EESM rule",
+      "ACK-corrected OLLA with development selection from target-TBLER research coordinates 0.01 and 0.10; neither is called a Rel-20 default",
+      "public two-epoch full 9-by-9 short-belief MPC without VQ"
+    ],
+    "primary_candidate": "public two-epoch full short-belief MPC",
+    "primary_comparator": "the best deployable nonplanning method selected on the development tape by the frozen lexicographic endpoint rule",
+    "stage_2_only_if_stage_1_passes": [
+      "matched public backlog/CSI MaxWeight without VQ",
+      "matched VQ-DPP/MaxWeight using the same action, model and online budget"
+    ],
+    "vq_update": "for each periodic class and the registered event class, Z_c(t+1)=max(0,Z_c(t)+rho_c*A_c(t)-D_c(t)); periodic A_c is the known release count and event A_c is newly registered demand only, never hidden arrivals; rho_c is frozen once from the best fixed development baseline minus the 0.001 protection margin before probe access",
+    "later_only": ["behavior cloning", "no-VQ learner", "VQ-guided learner", "sequential RL"],
+    "diagnostic_only": ["perfect-current-channel oracle", "full-state population oracle", "small-instance exact DP"]
+  },
+  "data_split_and_gates": {
+    "development_namespace": "JF_R20_CHANNEL_PROFILE_E1_V1_DEV",
+    "development_tapes": [11000],
+    "beta_probe_namespace": "JF_R20_CHANNEL_PROFILE_E1_V1_BETA_PROBE",
+    "beta_probe_tapes": [21000, 21001, 21002, 21003],
+    "poisson_control_namespace": "JF_R20_CHANNEL_PROFILE_E1_V1_POISSON_CONTROL",
+    "poisson_control_tapes": [31000, 31001],
+    "evaluation_tapes": [],
+    "confirmation_tapes": [],
+    "primary_endpoint": "complete E2 message through ACK and strict CQF by deadline divided by all generated E2 messages",
+    "periodic_protection": "each A0, A1, B0 and B1 timely-rate loss relative to the frozen primary comparator is at most 0.001",
+    "absolute_event_rate_gain": 0.005,
+    "relative_event_miss_reduction": 0.10,
+    "uncertainty": "paired moving-block bootstrap over generation-epoch contributions; block length 20 epochs, 10000 resamples, fixed seed 20261024",
+    "confidence_condition": "one-sided 95 percent lower bound of paired event-rate gain above zero",
+    "stage_1_pass": "primary candidate must meet effect, confidence and every periodic protection condition; secondary rules cannot replace a failed primary comparison",
+    "stage_1_fail": "stop the profile-control problem before VQ, learning or RL",
+    "stage_2_pass": "VQ method must provide a stable preregistered increment or an explained non-dominated business-cost position over matched no-VQ MaxWeight before E2 learning can be proposed"
+  },
+  "cost_and_execution": {
+    "hard_wall_clock_seconds": 1200,
+    "profile_decision_component_cap_seconds_per_1005_epoch_replay": 120,
+    "component_cap_reason": "reserve at least 90 percent of the formal wall-clock for channel, message, ACK and CQF execution rather than the nine-action selector",
+    "technical_fixture_requests_per_pool": 40,
+    "benchmark_iterations": 20,
+    "formal_business_execution_authorized": false,
+    "channel_draws_authorized": false,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "business_endpoint_reads_under_this_protocol": 0,
+    "remaining_entry_conditions": [
+      "implement and test the keyed correlated channel/SRS kernel without future leakage",
+      "integrate the profile packer with the existing message-ACK-CQF kernel",
+      "measure full replay and comparator costs target-blind and freeze the formal replay count within 1200 seconds",
+      "independently test EESM outcome mapping, one-epoch action lead, VQ update and split isolation"
+    ]
+  }
+}

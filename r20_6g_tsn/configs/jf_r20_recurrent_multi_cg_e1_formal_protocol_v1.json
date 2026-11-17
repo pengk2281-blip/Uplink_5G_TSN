@@ -1,0 +1,111 @@
+{
+  "id": "JF_R20_RECURRENT_MULTI_CG_E1_FORMAL_PROTOCOL_V1_20261024",
+  "date": "2026-10-24",
+  "status": "FROZEN_AND_RUNNER_PREFLIGHT_PASS__EXECUTION_NOT_YET_AUTHORIZED",
+  "scope": "No-training recurrent E1 protocol frozen from implementation and target-blind cost evidence. Stage 1 tests deployable adaptation on E2 before any VQ, learning or RL claim. No formal endpoint has been read under this protocol.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_comparator_preflight_v1.json"
+  ],
+  "primary_cells": [
+    {
+      "id": "IDEAL_DETECTION_BOUND_Q28:G4:S7",
+      "reason": "minimum physical G within the fixed-Q ideal-detection family; selected before outcomes"
+    },
+    {
+      "id": "HISTORICAL_CONDITIONAL_Q40:G4:S10",
+      "reason": "minimum physical G within the fixed-Q historical conditional family; selected before outcomes"
+    }
+  ],
+  "cell_interpretation": "Each cell is judged separately and both must satisfy a primary gate for robust conditional evidence. Neither is a calibrated deployment point. Remaining factor pairs are sensitivity-only and stay closed until Stage 1 passes.",
+  "stage_1_problem_suitability": {
+    "primary_arrival_family": "BETA10000",
+    "primary_event_class": "E2",
+    "reason": "Published nonstationary family and the central 2 ms closed-loop-control class; E1 and E5 remain preregistered boundary sensitivities, not alternatives selected after results.",
+    "stationary_control": {"arrival_family": "POISSON10", "event_class": "E2"},
+    "methods": [
+      "optimized constant static",
+      "source-model Beta phase-aware static",
+      "public EWMA/MLE",
+      "public discounted Gamma-Poisson",
+      "public two-epoch short-belief MPC"
+    ],
+    "primary_candidate": "public two-epoch short-belief MPC",
+    "primary_comparator": "the better of optimized constant static and source-model Beta phase-aware static selected on the development tape by the frozen lexicographic rule, then frozen",
+    "secondary_methods": ["public EWMA/MLE", "public discounted Gamma-Poisson"],
+    "secondary_rule": "reported for mechanism coverage only; they cannot replace a failed primary comparison"
+  },
+  "static_baselines": {
+    "optimized_constant": "enumerate every legal action on the single development tape within each cell; retain the exact multi-endpoint Pareto front and precommit every tied/non-dominated anchor before probe access",
+    "phase_aware": "four source-known Beta intensity quantile bins mapped by the frozen analytical surrogate; no realized outcome is used to fit the mapping",
+    "primary_selection_rule": "lexicographically maximize E2 timely rate, then the minimum A0/A1/B0/B1 timely rate, then their sum; exact ties choose the smaller action index and constant before phase-static",
+    "why_not_phase_outcome_search": "Target-blind timing shows that endpoint-tuned phase coordinate search plus the probe matrix would exceed the 1200 s E1 budget. The model-based schedule gives the static comparator the same published phase/model information without spending later-stage optimization cost.",
+    "global_optimum_claim": false
+  },
+  "data_split": {
+    "development_namespace": "JF_R20_RECURRENT_E1_FORMAL_V1_DEV",
+    "development_tapes": [10000],
+    "beta_probe_namespace": "JF_R20_RECURRENT_E1_FORMAL_V1_BETA_PROBE",
+    "beta_probe_tapes": [20000, 20001, 20002, 20003],
+    "poisson_control_namespace": "JF_R20_RECURRENT_E1_FORMAL_V1_POISSON_CONTROL",
+    "poisson_control_tapes": [30000, 30001],
+    "evaluation_tapes": [],
+    "confirmation_tapes": [],
+    "probe_isolation": "No method, action, threshold or primary comparator may be selected from probe results."
+  },
+  "primary_endpoints_and_gate": {
+    "event_endpoint": "complete message through ACK and CQF by deadline, divided by all generated E2 messages",
+    "periodic_protection": "each of A0, A1, B0 and B1 timely-rate loss versus the frozen primary static comparator is at most 0.001",
+    "absolute_event_rate_gain": 0.005,
+    "relative_event_miss_reduction": 0.10,
+    "periodic_rate_loss_max": 0.001,
+    "bootstrap_block_length_epochs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261024,
+    "uncertainty": "paired moving-block percentile bootstrap over generation-epoch contributions; block length 20 epochs, 10000 resamples, fixed bootstrap seed 20261024",
+    "confidence_condition": "one-sided 95% lower bound of paired absolute event-rate gain must be above zero",
+    "cell_condition": "all effect, protection and confidence conditions must hold separately in both primary cells",
+    "no_posthoc_substitution": true
+  },
+  "stage_1_stationary_control": {
+    "purpose": "detect spurious adaptation cost under stationary Poisson-10; it is not an alternative success route",
+    "methods": ["optimized constant static", "public EWMA/MLE", "public discounted Gamma-Poisson", "public two-epoch short-belief MPC"],
+    "report": "same endpoint and periodic-flow table, with no pass claim derived from this control alone"
+  },
+  "sequential_gates": {
+    "if_stage_1_passes": [
+      "run the matched EWMA no-VQ versus VQ-MaxWeight comparison on the already frozen Beta probe tapes",
+      "then run E1 and E5 boundary sensitivities with the frozen primary methods",
+      "only after VQ independent increment may a learning-value E2 protocol be proposed"
+    ],
+    "if_stage_1_fails": "stop this recurrent control problem at problem-suitability E1; do not run VQ, E1/E5 expansion, learning or RL",
+    "if_budget_expires": "record INDETERMINATE_BUDGET_STOP; do not interpret missing cells or methods as scientific failure"
+  },
+  "cost_budget": {
+    "measured_max_single_policy_seconds": 7.894524600000295,
+    "stage_1_full_replays": 74,
+    "projection_formula": "74 * measured max * 2 safety factor",
+    "projected_upper_seconds": 1168.3896408000437,
+    "hard_wall_clock_seconds": 1200,
+    "safety_factor": 2,
+    "counting": {
+      "constant_development": 16,
+      "phase_static_development_selection": 2,
+      "beta_probe": 40,
+      "poisson_stationary_control": 16
+    }
+  },
+  "diagnostic_ceilings": {
+    "public_information": "ex-post action selection only within identical public-state counterfactual groups",
+    "full_state": "ex-post action selection within hidden-state counterfactual groups",
+    "role": "nondeployable mechanism/upper-reference diagnostics; never replace the primary deployable comparison",
+    "budget_rule": "do not execute in Stage 1 if their complete counterfactual table would violate the hard wall-clock; omission is reported as an unclosed upper bound, not as adaptive success"
+  },
+  "execution": {
+    "formal_execution_authorized": false,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "business_endpoint_reads_under_this_protocol": 0,
+    "reason_locked": "formal runner and per-generation-epoch attribution passed synthetic preflight; a separate explicit authorization is still required before the first registered development or probe endpoint read"
+  }
+}

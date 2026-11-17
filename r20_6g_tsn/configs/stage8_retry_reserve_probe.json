@@ -1,0 +1,18 @@
+{
+  "id": "G8-RETRY-RESERVE-PROTOTYPE-v1",
+  "training": false,
+  "G8_change": false,
+  "frozen_83_suite_change": false,
+  "diagnostic_suite": "configs/stage8_diagnostics.json",
+  "new_rules": ["P1R", "P3R", "HR_EWMA", "HR_cumulative"],
+  "reused_controls": ["EDF", "P1_reachability", "P2_debt", "P3_reachability_debt", "P0:42", "P0:7", "P0:19"],
+  "structural_failure_budget": 1,
+  "reliability_target": null,
+  "budget_reason": "User-requested causal one-failure recovery probe, not a newly declared traffic reliability guarantee; report 1-p^m only as individual iid nominal potential",
+  "guard_order": ["last_nominal_success_opportunity", "last_start_preserving_one_failure_recovery", "other_nominally_feasible"],
+  "secondary_order": "history score if enabled, absolute deadline, packet ID",
+  "history": {"epsilon": "1/10", "weight": "1", "ewma_alpha": "1/4", "same_causal_proxy_labels": true},
+  "extra_counterexamples": ["retry_vs_new_packet", "last_success_over_retry_reserve", "two_retry_demands_one_resource"],
+  "history_cases": ["one_miss", "three_misses", "mixed_history", "long_memory", "same_counts_different_order", "unequal_flow_packet_counts"],
+  "interpretation": "No tuning after results. Protecting an individual retry chain cannot reserve future contested resources or promise end-to-end reliability. Keep negative throughput/fairness cases."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "JF_R20_SHADOW_AWARE_V5_FULL_LENGTH_COST_GATE_V1_20261026",
+  "status": "FROZEN_TECHNICAL_BACKGROUND_COST_GATE__NO_BUSINESS_AUTHORITY",
+  "technical_namespace": "JF_R20_SHADOW_V5_FULL_LENGTH_COST_GATE_TECH",
+  "technical_tapes": {
+    "beta10000": 64000,
+    "poisson10": 64001
+  },
+  "source_shape": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "beta_mechanism_epoch": 400,
+    "poisson_mechanism_epoch": 500,
+    "h2_enumeration": "full 9 by 9",
+    "belief_quantiles": [0.25, 0.75],
+    "second_stage_samples": 4,
+    "execution_mode": "single-process cached draws plus event-bucket CQF plus incremental causal shadow"
+  },
+  "frozen_nonplanning_cost_seconds": {
+    "beta_development_12_replays": 313.3728085000039,
+    "beta_baseline_max": 26.884703699994134,
+    "poisson_baseline_max": 38.759581399994204,
+    "source": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v2_source_shape_cost_gate_v1/adjudication.json"
+  },
+  "projection": {
+    "formal_beta_pairs": 4,
+    "formal_poisson_pairs": 2,
+    "safety_multiplier": 2.0,
+    "formal_hard_wall_clock_seconds": 1200.0
+  },
+  "execution": {
+    "hard_wall_clock_seconds": 300.0,
+    "shutdown_guard_seconds": 5.0,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v5_full_length_cost_gate_v1/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v5_full_length_cost_gate_v1/results.json",
+    "failure_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v5_full_length_cost_gate_v1/failure.json"
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "development_probe_control_tape_accesses": 0,
+    "coverage_stress_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0
+  },
+  "pass": "both optimized full-length H2 cases finish and the frozen 24-replay two-times safety projection is at most 1200 seconds",
+  "after_pass": "record technical feasibility only; business authorization remains a separate prospective decision",
+  "after_fail": "do not issue business authorization or weaken the registered H2 semantics"
+}

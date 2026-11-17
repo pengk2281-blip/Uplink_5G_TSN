@@ -1,0 +1,22 @@
+{
+  "id": "MAINLINE-NATIVE-GUIDANCE-REVIEW-COMPLETION-v1",
+  "date": "2026-10-09",
+  "scope": "阶段清单生成遗漏的独立编排补全；原失败保留，首次执行未开始的独立图及数值复核",
+  "learning_config": "r20_6g_tsn/configs/stage8c4n.json",
+  "variants": ["B4", "B5", "B6"],
+  "head_modes": ["zero", "nonzero"],
+  "independent_derivative_atol": 1e-10,
+  "independent_derivative_rtol": 1e-8,
+  "preflight_seconds": 180,
+  "independent_review_seconds": 180,
+  "review_seconds": 180,
+  "preflight_output_bytes": 33554432,
+  "native_fixture": {"variant": "B5", "head": "zero", "states": 4},
+  "new_compiled_solver_calls": 0,
+  "new_control_solvers": 0,
+  "scientific_settings_overrides": {},
+  "training_permission": false,
+  "G8_original": false,
+  "V3": false,
+  "Stage8C5_allowed": false
+}

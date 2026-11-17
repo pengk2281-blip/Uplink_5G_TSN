@@ -1,0 +1,19 @@
+{
+  "id": "G8-REACHABILITY-DEBT-PROTOTYPE-v1",
+  "suite": "configs/stage8_diagnostics.json",
+  "cases": 24,
+  "formal_83_suite_changed": false,
+  "training": false,
+  "gate_changes": false,
+  "P0": "Frozen original 31-dimensional PPO arm A, seeds 42/7/19, reuse previously certified identical diagnostic replays",
+  "rules": ["EDF", "P1_reachability", "P2_debt", "P3_reachability_debt", "H_recent_guard", "H_ewma_guard", "H_cumulative_guard"],
+  "guard": "Current legal candidate has no later individually feasible UL opportunity with optimistic successful completion by its deadline",
+  "priority": "lexicographic urgency tier first, historical debt/statistic second, deadline then packet ID",
+  "debt_weight": "1; positive scaling cannot override hard urgency tier; no coefficient search",
+  "recent_history_K": 8,
+  "ewma_alpha": "1/4",
+  "history_labels": "same causal proxy deadline settlements as Z, never evaluator true delivery labels",
+  "jain_definition": "Jain index of per-flow on-time fractions, null when all flows have zero on-time deliveries",
+  "attribution": "offline individual path feasibility and trace-oracle resource packing; distinguish intrinsic channel/timing from contention and policy; stochastic oracle gap is not proof of causal scheduler fault",
+  "scope": "working-name prototype only, no final RL algorithm or theoretical guarantee"
+}

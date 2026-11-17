@@ -1,0 +1,88 @@
+{
+  "id": "JF_R20_CONSTRAINED_E2E_ACTION_VALUE_BOUND_V1_20261025",
+  "status": "FROZEN_PROSPECTIVE_NO_TRAINING_BOUND",
+  "purpose": "Test whether the registered nine-profile resource action set contains a material constrained end-to-end delivery opportunity before building VQ or RL.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_constrained_e2e_delivery_successor_e0_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_comparator_amendment_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_population_contract_v1.json",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json"
+  ],
+  "objective": {
+    "primary": "maximize the timely complete deliveries of A0, A1, B0, B1 and E2 together, with every generated message counted once",
+    "endpoint": "radio ACK followed by gateway admission and strict CQF delivery no later than the message deadline",
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "comparison_scope": "comparative no-harm only; not a deployment safety SLA",
+    "contract_rule": "freeze rho_c=max(0,R_anchor_dev_c-0.001) from development only; on probe also require every candidate class to lose no more than 0.001 against the paired anchor",
+    "hidden_population": "unreported event identities remain unavailable online and remain in the offline all-generated denominator"
+  },
+  "action_bound": {
+    "registered_actions": "all nine periodic-profile by reported-event-profile pairs from the parent profile protocol",
+    "anchor": "one fixed action selected on pooled development data by total timely delivery rate, then minimum class rate, class-rate sum and lower action index",
+    "upper_bound": "for each probe tape, an explicitly noncausal oracle selects the total-delivery-best registered static action among actions satisfying paired per-class no-harm",
+    "interpretation": "the oracle is an action-value ceiling, not a deployable controller and not evidence for VQ, learning or RL"
+  },
+  "data_split": {
+    "development": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_DEV",
+      "tapes": [941100, 941101],
+      "arrival_family": "BETA10000"
+    },
+    "beta_probe": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_BETA_PROBE",
+      "tapes": [951100, 951101, 951102, 951103],
+      "arrival_family": "BETA10000"
+    },
+    "poisson_control": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_POISSON_CONTROL",
+      "tapes": [961100, 961101],
+      "arrival_family": "POISSON10"
+    },
+    "evaluation": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_EVALUATION",
+      "tapes": [971100]
+    },
+    "confirmation": {
+      "namespace": "JF_R20_CONSTRAINED_E2E_BOUND_V1_CONFIRMATION",
+      "tapes": [981100]
+    }
+  },
+  "execution": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "expected_complete_replays": 72,
+    "prior_fixed_action_projection_seconds_per_replay": 13.2,
+    "projected_wall_clock_seconds": 950.4,
+    "atomic_replay_reserve_seconds": 30,
+    "hard_wall_clock_seconds": 1200,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1/results.json",
+    "progress_log": "r20_6g_tsn/artifacts/jf_r20_constrained_e2e_action_value_bound_v1/run.log"
+  },
+  "gate": {
+    "absolute_total_delivery_rate_gain": 0.005,
+    "maximum_class_rate_loss": 0.001,
+    "bootstrap_block_epochs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261025,
+    "confidence": "one-sided 95 percent paired moving-block lower bound above zero",
+    "contract_transportability": "the pooled probe anchor must satisfy every development-frozen rho_c",
+    "pass": "material total-delivery gain, positive confidence lower bound, frozen rho satisfaction and paired per-class no-harm",
+    "pass_scope": "authorize only a separate causal strong-rule and budget-matched short-planning probe; do not authorize VQ or training",
+    "fail_scope": "stop this action set before VQ, learning or RL"
+  },
+  "permissions": {
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "vq_controller_evaluations": 0,
+    "forbidden": [
+      "changing actions, endpoints, contracts, tapes or gates after business access",
+      "calling the noncausal oracle deployable",
+      "using unconstrained total delivery as a pass",
+      "scanning deadlines, classes, channels, resources or seeds for a positive sign",
+      "VQ evaluation, learning or RL training"
+    ]
+  }
+}

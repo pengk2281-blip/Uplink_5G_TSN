@@ -1,0 +1,43 @@
+{
+  "id": "JF_R20_RECURRENT_MULTI_CG_E1_COMPARATOR_PREFLIGHT_V1_20261024",
+  "date": "2026-10-24",
+  "status": "COMPARATOR_IMPLEMENTATION_AND_TARGET_BLIND_COST_ONLY__FORMAL_E1_LOCKED",
+  "scope": "Implements the preregistered strong-comparator kernels and measures one full 1000+5 epoch workload without reading business endpoints. It does not optimize methods on outcomes and does not execute formal E1.",
+  "parent_e1_config": "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json",
+  "information_permission_fix": {
+    "removed_from_public": ["true singleton label", "true collision choice count"],
+    "public_delayed_feedback": ["successful report count", "failed report or response-timeout count", "ACK", "NACK"],
+    "raw_offline_diagnostics_retained": ["choice", "physical unit", "DMRS choice", "singleton", "detected"],
+    "reason": "The source contract supports reports, responses/timeouts and ACK/NACK; it does not establish online observability of the simulator's latent collision cause."
+  },
+  "estimator_constants": {
+    "ewma_alpha": "1/2",
+    "gamma_poisson_prior": {"shape": 10, "rate": 1, "mean": 10},
+    "gamma_poisson_discount": "1/2",
+    "belief_horizon_epochs": 2,
+    "beta_phase_bins": 4,
+    "qualification": "Frozen before any formal endpoint read. Mean 10 is inherited from the published Poisson-10 anchor; half weighting is a bounded symmetric recency convention, not outcome tuning."
+  },
+  "static_search_kernels": {
+    "constant": "enumerate every legal action on development tapes and retain the exact multi-endpoint Pareto front",
+    "beta_phase": "four source-intensity quantile bins; deterministic two-pass coordinate search from action zero",
+    "qualification": "The phase search is bounded strong search and makes no global-optimum claim; late improvement at the search boundary makes the formal result indeterminate rather than successful."
+  },
+  "target_blind_cost_preflight": {
+    "cell": "HISTORICAL_CONDITIONAL_Q40:G4:S10",
+    "receiver_cost_reason": "minimum physical G in the historical conditional family retains the largest unresolved retry workload and is a conservative runtime fixture; it is not selected by endpoint performance",
+    "arrival_family": "BETA10000",
+    "event_class": "E2",
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "tape": 900000,
+    "endpoint_metrics_must_not_be_read": true,
+    "maximum_wall_clock_seconds": 1200
+  },
+  "execution_locks": {
+    "formal_business_e1": false,
+    "training": false,
+    "evaluation_or_confirmation_access": false,
+    "parameter_scan": false
+  }
+}

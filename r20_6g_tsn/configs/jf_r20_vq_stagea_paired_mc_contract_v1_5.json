@@ -1,0 +1,107 @@
+{
+  "id": "JF_R20_VQ_STAGEA_PAIRED_MC_CONTRACT_V1_5",
+  "date": "2026-10-21",
+  "status": "PASS_PAIRED_MC_PROTOCOL__ALLOW_COMMON_RANDOM_KERNEL_PREFLIGHT",
+  "scope": "Successor evaluator contract for no-training Stage A; preserves the v1.1-v1.4 scientific model and replaces infeasible global exact propagation by paired Monte Carlo plus reduced exact implementation checks",
+  "parents": [
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "jf_r20_vq_stagea_cross_period_contract_v1_3.json",
+    "jf_r20_vq_stagea_certified_tail_contract_v1_4.json",
+    "THESIS_JF_R20_VQ_STAGEA_SPARSE_SCALE_PREFLIGHT_V1_4_20261021.md"
+  ],
+  "unchanged_model": {
+    "radio_profile": "30 kHz primary profile",
+    "periods": "1000 arrival periods plus 5 drain periods",
+    "arrivals": "original independent Poisson and finite-population Beta-multinomial branches; no simulation truncation",
+    "state": "all live access, data, recovery, reassembly, gateway and CQF states with deadline age carry across periods",
+    "service": "same fixed resource ledger, exact action geometry, collision/detection law, at-most-two data attempts, complete-message endpoint and strict CQF boundary",
+    "tail_certificate": "v1.4 K=99 certificate is reported as an external error envelope only; simulation samples the original untruncated arrival law"
+  },
+  "random_tape": {
+    "principle": "all compared methods in one episode consume the same action-independent keyed exogenous uniforms",
+    "keys": {
+      "arrival": ["scenario", "episode", "period", "arrival_process"],
+      "access_choice": ["scenario", "episode", "message_id", "event_kind", "access_attempt_index"],
+      "singleton_detection": ["scenario", "episode", "message_id", "event_kind", "access_attempt_index"],
+      "data_tb": ["scenario", "episode", "message_id", "fragment_index", "event_kind", "data_attempt_index"],
+      "other_exogenous": ["scenario", "episode", "object_id", "event_kind", "attempt_index"]
+    },
+    "action_dependent_mapping": "the same base uniform is mapped through the selected g or probability; policies do not share impossible endogenous feedback or queue states",
+    "forbidden": "global mutable RNG consumption order, policy-specific arrival seeds, forcing endogenous feedback to match, or revealing tape values to a controller"
+  },
+  "policy_roles": {
+    "development_optimized_static": {
+      "form": "four-entry calendar indexed only by the public 4 ms periodic phase",
+      "construction": "fixed target-blind algorithm and budget on development tapes only",
+      "information": "scenario distribution, structural coordinates and deterministic phase; no realized queue, arrival, outcome or evaluation tape",
+      "claim_limit": "call it development-optimized or strongest-found static unless a separate exhaustive or certified optimization-gap proof establishes global optimality"
+    },
+    "causal_state_aware_planner": {
+      "form": "receding-horizon state-aware action selection using only the registered public current state and arrival belief",
+      "construction": "fixed horizon, terminal value, action proposal and compute budget on development tapes only",
+      "forbidden": "future realized arrivals, future occupancy/detection/data uniforms, receiver-private state, or evaluation-result tuning",
+      "role": "deployable strong adaptive comparator; a positive result is control-value evidence, not RL evidence"
+    },
+    "registered_current_demand_oracle": {
+      "information": "the v1.3 extra information: current period realized new event-active count before CB, plus the same public carried state; no future arrivals or future random outcomes",
+      "role": "preserves the registered nondeployable value-of-current-demand-information comparator and must not be called causal deployment performance",
+      "claim_limit": "its success is information-value evidence only; its failure does not substitute for a mathematically valid broader upper bound"
+    },
+    "noncausal_information_upper_bound": {
+      "information": "may inspect the current episode future exogenous tape only for an explicitly labelled offline bound",
+      "role": "screening upper bound, never a deployable controller or an RL policy",
+      "claim_limit": "failure of a valid upper bound may stop the registered cell; success alone does not admit RL"
+    }
+  },
+  "optimizer_closure": {
+    "required_before_business_evaluation": true,
+    "action_menu": "freeze target-blind structural/effect classes before any business endpoint is evaluated",
+    "static_requirement": "freeze static-search algorithm, restarts, budget and challenger audit; disclose that the complete four-phase calendar is not globally optimized unless certified",
+    "planner_requirement": "freeze horizon, terminal approximation, proposal menu, tie-breaking and per-decision compute budget",
+    "fairness": "static and causal methods use the same service kernel, action feasibility, development tapes and comparable action-search primitives; extra online state is the intended treatment",
+    "unresolved_positive_result_rule": "if a positive gap can plausibly be explained by a weaker static optimizer, status is E1A_INDETERMINATE_BASELINE_OPTIMIZATION rather than PASS"
+  },
+  "development_and_evaluation": {
+    "development": "policy construction, target-blind runtime/variance pilot and sample-size planning only",
+    "evaluation": "disjoint immutable episode keys; no policy construction, action-menu editing, endpoint editing or parameter selection",
+    "reduced_exact_check": "on reduced populations and horizons, compare transition outcomes and probabilities against exhaustive labelled-message enumeration before any business evaluation",
+    "sample_size": "derive from the development paired-variance pilot for the frozen half-width target; minimum 256 episodes per cell, maximum constrained by 1200 seconds and 4096 episodes per cell",
+    "if_required_size_exceeds_cap": "E1A_INCOMPLETE_BUDGET__MC_PRECISION_NOT_REACHED",
+    "confirmation_accesses_before_full_preflight": 0
+  },
+  "inference": {
+    "unit": "independent episode; messages within one episode are a correlated cluster",
+    "primary": "arrival-weighted complete-message end-to-end miss-rate difference, causal minus static expressed as miss reduction",
+    "class_protection": "timely-delivery-rate difference for every registered event class and A0/A1/B0/B1",
+    "interval": "paired episode-cluster influence-function interval with simultaneous Bonferroni coverage across all frozen looks, primary cells and protection endpoints",
+    "planned_looks": [256, 512, 1024, 2048, 4096],
+    "early_stop": "only when every required simultaneous interval is decisive; otherwise continue to the next registered look",
+    "tail_disclosure": "widen policy-gap intervals by the v1.4 certified two-policy arrival-weighted error bound where the K=99 central calculation is used; an untruncated simulation estimate is not silently clipped",
+    "forbidden": "message-iid standard errors, unadjusted repeated looks, post-hoc seed addition, endpoint switching or selecting only positive cells"
+  },
+  "decision_rules": {
+    "absolute_miss_reduction_gate": 0.005,
+    "relative_miss_reduction_gate": 0.10,
+    "maximum_allowed_class_drop": 0.001,
+    "adjacent_discrete_classes_required": 2,
+    "continuous_probability_interval_required": true,
+    "causal_pass": "lower simultaneous bounds clear both magnitude gates and every class-protection lower bound is at least -0.001 in the registered adjacent region",
+    "causal_fail_but_upper_pass": "E1A_CONDITIONAL_CONTROL_VALUE__CAUSAL_METHOD_NOT_ESTABLISHED",
+    "upper_bound_fail": "STOP_STAGEA_NO_PROTECTED_MAGNITUDE_EVEN_NONCAUSAL_BOUND",
+    "interval_crosses_gate_at_cap": "E1A_INDETERMINATE_MC_PRECISION",
+    "stage_b_on_causal_pass": "only a successor Stage B may compare stronger rules, BC and RL; v1.5 itself does not admit training"
+  },
+  "execution": {
+    "protocol_validation_authorized": true,
+    "common_random_kernel_preflight_authorized": true,
+    "full_service_simulator_implementation_authorized_after_kernel_preflight": true,
+    "formal_business_evaluation_authorized": false,
+    "stage_b_closed": true,
+    "rl_closed": true,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "confirmation_accesses": 0
+  }
+}

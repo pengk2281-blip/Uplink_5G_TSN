@@ -1,0 +1,457 @@
+{
+  "id": "G8-THESIS-REPRESENTATION-P1-v1",
+  "frozen_date": "2026-10-16",
+  "status": "FROZEN_NOT_AUTHORIZED_TO_EXECUTE",
+  "title": "面向6G-TSN混合流的虚拟队列引导强化学习调度研究",
+  "scope": "Single existing capacity_admitted_mixed physical load; explicit reflected debt versus direct released-history statistics; no old branch restart",
+  "p0": {
+    "completed": true,
+    "definition_ready": true,
+    "runtime_integration_passed": null,
+    "method_effectiveness": null,
+    "new_environment_starts": 0,
+    "training_updates": 0,
+    "new_O_queries": 0,
+    "new_training_labels": 0,
+    "new_paths": 0,
+    "new_policy_forward_calls": 0,
+    "historical_source_binding_matches": [
+      "r20_6g_tsn/structured_rl/observer.py",
+      "r20_6g_tsn/structured_rl/contracts.py",
+      "r20_6g_tsn/research/g8_relation_table_v1/encoder.py",
+      "r20_6g_tsn/research/g8_relation_table_v1_1/model.py",
+      "r20_6g_tsn/research/g8_three_arm_mvp_v1/core.py",
+      "r20_6g_tsn/research/g8_three_arm_mvp_v2/run.py",
+      "r20_6g_tsn/research/g8_three_arm_value_v1/core.py",
+      "r20_6g_tsn/research/g8_three_arm_value_v1_1/core.py",
+      "r20_6g_tsn/research/g8_bc_reward_contrast_v1/core.py",
+      "r20_6g_tsn/research/stage8c4n/structure.py",
+      "r20_6g_tsn/research/stage8c4n/runtime.py",
+      "r20_6g_tsn/research/stage8c4h/runtime.py",
+      "r20_6g_tsn/research/stage8c4g/exact.py",
+      "r20_6g_tsn/structured_rl/opportunity.py",
+      "r20_6g_tsn/structured_rl/optimized_opportunity.py",
+      "r20_6g_tsn/model/config.py",
+      "r20_6g_tsn/configs/study_profile.json",
+      "r20_6g_tsn/configs/stage8c3c.json",
+      "r20_6g_tsn/configs/g8_three_arm_value_v1.json"
+    ],
+    "saved_training_states": 38400,
+    "state_source": "artifacts/g8_three_arm_value_v1_1/seed{42,43,44}/B_states/episode{1..100}.npz, plus corresponding training JSON only for decision ticks; target arrays not loaded",
+    "training_input_bundle_sha256": "3ec5fb74af7ce9a7efcf17e0195a2e808e3406c3f4eea9596e965ef0a311a61b",
+    "by_seed": {
+      "42": {
+        "states": 12800,
+        "flow_rows": 51200,
+        "Z_different": 23434,
+        "Y_different": 5264,
+        "time_flow_rows": 25600,
+        "time_mask_on": 20806,
+        "positive_Y": 5264,
+        "positive_Y_mask_off": 698,
+        "states_either_different": 11060,
+        "cross_flow_states": 3737,
+        "cross_flow_states_different": 3170,
+        "H_multiple_states": 3896,
+        "direct_gate_score_difference_states": 53,
+        "H_multiple_direct_gate_score_difference_states": 0,
+        "direct_gate_physical_action_differences": 0,
+        "direct_gate_H_action_differences": 0,
+        "time_mask_off": 4794,
+        "max_Z_gap": 2.4,
+        "max_Y_normalized_gap": 0.003
+      },
+      "43": {
+        "states": 12800,
+        "flow_rows": 51200,
+        "Z_different": 23341,
+        "Y_different": 4916,
+        "time_flow_rows": 25600,
+        "time_mask_on": 20795,
+        "positive_Y": 4916,
+        "positive_Y_mask_off": 611,
+        "states_either_different": 10976,
+        "cross_flow_states": 3717,
+        "cross_flow_states_different": 3136,
+        "H_multiple_states": 3871,
+        "direct_gate_score_difference_states": 37,
+        "H_multiple_direct_gate_score_difference_states": 0,
+        "direct_gate_physical_action_differences": 0,
+        "direct_gate_H_action_differences": 0,
+        "time_mask_off": 4805,
+        "max_Z_gap": 2.2,
+        "max_Y_normalized_gap": 0.00295
+      },
+      "44": {
+        "states": 12800,
+        "flow_rows": 51200,
+        "Z_different": 23482,
+        "Y_different": 5800,
+        "time_flow_rows": 25600,
+        "time_mask_on": 20903,
+        "positive_Y": 5800,
+        "positive_Y_mask_off": 761,
+        "states_either_different": 11180,
+        "cross_flow_states": 3707,
+        "cross_flow_states_different": 3179,
+        "H_multiple_states": 3877,
+        "direct_gate_score_difference_states": 70,
+        "H_multiple_direct_gate_score_difference_states": 0,
+        "direct_gate_physical_action_differences": 0,
+        "direct_gate_H_action_differences": 0,
+        "time_mask_off": 4697,
+        "max_Z_gap": 2.6,
+        "max_Y_normalized_gap": 0.0030125
+      }
+    },
+    "six_existing_B4_audits": [
+      {
+        "file": "r20_6g_tsn/artifacts/stage8c4h/audits/dev-availability_B4.json",
+        "sha256": "46a7985b97ab0df0620c2cb38557b00ace0bec63a44175f5e5bceb3f485d1bc6",
+        "states": 2560,
+        "Y_safe_any": 2560,
+        "Y_positive": 2522,
+        "Y_action_sensitive": 30,
+        "Y_action_changes": 0
+      },
+      {
+        "file": "r20_6g_tsn/artifacts/stage8c4h/audits/dev-joint_B4.json",
+        "sha256": "7afb3822cbd5d8fc2c38cce9a646355a518794e0b7308994907b9fc881951185",
+        "states": 2560,
+        "Y_safe_any": 2184,
+        "Y_positive": 866,
+        "Y_action_sensitive": 3,
+        "Y_action_changes": 0
+      },
+      {
+        "file": "r20_6g_tsn/artifacts/stage8c4h/audits/dev-normal_B4.json",
+        "sha256": "22a8f338c1986a57d46829686f6ba9ade026cfd6bc49b7e21d8bbb0fb34bd464",
+        "states": 2560,
+        "Y_safe_any": 2076,
+        "Y_positive": 0,
+        "Y_action_sensitive": 2,
+        "Y_action_changes": 0
+      },
+      {
+        "file": "r20_6g_tsn/artifacts/stage8c4h/audits/dev-phase_B4.json",
+        "sha256": "e969328526c43ccdb57b884021e68f057905daac1cc033552f5f6b71beb8aae5",
+        "states": 2560,
+        "Y_safe_any": 2093,
+        "Y_positive": 0,
+        "Y_action_sensitive": 5,
+        "Y_action_changes": 0
+      },
+      {
+        "file": "r20_6g_tsn/artifacts/stage8c4h/audits/dev-recovery_B4.json",
+        "sha256": "e02960594b19dfb56db1282cf6b3c2d0fda4e01912b9b382fb847c477e563bd6",
+        "states": 2560,
+        "Y_safe_any": 2156,
+        "Y_positive": 1186,
+        "Y_action_sensitive": 5,
+        "Y_action_changes": 0
+      },
+      {
+        "file": "r20_6g_tsn/artifacts/stage8c4h/audits/dev-stress_B4.json",
+        "sha256": "dcc5dd86f29ebe469ab9fbe26a8d0116e3a9f28c262bb5c918ceee4687895785",
+        "states": 2560,
+        "Y_safe_any": 2560,
+        "Y_positive": 2378,
+        "Y_action_sensitive": 639,
+        "Y_action_changes": 0
+      }
+    ],
+    "numerical_method": "Exact Fraction recovery from known contract denominators; float round-trip bounds asserted; no simulator imports or calculator calls",
+    "historical_training_input_hashes_checked": 600
+  },
+  "source_bindings_sha256": {
+    "r20_6g_tsn/structured_rl/observer.py": "233eddbc67be5368d6fb90d8031da89d822fe5fed167a58b23d5e01f9068a166",
+    "r20_6g_tsn/structured_rl/contracts.py": "a31b0301d2a783830154cae6c670ee4146651c4e079733d93231af27da6f64b7",
+    "r20_6g_tsn/research/g8_relation_table_v1/encoder.py": "7c9cd30acc7ad1aa6c07a25eb9f1bca9cf72cc2045171af1ff66caf6a4ba1390",
+    "r20_6g_tsn/research/g8_relation_table_v1_1/model.py": "59c30c56a2e972b75dfdccb8d5088a4d7e4cbe2565899cf482b8d80ae9adbf86",
+    "r20_6g_tsn/research/g8_three_arm_mvp_v1/core.py": "a83db8081a55800967fb7f976475519f4930e96bb30032d515367097c7c7098f",
+    "r20_6g_tsn/research/g8_three_arm_mvp_v2/run.py": "08dc08d3eaf611748f61404273de945a7c6776fb1e3af39166f0402a8e8f7047",
+    "r20_6g_tsn/research/g8_three_arm_value_v1/core.py": "18469ce3d806730fd8769d0b55edc46225e47a12851fb4f3136315c2db6d6dc1",
+    "r20_6g_tsn/research/g8_three_arm_value_v1_1/core.py": "a9411ab39648b7b0e56aeb2647fde0fdfc0b3a3c38ba18aaa7966d19a73cea30",
+    "r20_6g_tsn/research/g8_bc_reward_contrast_v1/core.py": "082299ba19d0b5177e07cbdf425db3ea959192b16a6ea88286d5822fa65ea129",
+    "r20_6g_tsn/research/stage8c4n/structure.py": "38c2df640ec4cfd88553b170234463696c9ee64b740b7616515c053bcd692377",
+    "r20_6g_tsn/research/stage8c4n/runtime.py": "bac61f646677577a4ae0220fd1957e84dddd4837cc8043a4b021fc17a5ede838",
+    "r20_6g_tsn/research/stage8c4h/runtime.py": "46ca620bc1cf54f5e44347e575bad256e60b61f105a9e2ea1c17070a0152e701",
+    "r20_6g_tsn/research/stage8c4g/exact.py": "d5184f2ecf48e75c9f08a6d0f3dafe745eaf695b2ec69f7be439cb138835bfd0",
+    "r20_6g_tsn/structured_rl/opportunity.py": "8ed9d9c912013e4d34d3bc67c1b715cb3524ce35106cd2b87f350d5cdb642368",
+    "r20_6g_tsn/structured_rl/optimized_opportunity.py": "aab161e709fa593a4df98d09177be9383f1aa394d0df338b6872161d4036e6d0",
+    "r20_6g_tsn/model/config.py": "5fa5b6581df12152166df3a9ef966369bd56e6d4e681cfe1bac513afd93f3f39",
+    "r20_6g_tsn/configs/study_profile.json": "548701f76ffcc8729dcc0c6689ef10c2335eca57dccee462fc1a3148f338c57c",
+    "r20_6g_tsn/configs/stage8c3c.json": "490eb16a471dacb73439ea8e5629715bc80d75436ce04c64f8533fa23f6daaec",
+    "r20_6g_tsn/configs/g8_three_arm_value_v1.json": "68a731ff42927a6a412f0d3eee33a1e3f368801f01ea6c08a7f89589af93fc7e",
+    "r20_6g_tsn/research/g8_load_drift_v1/runtime.py": "6b471953916a88bf0ef3e7e875222b7a1a062af86131ed6d430a1b08a8feb51e",
+    "r20_6g_tsn/research/g8_public_arrival_lookahead_v1/model.py": "628fd6296c51e2aabf60693f6e0cf517e77dafab3a0fe2a049a989d8dcae4b23"
+  },
+  "input": {
+    "mode": "public_table; count-preserving sum pooling; float64",
+    "packet_shape": [
+      16,
+      16
+    ],
+    "flow_shape": [
+      8,
+      20
+    ],
+    "candidate_shape": [
+      9,
+      27
+    ],
+    "arms": [
+      "A0",
+      "S",
+      "V"
+    ],
+    "shared": "All released public history including N/M/U/EWMA, contract, ready/deadline/attempt/ACK/pending, four known-packet eligibility bits, H features, time masks and relations",
+    "controlled_fields_zero_based": {
+      "flow_base": [
+        7,
+        8
+      ],
+      "x": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "A0": {
+      "z": "0",
+      "y": "0"
+    },
+    "S": {
+      "z": "max(0, M - epsilon*N)",
+      "y": "max(0, U - eta*watermark)/period for time-contract flow; else 0",
+      "description": "Direct cumulative contract excess; computed afresh from released totals, no sequential reflection and no new historical accumulator"
+    },
+    "V": {
+      "z": "Z from observer",
+      "y": "Y/period for time-contract flow; else 0"
+    },
+    "candidate_transforms": [
+      "z/(1+z)",
+      "log1p(z)/8",
+      "y/(1+y)",
+      "log1p(y)/8"
+    ],
+    "flow_values": [
+      "z",
+      "y"
+    ],
+    "padding_and_idle": "Controlled fields zero for absent flow and idle; absence/time-contract masks unchanged",
+    "ordering": "Zero actual Z/Y before canonical ordering for ALL arms, preserve shared relation indices; inject only controlled fields after sorting",
+    "implementation_warning": "Existing numerical uses arm != A to restore VQ. S must be built from A output and overwritten ONLY at controlled fields; passing S directly is invalid. No S runtime implementation has been executed in P0.",
+    "normalization": "Exactly the stated common transforms; no fitted scaler, clipping, EWMA substitution, horizon multiplication or test-driven alternative",
+    "claim_scope": "Effect of reflected history summary versus this specified cumulative-history summary, not all possible statistics; no separate Z/Y/H/packet-representation causality claim"
+  },
+  "candidate_B": {
+    "decision": "DOWNGRADE_TO_APPLICABILITY_ANALYSIS_NO_TRAINING_BUDGET",
+    "O_outer_gate_comparison": "Identity: unsafe U and delta_U already zero in reference and optimized O",
+    "lawful_direct_comparison": "Z+Y/period versus Z+time_mask*Y/period using existing public tables; same physical set and H subset, EDF/packet-order tie",
+    "observed": "Nonconstant gate and occasional changed scores, zero changed actions in 38400 saved B-policy training states; all changed-score states are H single-choice. Existing six B4 trajectories: Y-off changes zero actions.",
+    "limits": "No full O vectors/unsafe counterfactual in these saved tables; old Y_safe_any is any flow, not per-flow safety; no unobserved timer/O labels fabricated. Does not prove all possible gating designs useless.",
+    "P2_enabled": false
+  },
+  "physical_and_actions": {
+    "scenario_function": "research.g8_three_arm_mvp_v2.run.scenario",
+    "calendar_cycles": 64,
+    "horizon_ticks": 1966080,
+    "flows": [
+      "A0",
+      "A1",
+      "B0",
+      "B1"
+    ],
+    "packets_per_episode": 104,
+    "decisions_per_episode": 128,
+    "model": "configs/study_profile.json (bound unchanged)",
+    "contracts": "configs/stage8c3c.json (bound unchanged)",
+    "student_legal_actions": "Every physically offered candidate plus idle; H INPUT ONLY, no H hard mask, debt dominance, prior, repair, rollback or shield added",
+    "teacher": "Unchanged stage8c4n teacher_label via public optimized four-opportunity O, fixed H-protected EDF continuation and original tie; not a global oracle",
+    "recent": "Unchanged g8_load_drift_v1.runtime.Scheduler(method=recent,horizon=1966080,future=None,assignment=None); causal arrival history, eight-opportunity model, original H subset and tie; ordinary complete trajectory on P1 tape, DO NOT call load-drift scenario transform",
+    "information_fairness": "All methods permitted same public history/model/reports. Rule algorithmic memory, lookahead, H restriction and costs disclosed; no private TB outcomes or actual future arrivals in controller input. Students use relation state, not exact O or rule logits."
+  },
+  "learning": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "PPO": {
+      "epochs": 2,
+      "minibatch": 64,
+      "learning_rate": 0.001,
+      "adam_eps": 1e-08,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip": 0.2,
+      "entropy": 0.01,
+      "value_coef": 0.5,
+      "max_grad_norm": 0.5
+    },
+    "episodes_per_model": 100,
+    "models": 9,
+    "check_episodes": 16,
+    "ordering": "Each of nine models completes first 16 before any continues beyond 16; early gain is not required",
+    "actor_parameters": 4529,
+    "critic_parameters": 3665,
+    "actor_updates_per_model": 400,
+    "critic_updates_per_model": 400,
+    "decision_rows_per_model": 12800,
+    "sample_exposures_per_model": 25600,
+    "initialization": "Same policy/critic hashes across three RL arms within seed, empty Adam states, zero readout; fresh initialization, never restore old checkpoints",
+    "training_action_rng": "seed+840401, independent per model with same initial generator state; update shuffles seed+840400",
+    "checkpoint": "Final episode100 only, no intermediate deployment/validation curves or best variant selection",
+    "reward": "g8_three_arm_value_v1_1.core.aligned_signal; gamma*Phi_next-Phi_previous; Phi negative released-feedback J potential, terminal full FLUSH denominator actual tail; identical actor/critic input choice per arm",
+    "BC": {
+      "models": 3,
+      "state_mode": "V",
+      "policy_parameters": 4529,
+      "initialization": "Same seed policy initialization as RL",
+      "demonstrations": 32,
+      "max_unique_labels": 4096,
+      "label_source": "Teacher selects its own complete trajectories using public O; no student O labels",
+      "actor_updates_per_model": 400,
+      "batch_size": 64,
+      "label_exposures_per_model": 25600,
+      "schedule": "Five full shuffled passes of 4096 rows then first 512 rows of sixth independently shuffled pass, batched64; generator seed+840400",
+      "optimizer": "Adam learning_rate0.001 eps1e-8, CE loss, gradient norm clip0.5; no critic",
+      "cost_caveat": "Same update/exposure count does not equal same unique data or wall cost; report demo labels and teacher cost; no adaptive extra BC fit"
+    }
+  },
+  "data": {
+    "environment_seed": 2026101601,
+    "phases": {
+      "technical": "g8_thesis_representation_p1_v1_technical",
+      "training": "g8_thesis_representation_p1_v1_training",
+      "demonstrations": "g8_thesis_representation_p1_v1_demo",
+      "validation": "g8_thesis_representation_p1_v1_validation"
+    },
+    "technical_indices": [
+      0
+    ],
+    "training_indices": [
+      0,
+      99
+    ],
+    "demo_indices": [
+      0,
+      31
+    ],
+    "validation_indices": [
+      0,
+      31
+    ],
+    "shared_training": "Same 100 external training realizations for all arms/seeds; policy-induced states may differ",
+    "validation_creation": "Only after all 9 RL and 3 BC final policy weights sealed; 32 new realizations, no tuning afterward",
+    "partition": "Training/demo/technical/validation content hashes pairwise disjoint; new validation not a rename of old100 or terminal32; no original G8 certification access",
+    "train_reuse_greedy_indices": [
+      0,
+      25,
+      50,
+      75
+    ],
+    "sample_repeats": 2,
+    "eval_rng": "first 8 bytes SHA256(ASCII g8-thesis-repr-p1-v1|seed|validation_index|repeat), unsigned big-endian modulo (2**63-1); identical seed across arms/BC, reset once per complete path",
+    "test_role": "Exploratory same-distribution development validation, not independent formal certification"
+  },
+  "technical_gate": {
+    "environment_runs": 4,
+    "run_definitions": [
+      "Untrained V on technical tape0; record shared states and three arm arrays",
+      "Untrained A0 on same tape0; same zero-readout greedy trajectory",
+      "Public teacher on same technical tape0",
+      "Unchanged recent on same technical tape0"
+    ],
+    "checks": [
+      "All noncontrolled arrays bitwise identical on same public states; canonical sort independent of Z/Y/S",
+      "S formulas exact, correct class/absence masks, shared parameter hashes/shapes and empty optimizers",
+      "Initial logits/actions same across A0/S/V; controlled inputs differ where mathematical summaries differ; no expectation that zero readout initially uses features",
+      "All three numerical inputs evaluated on collected states; this is not an extra environment execution or training update",
+      "Zero O calls in students; forbid future outcome/arrival handles to controller",
+      "Complete FLUSH, generated104, decisions128, released N/M/U reconstruct metrics and J, terminal potential error <=1e-12; time channel retained",
+      "Teacher and recent use same physical tapes and causal reports, bounded source algorithms unchanged; no fallback on exceptions"
+    ],
+    "first16_checks": [
+      "Same public-input and accounting assertions on actual visits",
+      "Finite gradients, actual parameter updates, policy_steps64 and value_steps64 per RL model",
+      "No equality-to-recent or early-positive-reward gate; no hyperparameter modifications"
+    ],
+    "any_failure": "Stop entire run; preserve counted cost. Technical/integration failure is not algorithm ineffectiveness. No automatic repair/retry or dropping baseline."
+  },
+  "metrics": {
+    "units": "Stored ratios in [0,1]; reported differences multiplied by100 for pp",
+    "J": "mean_f[max(0,M_f/N_f-epsilon_f)] + mean_time_f[max(0,U_f/H_tail-eta_f)]",
+    "primary_policy": "Final greedy deployment",
+    "primary_contrasts": [
+      "V-S",
+      "V-A0"
+    ],
+    "direction": "Negative cost difference favors V",
+    "secondary": "Separate fixed-sample policy costs, on_time_ratio, worst_flow_miss, time_excess, satisfied_ratio, per-flow N/M/U, undelivered/late, attempts/retries, full and controller wall cost, BC teacher fit",
+    "aggregation": "First complete cost per path, then average two samples within each external realization; equal mean over32 realizations and3 seeds. No cost of averaged raw outcomes, no packet-level pseudoreplication.",
+    "per_seed": "Every arm/control/mode paired mean, win/tie/loss and all raw32 contrasts; tie tolerance1e-12",
+    "generalization": "RL only: final greedy mean J over32 validation minus same frozen policy mean J over training indices0/25/50/75; 4 training realizations give descriptive noisy gap. Sampled/BC deployment train-validation gap not measured; online training returns are not substitute.",
+    "single_realization_dependence": "For each primary contrast delete index i jointly across all3 seeds; report all32 leave-one-realization means and worst case, share of total benefit at largest positive-benefit realization; zero/negative total share undefined; no renumbering or treating rollout index as device",
+    "intervals": {
+      "method": "Paired percentile bootstrap over32 external realization indices, same draw across all3 seeds; seeds held fixed, not population inference over training randomness",
+      "replicates": 10000,
+      "rng_seed": 2026101602,
+      "primary_intervals": "Two-sided97.5% each (quantiles1.25%,98.75%), Bonferroni family95% for two greedy primary contrasts",
+      "secondary_intervals": "Two-sided95% descriptive, no simultaneous certificate or significance selection"
+    }
+  },
+  "decision": {
+    "primary_point_screen": "For BOTH V-S and V-A0 greedy: mean deltaJ <= -0.0005 (0.05pp), at least2/3 seeds deltaJ < -1e-12, and all32 leave-one-realization means < -1e-12",
+    "supported_exploratory_representation_effect": "Primary point screen AND both adjusted interval upper bounds <0; bounded to this summary, load, seeds and budget",
+    "uncertain": "Point screen passes but interval crosses0 => uncertain, no certified stable effect and no automatic added samples/seeds",
+    "business_costs": [
+      "1-on_time_ratio",
+      "worst_flow_miss",
+      "time_excess",
+      "1-satisfied_ratio"
+    ],
+    "pooled_business_nonregression": "Each cost grand mean V-control <=1e-12 for BOTH A0 and S; separately for greedy and averaged samples. Per-seed and worst-realization deterioration still reported. Empirical mean check, not every-path constraint or population feasibility.",
+    "claim_levels": "J effect may be described with explicit tradeoff if business check fails; practical two-policy advantage requires primary supported effect AND both-mode business check AND both sampled contrasts show negative mean and2/3 beneficial seeds. Failure cannot be relabeled as original terminal feasibility success.",
+    "RL_independent_increment": "No inference from V>A0/S alone. Also compare V vs public teacher/recent/BC, retain their costs and BC fitting limits. These comparisons exploratory; formal general RL superiority remains unestablished in P1.",
+    "BC_fit_for_independent_RL_discussion": "Both training-demo and heldout-teacher-state accuracy >=95% on states with >1 physical action; report actual accuracy and cross-flow subset separately. If below, cannot exclude underfit BC as explanation; no extra fitting.",
+    "V_not_better_than_S": "VQ-specific effect not established; explicit statistics may suffice; close candidate without testing more summary variants",
+    "B": "No P2 budget, applicability analysis only",
+    "positive_result": "Evidence review may recommend separately authorized confirmation; never automatic",
+    "negative_or_single_realization_result": "End this candidate verification; preserve prior stopped branches, no prior removal/small graph repair/new scene/hyperparameter search"
+  },
+  "budget": {
+    "planned_complete_executions": 2188,
+    "maximum_started_executions": 2200,
+    "wall_seconds": 5400,
+    "failed_and_incomplete_starts_count": true,
+    "items": {
+      "technical": 4,
+      "RL_training": 900,
+      "RL_validation_greedy_and_two_samples": 864,
+      "teacher_and_recent_validation": 64,
+      "teacher_demonstrations": 32,
+      "BC_validation_greedy_and_two_samples": 288,
+      "RL_final_greedy_training_reuse": 36
+    },
+    "PPO_actor_updates_total": 3600,
+    "PPO_critic_updates_total": 3600,
+    "BC_actor_updates_total": 1200,
+    "teacher_queries_max": 8320,
+    "teacher_query_detail": "128 technical +4096 demos +4096 validation; no other exact O labels. recent public8-op model queries have bounded per-call nodes<=20000, charged to wall.",
+    "clock": "One cumulative execution-process wall clock starts before technical runtime gate, includes all full executions, teacher/BC, checks, saves and analysis; no pause/reset. Necessary pre-execution implementation does not run environments; its human preparation time separately disclosed.",
+    "stop": "Stop at completion of2188 scheduled executions, first technical error,2200 starts or5400 seconds, whichever first. Watchdog interrupts an overrun path; charge start and retain incomplete status. Unused12 are not permission to add paths/labels or retry.",
+    "no_auto_extend": true
+  },
+  "preserved_status": {
+    "G8_original": false,
+    "G8_claims_closure": true,
+    "old_finite_branch": "STOPPED",
+    "v2": "STOPPED",
+    "terminal_branch": "STOPPED",
+    "new_training_this_turn": false
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "protocol_id": "JF_R20_RL_RECONSTRUCTION_E1B_SOURCE_SCALE_V1",
+  "date": "2026-10-23",
+  "scope": "no-training source-scale optimistic upper-bound screen; not deployment calibration",
+  "sources": {
+    "joint_flow": {
+      "poisson_mean_per_ms": [10, 50],
+      "total_ctu_anchor": 64,
+      "rb_anchor": 4,
+      "inherited_choice_count_per_time_frequency_unit": 16,
+      "event_class": "closed_loop_control_2ms"
+    },
+    "sixgr_work_item": {
+      "cb_pusch_rb_options": [1, 2],
+      "collision_rule": "same time/frequency resource and same DMRS choice: all colliding PUSCHs fail",
+      "retry_rule": "failed contention resolution causes a new CB-UL attempt; not HARQ retransmission",
+      "unknowns": [
+        "CB-PUSCH symbol duration",
+        "deployable DMRS choice count",
+        "configuration/response latency",
+        "receiver miss-detection curve"
+      ]
+    }
+  },
+  "research_coordinates": {
+    "time_frequency_opportunities": [1, 2, 4],
+    "choice_count_per_opportunity": [1, 16],
+    "choice_qualification": {
+      "1": "shared-single-choice conservative lower branch",
+      "16": "Joint Flow F=4,N_CTU=64 inherited research branch; not a 6GR default"
+    },
+    "singleton_detection_probability": [0.5, 0.75, 1.0],
+    "cb_symbols": [2, 7, 14],
+    "cb_symbol_qualification": {
+      "2": "current SU two-symbol accounting coordinate",
+      "7": "Joint Flow mini-slot sensitivity",
+      "14": "full-slot upper sensitivity"
+    },
+    "gross_data_tb_capacity_per_ms": [28, 31],
+    "periodic_messages_due": [1, 2],
+    "incremental_packing_bounds": ["floor", "ceil"]
+  },
+  "accounting": {
+    "data_tb_prb_symbols": 24,
+    "event_payload_tb": 1,
+    "periodic_payload_tb": 1,
+    "incremental_cb_cost_reference": "g=1 is the already-present minimum CB configuration",
+    "event_data_capacity": "gross_data_tb_capacity-periodic_messages_due-incremental_cb_tb_loss",
+    "endpoint": "optimistic necessary bound: detected singleton receives one complete data TB and deterministic one-hop CQF delivery within the registered 2ms class deadline"
+  },
+  "oracle_screen": {
+    "meaning": "non-deployable true-current-population oracle upper bound over the same finite action set",
+    "poisson_tail_bound": 1e-12,
+    "material_oracle_gain_messages_per_ms": 0.1,
+    "material_action_conflict_probability": 0.05,
+    "threshold_qualification": "research admission thresholds: 0.1 message/ms equals 1% of the light mean; 5% prevents isolated-tail witnesses; neither is an SLA"
+  },
+  "decision": {
+    "pass": "material conflict survives both packing bounds in the shared-single-choice branch",
+    "conditional": "material conflict exists only in the inherited 16-choice branch or packing bounds disagree",
+    "stop": "no material source-scale oracle value even under the optimistic endpoint",
+    "next_if_pass_or_conditional": "freeze DMRS/occupancy observability and run causal two-epoch retry-belief screen before any environment or RL"
+  },
+  "budgets": {
+    "wall_clock_seconds": 120,
+    "training_updates": 0,
+    "random_business_episodes": 0,
+    "evaluation_tapes": 0,
+    "confirmation_tapes": 0
+  }
+}

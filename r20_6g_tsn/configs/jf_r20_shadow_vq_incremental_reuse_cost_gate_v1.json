@@ -1,0 +1,58 @@
+{
+  "id": "JF_R20_SHADOW_VQ_INCREMENTAL_REUSE_COST_GATE_V1_20261026",
+  "status": "FROZEN_TARGET_BLIND_EQUIVALENCE_PRESERVING_ARCHITECTURE_GATE",
+  "purpose": "test whether an exact cumulative-ledger incremental shadow plus one shared reconstruction per decision closes the measured cost obstruction",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_cost_observability_v1.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_cost_observability_v1/results.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_actionability_sparse_v1/results.json"
+  ],
+  "architecture": {
+    "incremental_shadow": true,
+    "preserve_cumulative_delivery_drop_and_record_ledgers": true,
+    "share_reconstruction": true,
+    "qualification": "strict implementation successor only; action bank, information, objective and stochastic model unchanged"
+  },
+  "method": {
+    "sample_count": 4,
+    "targets": {"A0": 0.5, "A1": 0.5, "B0": 0.5, "B1": 0.5, "E2": 0.3},
+    "utility_v": 5.0,
+    "same_action_state_projection_for_both_arms": true
+  },
+  "short_arm_parity": {
+    "arrival_periods": 64,
+    "drain_periods": 0,
+    "per_cell_hard_seconds": 60,
+    "maximum_selector_time_ratio": 1.25,
+    "cells": [
+      {"id": "short-beta-no-vq", "arrival_family": "BETA10000", "namespace": "JF_R20_SHADOW_VQ_INCREMENTAL_TECH_SHORT_BETA", "tape": 0, "use_vq": false},
+      {"id": "short-beta-vq", "arrival_family": "BETA10000", "namespace": "JF_R20_SHADOW_VQ_INCREMENTAL_TECH_SHORT_BETA", "tape": 0, "use_vq": true}
+    ]
+  },
+  "full_source_shape": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "per_cell_hard_seconds": 180,
+    "checkpoint_decisions": [64, 256, 512, 768, 1004],
+    "cells": [
+      {"id": "full-beta-no-vq", "arrival_family": "BETA10000", "namespace": "JF_R20_SHADOW_VQ_INCREMENTAL_TECH_FULL_BETA", "tape": 1, "use_vq": false},
+      {"id": "full-poisson-no-vq", "arrival_family": "POISSON10", "namespace": "JF_R20_SHADOW_VQ_INCREMENTAL_TECH_FULL_POISSON", "tape": 2, "use_vq": false}
+    ]
+  },
+  "matrix_projection": {
+    "dynamic_beta_replays": 12,
+    "dynamic_poisson_replays": 4,
+    "dynamic_serial_budget_seconds": 1200,
+    "fixed_beta_replays_not_measured_here": 13,
+    "fixed_poisson_replays_not_measured_here": 2,
+    "qualification": "dynamic serial projection only; fixed baselines and parallel wall clock remain separate"
+  },
+  "execution": {
+    "aggregate_hard_seconds": 420,
+    "business_authorized": false,
+    "business_endpoint_accesses": 0,
+    "training_updates": 0,
+    "next_if_pass": "freeze an independently authorized no-training business comparison; do not open RL",
+    "next_if_fail": "stop this matched CE architecture unless a new measured dominant target emerges"
+  }
+}

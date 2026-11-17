@@ -1,0 +1,38 @@
+{
+  "id": "JF_R20_CROSS_PERIOD_E1_V1_1_20261024",
+  "date": "2026-10-24",
+  "status": "FROZEN_PROSPECTIVE_STRONG_PREHISTORY_REPAIR__NO_TRAINING_OR_CONFIRMATION",
+  "base_config": "r20_6g_tsn/configs/jf_r20_cross_period_e1_v1.json",
+  "supersedes_for_scientific_decision": "JF_R20_CROSS_PERIOD_E1_V1_20261024",
+  "repair_reason": "v1 used a geometry-only alternating single-CB common prehistory that registered no event debt on all 128 probe tapes and produced action variation on only one tape. v1.1 selects the full-calendar common action on tuning tapes only, then freezes it for every counterfactual and independent probe tape.",
+  "unchanged": [
+    "Poisson-10 arrival family and uniform keyed E2/E5 assignment",
+    "event and periodic contracts, p_det=p_data=3/4, response, CQF and hop cell",
+    "fixed four CB units, 28 data opportunities, eight windows and the same geometry-only candidate bank",
+    "one-period lead, candidate effective period, comparators, gates and no-training boundary"
+  ],
+  "common_prehistory_repair": {
+    "selection": "enumerate the same candidate bank as a full-calendar static policy on tuning tapes; choose by minimum periodic timely rate, event timely rate and total periodic timely count with deterministic tie break",
+    "probe_outcomes_used_for_selection": false,
+    "selected_action_then_fixed_for": [
+      "all periods except the registered candidate effective period",
+      "all counterfactual candidate actions",
+      "all tuning and independent probe histories"
+    ]
+  },
+  "development_split": {
+    "namespace": "JF_R20_CROSS_PERIOD_E1_V1_1",
+    "tuning_tapes": [0, 63],
+    "probe_tapes": [64, 191],
+    "evaluation_tapes": [],
+    "confirmation_tapes": []
+  },
+  "execution_bounds": {
+    "candidate_actions_max": 12,
+    "tuning_tapes": 64,
+    "probe_tapes": 128,
+    "wall_clock_seconds": 300,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "JF_R20_RL_SUCCESSOR_E1A0_BOUND_PREFLIGHT_V1_20261024",
+  "parent_contract": "r20_6g_tsn/configs/jf_r20_rl_successor_e1a0_temporal_allocation_v1.json",
+  "purpose": "technical finite-state Bellman and relaxation validation, not source-scale value screening",
+  "wall_clock_cap_seconds": 120,
+  "maximum_expanded_states_per_kernel": 20000,
+  "epochs": 2,
+  "templates": [[4,0,0,0,0,0,0,0], [1,1,1,1,0,0,0,0], [0,0,0,0,0,0,0,4]],
+  "template_rationale": "early, spread, late structural fixtures; subset is NOT an upper bound on all 330 actions",
+  "branches": ["frequency_disjoint_coexistence", "conservative_cb_exclusive"],
+  "response_ticks": [1,2209],
+  "p_det": "3/4",
+  "n_rb": 1,
+  "cqf_phase_ticks": 0,
+  "scenario_atoms": ["two_events_at_zero", "one_event_each_epoch"],
+  "scenario_probabilities": ["1/2", "1/2"],
+  "event_hops": 2,
+  "event_absolute_deadline_tick": 61440,
+  "periodic_fixture": "A0 and B0 at epoch zero, A1 at epoch one; 20 B, one hop, 1 ms deadline",
+  "lagrange_multipliers": ["0","1","2"],
+  "test_scope": {
+    "finite_fixture_policy_optimization": true,
+    "source_scale_business_comparisons": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "formal_a0_execution": false
+  }
+}

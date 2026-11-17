@@ -1,0 +1,110 @@
+{
+  "version": "stage5_v1",
+  "canonical_registry_policy": "G1-G4 source_registry unchanged; this additive Stage5 ledger binds primary PDFs and code",
+  "sources": [
+    {
+      "source_id": "PRIMARY_PDF_FDRS",
+      "path": "C:\\Users\\KPP\\Desktop\\文献\\End-to-end_Flow_Scheduling_Optimization_for_Industrial_5G_and_TSN_Integrated_Networks.pdf",
+      "absolute_path": true,
+      "kind": "primary_paper",
+      "locator": "FDRS PDF p3 Eq3, p4 Algorithm1, p5 comparisons/TableI",
+      "sha256": "049c85d087f07897a2acd86d67cae0776a707925ce56e01431f05dd9357b29fc"
+    },
+    {
+      "source_id": "PRIMARY_PDF_JOINT",
+      "path": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\archive\\paper_versions\\A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems.pdf",
+      "absolute_path": true,
+      "kind": "primary_paper",
+      "locator": "Joint PDF p8 Eq12-16/Algorithm3; p9-11 CMA-PPO",
+      "sha256": "a1493ab58893e48d083226d4236ad8f7f2b522524dd71d2e20c22709dafb2ed4"
+    },
+    {
+      "source_id": "PAPER_JOINT_FLOW",
+      "path": "r20_6g_tsn/docs/assessment_20260930/paper_sources/A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems.txt",
+      "absolute_path": false,
+      "kind": "registered_paper_fulltext",
+      "locator": "A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems",
+      "sha256": "868746b7c98a16d9e3cdbdddebfab5e9a9e219425a27a3379b5bcee9705de809"
+    },
+    {
+      "source_id": "PAPER_FDRS",
+      "path": "r20_6g_tsn/docs/assessment_20260930/paper_sources/End-to-end_Flow_Scheduling_Optimization_for_Industrial_5G_and_TSN_Integrated_Networks.txt",
+      "absolute_path": false,
+      "kind": "registered_paper_fulltext",
+      "locator": "End-to-end_Flow_Scheduling_Optimization_for_Industrial_5G_and_TSN_Integrated_Networks",
+      "sha256": "902ec7284e139fdbd96a78714f69bb2e5ec81d69b195226695e53534f0d2b0ee"
+    },
+    {
+      "source_id": "PAPER_DECAGE",
+      "path": "r20_6g_tsn/docs/assessment_20260930/paper_sources/DecAge_Decentralized_Flow_Scheduling_for_Industrial_5G_and_TSN_Integrated_Networks.txt",
+      "absolute_path": false,
+      "kind": "registered_paper_fulltext",
+      "locator": "DecAge_Decentralized_Flow_Scheduling_for_Industrial_5G_and_TSN_Integrated_Networks",
+      "sha256": "fb1100092ac98c416f0a076217864c7fba0c76d90d9a75af60ab518d2745bb40"
+    },
+    {
+      "source_id": "PAPER_CFAST",
+      "path": "r20_6g_tsn/docs/assessment_20260930/paper_sources/5G Configured Grant Scheduling for Seamless Integration with TSN Industrial Networks.txt",
+      "absolute_path": false,
+      "kind": "registered_paper_fulltext",
+      "locator": "5G Configured Grant Scheduling for Seamless Integration with TSN Industrial Networks",
+      "sha256": "66f6a5726e9677655d3cf5b7423c1d396b880d30a5f5f4ca941613eecd9597cd"
+    },
+    {
+      "source_id": "LEGACY_RADIO",
+      "path": "reproduction/core/mcg_gf_noma_v3.py",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "GBEnhancedMCGGFNOMA/MCGGFNOMANoGB/SCGGFNOMAWithGB/SCGGFNOMA",
+      "sha256": "ea20a46b4c330012388186da1cae0bc2b088ca18b2bc785ca036fd97714c6257"
+    },
+    {
+      "source_id": "LEGACY_CMA",
+      "path": "reproduction/core/cmappo_v3.py",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "CMAPPOAgent/MultiAgentDDQN/PPOConfig",
+      "sha256": "430f9593df7df7c155ddd73c6713a4c50fcfeda298fb5c979512843186dc8b41"
+    },
+    {
+      "source_id": "LEGACY_TSN",
+      "path": "reproduction/core/simulation_v4.py",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "paper_aos_gate_allows; AoSScheduler; StandardCQFScheduler",
+      "sha256": "bcd06f303689fb58b5eb0d8547a6d0662c77070e3e3f051975daa2ff3d5c6f23"
+    },
+    {
+      "source_id": "LEGACY_FIG910",
+      "path": "reproduction/fig910.py",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "aos_priority_order=False; figure entrypoint",
+      "sha256": "5f8476ec25e7b75e94d258ea64144e8c964592644aabd54c4f3198f137fedb08"
+    },
+    {
+      "source_id": "LEGACY_EXTENSIONS",
+      "path": "extensions/legacy_5g/README.md",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "ABP/DBP/f-EDF extension scope",
+      "sha256": "f78e0fb46a951b9a903d0bf39b1f45314b609b1947f652ec477f758c1336e3bf"
+    },
+    {
+      "source_id": "STAGE5_PLAN",
+      "path": "r20_6g_tsn/docs/R16到Rel20_分阶段执行计划_20260930.md",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "Stage5 tasks1-5 and G5",
+      "sha256": "685a6821c67bb3ac58d012ae5174070ce3deba0625c8f65d446ba70aa1efc737"
+    },
+    {
+      "source_id": "BASELINE_REVIEW_OLD",
+      "path": "docs/reports/FDRS与JointFlow对照及虚拟队列创新评估_20260928.md",
+      "absolute_path": false,
+      "kind": "local_code_or_plan",
+      "locator": "FDRS/Joint/DecAge action-space distinction",
+      "sha256": "ae8f45196024b778ebefc2777c7d90723572b15939e8aa4a1b59adbd5caf654c"
+    }
+  ]
+}

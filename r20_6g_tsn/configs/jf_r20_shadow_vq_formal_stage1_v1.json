@@ -1,0 +1,100 @@
+{
+  "id": "JF_R20_SHADOW_VQ_FORMAL_STAGE1_V1_20261026",
+  "status": "FROZEN_PROSPECTIVE_NO_TRAINING_VQ_CONDITIONAL_INCREMENT__SEPARATE_HASH_AUTHORIZATION_REQUIRED",
+  "purpose": "test the conditional increment of causal estimated-service debt in the cost-matched four-scenario non-learning CE controller",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_cost_matched_ce_reduced_v1.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_actionability_sparse_v1/results.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_incremental_reuse_cost_gate_v1/results.json",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_full_matrix_cost_closure_v1/results.json"
+  ],
+  "business_matrix": {
+    "development": {
+      "namespace": "JF_R20_SHADOW_VQ_CE_RED_V1_DEV",
+      "tapes": [47000],
+      "fixed_actions": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "dynamic_methods": ["no_vq", "vq_v1", "vq_v5", "vq_v20"],
+      "complete_replays": 13
+    },
+    "beta_probe": {
+      "namespace": "JF_R20_SHADOW_VQ_CE_RED_V1_BETA",
+      "tapes": [48000, 48001, 48002, 48003],
+      "methods": ["frozen_fixed", "no_vq", "selected_vq"],
+      "complete_replays": 12,
+      "mechanism_epoch": -1
+    },
+    "poisson_control": {
+      "namespace": "JF_R20_SHADOW_VQ_CE_RED_V1_POISSON",
+      "tapes": [49000, 49001],
+      "methods": ["frozen_fixed", "no_vq", "selected_vq"],
+      "complete_replays": 6,
+      "mechanism_epoch": -1
+    },
+    "maximum_complete_replays": 31
+  },
+  "method_contract": {
+    "sample_count": 4,
+    "utility_v_candidates": [1.0, 5.0, 20.0],
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "development_target": "rho_c=max(0,R_fixed_dev_c-0.001)",
+    "development_vq_selection": "among VQ candidates satisfying five-class no-harm versus the frozen fixed action, maximize all-class timely rate; exact ties prefer larger V",
+    "no_eligible_vq_candidate": "stop after development; do not read primary or control tapes",
+    "no_vq_objective": "maximize projected all-class timely deliveries",
+    "vq_objective": "maximize sum_c (V+Z_c) times projected timely deliveries of class c",
+    "action_bank": "unchanged nine profile-pair actions",
+    "projection": "four common stratified public scenarios with causal virtual CQF projection",
+    "shadow_architecture": "exact cumulative-ledger incremental shadow with one shared reconstruction per decision",
+    "information": "periodic calendar plus source-known event intensity, local decode history and static CQF rules only"
+  },
+  "shadow_h2": {
+    "belief_quantiles": [0.25, 0.75],
+    "second_stage_samples": 4,
+    "parallel_workers": 1,
+    "qualification": "legacy callback fields required by the shared simulator; the registered controller is one-step matched CE"
+  },
+  "mechanism_diagnostic": {
+    "shadow_ce_samples": 4,
+    "enabled": false
+  },
+  "gates": {
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "event_class": "E2",
+    "maximum_class_timely_rate_loss_vs_fixed": 0.001,
+    "vq_e2_gain_vs_no_vq_minimum": 0.005,
+    "vq_e2_gain_one_sided_95pct_lower_bound": "greater_than_zero",
+    "vq_total_gain_vs_fixed_one_sided_95pct_lower_bound": "greater_than_zero",
+    "no_vq_total_gain_vs_fixed": "strictly_positive",
+    "minimum_fraction_of_positive_no_vq_total_gain_retained": 0.5,
+    "vq_changes_at_least_one_beta_action": true,
+    "estimated_debt_changes_at_least_one_beta_action_ranking": true,
+    "bootstrap_block_epochs": 20,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed_e2": 2026102601,
+    "bootstrap_seed_total": 2026102602,
+    "primary_authority": "Beta only; Poisson is a non-rescuing control report",
+    "claim_if_pass": "conditional VQ increment for this cost-matched non-learning controller only"
+  },
+  "execution": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "measured_31_replay_serial_projection_seconds": 1320.6272762002336,
+    "hard_wall_clock_seconds": 1800,
+    "cooperative_shutdown_guard_seconds": 120,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_shadow_vq_formal_stage1_v1/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_shadow_vq_formal_stage1_v1/results.json",
+    "failure_path": "r20_6g_tsn/artifacts/jf_r20_shadow_vq_formal_stage1_v1/failure.json",
+    "partial_replay_checkpointing": false,
+    "business_authorized": false,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  },
+  "if_pass": "authorize a separate learning-value protocol; do not train from this result alone",
+  "if_fail": "stop this shadow-profile VQ successor before learning or RL",
+  "still_forbidden": [
+    "reuse of V6 or predecessor gate tapes",
+    "coverage-stress, evaluation or confirmation access",
+    "changing methods, endpoints, gates, targets or splits after outcomes",
+    "extending the 1800 second wall after execution starts",
+    "learning or RL training"
+  ]
+}

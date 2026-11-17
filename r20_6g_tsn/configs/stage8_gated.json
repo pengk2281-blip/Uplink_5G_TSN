@@ -1,0 +1,21 @@
+{
+  "id": "STAGE8C-GATED-LAST-AUDIT-v1",
+  "scope": "all 16 archived development F/B configurations; all 7 strict SLA-FNT included; I archival reference only",
+  "census_CRN": [0,1,2],
+  "root_CRN": 0,
+  "label_CRN": [0,1,2],
+  "root_sampling": "8 lowest SHA256(id|tick|Gated-prospective-v1) per configuration, independent of outcomes",
+  "max_roots_per_config": 8,
+  "all_free_actions": true,
+  "continuation": "frozen B4 structured teacher to complete FLUSH",
+  "legacy_labels": "387 archived 4K roots, secondary retrospective reclassification only, not prospective validation",
+  "primary_metrics": ["on_time_ratio","average_excess","satisfied_ratio","worst_flow_miss","time_excess"],
+  "stable_difference": {"on_time_ratio":"1/1000","average_excess":"1/1000","satisfied_ratio":"1/1000","worst_flow_miss":"1/1000","time_excess":"1/10000"},
+  "actionable": {"core_SLA_improvement":"1/1000","on_time_loss_cap":"1/100","other_SLA_harm_cap":"0","availability_harm_cap":"0","all_3_CRN_same_direction":true},
+  "freedom_gate": {"min_free_windows":1000,"min_SFR":"1/100","min_actionable_roots":20,"min_configs":3,"must_include_F":true,"repeat_type_roots":8,"repeat_type_configs":2,"C1_all_retained_safe_required":true},
+  "predictability": {"protocol":"leave one configuration out; root actions/CRN grouped","minimum_pairs":20,"minimum_each_sign":5,"minimum_configs":3,"accuracy":"7/10","balanced_accuracy":"13/20","majority_advantage":"1/10","fixed_menu":["margin","Z","G","G6","retry","slack","EWMA"]},
+  "training_if_all_gates_pass": {"seeds":[42,7,19],"episodes":6,"epochs":2,"minibatch":128,"learning_rate":0.001,"model":"unchanged 4N 27-action +27-pool, 54->32->16->1; exact same critic","reward":"unchanged 4N on-time - mean average cost - mean time normalized cost","guidance":"4N CE schedule 1.0->0.2; only masked admissible teacher targets; no scalar hard deletion","train":"all non-class-separated F/B configurations","validation":"all class-separated F/B configurations","BC":"same network, teacher data and update budget; reward-free","checkpoints":"last only, no selection"},
+  "non_inferiority":{"on_time_ratio":0.01,"average_excess":0.005,"worst_flow_miss":0.01,"time_excess":0.0001,"satisfied_ratio":0.0},
+  "RL_success":{"primary_SLA_improvement":0.001,"validation_configs":2,"all_seeds":true,"must_beat":["F1","F2","F3","BC"],"no_structural_error":true,"no_new_SLA_harm":true},
+  "forbidden":["new reward/critic/VQ/O/H/kernel","held-out before branch sealed","V3","result-driven set or threshold repair","extra seeds/episodes","new route after this branch"]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "JF_R20_CONSTRAINED_E2E_ACTION_VALUE_BOUND_EXECUTION_AUTHORIZATION_V1_20261025",
+  "authorized": true,
+  "scope": "single_no_training_constrained_e2e_action_value_bound",
+  "authorization_basis": "user explicitly requested recording the constrained end-to-end delivery objective and executing the recommended no-training action-value gate",
+  "protocol": "r20_6g_tsn/configs/jf_r20_constrained_e2e_action_value_bound_v1.json",
+  "protocol_sha256": "976c3cdaa389023cd7d1837114d221c215085e21891963d105fa11722ba350eb",
+  "runner": "r20_6g_tsn/research/jf_r20_constrained_e2e_action_value_bound_v1.py",
+  "runner_sha256": "090d07dace3c2b348d0bd5b7d4fa463123c85780089ddf4b218948f33b39324b",
+  "bound_files": {
+    "r20_6g_tsn/configs/jf_r20_constrained_e2e_delivery_successor_e0_v1.json": "8ab14e28c14d2adf8f564458b3d2d5ac03d96ce1a19fbd76c14b512383d57674",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json": "74ac1842d22712314c5f5e389cf7ce6d5d8fce1095080588b21da4ccb743b648",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_comparator_amendment_v1.json": "8229dbda396605bcc40bb1bc079f65d6b2c3e60232d5ea7897508073973d5033",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_population_contract_v1.json": "5a6172f1d889ec2f069fa0fb2496d74714d9b39fb2cc6d244146b485eff957a1",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json": "f1fa6421424d385dd58d67e158929a58db8de643e98ab35f5cb54c2ced26def2",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json": "69df6c11c4b33bf433f298bd75cad19b1e293a163a5e8912e96c9f3d12b95c04",
+    "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_separability_v1/results.json": "b2fcbd4a0e567724f03f833afc8bdfaeb627b89d4d0d254bd1513c94af6455f2",
+    "r20_6g_tsn/research/jf_r20_channel_aware_profile_formal_stage1_v1.py": "907a12d2ed365c087512b1ce3abff83f684551ad59bcfb51d4db9fc670f170c2"
+  },
+  "allowed": {
+    "development_tapes": 2,
+    "beta_probe_tapes": 4,
+    "poisson_control_tapes": 2,
+    "complete_replays": 72,
+    "hard_wall_clock_seconds": 1200,
+    "training_updates": 0,
+    "vq_controller_evaluations": 0,
+    "evaluation_or_confirmation_accesses": 0
+  },
+  "forbidden": [
+    "protocol or runner edits after this receipt",
+    "evaluation or confirmation access",
+    "VQ evaluation or learning",
+    "retry with changed endpoint, contract, action, tape or gate after seeing results"
+  ]
+}

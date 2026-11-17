@@ -1,0 +1,247 @@
+{
+  "id": "PROSPECTIVE-DEVELOPMENT-V2-RESOLUTION-v2",
+  "status": "frozen configuration; NOT generated or trained",
+  "title": "面向6G-TSN混合流的虚拟队列引导强化学习调度研究",
+  "reasons": [
+    "Class A N=8 grid is 12.5pp, coarser than epsilon=.1",
+    "Report-cycle-scale outages dominate a short availability denominator"
+  ],
+  "horizon_ticks": 39321600,
+  "horizon_ms": 1280,
+  "stop_arrivals_at": 39321600,
+  "class_A": {
+    "payload_bytes": 20,
+    "period_ticks": 61440,
+    "deadline_ticks": 30720,
+    "epsilon": "1/10",
+    "survival_ticks": 61440,
+    "eta_time": "1/10000",
+    "N_if_full_horizon": 640
+  },
+  "class_B": {
+    "payload_bytes": 20,
+    "period_ticks": 122880,
+    "deadline_ticks": 30720,
+    "epsilon": "1/5",
+    "N_if_full_horizon": 320
+  },
+  "historical_B_epsilon": "1/10 UNCHANGED; not used in new mixed contract",
+  "generation_rule": "Per-flow fixed phase+integer k*period while generation<H. Recovery B1/B2 activate [320ms,832ms) at 4ms period; primary A0/B0 continue. Stable scenario/flow/k packet IDs.",
+  "failure_rule": "Frozen iid attempt p=.1 model; packet-ID and attempt-index keyed exogenous outcomes using each existing family trace_seed; independent of action order.",
+  "scenarios": [
+    {
+      "id": "prospective-v2/dev-normal",
+      "source_family": "dev-normal",
+      "source_family_sha": "3fd3e955d21833733c09b737d2339e3923da7d073c1d96dccdbe1c259ce7ba06",
+      "trace_seed": 63001,
+      "contracts": [
+        {
+          "flow_id": "A0",
+          "contract": "A"
+        },
+        {
+          "flow_id": "B0",
+          "contract": "B"
+        }
+      ],
+      "phase_ticks": 0,
+      "arrival_rule": "Each declared flow follows its fixed Class A/B contract period. Recovery-family extra flows are event-activated during [320ms,640ms), then stop; primary flows continue. No outcome-driven arrivals.",
+      "recovery_burst_interval_ticks": null
+    },
+    {
+      "id": "prospective-v2/dev-phase",
+      "source_family": "dev-phase",
+      "source_family_sha": "6631525ce3f2c6cd3ec4184f4be17bb98a8a0ab009c01e5181fa9bc332fbc122",
+      "trace_seed": 63002,
+      "contracts": [
+        {
+          "flow_id": "A0",
+          "contract": "A"
+        },
+        {
+          "flow_id": "B0",
+          "contract": "B"
+        }
+      ],
+      "phase_ticks": 512,
+      "arrival_rule": "Each declared flow follows its fixed Class A/B contract period. Recovery-family extra flows are event-activated during [320ms,640ms), then stop; primary flows continue. No outcome-driven arrivals.",
+      "recovery_burst_interval_ticks": null
+    },
+    {
+      "id": "prospective-v2/dev-joint",
+      "source_family": "dev-joint",
+      "source_family_sha": "938144035a006d699b0d932aff8657e43b761acff0cb8970ac348ae31297b733",
+      "trace_seed": 63003,
+      "contracts": [
+        {
+          "flow_id": "A0",
+          "contract": "A"
+        },
+        {
+          "flow_id": "B0",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B1",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B2",
+          "contract": "B"
+        }
+      ],
+      "phase_ticks": 0,
+      "arrival_rule": "Each declared flow follows its fixed Class A/B contract period. Recovery-family extra flows are event-activated during [320ms,640ms), then stop; primary flows continue. No outcome-driven arrivals.",
+      "recovery_burst_interval_ticks": null
+    },
+    {
+      "id": "prospective-v2/dev-availability",
+      "source_family": "dev-availability",
+      "source_family_sha": "68e46180d12625f1be3db5c26a40b240960d011487be271546706467acd39a39",
+      "trace_seed": 63004,
+      "contracts": [
+        {
+          "flow_id": "A0",
+          "contract": "A"
+        },
+        {
+          "flow_id": "B0",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B1",
+          "contract": "B"
+        }
+      ],
+      "phase_ticks": 1024,
+      "arrival_rule": "Each declared flow follows its fixed Class A/B contract period. Recovery-family extra flows are event-activated during [320ms,640ms), then stop; primary flows continue. No outcome-driven arrivals.",
+      "recovery_burst_interval_ticks": null
+    },
+    {
+      "id": "prospective-v2/dev-recovery",
+      "source_family": "dev-recovery",
+      "source_family_sha": "4f3d921069ded54c9f727445634c02cf5e961e09c6586dc04421f19e504a5eb9",
+      "trace_seed": 63005,
+      "contracts": [
+        {
+          "flow_id": "A0",
+          "contract": "A"
+        },
+        {
+          "flow_id": "B0",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B1",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B2",
+          "contract": "B"
+        }
+      ],
+      "phase_ticks": 0,
+      "arrival_rule": "Primary flows use fixed Class A/B periods over the full horizon. B1 and B2 use their unchanged 4ms Class B period ONLY during [320ms,832ms); each contributes 128 packets. No outcome-driven arrivals.",
+      "recovery_burst_interval_ticks": [
+        9830400,
+        25559040
+      ],
+      "transient_B_packet_count": 128
+    },
+    {
+      "id": "prospective-v2/dev-stress",
+      "source_family": "dev-stress",
+      "source_family_sha": "cd2b04c2bc20f30708b29f395b597fde1b28c297b837b1aa741ad8feea66291a",
+      "trace_seed": 63006,
+      "contracts": [
+        {
+          "flow_id": "A0",
+          "contract": "A"
+        },
+        {
+          "flow_id": "A1",
+          "contract": "A"
+        },
+        {
+          "flow_id": "B0",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B1",
+          "contract": "B"
+        },
+        {
+          "flow_id": "B2",
+          "contract": "B"
+        }
+      ],
+      "phase_ticks": 2048,
+      "arrival_rule": "Each declared flow follows its fixed Class A/B contract period. Recovery-family extra flows are event-activated during [320ms,640ms), then stop; primary flows continue. No outcome-driven arrivals.",
+      "recovery_burst_interval_ticks": null
+    }
+  ],
+  "policy_seeds": [
+    42,
+    7
+  ],
+  "episodes_per_seed": 6,
+  "deterministic_episode_assignment": [
+    "prospective-v2/dev-normal",
+    "prospective-v2/dev-phase",
+    "prospective-v2/dev-joint",
+    "prospective-v2/dev-availability",
+    "prospective-v2/dev-recovery",
+    "prospective-v2/dev-stress"
+  ],
+  "training_budget": {
+    "episodes_total": 12,
+    "scheduled_opportunities_per_full_episode": 2560,
+    "comment": "Longer episode increases decision samples; prospective design only, not an extension or rerun of old evidence.",
+    "training_mechanism": "Existing frozen Stage8C-4 optimizer settings remain the reference. New policy objective/interface requires separate approval; this contract authorizes no training."
+  },
+  "reward_state_action_H_guidance": "unchanged; no new SLA threshold bonus",
+  "measurement": {
+    "packet_metric": "all generated packets after FLUSH",
+    "time_metric": "Integrate to canonical cycle boundary at max(H,last physical accounting event); release report delay excluded from time denominator. Require future implementation proof.",
+    "raw_window_duration_recorded": true,
+    "tail_FLUSH_preserved": true,
+    "confidence_method": "Report per-seed paired effects and intervals; no significance claim from grid size alone"
+  },
+  "metrics": {
+    "primary": [
+      "overall_on_time",
+      "worst_flow_miss",
+      "positive_average_SLA_excess",
+      "positive_time_unavailability_excess",
+      "SLA_satisfied_flow_ratio"
+    ],
+    "secondary": [
+      "fairness",
+      "tail_delay",
+      "raw_Z_Y",
+      "opportunity_regret",
+      "recovery"
+    ]
+  },
+  "future_ablations": [
+    "A0 PPO",
+    "A1 PPO+H",
+    "A2 H+basic Z",
+    "A3 H+heterogeneous VQ",
+    "A4 H+VQ+Ohat/fallback",
+    "A5 structured VQ-guided RL",
+    "EWMA+same Ohat",
+    "cumulative+same Ohat"
+  ],
+  "prerequisites": [
+    "C-O gate passed",
+    "Ohat and fallback interface frozen",
+    "training objective approved separately",
+    "no held-out use for development"
+  ],
+  "certification_policy": "The six existing certification traces remain byte-identical and unopened. Their potential finite-horizon resolution problem requires a separate certification protocol review; V2 does not replace them.",
+  "training_authorized": false,
+  "previous_version_sha256": "7e977487c3c1ed38207983dd88b0d9d050eed4bbe87b7af946c2e5939f3803cf",
+  "resolution_correction_reason": "v1 320ms burst produced only 80 transient B packets (1.25pp grid). 512ms produces 128 (.78125pp), meeting the predeclared <=1pp grid. No model or policy result motivated this correction.",
+  "all_declared_flows_N_at_least_100": true
+}

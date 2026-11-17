@@ -1,0 +1,25 @@
+{
+  "id": "G8-MECHANISM-DIAG-v1",
+  "purpose": "Diagnosis only; frozen 83-case evaluation suite is not changed",
+  "policy_seeds": [42, 7, 19],
+  "trace_seeds": [401, 402, 403],
+  "variants": ["A", "A_pad", "B", "C", "C_calibrated"],
+  "batches": 32,
+  "retraining": false,
+  "definitions": [
+    {"name": "feasible_multiflow", "flows": 2, "period_ms": 4, "deadlines_ticks": [30720, 30720], "p": 0},
+    {"name": "sustained_slot_contention", "flows": 2, "period_ms": 4, "deadlines_ticks": [23040, 23040], "p": 0},
+    {"name": "burst_three_flows", "flows": 3, "period_ms": 4, "deadlines_ticks": [30720, 30720, 30720], "p": 0},
+    {"name": "mixed_deadline_pressure", "flows": 3, "period_ms": 2, "deadlines_ticks": [30720, 61440, 61440], "p": 0.1},
+    {"name": "high_failure_pressure", "flows": 2, "period_ms": 4, "deadlines_ticks": [30720, 30720], "p": 0.7},
+    {"name": "CQF_unfavorable_sustained", "flows": 1, "period_ms": 4, "deadlines_ticks": [30720], "p": 0, "forced_retry": true, "cqf_phase_ticks": 2639},
+    {"name": "persistent_double_failure", "flows": 1, "period_ms": 4, "deadlines_ticks": [30720], "p": 1},
+    {"name": "sustained_overload", "flows": 3, "period_ms": 1, "deadlines_ticks": [30720, 30720, 30720], "p": 0}
+  ],
+  "counterfactual_debts": [0, 2, 14.4],
+  "long_term_diagnostic_metrics": ["per_flow_miss_ratio", "worst_flow_miss_ratio", "proxy_debt_end", "proxy_debt_growth", "squared_debt", "cumulative_violation_rate"],
+  "identifiability_objectives": ["actual_total_on_time_count", "maximum_per_flow_proxy_debt"],
+  "prototype": "causal maximum candidate-flow debt priority with deadline tie-break; no RL update",
+  "source_classification": "predeclared research counterexamples, not standard traffic/profile values",
+  "interpretation": "Report every case and negative result. Prototypes cannot satisfy G8 or establish neural policy superiority."
+}

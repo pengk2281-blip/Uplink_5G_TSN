@@ -1,0 +1,54 @@
+{
+  "id": "JF_R20_VQ_SU_OPTIMIZER_COST_PREFLIGHT_V1",
+  "date": "2026-10-23",
+  "status": "READY_TARGET_BLIND_TECHNICAL_TIMING__NO_BUSINESS_OBJECTIVE",
+  "scope": "Measure naive full-calendar replay cost for S0/S1 without computing timely rates, Pareto frontiers, controller value, or training",
+  "parents": [
+    "jf_r20_vq_su_static_pareto_protocol_v1.json",
+    "jf_r20_vq_su_causal_reclaim_v1.json"
+  ],
+  "technical_fixture": {
+    "arrival_period_horizons": [4, 16, 64],
+    "drain_periods": 5,
+    "events_per_arrival_period": 10,
+    "event_payload_bytes": 20,
+    "event_classes": [
+      {"id": "emergency_stop", "deadline_periods": 1},
+      {"id": "closed_loop_control", "deadline_periods": 2},
+      {"id": "level_alarm", "deadline_periods": 5}
+    ],
+    "event_hop_count": 2,
+    "periodic_flows": "registered A0/A1/B0/B1 periods, phases, 20-byte payload, 1 ms deadline, one hop",
+    "outcomes": "deterministic target-blind access hash, detection success, and data success; no result is interpreted as business performance",
+    "qualification": "fixed structural timing fixture, not a sampled development/evaluation business tape"
+  },
+  "sampling": {
+    "actions_per_cell": 16,
+    "selection": "deterministic equally spaced indices over the complete aggregate action menu including both endpoints",
+    "cells": "28/31 resource branches crossed with no-reclaim/causal-reclaim",
+    "warmup": "one untimed shortest-horizon replay before each cell"
+  },
+  "extrapolation": {
+    "formal_arrival_periods": 1000,
+    "formal_drain_periods": 5,
+    "s0_calendar_count": "complete aggregate action count for the resource branch",
+    "s1_calendar_count": "four times the S0 count for one complete coordinate sweep",
+    "rate": "maximum observed seconds per action-period across registered horizons in the same cell",
+    "qualification": "linear diagnostic projection only; queue growth, development tapes, inference, and parallel overhead can make formal cost larger"
+  },
+  "decision": {
+    "wall_clock_cap_seconds": 1200,
+    "naive_replay_stop": "if the projected S0 cost for even one 1005-period technical tape exceeds the cap in either resource branch or reclaim mode",
+    "if_stop": "do not reduce baselines or claim RL complexity value; build a factorized/shared-replay static evaluator and re-preflight",
+    "if_within_cap": "run one bounded full-length target-blind replay pilot before freezing S0/S1 budgets"
+  },
+  "execution_bounds": {
+    "technical_calendar_replays": 192,
+    "business_traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

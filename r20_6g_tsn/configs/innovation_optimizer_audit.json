@@ -1,0 +1,22 @@
+{
+  "id": "INNOVATION-E4-FROZEN-OPTIMIZER-AUDIT-20261007",
+  "variants": ["B4", "B5", "B6"],
+  "seeds": [42, 7, 19],
+  "checkpoint": 6,
+  "teacher_rows": 7680,
+  "roots": "all 74 sealed E2 roots, including 72 errors and 2 controls",
+  "dtype": "float64",
+  "threads": 1,
+  "direction_zero_tolerance": 1e-12,
+  "numeric_identity_tolerance": 1e-10,
+  "directions": ["E3_negative_full_static_CE", "negative_last_sampled_static_component_at_final_parameters", "stored_last_Adam_operator_projected_at_final_parameters", "hypothetical_next_Adam_with_only_original_scaled_full_static_component"],
+  "last_sampler": "replay original CPU teacher sampler RNG only; verify checkpoint3 and checkpoint6 RNG bytes",
+  "coefficients": "B4 original final lambda/2, B5 original half+half static CE, B6 original static CE/2",
+  "last_Adam": "post-step moments yield the last Adam algebraic vector, not exact recovery of previous parameters or its full gradient",
+  "next_Adam": "one algebraic calculation on cloned moments and original gradient clipping, no optimizer call or parameter update",
+  "raw_own_trajectory_gradients": "unavailable in saved aggregate trajectory files; do not invent PPO/own CE reconstruction",
+  "policy_updates": 0,
+  "environment_steps": 0,
+  "held_out_reads": 0,
+  "forbidden": ["training or simulation replay", "new loss/reward/critic/architecture", "new trajectories", "hyperparameter changes", "checkpoint selection", "certification numerical reads", "V3", "8C-5", "RL success claim from a gradient projection"]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_INF_SRS_CONTRACT_V1_20261024",
+  "purpose": "target-blind InF scenario and causal SRS-aging observation contract",
+  "decision_scope": "technical observation feasibility only; no BLER, traffic, deadline, policy or reward evaluation",
+  "sources": {
+    "inf": "3GPP TR 38.901 V19.1.0 clauses 7.2, 7.4 and 7.8.4",
+    "srs_semantics": "3GPP TS 38.331 V19.1.0 SRS-Config and SRS-PeriodicityAndOffset",
+    "six_gr": "3GPP TR 38.760-1 draft 0.5.0: SRS baseline for UL CSI; realistic estimation, overhead and channel aging must be reported"
+  },
+  "common_radio": {
+    "carrier_frequency_ghz": 4.0,
+    "bandwidth_mhz": 20,
+    "subcarrier_spacing_khz": 30,
+    "slot_duration_ms": 0.5,
+    "control_epoch_ms": 1.0,
+    "configuration_lead_epochs": 1,
+    "mobility_kmh": {
+      "primary": 3.0,
+      "sensitivities": [0.0, 30.0]
+    }
+  },
+  "geometry": {
+    "type": "single_aNB_controlled_slice_of_Inf_not_full_7_8_7_calibration",
+    "hall_length_m": 300.0,
+    "hall_width_m": 150.0,
+    "hall_height_m": 10.0,
+    "anb_xy_m": [150.0, 75.0],
+    "ue_distribution": "uniform horizontal with minimum 2D aNB distance 1 m",
+    "ue_height_m": 1.5,
+    "inter_cell_interference": "unresolved_before_business_E1",
+    "rationale": "the hall is the TR 38.901 InF-DL calibration hall and all scenario branches reuse it to avoid confounding channel family with geometry; one central aNB preserves the registered project scope and is explicitly not the 18-BS calibration"
+  },
+  "scenario_branches": [
+    {
+      "id": "primary_inf_dl",
+      "scenario": "InF-DL",
+      "role": "primary",
+      "clutter_density_fraction": 0.60,
+      "clutter_height_m": 6.0,
+      "clutter_size_m": 2.0,
+      "anb_height_m": 1.5,
+      "source_relation": "dense-clutter low-BS branch; numerical clutter values follow TR 38.901 large-scale calibration"
+    },
+    {
+      "id": "sensitivity_inf_sl",
+      "scenario": "InF-SL",
+      "role": "sparse-clutter sensitivity",
+      "clutter_density_fraction": 0.20,
+      "clutter_height_m": 2.0,
+      "clutter_size_m": 10.0,
+      "anb_height_m": 1.5,
+      "source_relation": "sparse-clutter low-BS branch; numerical clutter values follow TR 38.901 large-scale calibration"
+    },
+    {
+      "id": "sensitivity_inf_dh",
+      "scenario": "InF-DH",
+      "role": "high-BS sensitivity",
+      "clutter_density_fraction": 0.60,
+      "clutter_height_m": 6.0,
+      "clutter_size_m": 2.0,
+      "anb_height_m": 8.0,
+      "source_relation": "dense-clutter high-BS branch; numerical clutter values follow TR 38.901 large-scale calibration"
+    }
+  ],
+  "srs_contract": {
+    "type": "periodic_network_side_measurement",
+    "period_slots": [1, 2, 4],
+    "period_ms": [0.5, 1.0, 2.0],
+    "primary_period_slots": 2,
+    "sample_value": "per-profile or per-RB UL SINR estimate at the last completed SRS before the decision boundary",
+    "timestamp_and_age_visible": true,
+    "decision_time_age_ms": "derived from schedule and phase; no future SRS",
+    "application_time_age_ms": "decision_time_age plus the frozen 1 ms configuration lead",
+    "quantization_primary": "identity/no additional artificial quantization for the optimistic technical screen",
+    "estimation_error_primary": "zero at the SRS sample time, explicitly an optimistic upper bound and not a deployable-estimator claim",
+    "online_forbidden": [
+      "current SINR at action application",
+      "future channel realization",
+      "unreported event population",
+      "offline LOS/NLOS or hidden clutter state unless separately exposed by a registered estimator"
+    ]
+  },
+  "aging_model": {
+    "purpose": "target-blind information-retention diagnostic, not the business channel generator",
+    "model": "isotropic Jakes temporal correlation J0(2*pi*f_D*tau)",
+    "doppler_hz": "speed_mps*carrier_hz/c",
+    "age_bounds": "application age in [lead, lead+period), conservatively report both endpoints",
+    "interpretation": "correlation does not equal BLER or achievable gain and is not used as an admission threshold"
+  },
+  "unresolved_before_business_E1": [
+    "realistic SRS channel-estimation error or an auditable receiver implementation",
+    "SRS time-frequency overhead sharing the fixed PRB-symbol ledger",
+    "absolute UL link budget including UE power, aNB noise figure, antenna gains and inter-cell interference",
+    "finite profile treatment for large EESM CBS-curve quantization gaps"
+  ],
+  "execution_limits": {
+    "business_replays": 0,
+    "training_updates": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

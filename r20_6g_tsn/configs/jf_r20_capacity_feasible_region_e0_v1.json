@@ -1,0 +1,129 @@
+{
+  "id": "JF_R20_CAPACITY_FEASIBLE_REGION_E0_V1_20261024",
+  "date": "2026-10-24",
+  "status": "SYMBOLIC_SOURCE_CONSTRAINED_REGION_CLOSED__NUMERIC_MAIN_POINT_BLOCKED",
+  "scope": "Prospective E0 capacity-domain contract only. It is not a calibrated deployment point, business-value experiment, controller comparison, parameter search, or training authorization.",
+  "parents": [
+    "r20_6g_tsn/configs/jf_r20_vq_parameter_precedence_v1.json",
+    "r20_6g_tsn/docs/THESIS_JF_R20_RL_SUCCESSOR_E1S_SOURCE_MAPPING_AUDIT_20261023.md",
+    "r20_6g_tsn/docs/THESIS_JF_R20_RL_VALUE_STATUS_AND_NEXT_E0_REVIEW_20261024.md"
+  ],
+  "source_fixed": {
+    "radio_profile": "Current adopted Rel-20/6GR research profile remains TDD, 30 kHz SCS and 20 MHz; this E0 does not reopen SCS selection.",
+    "cb_pusch": {
+      "prbs_per_physical_opportunity": [1, 2],
+      "modulation": "QPSK",
+      "collision_key": "same time-frequency opportunity and same DMRS/choice",
+      "failure_semantics": "all colliding PUSCH transmissions fail under the registered conservative abstraction",
+      "source": "Rel-20/6GR R2-2606038 as registered by jf_r20_vq_parameter_precedence_v1.json"
+    },
+    "traffic": {
+      "poisson_light_mean_new_arrivals_per_1ms_epoch": 10,
+      "beta": {"alpha": 3, "beta": 4, "episode_devices": [10000, 50000]},
+      "event_deadlines_ms": [1, 2, 5],
+      "qualification": "Published Joint Flow benchmark family, not a Rel-20 default or measured deployment distribution."
+    },
+    "periodic_extension": {
+      "application_payload_bytes": 20,
+      "l2_pdu_bytes": 32,
+      "deadline_ms": 1,
+      "periods_ms": [2, 4],
+      "qualification": "Rel-20 payload/deadline anchor plus the registered M0 period contract."
+    }
+  },
+  "coordinates": {
+    "G": "Number of physical time-frequency CB opportunities in one epoch; each consumes PRB-symbols.",
+    "s": "DMRS/choice count inside each physical opportunity; it changes collision and receiver work but is not charged a second time as PRB-symbols.",
+    "Q": "Total uniform collision choices, Q=G*s only under the registered uniform-choice abstraction.",
+    "r": "Aggregate CB attempt rate per epoch including new attempts and retries.",
+    "p_det": "Conditional singleton-detection probability p_det(G,s,radio); source-unqualified until a PHY/source curve is registered.",
+    "b_blind": "Receiver blind-decode/detection work per physical opportunity as a function of s; source-unqualified.",
+    "n_symbol": "CB duration in OFDM symbols; source-unqualified. The historical two-symbol branch is a research template, not a protocol default.",
+    "D": "Orthogonal data-TB opportunities per epoch under the selected fixed data profile.",
+    "p_data": "Per-attempt data success model; source-unqualified and not equal to the Rel-20 end-to-end reliability target.",
+    "L_cfg_L_rsp_L_cqf": "Configuration lead, response/retry and CQF path timing coordinates used by deadline feasibility."
+  },
+  "analytic_constraints": {
+    "discovery_mean": "mu_disc(r;Q,p_det)=r*exp(-r/Q)*p_det under independent uniform choice",
+    "discovery_capacity": "sup_r mu_disc=Q*p_det/e, attained at r=Q",
+    "discovery_stability_necessary": "lambda_new < Q*p_det/e; retries increase r and do not relax this necessary condition",
+    "poisson10_threshold": {
+      "required_Q_times_p_det_strictly_greater_than": 27.18281828459045,
+      "derivation": "10*e"
+    },
+    "initial_arrival_singletons": "lambda_new*exp(-lambda_new/Q)*p_det",
+    "radio_ledger_per_window": "n_rb*n_symbol*G_k + 24*D_k <= 96 only for the current 8-window/two-symbol-data research branch",
+    "radio_ledger_per_epoch": "sum_k cost_cb(k)+sum_k cost_data(k) <= B_UL; all compared actions share the same B_UL",
+    "receiver_ledger": "sum_k G_k*b_blind(s_k) <= B_blind; B_blind and b_blind must be registered before a numeric main point",
+    "data_stability_necessary": "successful event-data service capacity must exceed the stable admitted/discovered event rate after reserving timely periodic service",
+    "deadline_necessary": "CB attempt, response, data service, ACK/gateway and strict CQF delivery must fit the event-class deadline",
+    "periodic_protection": "The same registered periodic no-harm rule applies to every method and capacity point."
+  },
+  "region_definition": {
+    "name": "F_src",
+    "definition": "All source-qualified tuples satisfying discovery stability, fixed radio and receiver ledgers, data stability, deadline feasibility, periodic protection and causal configuration timing.",
+    "qualification": "These are necessary and bookkeeping conditions. Membership does not prove adaptive, VQ, learning or RL value.",
+    "method_informative_subset": "A separate subset of F_src in which neither collisions nor idle opportunities vanish and at least two source-supported histories can change the protected best action. No numeric cutoff is invented at E0."
+  },
+  "conditional_two_symbol_28data_envelope": {
+    "qualification": "Arithmetic envelope for the already registered two-symbol CB, 28 one-TB data-opportunity, 8-window research branch. It is not the selected deployment/main point because CB duration, p_det and receiver cost remain uncalibrated.",
+    "fixed": {
+      "windows": 8,
+      "prb_symbols_per_window": 96,
+      "epoch_prb_symbols": 768,
+      "data_opportunities": 28,
+      "prb_symbols_per_data_opportunity": 24,
+      "residual_prb_symbols_after_data": 96,
+      "cb_symbols": 2
+    },
+    "radio_only_G_bounds": [
+      {"n_rb": 1, "cb_prb_symbols": 2, "G_min": 1, "G_max": 48},
+      {"n_rb": 2, "cb_prb_symbols": 4, "G_min": 1, "G_max": 24}
+    ],
+    "discovery_lower_bound": "s_min(G,p_det)=floor((10*e)/(G*p_det))+1 because the stability inequality is strict",
+    "illustrative_not_selected": [
+      {"G": 4, "s_min_if_pdet_1": 7, "s_min_if_historical_pdet_075": 10},
+      {"G": 8, "s_min_if_pdet_1": 4, "s_min_if_historical_pdet_075": 5},
+      {"G": 12, "s_min_if_pdet_1": 3, "s_min_if_historical_pdet_075": 4},
+      {"G": 16, "s_min_if_pdet_1": 2, "s_min_if_historical_pdet_075": 3},
+      {"G": 24, "s_min_if_pdet_1": 2, "s_min_if_historical_pdet_075": 2},
+      {"G": 48, "s_min_if_pdet_1": 1, "s_min_if_historical_pdet_075": 1}
+    ],
+    "remaining_gate": "Every row must additionally satisfy the unknown receiver blind-decode budget, data/end-to-end constraints and per-window packing; the p_det=0.75 column is historical arithmetic only."
+  },
+  "historical_point_audit": {
+    "q_cb4_single_choice_pdet075": {
+      "Q": 4,
+      "p_det": 0.75,
+      "maximum_discovery_per_epoch": 1.103638323514327,
+      "poisson10_first_attempt_discovery_per_epoch": 0.6156374896799247,
+      "classification": "OUTSIDE_POISSON10_DISCOVERY_STABILITY_REGION",
+      "qualification": "The probability is an old conditional coordinate, not a calibrated Rel-20 point."
+    },
+    "legacy_g48": {
+      "classification": "NOT_A_PHYSICAL_CAPACITY_POINT",
+      "reason": "It belonged to an earlier nearly unpriced collision-choice geometry and cannot be identified with G physical CB opportunities."
+    },
+    "joint_flow_64_ctu": {
+      "classification": "NOT_MAPPABLE_WITHOUT_NEW_PHY_ACCOUNTING",
+      "reason": "It carries GF-NOMA/signature/SIC semantics absent from the Rel-20 contention-based BSR abstraction."
+    }
+  },
+  "numeric_slice_gate": {
+    "source_search_result": "Registered Rel-20 RAN1 material lists blind-detection complexity, number of detected DMRS, CB-BSR overhead and DMRS false alarm as evaluation metrics but supplies no common numeric tradeoff curve; generic PUSCH or PRACH evaluation values are not silently transferred to contention-based BSR.",
+    "required_before_numeric_e1": [
+      "A registered CB n_symbol branch and legal start-time set",
+      "A source or preregistered conditional relation among s, p_det and blind-decode cost",
+      "A fixed total radio and receiver ledger shared by all methods",
+      "A data reliability/service model and end-to-end timing closure",
+      "A source-defined event-class scenario or separate per-class reporting rule"
+    ],
+    "forbidden_shortcuts": [
+      "Selecting G, s or p_det because it creates a positive adaptive result",
+      "Replacing Rel-20 contention-based PUSCH with legacy GF-NOMA/SIC",
+      "Treating DMRS choices as free unlimited capacity",
+      "Promoting Q_CB=4, g=48 or 64 CTUs to a deployment main point"
+    ]
+  },
+  "decision": "The symbolic source-constrained capacity region is closed. A numeric primary slice is not closed, so no numeric E1, evaluation/confirmation access or training is authorized."
+}

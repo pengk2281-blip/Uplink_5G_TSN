@@ -1,0 +1,97 @@
+{
+  "id": "THESIS_CANDIDATE_U_E1A_CAUSAL_ACTIVATION_V1",
+  "date": "2026-10-20",
+  "status": "FROZEN_SCIENTIFIC_CONTRACT_EXECUTION_NOT_AUTHORIZED",
+  "stage": "FORMAL_NO_TRAINING_E1A_STRUCTURAL_VALUE",
+  "scientific_question": "Under the frozen M0 resources and whole-message endpoint, does a CG activation profile selected at the public index-26 decision state retain a strict, per-flow-protected structural advantage over one optimized static profile after integrating the lead interval, and is any apparent advantage available before rather than only after activation must be committed?",
+  "claim_scope": "local structural value in the registered five-UE/four-lane proxy only; not a normative 3GPP or 6G deployment claim and not VQ or RL effectiveness",
+  "bindings": {
+    "e0_card_sha256": "badebfbbbc648f4313ee398079816cbde9b8e1c7517047471664d8ce1e0eae16",
+    "structure_preflight_freeze_sha256": "4470876479c9a1ef9c28c4b58269feeaa67e295161addb414fb05780364658b2",
+    "structure_preflight_protocol_sha256": "f8320c6d51cc29be6c0de65473fe4a898f800c5ec5ce55186ed8e60a5f800725",
+    "structure_preflight_script_sha256": "1215cf87e04de01ca60b50f7981d391153b136daf8cb693e62620db6af9f51cb",
+    "structure_preflight_results_sha256": "b1cddef9b56a67f4be8bf352bc14b957629866c3beeb6f4acee1a3c860abea12",
+    "structure_preflight_decision_sha256": "d6747720c849187b39a4d270001cfa4c2317957df783271b341a4506df8bebeb",
+    "parent_config_sha256": "75892845b23d582c4e716d1a28551acaa54e65f55d0f14c8dafa185cd675d14d",
+    "m0_adapter_sha256": "191aa10f8223ed1b2f29873ae66de6098d6091fe4b22f891836349895748bd7d",
+    "engine_sha256": "d3596b1f94bac2cee8e873cc19d9fec0037ef9465e960fde30a41e6023d6aa10",
+    "controls_sha256": "f54ce3e0fb26c85f90eb3dd850483c47ebeef07a3f9f279347f03af1f0e27e59"
+  },
+  "registered_roots": {
+    "decision_index": 26,
+    "decision_tick": 399924,
+    "decision_ms": 13.018359375,
+    "factorial_roots": ["EV_FRESH/g0", "EV_FRESH/g1", "EV_RETRY/g0", "EV_RETRY/g1"],
+    "event_state": {
+      "EV_FRESH": "event message is public and live; no event TB exists and zero event bytes are confirmed",
+      "EV_RETRY": "event message is public and live; 31 bytes are confirmed and one later 31-byte TB has a released failed ACK"
+    },
+    "critical_group_state": "the critical group's old A0 message is expired with no TB; the other group's old A0 has a released successful ACK",
+    "reports_at_root": "empty; service-contract debt has not yet updated",
+    "root_weights": "equal four-cell factorial weights used only for the aggregate static selector; every pass condition also requires rootwise component protection",
+    "future_information_forbidden": true
+  },
+  "activation_contract": {
+    "candidate_ues": ["g0/A0", "g0/A1", "g0/B1", "g1/A0", "g1/B1"],
+    "future_periodic_basis": "configured periodic calendar only; no future message object, radio result or ACK may be read at index 26",
+    "profile": "ordered pair of one excluded UE for each effective window",
+    "profile_count": 25,
+    "active_ues_per_effective_window": 4,
+    "lead_interval_indices": [26, 27],
+    "lead_interval_control": "common causal unrestricted window_work, independent of the selected profile",
+    "effective_indices": [28, 29],
+    "activation_lead_ticks": 30720,
+    "activation_lead_ms": 1.0,
+    "lead_status": "transparent two-M0-window research convention, not a normative 3GPP latency",
+    "common_continuation_indices": [30, 31],
+    "common_continuation": "causal unrestricted window_work",
+    "terminal": "finish already scheduled feedback, forwarding and strict CQF delivery with no later radio transmission"
+  },
+  "reclaim_bounds": {
+    "conservative": "at indices 28-29 only active-UE commands are eligible and unused CG capacity is not reassigned in the same opportunity",
+    "ideal_full_override": "at indices 28-29 the common unrestricted window_work action replaces the activation restriction",
+    "ideal_full_override_invariant": "all 25 profiles are action-equivalent by construction; optimized static and both oracles must therefore be exactly equal",
+    "interpretation": "ideal full override is a falsifying sensitivity ceiling, not a deployment fact; it closes the candidate only if an equally timed, equally informed and comparably costed implementation is independently shown deployable"
+  },
+  "exact_comparators": {
+    "optimized_static": "one conservative-boundary profile shared by all four roots, chosen with the frozen deterministic ordering",
+    "decision_time_oracle": "one profile per public index-26 root, committed before indices 26-27 outcomes and evaluated by exact integration over them",
+    "effective_state_oracle": "noncausal upper bound allowed to choose a profile after observing the complete index-26-to-27 outcome branch; never described as deployable",
+    "business_vector": ["critical_A0_timely", "other_A0_timely", "aggregate_B1_timely", "event_E1_timely", "radio_attempts"],
+    "selection_order": ["sum_first_four", "min(critical_A0, other_A0, aggregate_B1/2, event_E1)", "event_E1_timely", "critical_A0_timely", "other_A0_timely", "aggregate_B1_timely", "fewer_radio_attempts", "lexicographically_smallest_profile"],
+    "component_protection": "for every registered root, the decision-time oracle must be no worse than optimized static in each of the first four business components",
+    "exact_arithmetic": true
+  },
+  "decisions": {
+    "setup_or_causality_mismatch": "SETUP_FAILURE",
+    "all_conservative_profiles_equivalent": "STOP_PROFILE_OUTCOME_EQUIVALENT",
+    "effective_state_oracle_exact_primary_gap_zero": "STOP_NO_ACTIVATION_VALUE_UPPER_BOUND",
+    "effective_state_positive_but_decision_time_exact_primary_gap_zero": "STOP_GAP_AFTER_ACTIVATION_DEADLINE",
+    "decision_time_positive_but_any_root_flow_component_worse": "STOP_UNPROTECTED_FLOW_TRADEOFF",
+    "decision_time_positive_protected_gap_only_under_conservative_boundary": "CONDITIONAL_PASS_E1A_RECLAIM_TIMING_UNRESOLVED",
+    "independently_deployable_full_override_confirmed": "STOP_DEPLOYABLE_RECLAIM_COVERS",
+    "budget_incomplete": "E1A_INCOMPLETE_BUDGET"
+  },
+  "pass_meaning": "at most a timing-conditional activation-structure gap; no business-magnitude, VQ, RL, originality or deployment claim",
+  "vq_boundary": {
+    "evaluated": false,
+    "reason": "no service reports are released at the registered index-26 roots, so the frozen contract debt has not updated",
+    "future_requirement": "any later VQ claim needs naturally reachable report-released debt roots and externally justified contract targets; artificial debt injection is forbidden"
+  },
+  "execution_readiness": {
+    "formal_execution_authorized": false,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "development_or_confirmation_access": 0,
+    "budget": null,
+    "required_before_execution": "a separately frozen, no-business-output cost preflight must validate decision-root construction, exact probability mass, equivalent-state reuse and a representative full-root cost; its measurements may set only compute caps, not alter roots, endpoints, comparators or decisions"
+  },
+  "not_authorized": [
+    "formal E1-A execution",
+    "RL, BC or policy training",
+    "E1-B or E2",
+    "claiming the ideal full override is a standardized deployment behavior",
+    "changing the conflict proxy, lead time, flow load, deadlines, radio probability or root set after seeing business outcomes",
+    "using these roots as evidence that VQ matters"
+  ]
+}

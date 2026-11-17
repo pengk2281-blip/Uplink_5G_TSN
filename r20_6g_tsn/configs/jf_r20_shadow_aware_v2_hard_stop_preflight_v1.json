@@ -1,0 +1,31 @@
+{
+  "id": "JF_R20_SHADOW_AWARE_V2_HARD_STOP_PREFLIGHT_V1_20261026",
+  "status": "TECHNICAL_ONLY__NO_BUSINESS_AUTHORIZATION",
+  "technical_namespace": "JF_R20_SHADOW_AWARE_V2_HARD_STOP_TECH_V1",
+  "complete_fixture": {
+    "arrival_family": "POISSON10",
+    "arrival_periods": 4,
+    "drain_periods": 2,
+    "deadline_seconds": 10
+  },
+  "timeout_fixture": {
+    "arrival_family": "POISSON10",
+    "arrival_periods": 64,
+    "drain_periods": 2,
+    "deadline_seconds": 0.1,
+    "maximum_observed_stop_seconds": 2.0
+  },
+  "process_timeout_fixture": {
+    "workers": 2,
+    "deadline_seconds": 0.1,
+    "maximum_observed_stop_seconds": 5.0
+  },
+  "result_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v2_hard_stop_preflight_v1/results.json",
+  "execution_limits": {
+    "business_replays": 0,
+    "development_probe_control_tape_accesses": 0,
+    "coverage_stress_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0
+  }
+}

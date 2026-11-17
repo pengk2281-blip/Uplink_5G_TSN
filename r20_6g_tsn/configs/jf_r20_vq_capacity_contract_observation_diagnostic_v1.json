@@ -1,0 +1,54 @@
+{
+  "id": "JF_R20_VQ_CAPACITY_CONTRACT_OBSERVATION_DIAGNOSTIC_V1",
+  "date": "2026-10-22",
+  "status": "REGISTERED_MINIMAL_DIAGNOSTIC__NO_BUSINESS_EXECUTION",
+  "scope": "Analytic capacity, contract, and causal-observation feasibility only; no traffic simulation, controller comparison, optimizer, RL, training, or confirmation access",
+  "parents": [
+    "jf_r20_vq_adapter_contract_v1_1.json",
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "jf_r20_vq_stagea_message_kernel_contract_v1_5_1.json"
+  ],
+  "horizon": {
+    "arrival_periods": 1000,
+    "generous_drain_periods": 5,
+    "qualification": "The drain covers the longest registered 5 ms event deadline and deliberately overstates usable capacity."
+  },
+  "capacity_assumptions": {
+    "positive_contention_occasion_each_period": true,
+    "minimum_cb_prb_symbols": 1,
+    "all_data_tbs_use_registered_24_prb_symbol_unit": true,
+    "ignore_access_collision_detection_data_failure_cqf_and_deadline_losses": true,
+    "qualification": "Necessary upper bound only; it is not an achievable throughput claim."
+  },
+  "contract_check": {
+    "registered_maximum_allowed_class_drop_relative_to_optimized_static": 0.001,
+    "absolute_timely_rate_target": null,
+    "periodic_messages_require_timely_service_for_upper_bound": true,
+    "event_payload_tb_demands": [1, 4, 5, 7]
+  },
+  "observation_check": {
+    "allow_simulator_true_arrivals_for_evaluation_only": true,
+    "allow_online_true_unreported_arrival_count": false,
+    "public_previous_period_feedback": [
+      "CB idle units under the registered Joint Flow observation abstraction",
+      "CB singleton units under the registered Joint Flow observation abstraction",
+      "CB collision units under the registered Joint Flow observation abstraction",
+      "successful reports",
+      "data ACK",
+      "data NACK",
+      "complete timely deliveries"
+    ],
+    "cb_feedback_qualification": "The paper uses these aggregate counts as state. Their exact availability is inherited as a research abstraction and is not a claim that arbitrary Rel-20 receivers expose perfect occupancy labels.",
+    "configuration_lead_time_semantics_closed": false,
+    "exact_vq_arrival_update_requires_new_contract": true,
+    "permitted_successor": "Use a preregistered public-feedback arrival estimator and distinguish estimated debt from ground-truth evaluation debt, unless a sourced delayed aggregate generation report is added."
+  },
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

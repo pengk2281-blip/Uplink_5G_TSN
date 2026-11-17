@@ -1,0 +1,16 @@
+{
+  "id": "G8-DRIFT-SENSITIVITY-v1",
+  "environment_seed": 2026101405,
+  "phase": "g8_drift_sensitivity_v1_development",
+  "calendar_cycles": 64,
+  "tapes": 40,
+  "probabilities": ["1/10", "1/5"],
+  "methods": ["stale", "oracle", "adaptive", "Z_H", "C42", "C43", "C44"],
+  "nominal_probability": "1/10",
+  "estimator": {"window": 64, "prior_failures": 2, "prior_total": 20},
+  "shadow_on": "stale",
+  "replay_indices": [0, 39],
+  "wall_seconds": 1800,
+  "new_training": false,
+  "interpretation": "paired pre/post stationary worlds; post-shift feedback adaptation from old prior; not a continuous regime-switch experiment or RL/G8 confirmation"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "JF_R20_VQ_ADAPTER_CONTRACT_V1_1",
+  "date": "2026-10-21",
+  "status": "PASS_ADAPTER_STRUCTURE_FOR_STAGE_A_BOUNDS__NOT_EXECUTED",
+  "supersedes_unexecuted_protocol": "THESIS_JF_R20_VQ_E1A_PHASE_DIAGRAM_PROTOCOL_V1_20261021.md",
+  "scope": "Joint Flow benchmark to Rel-20/6GR research abstraction adapter contract; Stage A structural bounds only; no simulator, optimizer, RL or training authorization",
+  "time_adapter": {
+    "ticks_per_ms": 30720,
+    "joint_flow_arrival_subframe_ticks": 30720,
+    "rel19_slot_ticks": 15360,
+    "rel19_symbols_per_slot": 14,
+    "normal_cp_symbol_ticks": {
+      "first_symbol": 1112,
+      "other_symbols": 1096
+    },
+    "retained_data_windows_each_ms": [[7688, 9880], [20856, 23048]],
+    "retained_m0_processing_ticks": {
+      "ue_prepare": 7124,
+      "decode": 1096,
+      "feedback": 2192,
+      "radio_to_gateway_forward": 1536,
+      "qualification": "research timing retained only where Rel-20 does not specify the migrated procedure; CB response/configuration delays remain separate coordinates"
+    },
+    "cqf_cycle_ticks": 3840,
+    "cqf_alignment_qualification": "125 us is retained as a Joint Flow/M0 benchmark; the original 60 kHz seven-symbol radio-alignment claim is not inherited at 30 kHz",
+    "cqf_phase_rule": "enumerate only distinct phases induced by radio completion and forwarding-entry boundaries",
+    "event_order_source": "EVENT_CONTRACT.md",
+    "cb_rule": "CB start symbol, duration and response/configuration delay remain explicit; convert them to exact ticks and then to the first causally eligible data window"
+  },
+  "resource_adapter": {
+    "data_unit": {
+      "rb": 12,
+      "symbols": 2,
+      "prb_symbols": 24,
+      "tb_bytes": 43,
+      "useful_fragment_bytes": 31
+    },
+    "data_lanes_per_window": 4,
+    "fully_data_occupied_prb_symbols_per_window": 96,
+    "data_windows_per_ms": 2,
+    "fully_data_occupied_prb_symbols_per_ms": 192,
+    "contention_time_frequency_unit": {
+      "rb_options": [1, 2],
+      "modulation": "QPSK",
+      "symbols": "explicit structural coordinate",
+      "cost": "c_cb=n_rb*n_symbol"
+    },
+    "choice_separation": {
+      "g": "number of independently occupied time-frequency CB units",
+      "s": "DMRS/signature mode or choices per time-frequency unit",
+      "q": "g*s only for the registered uniform-choice occupancy abstraction",
+      "resource_cost": "g*c_cb, not q*c_cb"
+    },
+    "feasibility": "exact RB-symbol rectangle packing per opportunity; scalar PRB-symbol conservation is necessary but not sufficient",
+    "same_window_reclaim": "disabled in the conservative branch; any causally justified reclaim is a separate common optimistic bound"
+  },
+  "radio_uncertainty": {
+    "singleton_detection_probability": "symbolic p_det in [0,1]; independent of data-TB decoding",
+    "data_tb_success_probability": "symbolic p_data in [0,1] or a separately sourced link model; do not promote the M0 stress value 0.9 to a Rel-20 default",
+    "correlation": "independent first structural bound only if explicitly registered; correlated/common-cause errors require a successor contract"
+  },
+  "traffic_message_adapter": {
+    "event_generation": "one event message for each active Joint Flow device at its registered 1 ms subframe boundary",
+    "population": [10000, 50000],
+    "beta": {"alpha": 3, "beta": 4, "episode_subframes": 1000},
+    "poisson": {
+      "light_mean_per_subframe": 10,
+      "heavy_mean_per_subframe": 50,
+      "heavy_qualification": "derived as M/1000 from the paper's light-load example; report a no-derivation boundary separately"
+    },
+    "event_classes_are_separate_scenarios": [
+      {"name": "emergency_stop", "deadline_ms": 1},
+      {"name": "closed_loop_control", "deadline_ms": 2},
+      {"name": "level_alarm", "deadline_ms": 5}
+    ],
+    "event_payload_bytes": "structural coordinate b_c; do not reuse M0 100/150/200 byte distribution",
+    "wireless_tb_demand": "k_c=ceil(b_c/31)",
+    "periodic_extension": "retain the four M0 periodic streams and their phases/deadlines as an explicitly added mixed-flow research component",
+    "completion": "one application message; BSR, partial bytes and an individual TB are not completions"
+  },
+  "tsn_adapter": {
+    "cycle_ticks": 3840,
+    "cycle_us": 125,
+    "link_rate_mbps": 100,
+    "cycle_bit_budget": 12500,
+    "wire_frame_model": "one application message maps to one TSN frame with wire_bytes=b_c+64 under the retained M0 research abstraction",
+    "per_switch_frame_count_cap": 3,
+    "switch_count": 7,
+    "hop_count_classes": [1, 2, 3, 4, 5, 6],
+    "hop_count_reason": "a simple path between nodes in the published seven-switch graph has at most six inter-switch links; the BS/gateway injection event is recorded separately",
+    "strict_boundary": true,
+    "m0_quota_two_not_inherited": "M0 quota=2 is a competing capacity choice for the same service object; the migrated branch uses the Joint Flow per-switch cap=3 plus the retained physical bit budget instead of stacking both",
+    "endpoint": "complete message must clear every registered hop and finish no later than its absolute application deadline"
+  },
+  "observation_and_vq": {
+    "slow_decision_period_ticks": 30720,
+    "public_information": ["completed CB idle/singleton/collision feedback", "successful BSR", "reported buffer", "public ACK", "CQF reports", "arrival belief", "contract debt"],
+    "private_or_future_information": ["true current active UE count before report", "future arrivals", "unreported buffers", "future random outcomes", "receiver private queues"],
+    "vq_update": "Z_c(t+1)=max(0,Z_c(t)+rho_c*A_c(t)-D_c(t)); D_c counts only released complete timely reports",
+    "stage_b_block": "rho_c, causal belief update and deployment compute contract must be frozen only after Stage A passes"
+  },
+  "stage_a_bounds": {
+    "signature_lower_bound": "shared-signature branch s=1 with uniform choice across g time-frequency units",
+    "signature_upper_bound": "collision-free-signature oracle bound with the same g*c_cb resource cost; detection, response, data and CQF limits remain",
+    "stop_if": "the optimistic signature bound cannot pass the protected magnitude gate in a non-extreme adjacent structural region",
+    "conditional_if": "only the optimistic signature bound passes",
+    "pass_if": "the shared-signature conservative branch passes over a non-degenerate interval of p_det and p_data and is stable to adjacent resource/time/payload/hop equivalence classes",
+    "wall_clock_cap_seconds": 1200,
+    "training_updates": 0,
+    "optimizer_constructions": 0
+  }
+}

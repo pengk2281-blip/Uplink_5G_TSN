@@ -1,0 +1,66 @@
+{
+  "id": "JF_R20_VQ_SU_FACTORIZED_STATIC_EVALUATOR_PREFLIGHT_V1",
+  "date": "2026-10-23",
+  "status": "READY_TARGET_BLIND_EXACT_EQUIVALENCE_AND_SPEED_PREFLIGHT",
+  "scope": "Validate an indexed exact radio evaluator and the access-sharing premise before any business objective, static frontier construction, controller evaluation, or training",
+  "parents": [
+    "jf_r20_vq_su_optimizer_cost_preflight_v1.json",
+    "jf_r20_vq_su_static_pareto_protocol_v1.json"
+  ],
+  "implementation": {
+    "radio_change": "For each physical data window, scan live fragments once into three EDF heaps and lazily discard stale entries instead of rebuilding and sorting all category candidates once per lane",
+    "unchanged_semantics": [
+      "message generation, deadlines, fragments, retries, and permanent failure",
+      "contention occupancy, singleton detection, and report-ready timing",
+      "aggregate P/E/R budgets and common causal reclaim rule",
+      "physical lane capacities, transmission outcomes, gateway entry, and CQF"
+    ],
+    "access_family": "same g, lane-capacity vector, response delay, external outcome tape, and message tape",
+    "access_sharing_claim_limit": "This preflight tests budget-invariance of access logs; it does not yet share one materialized access trace across candidate simulations"
+  },
+  "technical_fixture": {
+    "equivalence_arrival_period_horizons": [4, 16],
+    "speed_arrival_period_horizons": [16, 64],
+    "drain_periods": 5,
+    "events_per_arrival_period": 10,
+    "event_payload_bytes": 20,
+    "event_classes": [
+      {"id": "emergency_stop", "deadline_periods": 1},
+      {"id": "closed_loop_control", "deadline_periods": 2},
+      {"id": "level_alarm", "deadline_periods": 5}
+    ],
+    "event_hop_count": 2,
+    "outcome_modes": [
+      "all_success",
+      "target_blind_first_attempt_failure_then_success"
+    ],
+    "qualification": "fixed structural fixture only; no timely-rate result is interpreted as business performance"
+  },
+  "sampling": {
+    "equivalence_actions_per_cell": 4,
+    "speed_actions_per_cell": 8,
+    "selection": "deterministic equally spaced indices over the complete aggregate action menu including both endpoints",
+    "cells": "28/31 resource branches crossed with no-reclaim/causal-reclaim",
+    "warmup": "one untimed shortest-horizon replay for each backend and cell"
+  },
+  "decision": {
+    "formal_periods": 1005,
+    "wall_clock_cap_seconds": 1200,
+    "equivalence_gate": "every registered old-versus-indexed technical replay must match access log, data log, message state, CQF records, and class counts exactly",
+    "cost_projection": "maximum indexed seconds per action-period times the strict transition-effect class count times 1005 periods",
+    "pass": "exact equivalence and projected S0 cost within 1200 seconds in all four cells",
+    "if_equivalent_but_slow": "retain the indexed backend, but require actual access-trace sharing or compiled/batched candidate evaluation before full-length cost recheck",
+    "if_not_equivalent": "stop and repair the evaluator; do not use its timings"
+  },
+  "execution_bounds": {
+    "technical_equivalence_pairs": 64,
+    "technical_speed_replays": 128,
+    "technical_access_invariance_pairs": 4,
+    "business_traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

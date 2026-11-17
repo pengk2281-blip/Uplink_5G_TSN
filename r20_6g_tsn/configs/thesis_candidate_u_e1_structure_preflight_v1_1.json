@@ -1,0 +1,118 @@
+{
+  "id": "THESIS_CANDIDATE_U_E1_STRUCTURE_PREFLIGHT_V1_1",
+  "date": "2026-10-20",
+  "stage": "E1_NON_SCIENTIFIC_STRUCTURE_PREFLIGHT_NO_TRAINING",
+  "question": "same frozen candidate-U structure question as v1, with exact equivalent-action grouping repairing only redundant enumeration",
+  "bindings": {
+    "parent_config_sha256": "75892845b23d582c4e716d1a28551acaa54e65f55d0f14c8dafa185cd675d14d",
+    "m0_adapter_sha256": "191aa10f8223ed1b2f29873ae66de6098d6091fe4b22f891836349895748bd7d",
+    "registered_effective_root_module_sha256": "b5ed4b3d0a08c79e415847473f9a31cba18f6ab49ee91cbd695474d5b5d825ba",
+    "engine_sha256": "d3596b1f94bac2cee8e873cc19d9fec0037ef9465e960fde30a41e6023d6aa10",
+    "controls_sha256": "f54ce3e0fb26c85f90eb3dd850483c47ebeef07a3f9f279347f03af1f0e27e59",
+    "e0_card_sha256": "badebfbbbc648f4313ee398079816cbde9b8e1c7517047471664d8ce1e0eae16"
+  },
+  "repair_bindings": {
+    "v1_freeze_sha256": "0006e080a03352e0d0df0386e9b8878a195e88ccedb92caedbb2cb2dc03cb223",
+    "v1_protocol_sha256": "8f245934de6bc3cda2a1ddd9554ec1d1f06db18cf069482106d9b914504d0f7e",
+    "v1_script_sha256": "2fade1be1a7cdcb829f15ad47927e4cbd1e4d0cfa379041aa76a9f5fea3e3c68",
+    "v1_results_sha256": "273af6c9e26948bf6e236359ac56d9156c4db389c0d2431b21db004e733606f3"
+  },
+  "repair_checks": {
+    "failure_class": "redundant exact enumeration; not a semantic or scientific failure",
+    "allowed_change": "group exclusions that induce the exact same action and merge identical successor states",
+    "forbidden_changes": ["root", "profile", "policy", "endpoint", "reclaim boundary", "budget"],
+    "v1_completed_root_digests": {
+      "EV_FRESH/g0": {
+        "conservative": "96397af31f4b4d16e6e59a0bd61440191522fb0c8233a81039d9534eabae96ae",
+        "optimistic": "94db29a91f7fc4ab0a8387993010eb05725f9250670d9484cc6490d6219319ce"
+      }
+    }
+  },
+  "standards_scope": {
+    "nr_source": "3GPP TS 38.300 V17.10.0 clause 10.3",
+    "r20_source": "TR 38.760-2 V0.2.0 / R2-2606038 clause 6.2.1, Draft",
+    "supported_semantics": [
+      "multiple configured uplink grants and network-controlled activation",
+      "overlap handling between configured and dynamic uplink transmissions",
+      "6GR study of dynamic CG activation/deactivation and unused-resource indication"
+    ],
+    "not_claimed": [
+      "a normative 1 ms activation delay",
+      "a final 6GR signalling procedure",
+      "zero-cost reclaim or no-reclaim as a deployment fact"
+    ]
+  },
+  "technical_witness_only": {
+    "activation_decision_index": 26,
+    "effective_indices": [28, 29],
+    "activation_lead_ticks": 30720,
+    "activation_lead_ms": 1.0,
+    "lead_role": "transparent technical convention inherited from the prior slow-control timing solely for pipeline validation; formal E1 must re-register decision-time roots and sensitivity",
+    "candidate_ues": ["g0/A0", "g0/A1", "g0/B1", "g1/A0", "g1/B1"],
+    "active_ues_per_window": 4,
+    "profiles": "ordered pair of one excluded UE per effective window",
+    "profile_count": 25,
+    "effective_root_signatures": ["EV_FRESH", "EV_RETRY"],
+    "critical_groups": [0, 1],
+    "common_causal_continuation_indices": [30, 31]
+  },
+  "reclaim_bounds": {
+    "conservative": "only commands belonging to the four active UE-specific CGs are eligible in the effective opportunity; unused capacity is not reassigned in that same opportunity",
+    "optimistic": "the dynamic scheduler may override the activation vector at the effective decision and apply the common full work-conserving window_work action over all currently legal commands",
+    "interpretation": "these are bracketing technical mappings, not simultaneous deployment claims; a formal E1 must justify an intermediate or endpoint timing before business comparison"
+  },
+  "fixed_invariants": {
+    "lanes_per_window": 4,
+    "total_resources_unchanged": true,
+    "per_ue_command_limit": 1,
+    "message_tb_fragment_ack_cqf_semantics_unchanged": true,
+    "full_message_timely_completion_endpoint_unchanged": true,
+    "future_information_forbidden": true,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "development_or_confirmation_access": 0
+  },
+  "outputs_allowed": [
+    "binding validation",
+    "profile and action-grammar counts",
+    "resource and UE-subset invariant checks",
+    "reclaim-bound action-equivalence checks",
+    "endpoint-observability booleans",
+    "exact-table digests without business values",
+    "transition count and wall time"
+  ],
+  "outputs_forbidden": [
+    "best activation profile",
+    "static-oracle business gap",
+    "per-flow or aggregate business values",
+    "E1 pass or stop on scientific value",
+    "RL or VQ effectiveness claim"
+  ],
+  "hard_budget": {
+    "wall_seconds": 120.0,
+    "exact_transitions": 100000,
+    "complete_effective_roots": 4,
+    "event_endpoint_observable_roots": 4
+  },
+  "pass_requires": [
+    "all bindings match",
+    "all 25 activation profiles preserve four lanes in each effective window",
+    "conservative actions never use the excluded UE",
+    "optimistic actions equal the unrestricted common window_work action",
+    "the two reclaim bounds produce at least one distinct effective action",
+    "the complete-message event endpoint is observable in every technical root",
+    "all four roots finish within both hard budgets",
+    "the completed v1 root table digests are exactly reproduced",
+    "no forbidden output is persisted"
+  ],
+  "after_pass": "may freeze one formal E1-A structural-value protocol using newly registered activation-decision-time roots; no training or E2",
+  "stop": [
+    "any source binding or M0 invariant mismatch",
+    "effective roots are treated as causal activation-decision observations",
+    "resource is created or an excluded UE is used in the conservative mapping",
+    "full-message endpoint is unobservable",
+    "wall-clock or transition cap is reached",
+    "the completed v1 root table digests are not reproduced",
+    "business values or a best profile are emitted"
+  ]
+}

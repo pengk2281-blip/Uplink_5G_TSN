@@ -1,0 +1,24 @@
+{
+  "id": "THESIS_CANDIDATE_V_E1A_STAGE1C_ENDPOINT_CLASS_WITNESS_V1",
+  "date": "2026-10-21",
+  "scope": "Theory-only complete-endpoint equivalence-class witness; no deployment point, weights, sampling, training, or expected-gain claim",
+  "cb_index": 21,
+  "event_generation_ms": 10.5,
+  "event_deadline_ms": 16.5,
+  "event_sizes_bytes": [100, 150, 200],
+  "ready_indices": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
+  "data_capacity_classes": [[3, 3], [3, 2], [2, 1], [2, 0]],
+  "radio_branch": "all selected data TBs succeed",
+  "access_branch": {
+    "low_n0": "no event messages",
+    "high_q1_n2": "single-choice collision; neither event UE admitted",
+    "high_q2_n2": "distinct choices and both singleton detections succeed; both event UEs admitted"
+  },
+  "continuation": "same public window_work control after root; event commands locked until admitted and ready",
+  "primary": "complete original messages delivered by their deadlines through strict CQF",
+  "hard_budget_seconds": 120,
+  "training_updates": 0,
+  "root_weights": null,
+  "physical_cb_cost_default": null,
+  "response_delay_default": null
+}

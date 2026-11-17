@@ -1,0 +1,69 @@
+{
+  "id": "JF_R20_RL_SUCCESSOR_E1A0_TEMPORAL_ALLOCATION_V1",
+  "date": "2026-10-23",
+  "status": "FROZEN_PROTOCOL__NOT_EXECUTED",
+  "scope": "no-training nondeployable-oracle necessary-condition screen",
+  "time_grid": {
+    "scs_khz": 30,
+    "pattern": "repeated_SU_research_adaptation",
+    "epoch_ticks": 30720,
+    "window_count": 8,
+    "symbols_per_window": 2,
+    "configuration_lead_epochs": 1,
+    "cqf_cycle_ticks": 3840
+  },
+  "action": {
+    "fixed_total_cb_units": 4,
+    "allocation_window_count": 8,
+    "template_count": 330,
+    "definition": "nonnegative integer q[0:8] with sum(q)=4",
+    "cb_prb_options": [1, 2],
+    "cb_symbols": 2,
+    "modulation": "QPSK",
+    "signature_branch": 1
+  },
+  "resource": {
+    "controlled_rbs": 48,
+    "data_lane_rbs": 12,
+    "coexistence_lane_formula": "floor((48-q_k*n_rb)/12)",
+    "branches": ["frequency_disjoint_coexistence", "conservative_cb_exclusive"]
+  },
+  "traffic": {
+    "primary": {"family": "beta", "alpha": 3, "beta": 4, "devices": 10000, "epochs": 1000},
+    "stationary_control": {"family": "poisson", "mean_per_epoch": 10},
+    "pressure_sensitivity": [
+      {"family": "beta", "alpha": 3, "beta": 4, "devices": 50000, "epochs": 1000},
+      {"family": "poisson", "mean_per_epoch": 50, "qualification": "derived_from_50000_over_1000"}
+    ],
+    "within_epoch_generation": "epoch_boundary_only",
+    "event_payload_bytes": 20,
+    "event_deadline_ms": [1, 2, 5],
+    "periodic_extension": "four registered 20-byte 2/4-ms period 1-ms deadline streams"
+  },
+  "uncertainty": {
+    "p_det_grid": [0.5, 0.75, 1.0],
+    "data_tb_success": 1.0,
+    "response_delay_ticks": {"minimum": 1, "maximum": 153600, "representation": "all induced retry-and-first-data-window equivalence classes"}
+  },
+  "comparison": {
+    "baseline": "optimized fixed template with source-family and beta epoch phase knowledge",
+    "upper_bound": "nondeployable next-effective-epoch true new-arrival and retry population oracle",
+    "shared_fast_rule": "causal deterministic EDF",
+    "endpoint": "complete message through ACK reassembly and strict CQF by deadline"
+  },
+  "gate": {
+    "minimum_complete_event_gain_per_ms": 0.1,
+    "minimum_unique_action_conflict_probability": 0.05,
+    "periodic_per_flow_no_harm": true,
+    "minimum_adjacent_response_classes": 2
+  },
+  "budget": {
+    "target_blind_preflight_seconds": 120,
+    "formal_cap_seconds_maximum": 1200,
+    "formal_cap_seconds": null,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}
+

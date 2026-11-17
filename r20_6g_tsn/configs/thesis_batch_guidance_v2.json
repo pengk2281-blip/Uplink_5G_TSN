@@ -1,0 +1,23 @@
+{
+  "id": "THESIS_BATCH_GUIDANCE_V2",
+  "date": "2026-10-17",
+  "scope": "Independent integration version; no training authorization; no legacy G2/G3 or full NR certification",
+  "base_spec_sha256": "1f868ce9eedf51568c07430c30dba3e1be62f3d67c1d712f1c4bb70eeede3975",
+  "base_profile_sha256": "548701f76ffcc8729dcc0c6689ef10c2335eca57dccee462fc1a3148f338c57c",
+  "profiles": {
+    "reference": {"cohorts": 1, "physical_UEs": 4, "logical_flows": 5, "lanes": 2, "RBs": 24, "cqf_quota": 1},
+    "main": {"cohorts": 2, "physical_UEs": 8, "logical_flows": 10, "lanes": 4, "RBs": 48, "cqf_quota": 2},
+    "capacity_control": {"cohorts": 2, "physical_UEs": 8, "logical_flows": 10, "lanes": 4, "RBs": 48, "cqf_quota": 4}
+  },
+  "business": "Two synchronized copies of the frozen A0/A1/B0/B1 plus independent E1 process; A1/E1 share UE within each cohort, never across cohorts. Periods, deadlines, payload, errors, all timing and report service remain unchanged. Scale is a research replication, not a measured factory size.",
+  "resource": "One 20MHz RE-budget abstraction, four orthogonal 12RB TBs occupying 17.28MHz; no inter-cohort radio or CQF partition. Same offered load per lane and per reserved batch quota as reference. Quota is class reservation, not full-link capacity.",
+  "action": "Unique sorted packet-ID subset, size <= lanes, distinct UE, common eligibility; canonical lane assignment followed by None padding; no lane-permutation categories, hidden repair, fallback or candidate truncation",
+  "guidance": {"channel": "additive action score only", "eta": 1.0, "temperature": 0.25, "formula": "logits=(network_residual+eta*sum_f(V_f(h,S)-V_f(h,empty)))/temperature", "reward": "raw public terminal D/N only, no shaping and no entropy bonus", "expectation": "Exact independent-Bernoulli prefix-count DP per CQF batch; equal 84B frames only; matches finite branch enumeration; not a new theoretical contribution"},
+  "deployment": "Fixed categorical sampling in both collection and final deployment; no greedy qualification substitution; two independent fixed policy-quantile streams per evaluation environment; environments are statistical clusters",
+  "protection": {"unit": "each of the ten logical flows, not pooled cohort classes", "metric": "E[D_f/N_f | N_f>0]", "bound": "locked same-information reference J_f minus 0.01", "optimization": "public terminal Lagrangian with conditional-presence weighting; same optimizer in all arms; multipliers are not a second VQ innovation", "zero_arrival": "NA for that flow only; retain session in total objective", "claim": "empirical expected noninferiority, not trajectory-wise safety or industrial SLA"},
+  "arms": ["history", "VQ_plain", "VQ_guided"],
+  "rules": ["batch_EDF", "paced_EDF", "forecast_two_window", "myopic_VQ", "anchor_only"],
+  "network": {"packet_dim": 26, "global_dim": 21, "packet_hidden": [32,16], "action_hidden": 32, "value_hidden": 32, "dtype": "float64", "threads": 1, "same_seed_initialization": true},
+  "integration": {"start_cap_including_failures": 64, "wall_seconds": 900, "training_updates": 0, "optimizer_constructions": 0, "random_scenario_materializations": 0, "action_limit": 4096, "planner_branch_limit": 256, "fixed_event_ticks_by_cohort": [[322560,936960,1551360],[384000,998400,1612800]], "fixed_quantile_grid": [0.125,0.625,0.375,0.875], "planned_starts": 54, "expected_illegal_rejections": 1},
+  "stop": ["any physical, clock, information, terminal, action equivalence, guidance, protection or numerical invariant fails", "integration start or time cap, including failures", "no silent candidate or probability truncation", "technical passing does not establish policy performance, learning convergence, neural realizability or training permission", "old stopped versions are immutable"]
+}

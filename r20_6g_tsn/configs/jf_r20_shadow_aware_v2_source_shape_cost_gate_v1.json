@@ -1,0 +1,62 @@
+{
+  "id": "JF_R20_SHADOW_AWARE_V2_SOURCE_SHAPE_COST_GATE_V1_20261026",
+  "status": "FROZEN_TECHNICAL_COST_GATE__NO_BUSINESS_ENDPOINT_AUTHORITY",
+  "purpose": "measure full-length source-shape v2 runtime on the production 16-worker process path and project the frozen 24-replay Stage 1 matrix",
+  "formal_protocol": "r20_6g_tsn/configs/jf_r20_shadow_aware_formal_stage1_v2.json",
+  "technical_namespace": "JF_R20_SHADOW_V2_SOURCE_SHAPE_COST_GATE_V1_TECH",
+  "technical_tapes": {
+    "beta10000": 61000,
+    "poisson10": 61001
+  },
+  "source_shape": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "beta_mechanism_epoch": 400,
+    "poisson_mechanism_epoch": 500,
+    "parallel_workers": 16,
+    "h2_enumeration": "full 9 by 9",
+    "belief_quantiles": [0.25, 0.75],
+    "second_stage_samples": 4
+  },
+  "measured_cases": {
+    "beta10000": [
+      "fixed_0", "fixed_1", "fixed_2", "fixed_3", "fixed_4",
+      "fixed_5", "fixed_6", "fixed_7", "fixed_8",
+      "ce", "olla_0.01", "olla_0.10", "shadow_h2"
+    ],
+    "poisson10": [
+      "fixed_0", "ce", "olla_0.01", "olla_0.10", "shadow_h2"
+    ]
+  },
+  "projection": {
+    "formal_development_replays": 12,
+    "formal_beta_pairs": 4,
+    "formal_poisson_pairs": 2,
+    "nonplanning_baseline_runtime_rule": "maximum measured fixed, ce, olla_0.01 and olla_0.10 runtime within the same arrival family",
+    "safety_multiplier": 2.0,
+    "formal_hard_wall_clock_seconds": 1200.0,
+    "pass": "all 18 full-length cases complete and two-times projected 24-replay matrix runtime is at most 1200 seconds"
+  },
+  "execution": {
+    "cost_gate_wall_clock_seconds": 900.0,
+    "shutdown_guard_seconds": 15.0,
+    "checkpoint_directory": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v2_source_shape_cost_gate_v1/checkpoints",
+    "result_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v2_source_shape_cost_gate_v1/results.json",
+    "failure_path": "r20_6g_tsn/artifacts/jf_r20_shadow_aware_v2_source_shape_cost_gate_v1/failure.json"
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "development_probe_control_tape_accesses": 0,
+    "coverage_stress_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0,
+    "training_updates": 0
+  },
+  "forbidden_outputs": [
+    "timely delivery counts or rates",
+    "per-class endpoint values",
+    "action quality comparisons",
+    "scientific gate decisions"
+  ],
+  "after_pass": "only consider a separate prospective decision for a new hash-bound v2 no-training business authorization",
+  "after_fail": "do not authorize business Stage 1; diagnose only if a bounded implementation cause can change the decision"
+}

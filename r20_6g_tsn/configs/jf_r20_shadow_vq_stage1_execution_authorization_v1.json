@@ -1,0 +1,46 @@
+{
+  "id": "JF_R20_SHADOW_VQ_STAGE1_EXECUTION_AUTHORIZATION_V1_20261026",
+  "date": "2026-10-26",
+  "authorized": true,
+  "authorization_source": "User explicitly said continue execution after the complete 31-replay cost projection and proposed one-time 1800-second no-training conditional-VQ comparison were reported",
+  "scope": "single_no_training_shadow_vq_stage1_1800s",
+  "formal_protocol_path": "r20_6g_tsn/configs/jf_r20_shadow_vq_formal_stage1_v1.json",
+  "formal_protocol_sha256": "10b74570adbc27727df51976fe658c20d0717ee4fd6be64e154c732e4159845e",
+  "bound_files": {
+    "r20_6g_tsn/research/jf_r20_shadow_vq_formal_stage1_v1.py": "8ad20f88ee1814fef5ea0922b66ecca79fb7a673a47d2aaacfc4bfec64e7ccbe",
+    "r20_6g_tsn/research/jf_r20_shadow_vq_cost_matched_ce_v1.py": "a8eb4a9392165f81712fd351b50ec51a10d639e9b78352e4854bb21d974cd86d",
+    "r20_6g_tsn/research/jf_r20_shadow_vq_pareto_comparator_v1.py": "afc4cc569736adc042bcef3ea437067535675d152a552caeafd192cd8877566c",
+    "r20_6g_tsn/research/jf_r20_virtual_gateway_shadow_v2.py": "3941969c59b9bf65a054c1f353d8fbfd505688ebac988f8906fa02a003579f7f",
+    "r20_6g_tsn/research/jf_r20_virtual_gateway_shadow_v1.py": "b21d77991704b97ea6c668d96236e185ec3cf78e7a9ca5110264b93ad2da151e",
+    "r20_6g_tsn/research/jf_r20_causal_cqf_projection_v2.py": "c1c3c3d71bd7d81969b836f3df7e9aa96b5e3570b9c0e478f517555f3f49d9cf",
+    "r20_6g_tsn/research/jf_r20_causal_cqf_projection_v1.py": "6be2e0f57d231e80ba4faca61ca1d9c8eee6cb87ae1163fe6ce822a95aa6583d",
+    "r20_6g_tsn/research/jf_r20_shadow_aware_formal_stage1_v1.py": "ff477f834aa8efbbbc0cdf939273ce6a422a8c197b9396df9c23d732fdfdb753",
+    "r20_6g_tsn/configs/jf_r20_shadow_vq_cost_matched_ce_reduced_v1.json": "80ffcfffc70fada7fb8263d47c84bf56bf9711fd9eb2863268757a972dfa2e59",
+    "r20_6g_tsn/configs/jf_r20_shadow_aware_e1_successor_contract_v1.json": "b984a7a618d9538a28fd6c6b44c0db57c763b12112c4d8f4443af10866e2a426",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_e1_protocol_v1.json": "74ac1842d22712314c5f5e389cf7ce6d5d8fce1095080588b21da4ccb743b648",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_profile_comparator_amendment_v1.json": "8229dbda396605bcc40bb1bc079f65d6b2c3e60232d5ea7897508073973d5033",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_srs_population_contract_v1.json": "5a6172f1d889ec2f069fa0fb2496d74714d9b39fb2cc6d244146b485eff957a1",
+    "r20_6g_tsn/configs/jf_r20_channel_aware_link_srs_ledger_v1.json": "f1fa6421424d385dd58d67e158929a58db8de643e98ab35f5cb54c2ced26def2",
+    "r20_6g_tsn/configs/jf_r20_recurrent_multi_cg_e1_v1.json": "69df6c11c4b33bf433f298bd75cad19b1e293a163a5e8912e96c9f3d12b95c04",
+    "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_separability_v1/results.json": "b2fcbd4a0e567724f03f833afc8bdfaeb627b89d4d0d254bd1513c94af6455f2",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_actionability_sparse_v1/results.json": "660c0258b1bd91d75e2e7aef5d689be369d7260b071926deea84856286ffe189",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_incremental_reuse_cost_gate_v1/results.json": "ddbd859697215121b401840d559641d29c24761eefd3e991a908bf359be36bf9",
+    "r20_6g_tsn/artifacts/jf_r20_shadow_vq_full_matrix_cost_closure_v1/results.json": "6177f7b6ca122763387f259e218556348399191fc6098c6ee1a4f72d8bb27e79"
+  },
+  "allowed": {
+    "maximum_complete_replays": 31,
+    "development_tapes": [47000],
+    "beta_primary_tapes": [48000, 48001, 48002, 48003],
+    "poisson_control_tapes": [49000, 49001],
+    "hard_wall_clock_seconds": 1800,
+    "training_updates": 0
+  },
+  "still_forbidden": [
+    "V6 or predecessor gate tape reuse",
+    "coverage-stress, evaluation or confirmation access",
+    "changing methods, endpoints, targets, gates or data splits after outcomes",
+    "extending the 1800 second wall after launch",
+    "learning or RL training",
+    "restarting after a scientific gate failure"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "stage": "PREBUILD_PE_EXPORT_SUPPLEMENT",
+  "source": "https://sourceware.org/binutils/docs/ld/WIN32.html",
+  "reason": "bridge dllexport attributes disable implicit export of Fortran symbols; explicit export list option is required",
+  "additional_link_option": "-Wl,--export-all-symbols",
+  "applies_to": ["original", "batched"],
+  "required_symbols": ["slsqp_", "lsi_", "native_init_blas", "native_blas_path"],
+  "arithmetic_flags_changed": false,
+  "algorithm_blocks_changed_by_this_supplement": 0,
+  "numeric_calls": 0
+}

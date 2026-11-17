@@ -1,0 +1,61 @@
+{
+  "id": "JF_R20_CONSTRAINED_E2E_DELIVERY_SUCCESSOR_E0_V1_20261025",
+  "status": "PROSPECTIVE_E0_OBJECTIVE_CONTRACT__NO_NEW_BUSINESS_NO_TRAINING",
+  "purpose": "Adapt Joint Flow's long-run successful-flow-count objective to the Rel-20/6GR mixed-flow model without deleting per-class service obligations.",
+  "lineage": {
+    "joint_flow_source": "r20_6g_tsn/docs/assessment_20260930/paper_sources/A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems.txt",
+    "joint_flow_source_sha256": "868746b7c98a16d9e3cdbdddebfab5e9a9e219425a27a3379b5bcee9705de809",
+    "joint_flow_objective_lines": [831, 849],
+    "joint_flow_reward_lines": [1004, 1011],
+    "parent_formal_protocol": "r20_6g_tsn/configs/jf_r20_channel_aware_profile_formal_stage1_v1.json",
+    "parent_formal_protocol_sha256": "20a792deb605d75e893113c488bf95d88a5c5e63f5438431d5232fd03d605019",
+    "released_parent_result": "r20_6g_tsn/artifacts/jf_r20_channel_aware_profile_formal_stage1_v1/results.json",
+    "released_parent_result_sha256": "36edcc6e0cc21935b667020828ff79830ebf5fc8adf95712443358dffd9fb701"
+  },
+  "problem": {
+    "classes": ["A0", "A1", "B0", "B1", "E2"],
+    "primary_objective": "maximize the long-run number of complete messages delivered through radio ACK, gateway admission and strict CQF no later than their own deadline, counting every generated message exactly once",
+    "mathematical_objective": "maximize liminf_T (1/T) E[sum_t sum_c D_c(t)]",
+    "resource_constraints": "retain the fixed and fully charged Rel-20/6GR radio and TSN ledger of the admitted successor; unused resources remain charged",
+    "information_constraints": "online methods may use only causally public access feedback, reported backlog, delayed SRS/ACK information, periodic calendars and released class-debt state",
+    "hidden_demand_rule": "unreported event identities and realized hidden population are unavailable online but remain in the all-generated evaluation denominator",
+    "class_contract_form": "R_c >= rho_c for every registered class; rho_c must be frozen prospectively from an independently justified service contract or a declared comparative anchor",
+    "absolute_contract_status": "unknown for this channel-aware stress slice; the released 40%-94% periodic timely rates are not deployment-grade industrial SLA evidence",
+    "comparative_anchor_option": "if used, freeze a development-only Pareto anchor and rho_c=max(0,R_anchor_c-0.001) before any probe access; label it comparative no-harm, not a safety SLA",
+    "vq_role": "represent accumulated per-class service deficits so that total-delivery optimization cannot persistently sacrifice a class",
+    "rl_role": "learn cross-epoch resource configuration only after a no-training action-value probe establishes a stable causal gap not covered by strong rules or budget-matched short planning"
+  },
+  "interpretation_boundaries": [
+    "this E0 successor does not change or overturn the stopped parent Stage 1 decision",
+    "Joint Flow's reported 24.02 percent is a framework comparison and is not imported as an RL gain",
+    "unconstrained total delivery count is inadmissible for mixed flows because it can hide class starvation",
+    "a prediction-score improvement is not an end-to-end delivery improvement",
+    "the E1 emergency-stop and E5 level-alarm scenarios cannot be substituted for E2 after seeing the parent result"
+  ],
+  "existing_evidence_readout": {
+    "allowed_input": "released parent result only",
+    "question": "whether re-expressing the released comparison with the Joint Flow all-class end-to-end delivery count reverses the parent result",
+    "no_new_replays": true,
+    "no_controller_evaluation": true
+  },
+  "next_gate": {
+    "name": "prospective objective-aligned no-training action-value bound",
+    "required_before_execution": [
+      "choose and justify absolute service contracts or explicitly select comparative no-harm scope",
+      "use new development and probe namespaces disjoint from all released tapes",
+      "freeze an endpoint-aligned fixed anchor and strong objective-aligned non-learning comparators",
+      "persist every applied action and the causal public state needed to explain it",
+      "set effect, confidence, per-class protection, wall-clock and stop rules before business access"
+    ],
+    "pass_meaning": "authorize a separate matched no-VQ versus VQ no-training comparison only",
+    "fail_meaning": "stop this successor before learning or RL"
+  },
+  "still_forbidden": [
+    "reinterpreting the parent Stage 1 as a pass",
+    "new business replay under this E0 file",
+    "VQ controller evaluation",
+    "learning or RL training",
+    "parameter, class, deadline or tape search for a positive sign",
+    "using total delivery count without complete per-class reporting"
+  ]
+}

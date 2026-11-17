@@ -1,0 +1,76 @@
+{
+  "id": "JF_R20_CHANNEL_AWARE_PROFILE_MESSAGE_INTEGRATION_PREFLIGHT_V1_20261024",
+  "status": "FROZEN_TECHNICAL_INTEGRATION_PREFLIGHT__NO_BUSINESS_ENDPOINT_NO_TRAINING",
+  "purpose": "Integrate the frozen profile packer and channel/SRS kernel with message retry, ACK, gateway entry and CQF state transitions without evaluating business endpoints.",
+  "parents": [
+    "jf_r20_channel_aware_profile_e1_protocol_v1.json",
+    "jf_r20_channel_aware_channel_srs_kernel_preflight_v1.json",
+    "jf_r20_vq_su_service_adapter_v1.json"
+  ],
+  "technical_fixture": {
+    "namespace": "JF_R20_CHANNEL_PROFILE_MESSAGE_INTEGRATION_PREFLIGHT_V1",
+    "tape_index": 0,
+    "semantic_epochs": 12,
+    "benchmark_epochs": 64,
+    "benchmark_repeats": 5,
+    "new_periodic_messages_per_epoch": 12,
+    "new_reported_event_messages_per_epoch": 12,
+    "payload_bytes": 32,
+    "technical_deadline_epochs": 10,
+    "hop_cycle": [1, 2, 3],
+    "ue_population_per_pool": 64,
+    "bootstrap_action": ["p12s2m8", "p12s2m8"],
+    "decision_action_cycle": [
+      ["p12s2m8", "p12s2m8"],
+      ["p12s2m8", "p6s4m7"],
+      ["p12s2m8", "p4s6m7"],
+      ["p6s4m7", "p12s2m8"],
+      ["p6s4m7", "p6s4m7"],
+      ["p6s4m7", "p4s6m7"],
+      ["p4s6m7", "p12s2m8"],
+      ["p4s6m7", "p6s4m7"],
+      ["p4s6m7", "p4s6m7"]
+    ],
+    "qualification": "Synthetic saturated reported-demand fixture for state-transition and runtime checks only. Deadlines order EDF/CQF but no timely-rate or other business endpoint is computed."
+  },
+  "mapping": {
+    "cbs_primary": "floor CBS bound already frozen in the parent protocol",
+    "flat_sinr": "fixed-PSD large-scale average SRS SINR multiplied by the true application-epoch flat-channel power",
+    "success_draw": "one action-independent keyed uniform per message, fragment and attempt, thresholded by the selected profile TB-success probability",
+    "event_access": "events in this fixture are already reported; CB discovery remains fixed outside the profile action and is not re-evaluated",
+    "retry": "at most two attempts; a retry retains the parent periodic or reported-event pool",
+    "profile_application": "the action decided at epoch t is applied at epoch t+1; epoch zero uses the frozen bootstrap action"
+  },
+  "known_comparator_contract_gaps": {
+    "olla": [
+      "offset initialization",
+      "ACK/NACK update step or gain",
+      "offset clipping",
+      "per-pool or per-UE aggregation when multiple ACKs arrive in one epoch",
+      "exact mapping from corrected SINR to a two-pool profile vector"
+    ],
+    "short_belief_mpc": [
+      "public belief state and transition",
+      "arrival and channel prediction used at the second epoch",
+      "stage and terminal cost",
+      "fractional expected service to integer packing rule",
+      "tie breaking and cache semantics"
+    ],
+    "qualification": "These choices affect method behavior, not merely software speed. They must be frozen prospectively in a successor amendment before a complete comparator-cost gate or business Stage 1."
+  },
+  "cost": {
+    "projection_epochs": 1005,
+    "safety_factor": 2.0,
+    "hard_wall_clock_seconds": 1200,
+    "qualification": "This preflight measures one complete fixed technical action trace. It does not claim the still-undefined OLLA or short-belief MPC cost."
+  },
+  "execution_limits": {
+    "business_replays": 0,
+    "business_endpoint_reads": 0,
+    "controller_business_evaluations": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "development_probe_control_tape_accesses": 0,
+    "evaluation_or_confirmation_accesses": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "THESIS_CANDIDATE_U_E1A_EXECUTION_ADDENDUM_V1",
+  "date": "2026-10-20",
+  "status": "FROZEN_COMPUTE_ADDENDUM_EXECUTION_NOT_AUTHORIZED",
+  "role": "compute-only addendum to the frozen candidate-U E1-A scientific contract",
+  "bindings": {
+    "formal_freeze_sha256": "e8b4108dac9d7445ed2562ef379d405ee7cc39a34c31f7c8741d18b8a3d9557f",
+    "formal_protocol_sha256": "c02287ffc67b96266a0fd94f52bb453583387ef40341ede698a5e7ca4d160e5e",
+    "cost_preflight_freeze_sha256": "c48f622153e50a2cfc6028524129ba5752c42069198c5157dc255320932f67e9",
+    "cost_preflight_protocol_sha256": "348b1ad1e8db963146b539783de325afe4c8f97b8283d6a82123a76a841196d7",
+    "cost_preflight_script_sha256": "7af62fa94b3e27d18527c5d1478e0de34bc4a8db40855f52ffa617c9cf31448f",
+    "cost_preflight_results_sha256": "f9e8e02e486366f3b8a3282fcf52eb122eb4b3cb768f2e14f38b32e1e77963fe",
+    "cost_preflight_decision_sha256": "ae5661881deec5dd255fcfba26bf3c4b79ca6b862de9ac2abf982c79bf35ba9c"
+  },
+  "measured_representative_cost": {
+    "root": "EV_FRESH/g0",
+    "unique_lead_states": 4,
+    "exact_transitions": 55062,
+    "wall_seconds": 172.96799999999348
+  },
+  "formal_limits": {
+    "formal_runs": 1,
+    "wall_seconds": 1410,
+    "exact_transitions": 450000,
+    "training_updates": 0,
+    "optimizer_constructions": 0,
+    "random_seeds": 0,
+    "development_or_confirmation_access": 0
+  },
+  "derivation": {
+    "multiplier": 8,
+    "meaning": "four roots times a factor-two allowance for root-dependent branching",
+    "wall_rounding_seconds": 30,
+    "transition_rounding": 10000,
+    "post_result_discretion": false
+  },
+  "runtime_handling": {
+    "estimated_over_twenty_minutes": true,
+    "launch_mode_after_separate_authorization": "background process with PID; do not poll",
+    "progress": "atomically persist completed-root count, cumulative transitions and elapsed time after each root",
+    "budget_accounting": "one cumulative budget; no reset, resume with fresh credit or partial-result decision"
+  },
+  "remaining_readiness": {
+    "formal_runner_implemented": false,
+    "formal_runner_hash_frozen": false,
+    "formal_execution_authorized": false,
+    "next": "implement and test the formal runner without starting the exclusive formal artifact; then request separate execution authorization"
+  },
+  "not_changed": [
+    "registered roots and equal factorial weights",
+    "activation profile and lead interval",
+    "reclaim boundaries",
+    "business endpoint and component protection",
+    "static and two oracle definitions",
+    "scientific decision branches"
+  ]
+}

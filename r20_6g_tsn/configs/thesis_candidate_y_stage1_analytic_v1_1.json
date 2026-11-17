@@ -1,0 +1,55 @@
+{
+  "id": "THESIS_CANDIDATE_Y_STAGE1_ANALYTIC_V1_1",
+  "date": "2026-10-21",
+  "scope": "Corrected relative-unit and complete-endpoint analytic screen; no dataset, optimizer, or learner",
+  "bindings": {
+    "m0_sha256": "75892845b23d582c4e716d1a28551acaa54e65f55d0f14c8dafa185cd675d14d",
+    "source_registry_sha256": "b0ee09fbb5291b372b0284cbb20b3a9b55384cbf7eb3d7fcb8e3325bc237bb71",
+    "parent_protocol_sha256": "a5fbaa3e3dc1df8418d21099adfb507e2638751176367b8d1479d19ee63e1cc4",
+    "protocol_v1_1_sha256": "ad2f206c585834d4983feb59da95ccf7011c85f8861601097ac9a6ebebe35587",
+    "ran1_source_sha256": "5050ad2170abf87883f89e6c49065871ec36ecfea55adaaf1f170ae07089cfc1"
+  },
+  "expected_m0": {
+    "clock": {
+      "ticks_per_ms": 30720,
+      "windows": [[7688, 9880], [20856, 23048]],
+      "prepare": 7124,
+      "decode": 1096,
+      "feedback": 2192,
+      "forward": 1536
+    },
+    "business": {
+      "cohorts": 2,
+      "periodic": [["A0", 61440, 0], ["A1", 61440, 30720], ["B0", 122880, 0], ["B1", 122880, 61440]],
+      "periodic_deadline": 30720,
+      "event_deadline": 184320,
+      "event_minimum_interval": 307200
+    },
+    "radio": {
+      "lanes": 4,
+      "capacity_bytes": 43,
+      "max_TB_attempts": 2,
+      "success_probability": 0.9
+    },
+    "wire": {
+      "cycle": 3840,
+      "quota": 2,
+      "entry_strictly_before_boundary": true
+    }
+  },
+  "expected_phase_tb_counts": [4, 2, 4, 2],
+  "power_rows": [
+    {"category": "CAT1", "set": 1, "micro_sleep_relative_power": 55, "active_ul_relative_power": 110},
+    {"category": "CAT1", "set": 2, "micro_sleep_relative_power": 50, "active_ul_relative_power": 90},
+    {"category": "CAT1", "set": 3, "micro_sleep_relative_power": 38, "active_ul_relative_power": 80},
+    {"category": "CAT1", "set": 4, "micro_sleep_relative_power": 85, "active_ul_relative_power": 175},
+    {"category": "CAT2_OR_2_1", "set": 1, "micro_sleep_relative_power": 5.5, "active_ul_relative_power": 6.5},
+    {"category": "CAT2_OR_2_1", "set": 2, "micro_sleep_relative_power": 5, "active_ul_relative_power": 5.8},
+    {"category": "CAT2_OR_2_1", "set": 3, "micro_sleep_relative_power": 3, "active_ul_relative_power": 4.2},
+    {"category": "CAT2_OR_2_1", "set": 4, "micro_sleep_relative_power": 7.3, "active_ul_relative_power": 10}
+  ],
+  "formal_run_count": 1,
+  "training_updates": 0,
+  "optimizer_constructions": 0,
+  "dataset_namespaces": []
+}

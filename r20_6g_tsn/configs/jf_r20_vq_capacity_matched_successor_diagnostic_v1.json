@@ -1,0 +1,53 @@
+{
+  "id": "JF_R20_VQ_CAPACITY_MATCHED_SUCCESSOR_DIAGNOSTIC_V1",
+  "date": "2026-10-23",
+  "status": "REGISTERED_SYMBOLIC_RESOURCE_SUCCESSOR_DIAGNOSTIC__NO_BUSINESS_EXECUTION",
+  "scope": "Necessary radio and common-path CQF capacity region for the Rel-20 two-stage CB-BSR plus orthogonal-data abstraction; no traffic simulation, controller, optimizer, RL, training, or confirmation access",
+  "parents": [
+    "jf_r20_vq_parameter_precedence_v1.json",
+    "jf_r20_vq_adapter_contract_v1_1.json",
+    "jf_r20_vq_stagea_service_contract_v1_2.json",
+    "jf_r20_vq_capacity_contract_observation_diagnostic_v1.json"
+  ],
+  "adjudication": {
+    "legacy_direct_data_ctu_noma_in_rel20_main_arm": "not_admissible_under_registered_parameter_precedence",
+    "reason": "The registered migration explicitly keeps 64 CTUs, fixed -3 dB SIC, MCG-GF-NOMA signatures/SIC, and the original frame outside the Rel-20 main arm.",
+    "retained_main_arm": "Rel-20 contention-based PUSCH demand discovery followed by configured/dynamic orthogonal data service",
+    "repair_variable": "available uplink OFDM symbols per 1 ms TDD subframe, fixed as a scenario coordinate before controller comparison"
+  },
+  "radio_envelope": {
+    "controlled_rbs": 48,
+    "symbols_per_ms": 28,
+    "available_uplink_symbols": {"minimum": 0, "maximum": 28, "default": null},
+    "data_tb_shape": {"rbs": 12, "symbols": 2, "prb_symbols": 24, "useful_application_bytes": 31},
+    "minimum_positive_cb_prb_symbols": 1,
+    "upper_bound_formula": "C_radio(U)=min(4*floor(U/2), floor((48*U-1)/24)) TB/ms",
+    "qualification": "Necessary best-packing envelope only. TDD pattern, PUCCH/SRS/guard/control overhead, timing, retransmissions, failures, and deadlines can only reduce it."
+  },
+  "cqf_envelope": {
+    "cycle_us": 125,
+    "cycles_per_ms": 8,
+    "common_path_frames_per_cycle": 3,
+    "common_path_frames_per_ms": 24,
+    "qualification": "Applies to the current common serial-path kernel and its reading of Joint Flow Qsize as per-link per-cycle forwarding capacity; topology-disjoint paths require a successor mapping."
+  },
+  "traffic_and_contract": {
+    "arrival_periods": 1000,
+    "generous_drain_periods": 5,
+    "periodic_messages": 1500,
+    "event_populations": [10000, 50000],
+    "event_tb_demands": [1, 4, 5, 7],
+    "registered_relative_class_drop_tolerance": 0.001,
+    "absolute_timely_rate_sensitivity_only": 0.999,
+    "absolute_vq_service_targets": null,
+    "event_payload_note": "One TB covers up to 31 application bytes. A 20-byte application payload is available as a Rel-20 InF evaluation anchor, but Joint Flow does not specify its event message size; larger demands remain sensitivities."
+  },
+  "execution_bounds": {
+    "traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

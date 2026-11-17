@@ -1,0 +1,48 @@
+{
+  "id": "JF_R20_VQ_SU_FULL_LENGTH_COST_PREFLIGHT_V1",
+  "date": "2026-10-23",
+  "status": "READY_TARGET_BLIND_FULL_LENGTH_COST_CALIBRATION",
+  "scope": "Measure exact indexed-evaluator cost on the registered 1000-arrival plus 5-drain technical horizon before freezing a bounded strongest-found static protocol",
+  "parents": [
+    "jf_r20_vq_su_factorized_static_evaluator_preflight_v1.json",
+    "jf_r20_vq_su_static_pareto_protocol_v1.json"
+  ],
+  "technical_fixture": {
+    "arrival_periods": 1000,
+    "drain_periods": 5,
+    "events_per_arrival_period": 10,
+    "event_payload_bytes": 20,
+    "event_classes": [
+      {"id": "emergency_stop", "deadline_periods": 1},
+      {"id": "closed_loop_control", "deadline_periods": 2},
+      {"id": "level_alarm", "deadline_periods": 5}
+    ],
+    "event_hop_count": 2,
+    "outcome_modes": [
+      "all_success",
+      "target_blind_first_attempt_failure_then_success"
+    ],
+    "qualification": "fixed structural timing fixture, not a development or evaluation business tape"
+  },
+  "target_blind_action_anchors": {
+    "balanced_by_lane_capacity": "one near-equal P/E/R budget representative at the median g for every distinct physical lane-capacity vector",
+    "access_endpoints": "near-equal P/E/R budgets at the minimum and maximum feasible g",
+    "budget_vertices": "all-periodic, all-event, and all-recovery budgets at the minimum and maximum feasible g",
+    "deduplication": "strict transition-effect signature"
+  },
+  "decision": {
+    "wall_clock_cap_seconds_per_resource_reclaim_cell": 1200,
+    "runtime_safety_factor": 2.0,
+    "candidate_tape_replay_cap": "floor(1200 divided by two times the maximum observed full-length replay seconds in the same resource-reclaim cell)",
+    "claim_limit": "the resulting cap budgets candidate-tape evaluations, not unique calendars or business tapes; later protocol allocation cannot exceed it"
+  },
+  "execution_bounds": {
+    "technical_full_length_replays": 84,
+    "business_traffic_samples": 0,
+    "business_objectives_evaluated": 0,
+    "controllers_evaluated": 0,
+    "optimizer_constructions": 0,
+    "training_updates": 0,
+    "confirmation_accesses": 0
+  }
+}

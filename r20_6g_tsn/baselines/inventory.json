@@ -1,0 +1,304 @@
+{
+  "version": "stage5_v2_core_fidelity_review",
+  "counting_rule": "19 unique method/framework families; excludes duplicate settings and tool scripts",
+  "baselines": [
+    {
+      "name": "GB-enhanced MCG-GF-NOMA",
+      "category": "A_original_radio_framework",
+      "source_ids": [
+        "LEGACY_RADIO",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "inapplicable_original_air_interface",
+      "original_policy_logic": "CTU/GF/GB/NOMA/SIC radio framework; not a clean packet-priority selector",
+      "r20_adapter": "No legacy radio imported; replacement changes protocol and cannot claim full reproduction",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "MCG-GF-NOMA (no GB)",
+      "category": "A_original_radio_framework",
+      "source_ids": [
+        "LEGACY_RADIO",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "inapplicable_original_air_interface",
+      "original_policy_logic": "CTU/GF/GB/NOMA/SIC radio framework; not a clean packet-priority selector",
+      "r20_adapter": "No legacy radio imported; replacement changes protocol and cannot claim full reproduction",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "SCG-GF-NOMA with GB",
+      "category": "A_original_radio_framework",
+      "source_ids": [
+        "LEGACY_RADIO",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "inapplicable_original_air_interface",
+      "original_policy_logic": "CTU/GF/GB/NOMA/SIC radio framework; not a clean packet-priority selector",
+      "r20_adapter": "No legacy radio imported; replacement changes protocol and cannot claim full reproduction",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "SCG-GF-NOMA (no GB)",
+      "category": "A_original_radio_framework",
+      "source_ids": [
+        "LEGACY_RADIO",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "inapplicable_original_air_interface",
+      "original_policy_logic": "CTU/GF/GB/NOMA/SIC radio framework; not a clean packet-priority selector",
+      "r20_adapter": "No legacy radio imported; replacement changes protocol and cannot claim full reproduction",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "AoS-enhanced CQF",
+      "category": "A_original_TSN",
+      "source_ids": [
+        "LEGACY_TSN",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "faithful_predicate_component_only",
+      "original_policy_logic": "Eq12-13 gateway admission without priority sorting",
+      "r20_adapter": "integer AoS audit only; actual shared CQF remains G4",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "Standard CQF",
+      "category": "A_original_TSN",
+      "source_ids": [
+        "LEGACY_TSN",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "shared_environment_not_scheduler",
+      "original_policy_logic": "CQF forwards admitted batches",
+      "r20_adapter": "G4 rotating-buffer service",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "CMA-PPO",
+      "category": "C_learning_original",
+      "source_ids": [
+        "LEGACY_CMA",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "deferred_after_G5",
+      "original_policy_logic": "Learned CTU/CG configuration; PPO is a component, not an extra independent existing baseline",
+      "r20_adapter": "Only interface/action/critic deviations inventoried; no weights loaded or training",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "CMA-DDQN",
+      "category": "C_learning_original",
+      "source_ids": [
+        "LEGACY_CMA",
+        "PAPER_JOINT_FLOW"
+      ],
+      "status": "deferred_after_G5",
+      "original_policy_logic": "Learned CTU/CG configuration; PPO is a component, not an extra independent existing baseline",
+      "r20_adapter": "Only interface/action/critic deviations inventoried; no weights loaded or training",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "FDRS",
+      "category": "B_core_learning",
+      "source_ids": [
+        "PRIMARY_PDF_FDRS",
+        "PAPER_FDRS"
+      ],
+      "status": "paper_reimplementation_uncertified",
+      "original_policy_logic": "DRQN/QMIX gateway injection offsets, trained conditional interpretations A/B; not certified author semantics",
+      "r20_adapter": "common gateway release interface, original G4 physics unchanged; full policy execution separately audited",
+      "core_literature": true,
+      "active_shared_kernel": true,
+      "full_policy": true,
+      "fidelity_certified": false,
+      "review": "docs/STAGE5_BASELINE_FIDELITY.md"
+    },
+    {
+      "name": "NA (Naive)",
+      "category": "B_FDRS_traditional_comparator",
+      "source_ids": [
+        "PRIMARY_PDF_FDRS"
+      ],
+      "status": "requires_gateway_action_adapter",
+      "original_policy_logic": "decoded flows inject offset=0",
+      "r20_adapter": "Gateway injection control is outside current UL-only interface; not renamed as a UL policy",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "RA (Random)",
+      "category": "B_FDRS_traditional_comparator",
+      "source_ids": [
+        "PRIMARY_PDF_FDRS"
+      ],
+      "status": "requires_gateway_action_adapter",
+      "original_policy_logic": "sample original injection-offset action space",
+      "r20_adapter": "Gateway injection control is outside current UL-only interface; not renamed as a UL policy",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "LB (Load Balancing)",
+      "category": "B_FDRS_traditional_comparator",
+      "source_ids": [
+        "PRIMARY_PDF_FDRS"
+      ],
+      "status": "requires_gateway_action_adapter",
+      "original_policy_logic": "select offset minimizing allocated-matrix standard deviation",
+      "r20_adapter": "Gateway injection control is outside current UL-only interface; not renamed as a UL policy",
+      "core_literature": true,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "C-FAST",
+      "category": "B_optional_periodic",
+      "source_ids": [
+        "PAPER_CFAST",
+        "STAGE5_PLAN"
+      ],
+      "status": "optional_not_implemented",
+      "original_policy_logic": "Configured-grant periodic coordination",
+      "r20_adapter": "Requires shared calendar-configuration action not present at per-opportunity selection",
+      "core_literature": false,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "DecAge",
+      "category": "B_neighbor_context",
+      "source_ids": [
+        "PAPER_DECAGE",
+        "BASELINE_REVIEW_OLD"
+      ],
+      "status": "context_not_selected",
+      "original_policy_logic": "Distributed flow scheduling / CQF queue constraints",
+      "r20_adapter": "No virtual queue or learned control added in Stage5",
+      "core_literature": false,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "FIFO",
+      "category": "sanity",
+      "source_ids": [
+        "STAGE5_PLAN"
+      ],
+      "status": "sanity_migrated",
+      "original_policy_logic": "arrival then packet_id",
+      "r20_adapter": "immutable READY candidates + shared whole-TB admission",
+      "core_literature": false,
+      "active_shared_kernel": true,
+      "full_policy": true
+    },
+    {
+      "name": "EDF",
+      "category": "sanity",
+      "source_ids": [
+        "STAGE5_PLAN"
+      ],
+      "status": "sanity_migrated",
+      "original_policy_logic": "absolute deadline then arrival then packet_id",
+      "r20_adapter": "same adapter and identical traces; no extra resources/info",
+      "core_literature": false,
+      "active_shared_kernel": true,
+      "full_policy": true
+    },
+    {
+      "name": "ABP",
+      "category": "excluded_research_extension",
+      "source_ids": [
+        "LEGACY_EXTENSIONS"
+      ],
+      "status": "excluded_innovation",
+      "original_policy_logic": "Prior project extension, not a faithful literature baseline",
+      "r20_adapter": "Not migrated or fed into clean policies",
+      "core_literature": false,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "DBP",
+      "category": "excluded_research_extension",
+      "source_ids": [
+        "LEGACY_EXTENSIONS"
+      ],
+      "status": "excluded_innovation",
+      "original_policy_logic": "Prior project extension, not a faithful literature baseline",
+      "r20_adapter": "Not migrated or fed into clean policies",
+      "core_literature": false,
+      "active_shared_kernel": false,
+      "full_policy": false
+    },
+    {
+      "name": "f-EDF",
+      "category": "excluded_research_extension",
+      "source_ids": [
+        "LEGACY_EXTENSIONS"
+      ],
+      "status": "excluded_innovation",
+      "original_policy_logic": "Prior project extension, not a faithful literature baseline",
+      "r20_adapter": "Not migrated or fed into clean policies",
+      "core_literature": false,
+      "active_shared_kernel": false,
+      "full_policy": false
+    }
+  ],
+  "active_policies": [
+    "FIFO",
+    "EDF"
+  ],
+  "full_core_literature_baseline_migrated": false,
+  "missing_source_implementations": [
+    "FDRS DRQN/QMIX source/weights not found by local code inventory"
+  ],
+  "existing_weights": [
+    "artifacts/legacy_5g/models/cmappo_heavy_poisson_d6phi75.pt",
+    "artifacts/legacy_5g/models/cmappo_heavy_beta_d6phi75.pt"
+  ],
+  "source_ambiguities": [
+    {
+      "source": "PRIMARY_PDF_FDRS",
+      "locator": "PDF p3 Eq3",
+      "issue": "printed right multiplication shifts right; tau+m rolling horizon requires left shift",
+      "resolution": "retain both explicitly; no corrected full-FDRS claim"
+    },
+    {
+      "source": "PRIMARY_PDF_FDRS",
+      "locator": "PDF p4 Algorithm1 lines3-4",
+      "issue": "terminated=False then while not done and terminated; literal loop skips",
+      "resolution": "unresolved for full faithful policy; no silent loop correction"
+    },
+    {
+      "source": "PRIMARY_PDF_FDRS",
+      "locator": "PDF p3 horizon M and TableI p5",
+      "issue": "max deadlines .6/.9/1.2 ms divided by .125 ms yields noninteger M",
+      "resolution": "reject unspecified rounding; 1ms/.125=8 is exact only for current component fixture"
+    },
+    {
+      "source": "PRIMARY_PDF_FDRS",
+      "locator": "PDF p5 TableI/setup",
+      "issue": "arrival probability differs between table and text",
+      "resolution": "not used to set R20 traffic; full reproduction needs interpretation"
+    }
+  ]
+}

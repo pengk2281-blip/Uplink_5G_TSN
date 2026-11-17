@@ -1,0 +1,75 @@
+{
+  "id": "JF_R20_VQ_SU_E1A2_CROSS_PERIOD_ACTIONABILITY_V1",
+  "date": "2026-10-23",
+  "status": "FROZEN_REDUCED_DEVELOPMENT_SCREEN__NO_RL_OR_CONFIRMATION_ACCESS",
+  "scope": "No-training reduced development screen of whether public carried backlog, recovery and periodic service debt make fixed-geometry P/E/R budgets causally actionable. Conditional coordinates are not calibrated deployment points and cannot certify the B-layer method.",
+  "parents": [
+    "jf_r20_vq_su_e1a_mechanism_screen_v1.json",
+    "jf_r20_vq_su_aggregate_causal_runtime_v1.json",
+    "jf_r20_vq_su_keyed_replay_preflight_v1.json"
+  ],
+  "fixed_model": {
+    "n_rb": 1,
+    "g": 48,
+    "event_poisson_mean": 10.0,
+    "arrival_periods": 16,
+    "drain_periods": 5,
+    "event_payload_bytes": 20,
+    "event_hop_count": 1,
+    "event_deadline_periods": [2, 5],
+    "response_delay_ticks": [2208, 13168],
+    "p_det": "3/4",
+    "p_data": "3/4",
+    "probability_qualification": "single preregistered interior coordinate from the existing conditional grid; not a calibrated primary point",
+    "resource_branch": "frequency_disjoint_coexistence",
+    "reclaim_modes": [
+      "no_cross_category_reclaim",
+      "causal_work_conserving_reclaim"
+    ],
+    "periodic_flows": [
+      {"id": "A0", "period": 2, "phase": 0, "deadline_periods": 1},
+      {"id": "A1", "period": 2, "phase": 1, "deadline_periods": 1},
+      {"id": "B0", "period": 4, "phase": 0, "deadline_periods": 1},
+      {"id": "B1", "period": 4, "phase": 2, "deadline_periods": 1}
+    ]
+  },
+  "development_split": {
+    "namespace": "JF_R20_VQ_SU_E1A2_DEV_V1",
+    "static_tuning_tapes": [0, 1],
+    "paired_probe_tapes": [2, 3],
+    "evaluation_tapes": [],
+    "confirmation_tapes": []
+  },
+  "comparators": {
+    "stage_fixed": "enumerate every full P/E/R allocation for fixed (n_rb=1,g=48); choose one constant budget per cell lexicographically by minimum periodic timely rate, event timely rate, total periodic timely deliveries, then deterministic budget order on tuning tapes",
+    "public_backlog_rule": "one-period-lead backlog-proportional integer allocation using only current public pending first-attempt, recovery, deterministic next-period periodic releases, current committed budget and the registered Poisson/detection/data belief; unused forecast capacity goes to event first-attempt service",
+    "vq_dpp": "same public forecast, with periodic pressure multiplied by one plus the observable per-flow service-debt state; V=1 and all integer P/E/R budgets are enumerated without parameter tuning"
+  },
+  "vq_contract": {
+    "target": "rho_f=max(0,R_fixed,tune,f-0.001) from the selected stage-fixed tuning result",
+    "update": "Z_f(t+1)=max(0,Z_f(t)+rho_f*A_f(t)-D_f(t))",
+    "observability": "periodic release calendar and cumulative timely delivery by class are public; current unreported event arrivals and future outcomes remain hidden",
+    "qualification": "technical anchor debt for actionability only; it is not the final optimized-static business target"
+  },
+  "gates": {
+    "periodic_relative_no_harm": 0.001,
+    "absolute_event_miss_reduction": 0.005,
+    "relative_event_miss_reduction": 0.10,
+    "action_variation_min_distinct_budgets": 2,
+    "vq_increment_uses_same_event_gates_against_public_rule": true
+  },
+  "decision": {
+    "vq_increment": "If VQ-DPP clears protection and both event gates against the public rule in any cell, admit a budget-matched short-planning screen before any RL.",
+    "simple_control": "If the public rule clears the fixed anchor but VQ-DPP leaves no protected residual over it, classify the reduced mechanism as simple-control-covered and do not admit RL.",
+    "no_actionable_value": "If neither adaptive method clears the fixed anchor under protection, stop the current cross-period P/E/R value route at this reduced conditional screen; do not infer universal impossibility.",
+    "conditional_only": "Any positive cell remains E1 evidence only because response and radio-error coordinates are conditional and the static anchor is reduced rather than the full four-phase Pareto search."
+  },
+  "execution_bounds": {
+    "cell_count": 8,
+    "static_tuning_tapes_per_cell": 2,
+    "paired_probe_tapes_per_cell": 2,
+    "training_updates": 0,
+    "evaluation_tape_accesses": 0,
+    "confirmation_accesses": 0
+  }
+}

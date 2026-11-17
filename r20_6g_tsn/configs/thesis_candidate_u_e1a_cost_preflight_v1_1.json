@@ -1,0 +1,50 @@
+{
+  "id": "THESIS_CANDIDATE_U_E1A_COST_PREFLIGHT_V1_1",
+  "date": "2026-10-20",
+  "stage": "NON_SCIENTIFIC_NO_BUSINESS_OUTPUT_COST_PREFLIGHT",
+  "scientific_contract": "identical to v1; only replace non-orderable composite state sorting by a deterministic string representation",
+  "bindings": {
+    "formal_freeze_sha256": "e8b4108dac9d7445ed2562ef379d405ee7cc39a34c31f7c8741d18b8a3d9557f",
+    "formal_protocol_sha256": "c02287ffc67b96266a0fd94f52bb453583387ef40341ede698a5e7ca4d160e5e",
+    "parent_config_sha256": "75892845b23d582c4e716d1a28551acaa54e65f55d0f14c8dafa185cd675d14d",
+    "m0_adapter_sha256": "191aa10f8223ed1b2f29873ae66de6098d6091fe4b22f891836349895748bd7d",
+    "registered_prefix_module_sha256": "b5ed4b3d0a08c79e415847473f9a31cba18f6ab49ee91cbd695474d5b5d825ba",
+    "engine_sha256": "d3596b1f94bac2cee8e873cc19d9fec0037ef9465e960fde30a41e6023d6aa10",
+    "controls_sha256": "f54ce3e0fb26c85f90eb3dd850483c47ebeef07a3f9f279347f03af1f0e27e59"
+  },
+  "repair_bindings": {
+    "v1_freeze_sha256": "365c97f94afaba6c73b60ccdaa87e591ca80e8a47b2641d0490f8e253e711fae",
+    "v1_protocol_sha256": "9a073459cd79337475ced3a27def190b18a4db80fc1269660da1fb9052c46686",
+    "v1_script_sha256": "7b660f7701e1535259b94decd246c4b222f5bf6cbfb0c65916c66785672c4d38",
+    "v1_results_sha256": "d336631b45f1c5b3e816f9c49d2f3c31abdc702979ee4d6f6489434a00bbefb3"
+  },
+  "representative_root": "EV_FRESH/g0",
+  "decision_index": 26,
+  "lead_interval_indices": [26, 27],
+  "effective_indices": [28, 29],
+  "common_continuation_indices": [30, 31],
+  "candidate_ues": ["g0/A0", "g0/A1", "g0/B1", "g1/A0", "g1/B1"],
+  "profile_count": 25,
+  "hard_budget": {
+    "runs": 1,
+    "wall_seconds": 600,
+    "exact_transitions": 500000,
+    "training_updates": 0,
+    "optimizer_constructions": 0
+  },
+  "formal_budget_rule": {
+    "multiplier_over_representative_root": 8,
+    "rationale": "four formal roots times a factor-two allowance for root-dependent branching",
+    "wall_round_up_seconds": 30,
+    "transition_round_up": 10000,
+    "no_post_result_discretion": true
+  },
+  "outputs_forbidden": [
+    "any business vector or completion probability",
+    "best or worst profile",
+    "static, decision-time-oracle or effective-state-oracle selection",
+    "any scientific pass or stop decision",
+    "VQ or RL claim"
+  ],
+  "after_pass": "may freeze a compute-only execution addendum with the mechanically derived caps; formal E1-A execution still requires separate authorization"
+}
