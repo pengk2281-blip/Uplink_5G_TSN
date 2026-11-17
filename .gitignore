@@ -18,7 +18,9 @@ simple_monitor.py
 monitor_status.json
 project_status.json
 
-# Regenerable products; existing tracked research evidence stays tracked.
+# Large products are stored separately; ignored does NOT mean disposable.
+# Checkpoints/traces/logs may be scientific evidence. Preserve recovery copies.
+# Existing tracked research evidence stays tracked.
 *.pt
 *.pkl
 *.png
@@ -31,3 +33,8 @@ artifacts/legacy_5g/results/backup_*/
 .codex-doc-build/
 .codex-ppt-build/
 output/
+
+# Verified local recovery package and temporary snapshot index.
+archive/reorganization/20261103_project_cleanup/recovery_snapshot.zip
+archive/reorganization/20261103_project_cleanup/snapshot.index*
+archive/reorganization/20261103_project_cleanup/git_paths.nul

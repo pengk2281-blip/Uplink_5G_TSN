@@ -1,36 +1,46 @@
 # 无线TSN调度研究
 
-仓库分为原论文复现、既有扩展、研究资料及独立Rel-20迁移准备四部分。整理前基线提交为 `195868f32a257aa4b94c29dd7924e263ce7604ea`，已推送远程 main。
+当前题目为《面向6G-TSN混合流的虚拟队列引导强化学习调度研究》。当前工作是K-J1显式时序与共同因果模型上的有限学习诊断；原论文复现和较早迁移阶段保留为独立历史。
+
+## 从这里开始
+
+1. [THESIS_GOALS.md](THESIS_GOALS.md)：唯一目标正文与决策边界，不替代实验协议。
+2. [ACTIVE_RESEARCH_STATE.md](ACTIVE_RESEARCH_STATE.md)：当前任务、准确入口、实时凭证和下一步边界。
+3. [无线核心地图](r20_6g_tsn/README.md)：场景、环境、菜单、学习器、VQ和测试的职责。
+4. [CURRENT_DELIVERY.md](CURRENT_DELIVERY.md)：主要交付及历史入口。
+5. [项目文献集](docs/literature/README.md)：相关论文、标准资料、阅读建议及全文入口。
+
+`goals.md`仅是历史指针，旧正文哈希约束仍按所属冻结协议解释。
+
+## 目录职责
 
 | 目录 | 用途 |
 |---|---|
-| `reproduction/` | 5G-TSN原论文既有复现核心、参数和实验入口 |
-| `extensions/legacy_5g/` | 后增机制、当前实验链与分析工具 |
-| `artifacts/legacy_5g/` | 保留的模型、结果、日志及研究图表 |
-| `docs/proposal/current/` | 当前开题报告及文献综述，内容与格式保留 |
-| `docs/reports/` | 机制对照及项目整理记录 |
-| `docs/literature/` | 原论文、文献与本地标准证据 |
-| `docs/design/legacy_5g/` | 既有模型设计、实验口径与研究记录 |
-| `docs/templates/`、`docs/reference_examples/` | 学校模板与成熟参考材料 |
-| `archive/`、`docs/archive/` | 历史代码、构建源文件及旧阶段材料 |
-| `r20_6g_tsn/` | 下一阶段独立迁移目录；迁移报告、方案及参数表集中在其`docs/`中 |
-| `tests/` | 原有模型、调度及假设回归检查 |
+| `r20_6g_tsn/research/` | 当前无线模块及冻结历史实验包；当前必读范围见核心地图 |
+| `r20_6g_tsn/artifacts/` | 协议、执行脚本、冻结凭证与结果；含仍被依赖的文件，不能当缓存批量删除 |
+| `r20_6g_tsn/configs/`、`model/`、`tests/` | 配置、公共组件与针对性验证；准确版本以冻结清单为准 |
+| `r20_6g_tsn/docs/` | 当前协议说明和历史材料，不能仅凭文件名中的“当前”判断版本 |
+| `reproduction/` | 原5G-TSN论文复现 |
+| `extensions/legacy_5g/`、`artifacts/legacy_5g/` | 既有5G扩展及证据 |
+| `rl_training/`、`baseline_training/` | 较早阶段实现，不是当前学习入口 |
+| `docs/` | 开题材料、文献、报告与模板 |
+| `archive/` | 历史材料、整理凭证与恢复说明 |
+| `r20_6g_tsn/research_runtime/`、`tmp/` | 外部工具与来源材料；部分被历史代码引用，不能整体删除 |
 
-## 常用命令
+## 命令的实际含义
 
-```powershell
-python run.py reproduction --help
-python run.py extensions --list
-python run.py tests
-python run.py migration
-```
+| 命令 | 作用 |
+|---|---|
+| `python run.py --help` | 查看旧统一入口，不启动实验 |
+| `python run.py reproduction --help` | 原论文复现入口 |
+| `python run.py train ...` | 原论文复现训练，**不是当前K-J1训练** |
+| `python run.py tests` | 根目录旧模型测试，**不是当前无线全套验证** |
+| `python run.py migration` | 较早迁移记录检查，**不是当前训练准入结论** |
 
-从其他目录调用时，使用 `python <仓库绝对路径>/run.py ...`；入口会统一工作目录。依赖见 `requirements.txt`，复现与新增实验详情分别见对应目录的 README。
+当前执行脚本及协议见状态页。阅读入口不构成重启已停止实验、追加训练或使用确认集的授权。
 
-## 研究边界
+## 保存与整理
 
-原论文模型与既有扩展保留在5G背景下，用于复现和比较。Rel-20工作以6G Radio研究资料为依据，先厘清时间尺度、无线资源与约束，再调整模型。迁移准备不包含完成的6G仿真器或已验证的新算法。
+2026-11-03整理保持算法、数据隔离、判据和冻结输入原字节；历史状态移到明确的历史阅读页，实验目录保持原路径。恢复包、Git快照及归档边界见[整理记录](archive/reorganization/20261103_project_cleanup/README.md)。
 
-结构整理清单与验证记录见 `docs/reports/REPOSITORY_CLEANUP_20260930.md`。
-
-五份主要迁移材料见[r20_6g_tsn目录说明](r20_6g_tsn/README.md)。
+所有结果须按所属模型和协议解释；现有研究不是完整3GPP一致性认证或真实工业部署验证。

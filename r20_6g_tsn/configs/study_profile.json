@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
-  "checked_on": "2026-09-30",
+  "schema_version": 2,
+  "checked_on": "2026-10-01",
   "model_scope": "rel20_study_nr_starting_point",
-  "stage": "G1_defined_G2_parameters_pending",
+  "stage": "G2_v2_joint_reclosure",
   "parameter_schema": "r20_6g_tsn.parameters.SPEC",
   "parameters": {
     "architecture": {
@@ -17,162 +17,174 @@
       "status": "selected",
       "mapping_ids": [
         "P01"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "scenario": {
       "value": "InF-DL",
       "unit": "1",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_SCENARIO_38914_20000",
       "version": "20.0.0",
       "clause": "§4.13",
-      "assumption_reason": "Select the dense-clutter low-base-station evaluation subscenario; geometry still unresolved.",
-      "sensitivity_range": null,
+      "assumption_reason": "Select the dense-clutter low-base-station evaluation label; geometric/physical channel branch is deferred, not calibrated.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P02"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "carrier_frequency_ghz": {
       "value": 4.0,
       "unit": "GHz",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_SCENARIO_38914_20000",
       "version": "20.0.0",
       "clause": "§4.13 InF evaluation frequencies",
       "assumption_reason": "Select the around-4-GHz evaluation configuration; not a universal operating band.",
-      "sensitivity_range": null,
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P03"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "duplex": {
       "value": "TDD",
       "unit": "1",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2",
       "assumption_reason": "Selected sub-6-GHz study starting point",
-      "sensitivity_range": null,
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P04"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "subcarrier_spacing_khz": {
       "value": 30,
       "unit": "kHz",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2 sub-6-GHz TDD",
-      "assumption_reason": "",
-      "sensitivity_range": null,
+      "assumption_reason": "Reuse the explicit NR structural component stated at the registered clause; conditional on the selected normal-CP study starting point.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P04"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "cyclic_prefix": {
       "value": "normal",
       "unit": "1",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2 NR starting-point CP",
-      "assumption_reason": "",
-      "sensitivity_range": null,
+      "assumption_reason": "Reuse the explicit NR structural component stated at the registered clause; conditional on the selected normal-CP study starting point.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P04"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "frame_duration_ms": {
       "value": 10,
       "unit": "ms",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2 NR starting-point frame and RB structure",
-      "assumption_reason": "",
-      "sensitivity_range": null,
+      "assumption_reason": "Reuse the explicit NR structural component stated at the registered clause; conditional on the selected normal-CP study starting point.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P07"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "subframe_duration_ms": {
       "value": 1,
       "unit": "ms",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2 NR starting-point frame and RB structure",
-      "assumption_reason": "",
-      "sensitivity_range": null,
+      "assumption_reason": "Reuse the explicit NR structural component stated at the registered clause; conditional on the selected normal-CP study starting point.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P07"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "symbols_per_slot": {
       "value": 14,
       "unit": "symbol",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2 NR starting-point frame and RB structure",
-      "assumption_reason": "",
-      "sensitivity_range": null,
+      "assumption_reason": "Reuse the explicit NR structural component stated at the registered clause; conditional on the selected normal-CP study starting point.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P05",
         "P07"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "subcarriers_per_rb": {
       "value": 12,
       "unit": "subcarrier",
-      "evidence_type": "3gpp_given",
+      "evidence_type": "standard_explicit",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2 NR starting-point frame and RB structure",
-      "assumption_reason": "",
-      "sensitivity_range": null,
+      "assumption_reason": "Reuse the explicit NR structural component stated at the registered clause; conditional on the selected normal-CP study starting point.",
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P08"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "physical_slot_ms": {
       "value": 0.5,
       "unit": "ms",
-      "evidence_type": "derived_from_3gpp",
+      "evidence_type": "standard_derived",
       "source_id": "STD_NR_38211_1640",
       "version": "16.4.0",
       "clause": "Tables 4.2-1 and 4.3.2-1",
       "assumption_reason": "30 kHz -> mu=1 -> 2 normal-CP slots per 1 ms subframe -> 0.5 ms; used only as NR study starting point.",
-      "sensitivity_range": null,
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P05"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "rb_occupied_bandwidth_mhz": {
       "value": 0.36,
       "unit": "MHz",
-      "evidence_type": "derived_from_3gpp",
+      "evidence_type": "standard_derived",
       "source_id": "STD_RAN1_050",
       "version": "0.5.0",
       "clause": "§5.2",
       "assumption_reason": "12 subcarriers/RB * 30 kHz = 360 kHz = 0.36 MHz; excludes guards and does not determine TBS.",
-      "sensitivity_range": null,
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P08"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "application_deadlines_ms": {
       "value": [
@@ -181,30 +193,32 @@
         5
       ],
       "unit": "ms",
-      "evidence_type": "literature_model",
+      "evidence_type": "legacy_reused",
       "source_id": "PAPER_JOINT_FLOW",
       "version": "DOI:10.1109/TCCN.2025.3583193",
       "clause": "Table III application configuration",
       "assumption_reason": "Retain existing application deadline classes, independently of wireless KPI.",
-      "sensitivity_range": null,
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P25"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "cqf_cycle_ms": {
       "value": 0.125,
       "unit": "ms",
-      "evidence_type": "literature_model",
+      "evidence_type": "legacy_reused",
       "source_id": "PAPER_JOINT_FLOW",
       "version": "DOI:10.1109/TCCN.2025.3583193",
       "clause": "§III TSN network model: TSN slot configured to 125 microseconds",
       "assumption_reason": "Retain the paper CQF study cycle as an independent TSN parameter; do not force equality to the selected 0.5 ms physical slot.",
-      "sensitivity_range": null,
+      "sensitivity_range": "Fixed conditional starting point; changing scenario, numerology, resource or timing requires G2 reacceptance.",
       "status": "selected",
       "mapping_ids": [
         "P27"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "access_mechanism": {
       "value": "explicit_configured_service_opportunities",
@@ -218,389 +232,541 @@
       "status": "selected",
       "mapping_ids": [
         "P17"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "scheduling_interval_ms": {
-      "value": null,
+      "value": 0.5,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Nominal mean interval =1ms/2opportunities; explicit nonuniform calendar defines all actual waits.",
+      "sensitivity_range": "Changing selected scope requires G2 and independent G3 reacceptance.",
+      "status": "selected",
       "mapping_ids": [
         "P06"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "bandwidth_mhz": {
-      "value": null,
+      "value": 20,
       "unit": "MHz",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "literature_value",
+      "source_id": "PAPER_CFAST",
+      "version": "DOI:10.1016/j.comcom.2024.107930",
+      "clause": "Section 6 simulation setup: 20 MHz",
+      "assumption_reason": "Reuse published bandwidth with only a small reserved PRB subset.",
+      "sensitivity_range": "10 to 40 MHz.",
+      "status": "selected",
       "mapping_ids": [
         "P09"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "available_rb_budget": {
-      "value": null,
+      "value": 12,
       "unit": "RB",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Smallest integer PRB count satisfying declared >=25% PDU-bit headroom;11PRB yields319<320bit,12 yields350. Not a BLER calibration.",
+      "sensitivity_range": "Changing selected scope requires G2 and independent G3 reacceptance.",
+      "status": "selected",
       "mapping_ids": [
         "P10"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "ul_resource_calendar": {
-      "value": null,
+      "value": [
+        {
+          "start_ms": 0.25026041666666665,
+          "end_ms": 0.3216145833333333,
+          "rb_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "symbols": 2
+        },
+        {
+          "start_ms": 0.67890625,
+          "end_ms": 0.7502604166666667,
+          "rb_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "symbols": 2
+        }
+      ],
       "unit": "ms/RB/symbol",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Slot0 mappingB S7/L2 and slot1 S5/L2; unequal gaps; first ready>=7124 and retry ready>=feedback+7124. Source-valid NR S/L components, published research service calendar, not a full single-CG RRC schedule.",
+      "sensitivity_range": "Changing selected scope requires G2 and independent G3 reacceptance.",
+      "status": "selected",
       "mapping_ids": [
         "P10",
         "P17"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "transmission_symbols": {
-      "value": null,
+      "value": 2,
       "unit": "symbol",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Short PUSCH resource abstraction with one DMRS symbol and two transmitted symbols.",
+      "sensitivity_range": "2, 4, 7 symbols, resource and deadline recheck.",
+      "status": "selected",
       "mapping_ids": [
         "P06"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "packet_size_bytes": {
-      "value": null,
+      "value": 20,
       "unit": "byte",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "standard_explicit",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "5.1.10 illustrative 32-byte L2 PDU (20-byte application plus overhead)",
+      "assumption_reason": "Select the report illustrative payload, not a normative packet size for all flows.",
+      "sensitivity_range": "20-byte fixed baseline; 40 to 250 bytes in CFAST need more resource.",
+      "status": "selected",
       "mapping_ids": [
         "P24"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "l2_overhead_bytes": {
-      "value": null,
+      "value": 12,
       "unit": "byte",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "5.1.10 illustrative PDU",
+      "assumption_reason": "32-byte example PDU minus 20-byte application = 12 bytes; abstract overhead, not a real NR header prescription.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
       "mapping_ids": [
         "P15",
         "P24"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "capacity_mapping": {
-      "value": null,
+      "value": "re_budget_one_tb",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "PAPER_CFAST",
+      "version": "DOI:10.1016/j.comcom.2024.107930",
+      "clause": "§4 packet resource demand and §6 fixed-MCS study configuration",
+      "assumption_reason": "Use an explicit one-TB RE budget with separate coding and reference/control overhead until a verified 6GR TBS procedure is available; this is not exact NR TBS.",
+      "sensitivity_range": "Sweep code rate, overhead, packet length and RB count; compare with exact TBS when available.",
+      "status": "selected",
       "mapping_ids": [
         "P15"
-      ]
+      ],
+      "fixed_in_baseline": true
+    },
+    "modulation_order": {
+      "value": 4,
+      "unit": "bit/RE",
+      "evidence_type": "standard_explicit",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "6.1.4.1 and Table 5.1.3.1-1 row 12",
+      "assumption_reason": "Non-transform-precoded single-layer PUSCH uses selected NR MCS table 1 row 12.",
+      "sensitivity_range": "MCS row 0 to 28; resource recheck.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "target_code_rate": {
+      "value": 0.423828125,
+      "unit": "1",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "6.1.4.1 and Table 5.1.3.1-1 row 12",
+      "assumption_reason": "Normalize table target R=434 (x1024) to 434/1024.",
+      "sensitivity_range": "Other MCS rows require matching Qm and R.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "overhead_re_per_rb": {
+      "value": 6,
+      "unit": "RE/RB",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "6.4.1.1.3 / Table 6.4.1.1.3-1 DMRS configuration type 1",
+      "assumption_reason": "Assume one type-1 DMRS symbol, one CDM group without data, one layer, no UCI/PT-RS/additional overhead: 6 RE per PRB.",
+      "sensitivity_range": "6, 12, 18 RE per PRB; allocation choice remains a research assumption.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tb_crc_bits": {
+      "value": 16,
+      "unit": "bit/TB",
+      "evidence_type": "standard_explicit",
+      "source_id": "STD_NR_38212_1640",
+      "version": "16.4.0",
+      "clause": "6.2.1 UL-SCH transport-block CRC",
+      "assumption_reason": "Selected small TB has A <= 3824 bits; larger TB must use CRC24 and segmentation recheck.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
     },
     "periods_ms": {
-      "value": null,
+      "value": [
+        4
+      ],
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "literature_value",
+      "source_id": "PAPER_CFAST",
+      "version": "DOI:10.1016/j.comcom.2024.107930",
+      "clause": "Section 6: flow periods 4-9 ms",
+      "assumption_reason": "Select the published range lower endpoint; this is not reproduction of the complete CFAST traffic mix.",
+      "sensitivity_range": "4 to 9 ms.",
+      "status": "selected",
       "mapping_ids": [
         "P25"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "traffic_phases_ms": {
-      "value": null,
+      "value": [
+        0
+      ],
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Aligned generation at time zero, repeated every 4 ms.",
+      "sensitivity_range": "0 to 0.5 ms phase; full-path recheck.",
+      "status": "selected",
       "mapping_ids": [
         "P25"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "link_abstraction": {
-      "value": null,
+      "value": "sourced_service_probability",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STD_RAN1_050",
+      "version": "0.5.0",
+      "clause": "§5.6.2/§5.6.3 study of link adaptation and retransmission",
+      "assumption_reason": "Use parameterized TB failure probability for scheduling research because no scenario-matched 6GR MCS-BLER table is registered; limit conclusions to the assumed channel.",
+      "sensitivity_range": "Sweep TB PER and retry correlation; replace with calibrated MCS/CQI or SINR mapping when data exist.",
+      "status": "selected",
       "mapping_ids": [
         "P14",
         "P16"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "link_model_reference": {
-      "value": null,
+      "value": "r20_6g_tsn.g2_models.failure_probability: configured iid TB p",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Parameter p comes only from configuration; reference stays valid if the selected sensitivity coordinate changes.",
+      "sensitivity_range": "Changing selected scope requires G2 and independent G3 reacceptance.",
+      "status": "selected",
       "mapping_ids": [
         "P16"
-      ]
+      ],
+      "fixed_in_baseline": true
+    },
+    "tb_error_probability": {
+      "value": 0.1,
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Deliberate stress coordinate, not an inferred UL target from DL CQI. No calibration supports lowering p to repair reliability.",
+      "sensitivity_range": [
+        1e-05,
+        0.001,
+        0.01,
+        0.1,
+        0.2
+      ],
+      "status": "selected",
+      "mapping_ids": [
+        "P16"
+      ],
+      "fixed_in_baseline": true
     },
     "error_correlation": {
-      "value": null,
+      "value": "iid_attempts",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Independent per-attempt TB failures for the first analytical profile; no HARQ combining.",
+      "sensitivity_range": "Conditioned/correlated failure probability after G2.",
+      "status": "selected",
       "mapping_ids": [
         "P16",
         "P21"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "decode_delay_ms": {
-      "value": null,
+      "value": 0.03567708333333333,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Fast gNB small-TB decode takes one short mu=1 symbol; no normative gNB decode guarantee.",
+      "sensitivity_range": "1 to 3 short symbols; each increment must recheck CQF boundary.",
+      "status": "selected",
       "mapping_ids": [
         "P20"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "ack_delay_ms": {
-      "value": null,
+      "value": 0.07135416666666666,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Reliable feedback occupies two reserved DL symbols after decoding. Abstract ACK/NACK path, not asserted NR UL HARQ RTT.",
+      "sensitivity_range": "2 to 4 short symbols; preparation/deadline recheck.",
+      "status": "selected",
       "mapping_ids": [
         "P20"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "max_attempts": {
-      "value": null,
+      "value": 2,
       "unit": "attempt",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Initial attempt plus at most one retry; failed TB is rescheduled with no soft combining.",
+      "sensitivity_range": "1 or 2; 3 violates this fixed 1 ms calendar.",
+      "status": "selected",
       "mapping_ids": [
         "P21"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "retransmission_policy": {
-      "value": null,
+      "value": "feedback_triggered_next_opportunity",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STD_RAN2_020",
+      "version": "0.2.0",
+      "clause": "§6.6 retransmission/ACK indication",
+      "assumption_reason": "Model decoding result feedback before another scheduled attempt; no claim of full HARQ combining or standardized RTT.",
+      "sensitivity_range": "Compare no retry, one or more retries, and feedback delays after evidence fixes numeric bounds.",
+      "status": "selected",
       "mapping_ids": [
         "P21"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "forwarding_delay_ms": {
-      "value": null,
+      "value": 0.05,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Local aNB-to-TSN gateway processing/transfer budget, not a measured implementation value.",
+      "sensitivity_range": "0.025 to 0.1 ms; allowable increase only 104 ticks (3.3854 us) before missing CQF cycle.",
+      "status": "selected",
       "mapping_ids": [
         "P29"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "cqf_hops": {
-      "value": null,
+      "value": 1,
       "unit": "hop",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "One CQF egress link in the minimal witness; no inter-hop transfer needed.",
+      "sensitivity_range": "1 to 2 hops requires fresh deadline proof.",
+      "status": "selected",
       "mapping_ids": [
         "P27"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "cqf_batch_capacity_packets": {
-      "value": null,
+      "value": 1,
       "unit": "packet/cycle",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Gate admits/services one packet per cycle, matched to maximum single-link arrival burst; physical link could carry 18.",
+      "sensitivity_range": "1 to 18 packets/cycle, bounded by buffer and link.",
+      "status": "selected",
       "mapping_ids": [
         "P27"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "cqf_buffer_capacity_packets": {
-      "value": null,
+      "value": 1,
       "unit": "packet",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Minimum one-packet capacity PER rotating CQF buffer under single-flow/no-background arrivals; two buffers total at least two slots.",
+      "sensitivity_range": "1 to 18 per buffer; multi-flow arrivals recheck.",
+      "status": "selected",
       "mapping_ids": [
         "P27"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "cqf_phase_ms": {
-      "value": null,
+      "value": 0,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "CQF boundaries aligned to global time zero.",
+      "sensitivity_range": "0 to <0.125 ms; strict next-cycle forwarding.",
+      "status": "selected",
       "mapping_ids": [
         "P28"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "hop_forwarding_delay_ms": {
-      "value": null,
+      "value": 0,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "One CQF hop makes inter-hop delay inactive. This does not assume a zero physical forwarding latency.",
+      "sensitivity_range": "Activate positive value if adding a second hop.",
+      "status": "selected",
       "mapping_ids": [
         "P29"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "background_arrivals": {
-      "value": null,
+      "value": "none",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Minimal flow-capacity witness, without background competition.",
+      "sensitivity_range": "Background flow admission after G2.",
+      "status": "selected",
       "mapping_ids": [
         "P30"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "timestamp_error_ms": {
-      "value": null,
+      "value": 0,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Perfect timestamps in the first synchronized baseline.",
+      "sensitivity_range": "Nonzero clock/arrival error may miss the very tight CQF admission window.",
+      "status": "selected",
       "mapping_ids": [
         "P31"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "downstream_observation_policy": {
-      "value": null,
+      "value": "local_and_published_configuration_only",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Local queue status and published CQF rules only; future arrivals/errors and hidden downstream queues remain forbidden.",
+      "sensitivity_range": "Delayed/error-prone reports deferred; no oracle access.",
+      "status": "selected",
       "mapping_ids": [
         "P32"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "observation_delay_ms": {
-      "value": null,
+      "value": 0,
       "unit": "ms",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Required model input remains unresolved.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Current local state and published static calendar available without report delay.",
+      "sensitivity_range": "Delayed observations after G2.",
+      "status": "selected",
       "mapping_ids": [
         "P32"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "channel_model": {
       "value": null,
@@ -609,12 +775,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P13"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "geometry": {
       "value": null,
@@ -623,12 +790,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P02"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "ue_power_dbm": {
       "value": null,
@@ -637,12 +805,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P11"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "noise_figure_db": {
       "value": null,
@@ -651,26 +820,28 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P12"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "mcs_cqi_model": {
-      "value": null,
+      "value": "fixed_NR_MCS_table1_row12_no_dynamic_CQI",
       "unit": "1",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
-      "sensitivity_range": null,
-      "status": "deferred",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Fixed NR MCS choice; no invented CQI-to-UL-BLER curve.",
+      "sensitivity_range": "Dynamic CQI/SINR mapping deferred after G2.",
+      "status": "selected",
       "mapping_ids": [
         "P14"
-      ]
+      ],
+      "fixed_in_baseline": true
     },
     "dynamic_grant_wait_ms": {
       "value": null,
@@ -679,12 +850,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P19"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "competitive_access_model": {
       "value": null,
@@ -693,12 +865,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P18"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "six_g_qos_mapping": {
       "value": null,
@@ -707,12 +880,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P26"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "prediction_calibration": {
       "value": null,
@@ -721,12 +895,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P33"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "long_term_virtual_queue": {
       "value": null,
@@ -735,12 +910,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P34"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "rl_interface": {
       "value": null,
@@ -749,12 +925,13 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P35"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "reliability_sample_plan": {
       "value": null,
@@ -763,26 +940,381 @@
       "source_id": null,
       "version": null,
       "clause": null,
-      "assumption_reason": "Optional physical/protocol or later-stage detail; must be resolved if branch requires it.",
+      "assumption_reason": "Not needed by the selected probability/periodic/perfect-observation baseline; revisit after G2.",
       "sensitivity_range": null,
-      "status": "deferred",
+      "status": "deferred_after_G2",
       "mapping_ids": [
         "P36"
-      ]
+      ],
+      "fixed_in_baseline": false
     },
     "tsn_link_rate_mbps": {
-      "value": null,
+      "value": 100,
       "unit": "Mbit/s",
-      "evidence_type": "unknown",
-      "source_id": null,
-      "version": null,
-      "clause": null,
-      "assumption_reason": "Link rate is required to check that a frozen CQF batch fits within one service cycle; no Ethernet line-rate default selected.",
-      "sensitivity_range": null,
-      "status": "pending",
+      "evidence_type": "research_assumption",
+      "source_id": "IEEE_ETHERNET_20220622",
+      "version": "2022-06-22",
+      "clause": "Ethernet frame-size and 100 Mb/s examples",
+      "assumption_reason": "Choose 100 Mb/s wired TSN Ethernet link; not a Rel-20 wireless rate.",
+      "sensitivity_range": "100 to 1000 Mb/s; service recomputed.",
+      "status": "selected",
       "mapping_ids": [
         "P27"
-      ]
+      ],
+      "fixed_in_baseline": true
+    },
+    "timebase_ticks_per_ms": {
+      "value": 30720,
+      "unit": "tick/ms",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "5.3.1 OFDM generation / NR basic time units",
+      "assumption_reason": "Use Ts=1/(15000*2048) s; 30720 Ts ticks per ms.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P05"
+      ],
+      "fixed_in_baseline": true
+    },
+    "symbol_lengths_ticks": {
+      "value": [
+        1112,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096
+      ],
+      "unit": "tick",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "5.3.1 normal CP, mu=1",
+      "assumption_reason": "1024 useful ticks + 88 CP at symbol 0; +72 CP at other symbols; sum 15360 ticks = 0.5 ms.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P06"
+      ],
+      "fixed_in_baseline": true
+    },
+    "ul_calendar_period_ms": {
+      "value": 1,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Selected first-profile study choice; see the registered assumptions record.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P17"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tdd_symbol_directions": {
+      "value": "GGGGGGGUUGDDGGGGGGGUUGDDGGGG",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Per1ms reserved U/D on common all-flexible symbols;slot0 DL10-11,slot1 DL8-9;G unused/guard, not a normative static RRC pattern.",
+      "sensitivity_range": "Changing selected scope requires G2 and independent G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10"
+      ],
+      "fixed_in_baseline": true
+    },
+    "number_of_flows": {
+      "value": 1,
+      "unit": "flow",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Minimal single-flow G2 witness; multi-flow contention remains after G2.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "arrival_pattern": {
+      "value": "strict_periodic",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Synchronized periodic TSN source with zero arrival jitter.",
+      "sensitivity_range": "Arrival jitter/phase sensitivity after G2; no arbitrary-phase guarantee.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "baseline_deadline_ms": {
+      "value": 1,
+      "unit": "ms",
+      "evidence_type": "legacy_reused",
+      "source_id": "PAPER_JOINT_FLOW",
+      "version": "DOI:10.1109/TCCN.2025.3583193",
+      "clause": "Original delay-sensitive flow deadline class / inherited FLOW_CONFIGS",
+      "assumption_reason": "Select the original 1 ms application deadline, not Rel-20 radio latency target.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "ue_preparation_ms": {
+      "value": 0.23190104166666667,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: joint choice and conditional scope",
+      "assumption_reason": "Research reuse of correctly derived NR capability bound at packet generation and after feedback, on every attempt; not measured or universally fixed CG/6G latency.",
+      "sensitivity_range": "Changing selected scope requires G2 and independent G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tsn_wire_overhead_bytes": {
+      "value": 64,
+      "unit": "byte",
+      "evidence_type": "research_assumption",
+      "source_id": "IEEE_ETHERNET_20220622",
+      "version": "2022-06-22",
+      "clause": "Minimum 64-byte frame + 7-byte preamble + 1-byte SFD + 12-byte IFG",
+      "assumption_reason": "Direct 20-byte payload padded into minimum 64-byte Ethernet frame gives wire budget 84 bytes; effective overhead = 84-20=64, including padding and IFG.",
+      "sensitivity_range": "Additional IP/VLAN/tunnel header or another payload size requires new frame budget.",
+      "status": "selected",
+      "mapping_ids": [
+        "P24",
+        "P28"
+      ],
+      "fixed_in_baseline": true
+    },
+    "observation_error_model": {
+      "value": "none",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Perfect-observation first baseline, explicitly limited to allowed local and published data.",
+      "sensitivity_range": "Imperfect observation/calibration deferred after G2.",
+      "status": "selected",
+      "mapping_ids": [
+        "P30",
+        "P32"
+      ],
+      "fixed_in_baseline": true
+    },
+    "nr_preparation_bound_ms": {
+      "value": 0.23190104166666667,
+      "unit": "ms",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "6.4/Table6.4-2, including first-symbol d2,1 and processingType2Enabled",
+      "assumption_reason": "TS38.214 capability2 mu1 N2=5.5,d2,1=1 =>(5.5+1)*1096=7124ticks under all listed no-extra-delay conditions.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "preparation_application_model": {
+      "value": "reuse_nr_capability_bound_per_attempt",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Use the capability budget after app generation and feedback; application timing mapping is a study assumption.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "ue_processing_capability": {
+      "value": 2,
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Explicitly choose capability2 and require processingType2Enabled;not universal UE support.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "nr_reuse_conditions": {
+      "value": {
+        "processing_type2_enabled": true,
+        "layers": 1,
+        "transform_precoding": false,
+        "frequency_hopping": false,
+        "bwp_switch": false,
+        "shared_spectrum": false,
+        "pucch_overlap": false,
+        "carrier_switch": false,
+        "carrier_count": 1,
+        "dl_scs_khz": 30,
+        "timing_advance_ticks": 0,
+        "tdd_common_symbols": "all_flexible",
+        "uci_multiplexing": false,
+        "ptrs_enabled": false
+      },
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Typed, explicit no-extra-delay conditions; common flexible symbols may carry separately scheduled D/U;zero TA is a synchronized study assumption.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10",
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "pusch_mapping_type": {
+      "value": "B",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "TypeB places firstDMRS at start and supportsS7/L2,S5/L2; feedback retry is separate scheduled K1 transmission, not blind repetition.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10",
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "dmrs_configuration_type": {
+      "value": 1,
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Select existing NR DMRS type1 for the reused 6RE calculation.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "dmrs_symbols_per_transmission": {
+      "value": 1,
+      "unit": "symbol",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Single-symbol DMRS, no additional position within2symbol mappingB PUSCH.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "dmrs_cdm_groups_without_data": {
+      "value": 1,
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "One no-data CDM group leaves6dataRE in firstsymbol;d2,1=1.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15",
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "first_pusch_symbol_mode": {
+      "value": "mixed_dmrs_data",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "First symbol has6DMRS+6dataRE perPRB;cannot selectd2,1=0.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15",
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "calendar_spacing_model": {
+      "value": "explicit_nonuniform",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Window gaps13168/17552ticks;mean15360 is not eachgap. Use full published calendar.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P06",
+        "P17"
+      ],
+      "fixed_in_baseline": true
+    },
+    "radio_capacity_headroom_fraction": {
+      "value": 0.25,
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_RECLOSURE_2",
+      "version": "2.0",
+      "clause": "G2_RECLOSURE_ASSUMPTIONS_V2: applicability conditions",
+      "assumption_reason": "Declared engineering study criterion >=25% payload-PDU information headroom afterCRC,independent ofdeadline;not3GPP value.",
+      "sensitivity_range": "Fixed scope; any change requires coupled G2/G3 reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10",
+        "P15"
+      ],
+      "fixed_in_baseline": true
     }
   },
   "reference_only_kpis": [
@@ -802,9 +1334,28 @@
     }
   ],
   "execution_constraints": [
-    "No simulator until G2 evidence and feasibility review closes.",
+    "No simulator until verified G2 AND independent G3 evidence are current.",
     "Physical branch requires channel/geometry/power/NF/MCS evidence.",
-    "Sourced probability branch requires an executable table/trace and declared correlation; no default BLER or ACK RTT.",
+    "Fixed probability branch requires declared p, rationale, sensitivity and correlation; no inferred UL BLER calibration or default ACK RTT.",
     "No RL/virtual queue during parameter closure."
-  ]
+  ],
+  "g2_baseline_id": "single_periodic_UL_CQF_1ms_v2",
+  "dependency_classes": {
+    "A": "Radio/traffic/feedback/forwarding/CQF values fixed for one periodic 1 ms witness; ue_preparation included.",
+    "B": "Perfect observation, zero arrival/processing jitter, no background selected and documented.",
+    "C": [
+      "channel_model",
+      "geometry",
+      "ue_power_dbm",
+      "noise_figure_db",
+      "dynamic_grant_wait_ms",
+      "competitive_access_model",
+      "six_g_qos_mapping",
+      "prediction_calibration",
+      "long_term_virtual_queue",
+      "rl_interface",
+      "reliability_sample_plan"
+    ]
+  },
+  "G3_source_erratum": "V1.0d2,1 condition invalid;archive remains. V2 separatesstandard capability bound and research application;recalendarization authorizedbyreclosure task."
 }

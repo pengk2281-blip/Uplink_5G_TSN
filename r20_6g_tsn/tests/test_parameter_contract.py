@@ -21,12 +21,11 @@ class ParameterContractTests(unittest.TestCase):
                     assumption_reason='Counterexample for schema validation only',
                     sensitivity_range='Not an experimental configuration')
 
-    def test_known_sources_pass_but_model_inputs_remain_pending(self):
+    def test_known_sources_and_complete_baseline_pass(self):
         result = validate_study(self.profile)
         self.assertTrue(result['valid'], result['errors'])
-        self.assertFalse(result['parameter_fields_complete'])
-        self.assertIn('capacity_mapping', result['pending_required'])
-        self.assertIn('ack_delay_ms', result['pending_required'])
+        self.assertTrue(result['parameter_fields_complete'])
+        self.assertEqual(result['pending_required'], [])
 
     def test_physical_slot_is_not_old_code_tick_or_cqf_cycle(self):
         result = self.change('physical_slot_ms', 0.125)
@@ -46,7 +45,7 @@ class ParameterContractTests(unittest.TestCase):
                 self.assertFalse(self.change('physical_slot_ms', value)['valid'])
 
     def test_literature_cqf_value_cannot_be_labelled_3gpp(self):
-        self.profile['parameters']['cqf_cycle_ms']['evidence_type'] = '3gpp_given'
+        self.profile['parameters']['cqf_cycle_ms']['evidence_type'] = 'standard_explicit'
         self.assertTrue(any('non-3GPP' in x for x in validate_study(self.profile)['errors']))
 
     def test_revision_and_hash_changes_are_rejected(self):
@@ -65,7 +64,7 @@ class ParameterContractTests(unittest.TestCase):
         self.assertTrue(any('assumption needs rationale' in x for x in validate_study(self.profile)['errors']))
 
     def test_required_gap_cannot_be_hidden_as_deferred(self):
-        self.profile['parameters']['ack_delay_ms']['status'] = 'deferred'
+        self.profile['parameters']['ack_delay_ms'].update(value=None, evidence_type='unknown', status='deferred_after_G2')
         self.assertTrue(any('cannot bypass gate' in x for x in validate_study(self.profile)['errors']))
 
     def test_arbitrary_populated_legacy_fields_cannot_enable_training(self):
@@ -73,8 +72,12 @@ class ParameterContractTests(unittest.TestCase):
         for section in ('wireless', 'tsn', 'traffic_and_observation'):
             for key in legacy[section]:
                 legacy[section][key] = 0
-        result = assess_readiness(profile=legacy)
-        self.assertFalse(result['ready_for_system_model'])
+        # Stage2's negative case assumes G5 is closed. Declare that premise
+        # locally, so plain discovery never depends on the live gate lifecycle.
+        stages = copy.deepcopy(load_stage_status())
+        stages['gates']['G5']['status'] = 'blocked'
+        result = assess_readiness(profile=legacy, stages=stages)
+        self.assertFalse(result['ready_for_rl_adaptation'])
         self.assertFalse(result['ready_for_wireless_training'])
 
     def test_claimed_pass_without_test_evidence_cannot_enable_training(self):
@@ -100,9 +103,17 @@ class ParameterContractTests(unittest.TestCase):
             with self.subTest(rbs=rbs):
                 self.assertTrue(any(message in x for x in validate_study(self.profile)['errors']))
 
+    def test_calendar_rejects_overlapping_same_rb(self):
+        self.assume_for_test('available_rb_budget', 2)
+        self.assume_for_test('ul_resource_calendar', [
+            dict(start_ms=0, end_ms=0.25, rb_indices=[0], symbols=7),
+            dict(start_ms=0.2, end_ms=0.4, rb_indices=[0], symbols=7)])
+        self.assertIn('resource calendar has overlapping RB opportunities',
+                      validate_study(self.profile)['errors'])
+
     def test_cqf_batch_cannot_exceed_buffer_or_link_capacity(self):
         for name, value in [('cqf_batch_capacity_packets', 3), ('cqf_buffer_capacity_packets', 2),
-                            ('packet_size_bytes', 100), ('l2_overhead_bytes', 20), ('tsn_link_rate_mbps', 1)]:
+                            ('packet_size_bytes', 100), ('tsn_wire_overhead_bytes', 20), ('tsn_link_rate_mbps', 1)]:
             self.assume_for_test(name, value)
         errors = validate_study(self.profile)['errors']
         self.assertIn('CQF batch capacity exceeds buffer capacity', errors)

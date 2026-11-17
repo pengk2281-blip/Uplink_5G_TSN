@@ -12,6 +12,10 @@
 
 RAN2工作稿同时研究dynamic grant、configured grant及竞争上行。因此不能断言Rel-20不研究免授权类接入；也不能据此继承原论文的MCG-GF-NOMA、CTU与SIC组合。未来如研究共享CG，需要独立确定竞争及反馈机制，作为明确研究假设。
 
+### 2026-10-21主线路线澄清
+
+Joint Flow已经发表的10,000/50,000设备、Beta/Poisson非周期聚合到达、三类时敏事件流和无线—TSN/CQF架构，可作为**文献基准场景**继承；不再要求找到第二份相似真实trace才能开展模型研究。该继承不把原场景参数升级为Rel-20默认值或真实部署统计，也不改变下表对原MCG-GF-NOMA、CTU/SIC、GB和动作头的判断：这些仅保留为遗留复现/对照，新主线必须重建Rel-20/6GR对齐的竞争需求发现、授权、数据服务及固定资源账本。周期确定性流、逐类及时服务合同VQ和慢时标RL属于新增研究对象。完整合同见[Joint Flow基准迁移E0](docs/THESIS_JOINT_FLOW_R20_VQ_MAINLINE_E0_20261021.md)。
+
 ## 2. 原模型概要
 
 原无线过程由MCG-GF-NOMA传输、信令及保护带组成，使用CTU、重复次数和保护带长度等动作变量；解码涉及碰撞与SIC；成功报文进入TSN端，按CQF服务模型和应用期限统计端到端成功。CMA-PPO以CTU成功、碰撞等计数的历史观测调度资源，AoS主要承担准入门控。既有扩展加入了周期业务、服务推演、影子状态及固定反馈试验。
@@ -65,6 +69,8 @@ FDRS式队列状态、AoS摘要、无虚拟队列RL、固定反馈、可靠性�
 ## 7. 参数来源和启动条件
 
 见configs/migration_profile.json。可从资料取得的值注明版本和位置；背景流、服务扰动、转送误差等只能作为研究假设并做敏感性分析。目前带宽/RB预算、调度粒度、MCS/BLER、ACK/重传、CQF容量、周期相位、观测误差及流量生成细节仍待确定，保持null。
+
+Joint Flow派生主线另采用`R20→R19→R18→R17→R16`的逐对象递回规则，详见`docs/THESIS_JF_R20_VQ_PARAMETER_PRECEDENCE_20261021.md`及`configs/jf_r20_vq_parameter_precedence_v1.json`。递回只适用于较新版本没有替代的同类规范对象；Rel-19的CG/HARQ timer不能替Rel-20尚未定义的竞争式CB-PUSCH响应/重试填值。还须防止缩写误配：R16—R19中`CB-PUSCH`常指codebook-based PUSCH，与R20工作稿此处的contention-based PUSCH不同。各版本均未涉及的业务、TSN和研究设定可保留Joint Flow/M0来源，但必须继续标注其证据身份。
 
 `check_migration.py`材料检查通过不表示模型可训练；`--strict-ready`在上述条件未解决时阻止启动。最可能影响课题成立的是局部服务状态在未知入队下不可辨识，以及可靠性调节不能产生超过固定反馈的独立收益；在大规模训练前优先用可控轨迹检验。
 
