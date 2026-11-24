@@ -1,0 +1,44 @@
+{
+  "gate": "G1",
+  "passed": true,
+  "date": "2026-10-01",
+  "review_kind": "G1 source and boundary recheck after G2 parameter closure; no G3/G4 claim",
+  "input_hashes": {
+    "docs/MODEL_BOUNDARY.md": "d30f9f3dd300a719e7e81b59ed4e318f63c027a70b4c11af8852f044b33c26f4",
+    "docs/EVENT_CONTRACT.md": "829e519df010ced991c6866a067c33c9c8c06e6c56f835e843b541ff0e8be571",
+    "configs/source_registry.json": "697a21d2f1f45a1d28ac8475900d29c3326d409c9ecb9fd4061b714c1f2f5577",
+    "inherited/flow_types.py": "09c7b43c9d2b24e6a305c94da3f2e31f5a50d587b1a53899c77223b688e87a92",
+    "inherited/provenance.json": "123e3f319d33b427a5477be16a07ca9451bce3df9937df8d9c3f1ee1f24f3ee4"
+  },
+  "checks": [
+    {
+      "item": "Scope and source versions",
+      "result": "single aNB/InF-DL/configured service; RAN3 V0.7.0 and draft scope recorded"
+    },
+    {
+      "item": "Independent calendars",
+      "result": "physical slot, transmission window, decision interval and CQF cycle separated"
+    },
+    {
+      "item": "Packet lifecycle and information",
+      "result": "generation/decode/ACK/transfer/CQF/application completion separated; no future online state"
+    },
+    {
+      "item": "Service and deadline semantics",
+      "result": "strict next-cycle batch entry; cycle-end completion, finite capacity, deadline equality and tail denominator defined symbolically"
+    },
+    {
+      "item": "Current numerical scope",
+      "result": "All primary values fixed; single periodic flow, no jitter/background, perfect permitted observations, probability abstraction; G2 acceptance still separately required."
+    },
+    {
+      "item": "NR component applicability",
+      "result": "MCS12 non-transform PUSCH, small-TB CRC16, exact mu1 CP, conditional capability2 preparation; decode and feedback are stated assumptions."
+    },
+    {
+      "item": "Preserved events",
+      "result": "Success forwarding does not wait for UE ACK; retry adds UE preparation; strict next CQF cycle and deadline equality preserved."
+    }
+  ],
+  "provenance_errors": []
+}

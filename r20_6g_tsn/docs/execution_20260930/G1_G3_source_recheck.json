@@ -1,0 +1,40 @@
+{
+  "gate": "G1",
+  "passed": true,
+  "date": "2026-10-01",
+  "review_kind": "Symbolic G1 contract recheck after independent G3 source erratum; no G2/G3 grant",
+  "input_hashes": {
+    "docs/MODEL_BOUNDARY.md": "b7f2420e02da0a09eda0e3de585b9913e67250acf3e126f31e42d3e9ed546351",
+    "docs/EVENT_CONTRACT.md": "09a1fd8aeb4b1871f4579ffeeecabf9d566fb5c8e98f5167fbb54be47556092a",
+    "configs/source_registry.json": "697a21d2f1f45a1d28ac8475900d29c3326d409c9ecb9fd4061b714c1f2f5577",
+    "inherited/flow_types.py": "09c7b43c9d2b24e6a305c94da3f2e31f5a50d587b1a53899c77223b688e87a92",
+    "inherited/provenance.json": "123e3f319d33b427a5477be16a07ca9451bce3df9937df8d9c3f1ee1f24f3ee4"
+  },
+  "checks": [
+    {
+      "item": "Scope, objects and information permissions",
+      "result": "Unchanged single UL flow probability abstraction, no future state; no simulator/RL imports"
+    },
+    {
+      "item": "Calendars and deadline semantics",
+      "result": "Exact CP ticks, independent CQF calendar, strict batch entry, <= application deadline, half-open grants unchanged"
+    },
+    {
+      "item": "Radio/retry/forwarding lifecycle",
+      "result": "Feedback starts after decode; each retry includes UE preparation; success does not await UE ACK; duplicate packet lifecycle defined"
+    },
+    {
+      "item": "Source applicability erratum",
+      "result": "Mixed-data first symbol requires d2,1=1 under NR preparation reuse;7124 ticks is conditional capability budget, not universal measured CG latency"
+    },
+    {
+      "item": "Parameter readiness",
+      "result": "Fields nonempty but corrected budget makes one-retry candidate infeasible; G2 and G3 must remain blocked"
+    },
+    {
+      "item": "Primary source integrity",
+      "result": "17 sources preserve registered bytes/versions; historical V1.0 assumptions are superseded only in their erroneous preparation/path claim"
+    }
+  ],
+  "provenance_errors": []
+}

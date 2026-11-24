@@ -1,0 +1,119 @@
+{
+  "protocol_sha256": "870a250cbfd4cdbed526db93830aacdf2618b497e5363b64c52c79831081576e",
+  "sources": {
+    "tmp\\multistation_service_action_rl_v2_20261123\\Executor.cs": "9b89754889abbeb71fdfab8ca7a9becf39c6f06521def5316de6aef630a9731f",
+    "tmp\\multistation_service_action_rl_v2_20261123\\Radio.cs": "15fc64cd99000e2799d8903332e9888be3fb434ce4114324a34da8f02c199c21",
+    "r20_6g_tsn\\research\\VibrationService.cs": "f2e1e106c5374401d378d009b033427a4a2e98194db14012332ca0d5bf10ff04",
+    "r20_6g_tsn\\research\\VibrationGlobal.cs": "cb22be7666c7d24e58d227d008d37e6ffe6fd7cba3a3446c5930a377eb7c303b",
+    "tmp\\multistation_service_action_rl_v2_20261123\\Packing.cs": "d4bc97031c690ba34fc20fca06b79adadb0a1c3b385fa1bb538d7b91a9a7c241",
+    "tmp\\multistation_service_action_rl_v2_20261123\\VibrationServiceInterval.cs": "8e8110bff8f7039d7a944d234e03a1dc6760f30c2e4d917264702085e1983e99",
+    "tools\\VibrationGrantCost.cs": "ab3c7bceedcfed0547cbecbc1e7a689e226ce612b8c0f3294be2e93988bc4b92",
+    "tools\\VibrationGrantCostPolicy.cs": "def73eafe53052996904bc5c132b77e740fbfe6dda361d3393bd60ddeda1e430",
+    "tools\\VibrationPendingFeedback.cs": "b112bfe0f61151edec7b1a7310a92b15f39f0a4a6696fd1274291251513986d7",
+    "tmp\\multistation_service_action_rl_v2_20261123\\ServiceActionRL.cs": "630c54929e07ba315f85a4ed550380070f4a6cfb135fdc82d6dcc193df8df374",
+    "tools\\MultistationServiceActions.cs": "3e97c063d51d015a7b0237b4293b9c88e57f8c4711f0bf215d7fe505587a7c45"
+  },
+  "scripts": {
+    "tools\\run_multistation_service_action_rl.py": "2bc70a5f04c505c1586e056530aab69527fb45ed0c9fa16dac70f799ca989988",
+    "tools\\run_multistation_resource_rl.py": "ff91bd7d381b5260d1d6180759d9149bbc40c1f77276580eb6065d16d1cfe31b",
+    "tools\\audit_multistation_resource_rl.py": "66852a655c18750b58c5a5fd10f3b755a5d6770b1674afeb44d48378fc3993c9"
+  },
+  "input_sha256": "90f87247503dd8c93beed086bc858392f86ba460a418be107fe4f5c4e9d1d5ee",
+  "executable_sha256": "d94219d7266e453544966df25b98906317c66401891efa0527d1d05390789c0e",
+  "training_seeds": [
+    73,
+    137
+  ],
+  "radio_seeds": [
+    1811,
+    1812
+  ],
+  "max_bc_epochs": 48,
+  "max_updates_per_arm": 32,
+  "max_episodes_per_arm": 64,
+  "max_total_episodes": 256,
+  "checkpoint_updates": [
+    0,
+    8,
+    16,
+    32
+  ],
+  "max_full_policy_runs": 12,
+  "max_full_common_reference_runs": 2,
+  "wall_budget_seconds": 7200,
+  "registered_epoch": 1795429142.6148853,
+  "registered_utc": "2026-11-23T10:19:02Z",
+  "torch": "2.13.0+cpu",
+  "device": "cpu",
+  "threads": 2,
+  "preflight": {
+    "off_equal": true,
+    "teacher_common_reference_equal": true,
+    "teacher_mask_rejections": 0,
+    "teacher_service_supported": true,
+    "numeric": [
+      {
+        "history": false,
+        "logp_error": 9.5367431640625e-07,
+        "decisions": 1164
+      },
+      {
+        "history": true,
+        "logp_error": 9.5367431640625e-07,
+        "decisions": 1166
+      }
+    ],
+    "cost": {
+      "label": "cost_probe_60s",
+      "seed": 1811,
+      "start": 60,
+      "end": 120,
+      "mode": "policy",
+      "extra": true,
+      "sample": true,
+      "rng": 73,
+      "seconds": 1.233999999705702,
+      "model_sha256": "63fc4fcb0ec89f739f91d8ad40bd07a1291736aca6af1e1b90907288e1ca0795",
+      "counts": {
+        "decisions": 5497,
+        "masked": 98,
+        "already_impossible": 89,
+        "teacher_rejected": 0,
+        "deadline_misses": 15,
+        "unsent": 0,
+        "calls": 5612,
+        "ticks": 9595561,
+        "max_ticks": 137667,
+        "frequency": 10000000
+      },
+      "resources": {
+        "grants": 7871,
+        "empty_grants": 17,
+        "positive_SR": 23763,
+        "PUSCH_PRB_symbols_granted": 2922120,
+        "used_IP_B": 9640656,
+        "CCE_charged": 31484,
+        "BSR_B_in_TB": 15708,
+        "PUCCH_SR_PRB_symbols_reserved": 850000,
+        "PUSCH_PRB_symbols_available": 63600000,
+        "CCE_available": 200000,
+        "nonempty_grants": 7854,
+        "batches_evaluated": 10150
+      }
+    },
+    "common_reference_support": {
+      "decisions": 694,
+      "masked": 0,
+      "already_impossible": 0,
+      "teacher_rejected": 0,
+      "deadline_misses": 0,
+      "unsent": 0,
+      "calls": 788,
+      "ticks": 891241,
+      "max_ticks": 164109,
+      "frequency": 10000000
+    },
+    "verified_executable_sha256": "d94219d7266e453544966df25b98906317c66401891efa0527d1d05390789c0e"
+  },
+  "inherited_prior_cost": "multistation_resource_rl_v1_20261123; 256 episodes / 1223752 decisions / 42.9 min closed"
+}

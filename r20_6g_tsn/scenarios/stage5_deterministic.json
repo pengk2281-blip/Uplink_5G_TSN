@@ -1,0 +1,271 @@
+{
+  "version": "stage5_v1",
+  "profile_sha256": "548701f76ffcc8729dcc0c6689ef10c2335eca57dccee462fc1a3148f338c57c",
+  "ticks_per_ms": 30720,
+  "seed": 0,
+  "sampling": "explicit_deterministic_packet_attempt_outcomes",
+  "outcome_coupling": "same packet_id and attempt index for every policy; unused branches remain unused",
+  "scope": "finite counterexamples do not replace the frozen single-flow profile",
+  "scenarios": [
+    {
+      "name": "single",
+      "scope": "canonical_single_packet",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "competition",
+      "scope": "diagnostic_finite_competition",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        },
+        {
+          "packet_id": "b",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue1"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          true,
+          true
+        ],
+        "b": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "different_deadlines",
+      "scope": "diagnostic_finite_competition",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 61440,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        },
+        {
+          "packet_id": "b",
+          "generation_tick": 564,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          true,
+          true
+        ],
+        "b": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "retry_competition",
+      "scope": "diagnostic_finite_competition",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        },
+        {
+          "packet_id": "b",
+          "generation_tick": 12200,
+          "deadline_duration_ticks": 61440,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          false,
+          true
+        ],
+        "b": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "two_failures",
+      "scope": "canonical_failure_branch",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "capacity_insufficient",
+      "scope": "diagnostic_oversized_pdu",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        },
+        {
+          "packet_id": "b",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 32,
+          "ue_id": "ue0"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          true,
+          true
+        ],
+        "b": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "periodic_tail",
+      "scope": "canonical_two_periods",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        },
+        {
+          "packet_id": "b",
+          "generation_tick": 122880,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "outcomes": {
+        "a": [
+          false,
+          false
+        ],
+        "b": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "cqf_before",
+      "scope": "gateway_only_CQF_boundary",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "gateway_entries": {
+        "a": 26879
+      }
+    },
+    {
+      "name": "cqf_equal",
+      "scope": "gateway_only_CQF_boundary",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "gateway_entries": {
+        "a": 26880
+      }
+    },
+    {
+      "name": "cqf_after",
+      "scope": "gateway_only_CQF_boundary",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "gateway_entries": {
+        "a": 26881
+      }
+    },
+    {
+      "name": "cqf_overflow",
+      "scope": "gateway_only_buffer_counterexample",
+      "packets": [
+        {
+          "packet_id": "a",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        },
+        {
+          "packet_id": "b",
+          "generation_tick": 0,
+          "deadline_duration_ticks": 30720,
+          "payload_bytes": 20,
+          "ue_id": "ue0"
+        }
+      ],
+      "gateway_entries": {
+        "a": 26879,
+        "b": 26879
+      }
+    }
+  ]
+}

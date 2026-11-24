@@ -1,0 +1,210 @@
+{
+  "profile_ready": true,
+  "parameter_check": {
+    "valid": true,
+    "errors": [],
+    "pending_required": [],
+    "deferred": [
+      "channel_model",
+      "competitive_access_model",
+      "dynamic_grant_wait_ms",
+      "geometry",
+      "long_term_virtual_queue",
+      "noise_figure_db",
+      "prediction_calibration",
+      "reliability_sample_plan",
+      "rl_interface",
+      "six_g_qos_mapping",
+      "ue_power_dbm"
+    ],
+    "selected_parameter_count": 70,
+    "parameter_fields_complete": true,
+    "source_count": 18
+  },
+  "errors": [],
+  "paths": [
+    {
+      "preceding_failures": 0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "tx_start_ticks": 7688,
+          "tx_end_ticks": 9880,
+          "decode_ready_ticks": 10976,
+          "feedback_ready_ticks": 13168
+        }
+      ],
+      "generation_ticks": 0,
+      "initial_preparation_ticks": 7124,
+      "gateway_entry_ticks": 12512,
+      "cqf_service_start_ticks": 15360,
+      "completion_ticks": 19200,
+      "total_ticks": 19200,
+      "total_ms": 0.625,
+      "cqf_entry_margin_ticks": 2848,
+      "deadline_slack_ticks": 11520
+    },
+    {
+      "preceding_failures": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "tx_start_ticks": 7688,
+          "tx_end_ticks": 9880,
+          "decode_ready_ticks": 10976,
+          "feedback_ready_ticks": 13168
+        },
+        {
+          "attempt": 2,
+          "tx_start_ticks": 20856,
+          "tx_end_ticks": 23048,
+          "decode_ready_ticks": 24144,
+          "feedback_ready_ticks": 26336
+        }
+      ],
+      "generation_ticks": 0,
+      "initial_preparation_ticks": 7124,
+      "gateway_entry_ticks": 25680,
+      "cqf_service_start_ticks": 26880,
+      "completion_ticks": 30720,
+      "total_ticks": 30720,
+      "total_ms": 1.0,
+      "cqf_entry_margin_ticks": 1200,
+      "deadline_slack_ticks": 0
+    }
+  ],
+  "preparation": {
+    "d21": 1,
+    "N2": 5.5,
+    "capability_bound_ticks": 7124,
+    "applied_per_attempt_ticks": 7124,
+    "application_is_research_reuse": true
+  },
+  "calendar": {
+    "spacing_model": "explicit_nonuniform",
+    "cyclic_start_gaps_ticks": [
+      13168,
+      17552
+    ],
+    "minimum_gateway_arrival_gap_ticks": 13168,
+    "nominal_mean_interval_ticks": 15360
+  },
+  "timebase_ticks_per_ms": 30720,
+  "radio_capacity": [
+    {
+      "resource_elements": 288,
+      "data_resource_elements": 216,
+      "coded_bits": 864,
+      "information_bits": 366,
+      "payload_budget_bits": 350,
+      "packets": 1
+    },
+    {
+      "resource_elements": 288,
+      "data_resource_elements": 216,
+      "coded_bits": 864,
+      "information_bits": 366,
+      "payload_budget_bits": 350,
+      "packets": 1
+    }
+  ],
+  "feedback_windows_ticks": [
+    [
+      10976,
+      13168
+    ],
+    [
+      24144,
+      26336
+    ]
+  ],
+  "control": {
+    "initial_pregrant_end_ticks": -4384,
+    "initial_grant_to_UL_ticks": 12072,
+    "scope": "Prepublished initial allocation; feedback/regrant follows decode. Abstract reliable control, not full DCI/CG implementation."
+  },
+  "capacity": {
+    "physical_cqf_packets_per_cycle": 18,
+    "configured_cqf_packets_per_cycle": 1,
+    "wire_bits_per_packet": 672,
+    "radio_max_packets_per_second": 2000.0,
+    "cqf_packets_per_second": 8000.0,
+    "business_packets_per_second": 250.0,
+    "worst_case_required_attempts_per_second": 500.0
+  },
+  "failures": {
+    "tb_error_probability": 0.1,
+    "one_attempt_success_probability": 0.9,
+    "on_time_delivery_probability_under_iid": 0.99,
+    "metric_scope": "All generated packets; complete<=deadline; both permitted paths checked. No empirical reliability guarantee.",
+    "max_attempts": 2,
+    "max_retries": 1,
+    "all_attempts_fail_probability_under_iid": 0.01,
+    "all_fail_terminal_feedback_ticks": 26336,
+    "delivery_time_for_all_fail": null
+  },
+  "gate": "G2",
+  "date": "2026-10-01",
+  "G1_verified": true,
+  "legacy_source_integrity": {
+    "reproduction/core/system_model_v3.py": true,
+    "reproduction/core/mcg_gf_noma_v3.py": true,
+    "reproduction/core/cmappo_v3.py": true,
+    "reproduction/core/simulation_v4.py": true,
+    "reproduction/fig910.py": true,
+    "extensions/legacy_5g/periodic_mechanism.py": true,
+    "extensions/legacy_5g/tools/r222_gateway_vq_shaping_probe.py": true,
+    "extensions/legacy_5g/tools/r224_aggregate.py": true,
+    "extensions/legacy_5g/tools/r224_plot.py": true,
+    "extensions/legacy_5g/tools/r224_regime_sweep_probe.py": true
+  },
+  "tests": {
+    "passed": true,
+    "returncode": 0,
+    "log": "docs/execution_20260930/G2_tests.txt"
+  },
+  "passed": true,
+  "input_hashes": {
+    "artifacts/reclosure_v2/candidate_comparison.json": "87c3942c5c158da6f88c311ba844ddcfb56873e3b5353838af410bb59970fb27",
+    "artifacts/reclosure_v2/entry/manifest.json": "48e134fdce98112e195b3a6bda267b6082740474e2610fec7b36ca83dcb73640",
+    "check_migration.py": "6240e77d8193511f85e283274a5d7b99f5fb2c302b640fe8d5e77c97fe0ac787",
+    "configs/migration_profile.json": "65df414fd1628cccac606ba789f62d737443e4a651b4395bf8771b20187eea1c",
+    "configs/source_registry.json": "b0ee09fbb5291b372b0284cbb20b3a9b55384cbf7eb3d7fcb8e3325bc237bb71",
+    "configs/study_profile.json": "548701f76ffcc8729dcc0c6689ef10c2335eca57dccee462fc1a3148f338c57c",
+    "docs/EVENT_CONTRACT.md": "eb3ddb67cf4a48586ae1152ad2dc3fba5684408bec452fd30798f82d6a7d4f05",
+    "docs/G2_BASELINE_ASSUMPTIONS.md": "2a31e2436f3d7a41e7a0f0a8d029671f7506d6031e096b1ede56ef9a9dba7c7d",
+    "docs/G2_MODEL_DECISIONS.md": "109e21f27222dbc3660ba03ace1f20bd462e6b34ac4d969e43986223e13cd40b",
+    "docs/G2_RECLOSURE_ASSUMPTIONS_V2.md": "d7bbac66d603844acc82ff98de97cf9de024d4cb7ec0b35a6d56b61225428e0d",
+    "docs/MODEL_BOUNDARY.md": "4653858ff13e589e5576450ed2125ca6f196c2685c93924abce97565fa5c8a0b",
+    "docs/SOURCE_REGISTER.md": "66e6c730ee13cd19e3a1472090e273b132518170d26d0afacc1712b13d073102",
+    "docs/assessment_20260930/local_sources/21916-g20.txt": "5eed813be12d1cdaef01ef2192e7ca14969e2ab4c639727ab643dabfffd9a772",
+    "docs/assessment_20260930/local_sources/22870-k00.txt": "7ac265564fd0eaee8aab1972f9fc584835182237fc8e148e1283538bc8235fa1",
+    "docs/assessment_20260930/local_sources/38760-1-050_cl.txt": "5050ad2170abf87883f89e6c49065871ec36ecfea55adaaf1f170ae07089cfc1",
+    "docs/assessment_20260930/local_sources/38760-4-001.txt": "2286c6bcacf317b9da04fc0a4884027ab3905e84efdd126df4117935d9f3aa12",
+    "docs/assessment_20260930/local_sources/38914-k00.txt": "0821ddef6849b23ab6ff5de28851019d3dd7b3aef36502227d6e748e3d40b021",
+    "docs/assessment_20260930/local_sources/R2-2606038.txt": "45c961f5bcfb6823c9cdb2ca9702b266c9e4cf697310146f9d38600b21750dce",
+    "docs/assessment_20260930/local_sources/R3-263610.txt": "23ded5f33770fa59fc8ccb0c563ae70749d0a327e69f07cf8880a3bca8039ce5",
+    "docs/assessment_20260930/paper_sources/5G Configured Grant Scheduling for Seamless Integration with TSN Industrial Networks.txt": "66f6a5726e9677655d3cf5b7423c1d396b880d30a5f5f4ca941613eecd9597cd",
+    "docs/assessment_20260930/paper_sources/A_Joint_Flow_Scheduling_Scheme_for_the_Uplink_of_5G-TSN_in_Industrial_Internet_of_Things_Systems.txt": "868746b7c98a16d9e3cdbdddebfab5e9a9e219425a27a3379b5bcee9705de809",
+    "docs/assessment_20260930/paper_sources/DecAge_Decentralized_Flow_Scheduling_for_Industrial_5G_and_TSN_Integrated_Networks.txt": "fb1100092ac98c416f0a076217864c7fba0c76d90d9a75af60ab518d2745bb40",
+    "docs/assessment_20260930/paper_sources/End-to-end_Flow_Scheduling_Optimization_for_Industrial_5G_and_TSN_Integrated_Networks.txt": "902ec7284e139fdbd96a78714f69bb2e5ec81d69b195226695e53534f0d2b0ee",
+    "docs/execution_20260930/G1_v2_reclosure_recheck.json": "3a8a3b143e86a108efe71b898d37c6fff83ea1d665542d00ce43761a16be51bd",
+    "docs/execution_20260930/G2_initial_audit.json": "fd5f0fcb14c6b26f227e819bc209a790b32c93ac6f5589f0cc9e26275a5647cd",
+    "docs/execution_20260930/G2_tests.txt": "8289e8d11c0ac79879acfc6410e757084d2eaa365507881109c33007c8b989ea",
+    "docs/execution_20260930/G2_v2_parameter_closure.json": "46e553f7a37aa3c9ac9cbf7920c963cee2d13ce8f9775207b9320ddfa0a161c3",
+    "docs/execution_20260930/ieee8023_frame_budget_20220622.pdf": "a9336832e2fc23ef66fad640b87d0b217f7806aaee43afeb366107fe67da8533",
+    "docs/execution_20260930/ts_138211v160400p.pdf": "8dbf42eb3a8db1660f70b4974d7159fdf572c93aa7547c2571498a602df8f5e8",
+    "docs/execution_20260930/ts_138212v160400p.pdf": "27ac4d8b96b6e1c3ed28d3ba1ecf38a761d05e6d9ad7e60f9148592984cf7f36",
+    "docs/execution_20260930/ts_138213v160400p.pdf": "a8f7e6a7381f1bf78761bda9f52ac1a2726b6be7e4bba7024ef634b8fa19a2de",
+    "docs/execution_20260930/ts_138214v160400p.pdf": "44be575765f8e7b196c6dbe5bb0590b0a10adbc0ac8349cc866de57015fb859d",
+    "g2_models.py": "87e44f858e378277c53fbbe99e8fe1974cde636befefd3e0e186a9c481be446e",
+    "parameters.py": "d887368a6fab2bcb0544e111680c83649d275b6326e650854fd94027d1ead9f0",
+    "tests/test_g2_models.py": "e471feef69e2bdc119097d22f1ceb7f691038db6a5a7cddde719471c98f568d4",
+    "tests/test_g2_readiness.py": "7f978e0dd479321a3137aa5a79d19f2f15e362ba34f188d2be53ed096fafad2d",
+    "tests/test_g2_reclosure.py": "74ebcc304229d39b2311b4c0727d2fe7439d20834bc7f5fdcba63fa2f4d568ce",
+    "tests/test_parameter_contract.py": "f05833955bc9d0b023c0cfe4a36346bcce44a1465c44745e48352b6e4746535f",
+    "tests/test_preparation_boundaries.py": "1fc80235af02aa9cda17ebf2fd67f079144c424fb4ae103072b4e8e318999d45",
+    "validate_g2_readiness.py": "70db418667fec6e1acdc01e229826b55c6a1176146f2a8e4bc4a2ede38072a24",
+    "verification/evaluate_g2_candidates.py": "512a32d4fa8376ac8a4bf2beacdf55f90e550f78d2aa12ab613e67101382b81f"
+  }
+}

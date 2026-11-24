@@ -1,0 +1,40 @@
+{
+  "protocol_sha256": "f5b2c5f0e903e1f10b4127119ca234c8ce23f7927e178a46da5835d60d09133a",
+  "sources": {
+    "tmp\\multistation_resource_rl_v1_20261123\\Executor.cs": "86d2af78d4c3d89464c67e12a2fa26cd13fb3ac1d7296233a25c4a5f6f8023e6",
+    "tmp\\multistation_resource_rl_v1_20261123\\Radio.cs": "15fc64cd99000e2799d8903332e9888be3fb434ce4114324a34da8f02c199c21",
+    "r20_6g_tsn\\research\\VibrationService.cs": "f2e1e106c5374401d378d009b033427a4a2e98194db14012332ca0d5bf10ff04",
+    "r20_6g_tsn\\research\\VibrationGlobal.cs": "cb22be7666c7d24e58d227d008d37e6ffe6fd7cba3a3446c5930a377eb7c303b",
+    "tmp\\multistation_resource_rl_v1_20261123\\Packing.cs": "d4bc97031c690ba34fc20fca06b79adadb0a1c3b385fa1bb538d7b91a9a7c241",
+    "tmp\\multistation_resource_rl_v1_20261123\\VibrationServiceInterval.cs": "8e8110bff8f7039d7a944d234e03a1dc6760f30c2e4d917264702085e1983e99",
+    "tools\\VibrationGrantCost.cs": "ab3c7bceedcfed0547cbecbc1e7a689e226ce612b8c0f3294be2e93988bc4b92",
+    "tools\\VibrationGrantCostPolicy.cs": "def73eafe53052996904bc5c132b77e740fbfe6dda361d3393bd60ddeda1e430",
+    "tools\\VibrationPendingFeedback.cs": "b112bfe0f61151edec7b1a7310a92b15f39f0a4a6696fd1274291251513986d7",
+    "tools\\MultistationResourceRL.cs": "98616503aba6b852fae3f4a44a29709a167285bcacc4eaa4f6c2aea5b08022b1"
+  },
+  "runner_sha256": "b21ab77cf1cad3854de1cb8f4726581790b5897a0f5a7544a32ef2bab6eccbaa",
+  "executable_sha256": "14092c87ca9be1fec521b2a764b0562736f548e09878fa0292a9b861dd36e82f",
+  "input_sha256": "90f87247503dd8c93beed086bc858392f86ba460a418be107fe4f5c4e9d1d5ee",
+  "torch": "2.13.0+cpu",
+  "device": "cpu",
+  "threads": 2,
+  "training_seeds": [
+    73,
+    137
+  ],
+  "radio_seeds": [
+    1811,
+    1812
+  ],
+  "max_updates": 32,
+  "episodes_per_update": 2,
+  "checkpoint_updates": [
+    0,
+    8,
+    16,
+    32
+  ],
+  "wall_budget_seconds": 7200,
+  "cost_probe": 0.8440000000409782,
+  "registered_utc": "2026-11-23T08:42:22Z"
+}

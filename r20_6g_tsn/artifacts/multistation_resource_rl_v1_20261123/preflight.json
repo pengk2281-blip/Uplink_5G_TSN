@@ -1,0 +1,83 @@
+{
+  "off_equal": true,
+  "teacher_equal": true,
+  "teacher_mask_rejections": 0,
+  "export_logp_max_error": 9.5367431640625e-07,
+  "sampling": {
+    "label": "sampling_probe",
+    "seed": 1811,
+    "start": 0,
+    "end": 10,
+    "mode": "policy",
+    "extra": false,
+    "sample": true,
+    "rng": 73,
+    "seconds": 0.4690000000409782,
+    "model_sha256": "a9ae4b265fee00a2d30c044c8b049c4edbe47258ae0047c56c71cb6229d193e5",
+    "counts": {
+      "decisions": 1124,
+      "masked": 191,
+      "already_impossible": 60,
+      "teacher_rejected": 0,
+      "deadline_misses": 0,
+      "unsent": 0,
+      "calls": 1028,
+      "ticks": 2111877,
+      "max_ticks": 157438,
+      "frequency": 10000000
+    },
+    "resources": {
+      "grants": 905,
+      "empty_grants": 3,
+      "positive_SR": 3480,
+      "PUSCH_PRB_symbols_granted": 521484,
+      "used_IP_B": 1589708,
+      "CCE_charged": 3620,
+      "BSR_B_in_TB": 1804,
+      "PUCCH_SR_PRB_symbols_reserved": 102000,
+      "PUSCH_PRB_symbols_available": 7632000,
+      "CCE_available": 24000,
+      "nonempty_grants": 902,
+      "batches_evaluated": 1028
+    }
+  },
+  "teacher": {
+    "label": "teacher_probe",
+    "seed": 1811,
+    "start": 0,
+    "end": 10,
+    "mode": "teacher",
+    "extra": false,
+    "sample": false,
+    "rng": 73,
+    "seconds": 0.35999999986961484,
+    "model_sha256": null,
+    "counts": {
+      "decisions": 694,
+      "masked": 0,
+      "already_impossible": 0,
+      "teacher_rejected": 0,
+      "deadline_misses": 0,
+      "unsent": 0,
+      "calls": 788,
+      "ticks": 1053912,
+      "max_ticks": 151158,
+      "frequency": 10000000
+    },
+    "resources": {
+      "grants": 685,
+      "empty_grants": 0,
+      "positive_SR": 2168,
+      "PUSCH_PRB_symbols_granted": 216828,
+      "used_IP_B": 1589708,
+      "CCE_charged": 2740,
+      "BSR_B_in_TB": 1370,
+      "PUCCH_SR_PRB_symbols_reserved": 102000,
+      "PUSCH_PRB_symbols_available": 7632000,
+      "CCE_available": 24000,
+      "nonempty_grants": 685,
+      "batches_evaluated": 788
+    }
+  },
+  "registered_before_performance": true
+}

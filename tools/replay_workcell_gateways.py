@@ -118,13 +118,16 @@ class Demand:
         self.since = None
 
     def estimate(self):
-        reserved = (self.issued - self.bsr_serial) * self.capacity
+        reserved = self.capacity_after_bsr()
         remainder = max(0, self.upper - reserved)
         if remainder:
             return remainder, 'bsr'
         if self.sr_sample > self.bsr_sample and self.sr_serial == self.issued:
             return 1, 'sr'
         return 0, None
+
+    def capacity_after_bsr(self):
+        return (self.issued - self.bsr_serial) * self.capacity
 
     def update_since(self, now):
         if not self.estimate()[0]:
@@ -217,7 +220,8 @@ def source_witness(states):
 
 
 def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_END,
-        drain_end=DRAIN_END, gateways=GATEWAYS, skip_idle=True, occupied=None):
+        drain_end=DRAIN_END, gateways=GATEWAYS, skip_idle=True, occupied=None, controller=None,
+        sr_available=None):
     prbs, mcs = PROFILES[profile]
     tbs = calculate_tbs(132 * prbs, *MCS_TABLE_1[mcs])[0] // 8
     capacity = tbs - mira.TB_HEAD
@@ -231,6 +235,10 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
             skip_idle = False  # a masked fixed rotation still pays each unblocked empty grant
     data = DataPlane(records, gateways)
     states = [Demand(capacity) for _ in range(gateways)]
+    if controller is not None:
+        if policy == 'fixed' or force is not None:
+            raise ValueError('the dynamic controller owns its choices and any paired intervention')
+        states = controller.make_demands(gateways, capacity)
     reports, nominations = [], []
     used_labels, capture = set(), set()
     if force:
@@ -250,6 +258,8 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
         while reports and reports[0][0] < cut:
             pub, sample, gw, kind, serial, value = heapq.heappop(reports)
             states[gw].observe(pub, sample, kind, serial, value)
+            if controller is not None and kind == 'bsr':
+                controller.observe_bsr(gw, pub, sample, serial, value)
             public_hash.update(f'R/{pub}/{sample}/{gw}/{kind}/{serial}/{value}\n'.encode())
         data.release(cut)
         actual = [g for g in range(gateways) if any(data.bytes[g])]
@@ -284,8 +294,14 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
                 continue
         if occupied is not None:
             public_hash.update(bytes((blocked,)))
-        demand_slots = sum((states[g].estimate()[0] + capacity - 1) // capacity for g in first_candidates)
-        true_slots = sum((sum(data.bytes[g]) + capacity - 1) // capacity for g in actual)
+        if controller is None:
+            demand_slots = sum((states[g].estimate()[0] + capacity - 1) // capacity for g in first_candidates)
+            true_slots = sum((sum(data.bytes[g]) + capacity - 1) // capacity for g in actual)
+        else:
+            public_caps = [controller.capacity(g, batch) for g in range(gateways)]
+            demand_slots = sum((states[g].estimate()[0] + public_caps[g] - 1) // public_caps[g]
+                               for g in first_candidates)
+            true_slots = sum((sum(data.bytes[g]) + public_caps[g] - 1) // public_caps[g] for g in actual)
         if batch < source_batches:
             tags = {'public_active': bool(first_candidates), 'public_multi': len(first_candidates) >= 2,
                     'public_three_or_more': len(first_candidates) >= 3,
@@ -315,17 +331,23 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
 
         assignments = []
         serials = []
+        grant_capacities = []
         fork_candidate = None
         other_choices = []
         for pos, offset in enumerate(POSITION_OFFSETS):
             slot = 2 * batch + pos
             if blocked & (1 << pos):
                 assignments.append(None)
+                grant_capacities.append(0)
                 serials.append(None)
                 other_choices.append(None)
                 continue
             candidates = first_candidates if pos == 0 else eligible(states, slot, policy)
             chosen = slot % gateways if policy == 'fixed' else next(iter(candidates), None)
+            if controller is not None:
+                chosen = controller.choose(cut, pos, last_free, candidates, states, public_hash)
+                if chosen is not None and chosen not in candidates:
+                    raise ValueError('controller selected a gateway outside the public menu')
             alternate_order = []
             if occupied is not None and policy in ('history', 'round_robin'):
                 other = 'round_robin' if policy == 'history' else 'history'
@@ -375,10 +397,19 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
                 info['forced_gateway'] = chosen
             assignments.append(chosen)
             if chosen is None:
+                grant_capacities.append(0)
                 serials.append(None)
                 continue
             state = states[chosen]
-            state.commit(cut + offset)
+            grant_capacity = capacity
+            if controller is None:
+                state.commit(cut + offset)
+            else:
+                grant_capacity = controller.capacity(chosen, batch)
+                state.commit_capacity(cut + offset, grant_capacity)
+                controller.issue(chosen, state.issued, cut + offset, grant_capacity,
+                                 cut + offset + SLOT + FEEDBACK)
+            grant_capacities.append(grant_capacity)
             serials.append(state.issued)
             grant_totals[chosen] += 1
             public_hash.update(f'G/{batch}/{pos}/{chosen}\n'.encode())
@@ -400,7 +431,7 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
                 work.append(0)
                 continue
             ready = start + SLOT + FEEDBACK
-            size = data.serve(gw, capacity, ready)
+            size = data.serve(gw, grant_capacities[pos], ready)
             work.append(size)
             costs['grants'] += 1
             costs['used_IP_B'] += size
@@ -417,7 +448,7 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
         # SR is sampled after local U1 packing; the previous batch's end exactly
         # at a cut cannot be read at that cut. A new positive may reopen a UE.
         for gw, pair in enumerate(data.bytes):
-            if any(pair):
+            if any(pair) and (sr_available is None or sr_available(gw, cut)):
                 heapq.heappush(reports, (cut + PERIOD, cut + POSITION_OFFSETS[1],
                                           gw, 'sr', states[gw].issued, 1))
                 sr_totals[gw] += 1
@@ -432,6 +463,9 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
                      'public_gateway_mask': mask(first_candidates), 'actual_gateway_mask': mask(actual),
                      'public_requested_positions': demand_slots, 'actual_required_positions': true_slots,
                      'assigned': assignments, 'used_IP_B': work}
+            if controller is not None:
+                entry.update(profile=controller.profile, policy=controller.policy,
+                             committed_capacity_IP_B=grant_capacities)
             if occupied is not None:
                 entry.update({'blocked_mask': blocked, 'other_policy_first_same_prefix': other_choices})
             write_line(journal, entry)
@@ -482,6 +516,11 @@ def run(records, profile, policy, journal=None, force=None, source_end=SOURCE_EN
                  'positive_SR_by_gateway': dict(sr_totals), 'nominations': nominations,
                  'source_costs': dict(period_costs['source']), 'drain_costs': dict(period_costs['drain']),
                  'snapshots': snapshots})
+    if controller is not None:
+        info['public_capacity_profile'] = controller.profile
+        info['IP_B_per_position'] = controller.constant_capacity
+        info['TBS_B'] = (controller.constant_capacity + mira.TB_HEAD
+                         if controller.constant_capacity is not None else None)
     return endpoints(records, data.packets), info
 
 

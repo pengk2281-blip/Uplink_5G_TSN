@@ -1,0 +1,4162 @@
+[
+  {
+    "update": 1,
+    "start": 0,
+    "decisions": 7370,
+    "misses": 0,
+    "generated_messages": 6186,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 29480,
+      "mean_approx_kl": 0.0013428498460790195
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 117920,
+      "normalized_mse": [
+        0.16011712225596325,
+        0.09879876556559851,
+        0.054234928065554584,
+        0.03233160546941625,
+        0.030256241203628208,
+        0.028554697036035512,
+        0.0263456669270871,
+        0.025782335939813338,
+        0.024779047392905162,
+        0.024025068509429086,
+        0.02318522458140368,
+        0.02238391366619187,
+        0.021462407058643194,
+        0.020544535937634383,
+        0.019547682323744535,
+        0.01849528519383643
+      ]
+    },
+    "critic_mc_mse_before": [
+      1527.4364013671875,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      145.82485961914062,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_history_u01_1811",
+        "seed": 1811,
+        "start": 0,
+        "end": 60,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2048,
+        "seconds": 1.0929999998770654,
+        "model_sha256": "4e3e4f9eb838c2b135597263e09f4e258c9f7e0b491057d78d9eada7fb0f7576",
+        "counts": {
+          "decisions": 3689,
+          "masked": 18,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4564,
+          "ticks": 8400772,
+          "max_ticks": 192624,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 3627,
+          "empty_grants": 1,
+          "positive_SR": 10116,
+          "PUSCH_PRB_symbols_granted": 704088,
+          "used_IP_B": 4832308,
+          "CCE_charged": 14508,
+          "BSR_B_in_TB": 7252,
+          "PUCCH_SR_PRB_symbols_reserved": 442000,
+          "PUSCH_PRB_symbols_available": 33072000,
+          "CCE_available": 104000,
+          "nonempty_grants": 3626,
+          "batches_evaluated": 4564
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_service_action_rl_v2_20261123\\runs\\137_history_u01_1811\\1811\\output",
+        "reused": true,
+        "probability_max_error": 2.5033950805664062e-06
+      },
+      {
+        "label": "137_history_u01_1812",
+        "seed": 1812,
+        "start": 0,
+        "end": 60,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2049,
+        "seconds": 1.125,
+        "model_sha256": "4e3e4f9eb838c2b135597263e09f4e258c9f7e0b491057d78d9eada7fb0f7576",
+        "counts": {
+          "decisions": 3681,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4558,
+          "ticks": 8813478,
+          "max_ticks": 186251,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 3608,
+          "empty_grants": 2,
+          "positive_SR": 10107,
+          "PUSCH_PRB_symbols_granted": 682584,
+          "used_IP_B": 4832308,
+          "CCE_charged": 14432,
+          "BSR_B_in_TB": 7212,
+          "PUCCH_SR_PRB_symbols_reserved": 442000,
+          "PUSCH_PRB_symbols_available": 33072000,
+          "CCE_available": 104000,
+          "nonempty_grants": 3606,
+          "batches_evaluated": 4558
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_service_action_rl_v2_20261123\\runs\\137_history_u01_1812\\1812\\output",
+        "reused": true,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 2.7778396606445312
+  },
+  {
+    "update": 2,
+    "start": 1740,
+    "decisions": 7660,
+    "misses": 0,
+    "generated_messages": 6604,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30640,
+      "mean_approx_kl": 0.0005845522432608163
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 122560,
+      "normalized_mse": [
+        0.016390640448107733,
+        0.01516240685643244,
+        0.014142297140709258,
+        0.013315979826115753,
+        0.012576896398675971,
+        0.011933398902824747,
+        0.011322867672880698,
+        0.01075627493086045,
+        0.010217190231865287,
+        0.009718316854233064,
+        0.009256855880856204,
+        0.008820540193400245,
+        0.008437478639107616,
+        0.008073099450920721,
+        0.007722379003138362,
+        0.007416897577868274
+      ]
+    },
+    "critic_mc_mse_before": [
+      137.9523162841797,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      59.46371841430664,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u02_1811",
+        "seed": 1811,
+        "start": 1740,
+        "end": 1800,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2148,
+        "seconds": 1.5779999997466803,
+        "model_sha256": "d1a9ec0f21a9ad33375418193e0051080bb1037c6710ced13152f91eebc0fd2f",
+        "counts": {
+          "decisions": 3831,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4921,
+          "ticks": 8770741,
+          "max_ticks": 152308,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 112209,
+          "empty_grants": 1,
+          "positive_SR": 308371,
+          "PUSCH_PRB_symbols_granted": 21323004,
+          "used_IP_B": 148536168,
+          "CCE_charged": 448836,
+          "BSR_B_in_TB": 224416,
+          "PUCCH_SR_PRB_symbols_reserved": 12274000,
+          "PUSCH_PRB_symbols_available": 918384000,
+          "CCE_available": 2888000,
+          "nonempty_grants": 112208,
+          "batches_evaluated": 146702
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u02_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      },
+      {
+        "label": "137_critic_late_u02_1812",
+        "seed": 1812,
+        "start": 1740,
+        "end": 1800,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2149,
+        "seconds": 1.5619999999180436,
+        "model_sha256": "d1a9ec0f21a9ad33375418193e0051080bb1037c6710ced13152f91eebc0fd2f",
+        "counts": {
+          "decisions": 3829,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4921,
+          "ticks": 8764818,
+          "max_ticks": 156476,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 112103,
+          "empty_grants": 9,
+          "positive_SR": 308449,
+          "PUSCH_PRB_symbols_granted": 21199848,
+          "used_IP_B": 148536168,
+          "CCE_charged": 448412,
+          "BSR_B_in_TB": 224188,
+          "PUCCH_SR_PRB_symbols_reserved": 12274000,
+          "PUSCH_PRB_symbols_available": 918384000,
+          "CCE_available": 2888000,
+          "nonempty_grants": 112094,
+          "batches_evaluated": 146700
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u02_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 6.473625421524048
+  },
+  {
+    "update": 3,
+    "start": 3480,
+    "decisions": 7681,
+    "misses": 0,
+    "generated_messages": 6630,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30724,
+      "mean_approx_kl": 0.0004424211495717145
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 122896,
+      "normalized_mse": [
+        0.007633714746371496,
+        0.007359523240313402,
+        0.007096068249633925,
+        0.006845250305978058,
+        0.006581538898525756,
+        0.006351427450524385,
+        0.006123832014835901,
+        0.005953383857650832,
+        0.005788462239797383,
+        0.0056420759956417035,
+        0.005509514820369977,
+        0.005380048585517043,
+        0.00528563651284272,
+        0.005193465935967716,
+        0.005092568004116088,
+        0.005006530703102537
+      ]
+    },
+    "critic_mc_mse_before": [
+      63.415184020996094,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      40.62364196777344,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u03_1811",
+        "seed": 1811,
+        "start": 3480,
+        "end": 3540,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2248,
+        "seconds": 2.014999999664724,
+        "model_sha256": "ac8f12df2f8e5c86260fea2cf8c791deb035feac947d2f279561171fdca9d5a6",
+        "counts": {
+          "decisions": 3839,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4976,
+          "ticks": 8987354,
+          "max_ticks": 174842,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 221285,
+          "empty_grants": 10,
+          "positive_SR": 607915,
+          "PUSCH_PRB_symbols_granted": 41983932,
+          "used_IP_B": 292755688,
+          "CCE_charged": 885140,
+          "BSR_B_in_TB": 442550,
+          "PUCCH_SR_PRB_symbols_reserved": 24106000,
+          "PUSCH_PRB_symbols_available": 1803696000,
+          "CCE_available": 5672000,
+          "nonempty_grants": 221275,
+          "batches_evaluated": 290191
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u03_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.1457672119140625e-06
+      },
+      {
+        "label": "137_critic_late_u03_1812",
+        "seed": 1812,
+        "start": 3480,
+        "end": 3540,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2249,
+        "seconds": 1.9849999998696148,
+        "model_sha256": "ac8f12df2f8e5c86260fea2cf8c791deb035feac947d2f279561171fdca9d5a6",
+        "counts": {
+          "decisions": 3842,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4978,
+          "ticks": 9257185,
+          "max_ticks": 166161,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 221132,
+          "empty_grants": 15,
+          "positive_SR": 608001,
+          "PUSCH_PRB_symbols_granted": 41806464,
+          "used_IP_B": 292755688,
+          "CCE_charged": 884528,
+          "BSR_B_in_TB": 442234,
+          "PUCCH_SR_PRB_symbols_reserved": 24106000,
+          "PUSCH_PRB_symbols_available": 1803696000,
+          "CCE_available": 5672000,
+          "nonempty_grants": 221117,
+          "batches_evaluated": 290198
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u03_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.6226043701171875e-06
+      }
+    ],
+    "seconds": 7.414984941482544
+  },
+  {
+    "update": 4,
+    "start": 1680,
+    "decisions": 7704,
+    "misses": 0,
+    "generated_messages": 6632,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30816,
+      "mean_approx_kl": 0.0008725266573499368
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 123264,
+      "normalized_mse": [
+        0.006121690357964667,
+        0.00570708308668724,
+        0.0054473299504115575,
+        0.005223998327005504,
+        0.005059394951105149,
+        0.004944174631226998,
+        0.004828961539978736,
+        0.004670887437928564,
+        0.0045406222880188364,
+        0.004455721644570554,
+        0.004375757119808876,
+        0.00431023572299819,
+        0.0042545615438166874,
+        0.004194817842571364,
+        0.004127562796041323,
+        0.0040951390672854205
+      ]
+    },
+    "critic_mc_mse_before": [
+      52.59522247314453,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      33.313785552978516,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u04_1811",
+        "seed": 1811,
+        "start": 1680,
+        "end": 1740,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2348,
+        "seconds": 1.5619999999180436,
+        "model_sha256": "d6dd905318d4851e7dcbb0a96b0abfa6b0170ecbed9fbf04f077e7ed1b72f5d1",
+        "counts": {
+          "decisions": 3862,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4945,
+          "ticks": 9159965,
+          "max_ticks": 144059,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 108469,
+          "empty_grants": 3,
+          "positive_SR": 298097,
+          "PUSCH_PRB_symbols_granted": 20622048,
+          "used_IP_B": 143575964,
+          "CCE_charged": 433876,
+          "BSR_B_in_TB": 216932,
+          "PUCCH_SR_PRB_symbols_reserved": 11866000,
+          "PUSCH_PRB_symbols_available": 887856000,
+          "CCE_available": 2792000,
+          "nonempty_grants": 108466,
+          "batches_evaluated": 141800
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u04_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.1457672119140625e-06
+      },
+      {
+        "label": "137_critic_late_u04_1812",
+        "seed": 1812,
+        "start": 1680,
+        "end": 1740,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2349,
+        "seconds": 1.5320000001229346,
+        "model_sha256": "d6dd905318d4851e7dcbb0a96b0abfa6b0170ecbed9fbf04f077e7ed1b72f5d1",
+        "counts": {
+          "decisions": 3842,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4940,
+          "ticks": 8500991,
+          "max_ticks": 143229,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 108355,
+          "empty_grants": 6,
+          "positive_SR": 298123,
+          "PUSCH_PRB_symbols_granted": 20502864,
+          "used_IP_B": 143575964,
+          "CCE_charged": 433420,
+          "BSR_B_in_TB": 216698,
+          "PUCCH_SR_PRB_symbols_reserved": 11866000,
+          "PUSCH_PRB_symbols_available": 887856000,
+          "CCE_available": 2792000,
+          "nonempty_grants": 108349,
+          "batches_evaluated": 141792
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u04_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 6.506678581237793
+  },
+  {
+    "update": 5,
+    "start": 3420,
+    "decisions": 7649,
+    "misses": 0,
+    "generated_messages": 6574,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30596,
+      "mean_approx_kl": -0.00014232282868142931
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 122384,
+      "normalized_mse": [
+        0.0037812811013185495,
+        0.0036382942362097347,
+        0.0035691109392110144,
+        0.0034981347110749736,
+        0.0034443698490749823,
+        0.003410936000993494,
+        0.003398181707546522,
+        0.0033578239771545884,
+        0.0033329163432283945,
+        0.003313368482742659,
+        0.003263376737328811,
+        0.003230888774619237,
+        0.0032105604789353366,
+        0.003186894271579743,
+        0.003181367203766637,
+        0.0031489319562099135
+      ]
+    },
+    "critic_mc_mse_before": [
+      31.555593490600586,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      25.660432815551758,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u05_1811",
+        "seed": 1811,
+        "start": 3420,
+        "end": 3480,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2448,
+        "seconds": 2.1090000001713634,
+        "model_sha256": "a6205c84e1658383baaa7943b63b9285372892011635126b637b6ec430dc5ad0",
+        "counts": {
+          "decisions": 3827,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4914,
+          "ticks": 8671787,
+          "max_ticks": 166310,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 217529,
+          "empty_grants": 6,
+          "positive_SR": 597609,
+          "PUSCH_PRB_symbols_granted": 41279640,
+          "used_IP_B": 287782120,
+          "CCE_charged": 870116,
+          "BSR_B_in_TB": 435046,
+          "PUCCH_SR_PRB_symbols_reserved": 23698000,
+          "PUSCH_PRB_symbols_available": 1773168000,
+          "CCE_available": 5576000,
+          "nonempty_grants": 217523,
+          "batches_evaluated": 285234
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u05_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u05_1812",
+        "seed": 1812,
+        "start": 3420,
+        "end": 3480,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2449,
+        "seconds": 1.9849999998696148,
+        "model_sha256": "a6205c84e1658383baaa7943b63b9285372892011635126b637b6ec430dc5ad0",
+        "counts": {
+          "decisions": 3822,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4911,
+          "ticks": 9256663,
+          "max_ticks": 175323,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 217378,
+          "empty_grants": 13,
+          "positive_SR": 597683,
+          "PUSCH_PRB_symbols_granted": 41104272,
+          "used_IP_B": 287782120,
+          "CCE_charged": 869512,
+          "BSR_B_in_TB": 434730,
+          "PUCCH_SR_PRB_symbols_reserved": 23698000,
+          "PUSCH_PRB_symbols_available": 1773168000,
+          "CCE_available": 5576000,
+          "nonempty_grants": 217365,
+          "batches_evaluated": 285236
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u05_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 7.236392021179199
+  },
+  {
+    "update": 6,
+    "start": 1620,
+    "decisions": 7674,
+    "misses": 0,
+    "generated_messages": 6602,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30696,
+      "mean_approx_kl": 0.00027786119106654183
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 122784,
+      "normalized_mse": [
+        0.004801526480248299,
+        0.004701865686005157,
+        0.004614788931370915,
+        0.004555522720954472,
+        0.004501765908696221,
+        0.00444867910651244,
+        0.004415894214598841,
+        0.004415336739274792,
+        0.004418388064472543,
+        0.004401526788013201,
+        0.004367654636096435,
+        0.0043488717068774115,
+        0.004334620150461005,
+        0.0043282767553644574,
+        0.004318769123858622,
+        0.004317495903106547
+      ]
+    },
+    "critic_mc_mse_before": [
+      39.51282501220703,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      35.209835052490234,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u06_1811",
+        "seed": 1811,
+        "start": 1620,
+        "end": 1680,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2548,
+        "seconds": 1.5320000001229346,
+        "model_sha256": "bea2d74f567ddd9b154b7053877f8a88d181287a896de0cab47a23f44b257a89",
+        "counts": {
+          "decisions": 3832,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4921,
+          "ticks": 8718755,
+          "max_ticks": 147670,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 104682,
+          "empty_grants": 2,
+          "positive_SR": 287762,
+          "PUSCH_PRB_symbols_granted": 19879980,
+          "used_IP_B": 138600384,
+          "CCE_charged": 418728,
+          "BSR_B_in_TB": 209360,
+          "PUCCH_SR_PRB_symbols_reserved": 11458000,
+          "PUSCH_PRB_symbols_available": 857328000,
+          "CCE_available": 2696000,
+          "nonempty_grants": 104680,
+          "batches_evaluated": 136875
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u06_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      },
+      {
+        "label": "137_critic_late_u06_1812",
+        "seed": 1812,
+        "start": 1620,
+        "end": 1680,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2549,
+        "seconds": 1.5150000001303852,
+        "model_sha256": "bea2d74f567ddd9b154b7053877f8a88d181287a896de0cab47a23f44b257a89",
+        "counts": {
+          "decisions": 3842,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4928,
+          "ticks": 8612830,
+          "max_ticks": 150817,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 104604,
+          "empty_grants": 8,
+          "positive_SR": 287872,
+          "PUSCH_PRB_symbols_granted": 19778472,
+          "used_IP_B": 138600384,
+          "CCE_charged": 418416,
+          "BSR_B_in_TB": 209192,
+          "PUCCH_SR_PRB_symbols_reserved": 11458000,
+          "PUSCH_PRB_symbols_available": 857328000,
+          "CCE_available": 2696000,
+          "nonempty_grants": 104596,
+          "batches_evaluated": 136878
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u06_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      }
+    ],
+    "seconds": 6.304229021072388
+  },
+  {
+    "update": 7,
+    "start": 3360,
+    "decisions": 7685,
+    "misses": 0,
+    "generated_messages": 6634,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30740,
+      "mean_approx_kl": 0.0017732441733722126
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 122960,
+      "normalized_mse": [
+        0.004605145694502546,
+        0.004439759019261775,
+        0.0043653450462126115,
+        0.004344265844319052,
+        0.004277157699768041,
+        0.004255753819313853,
+        0.004263913301265057,
+        0.00423204890005751,
+        0.004204593407851811,
+        0.004194519684147684,
+        0.004161767428104627,
+        0.004134065220550566,
+        0.0041324241266197485,
+        0.004111788675513799,
+        0.00409307579565054,
+        0.00408587219649847
+      ]
+    },
+    "critic_mc_mse_before": [
+      38.04374694824219,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      33.35736083984375,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u07_1811",
+        "seed": 1811,
+        "start": 3360,
+        "end": 3420,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2648,
+        "seconds": 1.921000000089407,
+        "model_sha256": "7b8249eef0f61fe728d8eb9f6bc7a3b3e03b243af1293d3bb96e129f06c746a4",
+        "counts": {
+          "decisions": 3842,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4975,
+          "ticks": 9381678,
+          "max_ticks": 143243,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 213787,
+          "empty_grants": 8,
+          "positive_SR": 587289,
+          "PUSCH_PRB_symbols_granted": 40553748,
+          "used_IP_B": 282833496,
+          "CCE_charged": 855148,
+          "BSR_B_in_TB": 427558,
+          "PUCCH_SR_PRB_symbols_reserved": 23290000,
+          "PUSCH_PRB_symbols_available": 1742640000,
+          "CCE_available": 5480000,
+          "nonempty_grants": 213779,
+          "batches_evaluated": 280338
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u07_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      },
+      {
+        "label": "137_critic_late_u07_1812",
+        "seed": 1812,
+        "start": 3360,
+        "end": 3420,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2649,
+        "seconds": 1.9219999997876585,
+        "model_sha256": "7b8249eef0f61fe728d8eb9f6bc7a3b3e03b243af1293d3bb96e129f06c746a4",
+        "counts": {
+          "decisions": 3843,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4975,
+          "ticks": 9382053,
+          "max_ticks": 155118,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 213643,
+          "empty_grants": 13,
+          "positive_SR": 587452,
+          "PUSCH_PRB_symbols_granted": 40391664,
+          "used_IP_B": 282833496,
+          "CCE_charged": 854572,
+          "BSR_B_in_TB": 427260,
+          "PUCCH_SR_PRB_symbols_reserved": 23290000,
+          "PUSCH_PRB_symbols_available": 1742640000,
+          "CCE_available": 5480000,
+          "nonempty_grants": 213630,
+          "batches_evaluated": 280340
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u07_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      }
+    ],
+    "seconds": 7.091742515563965
+  },
+  {
+    "update": 8,
+    "start": 1560,
+    "decisions": 7712,
+    "misses": 0,
+    "generated_messages": 6604,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30848,
+      "mean_approx_kl": 0.0011573408081222425
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 123392,
+      "normalized_mse": [
+        0.0044574367860138915,
+        0.004417135579225557,
+        0.004357314372968501,
+        0.0043305804744301,
+        0.004322210457214614,
+        0.004300658560176361,
+        0.004249977975836434,
+        0.0042435602377713716,
+        0.0041793859331903365,
+        0.004148735734344271,
+        0.0041116996836380966,
+        0.004105471174089679,
+        0.004057978885634745,
+        0.004074716711555959,
+        0.004050612285408613,
+        0.0040025576694068575
+      ]
+    },
+    "critic_mc_mse_before": [
+      36.66588592529297,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      32.20186233520508,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u08_1811",
+        "seed": 1811,
+        "start": 1560,
+        "end": 1620,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2748,
+        "seconds": 1.6400000001303852,
+        "model_sha256": "40bef1f78f3df723c518135106c5df40d7c8568130d01c97f49af5e3b550e3c7",
+        "counts": {
+          "decisions": 3851,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4948,
+          "ticks": 9176800,
+          "max_ticks": 177357,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 100955,
+          "empty_grants": 4,
+          "positive_SR": 277490,
+          "PUSCH_PRB_symbols_granted": 19183992,
+          "used_IP_B": 133641208,
+          "CCE_charged": 403820,
+          "BSR_B_in_TB": 201902,
+          "PUCCH_SR_PRB_symbols_reserved": 11050000,
+          "PUSCH_PRB_symbols_available": 826800000,
+          "CCE_available": 2600000,
+          "nonempty_grants": 100951,
+          "batches_evaluated": 131983
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u08_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      },
+      {
+        "label": "137_critic_late_u08_1812",
+        "seed": 1812,
+        "start": 1560,
+        "end": 1620,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2749,
+        "seconds": 1.625,
+        "model_sha256": "40bef1f78f3df723c518135106c5df40d7c8568130d01c97f49af5e3b550e3c7",
+        "counts": {
+          "decisions": 3861,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4960,
+          "ticks": 9614117,
+          "max_ticks": 175499,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 100874,
+          "empty_grants": 9,
+          "positive_SR": 277665,
+          "PUSCH_PRB_symbols_granted": 19073724,
+          "used_IP_B": 133641208,
+          "CCE_charged": 403496,
+          "BSR_B_in_TB": 201730,
+          "PUCCH_SR_PRB_symbols_reserved": 11050000,
+          "PUSCH_PRB_symbols_available": 826800000,
+          "CCE_available": 2600000,
+          "nonempty_grants": 100865,
+          "batches_evaluated": 131991
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u08_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      }
+    ],
+    "seconds": 6.619374752044678
+  },
+  {
+    "update": 9,
+    "start": 3300,
+    "decisions": 7773,
+    "misses": 0,
+    "generated_messages": 6650,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31092,
+      "mean_approx_kl": 0.0006462215319507081
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 124368,
+      "normalized_mse": [
+        0.004073656555545556,
+        0.0040207684625545945,
+        0.0039621429477367685,
+        0.003915305564626447,
+        0.0039039843973449556,
+        0.0038681282438939274,
+        0.0038542524010094456,
+        0.003831144290556035,
+        0.0037964890246067104,
+        0.0037805014500191018,
+        0.0037744064238372935,
+        0.003746475973497814,
+        0.0037399006656541316,
+        0.003724193695005737,
+        0.0037125099269608767,
+        0.003668860326950396
+      ]
+    },
+    "critic_mc_mse_before": [
+      33.95499801635742,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      29.695730209350586,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u09_1811",
+        "seed": 1811,
+        "start": 3300,
+        "end": 3360,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2848,
+        "seconds": 1.828999999910593,
+        "model_sha256": "611dd26ea7ec7b18914248d81c3a09fa5724cfef2f3601d9ccbb41641da3572b",
+        "counts": {
+          "decisions": 3878,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5003,
+          "ticks": 9299965,
+          "max_ticks": 144576,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 210046,
+          "empty_grants": 9,
+          "positive_SR": 577078,
+          "PUSCH_PRB_symbols_granted": 39853356,
+          "used_IP_B": 277860728,
+          "CCE_charged": 840184,
+          "BSR_B_in_TB": 420074,
+          "PUCCH_SR_PRB_symbols_reserved": 22882000,
+          "PUSCH_PRB_symbols_available": 1712112000,
+          "CCE_available": 5384000,
+          "nonempty_grants": 210037,
+          "batches_evaluated": 275392
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u09_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      },
+      {
+        "label": "137_critic_late_u09_1812",
+        "seed": 1812,
+        "start": 3300,
+        "end": 3360,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2849,
+        "seconds": 1.8429999998770654,
+        "model_sha256": "611dd26ea7ec7b18914248d81c3a09fa5724cfef2f3601d9ccbb41641da3572b",
+        "counts": {
+          "decisions": 3895,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5011,
+          "ticks": 8763198,
+          "max_ticks": 158948,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 209902,
+          "empty_grants": 14,
+          "positive_SR": 577197,
+          "PUSCH_PRB_symbols_granted": 39685236,
+          "used_IP_B": 277860728,
+          "CCE_charged": 839608,
+          "BSR_B_in_TB": 419776,
+          "PUCCH_SR_PRB_symbols_reserved": 22882000,
+          "PUSCH_PRB_symbols_available": 1712112000,
+          "CCE_available": 5384000,
+          "nonempty_grants": 209888,
+          "batches_evaluated": 275402
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u09_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.0265579223632812e-06
+      }
+    ],
+    "seconds": 6.9183030128479
+  },
+  {
+    "update": 10,
+    "start": 1500,
+    "decisions": 7737,
+    "misses": 0,
+    "generated_messages": 6624,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30948,
+      "mean_approx_kl": 0.0006049961630667511
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 123792,
+      "normalized_mse": [
+        0.0048827913551135966,
+        0.004695079918865091,
+        0.004566542030305741,
+        0.004486976725795506,
+        0.004460022506107036,
+        0.004440590804010626,
+        0.004418334542885972,
+        0.004375227895698102,
+        0.004372990392189422,
+        0.004355776902272309,
+        0.004333730244940934,
+        0.004343651846837008,
+        0.004328048547687238,
+        0.004260910936860331,
+        0.004243985739669836,
+        0.004218446112665073
+      ]
+    },
+    "critic_mc_mse_before": [
+      40.71929931640625,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      34.066322326660156,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u10_1811",
+        "seed": 1811,
+        "start": 1500,
+        "end": 1560,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2948,
+        "seconds": 1.6869999999180436,
+        "model_sha256": "1f120b053b35c983842b28de2ce8fa5f5f7ebb42ade3f5c18cbe78a6dd961fee",
+        "counts": {
+          "decisions": 3870,
+          "masked": 56,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4959,
+          "ticks": 9411577,
+          "max_ticks": 201966,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 97225,
+          "empty_grants": 5,
+          "positive_SR": 267361,
+          "PUSCH_PRB_symbols_granted": 18475488,
+          "used_IP_B": 128679084,
+          "CCE_charged": 388900,
+          "BSR_B_in_TB": 194440,
+          "PUCCH_SR_PRB_symbols_reserved": 10642000,
+          "PUSCH_PRB_symbols_available": 796272000,
+          "CCE_available": 2504000,
+          "nonempty_grants": 97220,
+          "batches_evaluated": 127066
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u10_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      },
+      {
+        "label": "137_critic_late_u10_1812",
+        "seed": 1812,
+        "start": 1500,
+        "end": 1560,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 2949,
+        "seconds": 1.5630000000819564,
+        "model_sha256": "1f120b053b35c983842b28de2ce8fa5f5f7ebb42ade3f5c18cbe78a6dd961fee",
+        "counts": {
+          "decisions": 3867,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4955,
+          "ticks": 8985830,
+          "max_ticks": 160608,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 97125,
+          "empty_grants": 8,
+          "positive_SR": 267344,
+          "PUSCH_PRB_symbols_granted": 18383244,
+          "used_IP_B": 128679084,
+          "CCE_charged": 388500,
+          "BSR_B_in_TB": 194234,
+          "PUCCH_SR_PRB_symbols_reserved": 10642000,
+          "PUSCH_PRB_symbols_available": 796272000,
+          "CCE_available": 2504000,
+          "nonempty_grants": 97117,
+          "batches_evaluated": 127058
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u10_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 6.432555675506592
+  },
+  {
+    "update": 11,
+    "start": 3240,
+    "decisions": 7715,
+    "misses": 0,
+    "generated_messages": 6614,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30860,
+      "mean_approx_kl": 0.00022894936566686397
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 123440,
+      "normalized_mse": [
+        0.0035669228496610617,
+        0.0034886062519452208,
+        0.0034416003749366034,
+        0.003394173502370387,
+        0.0033592182187736517,
+        0.0033432883229191166,
+        0.0032867360598759572,
+        0.0032651055716183363,
+        0.0032453765858167557,
+        0.0032310947821712773,
+        0.0032066301641863852,
+        0.0031790860641894986,
+        0.0031468940911149428,
+        0.003133374103420424,
+        0.0031084955514819683,
+        0.0030821672635912237
+      ]
+    },
+    "critic_mc_mse_before": [
+      29.226572036743164,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      25.103763580322266,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u11_1811",
+        "seed": 1811,
+        "start": 3240,
+        "end": 3300,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3048,
+        "seconds": 1.9530000002123415,
+        "model_sha256": "a130610b52abe8b7fe2ee57e0b6bd0d6deebb17a9158c6f47dd69744720148f2",
+        "counts": {
+          "decisions": 3858,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4969,
+          "ticks": 9256233,
+          "max_ticks": 166519,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 206278,
+          "empty_grants": 9,
+          "positive_SR": 566711,
+          "PUSCH_PRB_symbols_granted": 39141516,
+          "used_IP_B": 272877816,
+          "CCE_charged": 825112,
+          "BSR_B_in_TB": 412538,
+          "PUCCH_SR_PRB_symbols_reserved": 22474000,
+          "PUSCH_PRB_symbols_available": 1681584000,
+          "CCE_available": 5288000,
+          "nonempty_grants": 206269,
+          "batches_evaluated": 270423
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u11_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.7881393432617188e-06
+      },
+      {
+        "label": "137_critic_late_u11_1812",
+        "seed": 1812,
+        "start": 3240,
+        "end": 3300,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3049,
+        "seconds": 1.8909999998286366,
+        "model_sha256": "a130610b52abe8b7fe2ee57e0b6bd0d6deebb17a9158c6f47dd69744720148f2",
+        "counts": {
+          "decisions": 3857,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4969,
+          "ticks": 9118578,
+          "max_ticks": 178682,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 206118,
+          "empty_grants": 9,
+          "positive_SR": 566845,
+          "PUSCH_PRB_symbols_granted": 38967468,
+          "used_IP_B": 272877816,
+          "CCE_charged": 824472,
+          "BSR_B_in_TB": 412218,
+          "PUCCH_SR_PRB_symbols_reserved": 22474000,
+          "PUSCH_PRB_symbols_available": 1681584000,
+          "CCE_available": 5288000,
+          "nonempty_grants": 206109,
+          "batches_evaluated": 270424
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u11_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 7.196155309677124
+  },
+  {
+    "update": 12,
+    "start": 1440,
+    "decisions": 7708,
+    "misses": 0,
+    "generated_messages": 6606,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 30832,
+      "mean_approx_kl": 0.0005850785605687747
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 123328,
+      "normalized_mse": [
+        0.003286093904056355,
+        0.003179719826867722,
+        0.003122348050559331,
+        0.0030976922967054094,
+        0.003066704331688896,
+        0.003039009247089243,
+        0.003010281301951727,
+        0.003002047440647058,
+        0.0029712642245062304,
+        0.0029630630069760753,
+        0.0029370185553488195,
+        0.002929199962660701,
+        0.0029059980010500705,
+        0.002871923492138806,
+        0.00282819212929524,
+        0.0028118100383410305
+      ]
+    },
+    "critic_mc_mse_before": [
+      27.396114349365234,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      22.96324920654297,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u12_1811",
+        "seed": 1811,
+        "start": 1440,
+        "end": 1500,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3148,
+        "seconds": 1.6720000002533197,
+        "model_sha256": "aca7523bb568b27e6cf731bf8b6e1f12833920c3f146bd8d3176c4a337f6f91c",
+        "counts": {
+          "decisions": 3851,
+          "masked": 18,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4939,
+          "ticks": 9726120,
+          "max_ticks": 169134,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 93469,
+          "empty_grants": 2,
+          "positive_SR": 256960,
+          "PUSCH_PRB_symbols_granted": 17776476,
+          "used_IP_B": 123709536,
+          "CCE_charged": 373876,
+          "BSR_B_in_TB": 186934,
+          "PUCCH_SR_PRB_symbols_reserved": 10234000,
+          "PUSCH_PRB_symbols_available": 765744000,
+          "CCE_available": 2408000,
+          "nonempty_grants": 93467,
+          "batches_evaluated": 122141
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u12_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.7881393432617188e-06
+      },
+      {
+        "label": "137_critic_late_u12_1812",
+        "seed": 1812,
+        "start": 1440,
+        "end": 1500,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3149,
+        "seconds": 1.5309999999590218,
+        "model_sha256": "aca7523bb568b27e6cf731bf8b6e1f12833920c3f146bd8d3176c4a337f6f91c",
+        "counts": {
+          "decisions": 3857,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4941,
+          "ticks": 9179854,
+          "max_ticks": 144238,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 93359,
+          "empty_grants": 9,
+          "positive_SR": 256952,
+          "PUSCH_PRB_symbols_granted": 17651472,
+          "used_IP_B": 123709536,
+          "CCE_charged": 373436,
+          "BSR_B_in_TB": 186700,
+          "PUCCH_SR_PRB_symbols_reserved": 10234000,
+          "PUSCH_PRB_symbols_available": 765744000,
+          "CCE_available": 2408000,
+          "nonempty_grants": 93350,
+          "batches_evaluated": 122138
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u12_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      }
+    ],
+    "seconds": 6.504319667816162
+  },
+  {
+    "update": 13,
+    "start": 3180,
+    "decisions": 7764,
+    "misses": 0,
+    "generated_messages": 6650,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31056,
+      "mean_approx_kl": 0.0010967258374314781
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 124224,
+      "normalized_mse": [
+        0.0036560045769951552,
+        0.0035481212970391415,
+        0.00352341588046776,
+        0.0034179231191523245,
+        0.003392753058383294,
+        0.0033295686389830602,
+        0.0032779701166373134,
+        0.003168253627994867,
+        0.0030911106950690273,
+        0.003053225845214611,
+        0.0030355695752635223,
+        0.00298499348280699,
+        0.0029216595421104256,
+        0.002848247417365381,
+        0.0027823083143247536,
+        0.002724262587543786
+      ]
+    },
+    "critic_mc_mse_before": [
+      31.27117156982422,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      21.920150756835938,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u13_1811",
+        "seed": 1811,
+        "start": 3180,
+        "end": 3240,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3248,
+        "seconds": 1.9690000000409782,
+        "model_sha256": "0fdf0f013de4168adb52d959eba0ebdeac63f0a8d68f670989828bed5b989d62",
+        "counts": {
+          "decisions": 3870,
+          "masked": 18,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4993,
+          "ticks": 9248351,
+          "max_ticks": 157953,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 202526,
+          "empty_grants": 5,
+          "positive_SR": 556415,
+          "PUSCH_PRB_symbols_granted": 38447040,
+          "used_IP_B": 267912472,
+          "CCE_charged": 810104,
+          "BSR_B_in_TB": 405042,
+          "PUCCH_SR_PRB_symbols_reserved": 22066000,
+          "PUSCH_PRB_symbols_available": 1651056000,
+          "CCE_available": 5192000,
+          "nonempty_grants": 202521,
+          "batches_evaluated": 265479
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u13_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u13_1812",
+        "seed": 1812,
+        "start": 3180,
+        "end": 3240,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3249,
+        "seconds": 1.8899999996647239,
+        "model_sha256": "0fdf0f013de4168adb52d959eba0ebdeac63f0a8d68f670989828bed5b989d62",
+        "counts": {
+          "decisions": 3894,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5016,
+          "ticks": 8786272,
+          "max_ticks": 179226,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 202359,
+          "empty_grants": 13,
+          "positive_SR": 556540,
+          "PUSCH_PRB_symbols_granted": 38241588,
+          "used_IP_B": 267912472,
+          "CCE_charged": 809436,
+          "BSR_B_in_TB": 404692,
+          "PUCCH_SR_PRB_symbols_reserved": 22066000,
+          "PUSCH_PRB_symbols_available": 1651056000,
+          "CCE_available": 5192000,
+          "nonempty_grants": 202346,
+          "batches_evaluated": 265504
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u13_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 7.1567347049713135
+  },
+  {
+    "update": 14,
+    "start": 1380,
+    "decisions": 7755,
+    "misses": 0,
+    "generated_messages": 6628,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31020,
+      "mean_approx_kl": 0.0035145846759152555
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 124080,
+      "normalized_mse": [
+        0.0031215828438700783,
+        0.0030523071464554656,
+        0.0030086009707638115,
+        0.0029448492619431766,
+        0.0029162710218202156,
+        0.0029018745558284736,
+        0.0028137343679569774,
+        0.0027908858030717422,
+        0.0027572186165360155,
+        0.002744132921557218,
+        0.0027158477305189053,
+        0.0026758910137571535,
+        0.002667508993674908,
+        0.0026234113897102675,
+        0.002606685603485424,
+        0.0025680163326096163
+      ]
+    },
+    "critic_mc_mse_before": [
+      25.836042404174805,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      20.955842971801758,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u14_1811",
+        "seed": 1811,
+        "start": 1380,
+        "end": 1440,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3348,
+        "seconds": 1.6400000001303852,
+        "model_sha256": "bb6c4049eda390b1c2c04fecdb984afb840f10ae112942ca065363ac04ed2135",
+        "counts": {
+          "decisions": 3882,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4972,
+          "ticks": 9491155,
+          "max_ticks": 168274,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 89719,
+          "empty_grants": 1,
+          "positive_SR": 246658,
+          "PUSCH_PRB_symbols_granted": 17085552,
+          "used_IP_B": 118746384,
+          "CCE_charged": 358876,
+          "BSR_B_in_TB": 179436,
+          "PUCCH_SR_PRB_symbols_reserved": 9826000,
+          "PUSCH_PRB_symbols_available": 735216000,
+          "CCE_available": 2312000,
+          "nonempty_grants": 89718,
+          "batches_evaluated": 117233
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u14_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u14_1812",
+        "seed": 1812,
+        "start": 1380,
+        "end": 1440,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3349,
+        "seconds": 1.5,
+        "model_sha256": "bb6c4049eda390b1c2c04fecdb984afb840f10ae112942ca065363ac04ed2135",
+        "counts": {
+          "decisions": 3873,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4966,
+          "ticks": 9262639,
+          "max_ticks": 160863,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 89614,
+          "empty_grants": 7,
+          "positive_SR": 246712,
+          "PUSCH_PRB_symbols_granted": 16949340,
+          "used_IP_B": 118746384,
+          "CCE_charged": 358456,
+          "BSR_B_in_TB": 179214,
+          "PUCCH_SR_PRB_symbols_reserved": 9826000,
+          "PUSCH_PRB_symbols_available": 735216000,
+          "CCE_available": 2312000,
+          "nonempty_grants": 89607,
+          "batches_evaluated": 117225
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u14_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      }
+    ],
+    "seconds": 6.464970588684082
+  },
+  {
+    "update": 15,
+    "start": 3120,
+    "decisions": 7843,
+    "misses": 0,
+    "generated_messages": 6626,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31372,
+      "mean_approx_kl": 0.0016164749134208733
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 125488,
+      "normalized_mse": [
+        0.0024951537356187187,
+        0.0023713826346013424,
+        0.0023144774634572037,
+        0.002256600901018531,
+        0.0022026056391840705,
+        0.002136009436650039,
+        0.0020987623638421085,
+        0.0021439914035702406,
+        0.002105375639994534,
+        0.0020714569427033817,
+        0.0019974027526754056,
+        0.0019622973810186004,
+        0.0019257693073469928,
+        0.0019042935215796927,
+        0.0018906912629512887,
+        0.00186441399025952
+      ]
+    },
+    "critic_mc_mse_before": [
+      21.695083618164062,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      15.089292526245117,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u15_1811",
+        "seed": 1811,
+        "start": 3120,
+        "end": 3180,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3448,
+        "seconds": 1.9220000002533197,
+        "model_sha256": "00611be0f9d03856552286fb5bfa8b986d07e693092ea0274c0b16875e363387",
+        "counts": {
+          "decisions": 3929,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5020,
+          "ticks": 9383379,
+          "max_ticks": 168118,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 198763,
+          "empty_grants": 8,
+          "positive_SR": 546151,
+          "PUSCH_PRB_symbols_granted": 37716312,
+          "used_IP_B": 262930544,
+          "CCE_charged": 795052,
+          "BSR_B_in_TB": 397510,
+          "PUCCH_SR_PRB_symbols_reserved": 21658000,
+          "PUSCH_PRB_symbols_available": 1620528000,
+          "CCE_available": 5096000,
+          "nonempty_grants": 198755,
+          "batches_evaluated": 260562
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u15_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.1457672119140625e-06
+      },
+      {
+        "label": "137_critic_late_u15_1812",
+        "seed": 1812,
+        "start": 3120,
+        "end": 3180,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3449,
+        "seconds": 1.8590000001713634,
+        "model_sha256": "00611be0f9d03856552286fb5bfa8b986d07e693092ea0274c0b16875e363387",
+        "counts": {
+          "decisions": 3914,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5003,
+          "ticks": 9121947,
+          "max_ticks": 166925,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 198586,
+          "empty_grants": 12,
+          "positive_SR": 546245,
+          "PUSCH_PRB_symbols_granted": 37527420,
+          "used_IP_B": 262930544,
+          "CCE_charged": 794344,
+          "BSR_B_in_TB": 397148,
+          "PUCCH_SR_PRB_symbols_reserved": 21658000,
+          "PUSCH_PRB_symbols_available": 1620528000,
+          "CCE_available": 5096000,
+          "nonempty_grants": 198574,
+          "batches_evaluated": 260547
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u15_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      }
+    ],
+    "seconds": 7.050586700439453
+  },
+  {
+    "update": 16,
+    "start": 1320,
+    "decisions": 7850,
+    "misses": 0,
+    "generated_messages": 6628,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.0,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31400,
+      "mean_approx_kl": 0.0024847111669852318
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 125600,
+      "normalized_mse": [
+        0.0017323946064800783,
+        0.001665884517637455,
+        0.001622283203752747,
+        0.0015981556608335701,
+        0.0015616765608536495,
+        0.001538612482191366,
+        0.0015204695846802395,
+        0.0015027491565924257,
+        0.001488588664823087,
+        0.0014743569676295683,
+        0.001458889239758348,
+        0.0014481378561716266,
+        0.0014337892635505954,
+        0.0014214550721856534,
+        0.0014015012938280108,
+        0.0013939391522650507
+      ]
+    },
+    "critic_mc_mse_before": [
+      14.57874584197998,
+      0.0
+    ],
+    "critic_mc_mse_after": [
+      11.321199417114258,
+      0.0
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u16_1811",
+        "seed": 1811,
+        "start": 1320,
+        "end": 1380,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3548,
+        "seconds": 1.6880000000819564,
+        "model_sha256": "cce5e4ba5b0ab4b3f501827723f6425d0ae91919f1c54fc49dfb611c59f7ee51",
+        "counts": {
+          "decisions": 3941,
+          "masked": 18,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5026,
+          "ticks": 9813831,
+          "max_ticks": 165698,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 85961,
+          "empty_grants": 4,
+          "positive_SR": 236490,
+          "PUSCH_PRB_symbols_granted": 16339572,
+          "used_IP_B": 113773844,
+          "CCE_charged": 343844,
+          "BSR_B_in_TB": 171914,
+          "PUCCH_SR_PRB_symbols_reserved": 9418000,
+          "PUSCH_PRB_symbols_available": 704688000,
+          "CCE_available": 2216000,
+          "nonempty_grants": 85957,
+          "batches_evaluated": 112329
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u16_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      },
+      {
+        "label": "137_critic_late_u16_1812",
+        "seed": 1812,
+        "start": 1320,
+        "end": 1380,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3549,
+        "seconds": 1.5779999997466803,
+        "model_sha256": "cce5e4ba5b0ab4b3f501827723f6425d0ae91919f1c54fc49dfb611c59f7ee51",
+        "counts": {
+          "decisions": 3909,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5008,
+          "ticks": 9279970,
+          "max_ticks": 161560,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 85860,
+          "empty_grants": 10,
+          "positive_SR": 236469,
+          "PUSCH_PRB_symbols_granted": 16229532,
+          "used_IP_B": 113773844,
+          "CCE_charged": 343440,
+          "BSR_B_in_TB": 171700,
+          "PUCCH_SR_PRB_symbols_reserved": 9418000,
+          "PUSCH_PRB_symbols_available": 704688000,
+          "CCE_available": 2216000,
+          "nonempty_grants": 85850,
+          "batches_evaluated": 112309
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u16_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 6.692413806915283
+  },
+  {
+    "update": 17,
+    "start": 3060,
+    "decisions": 7911,
+    "misses": 1,
+    "generated_messages": 6622,
+    "multiplier_used": 100.0,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31644,
+      "mean_approx_kl": 0.001234828301999169
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 126576,
+      "normalized_mse": [
+        0.00396284001652538,
+        0.0036050788039887105,
+        0.0033473051083665623,
+        0.003212338919037815,
+        0.0031174943508560783,
+        0.003052888131284769,
+        0.002994226582762503,
+        0.002963755139627807,
+        0.0028956676645854502,
+        0.002828189438291816,
+        0.002805139556008677,
+        0.0027280259001157183,
+        0.0026912689476955936,
+        0.002642728789692909,
+        0.0026210690961839664,
+        0.002581332787943644
+      ]
+    },
+    "critic_mc_mse_before": [
+      14.145726203918457,
+      0.004717990290373564
+    ],
+    "critic_mc_mse_after": [
+      9.820527076721191,
+      0.002764755394309759
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u17_1811",
+        "seed": 1811,
+        "start": 3060,
+        "end": 3120,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3648,
+        "seconds": 1.7969999997876585,
+        "model_sha256": "d47d819003a4933aff16882dcb0051a4ecdf9a081a36d932b56690fcd6dd2c37",
+        "counts": {
+          "decisions": 3956,
+          "masked": 28,
+          "already_impossible": 2,
+          "teacher_rejected": 0,
+          "deadline_misses": 1,
+          "unsent": 0,
+          "calls": 5032,
+          "ticks": 9299437,
+          "max_ticks": 144125,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 195005,
+          "empty_grants": 7,
+          "positive_SR": 535914,
+          "PUSCH_PRB_symbols_granted": 36994416,
+          "used_IP_B": 257959032,
+          "CCE_charged": 780020,
+          "BSR_B_in_TB": 389996,
+          "PUCCH_SR_PRB_symbols_reserved": 21250000,
+          "PUSCH_PRB_symbols_available": 1590000000,
+          "CCE_available": 5000000,
+          "nonempty_grants": 194998,
+          "batches_evaluated": 255620
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u17_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      },
+      {
+        "label": "137_critic_late_u17_1812",
+        "seed": 1812,
+        "start": 3060,
+        "end": 3120,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3649,
+        "seconds": 1.7650000001303852,
+        "model_sha256": "d47d819003a4933aff16882dcb0051a4ecdf9a081a36d932b56690fcd6dd2c37",
+        "counts": {
+          "decisions": 3955,
+          "masked": 18,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5025,
+          "ticks": 8794236,
+          "max_ticks": 145096,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 194838,
+          "empty_grants": 10,
+          "positive_SR": 535986,
+          "PUSCH_PRB_symbols_granted": 36818004,
+          "used_IP_B": 257959032,
+          "CCE_charged": 779352,
+          "BSR_B_in_TB": 389656,
+          "PUCCH_SR_PRB_symbols_reserved": 21250000,
+          "PUSCH_PRB_symbols_available": 1590000000,
+          "CCE_available": 5000000,
+          "nonempty_grants": 194828,
+          "batches_evaluated": 255615
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u17_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      }
+    ],
+    "seconds": 6.97373628616333
+  },
+  {
+    "update": 18,
+    "start": 1260,
+    "decisions": 7911,
+    "misses": 0,
+    "generated_messages": 6614,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31644,
+      "mean_approx_kl": 7.931713374809135e-05
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 126576,
+      "normalized_mse": [
+        0.0022536546908151355,
+        0.0020264303751702825,
+        0.0018261215080962814,
+        0.0016996653325198356,
+        0.0016396161434842802,
+        0.0015485565050335224,
+        0.0014907961565220188,
+        0.0014308456477264467,
+        0.0013423786574273957,
+        0.0013053836172060235,
+        0.0012728127621132149,
+        0.001224446578060561,
+        0.0011871434445943222,
+        0.0011660848816643895,
+        0.0011345360247475263,
+        0.001116924342615058
+      ]
+    },
+    "critic_mc_mse_before": [
+      14.141819953918457,
+      0.0012927699135616422
+    ],
+    "critic_mc_mse_after": [
+      8.932109832763672,
+      3.556661613401957e-05
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u18_1811",
+        "seed": 1811,
+        "start": 1260,
+        "end": 1320,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3748,
+        "seconds": 1.5940000000409782,
+        "model_sha256": "38f3e7fc1a2aa59f8edec15193b0d288b05dfcecd2ea2729c4ce4551f9e35553",
+        "counts": {
+          "decisions": 3957,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5010,
+          "ticks": 9389943,
+          "max_ticks": 184050,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 82218,
+          "empty_grants": 6,
+          "positive_SR": 226184,
+          "PUSCH_PRB_symbols_granted": 15635700,
+          "used_IP_B": 108802240,
+          "CCE_charged": 328872,
+          "BSR_B_in_TB": 164424,
+          "PUCCH_SR_PRB_symbols_reserved": 9010000,
+          "PUSCH_PRB_symbols_available": 674160000,
+          "CCE_available": 2120000,
+          "nonempty_grants": 82212,
+          "batches_evaluated": 107393
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u18_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      },
+      {
+        "label": "137_critic_late_u18_1812",
+        "seed": 1812,
+        "start": 1260,
+        "end": 1320,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3749,
+        "seconds": 1.516000000294298,
+        "model_sha256": "38f3e7fc1a2aa59f8edec15193b0d288b05dfcecd2ea2729c4ce4551f9e35553",
+        "counts": {
+          "decisions": 3954,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5004,
+          "ticks": 9346515,
+          "max_ticks": 142438,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 82117,
+          "empty_grants": 7,
+          "positive_SR": 226231,
+          "PUSCH_PRB_symbols_granted": 15523440,
+          "used_IP_B": 108802240,
+          "CCE_charged": 328468,
+          "BSR_B_in_TB": 164220,
+          "PUCCH_SR_PRB_symbols_reserved": 9010000,
+          "PUSCH_PRB_symbols_available": 674160000,
+          "CCE_available": 2120000,
+          "nonempty_grants": 82110,
+          "batches_evaluated": 107385
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u18_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.86102294921875e-06
+      }
+    ],
+    "seconds": 6.401449203491211
+  },
+  {
+    "update": 19,
+    "start": 3000,
+    "decisions": 7981,
+    "misses": 0,
+    "generated_messages": 6646,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31924,
+      "mean_approx_kl": 0.0005675747283730992
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 127696,
+      "normalized_mse": [
+        0.0016284261411312645,
+        0.001534029558093726,
+        0.001480628213345283,
+        0.0014294317508994593,
+        0.0013958474852023592,
+        0.0013762090609459909,
+        0.0013550620115988863,
+        0.0013219311288369489,
+        0.0012839620657046505,
+        0.001262673922300282,
+        0.0012342964817123115,
+        0.001230308295532388,
+        0.0012091528876351915,
+        0.0011762830921308854,
+        0.0011615195645375558,
+        0.0011385178065584204
+      ]
+    },
+    "critic_mc_mse_before": [
+      14.573882102966309,
+      3.925321652786806e-05
+    ],
+    "critic_mc_mse_after": [
+      9.421281814575195,
+      6.768545063096099e-06
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u19_1811",
+        "seed": 1811,
+        "start": 3000,
+        "end": 3060,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3848,
+        "seconds": 2.0320000001229346,
+        "model_sha256": "b493bb27b69b99a9f09bfdaa3f2e47163596fddaabd5883dc33046871023eb61",
+        "counts": {
+          "decisions": 3982,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5058,
+          "ticks": 9381798,
+          "max_ticks": 138766,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 191261,
+          "empty_grants": 10,
+          "positive_SR": 525531,
+          "PUSCH_PRB_symbols_granted": 36297036,
+          "used_IP_B": 252991448,
+          "CCE_charged": 765044,
+          "BSR_B_in_TB": 382502,
+          "PUCCH_SR_PRB_symbols_reserved": 20842000,
+          "PUSCH_PRB_symbols_available": 1559472000,
+          "CCE_available": 4904000,
+          "nonempty_grants": 191251,
+          "batches_evaluated": 250690
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u19_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u19_1812",
+        "seed": 1812,
+        "start": 3000,
+        "end": 3060,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3849,
+        "seconds": 1.8440000000409782,
+        "model_sha256": "b493bb27b69b99a9f09bfdaa3f2e47163596fddaabd5883dc33046871023eb61",
+        "counts": {
+          "decisions": 3999,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5061,
+          "ticks": 9262616,
+          "max_ticks": 158438,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 191115,
+          "empty_grants": 13,
+          "positive_SR": 525662,
+          "PUSCH_PRB_symbols_granted": 36118272,
+          "used_IP_B": 252991448,
+          "CCE_charged": 764460,
+          "BSR_B_in_TB": 382204,
+          "PUCCH_SR_PRB_symbols_reserved": 20842000,
+          "PUSCH_PRB_symbols_available": 1559472000,
+          "CCE_available": 4904000,
+          "nonempty_grants": 191102,
+          "batches_evaluated": 250695
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u19_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      }
+    ],
+    "seconds": 7.129461050033569
+  },
+  {
+    "update": 20,
+    "start": 1200,
+    "decisions": 7897,
+    "misses": 0,
+    "generated_messages": 6626,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31588,
+      "mean_approx_kl": 0.0006688449047147493
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 126352,
+      "normalized_mse": [
+        0.0011194362611290148,
+        0.0010291671607747382,
+        0.000953347018171124,
+        0.0008856558901939116,
+        0.000805281853209615,
+        0.0007654019158147913,
+        0.0007378529979551594,
+        0.000722454129963841,
+        0.0007093826280645573,
+        0.0006982599622439072,
+        0.0007106013771130497,
+        0.0007035917588636988,
+        0.0006842731213784658,
+        0.0006801885438986747,
+        0.0006678361320788293,
+        0.0006760334423353418
+      ]
+    },
+    "critic_mc_mse_before": [
+      10.112768173217773,
+      7.670730155950878e-06
+    ],
+    "critic_mc_mse_after": [
+      5.451421737670898,
+      3.512578359732288e-06
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u20_1811",
+        "seed": 1811,
+        "start": 1200,
+        "end": 1260,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3948,
+        "seconds": 1.5470000002533197,
+        "model_sha256": "05dc420754c95deb98e98252d01fb33594e268a1677f924ae1612239b09788d0",
+        "counts": {
+          "decisions": 3937,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 4999,
+          "ticks": 9122394,
+          "max_ticks": 229656,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 78465,
+          "empty_grants": 3,
+          "positive_SR": 215836,
+          "PUSCH_PRB_symbols_granted": 14935164,
+          "used_IP_B": 103835912,
+          "CCE_charged": 313860,
+          "BSR_B_in_TB": 156924,
+          "PUCCH_SR_PRB_symbols_reserved": 8602000,
+          "PUSCH_PRB_symbols_available": 643632000,
+          "CCE_available": 2024000,
+          "nonempty_grants": 78462,
+          "batches_evaluated": 102461
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u20_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      },
+      {
+        "label": "137_critic_late_u20_1812",
+        "seed": 1812,
+        "start": 1200,
+        "end": 1260,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 3949,
+        "seconds": 1.5309999999590218,
+        "model_sha256": "05dc420754c95deb98e98252d01fb33594e268a1677f924ae1612239b09788d0",
+        "counts": {
+          "decisions": 3960,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5006,
+          "ticks": 9294167,
+          "max_ticks": 258017,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 78376,
+          "empty_grants": 10,
+          "positive_SR": 215947,
+          "PUSCH_PRB_symbols_granted": 14821152,
+          "used_IP_B": 103835912,
+          "CCE_charged": 313504,
+          "BSR_B_in_TB": 156732,
+          "PUCCH_SR_PRB_symbols_reserved": 8602000,
+          "PUSCH_PRB_symbols_available": 643632000,
+          "CCE_available": 2024000,
+          "nonempty_grants": 78366,
+          "batches_evaluated": 102465
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u20_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.2649765014648438e-06
+      }
+    ],
+    "seconds": 6.463665246963501
+  },
+  {
+    "update": 21,
+    "start": 2940,
+    "decisions": 7898,
+    "misses": 0,
+    "generated_messages": 6608,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31592,
+      "mean_approx_kl": 0.001445961767859938
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 126368,
+      "normalized_mse": [
+        0.0008573853537837922,
+        0.0008489597242037351,
+        0.0008279779551786112,
+        0.0008202142819117686,
+        0.0008003181933783132,
+        0.000774890676212244,
+        0.0007474880300021937,
+        0.0007437268918473061,
+        0.0007382680482268107,
+        0.0007525175630564715,
+        0.0007295962783328059,
+        0.0007208648758472733,
+        0.0007223737840793053,
+        0.0007027516016952654,
+        0.0007095333175594777,
+        0.0006897412273080283
+      ]
+    },
+    "critic_mc_mse_before": [
+      7.286091327667236,
+      3.6723611174238613e-06
+    ],
+    "critic_mc_mse_after": [
+      5.6023712158203125,
+      2.468396132826456e-06
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u21_1811",
+        "seed": 1811,
+        "start": 2940,
+        "end": 3000,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4048,
+        "seconds": 1.8280000002123415,
+        "model_sha256": "67180ff48e6d4eb5e6ca2f8d6e81cd4a26d336edc323c803f74e5ab9fc03ab40",
+        "counts": {
+          "decisions": 3951,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5016,
+          "ticks": 8677049,
+          "max_ticks": 140331,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 187471,
+          "empty_grants": 7,
+          "positive_SR": 515166,
+          "PUSCH_PRB_symbols_granted": 35571132,
+          "used_IP_B": 248009656,
+          "CCE_charged": 749884,
+          "BSR_B_in_TB": 374928,
+          "PUCCH_SR_PRB_symbols_reserved": 20434000,
+          "PUSCH_PRB_symbols_available": 1528944000,
+          "CCE_available": 4808000,
+          "nonempty_grants": 187464,
+          "batches_evaluated": 245706
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u21_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      },
+      {
+        "label": "137_critic_late_u21_1812",
+        "seed": 1812,
+        "start": 2940,
+        "end": 3000,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4049,
+        "seconds": 1.891000000294298,
+        "model_sha256": "67180ff48e6d4eb5e6ca2f8d6e81cd4a26d336edc323c803f74e5ab9fc03ab40",
+        "counts": {
+          "decisions": 3947,
+          "masked": 17,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5011,
+          "ticks": 8882912,
+          "max_ticks": 164684,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 187340,
+          "empty_grants": 15,
+          "positive_SR": 515352,
+          "PUSCH_PRB_symbols_granted": 35408988,
+          "used_IP_B": 248009656,
+          "CCE_charged": 749360,
+          "BSR_B_in_TB": 374650,
+          "PUCCH_SR_PRB_symbols_reserved": 20434000,
+          "PUSCH_PRB_symbols_available": 1528944000,
+          "CCE_available": 4808000,
+          "nonempty_grants": 187325,
+          "batches_evaluated": 245703
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u21_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.7418136596679688e-06
+      }
+    ],
+    "seconds": 7.219975709915161
+  },
+  {
+    "update": 22,
+    "start": 1140,
+    "decisions": 7946,
+    "misses": 0,
+    "generated_messages": 6622,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31784,
+      "mean_approx_kl": 0.0003520682707813805
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 127136,
+      "normalized_mse": [
+        0.001158341665778252,
+        0.0011284409261177574,
+        0.0011107985205067428,
+        0.0010858753536038593,
+        0.0010759882543532784,
+        0.0010525288174056378,
+        0.0010486567501244064,
+        0.001050868202300905,
+        0.0010417196090341837,
+        0.001024838794744087,
+        0.0010058086461805064,
+        0.0009809636855554215,
+        0.0009652982792518649,
+        0.0009637320997551405,
+        0.0009468662099503244,
+        0.0009467446723836386
+      ]
+    },
+    "critic_mc_mse_before": [
+      9.741547584533691,
+      2.3187669739854755e-06
+    ],
+    "critic_mc_mse_after": [
+      7.88079309463501,
+      1.5821068473087507e-06
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u22_1811",
+        "seed": 1811,
+        "start": 1140,
+        "end": 1200,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4148,
+        "seconds": 1.5780000002123415,
+        "model_sha256": "b8b7fbfb7910c5186447a7ae27da358d0fd273c39f66687bb9d46deacbd0bcd0",
+        "counts": {
+          "decisions": 3978,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5020,
+          "ticks": 9400834,
+          "max_ticks": 142938,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 74721,
+          "empty_grants": 3,
+          "positive_SR": 205646,
+          "PUSCH_PRB_symbols_granted": 14228472,
+          "used_IP_B": 98866320,
+          "CCE_charged": 298884,
+          "BSR_B_in_TB": 149436,
+          "PUCCH_SR_PRB_symbols_reserved": 8194000,
+          "PUSCH_PRB_symbols_available": 613104000,
+          "CCE_available": 1928000,
+          "nonempty_grants": 74718,
+          "batches_evaluated": 97557
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u22_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.5497207641601562e-06
+      },
+      {
+        "label": "137_critic_late_u22_1812",
+        "seed": 1812,
+        "start": 1140,
+        "end": 1200,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4149,
+        "seconds": 1.4369999999180436,
+        "model_sha256": "b8b7fbfb7910c5186447a7ae27da358d0fd273c39f66687bb9d46deacbd0bcd0",
+        "counts": {
+          "decisions": 3968,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5009,
+          "ticks": 8818243,
+          "max_ticks": 155022,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 74633,
+          "empty_grants": 7,
+          "positive_SR": 205674,
+          "PUSCH_PRB_symbols_granted": 14115732,
+          "used_IP_B": 98866320,
+          "CCE_charged": 298532,
+          "BSR_B_in_TB": 149252,
+          "PUCCH_SR_PRB_symbols_reserved": 8194000,
+          "PUSCH_PRB_symbols_available": 613104000,
+          "CCE_available": 1928000,
+          "nonempty_grants": 74626,
+          "batches_evaluated": 97544
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u22_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 6.546838045120239
+  },
+  {
+    "update": 23,
+    "start": 2880,
+    "decisions": 7944,
+    "misses": 0,
+    "generated_messages": 6632,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31776,
+      "mean_approx_kl": 0.0013555294264353535
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 127104,
+      "normalized_mse": [
+        0.0008127205171725504,
+        0.0006334879235711515,
+        0.0005720277632350311,
+        0.0005538775841166215,
+        0.0005383767390530837,
+        0.0005292456031953756,
+        0.0005084221679630547,
+        0.0005025020910146546,
+        0.0004955148074657761,
+        0.0005017463378101767,
+        0.0004893496869920218,
+        0.0004807335588014671,
+        0.0004736028178414463,
+        0.0004753712578775119,
+        0.00046847855374695355,
+        0.0004614743272258552
+      ]
+    },
+    "critic_mc_mse_before": [
+      8.435068130493164,
+      1.8287147440787521e-06
+    ],
+    "critic_mc_mse_after": [
+      3.789544105529785,
+      9.128870033237035e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u23_1811",
+        "seed": 1811,
+        "start": 2880,
+        "end": 2940,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4248,
+        "seconds": 1.9219999997876585,
+        "model_sha256": "418f4ec657a2c1718bfc47b86bfc4c3bbca2b4b38b42c68f604f6aec022310fc",
+        "counts": {
+          "decisions": 3973,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5075,
+          "ticks": 8648701,
+          "max_ticks": 147093,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 183728,
+          "empty_grants": 9,
+          "positive_SR": 504948,
+          "PUSCH_PRB_symbols_granted": 34854156,
+          "used_IP_B": 243047396,
+          "CCE_charged": 734912,
+          "BSR_B_in_TB": 367438,
+          "PUCCH_SR_PRB_symbols_reserved": 20026000,
+          "PUSCH_PRB_symbols_available": 1498416000,
+          "CCE_available": 4712000,
+          "nonempty_grants": 183719,
+          "batches_evaluated": 240785
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u23_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.1457672119140625e-06
+      },
+      {
+        "label": "137_critic_late_u23_1812",
+        "seed": 1812,
+        "start": 2880,
+        "end": 2940,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4249,
+        "seconds": 1.8900000001303852,
+        "model_sha256": "418f4ec657a2c1718bfc47b86bfc4c3bbca2b4b38b42c68f604f6aec022310fc",
+        "counts": {
+          "decisions": 3971,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5071,
+          "ticks": 8652872,
+          "max_ticks": 159497,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 183589,
+          "empty_grants": 11,
+          "positive_SR": 505063,
+          "PUSCH_PRB_symbols_granted": 34687512,
+          "used_IP_B": 243047396,
+          "CCE_charged": 734356,
+          "BSR_B_in_TB": 367156,
+          "PUCCH_SR_PRB_symbols_reserved": 20026000,
+          "PUSCH_PRB_symbols_available": 1498416000,
+          "CCE_available": 4712000,
+          "nonempty_grants": 183578,
+          "batches_evaluated": 240783
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u23_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 7.331420421600342
+  },
+  {
+    "update": 24,
+    "start": 1080,
+    "decisions": 7982,
+    "misses": 0,
+    "generated_messages": 6612,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31928,
+      "mean_approx_kl": 0.0010150075903583855
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 127712,
+      "normalized_mse": [
+        0.0006147571844934383,
+        0.000622682664492052,
+        0.0006017624944420701,
+        0.0005740800165260675,
+        0.0005721232151400052,
+        0.0005608243244753572,
+        0.0005532255903737206,
+        0.0005501150898711228,
+        0.000539433412824178,
+        0.0005289064181367212,
+        0.0005174830892210557,
+        0.0005164426422461613,
+        0.0005106480910344877,
+        0.0005121614501175203,
+        0.0005135130728557622,
+        0.0004891251022409414
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.199254989624023,
+      8.608249686403724e-07
+    ],
+    "critic_mc_mse_after": [
+      3.963534355163574,
+      6.726309607074654e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u24_1811",
+        "seed": 1811,
+        "start": 1080,
+        "end": 1140,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4348,
+        "seconds": 1.5470000002533197,
+        "model_sha256": "57affdf31e4b8925159eab9db4714800f8de4f0de236088b0037c44259608882",
+        "counts": {
+          "decisions": 3985,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5031,
+          "ticks": 9407334,
+          "max_ticks": 155842,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 70961,
+          "empty_grants": 7,
+          "positive_SR": 195344,
+          "PUSCH_PRB_symbols_granted": 13490424,
+          "used_IP_B": 93894944,
+          "CCE_charged": 283844,
+          "BSR_B_in_TB": 141908,
+          "PUCCH_SR_PRB_symbols_reserved": 7786000,
+          "PUSCH_PRB_symbols_available": 582576000,
+          "CCE_available": 1832000,
+          "nonempty_grants": 70954,
+          "batches_evaluated": 92633
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u24_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      },
+      {
+        "label": "137_critic_late_u24_1812",
+        "seed": 1812,
+        "start": 1080,
+        "end": 1140,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4349,
+        "seconds": 1.483999999705702,
+        "model_sha256": "57affdf31e4b8925159eab9db4714800f8de4f0de236088b0037c44259608882",
+        "counts": {
+          "decisions": 3997,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5047,
+          "ticks": 8740612,
+          "max_ticks": 156738,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 70908,
+          "empty_grants": 7,
+          "positive_SR": 195402,
+          "PUSCH_PRB_symbols_granted": 13412400,
+          "used_IP_B": 93894944,
+          "CCE_charged": 283632,
+          "BSR_B_in_TB": 141802,
+          "PUCCH_SR_PRB_symbols_reserved": 7786000,
+          "PUSCH_PRB_symbols_available": 582576000,
+          "CCE_available": 1832000,
+          "nonempty_grants": 70901,
+          "batches_evaluated": 92648
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u24_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 4.291534423828125e-06
+      }
+    ],
+    "seconds": 6.6561760902404785
+  },
+  {
+    "update": 25,
+    "start": 2820,
+    "decisions": 8031,
+    "misses": 0,
+    "generated_messages": 6640,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32124,
+      "mean_approx_kl": 0.0012273269939138132
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 128496,
+      "normalized_mse": [
+        0.0010169746538086317,
+        0.0008866947704660919,
+        0.0008131468715633241,
+        0.000785039846763391,
+        0.0007622260968230434,
+        0.0007497371115716312,
+        0.0007438456560993576,
+        0.0007252837599760988,
+        0.0006791352478452393,
+        0.0005931100025632729,
+        0.0005720497049838783,
+        0.0005559111542523356,
+        0.0005621623485939965,
+        0.0005460406027497361,
+        0.000529848658017046,
+        0.000533114142170949
+      ]
+    },
+    "critic_mc_mse_before": [
+      9.101110458374023,
+      7.893622182564286e-07
+    ],
+    "critic_mc_mse_after": [
+      4.323765754699707,
+      4.093616894351726e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u25_1811",
+        "seed": 1811,
+        "start": 2820,
+        "end": 2880,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4448,
+        "seconds": 1.8909999998286366,
+        "model_sha256": "afe88113b3a7c90b6021edd3a511f8a2d45af4f665c58cfff8365e90d62d68ed",
+        "counts": {
+          "decisions": 4029,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5082,
+          "ticks": 9244771,
+          "max_ticks": 155291,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 179980,
+          "empty_grants": 10,
+          "positive_SR": 494682,
+          "PUSCH_PRB_symbols_granted": 34153716,
+          "used_IP_B": 238069944,
+          "CCE_charged": 719920,
+          "BSR_B_in_TB": 359940,
+          "PUCCH_SR_PRB_symbols_reserved": 19618000,
+          "PUSCH_PRB_symbols_available": 1467888000,
+          "CCE_available": 4616000,
+          "nonempty_grants": 179970,
+          "batches_evaluated": 235833
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u25_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u25_1812",
+        "seed": 1812,
+        "start": 2820,
+        "end": 2880,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4449,
+        "seconds": 1.8280000002123415,
+        "model_sha256": "afe88113b3a7c90b6021edd3a511f8a2d45af4f665c58cfff8365e90d62d68ed",
+        "counts": {
+          "decisions": 4002,
+          "masked": 18,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5064,
+          "ticks": 9541213,
+          "max_ticks": 165705,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 179832,
+          "empty_grants": 12,
+          "positive_SR": 494858,
+          "PUSCH_PRB_symbols_granted": 33994092,
+          "used_IP_B": 238069944,
+          "CCE_charged": 719328,
+          "BSR_B_in_TB": 359640,
+          "PUCCH_SR_PRB_symbols_reserved": 19618000,
+          "PUSCH_PRB_symbols_available": 1467888000,
+          "CCE_available": 4616000,
+          "nonempty_grants": 179820,
+          "batches_evaluated": 235816
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u25_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 7.253602027893066
+  },
+  {
+    "update": 26,
+    "start": 1020,
+    "decisions": 8026,
+    "misses": 0,
+    "generated_messages": 6642,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32104,
+      "mean_approx_kl": 0.0005331337776790512
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 128416,
+      "normalized_mse": [
+        0.0006488946074661198,
+        0.0005938254074479456,
+        0.0005852165836467225,
+        0.0005668537906878028,
+        0.0005483564550793664,
+        0.0005668043991812585,
+        0.0005479814389303054,
+        0.0005740751315373811,
+        0.0005446178377793956,
+        0.0005320650448805891,
+        0.0005215620997277363,
+        0.0005090507145883683,
+        0.0005098544462966189,
+        0.0004948225696831097,
+        0.0004921023464386175,
+        0.0004963929297263488
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.576535224914551,
+      4.199976046947995e-07
+    ],
+    "critic_mc_mse_after": [
+      4.0425896644592285,
+      3.0342258128257527e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u26_1811",
+        "seed": 1811,
+        "start": 1020,
+        "end": 1080,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4548,
+        "seconds": 1.4690000000409782,
+        "model_sha256": "d9b109acdf808871dcf78cd0729c2f3633cf2a2d41bdf4d7572da484eee96a47",
+        "counts": {
+          "decisions": 4009,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5073,
+          "ticks": 9431688,
+          "max_ticks": 153298,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 67196,
+          "empty_grants": 2,
+          "positive_SR": 185058,
+          "PUSCH_PRB_symbols_granted": 12785544,
+          "used_IP_B": 88930628,
+          "CCE_charged": 268784,
+          "BSR_B_in_TB": 134388,
+          "PUCCH_SR_PRB_symbols_reserved": 7378000,
+          "PUSCH_PRB_symbols_available": 552048000,
+          "CCE_available": 1736000,
+          "nonempty_grants": 67194,
+          "batches_evaluated": 87712
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u26_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u26_1812",
+        "seed": 1812,
+        "start": 1020,
+        "end": 1080,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4549,
+        "seconds": 1.4530000002123415,
+        "model_sha256": "d9b109acdf808871dcf78cd0729c2f3633cf2a2d41bdf4d7572da484eee96a47",
+        "counts": {
+          "decisions": 4017,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5084,
+          "ticks": 8617258,
+          "max_ticks": 166177,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 67150,
+          "empty_grants": 4,
+          "positive_SR": 185061,
+          "PUSCH_PRB_symbols_granted": 12716256,
+          "used_IP_B": 88930628,
+          "CCE_charged": 268600,
+          "BSR_B_in_TB": 134292,
+          "PUCCH_SR_PRB_symbols_reserved": 7378000,
+          "PUSCH_PRB_symbols_available": 552048000,
+          "CCE_available": 1736000,
+          "nonempty_grants": 67146,
+          "batches_evaluated": 87724
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u26_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 6.471004962921143
+  },
+  {
+    "update": 27,
+    "start": 2760,
+    "decisions": 8043,
+    "misses": 0,
+    "generated_messages": 6624,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32172,
+      "mean_approx_kl": 0.0012220955631079278
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 128688,
+      "normalized_mse": [
+        0.0005466046002570154,
+        0.0004619024850177818,
+        0.00041678120212725083,
+        0.0003845236082569709,
+        0.00037326439147065694,
+        0.0003656208282734631,
+        0.00035944887011011,
+        0.0003567831122280698,
+        0.0003491963467572114,
+        0.00034796352764108373,
+        0.0003439134916785482,
+        0.0003435262984396566,
+        0.000338036849887439,
+        0.0003387176026917862,
+        0.00034081082549068306,
+        0.00033114418009146454
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.103847980499268,
+      3.1098539921003976e-07
+    ],
+    "critic_mc_mse_after": [
+      2.7386109828948975,
+      1.9496090430948243e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u27_1811",
+        "seed": 1811,
+        "start": 2760,
+        "end": 2820,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4648,
+        "seconds": 1.8909999998286366,
+        "model_sha256": "82bb56839cd72721d6a059ef2fb60523ad8fc5eaa8672cab419ee29fd79c0b5a",
+        "counts": {
+          "decisions": 4019,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5062,
+          "ticks": 9678021,
+          "max_ticks": 218766,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 176202,
+          "empty_grants": 7,
+          "positive_SR": 484308,
+          "PUSCH_PRB_symbols_granted": 33426708,
+          "used_IP_B": 233096948,
+          "CCE_charged": 704808,
+          "BSR_B_in_TB": 352390,
+          "PUCCH_SR_PRB_symbols_reserved": 19210000,
+          "PUSCH_PRB_symbols_available": 1437360000,
+          "CCE_available": 4520000,
+          "nonempty_grants": 176195,
+          "batches_evaluated": 230862
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u27_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      },
+      {
+        "label": "137_critic_late_u27_1812",
+        "seed": 1812,
+        "start": 2760,
+        "end": 2820,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4649,
+        "seconds": 1.8130000000819564,
+        "model_sha256": "82bb56839cd72721d6a059ef2fb60523ad8fc5eaa8672cab419ee29fd79c0b5a",
+        "counts": {
+          "decisions": 4024,
+          "masked": 17,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5085,
+          "ticks": 9503272,
+          "max_ticks": 144718,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 176076,
+          "empty_grants": 11,
+          "positive_SR": 484461,
+          "PUSCH_PRB_symbols_granted": 33275388,
+          "used_IP_B": 233096948,
+          "CCE_charged": 704304,
+          "BSR_B_in_TB": 352130,
+          "PUCCH_SR_PRB_symbols_reserved": 19210000,
+          "PUSCH_PRB_symbols_available": 1437360000,
+          "CCE_available": 4520000,
+          "nonempty_grants": 176065,
+          "batches_evaluated": 230884
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u27_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.384185791015625e-06
+      }
+    ],
+    "seconds": 7.2152533531188965
+  },
+  {
+    "update": 28,
+    "start": 960,
+    "decisions": 8042,
+    "misses": 0,
+    "generated_messages": 6650,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32168,
+      "mean_approx_kl": 0.0010864959894321125
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 128672,
+      "normalized_mse": [
+        0.0005657268714342007,
+        0.0005284764547606486,
+        0.0005044537443452017,
+        0.0004893646175931774,
+        0.000485064892999694,
+        0.0004779682072292707,
+        0.00047920147218677553,
+        0.00046972038522369655,
+        0.00046623777745073176,
+        0.00046109253233398253,
+        0.00046250059125651745,
+        0.0004631467088432767,
+        0.00046144062921567433,
+        0.00046005035190118326,
+        0.00045735045626921195,
+        0.00045405148669627526
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.334495544433594,
+      2.1808604344641935e-07
+    ],
+    "critic_mc_mse_after": [
+      3.6629302501678467,
+      1.5951677312386892e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u28_1811",
+        "seed": 1811,
+        "start": 960,
+        "end": 1020,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4748,
+        "seconds": 1.5150000001303852,
+        "model_sha256": "f3676c6bd568d376262f03855de9dba85ef860a354a70c7039cc76e6c937b6aa",
+        "counts": {
+          "decisions": 4000,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5061,
+          "ticks": 9332943,
+          "max_ticks": 145670,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 63414,
+          "empty_grants": 3,
+          "positive_SR": 174623,
+          "PUSCH_PRB_symbols_granted": 12070404,
+          "used_IP_B": 83953748,
+          "CCE_charged": 253656,
+          "BSR_B_in_TB": 126822,
+          "PUCCH_SR_PRB_symbols_reserved": 6970000,
+          "PUSCH_PRB_symbols_available": 521520000,
+          "CCE_available": 1640000,
+          "nonempty_grants": 63411,
+          "batches_evaluated": 82745
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u28_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      },
+      {
+        "label": "137_critic_late_u28_1812",
+        "seed": 1812,
+        "start": 960,
+        "end": 1020,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4749,
+        "seconds": 1.4380000000819564,
+        "model_sha256": "f3676c6bd568d376262f03855de9dba85ef860a354a70c7039cc76e6c937b6aa",
+        "counts": {
+          "decisions": 4042,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5078,
+          "ticks": 8816017,
+          "max_ticks": 165256,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 63398,
+          "empty_grants": 9,
+          "positive_SR": 174730,
+          "PUSCH_PRB_symbols_granted": 12018408,
+          "used_IP_B": 83953748,
+          "CCE_charged": 253592,
+          "BSR_B_in_TB": 126778,
+          "PUCCH_SR_PRB_symbols_reserved": 6970000,
+          "PUSCH_PRB_symbols_available": 521520000,
+          "CCE_available": 1640000,
+          "nonempty_grants": 63389,
+          "batches_evaluated": 82764
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u28_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      }
+    ],
+    "seconds": 6.426561594009399
+  },
+  {
+    "update": 29,
+    "start": 2700,
+    "decisions": 8007,
+    "misses": 0,
+    "generated_messages": 6640,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32028,
+      "mean_approx_kl": 0.001783138224848102
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 128112,
+      "normalized_mse": [
+        0.0005575085134528447,
+        0.00046481934938262493,
+        0.00041470700978065697,
+        0.00031812093458730443,
+        0.00029165313782661726,
+        0.00028045025898003025,
+        0.0002710428071747179,
+        0.0002622825744948681,
+        0.0002667158016042517,
+        0.00026269298359943386,
+        0.000261556601198393,
+        0.00025150133985641634,
+        0.0002522732704056447,
+        0.00024531791964999466,
+        0.00024405822222021262,
+        0.00024165637309386055
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.00019645690918,
+      1.8679882884953258e-07
+    ],
+    "critic_mc_mse_after": [
+      1.9160081148147583,
+      1.4888604482621304e-07
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u29_1811",
+        "seed": 1811,
+        "start": 2700,
+        "end": 2760,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4848,
+        "seconds": 1.8279999997466803,
+        "model_sha256": "c3aba05723f220d95af4e314569705ffd563ebc265c0ce89301af5f01a27bd2f",
+        "counts": {
+          "decisions": 3993,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5037,
+          "ticks": 9188368,
+          "max_ticks": 169303,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 172420,
+          "empty_grants": 6,
+          "positive_SR": 473947,
+          "PUSCH_PRB_symbols_granted": 32708856,
+          "used_IP_B": 228123560,
+          "CCE_charged": 689680,
+          "BSR_B_in_TB": 344828,
+          "PUCCH_SR_PRB_symbols_reserved": 18802000,
+          "PUSCH_PRB_symbols_available": 1406832000,
+          "CCE_available": 4424000,
+          "nonempty_grants": 172414,
+          "batches_evaluated": 225893
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u29_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.5497207641601562e-06
+      },
+      {
+        "label": "137_critic_late_u29_1812",
+        "seed": 1812,
+        "start": 2700,
+        "end": 2760,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4849,
+        "seconds": 1.9070000001229346,
+        "model_sha256": "c3aba05723f220d95af4e314569705ffd563ebc265c0ce89301af5f01a27bd2f",
+        "counts": {
+          "decisions": 4014,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5064,
+          "ticks": 10140790,
+          "max_ticks": 175092,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 172310,
+          "empty_grants": 13,
+          "positive_SR": 474061,
+          "PUSCH_PRB_symbols_granted": 32574216,
+          "used_IP_B": 228123560,
+          "CCE_charged": 689240,
+          "BSR_B_in_TB": 344594,
+          "PUCCH_SR_PRB_symbols_reserved": 18802000,
+          "PUSCH_PRB_symbols_available": 1406832000,
+          "CCE_available": 4424000,
+          "nonempty_grants": 172297,
+          "batches_evaluated": 225919
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u29_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 2.1457672119140625e-06
+      }
+    ],
+    "seconds": 7.183005332946777
+  },
+  {
+    "update": 30,
+    "start": 900,
+    "decisions": 8078,
+    "misses": 0,
+    "generated_messages": 6630,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32312,
+      "mean_approx_kl": 0.0015933133094478968
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 129248,
+      "normalized_mse": [
+        0.0005594628258074714,
+        0.0005323071671965942,
+        0.0004901425662736645,
+        0.00046047461979477626,
+        0.0004516222772925657,
+        0.00044839470178040133,
+        0.0004340618573528431,
+        0.0004289548729931902,
+        0.00043605593324591173,
+        0.0004253517007244247,
+        0.00041576300062257386,
+        0.0004442660342508802,
+        0.0004340753276489641,
+        0.0004047652381152011,
+        0.00041009723986772253,
+        0.00040385305189637557
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.01824951171875,
+      1.272087075676609e-07
+    ],
+    "critic_mc_mse_after": [
+      3.2289440631866455,
+      6.264240681730371e-08
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u30_1811",
+        "seed": 1811,
+        "start": 900,
+        "end": 960,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4948,
+        "seconds": 1.4219999997876585,
+        "model_sha256": "0c0b75e18cedba0a4eff02472bc71e3f749cf4fd03ec074e515bab82cbcad8df",
+        "counts": {
+          "decisions": 4029,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5065,
+          "ticks": 9053460,
+          "max_ticks": 142249,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 59645,
+          "empty_grants": 3,
+          "positive_SR": 164405,
+          "PUSCH_PRB_symbols_granted": 11334528,
+          "used_IP_B": 78970836,
+          "CCE_charged": 238580,
+          "BSR_B_in_TB": 119284,
+          "PUCCH_SR_PRB_symbols_reserved": 6562000,
+          "PUSCH_PRB_symbols_available": 490992000,
+          "CCE_available": 1544000,
+          "nonempty_grants": 59642,
+          "batches_evaluated": 77808
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u30_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      },
+      {
+        "label": "137_critic_late_u30_1812",
+        "seed": 1812,
+        "start": 900,
+        "end": 960,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 4949,
+        "seconds": 1.5470000002533197,
+        "model_sha256": "0c0b75e18cedba0a4eff02472bc71e3f749cf4fd03ec074e515bab82cbcad8df",
+        "counts": {
+          "decisions": 4049,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5071,
+          "ticks": 9681759,
+          "max_ticks": 173052,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 59648,
+          "empty_grants": 7,
+          "positive_SR": 164519,
+          "PUSCH_PRB_symbols_granted": 11315076,
+          "used_IP_B": 78970836,
+          "CCE_charged": 238592,
+          "BSR_B_in_TB": 119282,
+          "PUCCH_SR_PRB_symbols_reserved": 6562000,
+          "PUSCH_PRB_symbols_available": 490992000,
+          "CCE_available": 1544000,
+          "nonempty_grants": 59641,
+          "batches_evaluated": 77817
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u30_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      }
+    ],
+    "seconds": 6.580533504486084
+  },
+  {
+    "update": 31,
+    "start": 2640,
+    "decisions": 8016,
+    "misses": 0,
+    "generated_messages": 6644,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 32064,
+      "mean_approx_kl": 0.0008871603879208045
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 128256,
+      "normalized_mse": [
+        0.0005765305059992647,
+        0.000522491602067224,
+        0.0005238644724471045,
+        0.0004961426642178715,
+        0.0004769271608403031,
+        0.0004851228521277983,
+        0.0004671575089576403,
+        0.0004689099785649662,
+        0.00045580829378912696,
+        0.00044857235580074884,
+        0.0004449715361950878,
+        0.0004391002869247431,
+        0.00043130035022089625,
+        0.0004295685343414605,
+        0.0004285950423497149,
+        0.0004317577130824863
+      ]
+    },
+    "critic_mc_mse_before": [
+      4.911548614501953,
+      7.458942974380989e-08
+    ],
+    "critic_mc_mse_after": [
+      3.4876716136932373,
+      5.506704425783937e-08
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u31_1811",
+        "seed": 1811,
+        "start": 2640,
+        "end": 2700,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 5048,
+        "seconds": 1.8440000000409782,
+        "model_sha256": "9c358550b4da18912b27e715dd26cd8365b20fcd8a64f5127847b7762e04c883",
+        "counts": {
+          "decisions": 4011,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5094,
+          "ticks": 9534978,
+          "max_ticks": 168571,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 168683,
+          "empty_grants": 7,
+          "positive_SR": 463648,
+          "PUSCH_PRB_symbols_granted": 31997016,
+          "used_IP_B": 223148692,
+          "CCE_charged": 674732,
+          "BSR_B_in_TB": 337352,
+          "PUCCH_SR_PRB_symbols_reserved": 18394000,
+          "PUSCH_PRB_symbols_available": 1376304000,
+          "CCE_available": 4328000,
+          "nonempty_grants": 168676,
+          "batches_evaluated": 220982
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u31_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      },
+      {
+        "label": "137_critic_late_u31_1812",
+        "seed": 1812,
+        "start": 2640,
+        "end": 2700,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 5049,
+        "seconds": 1.766000000294298,
+        "model_sha256": "9c358550b4da18912b27e715dd26cd8365b20fcd8a64f5127847b7762e04c883",
+        "counts": {
+          "decisions": 4005,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5073,
+          "ticks": 8770700,
+          "max_ticks": 138871,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 168550,
+          "empty_grants": 16,
+          "positive_SR": 463747,
+          "PUSCH_PRB_symbols_granted": 31860276,
+          "used_IP_B": 223148692,
+          "CCE_charged": 674200,
+          "BSR_B_in_TB": 337068,
+          "PUCCH_SR_PRB_symbols_reserved": 18394000,
+          "PUSCH_PRB_symbols_available": 1376304000,
+          "CCE_available": 4328000,
+          "nonempty_grants": 168534,
+          "batches_evaluated": 220960
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u31_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.9073486328125e-06
+      }
+    ],
+    "seconds": 7.042837381362915
+  },
+  {
+    "update": 32,
+    "start": 840,
+    "decisions": 7986,
+    "misses": 0,
+    "generated_messages": 6628,
+    "multiplier_used": 100.75505889459377,
+    "multiplier_next": 100.75505889459377,
+    "actor": {
+      "epochs": 4,
+      "records_seen": 31944,
+      "mean_approx_kl": 0.001017914485914373
+    },
+    "critic": {
+      "epochs": 16,
+      "records_seen": 127776,
+      "normalized_mse": [
+        0.000561917741754858,
+        0.00046949738297337885,
+        0.0004096409293932916,
+        0.0003896117227123068,
+        0.00037914356206000994,
+        0.000375737143153217,
+        0.0003727976888503446,
+        0.0003722282201255213,
+        0.0003645299149031319,
+        0.00037445797911164557,
+        0.00039027452618961247,
+        0.00036199966624371927,
+        0.000356954270285164,
+        0.0003481592993561487,
+        0.00034676102481624065,
+        0.0003428786113556062
+      ]
+    },
+    "critic_mc_mse_before": [
+      5.121289253234863,
+      5.6660613978465335e-08
+    ],
+    "critic_mc_mse_after": [
+      2.779005289077759,
+      4.587967694646977e-08
+    ],
+    "note": "MC fit error on training trajectories, not validation accuracy",
+    "runs": [
+      {
+        "label": "137_critic_late_u32_1811",
+        "seed": 1811,
+        "start": 840,
+        "end": 900,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 5148,
+        "seconds": 1.4380000000819564,
+        "model_sha256": "decbf44f3e522d6f6a3418baaf244331762bebf5fa12a68b8ea1805641809cf7",
+        "counts": {
+          "decisions": 3985,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5026,
+          "ticks": 9447569,
+          "max_ticks": 219621,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 55868,
+          "empty_grants": 3,
+          "positive_SR": 153961,
+          "PUSCH_PRB_symbols_granted": 10623588,
+          "used_IP_B": 73998204,
+          "CCE_charged": 223472,
+          "BSR_B_in_TB": 111730,
+          "PUCCH_SR_PRB_symbols_reserved": 6154000,
+          "PUSCH_PRB_symbols_available": 460464000,
+          "CCE_available": 1448000,
+          "nonempty_grants": 55865,
+          "batches_evaluated": 72834
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u32_1811\\1811\\output",
+        "reused": false,
+        "probability_max_error": 1.430511474609375e-06
+      },
+      {
+        "label": "137_critic_late_u32_1812",
+        "seed": 1812,
+        "start": 840,
+        "end": 900,
+        "mode": "policy",
+        "extra": true,
+        "sample": true,
+        "rng": 5149,
+        "seconds": 1.4059999999590218,
+        "model_sha256": "decbf44f3e522d6f6a3418baaf244331762bebf5fa12a68b8ea1805641809cf7",
+        "counts": {
+          "decisions": 4001,
+          "masked": 0,
+          "already_impossible": 0,
+          "teacher_rejected": 0,
+          "deadline_misses": 0,
+          "unsent": 0,
+          "calls": 5027,
+          "ticks": 8946828,
+          "max_ticks": 174597,
+          "frequency": 10000000
+        },
+        "resources": {
+          "grants": 55884,
+          "empty_grants": 9,
+          "positive_SR": 154067,
+          "PUSCH_PRB_symbols_granted": 10619364,
+          "used_IP_B": 73998204,
+          "CCE_charged": 223536,
+          "BSR_B_in_TB": 111750,
+          "PUCCH_SR_PRB_symbols_reserved": 6154000,
+          "PUSCH_PRB_symbols_available": 460464000,
+          "CCE_available": 1448000,
+          "nonempty_grants": 55875,
+          "batches_evaluated": 72840
+        },
+        "out": "C:\\Users\\KPP\\Desktop\\复现\\Uplink_5G_TSN\\tmp\\multistation_value_update_v3_20261123\\runs\\137_critic_late_u32_1812\\1812\\output",
+        "reused": false,
+        "probability_max_error": 1.6689300537109375e-06
+      }
+    ],
+    "seconds": 6.280448913574219
+  }
+]

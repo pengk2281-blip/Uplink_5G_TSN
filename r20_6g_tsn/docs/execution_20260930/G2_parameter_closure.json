@@ -1,0 +1,705 @@
+{
+  "date": "2026-10-01",
+  "initial_required_gap_count": 29,
+  "remaining_initial_required_gap_count": 0,
+  "initial_required_gap_closure": {
+    "ack_delay_ms": {
+      "dependency_class": "A",
+      "value": 0.07135416666666666,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Reliable feedback occupies two reserved DL symbols after decoding. Abstract ACK/NACK path, not asserted NR UL HARQ RTT.",
+      "sensitivity_range": "2 to 4 short symbols; preparation/deadline recheck.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "available_rb_budget": {
+      "dependency_class": "A",
+      "value": 9,
+      "unit": "RB",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "ceil((256+16)/(18*4*434/1024))=9 PRBs is the minimum under the declared RE-budget abstraction.",
+      "sensitivity_range": "8 PRBs cannot carry one PDU; 9 to 18 PRBs.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10"
+      ],
+      "fixed_in_baseline": true
+    },
+    "background_arrivals": {
+      "dependency_class": "B",
+      "value": "none",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Minimal flow-capacity witness, without background competition.",
+      "sensitivity_range": "Background flow admission after G2.",
+      "status": "selected",
+      "mapping_ids": [
+        "P30"
+      ],
+      "fixed_in_baseline": true
+    },
+    "bandwidth_mhz": {
+      "dependency_class": "A",
+      "value": 20,
+      "unit": "MHz",
+      "evidence_type": "literature_value",
+      "source_id": "PAPER_CFAST",
+      "version": "DOI:10.1016/j.comcom.2024.107930",
+      "clause": "Section 6 simulation setup: 20 MHz",
+      "assumption_reason": "Reuse published bandwidth with only a small reserved PRB subset.",
+      "sensitivity_range": "10 to 40 MHz.",
+      "status": "selected",
+      "mapping_ids": [
+        "P09"
+      ],
+      "fixed_in_baseline": true
+    },
+    "cqf_batch_capacity_packets": {
+      "dependency_class": "A",
+      "value": 1,
+      "unit": "packet/cycle",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Gate admits/services one packet per cycle, matched to maximum single-link arrival burst; physical link could carry 18.",
+      "sensitivity_range": "1 to 18 packets/cycle, bounded by buffer and link.",
+      "status": "selected",
+      "mapping_ids": [
+        "P27"
+      ],
+      "fixed_in_baseline": true
+    },
+    "cqf_buffer_capacity_packets": {
+      "dependency_class": "A",
+      "value": 1,
+      "unit": "packet",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Minimum one-packet capacity PER rotating CQF buffer under single-flow/no-background arrivals; two buffers total at least two slots.",
+      "sensitivity_range": "1 to 18 per buffer; multi-flow arrivals recheck.",
+      "status": "selected",
+      "mapping_ids": [
+        "P27"
+      ],
+      "fixed_in_baseline": true
+    },
+    "cqf_hops": {
+      "dependency_class": "A",
+      "value": 1,
+      "unit": "hop",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "One CQF egress link in the minimal witness; no inter-hop transfer needed.",
+      "sensitivity_range": "1 to 2 hops requires fresh deadline proof.",
+      "status": "selected",
+      "mapping_ids": [
+        "P27"
+      ],
+      "fixed_in_baseline": true
+    },
+    "cqf_phase_ms": {
+      "dependency_class": "A",
+      "value": 0,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "CQF boundaries aligned to global time zero.",
+      "sensitivity_range": "0 to <0.125 ms; strict next-cycle forwarding.",
+      "status": "selected",
+      "mapping_ids": [
+        "P28"
+      ],
+      "fixed_in_baseline": true
+    },
+    "decode_delay_ms": {
+      "dependency_class": "A",
+      "value": 0.03567708333333333,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Fast gNB small-TB decode takes one short mu=1 symbol; no normative gNB decode guarantee.",
+      "sensitivity_range": "1 to 3 short symbols; each increment must recheck CQF boundary.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "downstream_observation_policy": {
+      "dependency_class": "B",
+      "value": "local_and_published_configuration_only",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Local queue status and published CQF rules only; future arrivals/errors and hidden downstream queues remain forbidden.",
+      "sensitivity_range": "Delayed/error-prone reports deferred; no oracle access.",
+      "status": "selected",
+      "mapping_ids": [
+        "P32"
+      ],
+      "fixed_in_baseline": true
+    },
+    "forwarding_delay_ms": {
+      "dependency_class": "A",
+      "value": 0.05,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Local aNB-to-TSN gateway processing/transfer budget, not a measured implementation value.",
+      "sensitivity_range": "0.025 to 0.1 ms; allowable increase only 104 ticks (3.3854 us) before missing CQF cycle.",
+      "status": "selected",
+      "mapping_ids": [
+        "P29"
+      ],
+      "fixed_in_baseline": true
+    },
+    "hop_forwarding_delay_ms": {
+      "dependency_class": "A",
+      "value": 0,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "One CQF hop makes inter-hop delay inactive. This does not assume a zero physical forwarding latency.",
+      "sensitivity_range": "Activate positive value if adding a second hop.",
+      "status": "selected",
+      "mapping_ids": [
+        "P29"
+      ],
+      "fixed_in_baseline": true
+    },
+    "l2_overhead_bytes": {
+      "dependency_class": "A",
+      "value": 12,
+      "unit": "byte",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "5.1.10 illustrative PDU",
+      "assumption_reason": "32-byte example PDU minus 20-byte application = 12 bytes; abstract overhead, not a real NR header prescription.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15",
+        "P24"
+      ],
+      "fixed_in_baseline": true
+    },
+    "link_model_reference": {
+      "dependency_class": "A",
+      "value": "r20_6g_tsn.g2_models.failure_probability: fixed iid TB Bernoulli p=0.1",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "No verified UL SINR-to-BLER curves are available; transparent stress point replaces invented link calibration.",
+      "sensitivity_range": "p in [1e-5, 1e-3, 1e-2, 1e-1]; correlated errors need another model.",
+      "status": "selected",
+      "mapping_ids": [
+        "P16"
+      ],
+      "fixed_in_baseline": true
+    },
+    "max_attempts": {
+      "dependency_class": "A",
+      "value": 2,
+      "unit": "attempt",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Initial attempt plus at most one retry; failed TB is rescheduled with no soft combining.",
+      "sensitivity_range": "1 or 2; 3 violates this fixed 1 ms calendar.",
+      "status": "selected",
+      "mapping_ids": [
+        "P21"
+      ],
+      "fixed_in_baseline": true
+    },
+    "modulation_order": {
+      "dependency_class": "A",
+      "value": 4,
+      "unit": "bit/RE",
+      "evidence_type": "standard_explicit",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "6.1.4.1 and Table 5.1.3.1-1 row 12",
+      "assumption_reason": "Non-transform-precoded single-layer PUSCH uses selected NR MCS table 1 row 12.",
+      "sensitivity_range": "MCS row 0 to 28; resource recheck.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "observation_delay_ms": {
+      "dependency_class": "B",
+      "value": 0,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Current local state and published static calendar available without report delay.",
+      "sensitivity_range": "Delayed observations after G2.",
+      "status": "selected",
+      "mapping_ids": [
+        "P32"
+      ],
+      "fixed_in_baseline": true
+    },
+    "overhead_re_per_rb": {
+      "dependency_class": "A",
+      "value": 6,
+      "unit": "RE/RB",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "6.4.1.1.3 / Table 6.4.1.1.3-1 DMRS configuration type 1",
+      "assumption_reason": "Assume one type-1 DMRS symbol, one CDM group without data, one layer, no UCI/PT-RS/additional overhead: 6 RE per PRB.",
+      "sensitivity_range": "6, 12, 18 RE per PRB; allocation choice remains a research assumption.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "packet_size_bytes": {
+      "dependency_class": "A",
+      "value": 20,
+      "unit": "byte",
+      "evidence_type": "standard_explicit",
+      "source_id": "STD_SCENARIO_38914_20000",
+      "version": "20.0.0",
+      "clause": "5.1.10 illustrative 32-byte L2 PDU (20-byte application plus overhead)",
+      "assumption_reason": "Select the report illustrative payload, not a normative packet size for all flows.",
+      "sensitivity_range": "20-byte fixed baseline; 40 to 250 bytes in CFAST need more resource.",
+      "status": "selected",
+      "mapping_ids": [
+        "P24"
+      ],
+      "fixed_in_baseline": true
+    },
+    "periods_ms": {
+      "dependency_class": "A",
+      "value": [
+        4
+      ],
+      "unit": "ms",
+      "evidence_type": "literature_value",
+      "source_id": "PAPER_CFAST",
+      "version": "DOI:10.1016/j.comcom.2024.107930",
+      "clause": "Section 6: flow periods 4-9 ms",
+      "assumption_reason": "Select the published range lower endpoint; this is not reproduction of the complete CFAST traffic mix.",
+      "sensitivity_range": "4 to 9 ms.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "scheduling_interval_ms": {
+      "dependency_class": "A",
+      "value": 0.5,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "One UL opportunity per NR slot, calendar repeats in 1 ms.",
+      "sensitivity_range": "0.25 to 1 ms; recompute TDD/preparation/deadline.",
+      "status": "selected",
+      "mapping_ids": [
+        "P06"
+      ],
+      "fixed_in_baseline": true
+    },
+    "target_code_rate": {
+      "dependency_class": "A",
+      "value": 0.423828125,
+      "unit": "1",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "6.1.4.1 and Table 5.1.3.1-1 row 12",
+      "assumption_reason": "Normalize table target R=434 (x1024) to 434/1024.",
+      "sensitivity_range": "Other MCS rows require matching Qm and R.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tb_crc_bits": {
+      "dependency_class": "A",
+      "value": 16,
+      "unit": "bit/TB",
+      "evidence_type": "standard_explicit",
+      "source_id": "STD_NR_38212_1640",
+      "version": "16.4.0",
+      "clause": "6.2.1 UL-SCH transport-block CRC",
+      "assumption_reason": "Selected small TB has A <= 3824 bits; larger TB must use CRC24 and segmentation recheck.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P15"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tb_error_probability": {
+      "dependency_class": "A",
+      "value": 0.1,
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "5.2.2.1 CQI Table 1 DL reference target; study assumption extends it to UL",
+      "assumption_reason": "0.1 is a selected UL TB failure stress probability, anchored to a DL CQI reference target. Neither an UL MCS12 measured BLER nor a Rel-20 reliability guarantee.",
+      "sensitivity_range": [
+        1e-05,
+        0.001,
+        0.01,
+        0.1
+      ],
+      "status": "selected",
+      "mapping_ids": [
+        "P16"
+      ],
+      "fixed_in_baseline": true
+    },
+    "timestamp_error_ms": {
+      "dependency_class": "B",
+      "value": 0,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Perfect timestamps in the first synchronized baseline.",
+      "sensitivity_range": "Nonzero clock/arrival error may miss the very tight CQF admission window.",
+      "status": "selected",
+      "mapping_ids": [
+        "P31"
+      ],
+      "fixed_in_baseline": true
+    },
+    "traffic_phases_ms": {
+      "dependency_class": "A",
+      "value": [
+        0
+      ],
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Aligned generation at time zero, repeated every 4 ms.",
+      "sensitivity_range": "0 to 0.5 ms phase; full-path recheck.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "transmission_symbols": {
+      "dependency_class": "A",
+      "value": 2,
+      "unit": "symbol",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Short PUSCH resource abstraction with one DMRS symbol and two transmitted symbols.",
+      "sensitivity_range": "2, 4, 7 symbols, resource and deadline recheck.",
+      "status": "selected",
+      "mapping_ids": [
+        "P06"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tsn_link_rate_mbps": {
+      "dependency_class": "A",
+      "value": 100,
+      "unit": "Mbit/s",
+      "evidence_type": "research_assumption",
+      "source_id": "IEEE_ETHERNET_20220622",
+      "version": "2022-06-22",
+      "clause": "Ethernet frame-size and 100 Mb/s examples",
+      "assumption_reason": "Choose 100 Mb/s wired TSN Ethernet link; not a Rel-20 wireless rate.",
+      "sensitivity_range": "100 to 1000 Mb/s; service recomputed.",
+      "status": "selected",
+      "mapping_ids": [
+        "P27"
+      ],
+      "fixed_in_baseline": true
+    },
+    "ul_resource_calendar": {
+      "dependency_class": "A",
+      "value": [
+        {
+          "start_ms": 0.21458333333333332,
+          "end_ms": 0.2859375,
+          "rb_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "symbols": 2
+        },
+        {
+          "start_ms": 0.7145833333333333,
+          "end_ms": 0.7859375,
+          "rb_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "symbols": 2
+        }
+      ],
+      "unit": "ms/RB/symbol",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Reserved symbol indices 6-7 in each mu=1 slot. Fixed synchronized phase and feedback DL symbols 9-10; not a frozen 6G grant.",
+      "sensitivity_range": "Shift symbols/phase, recompute full path and reject unfeasible schedules.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10",
+        "P17"
+      ],
+      "fixed_in_baseline": true
+    }
+  },
+  "added_explicit_input_fields": {
+    "timebase_ticks_per_ms": {
+      "value": 30720,
+      "unit": "tick/ms",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "5.3.1 OFDM generation / NR basic time units",
+      "assumption_reason": "Use Ts=1/(15000*2048) s; 30720 Ts ticks per ms.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P05"
+      ],
+      "fixed_in_baseline": true
+    },
+    "symbol_lengths_ticks": {
+      "value": [
+        1112,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096,
+        1096
+      ],
+      "unit": "tick",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38211_1640",
+      "version": "16.4.0",
+      "clause": "5.3.1 normal CP, mu=1",
+      "assumption_reason": "1024 useful ticks + 88 CP at symbol 0; +72 CP at other symbols; sum 15360 ticks = 0.5 ms.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P06"
+      ],
+      "fixed_in_baseline": true
+    },
+    "ul_calendar_period_ms": {
+      "value": 1,
+      "unit": "ms",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Selected first-profile study choice; see the registered assumptions record.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P17"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tdd_symbol_directions": {
+      "value": "GGGGGGUUGDDGGG",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "U: reserved UL; D: feedback; G: unused/guard/preparation interval. Repeating study allocation, not normative TDD pattern.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P10"
+      ],
+      "fixed_in_baseline": true
+    },
+    "number_of_flows": {
+      "value": 1,
+      "unit": "flow",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Minimal single-flow G2 witness; multi-flow contention remains after G2.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "arrival_pattern": {
+      "value": "strict_periodic",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Synchronized periodic TSN source with zero arrival jitter.",
+      "sensitivity_range": "Arrival jitter/phase sensitivity after G2; no arbitrary-phase guarantee.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "baseline_deadline_ms": {
+      "value": 1,
+      "unit": "ms",
+      "evidence_type": "legacy_reused",
+      "source_id": "PAPER_JOINT_FLOW",
+      "version": "DOI:10.1109/TCCN.2025.3583193",
+      "clause": "Original delay-sensitive flow deadline class / inherited FLOW_CONFIGS",
+      "assumption_reason": "Select the original 1 ms application deadline, not Rel-20 radio latency target.",
+      "sensitivity_range": "Fixed first profile; changes require reacceptance.",
+      "status": "selected",
+      "mapping_ids": [
+        "P25"
+      ],
+      "fixed_in_baseline": true
+    },
+    "ue_preparation_ms": {
+      "value": 0.19622395833333334,
+      "unit": "ms",
+      "evidence_type": "standard_derived",
+      "source_id": "STD_NR_38214_1640",
+      "version": "16.4.0",
+      "clause": "6.4 Table 6.4-2 capability 2, mu=1, N2=5.5, d2,1=0",
+      "assumption_reason": "5.5 nominal short-symbol durations = 6028 Ts ticks. Conditional capability-2 preparation reused for initial and feedback-triggered retransmission; supported capability is assumed.",
+      "sensitivity_range": "Capability 1 N2=12 short symbols cannot fit selected retry path.",
+      "status": "selected",
+      "mapping_ids": [
+        "P20"
+      ],
+      "fixed_in_baseline": true
+    },
+    "tsn_wire_overhead_bytes": {
+      "value": 64,
+      "unit": "byte",
+      "evidence_type": "research_assumption",
+      "source_id": "IEEE_ETHERNET_20220622",
+      "version": "2022-06-22",
+      "clause": "Minimum 64-byte frame + 7-byte preamble + 1-byte SFD + 12-byte IFG",
+      "assumption_reason": "Direct 20-byte payload padded into minimum 64-byte Ethernet frame gives wire budget 84 bytes; effective overhead = 84-20=64, including padding and IFG.",
+      "sensitivity_range": "Additional IP/VLAN/tunnel header or another payload size requires new frame budget.",
+      "status": "selected",
+      "mapping_ids": [
+        "P24",
+        "P28"
+      ],
+      "fixed_in_baseline": true
+    },
+    "observation_error_model": {
+      "value": "none",
+      "unit": "1",
+      "evidence_type": "research_assumption",
+      "source_id": "STUDY_G2_BASELINE_1",
+      "version": "1.0",
+      "clause": "Fixed profile table and counterexamples",
+      "assumption_reason": "Perfect-observation first baseline, explicitly limited to allowed local and published data.",
+      "sensitivity_range": "Imperfect observation/calibration deferred after G2.",
+      "status": "selected",
+      "mapping_ids": [
+        "P30",
+        "P32"
+      ],
+      "fixed_in_baseline": true
+    }
+  },
+  "deferred_after_G2": [
+    "channel_model",
+    "geometry",
+    "ue_power_dbm",
+    "noise_figure_db",
+    "dynamic_grant_wait_ms",
+    "competitive_access_model",
+    "six_g_qos_mapping",
+    "prediction_calibration",
+    "long_term_virtual_queue",
+    "rl_interface",
+    "reliability_sample_plan"
+  ],
+  "evidence_type_counts": {
+    "research_assumption": 34,
+    "standard_explicit": 12,
+    "standard_derived": 8,
+    "legacy_reused": 3,
+    "literature_value": 2,
+    "unknown": 11
+  }
+}

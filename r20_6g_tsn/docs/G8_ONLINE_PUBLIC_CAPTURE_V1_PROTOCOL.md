@@ -1,0 +1,13 @@
+# 在线公开状态归档与独立指导标签 v1
+
+2026-10-14。父级九轨迹来源链已通过；现有数值轨迹没有完整Observation/Context，无法独立重建非候选几何或给下一纠错器签发新保护状态。本版不改旧输出，补充公开状态与离线标签，并形成可复核的下一批次输入。
+
+只重放三条唯一公开轨迹：父级mixed_periodic、paired_peer_burst、alternating_peer_burst，使用父级封存的初始2433/1505参数、relation_priority输入、原action_rng种子与相同原始结果。父级三个输入臂初始动作和全部转移已相同，故不重放九条。每条重放的features/mask/action/logp/hash/generation和transitions必须与父级relation_priority完整一致；其公共状态也为其他两个臂的相同动作源。
+
+采样期间仍只看公开状态，sys.setprofile统计真实O.calculate调用，必须0。整条采样终止、完成FLUSH后，才对全部96状态计算优化O与原Fraction参考O各一次，两者X/U及差分、H/mask/time_mask完整一致。指导G=Σ[Z delta_X−Y delta_U/T²]；最优集合、deadline/ID选定point、原label权重和region分别归档，tie不冒充严格最优。96查询全部属于新增已用开发标签，不是独立校准，不回写原教师数据。
+
+逐状态永久归档公开Observation、Context、SafetyView及三种29维输入。保留原action及θrollout概率锚点、优势、价值目标来源链接。批次区分：rollout_generation/rollout_policy_hash是收集策略，parameter_generation/current_policy_hash是以后纠错时的当前参数；同一PPO轨迹的多个epoch允许当前参数改变，但旧概率和旧value目标仍保留rollout锚点，不能重新锚到当前θ后仍用旧优势。下一条轨迹才从新获准策略重新采集。这一区分目前只有generation0验证，跨实际获准更新仍未执行。
+
+父级结构性拒绝核对在本版独立读取永久存储来源：初始参数hash由保存数组独立构建；全部288数值轨迹与batch的输入hash、动作、logp、generation对应；零读出概率的数学值、原始已释放成本和GAE/归一化优势/价值目标独立重建，不只比较两个相同传入对象。72错误字段控制的源记录保留。
+
+预算3条重放、96优化+96参考离线机会标签、运行180秒（清单读取另计）、128MiB输出。使用既有初始参数点，新增参数点0；允许新前向，autograd/optimizer/solver/采用/正式训练0。不发布，不保存正式训练checkpoint；旧认证语义读取0。单次执行，无自动重试。既有完整6912状态仍须保护；下一接口需要消除旧2305列硬编码并正式验证全2433列与1505列，不能跳过直接调用旧纠错器。
