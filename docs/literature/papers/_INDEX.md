@@ -1,12 +1,13 @@
 # 文献集主题索引
 
-本目录是文献集唯一的论文存放位置，按主题分为 4 类。原 `public_sources/` 和 `user_downloaded/` 已按要求清空删除；`../README.md`、`../r22_version_comparison.md`、`../industrial_uplink_vq_scenarios.md` 中的链接已同步改到本目录的分类路径。
+本目录是文献集唯一的论文存放位置，按主题分为 5 类。原 `public_sources/` 和 `user_downloaded/` 已按要求清空删除；`../README.md`、`../r22_version_comparison.md`、`../industrial_uplink_vq_scenarios.md` 中的链接已同步改到本目录的分类路径。
 
 分类规则：
 - `6G-TSN/`：题目或摘要明确涉及 6G 与 TSN 集成（含 6G 工业子网/HRLLC 中的 TSN 融合）。
 - `5G-TSN/`：以 5G-TSN 网络机制、调度、资源分配、仿真为主。
 - `Factory-PLC/`：以工业控制、PLC/控制器、工厂自动化、机器人/AGV 业务为主。
 - `General-TSN/`：纯 TSN、无线 TSN、通用调度方法或综述，不明确绑定 5G/6G。
+- `RL-Methods/`：通用 RL 安全、字典序多目标、信用分配、训练—部署解耦；不绑定 5G/6G/TSN 场景。
 
 一篇论文只放一个主类；跨类关系在下面标注。
 
@@ -80,6 +81,35 @@
 | `2026_Egger_DSN_FIPS_MKFirm_v1.0_source.zip` | FIPS/MKFirm 源码包 | 含 `simulation_5G.py`、`agv_network_builder.py`；未运行 |
 | `2026_MultiAgent_Transformer_XR_TSN.pdf` | TSN 队列级 XR 流量的多智能体 Transformer 调度 | arXiv 2608.05340；非工业 |
 | `2026_Zhou_RL_TSN_Convergence_Survey.pdf` | RL 与 TSN 融合综述（四维框架） | IEEE Comm Surveys & Tutorials；卷期/年份待核 |
+
+## 2026-11-30 新增：novelty/prior-art 审计引用文献
+
+本轮补充 **12 篇开放 PDF + 4 份付费墙题录**。新增第 5 类 `RL-Methods/`，专门放通用 RL 安全/字典序/信用分配文献，避免与 TSN 场景文献混放；该目录另有 `RL-Methods/_INDEX.md` 逐篇说明。
+
+| 分类 | 文件 | 类型/状态 | 用途 |
+|---|---|---|---|
+| 5G-TSN | `2025_Zhang_HRL_RSHLC_Hard_Latency.pdf` | 开放 PDF（arXiv 2504.03721） | 硬时延约束 + 混合 RL/策略复用；上行 URLLC 调度对照 |
+| 5G-TSN | `2023_QoS_Aware_Scheduling_5G_Wireless_Base_Stations.pdf` | 开放 PDF（arXiv 2310.11206） | 5G 基站 QoS 调度 + 虚拟队列；VQ 应用参考 |
+| 5G-TSN | `2025_Tan_SHARP_Safe_Heterogeneous_RL_5G_TSN_METADATA.md` | 题录/摘要；PDF 需订阅 | 5G-TSN 安全异构多智能体，**safe RL 直接先例** |
+| 5G-TSN | `2024_Liu_GF_CQF_FDRS_5G_TSN_GLOBECOM_METADATA.md` | 题录/摘要；PDF 需订阅 | 5G-TSN 端到端混合流 + MARL 时隙分配，**直接先例** |
+| 5G-TSN | `2023_Wang_DQHPSO_TSN_5G_TNET_METADATA.md` | 题录/摘要；PDF 需订阅 | TSN-5G 端到端调度 + Double Q/PSO，**强 prior art** |
+| 6G-TSN | `2024_Ademaj_Environmental_Aware_RL_6G_Factory.pdf` | 开放 PDF（MobiCom 2024 短文） | 6G 工厂环境感知 RL 调度；场景/可靠性对照 |
+| General-TSN | `2025_Debnath_Learning_Traffic_Classification_Mixed_Critical_TSN.pdf` | 开放 PDF（ICC 2025） | 混合关键流分类 + DRL；critical/non-critical 对照 |
+| General-TSN | `2023_Yu_DRL_Deterministic_Mixed_Criticality_TII_METADATA.md` | 题录/摘要；CC BY，但仓库 403 | TII 混合关键流确定性路由/调度，**强 prior art** |
+| RL-Methods | `2018_Alshiekh_Safe_RL_via_Shielding.pdf` | 开放 PDF（AAAI 2018） | shield 安全机制；训练/执行期约束先例 |
+| RL-Methods | `2025_Cai_Guardian_Decoupling_Exploration_Safety.pdf` | 开放 PDF（arXiv 2510.22859） | Guardian：探索与安全解耦；训练—部署解耦先例 |
+| RL-Methods | `2026_Provably_Safe_Offline_to_Online_RL_Decoupling.pdf` | 开放 PDF（ACL 2026） | RLPD-GX：learner + projection guardian；与 Guardian 同源的不同版本 |
+| RL-Methods | `2026_Yang_LexiSafe_Offline_Safe_RL.pdf` | 开放 PDF（arXiv 2602.17312） | LexiSafe：字典序安全—奖励层级；Lex-BBF 直接近邻 |
+| RL-Methods | `2022_Skalse_Lexicographic_Multi_Objective_RL.pdf` | 开放 PDF（arXiv 2212.13769） | 字典序多目标 RL 形式化 |
+| RL-Methods | `2020_Giuseppi_Chance_Constrained_Lexicographic_DRL.pdf` | 开放 PDF（arXiv 2010.09468） | 机会约束 + 字典序 DRL |
+| RL-Methods | `2021_Model_Free_Learning_Safe_Yet_Effective_Controllers.pdf` | 开放 PDF（arXiv 2103.14600） | 无模型“安全且有效”控制器 |
+| RL-Methods | `2026_Xie_ACPO_Asymmetric_Credit_Policy_Optimization.pdf` | 开放 PDF（arXiv 2607.03126） | ACPO：非对称信用分配；AsymCredit 通用先例 |
+
+**完整性说明**
+
+- 12 篇 PDF 均已检查文件头为 `%PDF`；4 份 `_METADATA.md` 只保存题录/摘要/DOI/URL，不冒充全文。
+- `SHARP`、`GF-CQF/FDRS`、`DQHPSO` 目前只有 IEEE/ACM 摘要页；`Yu et al.` 虽为 CC BY，但 Oulu 仓库返回 403、IEEE 直链返回 HTML/502，本轮未取得 PDF。
+- `Guardian`（arXiv 2510.22859）与 `Provably Safe Offline-to-Online RL`（ACL 2026）摘要几乎相同，是同一工作的不同版本；统计 prior art 时按 1 项计，不按 2 项计。
 
 ## 跨类与重复说明
 
