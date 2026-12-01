@@ -5,6 +5,7 @@
 ## 评审与复现入口
 
 - [v5.3 评审指南](REVIEWER_GUIDE.md)：十分钟阅读路径、Claim 与证据对照、最该问的问题。
+- [v5.3 CERT15 图表包](docs/figures_v53_cert15/README.md)：当前 5 张评审图与 19 臂主表；`docs/figures_cn` 是 v4.6 旧图，已归档。
 - [v5.3 复现与审计说明](REPRODUCE_V53.md)：依赖、输入、只读预检与“不得重跑 CERT15”的边界。
 - [论文状态](PAPER_STATUS.md)：**当前 v5.3 论文稿尚未成稿**，旧稿与旧蓝图不得用于投稿评审。
 

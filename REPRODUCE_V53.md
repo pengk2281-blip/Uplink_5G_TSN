@@ -52,6 +52,16 @@ python -c "from pathlib import Path; from r20_6g_tsn.std_rl.v5_3_unified_study i
 
 如果这里报缺文件或哈希不一致，先不要继续；说明输入不完整或工作区被改动。
 
+更轻量、无需导入训练依赖的只读审计：
+
+```bash
+python tools/audit_v53_cert15.py
+```
+
+它会做三件事：核对 `18/18` SHA-256、从 panel 的逐 episode 记录重算主臂 10 个指标、确认 `ALL_4_COHERENT_GATES_PASS=False`。不训练、不重跑 CERT15。
+
+当前图表包见 `docs/figures_v53_cert15/README.md`；旧 `docs/figures_cn/` 是 v4.6 旧图，不能混用。
+
 ## 5. 历史执行命令（仅供审计，不要重跑 CERT15）
 
 `PROTOCOL_V5_3_CERT15.md` 中记录的原始命令是：
