@@ -1,0 +1,234 @@
+{
+  "split_used": "train_only_0_39_x_4_regimes_160eps",
+  "allow_cert": false,
+  "fidelity_spec": {
+    "baseline_id": "Lit_JointFlow2025_GateEDF",
+    "published_source": "JointFlow (IEEE 2025, doi:10.1109/11050959) & Becker et al. (arXiv:2511.23373, 2025/2026), 'Joint Wireless-TSN Uplink Scheduling under IEEE 802.1Qbv Gate Windows' (cited in THESIS_GOALS.md §1.2).",
+    "preserved_core_mechanisms": "1) Explicit TSN egress gate-window alignment computing post-gate slack (`U0` catches `+0.10..+0.42 ms` TAS slice at `+4.65 ms` effective latency vs `U1` waiting for next 5 ms TAS cycle at `+9.65 ms`); 2) Joint deadline urgency + empirical SLA-deficit escalation + PRB spectral-efficiency priority rule.",
+    "necessary_uplink_5g_tsn_adaptations": "Adapted from deterministic/known-arrival co-scheduling to strictly causal online 5 ms dynamic PUSCH scheduling under delayed/quantized 3GPP BSR/SR (`pub_ns < cut_ns`) and stochastic HARQ retransmissions; 4 weights `(w_prot, w_gate, w_se, w_def)` calibrated strictly on `TRAIN [0..39]` (`160` TRAIN eps/pt).",
+    "absent_proposed_mechanisms_tested": "No learned neural representation, no buffered Lyapunov virtual-queue cross-period history, and no `OARC-v5` Freedman-Bernstein adaptive barrier."
+  },
+  "selected_params": {
+    "w_prot": 6.5,
+    "w_gate": 1.5,
+    "w_se": 0.6,
+    "w_def": 6.0
+  },
+  "selected_train160_stats": {
+    "train160_met": 0.75625,
+    "train160_sf": 0.03635,
+    "train160_aet": 0.54127,
+    "train160_wue": 0.34841
+  },
+  "all_grid_results": [
+    {
+      "idx": 8,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 1.5,
+        "w_se": 0.6,
+        "w_def": 6.0
+      },
+      "train160_met": 0.75625,
+      "train160_sf": 0.03635,
+      "train160_aet": 0.54127,
+      "train160_wue": 0.34841
+    },
+    {
+      "idx": 9,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 1.5,
+        "w_se": 0.6,
+        "w_def": 10.0
+      },
+      "train160_met": 0.75,
+      "train160_sf": 0.035875,
+      "train160_aet": 0.5398,
+      "train160_wue": 0.34027
+    },
+    {
+      "idx": 11,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 1.5,
+        "w_se": 1.2,
+        "w_def": 10.0
+      },
+      "train160_met": 0.75,
+      "train160_sf": 0.037275,
+      "train160_aet": 0.53304,
+      "train160_wue": 0.32636
+    },
+    {
+      "idx": 10,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 1.5,
+        "w_se": 1.2,
+        "w_def": 6.0
+      },
+      "train160_met": 0.75,
+      "train160_sf": 0.038875,
+      "train160_aet": 0.53601,
+      "train160_wue": 0.3292
+    },
+    {
+      "idx": 1,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 1.5,
+        "w_se": 0.6,
+        "w_def": 10.0
+      },
+      "train160_met": 0.74375,
+      "train160_sf": 0.0424,
+      "train160_aet": 0.54497,
+      "train160_wue": 0.35348
+    },
+    {
+      "idx": 15,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 3.0,
+        "w_se": 1.2,
+        "w_def": 10.0
+      },
+      "train160_met": 0.74375,
+      "train160_sf": 0.043975,
+      "train160_aet": 0.54284,
+      "train160_wue": 0.33442
+    },
+    {
+      "idx": 13,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 3.0,
+        "w_se": 0.6,
+        "w_def": 10.0
+      },
+      "train160_met": 0.7375,
+      "train160_sf": 0.0428,
+      "train160_aet": 0.54603,
+      "train160_wue": 0.35225
+    },
+    {
+      "idx": 0,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 1.5,
+        "w_se": 0.6,
+        "w_def": 6.0
+      },
+      "train160_met": 0.7375,
+      "train160_sf": 0.046075,
+      "train160_aet": 0.55071,
+      "train160_wue": 0.36518
+    },
+    {
+      "idx": 7,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 3.0,
+        "w_se": 1.2,
+        "w_def": 10.0
+      },
+      "train160_met": 0.7375,
+      "train160_sf": 0.051025,
+      "train160_aet": 0.54917,
+      "train160_wue": 0.33513
+    },
+    {
+      "idx": 12,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 3.0,
+        "w_se": 0.6,
+        "w_def": 6.0
+      },
+      "train160_met": 0.73125,
+      "train160_sf": 0.046775,
+      "train160_aet": 0.55036,
+      "train160_wue": 0.35003
+    },
+    {
+      "idx": 14,
+      "params": {
+        "w_prot": 6.5,
+        "w_gate": 3.0,
+        "w_se": 1.2,
+        "w_def": 6.0
+      },
+      "train160_met": 0.73125,
+      "train160_sf": 0.04745,
+      "train160_aet": 0.54656,
+      "train160_wue": 0.33424
+    },
+    {
+      "idx": 5,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 3.0,
+        "w_se": 0.6,
+        "w_def": 10.0
+      },
+      "train160_met": 0.73125,
+      "train160_sf": 0.051925,
+      "train160_aet": 0.55286,
+      "train160_wue": 0.35544
+    },
+    {
+      "idx": 3,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 1.5,
+        "w_se": 1.2,
+        "w_def": 10.0
+      },
+      "train160_met": 0.725,
+      "train160_sf": 0.043575,
+      "train160_aet": 0.54289,
+      "train160_wue": 0.32278
+    },
+    {
+      "idx": 2,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 1.5,
+        "w_se": 1.2,
+        "w_def": 6.0
+      },
+      "train160_met": 0.725,
+      "train160_sf": 0.04595,
+      "train160_aet": 0.54721,
+      "train160_wue": 0.32927
+    },
+    {
+      "idx": 4,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 3.0,
+        "w_se": 0.6,
+        "w_def": 6.0
+      },
+      "train160_met": 0.725,
+      "train160_sf": 0.0593,
+      "train160_aet": 0.55654,
+      "train160_wue": 0.35644
+    },
+    {
+      "idx": 6,
+      "params": {
+        "w_prot": 4.5,
+        "w_gate": 3.0,
+        "w_se": 1.2,
+        "w_def": 6.0
+      },
+      "train160_met": 0.725,
+      "train160_sf": 0.06015,
+      "train160_aet": 0.55267,
+      "train160_wue": 0.33359
+    }
+  ],
+  "elapsed_seconds": 193.58
+}

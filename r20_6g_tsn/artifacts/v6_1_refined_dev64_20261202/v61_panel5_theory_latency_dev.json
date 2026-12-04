@@ -1,0 +1,337 @@
+{
+  "theory": {
+    "proposition": "Proposition 6 (Analytical Two-Phase Mechanism Bound — Stationary Conditional-Dominance Approximation)",
+    "explicit_assumptions": "Assumes uniform step-wise conditional outage dominance P(miss_k | F_{k-1}) <= p_post across independent per-cycle HARQ attempts (stationary effective BLER) and union/independent UE aggregation. Under correlated Gauss-Markov deep fades (rho=0.85, sigma=4.2 dB), instantaneous conditional outage during deep-fade clusters exceeds stationary average BLER; hence empirical correlated-channel All-Met (e.g., ~87-88% on BLER20) falls below the idealized 100% U0 stationary proxy. The analytical value of Proposition 6 lies in quantifying the sharp U0-vs-U1 HARQ-headroom cliff (+83.9 pp) and OARC-LA recovery mechanism, NOT claiming a hard 100% correlated-fade SLA certificate.",
+    "empirical_bler20_met_pct": 83.59,
+    "rows": [
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 99.74,
+        "u0_vs_u1_margin_pp": 0.26
+      },
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 99.87,
+        "u0_vs_u1_margin_pp": 0.13
+      },
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 98.76,
+        "u0_vs_u1_margin_pp": 1.24
+      },
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 99.87,
+        "u0_vs_u1_margin_pp": 0.13
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 7.47,
+        "u0_vs_u1_margin_pp": 92.53
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 16.12,
+        "u0_vs_u1_margin_pp": 83.88
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 1.5,
+        "u0_vs_u1_margin_pp": 98.5
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 16.12,
+        "u0_vs_u1_margin_pp": 83.88
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.0,
+        "u0_vs_u1_margin_pp": 100.0
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.01,
+        "u0_vs_u1_margin_pp": 99.99
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.0,
+        "u0_vs_u1_margin_pp": 100.0
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.01,
+        "u0_vs_u1_margin_pp": 99.99
+      }
+    ]
+  },
+  "latency": {
+    "16ue_nominal": {
+      "SlotAligned_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 182.2,
+        "p50_us": 176.8,
+        "p95_us": 264.8,
+        "p99_us": 385.9
+      },
+      "SlotAligned_v6_r5": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 183.4,
+        "p50_us": 179.4,
+        "p95_us": 261.9,
+        "p99_us": 367.3
+      },
+      "CausalExact1Batch_BnB": {
+        "n_batches": 6120,
+        "params": 8,
+        "est_state_kib": 1.9,
+        "mean_us": 122.3,
+        "p50_us": 117.1,
+        "p95_us": 170.7,
+        "p99_us": 290.6,
+        "mean_bnb_nodes_per_batch": 15.3
+      },
+      "LinearIdx_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 40,
+        "est_state_kib": 1.85,
+        "mean_us": 154.1,
+        "p50_us": 150.2,
+        "p95_us": 212.3,
+        "p99_us": 339.2
+      },
+      "HybridSlack_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 12,
+        "est_state_kib": 1.65,
+        "mean_us": 132.3,
+        "p50_us": 127.0,
+        "p95_us": 191.5,
+        "p99_us": 316.1
+      },
+      "VQDPP_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 7,
+        "est_state_kib": 1.55,
+        "mean_us": 126.0,
+        "p50_us": 122.5,
+        "p95_us": 170.5,
+        "p99_us": 261.9
+      },
+      "MLWDF_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 3,
+        "est_state_kib": 1.5,
+        "mean_us": 141.5,
+        "p50_us": 137.1,
+        "p95_us": 195.7,
+        "p99_us": 305.8
+      },
+      "CG_Type1_PF": {
+        "n_batches": 6120,
+        "params": 0,
+        "est_state_kib": 0.8,
+        "mean_us": 54.0,
+        "p50_us": 52.3,
+        "p95_us": 70.9,
+        "p99_us": 124.7
+      }
+    },
+    "32ue_congested": {
+      "SlotAligned_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 347.0,
+        "p50_us": 339.4,
+        "p95_us": 472.1,
+        "p99_us": 603.2
+      },
+      "SlotAligned_v6_r5": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 353.1,
+        "p50_us": 345.9,
+        "p95_us": 484.3,
+        "p99_us": 606.2
+      },
+      "CausalExact1Batch_BnB": {
+        "n_batches": 6120,
+        "params": 8,
+        "est_state_kib": 1.9,
+        "mean_us": 209.1,
+        "p50_us": 200.8,
+        "p95_us": 277.5,
+        "p99_us": 407.4,
+        "mean_bnb_nodes_per_batch": 36.7
+      },
+      "LinearIdx_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 40,
+        "est_state_kib": 1.85,
+        "mean_us": 289.6,
+        "p50_us": 283.4,
+        "p95_us": 389.5,
+        "p99_us": 514.6
+      },
+      "HybridSlack_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 12,
+        "est_state_kib": 1.65,
+        "mean_us": 293.3,
+        "p50_us": 285.6,
+        "p95_us": 417.7,
+        "p99_us": 529.4
+      },
+      "VQDPP_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 7,
+        "est_state_kib": 1.55,
+        "mean_us": 251.9,
+        "p50_us": 244.8,
+        "p95_us": 343.2,
+        "p99_us": 448.1
+      },
+      "MLWDF_v61_Adapt": {
+        "n_batches": 6120,
+        "params": 3,
+        "est_state_kib": 1.5,
+        "mean_us": 281.5,
+        "p50_us": 275.4,
+        "p95_us": 377.0,
+        "p99_us": 493.2
+      },
+      "CG_Type1_PF": {
+        "n_batches": 6120,
+        "params": 0,
+        "est_state_kib": 0.8,
+        "mean_us": 95.9,
+        "p50_us": 90.1,
+        "p95_us": 121.2,
+        "p99_us": 233.0
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "cleanroom_repro_passed": true,
+  "utc_verified_at": "2026-12-04T04:23:34.779162+00:00",
+  "excluded_historical_cache_dirs_verified_absent": [
+    "r20_6g_tsn/artifacts/p1_3_4_credibility_20261130",
+    "r20_6g_tsn/artifacts/v5_2_oarc_v45_dev64_20261201",
+    "r20_6g_tsn/artifacts/v5_3_cert15_20261201",
+    "r20_6g_tsn/research_runtime"
+  ],
+  "steps": [
+    {
+      "step": "audit_v7_cert16",
+      "returncode": 0,
+      "elapsed_seconds": 1.62,
+      "stdout_tail": [
+        "  hashes: 19/19 + protocol + execution receipt",
+        "  recomputed metrics: 15/15 exact match",
+        "  frozen verdict: Op1..Op4=4/4 True | Global Holm=10/12 True (C02 Holm=0.063, C08 p=0.361) | ALL=False",
+        "  CERT16 was NOT rerun; this is a strictly read-only audit."
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "audit_v7_1_standalone",
+      "returncode": 0,
+      "elapsed_seconds": 0.57,
+      "stdout_tail": [
+        "",
+        "[5] Pre-Registered m=3 EESM Confirmatory Verdict: 2/3 (ALL=False)",
+        "",
+        "AUDIT: PASS"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "regen_v7_cert16_figures",
+      "returncode": 0,
+      "elapsed_seconds": 2.22,
+      "stdout_tail": [
+        "OK (clean layout + zero overlap + hygiene): docs\\figures_v7_cert16\\fig3_v7_clean_phy_ldpc_and_tscai.svg",
+        "OK (clean layout + zero overlap + hygiene): docs\\figures_v7_cert16\\fig4_v7_envelope_and_latency.svg",
+        "OK (clean layout + zero overlap + hygiene): docs\\figures_v7_cert16\\fig5_v7_global_holm_m12_forest.svg",
+        "Generated 5 vector SVGs + CSV/MD master table in docs\\figures_v7_cert16"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "regen_v7_1_maintrack_figures",
+      "returncode": 0,
+      "elapsed_seconds": 0.58,
+      "stdout_tail": [
+        "  - fig2_maintrack_shield_tier_and_latency.svg (OK)",
+        "  - fig3_maintrack_indep_eesm_extval.svg (OK)",
+        "  - table1_compact_9arm_maintrack.md (OK)",
+        "  - table2_baseline_parity_and_negative_results.md (OK)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "standalone_manifest_api",
+      "returncode": 0,
+      "elapsed_seconds": 1.09,
+      "stdout_tail": [
+        "OK 19 14"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "total_elapsed_seconds": 9.86
+}

@@ -1,0 +1,376 @@
+{
+  "split_used": "train_only_0_911_10_independent_subsamples_12cands_x_72eps",
+  "allow_cert": false,
+  "n_calibrated_seeds": 10,
+  "fidelity_spec": {
+    "baseline_id": "Becker2025_HybridCG_DynResidual",
+    "source_and_relationship": "Two-stage hybrid static-preallocation + dynamic-residual adaptation of Becker et al. (arXiv:2511.23373, 2025; separated from IEEE JointFlow `10.1109/11050959`).",
+    "implemented_core_mechanisms": "1) Stage 1 static grant-free periodic pre-allocation on `U0` for cyclic `motion_plc` aligned with release phase & `[+100, +420) us` 802.1Qbv TAS window (with conservative MCS margin `delta_cg_mcs`) + unused-PRB dynamic reclamation; 2) Stage 2 dynamic grant-based residual allocation (`vision_sensor` + `async_event`) using TDD/TAS slack + QoS + PF (`10` independent `TRAIN` subsample calibrations so `n_seeds_b = 10`).",
+    "explicit_unimplemented_or_adapted_parts": "Evaluated in Python/C++17 3GPP NR dynamic PUSCH simulator rather than OMNeT++; no learned neural value representation or buffered cross-period VQ residual."
+  },
+  "params_by_seed": {
+    "11": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 4.3571,
+      "w_gate_u0": 2.6482,
+      "w_pf_se": 1.0164,
+      "pf_beta": 0.0583
+    },
+    "22": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 6.3665,
+      "w_gate_u0": 1.3815,
+      "w_pf_se": 1.5424,
+      "pf_beta": 0.0772
+    },
+    "33": {
+      "delta_cg_mcs": 1,
+      "w_qos_vis": 4.6102,
+      "w_gate_u0": 2.8503,
+      "w_pf_se": 0.8458,
+      "pf_beta": 0.0539
+    },
+    "44": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 4.4887,
+      "w_gate_u0": 2.5785,
+      "w_pf_se": 0.8245,
+      "pf_beta": 0.0612
+    },
+    "55": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 6.133,
+      "w_gate_u0": 1.8887,
+      "w_pf_se": 1.6004,
+      "pf_beta": 0.0352
+    },
+    "66": {
+      "delta_cg_mcs": 1,
+      "w_qos_vis": 4.3408,
+      "w_gate_u0": 1.8675,
+      "w_pf_se": 0.9049,
+      "pf_beta": 0.0475
+    },
+    "77": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 7.2435,
+      "w_gate_u0": 2.1806,
+      "w_pf_se": 1.2182,
+      "pf_beta": 0.0641
+    },
+    "88": {
+      "delta_cg_mcs": 1,
+      "w_qos_vis": 4.5428,
+      "w_gate_u0": 2.0982,
+      "w_pf_se": 1.0229,
+      "pf_beta": 0.0321
+    },
+    "99": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 6.9564,
+      "w_gate_u0": 2.3906,
+      "w_pf_se": 1.1521,
+      "pf_beta": 0.0536
+    },
+    "110": {
+      "delta_cg_mcs": 2,
+      "w_qos_vis": 7.7709,
+      "w_gate_u0": 1.8341,
+      "w_pf_se": 1.2074,
+      "pf_beta": 0.0374
+    }
+  },
+  "metas": {
+    "11": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 11,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        50,
+        90,
+        106,
+        116,
+        220,
+        247,
+        257,
+        344
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 4.3571,
+        "w_gate_u0": 2.6482,
+        "w_pf_se": 1.0164,
+        "pf_beta": 0.0583
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.65135,
+      "train96_wue": 0.51799,
+      "wall_seconds": 413.17
+    },
+    "22": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 22,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        0,
+        28,
+        34,
+        72,
+        83,
+        127,
+        218,
+        235
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 6.3665,
+        "w_gate_u0": 1.3815,
+        "w_pf_se": 1.5424,
+        "pf_beta": 0.0772
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.62891,
+      "train96_wue": 0.51091,
+      "wall_seconds": 416.26
+    },
+    "33": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 33,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        28,
+        47,
+        69,
+        76,
+        97,
+        222,
+        284,
+        308
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 1,
+        "w_qos_vis": 4.6102,
+        "w_gate_u0": 2.8503,
+        "w_pf_se": 0.8458,
+        "pf_beta": 0.0539
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.6608,
+      "train96_wue": 0.53062,
+      "wall_seconds": 414.19
+    },
+    "44": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 44,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        21,
+        49,
+        70,
+        153,
+        167,
+        230,
+        358,
+        386
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 4.4887,
+        "w_gate_u0": 2.5785,
+        "w_pf_se": 0.8245,
+        "pf_beta": 0.0612
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.64938,
+      "train96_wue": 0.50908,
+      "wall_seconds": 416.31
+    },
+    "55": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 55,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        36,
+        38,
+        43,
+        51,
+        71,
+        117,
+        168,
+        212
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 6.133,
+        "w_gate_u0": 1.8887,
+        "w_pf_se": 1.6004,
+        "pf_beta": 0.0352
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.64114,
+      "train96_wue": 0.50347,
+      "wall_seconds": 416.77
+    },
+    "66": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 66,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        75,
+        89,
+        123,
+        151,
+        181,
+        190,
+        274,
+        277
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 1,
+        "w_qos_vis": 4.3408,
+        "w_gate_u0": 1.8675,
+        "w_pf_se": 0.9049,
+        "pf_beta": 0.0475
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.64047,
+      "train96_wue": 0.4831,
+      "wall_seconds": 417.44
+    },
+    "77": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 77,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        107,
+        120,
+        123,
+        286,
+        320,
+        325,
+        396,
+        429
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 7.2435,
+        "w_gate_u0": 2.1806,
+        "w_pf_se": 1.2182,
+        "pf_beta": 0.0641
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.64001,
+      "train96_wue": 0.47226,
+      "wall_seconds": 416.34
+    },
+    "88": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 88,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        6,
+        188,
+        221,
+        247,
+        250,
+        293,
+        335,
+        343
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 1,
+        "w_qos_vis": 4.5428,
+        "w_gate_u0": 2.0982,
+        "w_pf_se": 1.0229,
+        "pf_beta": 0.0321
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.63712,
+      "train96_wue": 0.49317,
+      "wall_seconds": 416.38
+    },
+    "99": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 99,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        8,
+        13,
+        28,
+        41,
+        89,
+        111,
+        114,
+        142
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 6.9564,
+        "w_gate_u0": 2.3906,
+        "w_pf_se": 1.1521,
+        "pf_beta": 0.0536
+      },
+      "train96_met": 1.0,
+      "train96_sf": 0.0,
+      "train96_aet": 0.62645,
+      "train96_wue": 0.47444,
+      "wall_seconds": 417.32
+    },
+    "110": {
+      "arm": "Becker2025_HybridCG_DynResidual",
+      "source": "Becker et al. (2025), arXiv:2511.23373",
+      "seed": 110,
+      "train_subsample_len": 24,
+      "train_episodes_total": 864,
+      "train_subsample_head": [
+        5,
+        37,
+        86,
+        173,
+        193,
+        212,
+        245,
+        255
+      ],
+      "selected_params": {
+        "delta_cg_mcs": 2,
+        "w_qos_vis": 7.7709,
+        "w_gate_u0": 1.8341,
+        "w_pf_se": 1.2074,
+        "pf_beta": 0.0374
+      },
+      "train96_met": 0.98611,
+      "train96_sf": 5.6e-05,
+      "train96_aet": 0.6263,
+      "train96_wue": 0.48067,
+      "wall_seconds": 415.1
+    }
+  },
+  "elapsed_seconds": 417.46
+}

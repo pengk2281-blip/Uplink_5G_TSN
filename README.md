@@ -2,12 +2,12 @@
 
 项目研究工业设备共用上行资源时，基站怎样利用已知的服务历史分配授权，使消息按期通过 TSN 出口到达接收端。
 
-## 评审与复现入口
+## 评审与复现入口（`CERT16` 唯一主盲测基准 + `v7.1..v7.3.1` 全链路 `291/291` SHA-256 锁）
 
-- [v5.3 评审指南](REVIEWER_GUIDE.md)：十分钟阅读路径、Claim 与证据对照、最该问的问题。
-- [v5.3 CERT15 图表包](docs/figures_v53_cert15/README.md)：当前 5 张评审图与 19 臂主表；`docs/figures_cn` 是 v4.6 旧图，已归档。
-- [v5.3 复现与审计说明](REPRODUCE_V53.md)：依赖、输入、只读预检与“不得重跑 CERT15”的边界。
-- [论文状态](PAPER_STATUS.md)：**当前 v5.3 论文稿尚未成稿**，旧稿与旧蓝图不得用于投稿评审。
+- [外部评审指南](REVIEWER_GUIDE.md)：三分钟核查路径、`CERT16` 唯一主盲测确认基准（`10/12` Holm）与 `v7.1..v7.3.1` 定向复现/负面结果总账。
+- [`v7.3.1` 主基准锚定图表与单切片总表](docs/figures_v7_3_1_final/README.md) · [`v7.3` 硬实时 C99 与运行点图表](docs/figures_v7_3_maintrack/README.md) · [`v7 CERT16` 27 臂盲测图包](docs/figures_v7_cert16/README.md)。
+- [跨平台独立复现与洁净室源码核验指南](REPRODUCE_V7.md)：零第三方 pip 依赖、源码编译 ISO C99/C++17、五代只读审计与鲜活仿真复现。
+- [论文状态](PAPER_STATUS.md)：程序与 `291/291` 锁证据链已封板，6 页 IEEE ICC / GLOBECOM 正文待按最新锁定证据撰写。
 
 ## 从这里开始
 

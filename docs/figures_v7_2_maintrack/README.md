@@ -1,0 +1,13 @@
+# `v7.2` IEEE ICC / GLOBECOM Main-Track Single-Slice Figures & Tables
+
+Every file in this directory is generated programmatically from SHA-256 locked JSON summaries via [`tools/generate_v7_2_maintrack_figures.py`](../../tools/generate_v7_2_maintrack_figures.py) with **strict single-slice separation** (zero mixed-slice rows) and **built-in programmatic anti-drift assertions** (`0.00 pp` transcription drift).
+
+## 1. Vector Figures (`assert_publication_svg_quality` Verified)
+- [`fig1_heldconf64_and_cpp17_frontier.svg`](fig1_heldconf64_and_cpp17_frontier.svg): Pre-registered virgin `HELD_CONF64 [1300..1363]` results — (a) Python simulator In-Dist AET vs. unaveraged `BLER20` All-Met; (b) Standalone compiled C++17 3GPP-MAC/8-HARQ/Short-BSR + IEEE 802.1Qbv stack Nominal AET vs. unshielded Raw All-Met.
+- [`fig2_hard_rt_c99_and_10seed_longhorizon.svg`](fig2_hard_rt_c99_and_10seed_longhorizon.svg): (a) `12,240`-batch online decision latency quantiles (`P99`, `P99.9`, `Max`) vs. `500 µs` NR slot budget (`16 UE` & `32 UE`, Native ISO C99 Hard-RT `0` exceedances vs. CPython Soft-RT); (b) Full `10`-seed continuous `5 s / 10 s / 20 s` horizon scaling (`VQ` vs. same-collector `NoVQ6`).
+
+## 2. Strictly Single-Slice Tables & Claim–Evidence–Negative-Results Ledger
+- [`table1a_frozen_cert16_single_slice.md`](table1a_frozen_cert16_single_slice.md): Frozen blind confirmation `CERT16 [2768..2831]` (`N = 64`, `10` seeds; `Global Holm m=12: 10/12`, `ALL_V7_CONFIRMATORY_PASS = False`).
+- [`table1b_heldconf64_and_cpp17_stack.md`](table1b_heldconf64_and_cpp17_stack.md): Pre-registered virgin `HELD_CONF64 [1300..1363]` (`N = 64`, `10` seeds; `Holm m=4: 4/4`, `ALL_V72_HELDCONF_PASS = True`), split into Panel A (Python simulator, unaveraged stress axes) and Panel B (Standalone compiled C++17 3GPP/802.1Qbv protocol stack).
+- [`table1c_indep_eesm_devheld64_single_slice.md`](table1c_indep_eesm_devheld64_single_slice.md): Independent parameterized 6-subband EESM + TS 38.212 LDPC BG2 code-block-segmented model-shift validation `DEV_HELD64 [1200..1263]` (`Holm m=3: 2/3`, `H3 = False`), including the Non-Causal Protected-Only Oracle Ceiling (`96.88%`) on `eesm_bler20`.
+- [`table2_claim_evidence_operating_point_and_negatives.md`](table2_claim_evidence_operating_point_and_negatives.md): Unified `Claim–Evidence–Result–Scope` matrix (`CLM-1..CLM-6`), Constrained Deployment Operating-Point Selector (`Profile A: Embedded Hard-RT C99` vs. `Profile B: vRAN High-Cap`), Published Literature Baseline Fidelity & Adaptation Audit (`Lit_Zhang2024_LyapPPO`, `Lit_JointFlow2025_GateEDF`), and Mandatory Verbatim Negative-Results Ledger (`NR-1..NR-5`, including exact frozen `CERT16` `FixedPLC 93.54% / 72.90%`).

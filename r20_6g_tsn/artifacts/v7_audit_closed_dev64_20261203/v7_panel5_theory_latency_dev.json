@@ -1,0 +1,388 @@
+{
+  "theory": {
+    "proposition": "Proposition 6 (Analytical Two-Phase Mechanism Bound — Stationary Conditional-Dominance Approximation)",
+    "explicit_assumptions": "Assumes uniform step-wise conditional outage dominance P(miss_k | F_{k-1}) <= p_post across independent per-cycle HARQ attempts (stationary effective BLER) and union/independent UE aggregation. Under correlated Gauss-Markov deep fades (rho=0.85, sigma=4.2 dB), instantaneous conditional outage during deep-fade clusters exceeds stationary average BLER; hence empirical correlated-channel All-Met (e.g., ~87-88% on BLER20) falls below the idealized 100% U0 stationary proxy. The analytical value of Proposition 6 lies in quantifying the sharp U0-vs-U1 HARQ-headroom cliff (+83.9 pp) and OARC-LA recovery mechanism, NOT claiming a hard 100% correlated-fade SLA certificate.",
+    "empirical_bler20_met_pct": 86.09,
+    "rows": [
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 99.74,
+        "u0_vs_u1_margin_pp": 0.26
+      },
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 99.87,
+        "u0_vs_u1_margin_pp": 0.13
+      },
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 98.76,
+        "u0_vs_u1_margin_pp": 1.24
+      },
+      {
+        "regime": "nominal_10pct_bler",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 2.7e-05,
+        "p_post_plc_u1": 0.0036,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 99.87,
+        "u0_vs_u1_margin_pp": 0.13
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 7.47,
+        "u0_vs_u1_margin_pp": 92.53
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 16.12,
+        "u0_vs_u1_margin_pp": 83.88
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 1.5,
+        "u0_vs_u1_margin_pp": 98.5
+      },
+      {
+        "regime": "stress_bler20_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 0.000343,
+        "p_post_plc_u1": 0.0196,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 16.12,
+        "u0_vs_u1_margin_pp": 83.88
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler20_oarc_la_3pct",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 2e-06,
+        "p_post_plc_u1": 0.000625,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 100.0,
+        "u0_vs_u1_margin_pp": 0.0
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 3,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.0,
+        "u0_vs_u1_margin_pp": 100.0
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "BufferedVQ_kappa05",
+        "r": 5,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.01,
+        "u0_vs_u1_margin_pp": 99.99
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 3,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.0,
+        "u0_vs_u1_margin_pp": 100.0
+      },
+      {
+        "regime": "stress_bler28_fixed_mcs",
+        "vq_mode": "NoVQ_unbuffered",
+        "r": 5,
+        "p_post_plc_u0": 0.000857,
+        "p_post_plc_u1": 0.0361,
+        "sys_all_met_approx_u0_indep": 100.0,
+        "sys_all_met_approx_u0_union": 100.0,
+        "sys_all_met_approx_u1_indep": 0.01,
+        "u0_vs_u1_margin_pp": 99.99
+      }
+    ]
+  },
+  "latency": {
+    "hardware_meta": {
+      "python_version": "3.12.10",
+      "cpu_processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "os": "Windows 11",
+      "pdcch_prep_budget_us": 500.0
+    },
+    "16ue_nominal": {
+      "SlotAligned_v7_Adapt": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 186.8,
+        "p50_us": 182.7,
+        "p95_us": 264.6,
+        "p99_us": 378.2,
+        "over_500us_frac": 0.00245
+      },
+      "External_DeepMLP_LagPPO_VQ": {
+        "n_batches": 6120,
+        "params": 909,
+        "est_state_kib": 8.6,
+        "mean_us": 300.2,
+        "p50_us": 293.1,
+        "p95_us": 455.9,
+        "p99_us": 587.1,
+        "over_500us_frac": 0.02565
+      },
+      "FixedPLCPrio_LearnedRes": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 159.0,
+        "p50_us": 157.4,
+        "p95_us": 221.5,
+        "p99_us": 316.4,
+        "over_500us_frac": 0.00229
+      },
+      "CausalExact1Batch_BnB_v2": {
+        "n_batches": 6120,
+        "params": 9,
+        "est_state_kib": 1.95,
+        "mean_us": 128.3,
+        "p50_us": 124.0,
+        "p95_us": 182.4,
+        "p99_us": 267.7,
+        "over_500us_frac": 0.00147,
+        "mean_bnb_nodes_per_batch": 13.7
+      },
+      "LinearIdx_v7_Adapt": {
+        "n_batches": 6120,
+        "params": 40,
+        "est_state_kib": 1.85,
+        "mean_us": 155.4,
+        "p50_us": 151.7,
+        "p95_us": 212.3,
+        "p99_us": 319.9,
+        "over_500us_frac": 0.00163
+      },
+      "HybridSlack_v7_Adapt": {
+        "n_batches": 6120,
+        "params": 12,
+        "est_state_kib": 1.65,
+        "mean_us": 136.4,
+        "p50_us": 130.4,
+        "p95_us": 199.3,
+        "p99_us": 336.3,
+        "over_500us_frac": 0.00261
+      },
+      "VQDPP_v7_Tuned": {
+        "n_batches": 6120,
+        "params": 7,
+        "est_state_kib": 1.55,
+        "mean_us": 127.1,
+        "p50_us": 123.7,
+        "p95_us": 166.8,
+        "p99_us": 264.4,
+        "over_500us_frac": 0.0018
+      },
+      "MLWDF_v7_Tuned": {
+        "n_batches": 6120,
+        "params": 3,
+        "est_state_kib": 1.5,
+        "mean_us": 135.3,
+        "p50_us": 132.1,
+        "p95_us": 178.9,
+        "p99_us": 278.4,
+        "over_500us_frac": 0.00163
+      },
+      "CG_Type1_PF": {
+        "n_batches": 6120,
+        "params": 0,
+        "est_state_kib": 0.8,
+        "mean_us": 52.5,
+        "p50_us": 51.2,
+        "p95_us": 68.1,
+        "p99_us": 117.2,
+        "over_500us_frac": 0.00098
+      }
+    },
+    "32ue_congested": {
+      "SlotAligned_v7_Adapt": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 361.1,
+        "p50_us": 353.6,
+        "p95_us": 485.4,
+        "p99_us": 659.5,
+        "over_500us_frac": 0.03987
+      },
+      "External_DeepMLP_LagPPO_VQ": {
+        "n_batches": 6120,
+        "params": 909,
+        "est_state_kib": 8.6,
+        "mean_us": 578.4,
+        "p50_us": 569.9,
+        "p95_us": 827.0,
+        "p99_us": 1043.8,
+        "over_500us_frac": 0.71046
+      },
+      "FixedPLCPrio_LearnedRes": {
+        "n_batches": 6120,
+        "params": 225,
+        "est_state_kib": 3.4,
+        "mean_us": 287.5,
+        "p50_us": 282.6,
+        "p95_us": 385.5,
+        "p99_us": 498.3,
+        "over_500us_frac": 0.0098
+      },
+      "CausalExact1Batch_BnB_v2": {
+        "n_batches": 6120,
+        "params": 9,
+        "est_state_kib": 1.95,
+        "mean_us": 222.6,
+        "p50_us": 206.9,
+        "p95_us": 311.7,
+        "p99_us": 450.2,
+        "over_500us_frac": 0.00637,
+        "mean_bnb_nodes_per_batch": 35.1
+      },
+      "LinearIdx_v7_Adapt": {
+        "n_batches": 6120,
+        "params": 40,
+        "est_state_kib": 1.85,
+        "mean_us": 290.8,
+        "p50_us": 284.9,
+        "p95_us": 384.3,
+        "p99_us": 549.9,
+        "over_500us_frac": 0.01487
+      },
+      "HybridSlack_v7_Adapt": {
+        "n_batches": 6120,
+        "params": 12,
+        "est_state_kib": 1.65,
+        "mean_us": 298.6,
+        "p50_us": 287.8,
+        "p95_us": 423.6,
+        "p99_us": 614.3,
+        "over_500us_frac": 0.0201
+      },
+      "VQDPP_v7_Tuned": {
+        "n_batches": 6120,
+        "params": 7,
+        "est_state_kib": 1.55,
+        "mean_us": 246.9,
+        "p50_us": 239.7,
+        "p95_us": 323.5,
+        "p99_us": 456.7,
+        "over_500us_frac": 0.00654
+      },
+      "MLWDF_v7_Tuned": {
+        "n_batches": 6120,
+        "params": 3,
+        "est_state_kib": 1.5,
+        "mean_us": 282.7,
+        "p50_us": 275.4,
+        "p95_us": 378.7,
+        "p99_us": 565.0,
+        "over_500us_frac": 0.01797
+      },
+      "CG_Type1_PF": {
+        "n_batches": 6120,
+        "params": 0,
+        "est_state_kib": 0.8,
+        "mean_us": 92.8,
+        "p50_us": 88.1,
+        "p95_us": 112.4,
+        "p99_us": 204.0,
+        "over_500us_frac": 0.00147
+      }
+    }
+  },
+  "offline_cost_ledger": {
+    "flagship_and_2x2_train_seconds": 1512.66,
+    "external_deepmlp_train_seconds": 2726.88,
+    "rules_and_bnb_v2_tune_seconds": 632.56,
+    "panel1_eval_seconds": 13296.26,
+    "panel2_eval_seconds": 4157.92,
+    "panel3_eval_seconds": 1914.93,
+    "panel4_eval_seconds": 3512.01
+  }
+}

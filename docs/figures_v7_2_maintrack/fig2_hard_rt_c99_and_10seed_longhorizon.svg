@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="430" viewBox="0 0 940 430">
+<defs><style>text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1f2937; }.title { font-size: 13.5px; font-weight: 700; }.subtitle { font-size: 10px; fill: #4b5563; }.axis-lbl { font-size: 10.5px; font-weight: 600; }.tick { font-size: 9px; fill: #374151; }.lbl { font-size: 9px; font-weight: 600; }.small { font-size: 8.5px; fill: #4b5563; }.grid { stroke: #e5e7eb; stroke-width: 1; }.axis { stroke: #374151; stroke-width: 1.2; }</style></defs>
+<rect x="0" y="0" width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="24" text-anchor="middle" class="title">Hard Real-Time C99 gNB Kernel (&lt;500 us Zero-Exceedance) &amp; 10-Seed Long-Horizon Scaling</text>
+<text x="470.0" y="41" text-anchor="middle" class="subtitle">(a) 12,240-Batch Latency Quantiles (Log Scale, 16 UE &amp; 32 UE); (b) 10-Seed 5s / 10s / 20s Continuous Horizon AET</text>
+<line x1="72" y1="365.0" x2="452" y2="365.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="66" y="368.0" text-anchor="end" class="tick">1 us</text>
+<line x1="72" y1="283.1" x2="452" y2="283.1" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="66" y="286.1" text-anchor="end" class="tick">10 us</text>
+<line x1="72" y1="201.1" x2="452" y2="201.1" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="66" y="204.1" text-anchor="end" class="tick">100 us</text>
+<line x1="72" y1="143.8" x2="452" y2="143.8" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="66" y="146.8" text-anchor="end" class="tick">500 us</text>
+<line x1="72" y1="119.2" x2="452" y2="119.2" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="66" y="122.2" text-anchor="end" class="tick">1000 us</text>
+<rect x="72" y="70" width="380" height="295" fill="none" class="axis"/>
+<text x="262.0" y="58" text-anchor="middle" class="axis-lbl">(a) Online Decision Latency vs. 500 us NR Slot</text>
+<rect x="95.5" y="344.1" width="14" height="20.9" fill="#1d4ed8" opacity="0.55"/>
+<rect x="111.5" y="306.3" width="14" height="58.7" fill="#1d4ed8" opacity="0.78"/>
+<rect x="127.5" y="183.7" width="14" height="181.3" fill="#1d4ed8" opacity="1.0"/>
+<text x="119.5" y="380" text-anchor="middle" class="tick">C99 16UE</text>
+<text x="119.5" y="178.7" text-anchor="middle" font-size="8.0" font-weight="600" fill="#1d4ed8">Max 163.1</text>
+<rect x="190.5" y="327.1" width="14" height="37.9" fill="#2563eb" opacity="0.55"/>
+<rect x="206.5" y="288.8" width="14" height="76.2" fill="#2563eb" opacity="0.78"/>
+<rect x="222.5" y="177.3" width="14" height="187.7" fill="#2563eb" opacity="1.0"/>
+<text x="214.5" y="380" text-anchor="middle" class="tick">C99 32UE</text>
+<text x="214.5" y="172.3" text-anchor="middle" font-size="8.0" font-weight="600" fill="#2563eb">Max 195.2</text>
+<rect x="285.5" y="172.5" width="14" height="192.5" fill="#d97706" opacity="0.55"/>
+<rect x="301.5" y="150.2" width="14" height="214.8" fill="#d97706" opacity="0.78"/>
+<rect x="317.5" y="106.6" width="14" height="258.4" fill="#d97706" opacity="1.0"/>
+<text x="309.5" y="380" text-anchor="middle" class="tick">PyFast 16UE</text>
+<text x="309.5" y="101.6" text-anchor="middle" font-size="8.0" font-weight="600" fill="#d97706">Max 1422.9</text>
+<rect x="380.5" y="156.5" width="14" height="208.5" fill="#ea580c" opacity="0.55"/>
+<rect x="396.5" y="129.5" width="14" height="235.5" fill="#ea580c" opacity="0.78"/>
+<rect x="412.5" y="87.8" width="14" height="277.2" fill="#ea580c" opacity="1.0"/>
+<text x="404.5" y="380" text-anchor="middle" class="tick">PyFast 32UE</text>
+<text x="404.5" y="82.8" text-anchor="middle" font-size="8.0" font-weight="600" fill="#ea580c">Max 2414.1</text>
+<text x="262.0" y="400" text-anchor="middle" class="small">Bars per group: P99 / P99.9 / Max across 12,240 batches (C99 &gt;500us = 0)</text>
+<line x1="532" y1="365.0" x2="912" y2="365.0" class="grid"/>
+<text x="524" y="368.0" text-anchor="end" class="tick">62.0%</text>
+<line x1="532" y1="291.2" x2="912" y2="291.2" class="grid"/>
+<text x="524" y="294.2" text-anchor="end" class="tick">67.5%</text>
+<line x1="532" y1="217.5" x2="912" y2="217.5" class="grid"/>
+<text x="524" y="220.5" text-anchor="end" class="tick">73.0%</text>
+<line x1="532" y1="143.8" x2="912" y2="143.8" class="grid"/>
+<text x="524" y="146.8" text-anchor="end" class="tick">78.4%</text>
+<line x1="532" y1="70.0" x2="912" y2="70.0" class="grid"/>
+<text x="524" y="73.0" text-anchor="end" class="tick">83.9%</text>
+<rect x="532" y="70" width="380" height="295" fill="none" class="axis"/>
+<text x="722.0" y="58" text-anchor="middle" class="axis-lbl">(b) Full 10-Seed Continuous Horizon Scaling (5s / 10s / 20s)</text>
+<line x1="597.0" y1="70" x2="597.0" y2="365" class="grid"/>
+<text x="597.0" y="380" text-anchor="middle" class="tick">5s (1,000 batches)</text>
+<line x1="722.0" y1="70" x2="722.0" y2="365" class="grid"/>
+<text x="722.0" y="380" text-anchor="middle" class="tick">10s (2,000 batches)</text>
+<line x1="847.0" y1="70" x2="847.0" y2="365" class="grid"/>
+<text x="847.0" y="380" text-anchor="middle" class="tick">20s (4,000 batches)</text>
+<polyline points="597.0,215.4 722.0,154.5 847.0,150.7" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+<circle cx="597.0" cy="215.4" r="4.5" fill="#1d4ed8"/>
+<text x="597.0" y="205.4" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1d4ed8">73.12%</text>
+<circle cx="722.0" cy="154.5" r="4.5" fill="#1d4ed8"/>
+<text x="722.0" y="144.5" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1d4ed8">77.65%</text>
+<circle cx="847.0" cy="150.7" r="4.5" fill="#1d4ed8"/>
+<text x="847.0" y="140.7" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1d4ed8">77.93%</text>
+<polyline points="597.0,284.0 722.0,233.9 847.0,229.3" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="597.0" cy="284.0" r="4.5" fill="#dc2626"/>
+<text x="597.0" y="298.0" text-anchor="middle" font-size="8.6" font-weight="600" fill="#dc2626">68.02%</text>
+<circle cx="722.0" cy="233.9" r="4.5" fill="#dc2626"/>
+<text x="722.0" y="247.9" text-anchor="middle" font-size="8.6" font-weight="600" fill="#dc2626">71.75%</text>
+<circle cx="847.0" cy="229.3" r="4.5" fill="#dc2626"/>
+<text x="847.0" y="243.3" text-anchor="middle" font-size="8.6" font-weight="600" fill="#dc2626">72.09%</text>
+<text x="548" y="90" font-size="9.0" font-weight="600" fill="#1d4ed8">Blue: ZeroFallback VQ (100% All-Met across 5s/10s/20s)</text>
+<text x="548" y="105" font-size="9.0" font-weight="600" fill="#dc2626">Red: Same-Collector NoVQ lam=6.0 (10 seeds)</text>
+</svg>

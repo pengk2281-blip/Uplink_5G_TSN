@@ -1,0 +1,57 @@
+{
+  "cleanroom_v73_e2e_sim_repro_verified": true,
+  "verified_on_os": "Linux 5.4.0-216-generic",
+  "verified_on_cpu": "x86_64",
+  "utc_verified_at": "2026-12-04T15:13:53.540338+00:00",
+  "total_elapsed_seconds": 119.327,
+  "steps": [
+    {
+      "step": "compile_v73_c99_and_cpp17_from_source",
+      "returncode": 0,
+      "elapsed_seconds": 5.658,
+      "stdout": "{'platform': 'Linux', 'c99_lib': 'r20_6g_tsn/std_rl/c_kernel/oarc_v5_native_kernel_v73.so', 'cpp17_exe': 'r20_6g_tsn/std_rl/c_kernel/indep_nr_tsn_stack_sim_v73', 'gcc_flags': '-std=c99 -O3 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror -fPIC', 'gpp_flags': '-std=c++17 -O3 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror'}"
+    },
+    {
+      "step": "unit_tests_and_grant_parity",
+      "returncode": 0,
+      "elapsed_seconds": 7.172,
+      "stdout": ""
+    },
+    {
+      "step": "fresh_e2e_v73_sim_repro",
+      "returncode": 0,
+      "elapsed_seconds": 104.039,
+      "stdout": "FRESH_V73_E2E_SIM_REPRO: PASS (225p & 909p C99 bit-exact + full 64-ep C++17 v7.3 stack matched 0.00000 discrepancy!)"
+    },
+    {
+      "step": "audit_v7_cert16",
+      "returncode": 0,
+      "elapsed_seconds": 1.14,
+      "stdout": "v7 (OARC-v5) CERT16 [2768..2831] read-only audit\nroot: /tmp/cleanroom_v73_e2e_oa0uf3b3\n\n[1] SHA-256 & Zero-Cache Execution Receipt Verification\n  code: 4 files\n    OK r20_6g_tsn/std_rl/v7_oarc_v5_core.py\n    OK r20_6g_tsn/std_rl/v7_trainers.py\n    OK r20_6g_tsn/std_rl/v7_unified_study.py\n    OK r20_6g_tsn/tests/test_v7_audit_closure.py\n  checkpoint/rule: 8 files\n    OK r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/v7_flagship_and_2x2_shield_select_bundle.json\n    OK r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/v7_external_deepmlp_lagppo_bundle.json\n    OK r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/v7_oarc_v5_train160_tuned_rules_and_bnb_v2.json\n    OK r20_6g_tsn/artifacts/v6_hardened_dev64_20261201/v6_asym_novq_tunedpid_bundle.json\n    OK r20_6g_tsn/artifacts/v6_1_refined_dev64_20261202/v61_novq_pareto_10seeds_bundle.json\n    OK r20_6g_tsn/artifacts/p1_mainline_b_backbone_20261129/p1_b1_trained_bundle.json\n    OK r20_6g_tsn/artifacts/p1_credit_and_index_20261129/p1_1_2_trained_bundle.json\n    OK r20_6g_tsn/artifacts/v5_3_hardened_dev64_20261201/v53_asym_novq_samepid_bundle.json\n  output: 7 files\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/v7_panel1_core_audit_cert.json\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/v7_panel2_clean_phy_ldpc_cert.json\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/v7_panel3_ext_tscai_noisysr_cert.json\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/v7_panel4_envelope_rolling_cert.json\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/v7_panel5_theory_latency_cert.json\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/summary_v7_cert.json\n    OK r20_6g_tsn/artifacts/v7_cert16_final_20261203/REPORT_V7_CERT.md\n  protocol: OK r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/PROTOCOL_V7_CERT16_LOCKED.md\n  receipt -> lock: OK (r20_6g_tsn/artifacts/v7_cert16_final_20261203/EXECUTION_RECEIPT_CERT16.json)\n  locked entries checked: 19/19 | reused_cache_sha256={} | guard_passed=True\n\n[2] Recompute 15 Primary-Arm Headline Metrics from Raw Per-Episode Panels\n  indist_met   recomputed=100.0000% summary=100.0000% delta=+0.00000 pp OK\n  indist_aet   recomputed=74.1975% summary=74.1980% delta=-0.00050 pp OK\n  indist_wue   recomputed=65.9022% summary=65.9020% delta=+0.00021 pp OK\n  raw_met      recomputed=100.0000% summary=100.0000% delta=+0.00000 pp OK\n  cf_ovr       recomputed=0.2112% summary=0.2110% delta=+0.00021 pp OK\n  cf_unch      recomputed=99.8865% summary=99.8870% delta=-0.00053 pp OK\n  stress3      recomputed=91.9271% summary=91.9271% delta=-0.00002 pp OK\n  bler20       recomputed=83.5938% summary=83.5940% delta=-0.00025 pp OK\n  olla_shock   recomputed=96.4062% summary=96.4060% delta=+0.00025 pp OK\n  phy_m0_nom   recomputed=98.5938% summary=98.5940% delta=-0.00025 pp OK\n  phy_m0_olla  recomputed=86.4062% summary=86.4060% delta=+0.00025 pp OK\n  ldpc_nom     recomputed=98.5938% summary=98.5940% delta=-0.00025 pp OK\n  ldpc_olla    recomputed=91.2500% summary=91.2500% delta=+0.00000 pp OK\n  tscai_415    recomputed=98.2812% summary=98.2820% delta=-0.00075 pp OK\n  tscai_jrec   recomputed=97.0312% summary=97.0310% delta=+0.00025 pp OK\n  rollouts=1920 (expected 1920) | full_slips=0 (expected 0) | raw_slips=0 (expected 0)\n\n[3] Frozen Confirmatory Verdict (Single Global Holm m=12 + Op1..Op4)\n  Global_Holm_12_of_12_Positive_Sig: False\n  Op1_InDist_Met_ge_995_and_CP95_ge_92: True\n  Op2_True_RL_Autonomy_Ovr_le_5pct_Max_le_10pct_Unch_ge_98pct: True\n  Op3_Clean_Item01_09_PHY_LDPC_Floors: True\n  Op4_TSCAI_415_ge_95_and_Strict_Zero_False_Triggers: True\n  ALL_V7_CONFIRMATORY_PASS: False\n  Global Holm m=12: 10/12 Holm-sig (<=0.05) | 11/12 raw p<=0.05 | 12/12 positive\n\n[4] Audit Result\nAUDIT: PASS\n  hashes: 19/19 + protocol + execution receipt\n  recomputed metrics: 15/15 exact match\n  frozen verdict: Op1..Op4=4/4 True | Global Holm=10/12 True (C02 Holm=0.063, C08 p=0.361) | ALL=False\n  CERT16 was NOT rerun; this is a strictly read-only audit."
+    },
+    {
+      "step": "audit_v7_1_standalone",
+      "returncode": 0,
+      "elapsed_seconds": 0.211,
+      "stdout": "v7.1 ICC/GLOBECOM Main-Track Closure \u2014 Read-Only Audit\nroot: /tmp/cleanroom_v73_e2e_oa0uf3b3\n\n[1] Verify V71_SHA256_LOCK.json (14 entries)\n  OK r20_6g_tsn/std_rl/v7_1_core_and_eesm.py\n  OK r20_6g_tsn/std_rl/v7_1_trainers.py\n  OK r20_6g_tsn/std_rl/v7_1_study.py\n  OK r20_6g_tsn/tests/test_v7_1_maintrack_closure.py\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v71_same_collector_novq_lam6_lam8_10seeds.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v71_deepmlp_10seeds_complete_bundle.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v71_ext_rawstate8_lagppo_10seeds.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v71_ext_rhc_lp_train160_tuned.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/PROTOCOL_V7_1_INDEP_EESM_EXTVAL.md\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v7_1_suiteA_dev64_parity.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v7_1_suiteB_indep_eesm_devheld64.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/v7_1_suiteC_forensics_latency_and_claims.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/summary_v7_1.json\n  OK r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/REPORT_V7_1_MAINTRACK_CLOSURE.md\n\n[2] Verify Pre-Registration Protocol Lock & Virgin DEV_HELD64 Guard\n  Protocol SHA256 OK | allow_cert=False | verified_inputs=12/12\n\n[3] Verify Zero-Fallback ExactMsg Credit & Bit-Exact Fast Inference Parity\n  Zero-fallback credit = 0 | Bit-exact FastInference grant parity (16UE & 32UE) = True\n\n[4] Recompute 10 Independent EESM Metrics from Raw Per-Episode Arrays\n  OK eesm_nom/SlotAligned_v7_Adapt.met: recomputed=0.99844 summary=0.99844\n  OK eesm_nom/SlotAligned_v7_Adapt.async: recomputed=0.64646 summary=0.64646\n  OK eesm_nom/NoVQ_v71_lam6.0_FullNoVQ.async: recomputed=0.60312 summary=0.60312\n  OK eesm_nom/Ext_RHC_LP_3Step.async: recomputed=0.43273 summary=0.43273\n  OK eesm_nom/Ext_RawState_LagPPO.met: recomputed=0.94375 summary=0.94375\n  OK eesm_nom_raw/SlotAligned_v7_Raw.met: recomputed=0.99375 summary=0.99375\n  OK eesm_nom_raw/Shield_RawSel_v7_Raw.met: recomputed=0.99219 summary=0.99219\n  OK eesm_olla_shock/SlotAligned_v7_Adapt.met: recomputed=0.97656 summary=0.97656\n  OK eesm_bler20/SlotAligned_v7_Adapt.met: recomputed=0.69063 summary=0.69063\n  OK eesm_congested_32ue/SlotAligned_v7_Adapt.met: recomputed=1.00000 summary=1.00000\n\n[5] Pre-Registered m=3 EESM Confirmatory Verdict: 2/3 (ALL=False)\n\nAUDIT: PASS"
+    },
+    {
+      "step": "audit_v7_2_standalone",
+      "returncode": 0,
+      "elapsed_seconds": 0.299,
+      "stdout": "AUDIT V7.2: PASS | prior_locks=standalone(cert16=19,v71=14) | v72_locks=19 | protocol_sha256=55a02d7cf60cfce4... | zfb_vq_eps=8880(0_fallbacks) | c99_32ue_max=195.20us(0_exceed) | heldconf_m4=4/4 (ALL=True)"
+    },
+    {
+      "step": "audit_v7_3_standalone",
+      "returncode": 0,
+      "elapsed_seconds": 0.319,
+      "stdout": "AUDIT V7.3: PASS | prior_locks=standalone(cert16=19,v71=14,v72=19) | v73_locks=19 | protocol_sha256=69d982c8fdbf4f92... | grant_parity_mismatches=0 | ProfA=SlotAligned_OARCv5_225p_VQ | ProfB=SlotAligned_OARCv5_225p_VQ | c99_32ue_max=(225p:195.82us,909p:37.04us) | confclean_m4=4/4 (ALL=True)"
+    },
+    {
+      "step": "regen_v7_3_figures_and_tables",
+      "returncode": 0,
+      "elapsed_seconds": 0.175,
+      "stdout": "GENERATED V7.3 FIGURES & TABLES: fig1_confclean64_and_parity_cpp17_frontier.svg, fig2_c99_225_909_latency_and_selector_profiles.svg, TABLES_V7_3_MAINTRACK_SINGLE_SLICE.md"
+    }
+  ]
+}

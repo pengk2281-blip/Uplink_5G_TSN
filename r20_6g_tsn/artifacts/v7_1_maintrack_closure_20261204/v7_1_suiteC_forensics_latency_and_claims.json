@@ -1,0 +1,798 @@
+{
+  "zero_fallback_credit_audit": {
+    "novq_v71_20runs_total_fallbacks": 0,
+    "flagship_v7_30ep_audit": {
+      "n_episodes_replayed": 30,
+      "n_seeds": 10,
+      "n_exact_mapped_success": 25315,
+      "n_multi_grant_timely": 248,
+      "n_fallback_ptr_used": 0,
+      "n_missing_map_error": 0,
+      "n_out_of_order_completed": 0,
+      "n_legacy_ptr_mismatches_eliminated": 2,
+      "zero_fallback_verified": true
+    }
+  },
+  "c09_per_seed_tier_audit": {
+    "n_noshield_strict_100pct": 10,
+    "n_shield_strict_100pct": 6,
+    "strict_100pct_matched_seeds": [
+      11,
+      44,
+      66,
+      77,
+      88,
+      99
+    ],
+    "non_strict_shield_seeds": [
+      22,
+      33,
+      55,
+      110
+    ],
+    "terminology_correction": "Rename C09 label from 'SameRawSel' to 'Identical Raw-Validation Selection Rule (_select_lex_val)', because 10/10 NoShield seeds achieved Tier-1 Strict_100pct on validation whereas only 6/10 Shield seeds achieved Tier-1 Strict_100pct (3 seeds fell back to Strict_92pct and seed 55 fell to min_shortfall_fallback — itself direct training-time evidence of shield addiction!).",
+    "all_10_seeds_comparison": {
+      "dev64_raw_met_diff": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 10,
+        "n_seeds_b": 10,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.040104,
+        "ci95_low": 0.011458,
+        "ci95_high": 0.079167,
+        "cohens_dz": 0.355,
+        "ep_win_tie_loss": "14/50/0",
+        "boot_p_raw": 0.001,
+        "boot_p_raw_str": "0.0010"
+      },
+      "cert16_raw_met_diff": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 10,
+        "n_seeds_b": 10,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.026563,
+        "ci95_low": 0.00625,
+        "ci95_high": 0.058333,
+        "cohens_dz": 0.345,
+        "ep_win_tie_loss": "12/52/0",
+        "boot_p_raw": 0.0014,
+        "boot_p_raw_str": "0.0014"
+      },
+      "cert16_cf_ovr_diff_shield_minus_noshield": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 10,
+        "n_seeds_b": 10,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.218158,
+        "ci95_low": 0.116924,
+        "ci95_high": 0.326334,
+        "cohens_dz": 4.867,
+        "ep_win_tie_loss": "64/0/0",
+        "boot_p_raw": 0.0,
+        "boot_p_raw_str": "< 1.0e-04"
+      },
+      "cert16_stress3_diff": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 10,
+        "n_seeds_b": 10,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.075,
+        "ci95_low": 0.042187,
+        "ci95_high": 0.113542,
+        "cohens_dz": 0.589,
+        "ep_win_tie_loss": "28/34/2",
+        "boot_p_raw": 0.0,
+        "boot_p_raw_str": "< 1.0e-04"
+      }
+    },
+    "strict_6_tier_matched_seeds_comparison": {
+      "dev64_raw_met_diff": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 6,
+        "n_seeds_b": 6,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.018229,
+        "ci95_low": 0.0,
+        "ci95_high": 0.044271,
+        "cohens_dz": 0.207,
+        "ep_win_tie_loss": "3/61/0",
+        "boot_p_raw": 0.1,
+        "boot_p_raw_str": "0.1000"
+      },
+      "cert16_raw_met_diff": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 6,
+        "n_seeds_b": 6,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.006076,
+        "ci95_low": 0.0,
+        "ci95_high": 0.014757,
+        "cohens_dz": 0.248,
+        "ep_win_tie_loss": "5/59/0",
+        "boot_p_raw": 0.0858,
+        "boot_p_raw_str": "0.0858"
+      },
+      "cert16_cf_ovr_diff_shield_minus_noshield": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 6,
+        "n_seeds_b": 6,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.08428,
+        "ci95_low": 0.057236,
+        "ci95_high": 0.108675,
+        "cohens_dz": 2.209,
+        "ep_win_tie_loss": "64/0/0",
+        "boot_p_raw": 0.0,
+        "boot_p_raw_str": "< 1.0e-04"
+      },
+      "cert16_stress3_diff": {
+        "method": "clustered_paired_bootstrap_percentile",
+        "n_seeds_a": 6,
+        "n_seeds_b": 6,
+        "n_episode_clusters": 64,
+        "n_boot": 10000,
+        "mean_diff": 0.059028,
+        "ci95_low": 0.03125,
+        "ci95_high": 0.092014,
+        "cohens_dz": 0.508,
+        "ep_win_tie_loss": "20/43/1",
+        "boot_p_raw": 0.0,
+        "boot_p_raw_str": "< 1.0e-04"
+      }
+    },
+    "per_seed_table": [
+      {
+        "seed": 11,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.70636,
+        "shield_rawsel_tier": "Strict_100pct_train_val",
+        "shield_rawsel_val_met": 1.0,
+        "shield_rawsel_val_aet": 0.76891,
+        "both_strict_100pct_tier": true,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.97396,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.99479,
+        "cert16_cf_ovr_noshield": 0.0009,
+        "cert16_cf_ovr_shield": 0.09676,
+        "cert16_stress3_noshield": 0.92708,
+        "cert16_stress3_shield": 0.85417
+      },
+      {
+        "seed": 22,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.73214,
+        "shield_rawsel_tier": "Strict_92pct_train_val",
+        "shield_rawsel_val_met": 0.91667,
+        "shield_rawsel_val_aet": 0.74074,
+        "both_strict_100pct_tier": false,
+        "dev64_raw_met_noshield": 0.99479,
+        "dev64_raw_met_shield": 0.92708,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.94792,
+        "cert16_cf_ovr_noshield": 0.00284,
+        "cert16_cf_ovr_shield": 0.49506,
+        "cert16_stress3_noshield": 0.90625,
+        "cert16_stress3_shield": 0.82292
+      },
+      {
+        "seed": 33,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.74516,
+        "shield_rawsel_tier": "Strict_92pct_train_val",
+        "shield_rawsel_val_met": 0.91667,
+        "shield_rawsel_val_aet": 0.7418,
+        "both_strict_100pct_tier": false,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.92708,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.95312,
+        "cert16_cf_ovr_noshield": 0.00164,
+        "cert16_cf_ovr_shield": 0.47558,
+        "cert16_stress3_noshield": 0.92187,
+        "cert16_stress3_shield": 0.8125
+      },
+      {
+        "seed": 44,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.74751,
+        "shield_rawsel_tier": "Strict_100pct_train_val",
+        "shield_rawsel_val_met": 1.0,
+        "shield_rawsel_val_aet": 0.7536,
+        "both_strict_100pct_tier": true,
+        "dev64_raw_met_noshield": 0.99479,
+        "dev64_raw_met_shield": 0.97917,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.98958,
+        "cert16_cf_ovr_noshield": 0.00359,
+        "cert16_cf_ovr_shield": 0.12234,
+        "cert16_stress3_noshield": 0.92708,
+        "cert16_stress3_shield": 0.86459
+      },
+      {
+        "seed": 55,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.73797,
+        "shield_rawsel_tier": "min_shortfall_fallback",
+        "shield_rawsel_val_met": 0.33333,
+        "shield_rawsel_val_aet": 0.71629,
+        "both_strict_100pct_tier": false,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.89062,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.90625,
+        "cert16_cf_ovr_noshield": 0.00154,
+        "cert16_cf_ovr_shield": 0.38284,
+        "cert16_stress3_noshield": 0.93229,
+        "cert16_stress3_shield": 0.80729
+      },
+      {
+        "seed": 66,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.72707,
+        "shield_rawsel_tier": "Strict_100pct_train_val",
+        "shield_rawsel_val_met": 1.0,
+        "shield_rawsel_val_aet": 0.78203,
+        "both_strict_100pct_tier": true,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.97917,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 1.0,
+        "cert16_cf_ovr_noshield": 0.00153,
+        "cert16_cf_ovr_shield": 0.0251,
+        "cert16_stress3_noshield": 0.92708,
+        "cert16_stress3_shield": 0.875
+      },
+      {
+        "seed": 77,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.72312,
+        "shield_rawsel_tier": "Strict_100pct_train_val",
+        "shield_rawsel_val_met": 1.0,
+        "shield_rawsel_val_aet": 0.76953,
+        "both_strict_100pct_tier": true,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.97917,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.99479,
+        "cert16_cf_ovr_noshield": 0.00109,
+        "cert16_cf_ovr_shield": 0.10145,
+        "cert16_stress3_noshield": 0.91146,
+        "cert16_stress3_shield": 0.84375
+      },
+      {
+        "seed": 88,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.73598,
+        "shield_rawsel_tier": "Strict_100pct_train_val",
+        "shield_rawsel_val_met": 1.0,
+        "shield_rawsel_val_aet": 0.77573,
+        "both_strict_100pct_tier": true,
+        "dev64_raw_met_noshield": 0.99479,
+        "dev64_raw_met_shield": 0.97917,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.99479,
+        "cert16_cf_ovr_noshield": 0.00418,
+        "cert16_cf_ovr_shield": 0.08303,
+        "cert16_stress3_noshield": 0.90104,
+        "cert16_stress3_shield": 0.84375
+      },
+      {
+        "seed": 99,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.72539,
+        "shield_rawsel_tier": "Strict_100pct_train_val",
+        "shield_rawsel_val_met": 1.0,
+        "shield_rawsel_val_aet": 0.71456,
+        "both_strict_100pct_tier": true,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.98958,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.98958,
+        "cert16_cf_ovr_noshield": 0.00172,
+        "cert16_cf_ovr_shield": 0.09002,
+        "cert16_stress3_noshield": 0.92187,
+        "cert16_stress3_shield": 0.88021
+      },
+      {
+        "seed": 110,
+        "noshield_rawsel_tier": "Strict_100pct_train_val",
+        "noshield_rawsel_val_met": 1.0,
+        "noshield_rawsel_val_aet": 0.73499,
+        "shield_rawsel_tier": "Strict_92pct_train_val",
+        "shield_rawsel_val_met": 0.91667,
+        "shield_rawsel_val_aet": 0.76013,
+        "both_strict_100pct_tier": false,
+        "dev64_raw_met_noshield": 1.0,
+        "dev64_raw_met_shield": 0.95833,
+        "cert16_raw_met_noshield": 1.0,
+        "cert16_raw_met_shield": 0.96354,
+        "cert16_cf_ovr_noshield": 0.00209,
+        "cert16_cf_ovr_shield": 0.33052,
+        "cert16_stress3_noshield": 0.91666,
+        "cert16_stress3_shield": 0.83855
+      }
+    ]
+  },
+  "cert16_bler20_ep2831_forensics": {
+    "episode_id": 2831,
+    "common_fail_count_cert16_bler20": 7,
+    "exogenous_single_ue_infeasible_count": 6,
+    "single_ue_dedicated_u0_rates_from_frozen_panel": {
+      "ep": 2831,
+      "exogenous_single_ue_physically_infeasible": false,
+      "min_plc_dedicated_u0_rate": 0.98,
+      "infeasible_ues": []
+    },
+    "zero_margin_knife_edge_fact": "UE 1 achieves exactly 245/250 = 0.98000 (5 misses = 100% of allowed episode budget!) even when given an uncontested dedicated U0 slot on every batch with ZERO other UEs in the cell.",
+    "plc_only_4ue_causal_edf_zero_vision_zero_async": {
+      "plc_ue_rates": {
+        "0": 0.996,
+        "1": 0.98,
+        "2": 0.984,
+        "3": 0.992
+      },
+      "all_plc_slas_met": true,
+      "n_u0_3plus_plc_contention_batches": 4,
+      "sample_u0_contention_batches": [
+        {
+          "batch": 8,
+          "plc_candidates": [
+            {
+              "ue": 0,
+              "rem_ms": 14.5,
+              "misses_so_far": 0
+            },
+            {
+              "ue": 3,
+              "rem_ms": 9.5,
+              "misses_so_far": 0
+            },
+            {
+              "ue": 2,
+              "rem_ms": 4.5,
+              "misses_so_far": 0
+            }
+          ],
+          "u0_winners": [
+            0,
+            3
+          ],
+          "pushed_to_u1": [
+            2
+          ]
+        },
+        {
+          "batch": 34,
+          "plc_candidates": [
+            {
+              "ue": 2,
+              "rem_ms": 14.5,
+              "misses_so_far": 1
+            },
+            {
+              "ue": 1,
+              "rem_ms": 9.5,
+              "misses_so_far": 0
+            },
+            {
+              "ue": 0,
+              "rem_ms": 4.5,
+              "misses_so_far": 0
+            }
+          ],
+          "u0_winners": [
+            2,
+            1
+          ],
+          "pushed_to_u1": [
+            0
+          ]
+        },
+        {
+          "batch": 281,
+          "plc_candidates": [
+            {
+              "ue": 1,
+              "rem_ms": 14.5,
+              "misses_so_far": 0
+            },
+            {
+              "ue": 0,
+              "rem_ms": 9.5,
+              "misses_so_far": 1
+            },
+            {
+              "ue": 3,
+              "rem_ms": 4.5,
+              "misses_so_far": 0
+            }
+          ],
+          "u0_winners": [
+            1,
+            0
+          ],
+          "pushed_to_u1": [
+            3
+          ]
+        },
+        {
+          "batch": 789,
+          "plc_candidates": [
+            {
+              "ue": 1,
+              "rem_ms": 14.5,
+              "misses_so_far": 3
+            },
+            {
+              "ue": 0,
+              "rem_ms": 9.5,
+              "misses_so_far": 1
+            },
+            {
+              "ue": 3,
+              "rem_ms": 4.5,
+              "misses_so_far": 1
+            }
+          ],
+          "u0_winners": [
+            1,
+            0
+          ],
+          "pushed_to_u1": [
+            3
+          ]
+        }
+      ]
+    },
+    "noncausal_edf_oracle_bnb_from_frozen_panel": {
+      "rg": "imp_high_bler_20pct",
+      "ep": 2831,
+      "met": 1.0,
+      "sf": 0.0,
+      "plc": 0.991,
+      "vis": 0.994,
+      "async": 0.8853893263342082,
+      "wue": 0.8493150684931506,
+      "plc_fail": 0,
+      "vis_fail": 0,
+      "plc_excess_frames": 0,
+      "vis_excess_frames": 0,
+      "comp_frac": 0.9727582292849035,
+      "p99_comp": 20.21206,
+      "plc_p99_surv": 14.927947,
+      "plc_p99_comp": 14.927947,
+      "prb": 0.5394367550941945
+    },
+    "plc_only_4ue_slack_tiebreak_counterfactual": {
+      "plc_ue_rates": {
+        "0": 1.0,
+        "1": 0.976,
+        "2": 0.984,
+        "3": 1.0
+      },
+      "all_plc_slas_met": false
+    },
+    "root_cause_verdict": "Zero-slack U0 contention knife-edge (245/250 = 98.00% even under uncontested dedicated U0): under 20% exogenous BLER, UE 1 already exhausts 100% of its 5-miss budget from exogenous HARQ triple-failures alone. In our 4-PLC-Only diagnostic (zero Vision, zero Async), EDF with accumulated-miss tie-breaking (-round(rem_ms,2), -missed_periods) just barely preserves UE 1 at 245/250 = 98.0% ({0: 0.996, 1: 0.980, 2: 0.984, 3: 0.992}), whereas pure slack-first ordering ({0: 1.000, 1: 0.976, 2: 0.984, 3: 1.000}) or full 16-UE scheduling (where Vision protected flows and neural score tie-breaks compete for the 2 U0 grants, including NonCausal_SLAFeasible_Oracle_BnB met=0.0) costs UE 1 a single U0 slot (244/250 = 97.6% < 98.0%). To preserve strict blind-confirmation integrity, frozen CERT16 is NOT modified; we report ep=2831 transparently as the sole zero-margin U0 contention/tie-breaking boundary among the 7 common-failure episodes."
+  },
+  "realtime_500us_latency_benchmark": {
+    "cpu_platform": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "python_version": "3.12.10",
+    "strict_slot_budget_us": 500.0,
+    "bit_exact_grant_parity": {
+      "16ue_nominal": {
+        "n_episodes_verified": 12,
+        "n_batches_verified": 12240,
+        "bit_exact_decision_trace_sha256_match": true,
+        "speedup_mean_x": 1.61,
+        "speedup_p99_x": 1.74
+      },
+      "32ue_congested": {
+        "n_episodes_verified": 12,
+        "n_batches_verified": 12240,
+        "bit_exact_decision_trace_sha256_match": true,
+        "speedup_mean_x": 1.77,
+        "speedup_p99_x": 1.83
+      }
+    },
+    "16ue_nominal": {
+      "OARCv5_Reference_Python": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 194.89,
+        "p50_us": 190.1,
+        "p95_us": 283.1,
+        "p99_us": 380.7,
+        "p99_9_us": 563.6,
+        "max_us": 805.0,
+        "exceed_500us_count": 31,
+        "exceed_500us_frac": 0.002533,
+        "p99_within_500us": true
+      },
+      "OARCv5_FastInference_BitExact": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 120.75,
+        "p50_us": 119.1,
+        "p95_us": 157.7,
+        "p99_us": 219.0,
+        "p99_9_us": 422.4,
+        "max_us": 684.2,
+        "exceed_500us_count": 4,
+        "exceed_500us_frac": 0.000327,
+        "p99_within_500us": true
+      },
+      "External_DeepMLP_LagPPO_VQ": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 327.07,
+        "p50_us": 313.1,
+        "p95_us": 513.8,
+        "p99_us": 651.7,
+        "p99_9_us": 899.3,
+        "max_us": 1575.4,
+        "exceed_500us_count": 743,
+        "exceed_500us_frac": 0.060703,
+        "p99_within_500us": false
+      },
+      "Ext_RawState_LagPPO": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 249.68,
+        "p50_us": 239.6,
+        "p95_us": 451.5,
+        "p99_us": 570.1,
+        "p99_9_us": 756.7,
+        "max_us": 1125.4,
+        "exceed_500us_count": 322,
+        "exceed_500us_frac": 0.026307,
+        "p99_within_500us": false
+      },
+      "Ext_RHC_LP_3Step": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 237.3,
+        "p50_us": 228.4,
+        "p95_us": 372.4,
+        "p99_us": 474.0,
+        "p99_9_us": 671.8,
+        "max_us": 954.9,
+        "exceed_500us_count": 87,
+        "exceed_500us_frac": 0.007108,
+        "p99_within_500us": true
+      }
+    },
+    "32ue_congested": {
+      "OARCv5_Reference_Python": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 364.34,
+        "p50_us": 361.9,
+        "p95_us": 481.6,
+        "p99_us": 579.7,
+        "p99_9_us": 952.9,
+        "max_us": 2930.4,
+        "exceed_500us_count": 407,
+        "exceed_500us_frac": 0.033252,
+        "p99_within_500us": false
+      },
+      "OARCv5_FastInference_BitExact": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 206.33,
+        "p50_us": 202.9,
+        "p95_us": 258.7,
+        "p99_us": 316.2,
+        "p99_9_us": 804.9,
+        "max_us": 2955.9,
+        "exceed_500us_count": 19,
+        "exceed_500us_frac": 0.001552,
+        "p99_within_500us": true
+      },
+      "External_DeepMLP_LagPPO_VQ": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 657.15,
+        "p50_us": 633.2,
+        "p95_us": 1012.4,
+        "p99_us": 1265.8,
+        "p99_9_us": 1897.6,
+        "max_us": 5107.7,
+        "exceed_500us_count": 10051,
+        "exceed_500us_frac": 0.82116,
+        "p99_within_500us": false
+      },
+      "Ext_RawState_LagPPO": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 511.83,
+        "p50_us": 497.6,
+        "p95_us": 815.6,
+        "p99_us": 1011.2,
+        "p99_9_us": 1392.6,
+        "max_us": 4699.9,
+        "exceed_500us_count": 6036,
+        "exceed_500us_frac": 0.493137,
+        "p99_within_500us": false
+      },
+      "Ext_RHC_LP_3Step": {
+        "n_batches": 12240,
+        "budget_us": 500.0,
+        "mean_us": 518.38,
+        "p50_us": 498.5,
+        "p95_us": 811.2,
+        "p99_us": 1001.5,
+        "p99_9_us": 1485.6,
+        "max_us": 3901.7,
+        "exceed_500us_count": 6080,
+        "exceed_500us_frac": 0.496732,
+        "p99_within_500us": false
+      }
+    }
+  },
+  "baseline_parity_table": [
+    {
+      "arm": "SlotAligned_v7_Adapt (Flagship)",
+      "family": "Proposed VQ + Slot-Aligned Safe RL",
+      "params": 225,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "ZeroFallbackExactMsg + beta_u1=0.25",
+      "uses_vq": true,
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": true,
+      "deploy_shield": "Adaptive r:3->5 (0.21% CERT ovr)"
+    },
+    {
+      "arm": "NoVQ_v71_lam6.0 / lam8.0 (New Clean Ablation)",
+      "family": "True Same-Collector NoVQ Ablation",
+      "params": 225,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "ZeroFallbackExactMsg + beta_u1=0.25 (100% matched!)",
+      "uses_vq": false,
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": true,
+      "deploy_shield": "Adaptive r:3->5 (and Raw unshielded)"
+    },
+    {
+      "arm": "NoVQ_lam2.2..8.0 (Frozen v7 Pareto)",
+      "family": "Legacy AsymCollector NoVQ Sweep",
+      "params": 225,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "AsymCredit + beta_u1=0.0",
+      "uses_vq": false,
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": true,
+      "deploy_shield": "Adaptive r:3->5 (and Raw unshielded)"
+    },
+    {
+      "arm": "External_DeepMLP_10s_VQ / NoVQ60",
+      "family": "Higher-Capacity Same-Frontend DRL",
+      "params": 909,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "Immediate textbook Lag-PPO (no ExactMsg / beta_u1)",
+      "uses_vq": "Both (VQ & NoVQ6.0)",
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": true,
+      "deploy_shield": "Adaptive r:3->5 (and Raw unshielded)"
+    },
+    {
+      "arm": "Ext_RawState_LagPPO (New Independent DRL)",
+      "family": "Genuinely Independent Raw-State DRL",
+      "params": 867,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "Immediate textbook Lag-PPO",
+      "uses_vq": false,
+      "uses_oarc_v5_frontend": false,
+      "uses_18d_tsn_features": false,
+      "deploy_shield": "None (pure raw 8D wireless state)"
+    },
+    {
+      "arm": "Ext_RHC_LP_3Step (New Independent Optimizer)",
+      "family": "Genuinely Independent Multi-Step LP Relaxation",
+      "params": 3,
+      "seeds": 1,
+      "train_budget_eps_per_seed": 160,
+      "collector_credit": "3-batch (15ms) LP relaxation + PRB rounding",
+      "uses_vq": false,
+      "uses_oarc_v5_frontend": false,
+      "uses_18d_tsn_features": false,
+      "deploy_shield": "None (raw BSR/TTD/CQI/HARQ/SLA-deficit)"
+    },
+    {
+      "arm": "LinearIdx_v7_Adapt",
+      "family": "Equal-Frontend Linear Index Policy",
+      "params": 55,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "CEM-ES direct episode return",
+      "uses_vq": true,
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": true,
+      "deploy_shield": "Adaptive r:3->5 (and Raw unshielded)"
+    },
+    {
+      "arm": "FixedPLCPrio_LearnedRes",
+      "family": "Hard PLC Priority + Learned Vision/Async Residual",
+      "params": 225,
+      "seeds": 10,
+      "train_budget_eps_per_seed": 960,
+      "collector_credit": "ZeroFallbackExactMsg + beta_u1=0.25",
+      "uses_vq": true,
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": true,
+      "deploy_shield": "Hard PLC + Adaptive r:3->5"
+    },
+    {
+      "arm": "CausalExact1Batch_BnB_v2",
+      "family": "Myopic Single-Batch Exact Combinatorial B&B",
+      "params": 4,
+      "seeds": 1,
+      "train_budget_eps_per_seed": 160,
+      "collector_credit": "TRAIN-160 grid search",
+      "uses_vq": true,
+      "uses_oarc_v5_frontend": true,
+      "uses_18d_tsn_features": false,
+      "deploy_shield": "Adaptive r:3->5"
+    }
+  ],
+  "negative_results_ledger": [
+    {
+      "id": "NR-1",
+      "finding": "Frozen CERT16 Global12 = 10/12 (`ALL_V7_CONFIRMATORY_PASS = False`)",
+      "numbers": "C02 vs LinearIdx AET +1.01 pp (raw p=0.0315, Holm p=0.0630); C08 Adapt vs FixedR3 3-Stress +1.09 pp (p=0.3605)",
+      "paper_treatment": "Disclosed in Abstract/Main Table; Adaptive barrier downgraded from 'stress-improving core claim' to low-intervention safeguard."
+    },
+    {
+      "id": "NR-2",
+      "finding": "`FixedPLCPrio_LearnedRes` achieves higher 3-Stress than Flagship",
+      "numbers": "CERT16 3-Stress: FixedPLC 93.12% vs Flagship 91.93% (+1.20 pp); AET: Flagship 74.20% vs FixedPLC 72.18% (+2.02 pp)",
+      "paper_treatment": "Presented explicitly as a safety-vs-efficiency operating choice on the Pareto frontier (no composite score)."
+    },
+    {
+      "id": "NR-3",
+      "finding": "`External_DeepMLP_LagPPO_VQ` (909 params) leads on Panel-2 continuous PHY SLA metrics",
+      "numbers": "CERT16 m0 OLLA: DeepMLP 89.69% vs Flagship 86.41%; LDPC OLLA: 94.06% vs 91.25%; In-Dist AET: Flagship 74.20% vs DeepMLP 73.33% (+0.87 pp); 3-Stress: Flagship 91.93% vs DeepMLP 87.76% (+4.17 pp, p=0.0035)",
+      "paper_treatment": "Reported directly: higher-capacity MLP trades nominal AET and 2x inference cost for stronger continuous-PHY margin."
+    },
+    {
+      "id": "NR-4",
+      "finding": "Exogenous `BLER20` (83.59%) and legacy `min_mcs=5` (67.97%) remain hard physical regimes",
+      "numbers": "6/7 CERT16 BLER20 common-fail episodes are single-UE physically infeasible; 1/7 (ep=2831) is a zero-slack multi-PLC U0 tie-breaking boundary.",
+      "paper_treatment": "Dedicated Scope & Limitations paragraph + Proposition 6 analytical gap disclosure."
+    },
+    {
+      "id": "NR-5",
+      "finding": "Low-penalty `NoVQ_lam2.2` matches Flagship AET (74.18% vs 74.20%) if deploy shield is allowed to carry safety",
+      "numbers": "CERT16 NoVQ_lam2.2: 74.18% AET, 99.90% Shielded Met, but Raw Met collapses to 73.85% (502/1920 slips) with 3.39% override (16x Flagship 0.21%); under IndepEESM Raw, SameColl NoVQ_v71_lam6.0 drops to 59.38% vs Flagship 99.38% (+40.00 pp).",
+      "paper_treatment": "Sharpens core claim: VQ improves the efficiency-autonomy frontier (simultaneous 100% Raw SLA + high AET + 0.21% override), NOT unconditional AET dominance."
+    },
+    {
+      "id": "NR-6",
+      "finding": "`C09` `Shield x RawSel` achieved Tier-1 Strict_100% validation in only 6/10 seeds (vs 10/10 for `NoShield`)",
+      "numbers": "All 10 seeds CERT16 Raw: 100.00% vs 97.34% (+2.66 pp), Override: 0.21% vs 22.03%; Strict-6 tier-matched subset: Raw 100.00% vs 99.39%, Override 0.22% vs 8.65% (39x), 3-Stress 91.93% vs 86.02% (+5.90 pp).",
+      "paper_treatment": "Renamed from 'SameRawSel' to 'Identical Raw-Validation Selection Rule' with both 10-seed and 6-seed tier-matched decompositions reported."
+    }
+  ],
+  "elapsed_seconds": 95.11
+}

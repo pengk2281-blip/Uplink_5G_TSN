@@ -43,3 +43,28 @@ archive/reorganization/20261123_multistation_reference/records.zip
 tmp/
 .research_scratch/
 r20_6g_tsn/research_runtime/
+
+# Compiled native C99 / C++17 binaries (rebuilt from tracked .h/.c/.cpp sources).
+r20_6g_tsn/std_rl/c_kernel/*.dll
+r20_6g_tsn/std_rl/c_kernel/*.so
+r20_6g_tsn/std_rl/c_kernel/*.exe
+r20_6g_tsn/std_rl/c_kernel/indep_nr_tsn_stack_sim*
+!r20_6g_tsn/std_rl/c_kernel/*.cpp
+!r20_6g_tsn/std_rl/c_kernel/*.c
+!r20_6g_tsn/std_rl/c_kernel/*.h
+
+# Pre-v6 bulk exploratory episode dumps stay preserved locally on disk without bloating git;
+# all tracked v4..v5.3 evidence and all v6..v7.3.1 locked artifact bundles are tracked in git.
+r20_6g_tsn/artifacts/*
+!r20_6g_tsn/artifacts/v6_hardened_dev64_20261201/
+!r20_6g_tsn/artifacts/v6_1_refined_dev64_20261202/
+!r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/
+!r20_6g_tsn/artifacts/v7_cert16_final_20261203/
+!r20_6g_tsn/artifacts/v7_1_maintrack_closure_20261204/
+!r20_6g_tsn/artifacts/v7_2_maintrack_final_20261204/
+!r20_6g_tsn/artifacts/v7_3_maintrack_surgical_closure_20261205/
+!r20_6g_tsn/artifacts/v7_3_1_postclosure_patch_20261205/
+
+# Local private review notes kept on disk out of public commit history.
+docs/5G-TSN_*.md
+docs/5G_6G*.pdf
