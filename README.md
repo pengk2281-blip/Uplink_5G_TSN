@@ -2,12 +2,12 @@
 
 项目研究工业设备共用上行资源时，基站怎样利用已知的服务历史分配授权，使消息按期通过 TSN 出口到达接收端。
 
-## 评审与复现入口（`CERT16` 唯一主盲测基准 + `v7.1..v7.3.1` 全链路 `291/291` SHA-256 锁）
+## 评审与复现入口（`CERT16` 唯一主盲测基准 + `v7.1..v7.4` 全链路 `301/301` SHA-256 锁）
 
-- [外部评审指南](REVIEWER_GUIDE.md)：三分钟核查路径、`CERT16` 唯一主盲测确认基准（`10/12` Holm）与 `v7.1..v7.3.1` 定向复现/负面结果总账。
-- [`v7.3.1` 主基准锚定图表与单切片总表](docs/figures_v7_3_1_final/README.md) · [`v7.3` 硬实时 C99 与运行点图表](docs/figures_v7_3_maintrack/README.md) · [`v7 CERT16` 27 臂盲测图包](docs/figures_v7_cert16/README.md)。
-- [跨平台独立复现与洁净室源码核验指南](REPRODUCE_V7.md)：零第三方 pip 依赖、源码编译 ISO C99/C++17、五代只读审计与鲜活仿真复现。
-- [论文状态](PAPER_STATUS.md)：程序与 `291/291` 锁证据链已封板，6 页 IEEE ICC / GLOBECOM 正文待按最新锁定证据撰写。
+- [外部评审指南](REVIEWER_GUIDE.md)：三分钟核查路径、`CERT16` 唯一主盲测确认基准（`10/12` Holm）与 `v7.1..v7.4` 纯 RL 增益、非发散 `5s` QMIX 及显式帕累托总账。
+- [**`v7.4` 6 页 IEEE ICC / GLOBECOM 最终图表与三表总包**](docs/figures_v7_4_icc_final/README.md) · [`v7.3.1` 历史锚定表](docs/figures_v7_3_1_final/README.md) · [`v7 CERT16` 27 臂盲测图包](docs/figures_v7_cert16/README.md)。
+- [跨平台独立复现与洁净室源码核验指南](REPRODUCE_V7.md)：零第三方 pip 依赖、源码编译 ISO C99/C++17、六代只读审计与鲜活仿真复现。
+- [论文状态](PAPER_STATUS.md)：程序与 `301/301` 锁证据链已封板，6 页 IEEE ICC / GLOBECOM 正文待按最新锁定证据撰写。
 
 ## 从这里开始
 
