@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="445" viewBox="0 0 960 445">
-<defs><style>text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1f2937; }.title { font-size: 12.8px; font-weight: 700; }.subtitle { font-size: 9.4px; fill: #4b5563; }.axis-lbl { font-size: 9.8px; font-weight: 600; }.tick { font-size: 8.5px; fill: #374151; }.small { font-size: 8.0px; fill: #4b5563; }.grid { stroke: #e5e7eb; stroke-width: 1; }.axis { stroke: #374151; stroke-width: 1.2; }</style></defs>
+<defs><style>text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1f2937; }.title { font-size: 12.6px; font-weight: 700; }.subtitle { font-size: 9.3px; fill: #4b5563; }.axis-lbl { font-size: 9.7px; font-weight: 600; }.tick { font-size: 8.5px; fill: #374151; }.small { font-size: 8.0px; fill: #4b5563; }.grid { stroke: #e5e7eb; stroke-width: 1; }.axis { stroke: #374151; stroke-width: 1.2; }</style></defs>
 <rect x="0" y="0" width="960" height="445" fill="#ffffff"/>
-<text x="480.0" y="23" text-anchor="middle" class="title">Virgin Blind Confirmation (cert[2832..2895]): Proposed VQ-RL vs. Competing Baselines &amp; Boundaries</text>
-<text x="480.0" y="40" text-anchor="middle" class="subtitle">(a) 16-UE Nominal Async Timely Rate &amp; SLA; (b) Multi-Scale, Multi-Cell ICI, PLC-Heavy, &amp; EESM-BLER20 Trade-Offs</text>
-<line x1="186.0" y1="68" x2="186.0" y2="390" class="grid"/>
-<text x="186.0" y="405" text-anchor="middle" class="tick">50%</text>
-<line x1="258.8" y1="68" x2="258.8" y2="390" class="grid"/>
-<text x="258.8" y="405" text-anchor="middle" class="tick">60%</text>
-<line x1="331.6" y1="68" x2="331.6" y2="390" class="grid"/>
-<text x="331.6" y="405" text-anchor="middle" class="tick">70%</text>
-<line x1="404.3" y1="68" x2="404.3" y2="390" class="grid"/>
-<text x="404.3" y="405" text-anchor="middle" class="tick">80%</text>
-<line x1="186" y1="68" x2="186" y2="390" class="axis"/>
-<line x1="186" y1="390" x2="448" y2="390" class="axis"/>
-<text x="317.0" y="424" text-anchor="middle" class="axis-lbl">(a) 16-UE Async Timely Rate (%) [SLA Annotated]</text>
-<rect x="186.0" y="76.5" width="189.8" height="23.3" fill="#1d4ed8" rx="2"/>
-<text x="180.0" y="91.1" text-anchor="end" class="tick">VQ-RL Backstop (Deploy)</text>
-<text x="379.8" y="91.1" class="small">76.1% (100% SLA)</text>
-<rect x="186.0" y="116.7" width="189.9" height="23.3" fill="#2563eb" rx="2"/>
-<text x="180.0" y="131.4" text-anchor="end" class="tick">VQ-RL Raw (0% Override)</text>
-<text x="379.9" y="131.4" class="small">76.1% (100% SLA)</text>
-<rect x="186.0" y="157.0" width="186.5" height="23.3" fill="#7c3aed" rx="2"/>
-<text x="180.0" y="171.6" text-anchor="end" class="tick">[Abl.] HardPLC + 225p RL</text>
-<text x="376.5" y="171.6" class="small">75.6% (100% SLA)</text>
-<rect x="186.0" y="197.2" width="162.1" height="23.3" fill="#059669" rx="2"/>
-<text x="180.0" y="211.9" text-anchor="end" class="tick">LinearIdx 40p CEM-RL</text>
-<text x="352.1" y="211.9" class="small">72.3% (100% SLA)</text>
-<rect x="186.0" y="237.5" width="155.9" height="23.3" fill="#0891b2" rx="2"/>
-<text x="180.0" y="252.1" text-anchor="end" class="tick">Myopic Exact 1-Batch B&amp;B</text>
-<text x="345.9" y="252.1" class="small">71.4% (100% SLA)</text>
-<rect x="186.0" y="277.7" width="142.3" height="23.3" fill="#d97706" rx="2"/>
-<text x="180.0" y="292.4" text-anchor="end" class="tick">Matched NoVQ-RL (lam=6)</text>
-<text x="332.3" y="292.4" class="small">69.5% (100% SLA)</text>
-<rect x="186.0" y="318.0" width="128.4" height="23.3" fill="#dc2626" rx="2"/>
-<text x="180.0" y="332.6" text-anchor="end" class="tick">5s-QMIX + Equal Shell</text>
-<text x="318.4" y="332.6" class="small">67.6% (100% SLA)</text>
-<rect x="186.0" y="358.2" width="91.1" height="23.3" fill="#6b7280" rx="2"/>
-<text x="180.0" y="372.9" text-anchor="end" class="tick">FixedPLC + Pure VQ-DPP</text>
-<text x="281.1" y="372.9" class="small">62.5% (100% SLA)</text>
+<text x="480.0" y="23" text-anchor="middle" class="title">Held-Out Blind Evaluation (N=64 Episodes, 10 Seeds): Proposed VQ-RL vs. Baselines &amp; Boundaries</text>
+<text x="480.0" y="40" text-anchor="middle" class="subtitle">(a) 16-UE Nominal Async Timely Rate &amp; Protected SLA; (b) Stress, Multi-Cell ICI, PLC-Heavy, &amp; EESM-BLER20 Trade-Offs</text>
+<line x1="190.0" y1="68" x2="190.0" y2="390" class="grid"/>
+<text x="190.0" y="405" text-anchor="middle" class="tick">50%</text>
+<line x1="261.7" y1="68" x2="261.7" y2="390" class="grid"/>
+<text x="261.7" y="405" text-anchor="middle" class="tick">60%</text>
+<line x1="333.3" y1="68" x2="333.3" y2="390" class="grid"/>
+<text x="333.3" y="405" text-anchor="middle" class="tick">70%</text>
+<line x1="405.0" y1="68" x2="405.0" y2="390" class="grid"/>
+<text x="405.0" y="405" text-anchor="middle" class="tick">80%</text>
+<line x1="190" y1="68" x2="190" y2="390" class="axis"/>
+<line x1="190" y1="390" x2="448" y2="390" class="axis"/>
+<text x="319.0" y="424" text-anchor="middle" class="axis-lbl">(a) 16-UE Async Timely Rate (%) [SLA Annotated]</text>
+<rect x="190.0" y="76.5" width="187.0" height="23.3" fill="#2563eb" rx="2"/>
+<text x="184.0" y="91.1" text-anchor="end" class="tick">Proposed VQ-RL (Pure Raw)</text>
+<text x="381.0" y="91.1" class="small">76.1% (100% SLA)</text>
+<rect x="190.0" y="116.7" width="186.9" height="23.3" fill="#1d4ed8" rx="2"/>
+<text x="184.0" y="131.4" text-anchor="end" class="tick">Proposed VQ-RL + Backstop</text>
+<text x="380.9" y="131.4" class="small">76.1% (100% SLA)</text>
+<rect x="190.0" y="157.0" width="183.7" height="23.3" fill="#7c3aed" rx="2"/>
+<text x="184.0" y="171.6" text-anchor="end" class="tick">[Abl.] Hard-PLC + 225p RL</text>
+<text x="377.7" y="171.6" class="small">75.6% (100% SLA)</text>
+<rect x="190.0" y="197.2" width="159.6" height="23.3" fill="#059669" rx="2"/>
+<text x="184.0" y="211.9" text-anchor="end" class="tick">40p Linear CEM-RL</text>
+<text x="353.6" y="211.9" class="small">72.3% (100% SLA)</text>
+<rect x="190.0" y="237.5" width="153.5" height="23.3" fill="#0891b2" rx="2"/>
+<text x="184.0" y="252.1" text-anchor="end" class="tick">Myopic Exact 1-Batch B&amp;B</text>
+<text x="347.5" y="252.1" class="small">71.4% (100% SLA)</text>
+<rect x="190.0" y="277.7" width="140.1" height="23.3" fill="#d97706" rx="2"/>
+<text x="184.0" y="292.4" text-anchor="end" class="tick">Matched NoVQ-RL (lam=6)</text>
+<text x="334.1" y="292.4" class="small">69.5% (100% SLA)</text>
+<rect x="190.0" y="318.0" width="126.4" height="23.3" fill="#dc2626" rx="2"/>
+<text x="184.0" y="332.6" text-anchor="end" class="tick">5s 2-Tier QMIX + Shell</text>
+<text x="320.4" y="332.6" class="small">67.6% (100% SLA)</text>
+<rect x="190.0" y="358.2" width="89.7" height="23.3" fill="#6b7280" rx="2"/>
+<text x="184.0" y="372.9" text-anchor="end" class="tick">Hard-PLC + Pure VQ-DPP</text>
+<text x="283.7" y="372.9" class="small">62.5% (100% SLA)</text>
 <line x1="542" y1="363.8" x2="938" y2="363.8" class="grid"/>
 <text x="536" y="366.8" text-anchor="end" class="tick">50%</text>
 <line x1="542" y1="285.2" x2="938" y2="285.2" class="grid"/>
@@ -49,37 +49,37 @@
 <line x1="542" y1="86" x2="542" y2="390" class="axis"/>
 <line x1="542" y1="390" x2="938" y2="390" class="axis"/>
 <text x="740.0" y="424" text-anchor="middle" class="axis-lbl">(b) Protected SLA (%) Across Stress &amp; Boundary Regimes</text>
-<rect x="542" y="62" width="9" height="9" fill="#1d4ed8" rx="2"/>
-<text x="554" y="70" class="small">VQ-RL Backstop</text>
-<rect x="641" y="62" width="9" height="9" fill="#60a5fa" rx="2"/>
-<text x="653" y="70" class="small">VQ-RL Raw</text>
+<rect x="542" y="62" width="9" height="9" fill="#60a5fa" rx="2"/>
+<text x="554" y="70" class="small">VQ-RL Raw</text>
+<rect x="641" y="62" width="9" height="9" fill="#1d4ed8" rx="2"/>
+<text x="653" y="70" class="small">VQ-RL Backstop</text>
 <rect x="740" y="62" width="9" height="9" fill="#059669" rx="2"/>
-<text x="752" y="70" class="small">LinearIdx 40p</text>
+<text x="752" y="70" class="small">40p Linear RL</text>
 <rect x="839" y="62" width="9" height="9" fill="#6b7280" rx="2"/>
-<text x="851" y="70" class="small">FixedPLC Rule</text>
+<text x="851" y="70" class="small">Hard-PLC Rule</text>
 <text x="581.6" y="405" text-anchor="middle" class="tick">Cong-32UE</text>
-<rect x="552.7" y="101.7" width="13.2" height="288.3" fill="#1d4ed8"/>
-<rect x="567.8" y="101.7" width="13.2" height="288.3" fill="#60a5fa"/>
+<rect x="552.7" y="101.7" width="13.2" height="288.3" fill="#60a5fa"/>
+<rect x="567.8" y="101.7" width="13.2" height="288.3" fill="#1d4ed8"/>
 <rect x="582.8" y="101.7" width="13.2" height="288.3" fill="#059669"/>
 <rect x="597.9" y="101.7" width="13.2" height="288.3" fill="#6b7280"/>
 <text x="660.8" y="405" text-anchor="middle" class="tick">PLC-Heavy</text>
-<rect x="631.9" y="103.4" width="13.2" height="286.6" fill="#1d4ed8"/>
-<rect x="647.0" y="106.6" width="13.2" height="283.4" fill="#60a5fa"/>
+<rect x="631.9" y="106.6" width="13.2" height="283.4" fill="#60a5fa"/>
+<rect x="647.0" y="103.4" width="13.2" height="286.6" fill="#1d4ed8"/>
 <rect x="662.0" y="105.0" width="13.2" height="285.0" fill="#059669"/>
 <rect x="677.1" y="142.7" width="13.2" height="247.3" fill="#6b7280"/>
 <text x="740.0" y="405" text-anchor="middle" class="tick">MultiCell-ICI</text>
-<rect x="711.1" y="109.1" width="13.2" height="280.9" fill="#1d4ed8"/>
-<rect x="726.2" y="114.8" width="13.2" height="275.2" fill="#60a5fa"/>
+<rect x="711.1" y="114.8" width="13.2" height="275.2" fill="#60a5fa"/>
+<rect x="726.2" y="109.1" width="13.2" height="280.9" fill="#1d4ed8"/>
 <rect x="741.2" y="128.7" width="13.2" height="261.3" fill="#059669"/>
 <rect x="756.3" y="118.1" width="13.2" height="271.9" fill="#6b7280"/>
 <text x="819.2" y="405" text-anchor="middle" class="tick">EESM-OLLA</text>
-<rect x="790.3" y="112.4" width="13.2" height="277.6" fill="#1d4ed8"/>
-<rect x="805.4" y="107.5" width="13.2" height="282.5" fill="#60a5fa"/>
+<rect x="790.3" y="107.5" width="13.2" height="282.5" fill="#60a5fa"/>
+<rect x="805.4" y="112.4" width="13.2" height="277.6" fill="#1d4ed8"/>
 <rect x="820.4" y="121.4" width="13.2" height="268.6" fill="#059669"/>
 <rect x="835.5" y="118.1" width="13.2" height="271.9" fill="#6b7280"/>
 <text x="898.4" y="405" text-anchor="middle" class="tick">EESM-BLER20</text>
-<rect x="869.5" y="224.6" width="13.2" height="165.4" fill="#1d4ed8"/>
-<rect x="884.6" y="206.6" width="13.2" height="183.4" fill="#60a5fa"/>
+<rect x="869.5" y="206.6" width="13.2" height="183.4" fill="#60a5fa"/>
+<rect x="884.6" y="224.6" width="13.2" height="165.4" fill="#1d4ed8"/>
 <rect x="899.6" y="257.3" width="13.2" height="132.7" fill="#059669"/>
 <rect x="914.7" y="240.9" width="13.2" height="149.1" fill="#6b7280"/>
 </svg>
