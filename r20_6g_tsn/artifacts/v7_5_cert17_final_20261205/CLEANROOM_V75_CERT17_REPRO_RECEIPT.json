@@ -1,0 +1,15 @@
+{
+  "receipt": "CLEANROOM_V75_CERT17_REPRO_RECEIPT",
+  "scope_statement": "Verifies from-source native C99/C++17 compilation and live Python/C++17 simulation reproducibility on CERT17 [2832..2895] (NOT full multi-hour training re-execution).",
+  "utc_verified": "2026-12-05T11:43:55Z",
+  "prior_locks_verified": 301,
+  "cpp17_cleanroom_build": {
+    "platform": "Linux",
+    "cpp17_exe": "/tmp/tmpa8sh36ti/indep_nr_tsn_stack_sim_v74_clean",
+    "gpp_flags": "-std=c++17 -O3 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror"
+  },
+  "python_live_16ep_cert17_sla_s11": 1.0,
+  "cpp17_live_10seed_64ep_cert17_async": 0.76718,
+  "locked_summary_cert17_async": 0.76718,
+  "max_abs_deviation": 0.0
+}

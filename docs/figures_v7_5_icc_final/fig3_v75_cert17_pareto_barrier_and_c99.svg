@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="435" viewBox="0 0 950 435">
+<defs><style>text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1f2937; }.title { font-size: 12.8px; font-weight: 700; }.subtitle { font-size: 9.4px; fill: #4b5563; }.axis-lbl { font-size: 9.8px; font-weight: 600; }.tick { font-size: 8.5px; fill: #374151; }.small { font-size: 8.0px; fill: #4b5563; }.grid { stroke: #e5e7eb; stroke-width: 1; }.axis { stroke: #374151; stroke-width: 1.2; }</style></defs>
+<rect x="0" y="0" width="950" height="435" fill="#ffffff"/>
+<text x="475.0" y="23" text-anchor="middle" class="title">Explicit 2D Efficiency-Stress Trade-Off (cert[2832..2895]) &amp; Pure C99 Inference-Kernel Latency</text>
+<text x="475.0" y="40" text-anchor="middle" class="subtitle">(a) Nominal Async Timely Rate vs. 3-Stress SLA (Pareto Trade-Off); (b) Pure C99 Scheduling Kernel Latency (&lt; 500 us)</text>
+<line x1="98.9" y1="70" x2="98.9" y2="376" class="grid"/>
+<text x="98.9" y="391" text-anchor="middle" class="tick">58%</text>
+<line x1="191.7" y1="70" x2="191.7" y2="376" class="grid"/>
+<text x="191.7" y="391" text-anchor="middle" class="tick">64%</text>
+<line x1="284.5" y1="70" x2="284.5" y2="376" class="grid"/>
+<text x="284.5" y="391" text-anchor="middle" class="tick">70%</text>
+<line x1="377.2" y1="70" x2="377.2" y2="376" class="grid"/>
+<text x="377.2" y="391" text-anchor="middle" class="tick">76%</text>
+<line x1="439.1" y1="70" x2="439.1" y2="376" class="grid"/>
+<text x="439.1" y="391" text-anchor="middle" class="tick">80%</text>
+<line x1="68" y1="343.4" x2="470" y2="343.4" class="grid"/>
+<text x="62" y="346.4" text-anchor="end" class="tick">60%</text>
+<line x1="68" y1="278.3" x2="470" y2="278.3" class="grid"/>
+<text x="62" y="281.3" text-anchor="end" class="tick">70%</text>
+<line x1="68" y1="213.2" x2="470" y2="213.2" class="grid"/>
+<text x="62" y="216.2" text-anchor="end" class="tick">80%</text>
+<line x1="68" y1="148.1" x2="470" y2="148.1" class="grid"/>
+<text x="62" y="151.1" text-anchor="end" class="tick">90%</text>
+<line x1="68" y1="83.0" x2="470" y2="83.0" class="grid"/>
+<text x="62" y="86.0" text-anchor="end" class="tick">100%</text>
+<line x1="68" y1="70" x2="68" y2="376" class="axis"/>
+<line x1="68" y1="376" x2="470" y2="376" class="axis"/>
+<text x="269.0" y="409" text-anchor="middle" class="axis-lbl">(a) Nominal Async Timely Rate (%)</text>
+<circle cx="378.4" cy="160.3" r="5.4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="378.7" cy="171.5" r="5.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="371.5" cy="147.8" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="364.9" cy="368.9" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="277.5" cy="155.2" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="319.6" cy="200.7" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="168.8" cy="174.6" r="4.2" fill="#6b7280" stroke="#ffffff" stroke-width="1.0"/>
+<circle cx="306.4" cy="181.4" r="4.2" fill="#0891b2" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="378.4" y1="160.3" x2="352.9" y2="131.9" stroke="#1d4ed8" stroke-width="0.7" opacity="0.55"/>
+<text x="352.9" y="134.9" text-anchor="end" font-size="7.8" font-weight="600" fill="#1d4ed8">VQ-RL Backstop (Deploy)</text>
+<line x1="378.7" y1="171.5" x2="378.7" y2="192.5" stroke="#2563eb" stroke-width="0.7" opacity="0.55"/>
+<text x="378.7" y="195.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#2563eb">VQ-RL Raw (0% Ovr)</text>
+<line x1="371.5" y1="147.8" x2="357.7" y2="111.5" stroke="#7c3aed" stroke-width="0.7" opacity="0.55"/>
+<text x="357.7" y="114.5" text-anchor="end" font-size="7.8" font-weight="600" fill="#7c3aed">[Abl.] HardPLC+RL</text>
+<line x1="364.9" y1="368.9" x2="359.6" y2="352.9" stroke="#f59e0b" stroke-width="0.7" opacity="0.55"/>
+<text x="359.6" y="355.9" text-anchor="end" font-size="7.8" font-weight="600" fill="#f59e0b">NoVQ Raw (lam=2.2)</text>
+<line x1="277.5" y1="155.2" x2="264.5" y2="157.6" stroke="#b45309" stroke-width="0.7" opacity="0.55"/>
+<text x="264.5" y="160.6" text-anchor="end" font-size="7.8" font-weight="600" fill="#b45309">NoVQ Backstop (lam=6)</text>
+<line x1="319.6" y1="200.7" x2="306.6" y2="203.0" stroke="#059669" stroke-width="0.7" opacity="0.55"/>
+<text x="306.6" y="206.0" text-anchor="end" font-size="7.8" font-weight="600" fill="#059669">LinearIdx 40p</text>
+<line x1="168.8" y1="174.6" x2="181.8" y2="176.9" stroke="#6b7280" stroke-width="0.7" opacity="0.55"/>
+<text x="181.8" y="179.9" text-anchor="start" font-size="7.8" font-weight="600" fill="#6b7280">FixedPLC Pure Rule</text>
+<line x1="306.4" y1="181.4" x2="343.2" y2="215.1" stroke="#0891b2" stroke-width="0.7" opacity="0.55"/>
+<text x="343.2" y="218.1" text-anchor="start" font-size="7.8" font-weight="600" fill="#0891b2">Exact 1-Batch B&amp;B</text>
+<line x1="556" y1="351.6" x2="922" y2="351.6" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="550" y="354.6" text-anchor="end" class="tick">1 us</text>
+<line x1="556" y1="270.5" x2="922" y2="270.5" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="550" y="273.5" text-anchor="end" class="tick">10 us</text>
+<line x1="556" y1="189.4" x2="922" y2="189.4" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="550" y="192.4" text-anchor="end" class="tick">100 us</text>
+<line x1="556" y1="132.7" x2="922" y2="132.7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="550" y="135.7" text-anchor="end" class="tick">500 us</text>
+<line x1="556" y1="94.0" x2="922" y2="94.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="550" y="97.0" text-anchor="end" class="tick">1.5 ms</text>
+<line x1="556" y1="76" x2="556" y2="376" class="axis"/>
+<line x1="556" y1="376" x2="922" y2="376" class="axis"/>
+<text x="739.0" y="409" text-anchor="middle" class="axis-lbl">(b) Pure C99 Inference-Kernel P99 Latency (Log Scale)</text>
+<rect x="578.9" y="296.7" width="45.8" height="79.3" fill="#1d4ed8" rx="2"/>
+<text x="601.8" y="291.7" text-anchor="middle" class="small">4.8 us</text>
+<text x="601.8" y="391" text-anchor="middle" class="tick">225p C99 (16UE)</text>
+<rect x="670.4" y="277.1" width="45.8" height="98.9" fill="#2563eb" rx="2"/>
+<text x="693.2" y="272.1" text-anchor="middle" class="small">8.3 us</text>
+<text x="693.2" y="391" text-anchor="middle" class="tick">225p C99 (32UE)</text>
+<rect x="761.9" y="239.2" width="45.8" height="136.8" fill="#7c3aed" rx="2"/>
+<text x="784.8" y="234.2" text-anchor="middle" class="small">24.3 us</text>
+<text x="784.8" y="391" text-anchor="middle" class="tick">909p C99 (32UE)</text>
+<rect x="853.4" y="98.6" width="45.8" height="277.4" fill="#9ca3af" rx="2"/>
+<text x="876.2" y="93.6" text-anchor="middle" class="small">1317.8 us</text>
+<text x="876.2" y="391" text-anchor="middle" class="tick">909p Py (32UE)</text>
+</svg>

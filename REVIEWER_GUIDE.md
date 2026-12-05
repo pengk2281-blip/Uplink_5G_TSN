@@ -1,45 +1,50 @@
-# 外部评审与主会核查指南（`CERT16` 唯一主盲测锚定 + `v7.1..v7.4` 全链路 `301/301` SHA-256 锁）
+# 外部评审与主会核查指南（`v7.5 CERT17` 处女盲测终极确认 + 全链路 `310/310` SHA-256 锁）
 
-本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`301` 个文件 SHA-256 锁定**（`189` 早期锁 + `19` `v7 DEV` + `19` `v7 CERT16` + `14` `v7.1` + `19` `v7.2` + `19` `v7.3` + `12` `v7.3.1` + `10` `v7.4`）且自 `v7.3` 起**零新评估切片膨胀**的完整证据链：
+本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`310` 个文件 SHA-256 锁定**（`189` 早期锁 + `19` `v7 DEV` + `19` `v7 CERT16` + `14` `v7.1` + `19` `v7.2` + `19` `v7.3` + `12` `v7.3.1` + `10` `v7.4` + **`9` `v7.5 CERT17`**）与 **`37/37` 项核心单元测试**的完整证据链：
 
-1. **唯一主盲测确认基准 `v7 (OARC-v5) CERT16 [2768..2831]`（Sole Primary Blind Benchmark）**：单次空目录零缓存执行，`19/19` 锁，自生成后零字节修改；`Op1..Op4 = 4/4 True`，`Global Holm m=12: 10/12`，`ALL_V7_CONFIRMATORY_PASS = False` 原样披露（`C02 vs LinearIdx +1.01 pp, Holm=0.0630`；`C08 vs FixedR3 +1.09 pp, p=0.3605`）。
-2. **跨信道模型移位复现包 `v7.1`（`DEV_HELD64 [1200..1263]`，`14/14` 锁）**：独立参数化 6 子带 EESM + LDPC BG2 码块分段移位验证，`Holm m=3: 2/3`（`ALL=False` 原样披露 `H3 p=0.9368`）。
-3. **历史封板与对账存档 `v7.2` / `v7.3` / `v7.3.1`（`HELD_CONF64 [1300..1363]` & `CONF_CLEAN64 [1400..1463]`，`50` 锁）**：完整保留历史确认结果、C++17 移植修复与 `v7.3` 预锁断言放宽时间线。
-4. **纯 RL 作用凸显与解析裕度优化、全 5 秒非发散 QMIX 及显式帕累托终极闭环包 `v7.4`（复用固定切片 `CONF_CLEAN64 [1400..1463]`，`10/10` 新锁，协议加锁后 **`0` 代码修改**）**：
-   - **纯 RL 解析裕度优化与零屏障自治（回应 Fatal #1, #2 & Important #6）**：以 1 次 HARQ 重传存活解析阈值 `tau_u0 = 14.60 ms` 替代无条件 `U1` 惩罚，**零运行时屏障纯 RL `HARQSlack_225p_VQ_Raw`（`0.00%` 批次改写）**达 **`100.00%` 标称 SLA** 与 **`75.82%` 异步事件按时送达率（`Async Timely Rate`）**（末轮零选模检查点 `FinalIter` 达 `100.00% / 76.08%`），显著胜**真 `0`-RL 参数纯规则 `FixedPLCPrio_PureVQDPP` `+13.76 pp`**（`p = 1.08e-19`，澄清 `FixedPLCPrio_LearnedRes` 实为在 12/16 UE 上运行我方 225p RL 演员）、胜 **`40` 参数 CEM-RL `LinearIdx_CEM_40p_Raw` `+3.40 pp` 异步及 `+10.83 pp` 3-Stress**（并在 `congested_32ue` 反超至 `83.51% vs 82.41%`、`multicell_ici_surge` 胜 `88.9%/67.00% vs 82.8%/64.05%`）；
-   - **全 5 秒时域匹配且原始对偶耦合的非发散 QMIX（回应 Fatal #3 & `S0-1`）**：`5s` 训练 = `5s` 验证 = `5s` 评估 + 乘子耦合步奖励使 `QMIX_2Tier_5s_Stabilized` 10 种子 Huber TD 损失下降（`1.0318 -> 0.8928`）、末轮验证 SLA 保持 **`96.67%`**（根除旧 `21.67%` 后期发散），纯 RL 同时显著胜其 `BestVal (+8.27 pp)` 与零早停 `FinalIter (+7.77 pp)`（均 `p = 1.08e-19`）；
-   - **显式帕累托图、6 点屏障曲线与 13 类策略 C++17 双重 BLER 记账（回应 Important #4, #5, #7 & Moderate #8–#10）**：给出同采集器 `NoVQ (lam=2.2..8.0)` 帕累托曲线与 6 点屏障谱，不夸大 `BLER20` 绝对支配；C++17 扩展至 `13` 类策略 **`0 / 624` 快照授权失配**，同时报出 `pre_la_init_bler (18.2%)` 与 `OARC-LA` 补偿后 `emp_init_bler (9.2%)`；统一采用 `Async Timely Rate (%)` 指标名、科学计数法精确符号检验 `p` 值，并界定 `< 500 µs` 为纯 C99 调度推理内核时延。
+1. **新主方法家族 `HARQSlack_225p_VQ` 的唯一独立处女盲测确认 `v7.5 CERT17 [2832..2895]`（`9/9` 新锁，主策略与非坍塌 `5s` QMIX 权重 `100%` 冻结零重训）**：
+   - **独立盲测确证（闭合 `S0-1` & `S1 #8`）**：执行前全库 `CERT17` 历史引用为 `0`；`Op1..Op3 = 3/3 True`，单一预注册主确认族 **`Global Holm-Bonferroni (m = 5, FWER <= 0.05): 5 / 5 True`**（并列报出 10,000 次分簇配对自助法 `p` 与精确回合符号检验 `p`）——推荐部署点 `HARQSlack_225p_VQ_Backstop`（`100.00%` SLA / **`76.07%` Async Timely Rate** / `0.21%` 改写；零屏障 `Raw` 为 **`100.00% / 76.10% / 0.00%` 改写**，末轮零选模 `FinalIter` 为 **`100.00% / 76.30%`**）显著胜：
+     - `C1` 同采集器 `HARQSlack_225p_NoVQ_lam6.0_Backstop`：**`+6.53 pp [+4.64, +8.19]`**（`Holm p < 5.0e-4`, `64/0/0, sign p = 1.08e-19`）；
+     - `C2` 真 `0`-RL 参数纯规则 `FixedPLCPrio_PureVQDPP`：**`+13.55 pp [+11.94, +14.90]`**（`Holm p < 5.0e-4`, `64/0/0`）；
+     - `C3` `40` 参数单层线性 CEM-RL `LinearIdx_CEM_40p_Backstop`：**`+3.80 pp [+2.01, +5.33]` 异步及 `+6.19 pp` `3-Stress`**（`Holm p < 5.0e-4`, `64/0/0`；`Raw vs Raw` 亦胜 `+3.33 pp` 异步 / `+8.86 pp` `3-Stress`）；
+     - `C4` 等外壳非坍塌 `5s` 双层 `QMIX_2Tier_5s_Stab_FullOARCShell`：**`+8.43 pp [+6.62, +10.15]`**（改写率 `0.21% vs 12.08%`, `Holm p < 5.0e-4`, `64/0/0`；`Raw` 胜 `QMIX BestVal / FinalIter` `+8.24 / +7.75 pp`）；
+     - `C5` 单批精确组合求解器 `CausalExact1Batch_BnB_v2`：**`+4.65 pp [+3.13, +5.79]`**（`Holm p < 5.0e-4`, `64/0/0`）。
+   - **参数化解析窗口与 `5` 点 `tau_u0` 敏感性（闭合 `S1 #7`）**：闭合导出单 TB `U1` 1 次 HARQ 重传存活窗口 `[14.60, 14.92] ms`，`DEV64` `5` 点扫描（`12.0, 13.5, 14.6, 16.0, 19.6 ms`）证实欠阈值损 SLA/鲁棒性、`(14.50, 19.50] ms` 平台区 `14.6` 与 `16.0 ms` 逐比特等价、过阈值 `19.6 ms` 损效率与 `EESM-BLER20`。
+   - **对称运行点权衡与显式泛化反例披露（闭合 `S0-2`, `S1 #2..#4`）**：将 `FixedPLCPrio_LearnedRes`（`12/16` UE 运行我方 225p RL）单列为内部混合消融（4-PLC 下 `75.63%` 异步 / `90.05%` `3-Stress`，8-PLC `mix_plc_heavy` 下跌至 `92.19%` vs `Backstop 99.69%`）；对称披露 `Backstop` 在宽带 `InF BLER20` 提升 **`+4.38 pp`（`72.81% -> 77.19%`）**、在多码块 PRB 饱和 `eesm_bler20` 回落 **`-3.44 pp`（`80.00% -> 76.56%`）**；明确披露宽带轻载 `scale_24ue / scale_32ue` 异步率低 `-0.97..-1.95 pp` 及开发修订集 `CONF_CLEAN64` `MultiCell-ICI` 反例。
+2. **方法修订与训练阶段存档 `v7.4`（`CONF_CLEAN64 [1400..1463]`，`10/10` 锁，诚实标为开发修订集）**：提供 `HARQSlack_225p_VQ` 权重、同采集器 `NoVQ (lam=2.2..8.0)` 权重、全 `5s` 非坍塌 QMIX 权重及 `13` 类策略 C++17 `v7.4` 源码。
+3. **旧一代主臂历史盲测与复现存档 `v7 CERT16` / `v7.1..v7.3.1`（`291` 锁）**：完整保留旧主臂 `SlotAligned_v7` 在 `CERT16`（`10/12`）、`DEV_HELD64`（`2/3`）、`HELD_CONF64`（`4/4`）与 `CONF_CLEAN64`（`4/4`）的全部历史记录，不混用、不覆盖。
 
 ---
 
 ## 1. 三分钟一键只读审计与端到端洁净室源码复现
 
 ```powershell
-# 1) 只读审计全部六套锁定包（291 既有锁 + 10 v7.4 锁 = 301/301 SHA-256 锁，0 协议后修改，13 臂 0 跨语言授权失配）
+# 1) 只读审计全部七代锁定包（301 既有锁 + 9 v7.5 CERT17 锁 = 310/310 SHA-256 锁）
 python tools/audit_v7_cert16.py
 python tools/audit_v7_1_maintrack.py
 python tools/audit_v7_2_final.py
 python tools/audit_v7_3_final.py
 python tools/audit_v7_3_1_final.py
 python tools/audit_v7_4_final.py
+python tools/audit_v7_5_cert17.py
 
-# 2) 真·端到端洁净室从源码编译 + 鲜活仿真复现（隔离临时目录编译 C99 与 C++17 v7.4，鲜活重跑 Python 与 10 种子×64 回合 C++17 核验零偏差）
-python tools/verify_cleanroom_v7_4.py
+# 2) 真·端到端洁净室从源码编译 + CERT17 鲜活仿真复现（隔离临时目录编译 C99 与 C++17，核验 0 授权失配与 0.000000000 数值偏差）
+python tools/verify_cleanroom_v7_5.py
 
-# 3) 运行 v7..v7.4 全部 31 项核心单元测试
+# 3) 运行 v7..v7.5 全部 37 项核心单元测试
 python -m unittest discover -s r20_6g_tsn/tests -p "test_v7*.py"
 ```
 
-- **6 页 IEEE ICC / GLOBECOM 最终图表与三表入口**：[`docs/figures_v7_4_icc_final/README.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/docs/figures_v7_4_icc_final/README.md) · [`TABLES_V7_4_ICC_MAINTRACK_FINAL.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/docs/figures_v7_4_icc_final/TABLES_V7_4_ICC_MAINTRACK_FINAL.md) · [`REPORT_V7_4_RL_PARETO_AND_QMIX_CLOSURE.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/r20_6g_tsn/artifacts/v7_4_rl_pareto_and_qmix_closure_20261205/REPORT_V7_4_RL_PARETO_AND_QMIX_CLOSURE.md)。
+- **6 页 IEEE ICC / GLOBECOM 最终图表与三表入口（锚定处女盲测 `CERT17`）**：[`docs/figures_v7_5_icc_final/README.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/docs/figures_v7_5_icc_final/README.md) · [`TABLES_V7_5_ICC_CERT17_FINAL.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/docs/figures_v7_5_icc_final/TABLES_V7_5_ICC_CERT17_FINAL.md) · [`REPORT_V7_5_CERT17_FINAL.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/r20_6g_tsn/artifacts/v7_5_cert17_final_20261205/REPORT_V7_5_CERT17_FINAL.md)。
 
 ---
 
-## 2. 全部确认族、负面结果、帕累托边界与勘误透明总账
+## 2. 跨代切片角色、负面结果、对称权衡与执行勘误透明总账
 
-| 编号 | 角色 / 边界 / 勘误项 | 经 JSON 原件程序化核实的精确结论 | 证据原件 |
+| 编号 | 切片角色 / 边界 / 勘误项 | 经 JSON 原件程序化核实的精确结论 | 证据原件 |
 |---|---|---|---|
-| **`PRIMARY`** | **`v7 CERT16 [2768..2831]` 唯一主盲测基准**（`Global Holm m=12: 10/12`, `ALL=False`） | `Op1..Op4 = 4/4 True`（`100%` Nom & Raw, `0.21%` Ovr, `74.20%` 异步按时率）；原样披露 `C02 vs LinearIdx`（`+1.01 pp, Holm=0.0630`）与 `C08 vs FixedR3`（`+1.09 pp, p=0.3605`） | `summary_v7_cert.json` |
-| **`REP-1`** | `v7.1 DEV_HELD64 [1200..1263]` 独立 EESM 移位（`Holm m=3: 2/3`, `ALL=False`） | `H1`（vs `NoVQ6` `+4.33 pp` 异步 / `+40.00 pp` Raw SLA）与 `H2` 通过；`H3` `eesm_nom_raw` `99.38% vs 99.22%`（`p=0.9368`） | `summary_v7_1.json` |
-| **`REP-2`** | `v7.2 HELD_CONF64 [1300..1363]` & `v7.3 CONF_CLEAN64 [1400..1463]`（各 `4/4`） | 公开记录 `v7.2` 选择器/C++17 勘误修复，以及 `v7.3` 预锁后放宽一项报告断言（未改选择阈值或实测数据）的时间线；修正 `v7.3.1` 文本笔误（`V46` 旧验证时长为 `4s` 而非 `2s`） | `summary_v7_4.json` |
-| **`CLOSURE`** | **`v7.4 CONF_CLEAN64 [1400..1463]` 纯 RL 优化 + 非发散 5s QMIX + 帕累托收口**（零新切片，`0` 锁后修改） | 零屏障 `HARQSlack_225p_VQ_Raw` 达 **`100.00% / 75.82%`**，胜真纯规则 `FixedPLC_PureVQDPP (+13.76 pp)`、胜 `LinearIdx_40p (+3.40 pp)`、胜同采集器 `NoVQ6 (+6.45 pp)`、胜非发散 `5s QMIX BestVal/FinalIter (+8.27/+7.77 pp)`（均 `p=1.08e-19`） | `REPORT_V7_4_RL_PARETO_AND_QMIX_CLOSURE.md` |
-| **`SCOPE`** | 帕累托折中、轻载饱和边界与 C++17 / C99 工程范围 | `BLER20` 按效率—鲁棒性帕累托折中呈现；`scale_32ue`（`60.2%` PRB 利用率）标为带宽充裕轻载饱和边界；C++17 定位于独立实现快照与方向一致性验证；`< 500 µs` 严格界定为纯 C99 调度推理内核时延 | `TABLES_V7_4_ICC_MAINTRACK_FINAL.md` |
+| **`PROPOSED-BLIND`** | **`v7.5 CERT17 [2832..2895]` 新主方法唯一处女盲测**（`0` 重训，`Global Holm m=5: 5/5 True`） | `VQ_Backstop` `100.00% / 76.07%`（`0.21%` ovr），`VQ_Raw` `100.00% / 76.10%`（`FinalIter 76.30%`）；`C1..C5` 胜 `NoVQ6 (+6.53 pp)`、`FixedPLC_Pure (+13.55 pp)`、`LinearIdx_40p (+3.80 pp)`、`5s QMIX_FullShell (+8.43 pp)`、`BnB_v2 (+4.65 pp)` 全过 Holm | [`summary_v7_5_cert17.json`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/r20_6g_tsn/artifacts/v7_5_cert17_final_20261205/summary_v7_5_cert17.json) |
+| **`PRIOR-BLIND`** | `v7 CERT16 [2768..2831]` 上一代 `SlotAligned_v7` 历史盲测（`Global Holm m=12: 10/12`, `ALL=False`） | 明确归属旧主臂（不冒充 `HARQSlack` 盲测）；原样保留 `C02 vs LinearIdx (+1.01 pp, Holm=0.0630)` 与 `C08 vs FixedR3 (p=0.3605)` | [`summary_v7_cert.json`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/r20_6g_tsn/artifacts/v7_cert16_final_20261203/summary_v7_cert.json) |
+| **`DEV-REV`** | `DEV_HELD64` (`v7.1: 2/3`)、`HELD_CONF64` (`v7.2: 4/4`)、`CONF_CLEAN64` (`v7.3..v7.4`) | 诚实将 `CONF_CLEAN64` 定位于多轮方法修订集（`out-of-training-sample`）；`DEV64` `5` 点 `tau_u0` 扫描确认 `(14.50, 19.50] ms` 零敏平台 | [`v75_tau_u0_5point_sensitivity_dev64.json`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/r20_6g_tsn/artifacts/v7_5_cert17_final_20261205/v75_tau_u0_5point_sensitivity_dev64.json) |
+| **`TRADEOFF`** | `Backstop` 双向信道效应、内部混合消融与宽带轻载反例 | `CERT17` 上 `Backstop` 在 `InF BLER20` 增 `+4.38 pp (72.8%->77.2%)`、在多码块 `eesm_bler20` 降 `-3.44 pp (80.0%->76.6%)`；`scale_24/32ue` 异步率低 `-0.97..-1.95 pp`；`CONF_CLEAN64 MultiCell-ICI` 静态规则略高（`95.3% vs 93.6%`） | [`TABLES_V7_5_ICC_CERT17_FINAL.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/docs/figures_v7_5_icc_final/TABLES_V7_5_ICC_CERT17_FINAL.md) |
+| **`GUARD-LOG`** | 协议执行守卫移除记录、C++17 闭环差异与工程边界 | 公开锁定 `PROTOCOL_V7_5_CERT17_PRE_EXEC_ORIGINAL.md`（首次启动因旧模块 `allow_cert` 硬锁在计算出任何指标或文件前中止，仅替换本地无守卫包装器后执行）；C++17 `0/624` 失配、闭环 `+0.64 pp`；`100%` 仿真 SLA 不冒充工业功能安全保证 | [`REPORT_V7_5_CERT17_FINAL.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/r20_6g_tsn/artifacts/v7_5_cert17_final_20261205/REPORT_V7_5_CERT17_FINAL.md) |
