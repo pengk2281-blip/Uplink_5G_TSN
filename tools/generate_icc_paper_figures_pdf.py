@@ -1,11 +1,10 @@
-"""Zero-Dependency Pure-Python Vector PDF Figure Generator (Times-Roman + Adobe Symbol Math Fonts).
+"""Zero-Dependency Pure-Python Vector PDF Figure Generator for `v8` `PredVQ-RL` (Times-Roman + Adobe Symbol).
 
-Reads locked `summary_v7_5_cert17.json` and `summary_v7_6_fortification.json` directly and emits 3 crisp,
-print-legible PDF 1.4 vector figures in `paper/icc_globecom_maintrack/figures/` using IEEE Times-Roman
-(`/F1..F3`) and Adobe `/Symbol` (`/F4`) for authentic Greek symbols (`tau`, `kappa`, `lambda`, `mu`, `Delta`)
-and subscripts (`_{U0}`, `_{max}`), with automated bounding-box & marker collision assertions:
+Reads locked `summary_v8_cert18.json`, `v8_dev64_gate_and_latency_summary.json`, and `summary_v7_5_cert17.json`
+(for locked `5s-QMIX` learning curve) directly and emits 3 crisp, print-legible PDF 1.4 vector figures in
+`paper/icc_globecom_maintrack/figures/` with automated bounding-box & marker collision assertions:
   - `fig1_tdd_tsn_timing_and_arch.pdf` (`252 x 140 pt` = `3.50 x 1.94 in`)
-  - `fig2_tau_sensitivity_and_learning.pdf` (`516 x 146 pt` = `7.17 x 2.03 in`)
+  - `fig2_timing_contract_and_learning.pdf` (`516 x 146 pt` = `7.17 x 2.03 in`)
   - `fig3_pareto_and_c99_latency.pdf` (`516 x 146 pt` = `7.17 x 2.03 in`)
 """
 from __future__ import annotations
@@ -23,11 +22,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from r20_6g_tsn.std_rl.v7_5_cert17_core_and_study import V75_SUMMARY_PATH
+from r20_6g_tsn.std_rl.v8_cert18_core_and_study import V8_DEV64_SUMMARY, V8_SUMMARY_PATH
 
-V76_SUMMARY_PATH = ROOT / "r20_6g_tsn" / "artifacts" / "v7_6_reviewer_fortification_20261206" / "summary_v7_6_fortification.json"
 PAPER_FIG_DIR = ROOT / "paper" / "icc_globecom_maintrack" / "figures"
 
-# Adobe Base-14 `/Symbol` single-byte encodings
 SYM_MAP = {
     "tau": "\x74",
     "kappa": "\x6b",
@@ -36,6 +34,7 @@ SYM_MAP = {
     "Delta": "\x44",
     "eta": "\x68",
     "beta": "\x62",
+    "pi": "\x70",
     "ge": "\xb3",
     "le": "\xa3",
     "in": "\xce",
@@ -89,7 +88,6 @@ def _char_width_em(ch: str, is_symbol: bool = False) -> float:
 
 
 def _parse_rich_runs(markup: str) -> List[Tuple[str, str, float, float]]:
-    """Parse `{tau}_{U0}` markup into `(kind, text, size_scale, dy_em)` runs (`kind` in `'text'|'sym'`)."""
     runs: List[Tuple[str, str, float, float]] = []
     pos = 0
     for m in _TOKEN_RE.finditer(markup):
@@ -119,8 +117,6 @@ def _measure_rich_width_pt(markup: str, size: float, bold: bool = False) -> floa
 
 
 class PureVectorPDFCanvas:
-    """Minimalist PDF 1.4 vector canvas with Times-Roman (`/F1..F3`) and `/Symbol` (`/F4`)."""
-
     def __init__(self, width_pt: float, height_pt: float):
         self.w = float(width_pt)
         self.h = float(height_pt)
@@ -133,46 +129,31 @@ class PureVectorPDFCanvas:
         return self.h - float(y_top)
 
     def line(
-        self,
-        x1: float,
-        y1: float,
-        x2: float,
-        y2: float,
-        stroke: str = "#374151",
-        width: float = 1.0,
-        dash: Optional[Sequence[float]] = None,
+        self, x1: float, y1: float, x2: float, y2: float,
+        stroke: str = "#374151", width: float = 1.0, dash: Optional[Sequence[float]] = None,
     ) -> None:
         r, g, b = _hex_rgb(stroke)
-        d_cmd = f"[{ ' '.join(f'{v:.1f}' for v in dash) }] 0 d" if dash else "[] 0 d"
+        d_cmd = f"[{' '.join(f'{v:.1f}' for v in dash)}] 0 d" if dash else "[] 0 d"
         self.cmds.append(
             f"q {d_cmd} {width:.2f} w {r:.3f} {g:.3f} {b:.3f} RG "
             f"{x1:.2f} {self._y(y1):.2f} m {x2:.2f} {self._y(y2):.2f} l S Q"
         )
 
     def polyline(
-        self,
-        pts: Sequence[Tuple[float, float]],
-        stroke: str = "#1d4ed8",
-        width: float = 1.5,
-        dash: Optional[Sequence[float]] = None,
+        self, pts: Sequence[Tuple[float, float]], stroke: str = "#1d4ed8",
+        width: float = 1.5, dash: Optional[Sequence[float]] = None,
     ) -> None:
         if len(pts) < 2:
             return
         r, g, b = _hex_rgb(stroke)
-        d_cmd = f"[{ ' '.join(f'{v:.1f}' for v in dash) }] 0 d" if dash else "[] 0 d"
+        d_cmd = f"[{' '.join(f'{v:.1f}' for v in dash)}] 0 d" if dash else "[] 0 d"
         p0 = f"{pts[0][0]:.2f} {self._y(pts[0][1]):.2f} m"
         segs = " ".join(f"{x:.2f} {self._y(y):.2f} l" for x, y in pts[1:])
         self.cmds.append(f"q {d_cmd} 1 J 1 j {width:.2f} w {r:.3f} {g:.3f} {b:.3f} RG {p0} {segs} S Q")
 
     def rect(
-        self,
-        x: float,
-        y: float,
-        w: float,
-        h: float,
-        fill: Optional[str] = None,
-        stroke: Optional[str] = None,
-        width: float = 0.8,
+        self, x: float, y: float, w: float, h: float,
+        fill: Optional[str] = None, stroke: Optional[str] = None, width: float = 0.8,
     ) -> None:
         yb = self._y(y + h)
         parts = ["q", f"[] 0 d {width:.2f} w"]
@@ -187,13 +168,8 @@ class PureVectorPDFCanvas:
         self.cmds.append(" ".join(parts))
 
     def circle(
-        self,
-        cx: float,
-        cy: float,
-        rad: float,
-        fill: Optional[str] = "#1d4ed8",
-        stroke: Optional[str] = "#ffffff",
-        width: float = 0.7,
+        self, cx: float, cy: float, rad: float,
+        fill: Optional[str] = "#1d4ed8", stroke: Optional[str] = "#ffffff", width: float = 0.7,
     ) -> None:
         k = 0.55228475 * rad
         x, y = float(cx), self._y(cy)
@@ -217,6 +193,19 @@ class PureVectorPDFCanvas:
         self.cmds.append(" ".join(parts))
         self.markers.append((float(cx), float(cy), float(rad)))
 
+    def diamond(
+        self, cx: float, cy: float, rad: float,
+        fill: str = "#dc2626", stroke: str = "#ffffff", width: float = 0.6,
+    ) -> None:
+        x, y, r = float(cx), self._y(cy), float(rad)
+        fr, fg, fb = _hex_rgb(fill)
+        sr, sg, sb = _hex_rgb(stroke)
+        self.cmds.append(
+            f"q [] 0 d {width:.2f} w {fr:.3f} {fg:.3f} {fb:.3f} rg {sr:.3f} {sg:.3f} {sb:.3f} RG "
+            f"{x:.2f} {y+r:.2f} m {x+r:.2f} {y:.2f} l {x:.2f} {y-r:.2f} l {x-r:.2f} {y:.2f} l h B Q"
+        )
+        self.markers.append((float(cx), float(cy), float(rad)))
+
     def arrow(self, x1: float, y1: float, x2: float, y2: float, color: str = "#374151", width: float = 0.9, head: float = 3.6) -> None:
         self.line(x1, y1, x2, y2, stroke=color, width=width)
         ang = math.atan2(y2 - y1, x2 - x1)
@@ -231,15 +220,8 @@ class PureVectorPDFCanvas:
         )
 
     def text(
-        self,
-        x: float,
-        y: float,
-        markup: str,
-        size: float = 6.8,
-        color: str = "#1f2937",
-        bold: bool = False,
-        italic: bool = False,
-        anchor: str = "start",
+        self, x: float, y: float, markup: str, size: float = 6.8,
+        color: str = "#1f2937", bold: bool = False, italic: bool = False, anchor: str = "start",
     ) -> None:
         tw = _measure_rich_width_pt(markup, size, bold=bold)
         if anchor == "middle":
@@ -291,24 +273,19 @@ class PureVectorPDFCanvas:
         path.parent.mkdir(parents=True, exist_ok=True)
         stream_raw = ("\n".join(self.cmds) + "\n").encode("ascii")
         comp = zlib.compress(stream_raw, level=9)
-
-        objs: List[bytes] = []
-        objs.append(b"<< /Type /Catalog /Pages 2 0 R >>")
-        objs.append(b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
-        objs.append(
-            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {self.w:.2f} {self.h:.2f}] "
-            f"/Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R >> >> /Contents 8 0 R >>".encode("ascii")
-        )
-        objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>")
-        objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>")
-        objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>")
-        objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>")
-        objs.append(
-            f"<< /Length {len(comp)} /Filter /FlateDecode >>\nstream\n".encode("ascii")
-            + comp
-            + b"\nendstream"
-        )
-
+        objs: List[bytes] = [
+            b"<< /Type /Catalog /Pages 2 0 R >>",
+            b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            (
+                f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {self.w:.2f} {self.h:.2f}] "
+                f"/Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R >> >> /Contents 8 0 R >>"
+            ).encode("ascii"),
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>",
+            f"<< /Length {len(comp)} /Filter /FlateDecode >>\nstream\n".encode("ascii") + comp + b"\nendstream",
+        ]
         out = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
         offsets: List[int] = [0]
         for idx, body in enumerate(objs, start=1):
@@ -316,25 +293,22 @@ class PureVectorPDFCanvas:
             out.extend(f"{idx} 0 obj\n".encode("ascii"))
             out.extend(body)
             out.extend(b"\nendobj\n")
-
         xref_pos = len(out)
         out.extend(f"xref\n0 {len(objs)+1}\n".encode("ascii"))
         out.extend(b"0000000000 65535 f \n")
         for off in offsets[1:]:
             out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
-        out.extend(
-            f"trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
-        )
+        out.extend(f"trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii"))
         path.write_bytes(bytes(out))
         return path
 
 
-def _build_fig1_timing_and_arch(out_dir: Path) -> Path:
-    """Single-column (`252 x 140 pt` = `3.50 x 1.94 in`) cross-domain TDD-HARQ-802.1Qbv timing & VQ-RL diagram."""
+def _build_fig1_timing_and_arch(dev8: dict, out_dir: Path) -> Path:
+    """Single-column (`252 x 140 pt`) cross-domain TDD-HARQ-802.1Qbv timing & class-name-free `PredVQ-RL` pipeline."""
     W, H = 252.0, 140.0
     c = PureVectorPDFCanvas(W, H)
 
-    c.text(W / 2, 10.0, "Cross-Domain 5 ms TDD Uplink, Causal HARQ RTT, & 802.1Qbv Gate", size=7.1, bold=True, anchor="middle")
+    c.text(W / 2, 10.0, "5 ms TDD Uplink, Causal HARQ-TAS Survival, & PredVQ-RL", size=7.0, bold=True, anchor="middle")
 
     x0, x1 = 38.0, 244.0
     tmax = 10.5
@@ -365,104 +339,102 @@ def _build_fig1_timing_and_arch(out_dir: Path) -> Path:
 
     c.arrow(tx(4.25), y_tdd + 12.2, tx(5.18), y_tas, color="#1d4ed8", width=0.8, head=3.0)
     c.arrow(tx(4.75), y_tdd + 12.2, tx(10.10), y_tas, color="#b45309", width=0.8, head=3.0)
-    c.text(138.0, 66.5, "U_{0} ACK (+5.0 < Cut 5.5): {kappa}_{U0} = 1 batch ({tau} {ge} 9.6 ms)", size=5.8, color="#1e40af", anchor="middle")
-    c.text(138.0, 74.0, "U_{1} NACK (+5.5 {ge} Cut 5.5): {kappa}_{U1} = 2 {to} {tau}_{U0} {in} [14.60, 14.92] ms", size=5.8, bold=True, color="#92400e", anchor="middle")
+    c.text(138.0, 66.5, "U_{0} ({kappa}_{U0}=1): {pi}_{U0} multi-TB survival; U_{1} ({kappa}_{U1}=2): {tau}_{U0}=14.60 ms", size=5.6, color="#1e40af", anchor="middle")
+    c.text(138.0, 74.0, "Perturbed PredVQ: (Q_{u}+0.9s)g_{p} + s{eta}(Q_{u}+0.5)[{pi}_{skip}-{pi}_{p}]", size=5.6, bold=True, color="#92400e", anchor="middle")
 
+    lat32 = dev8["c99_kernel_latency"]["32ue_congested"]
     c.line(6.0, 79.5, W - 6.0, 79.5, stroke="#e5e7eb", width=0.8)
     y_b = 84.0
     bh = 42.5
     c.rect(5.0, y_b, 75.0, bh, fill="#eff6ff", stroke="#2563eb", width=0.8)
-    c.text(42.5, y_b + 9.8, "1. Causal VQ & Link", size=6.2, bold=True, color="#1e3a8a", anchor="middle")
-    c.text(42.5, y_b + 18.5, "Buffered VQ Q_{u}(b)", size=5.8, anchor="middle")
-    c.text(42.5, y_b + 27.0, "+ VQ Link Adapt (LA)", size=5.8, anchor="middle")
-    c.text(42.5, y_b + 35.5, "18-dim State / UE", size=5.6, color="#4b5563", anchor="middle")
+    c.text(42.5, y_b + 9.8, "1. Contract & CUSUM", size=6.1, bold=True, color="#1e3a8a", anchor="middle")
+    c.text(42.5, y_b + 18.5, "0 Class Strings (20-d)", size=5.6, anchor="middle")
+    c.text(42.5, y_b + 27.0, "Survival {pi}_{p} + VQ-LA", size=5.6, anchor="middle")
+    c.text(42.5, y_b + 35.5, "Page CUSUM s(b)", size=5.5, color="#4b5563", anchor="middle")
 
     c.arrow(80.5, y_b + bh / 2, 88.0, y_b + bh / 2, color="#374151", width=0.9, head=3.2)
 
     c.rect(88.5, y_b, 79.0, bh, fill="#f5f3ff", stroke="#7c3aed", width=0.8)
-    c.text(128.0, y_b + 9.8, "2. VQ-RL Actor (225)", size=6.2, bold=True, color="#5b21b6", anchor="middle")
-    c.text(128.0, y_b + 18.5, "Exact Credit (0 Fallback)", size=5.8, anchor="middle")
-    c.text(128.0, y_b + 27.0, "{tau}_{U0}({kappa}_{U1}) Slack Gate", size=5.8, bold=True, color="#6d28d9", anchor="middle")
-    c.text(128.0, y_b + 35.5, "Unshielded CPPO-PID", size=5.6, color="#4b5563", anchor="middle")
+    c.text(128.0, y_b + 9.8, "2. PredVQ Actor (246)", size=6.1, bold=True, color="#5b21b6", anchor="middle")
+    c.text(128.0, y_b + 18.5, "Exact Msg Credit (0 FB)", size=5.6, anchor="middle")
+    c.text(128.0, y_b + 27.0, "Unified U_{1}/Skip Risk", size=5.6, bold=True, color="#6d28d9", anchor="middle")
+    c.text(128.0, y_b + 35.5, "0.00% Rule Override", size=5.5, color="#4b5563", anchor="middle")
 
     c.arrow(168.0, y_b + bh / 2, 175.5, y_b + bh / 2, color="#374151", width=0.9, head=3.2)
 
     c.rect(176.0, y_b, 71.0, bh, fill="#ecfdf5", stroke="#059669", width=0.8)
-    c.text(211.5, y_b + 9.8, "3. ISO C99 Kernel", size=6.2, bold=True, color="#065f46", anchor="middle")
-    c.text(211.5, y_b + 18.5, "1,888 B Static RAM", size=5.8, anchor="middle")
-    c.text(211.5, y_b + 27.0, "P99 8.29 {mu}s (32 UE)", size=5.8, bold=True, color="#047857", anchor="middle")
-    c.text(211.5, y_b + 35.5, "Opt. 0.21% Backstop", size=5.6, color="#4b5563", anchor="middle")
+    c.text(211.5, y_b + 9.8, "3. ISO C99 Kernel", size=6.1, bold=True, color="#065f46", anchor="middle")
+    c.text(211.5, y_b + 18.5, f"{lat32['ctx_bytes']:,} B Static RAM", size=5.6, anchor="middle")
+    c.text(211.5, y_b + 27.0, f"P99 {lat32['p99_us']:.2f} {{mu}}s (32 UE)", size=5.6, bold=True, color="#047857", anchor="middle")
+    c.text(211.5, y_b + 35.5, f"Max {lat32['max_us']:.1f} {{mu}}s (0 Exc.)", size=5.5, color="#4b5563", anchor="middle")
 
-    c.text(W / 2, 135.5, "Offline {tau}_{U0} credit shaping {to} 0-malloc C99 kernel (< 500 {mu}s budget)", size=5.7, italic=True, color="#4b5563", anchor="middle")
+    c.text(W / 2, 135.5, "Class-name-free survival credit {to} 0-malloc C99 kernel (< 500 {mu}s budget)", size=5.6, italic=True, color="#4b5563", anchor="middle")
     c.assert_no_collisions("fig1", check_markers=False)
     return c.save(out_dir / "fig1_tdd_tsn_timing_and_arch.pdf")
 
 
-def _build_fig2_sensitivity_and_learning(s75: dict, s76: Optional[dict], out_dir: Path) -> Path:
-    """Double-column (`516 x 146 pt` = `7.17 x 2.03 in`) Cross-Timing `{tau}_{U0}` Plateau & `5s` Learning Curves."""
+def _build_fig2_contract_and_learning(s8: dict, dev8: dict, s75: dict, out_dir: Path) -> Path:
+    """Double-column (`516 x 146 pt`) Blind Multi-Timing/Contract Gains (`cfg3, cfg4`) & `5s` Learning Curves."""
     W, H = 516.0, 146.0
     c = PureVectorPDFCanvas(W, H)
 
-    # Panel (a): `tau_U0` 5-point sensitivity on Dev (`kappa_U1=2`, `(14.50, 19.50] ms` plateau)
-    tau_map = s75["dev64_tau_u0_sensitivity_and_timing"]["dev64_summary_by_tau"]
-    t_items = sorted(tau_map.values(), key=lambda x: float(x["tau_u0_ms"]))
-    xs_k2 = [float(x["tau_u0_ms"]) for x in t_items]
+    # Panel (a): Grouped Bar Chart co-reporting Nominal Async (%) & BLER20 SLA (%) on blind `cfg3` & `cfg4` (N=104)
+    pb = s8["panel_b_cert18_multi_timing_and_contract"]
+    ax0, ay0, ax1, ay1 = 36.0, 24.0, 250.0, 118.0
+    ymin_a, ymax_a = 72.0, 96.0
 
-    ax0, ay0, ax1, ay1 = 36.0, 23.0, 246.0, 118.0
-    xmin_t, xmax_t = min(xs_k2) - 0.55, max(xs_k2) + 0.55
-    ymin_t, ymax_t = 60.0, 103.5
-
-    px0 = ax0 + (14.50 - xmin_t) / (xmax_t - xmin_t) * (ax1 - ax0)
-    px1 = ax0 + (19.50 - xmin_t) / (xmax_t - xmin_t) * (ax1 - ax0)
-    c.rect(px0, ay0, px1 - px0, ay1 - ay0, fill="#ecfdf5")
-    c.text((px0 + px1) / 2, ay1 - 5.0, "Invariance Plateau (14.5, 19.5] ms", size=5.7, bold=True, color="#047857", anchor="middle")
-
-    for yv in (65, 75, 85, 95, 100):
-        y = ay1 - (yv - ymin_t) / (ymax_t - ymin_t) * (ay1 - ay0)
+    for yv in (75, 80, 85, 90, 95):
+        y = ay1 - (yv - ymin_a) / (ymax_a - ymin_a) * (ay1 - ay0)
         c.line(ax0, y, ax1, y, stroke="#e5e7eb", width=0.6)
-        c.text(ax0 - 3.0, y + 2.1, f"{yv}%", size=6.0, color="#374151", anchor="end")
-
-    for xv in xs_k2:
-        x = ax0 + (xv - xmin_t) / (xmax_t - xmin_t) * (ax1 - ax0)
-        c.line(x, ay0, x, ay1, stroke="#e5e7eb", width=0.6)
-        c.text(x, ay1 + 9.0, f"{xv:.1f}", size=5.8, bold=(xv == 14.6), color="#1f2937", anchor="middle")
+        c.text(ax0 - 3.0, y + 2.1, f"{yv}%", size=5.9, color="#374151", anchor="end")
     c.line(ax0, ay0, ax0, ay1, stroke="#374151", width=0.9)
     c.line(ax0, ay1, ax1, ay1, stroke="#374151", width=0.9)
-    c.text((ax0 + ax1) / 2, ay1 + 20.5, "(a) Threshold {tau}_{U0} (ms) on Dev Episodes (10 Seeds)", size=6.8, bold=True, anchor="middle")
+    c.text((ax0 + ax1) / 2, ay1 + 21.0, "(a) Blind Multi-Contract Regimes (N=104, 10 Seeds)", size=6.7, bold=True, anchor="middle")
 
-    t_series = [
-        (xs_k2, [x["modes"]["Raw"]["nom_16ue"]["sla"]["mean"] * 100 for x in t_items], "#059669", "Nom SLA (Raw)", None),
-        (xs_k2, [x["modes"]["Raw"]["nom_16ue"]["async_timely"]["mean"] * 100 for x in t_items], "#1d4ed8", "Nom Async Rate", None),
-        (xs_k2, [x["modes"]["Raw"]["bler20_inf"]["sla"]["mean"] * 100 for x in t_items], "#d97706", "InF-BLER20 SLA", (3.2, 2.0)),
-        (xs_k2, [x["modes"]["Raw"]["eesm_bler20"]["sla"]["mean"] * 100 for x in t_items], "#dc2626", "EESM-BLER20 SLA", (1.8, 1.8)),
+    arms_a = [
+        ("PredVQ_RL", "PredVQ (0 Cls)", "#1d4ed8"),
+        ("StaticClass_CPT_Only", "StaticClass", "#d97706"),
+        ("HARQSlack_AnalyticTau", "HARQSlack", "#059669"),
+        ("Unconditional_U1", "Uncond.-U_{1}", "#6b7280"),
     ]
+    for si, (_, nm, col) in enumerate(arms_a):
+        lx = ax0 + (si % 2) * 105.0
+        ly = 5.5 + (si // 2) * 8.5
+        c.rect(lx, ly - 2.2, 7.5, 4.8, fill=col)
+        c.text(lx + 10.0, ly + 2.0, nm, size=5.7, bold=(si == 0), color="#1f2937")
 
-    for si, (xlist, vals, col, nm, dash) in enumerate(t_series):
-        pts = []
-        for xv, yv in zip(xlist, vals):
-            xp = ax0 + (xv - xmin_t) / (xmax_t - xmin_t) * (ax1 - ax0)
-            yp = ay1 - (max(ymin_t, min(ymax_t, yv)) - ymin_t) / (ymax_t - ymin_t) * (ay1 - ay0)
-            pts.append((xp, yp))
-        c.polyline(pts, stroke=col, width=1.4, dash=dash)
-        for xp, yp in pts:
-            c.circle(xp, yp, 2.0, fill=col, stroke="#ffffff", width=0.45)
-        lx = ax0 + (si % 2) * 108.0
-        ly = 6.8 + (si // 2) * 8.5
-        c.line(lx, ly, lx + 9.5, ly, stroke=col, width=1.5, dash=dash)
-        c.text(lx + 12.0, ly + 2.1, nm, size=5.8, color="#1f2937")
+    groups = [
+        ("Mixed\nAsync", "cfg3_mixed_intraclass", "nom_async"),
+        ("Mixed\nBLER20", "cfg3_mixed_intraclass", "bler20_sla"),
+        ("Cont. BAT\nAsync (H2)", "cfg4_continuous_nonaligned", "nom_async"),
+        ("Cont. BAT\nBLER20", "cfg4_continuous_nonaligned", "bler20_sla"),
+    ]
+    gw = (ax1 - ax0) / float(len(groups))
+    bw = gw * 0.175
+    for gi, (glbl, rg, mk) in enumerate(groups):
+        gx_c = ax0 + (gi + 0.5) * gw
+        for ai, (ak, _, col) in enumerate(arms_a):
+            val = pb[rg][ak][mk]["mean"] * 100.0
+            bx = gx_c + (ai - 1.5) * (bw + 1.1) - bw * 0.5
+            yt = ay1 - (max(ymin_a, min(ymax_a, val)) - ymin_a) / (ymax_a - ymin_a) * (ay1 - ay0)
+            c.rect(bx, yt, bw, max(1.5, ay1 - yt), fill=col)
+            if ai == 0:
+                c.text(bx + bw * 0.5, yt - 2.3, f"{val:.1f}", size=5.2, bold=True, color=col, anchor="middle")
+        parts = glbl.split("\n")
+        c.text(gx_c, ay1 + 8.0, parts[0], size=5.5, bold=("H2" in glbl), color="#1f2937", anchor="middle")
+        c.text(gx_c, ay1 + 14.0, parts[1], size=5.3, bold=("H2" in glbl), color=("#1d4ed8" if "H2" in glbl else "#4b5563"), anchor="middle")
 
-    # Panel (b): 5s Validation Curves (`355.2k` vs `600k` batches)
-    qc = s75["qmix_5s_learning_curve_characterization"]
-    vq_c = qc["mean_vq_learning_curve"]
-    qm_c = qc["mean_qmix_5s_learning_curve"]
-    bx0, by0, bx1, by1 = 284.0, 23.0, 508.0, 118.0
+    # Panel (b): 5s Validation Learning Curves (`355.2k` `PredVQ-RL` vs `600k` `5s-QMIX`)
+    pvq_c = dev8["mean_predvq_learning_curve"]
+    qm_c = s75["qmix_5s_learning_curve_characterization"]["mean_qmix_5s_learning_curve"]
+    bx0, by0, bx1, by1 = 286.0, 24.0, 508.0, 118.0
     xmin_b, xmax_b = 45000.0, 615000.0
     ymin_b, ymax_b = 58.0, 103.5
 
     for yv in (60, 70, 80, 90, 100):
         y = by1 - (yv - ymin_b) / (ymax_b - ymin_b) * (by1 - by0)
         c.line(bx0, y, bx1, y, stroke="#e5e7eb", width=0.6)
-        c.text(bx0 - 3.0, y + 2.1, f"{yv}%", size=6.0, color="#374151", anchor="end")
+        c.text(bx0 - 3.0, y + 2.1, f"{yv}%", size=5.9, color="#374151", anchor="end")
     for xv in (60000, 200000, 355200, 480000, 600000):
         x = bx0 + (xv - xmin_b) / (xmax_b - xmin_b) * (bx1 - bx0)
         is_cut = xv == 355200
@@ -471,11 +443,11 @@ def _build_fig2_sensitivity_and_learning(s75: dict, s76: Optional[dict], out_dir
         c.text(x, by1 + 9.0, lbl, size=5.8, bold=is_cut, color=("#1d4ed8" if is_cut else "#374151"), anchor="middle")
     c.line(bx0, by0, bx0, by1, stroke="#374151", width=0.9)
     c.line(bx0, by1, bx1, by1, stroke="#374151", width=0.9)
-    c.text((bx0 + bx1) / 2, by1 + 20.5, "(b) Training Batches ({times}1000) {to} 5 s Validation (10 Seeds)", size=6.8, bold=True, anchor="middle")
+    c.text((bx0 + bx1) / 2, by1 + 21.0, "(b) Training Batches ({times}1000) {to} 5 s Validation (10 Seeds)", size=6.7, bold=True, anchor="middle")
 
     b_series = [
-        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in vq_c], "#059669", "VQ-RL SLA (355k)", None),
-        ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in vq_c], "#1d4ed8", "VQ-RL Async (355k)", None),
+        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in pvq_c], "#059669", "PredVQ SLA (355k)", None),
+        ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in pvq_c], "#1d4ed8", "PredVQ Async (355k)", None),
         ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in qm_c], "#10b981", "5s-QMIX SLA (600k)", (3.2, 2.2)),
         ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in qm_c], "#dc2626", "5s-QMIX Async (600k)", None),
     ]
@@ -488,83 +460,93 @@ def _build_fig2_sensitivity_and_learning(s75: dict, s76: Optional[dict], out_dir
         c.polyline(pts, stroke=col, width=1.4, dash=dash)
         for xp, yp in pts:
             c.circle(xp, yp, 1.9, fill=col, stroke="#ffffff", width=0.45)
-        lx = bx0 + (si % 2) * 113.0
+        lx = bx0 + (si % 2) * 112.0
         ly = 6.8 + (si // 2) * 8.5
         c.line(lx, ly, lx + 9.5, ly, stroke=col, width=1.5, dash=dash)
-        c.text(lx + 12.0, ly + 2.1, nm, size=5.8, color="#1f2937")
+        c.text(lx + 12.0, ly + 2.1, nm, size=5.7, color="#1f2937")
 
-    note_str = f"5s-QMIX 1.69{{times}} budget (Final SLA {qm_c[-1]['val5s_met_mean']*100:.1f}%, TD {qm_c[0]['td_loss_huber_mean']:.2f} {{to}} {qm_c[-1]['td_loss_huber_mean']:.2f})"
-    nw = _measure_rich_width_pt(note_str, 5.5) + 6.0
+    note_str = f"PredVQ 10/10 100% Val SLA (Final {pvq_c[-1]['val5s_async_timely_mean']*100:.1f}%) vs QMIX 1.69{{times}} budget"
+    nw = _measure_rich_width_pt(note_str, 5.4) + 6.0
     c.rect(bx0 + 4.0, by1 - 13.0, nw, 10.0, fill="#ffffff", stroke="#cbd5e1", width=0.5)
-    c.text(bx0 + 7.0, by1 - 5.8, note_str, size=5.5, color="#374151")
+    c.text(bx0 + 7.0, by1 - 5.8, note_str, size=5.4, color="#374151")
     c.assert_no_collisions("fig2", check_markers=False)
-    return c.save(out_dir / "fig2_tau_sensitivity_and_learning.pdf")
+    return c.save(out_dir / "fig2_timing_contract_and_learning.pdf")
 
 
-def _build_fig3_pareto_and_c99(s75: dict, out_dir: Path) -> Path:
-    """Double-column (`516 x 146 pt` = `7.17 x 2.03 in`) 2D Pareto & Paired C99 Kernel Latency."""
+def _build_fig3_pareto_and_c99(s8: dict, dev8: dict, out_dir: Path) -> Path:
+    """Double-column (`516 x 146 pt`) `0.00%`-Override Single-Model Pareto Frontier & Paired C99 Latency."""
     W, H = 516.0, 146.0
     c = PureVectorPDFCanvas(W, H)
 
-    pa = s75["panel_a_cert17_16ue"]
-    ax0, ay0, ax1, ay1 = 34.0, 12.0, 256.0, 114.0
-    xmin, xmax = 60.0, 85.2
-    ymin, ymax = 52.0, 94.8
+    pa = s8["panel_a_cert18_16ue"]
+    ax0, ay0, ax1, ay1 = 34.0, 12.0, 260.0, 114.0
+    xmin, xmax = 60.0, 84.5
+    ymin, ymax = 66.0, 95.0
 
     for xv in (60, 65, 70, 75, 80):
         x = ax0 + (xv - xmin) / (xmax - xmin) * (ax1 - ax0)
         c.line(x, ay0, x, ay1, stroke="#e5e7eb", width=0.6)
         c.text(x, ay1 + 9.0, f"{xv}%", size=5.9, color="#374151", anchor="middle")
-    for yv in (55, 65, 75, 85, 93):
+    for yv in (70, 75, 80, 85, 90, 94):
         y = ay1 - (yv - ymin) / (ymax - ymin) * (ay1 - ay0)
         c.line(ax0, y, ax1, y, stroke="#e5e7eb", width=0.6)
         c.text(ax0 - 3.0, y + 2.1, f"{yv}%", size=5.9, color="#374151", anchor="end")
     c.line(ax0, ay0, ax0, ay1, stroke="#374151", width=0.9)
     c.line(ax0, ay1, ax1, ay1, stroke="#374151", width=0.9)
-    c.text((ax0 + ax1) / 2, ay1 + 21.5, "(a) Blind Nominal Async (%) vs. 3-Stress SLA (%)", size=6.8, bold=True, anchor="middle")
+    c.text((ax0 + ax1) / 2, ay1 + 21.5, "(a) Blind Nominal Async (%) vs. 3-Stress SLA (%) [N=104]", size=6.6, bold=True, anchor="middle")
 
-    novq_raw = [
-        "HARQSlack_225p_NoVQ_lam2.2_Raw",
-        "HARQSlack_225p_NoVQ_lam4.0_Raw",
-        "HARQSlack_225p_NoVQ_lam6.0_Raw",
-        "HARQSlack_225p_NoVQ_lam8.0_Raw",
-    ]
-    nv_xy = []
-    for anm in novq_raw:
-        xv = pa[anm]["async_timely"]["mean"] * 100.0
-        yv = pa[anm]["stress3_met"]["mean"] * 100.0
-        nv_xy.append((ax0 + (xv - xmin) / (xmax - xmin) * (ax1 - ax0), ay1 - (yv - ymin) / (ymax - ymin) * (ay1 - ay0)))
+    def _pt(arm_nm: str) -> Tuple[float, float]:
+        xv = pa[arm_nm]["async_timely"]["mean"] * 100.0
+        yv = pa[arm_nm]["stress3_met"]["mean"] * 100.0
+        return (
+            ax0 + (xv - xmin) / (xmax - xmin) * (ax1 - ax0),
+            ay1 - (yv - ymin) / (ymax - ymin) * (ay1 - ay0),
+        )
+
+    # Single-Model 0%-override PredVQ Pareto sweep `s = 0.00..1.50`
+    pvq_sweep = ["PredVQ_RL_s0.00", "PredVQ_RL_s0.30", "PredVQ_RL_s0.65", "PredVQ_RL_s1.00", "PredVQ_RL_s1.50"]
+    pvq_xy = [_pt(a) for a in pvq_sweep]
+    c.polyline(pvq_xy, stroke="#2563eb", width=1.6)
+    for idx_s, (xp, yp) in enumerate(pvq_xy):
+        c.circle(xp, yp, 2.2, fill="#2563eb", stroke="#ffffff", width=0.5)
+    c.text(pvq_xy[4][0] + 4.0, pvq_xy[4][1] - 3.5, "Single-Model s=1.5", size=5.3, bold=True, color="#2563eb")
+    c.text(pvq_xy[2][0] - 2.5, pvq_xy[2][1] - 5.2, "s=0.65", size=5.1, color="#2563eb", anchor="end")
+    c.text(pvq_xy[0][0] + 4.5, pvq_xy[0][1] + 5.0, "s=0.0", size=5.1, color="#2563eb")
+
+    # Retrained 4-Model NoVQ curve `lam = 2.2..8.0`
+    novq_sweep = ["NoVQ_v8_lam2.2", "NoVQ_v8_lam4.0", "NoVQ_v8_lam6.0", "NoVQ_v8_lam8.0"]
+    nv_xy = [_pt(a) for a in novq_sweep]
     c.polyline(nv_xy, stroke="#d97706", width=1.2, dash=(3.0, 2.0))
     for xp, yp in nv_xy:
-        c.circle(xp, yp, 2.1, fill="#d97706", stroke="#ffffff", width=0.45)
+        c.circle(xp, yp, 2.0, fill="#d97706", stroke="#ffffff", width=0.45)
+
+    # Highlighted PredVQ Adapt s(b) (diamond!) + labeled comparator points
+    ax_p, ay_p = _pt("PredVQ_RL_Adapt")
+    c.diamond(ax_p, ay_p, 3.4, fill="#dc2626", stroke="#ffffff", width=0.6)
+    c.line(ax_p + 3.2, ay_p - 0.5, ax_p + 9.0, ay_p - 6.0, stroke="#dc2626", width=0.6)
+    c.text(ax_p + 10.0, ay_p - 5.2, "PredVQ Adapt (0% Ovr)", size=5.4, bold=True, color="#dc2626")
 
     pts_cfg = [
-        ("FixedPLCPrio_LearnedRes", "[Abl.] Hard-PLC+RL", "#7c3aed", 2.4, 8.5, -5.8, "start", True),
-        ("HARQSlack_225p_VQ_Backstop", "VQ-RL+Backstop", "#1d4ed8", 3.0, 8.5, 0.6, "start", True),
-        ("HARQSlack_225p_VQ_Raw", "VQ-RL Raw (0% Ovr)", "#2563eb", 3.0, 8.5, 7.2, "start", True),
-        ("HARQSlack_225p_NoVQ_lam6.0_Backstop", "NoVQ+Shell ({lambda}=6)", "#92400e", 2.4, -2.0, -6.8, "middle", False),
-        ("CausalExact1Batch_BnB_v2", "Exact 1-Batch B&B", "#0891b2", 2.4, 10.0, 9.2, "start", True),
-        ("LinearIdx_CEM_40p_Backstop", "Linear-40 RL", "#059669", 2.4, 6.5, 13.0, "start", True),
-        ("HARQSlack_225p_NoVQ_lam8.0_Raw", "NoVQ Raw ({lambda}=8)", "#b45309", 2.2, -3.0, -5.8, "end", False),
-        ("FixedPLCPrio_PureVQDPP", "Hard-PLC+VQ-DPP", "#6b7280", 2.4, -1.0, 10.0, "start", False),
-        ("QMIX_2Tier_5s_Stab_FullOARCShell", "5s-QMIX+Shell", "#dc2626", 2.4, -4.5, 2.8, "end", False),
-        ("HARQSlack_225p_NoVQ_lam2.2_Raw", "NoVQ Raw ({lambda}=2.2, 70% SLA)", "#d97706", 2.2, -5.0, -2.0, "end", False),
+        ("HardPLC_PredVQ_Hybrid", "Hard-PLC+RL", "#7c3aed", 2.3, 8.0, -7.2, "start", True),
+        ("NoVQ_v8_lam6.0", "NoVQ ({lambda}=6)", "#b45309", 2.2, 4.5, 2.5, "start", False),
+        ("NoVQ_v8_lam2.2", "NoVQ ({lambda}=2.2)", "#d97706", 2.1, 4.5, 2.0, "start", False),
+        ("LinearIdxV8_44p", "Linear-44 RL", "#059669", 2.3, 12.0, -7.5, "start", True),
+        ("CausalExact1Batch_BnB_v2", "1-Batch B&B", "#0891b2", 2.3, 8.0, 9.0, "start", True),
+        ("FixedPLCPrio_PureVQDPP", "Hard-PLC+VQ-DPP", "#6b7280", 2.2, 4.2, -3.5, "start", False),
+        ("QMIX_2Tier_5s_FullShell", "5s-QMIX+Shell", "#991b1b", 2.2, -3.5, 6.5, "middle", False),
     ]
     for arm, lbl, col, rad, dx, dy, anc, use_ldr in pts_cfg:
-        xv = pa[arm]["async_timely"]["mean"] * 100.0
-        yv = pa[arm]["stress3_met"]["mean"] * 100.0
-        xp = ax0 + (xv - xmin) / (xmax - xmin) * (ax1 - ax0)
-        yp = ay1 - (yv - ymin) / (ymax - ymin) * (ay1 - ay0)
+        xp, yp = _pt(arm)
         if use_ldr:
-            c.line(xp + (2.6 if dx > 0 else -2.6), yp, xp + dx - (1.5 if dx > 0 else -1.5), yp + dy - 1.5, stroke="#94a3b8", width=0.55)
-        c.circle(xp, yp, rad, fill=col, stroke="#ffffff", width=0.55)
-        c.text(xp + dx, yp + dy, lbl, size=5.5, bold=("VQ-RL" in lbl), color=col, anchor=anc)
+            c.line(xp + (2.5 if dx > 0 else -2.5), yp, xp + dx - (1.2 if dx > 0 else -1.2), yp + dy - 1.5, stroke="#94a3b8", width=0.55)
+        c.circle(xp, yp, rad, fill=col, stroke="#ffffff", width=0.5)
+        c.text(xp + dx, yp + dy, lbl, size=5.3, color=col, anchor=anc)
 
-    # Panel (b): Paired Side-by-Side P99 & Max Bars (`12,240` batches, `< 500 us` budget)
-    bx0, by0, bx1, by1 = 294.0, 12.0, 508.0, 114.0
-    lat = s75["c99_inference_kernel_verification"]["measured_12240_batches"]
-    lmin, lmax = math.log10(0.5), math.log10(6800.0)
-    for us_v, lbl_u in ((1.0, "1 {mu}s"), (10.0, "10 {mu}s"), (100.0, "100 {mu}s"), (500.0, "500 {mu}s"), (2000.0, "2 ms")):
+    # Panel (b): Paired Side-by-Side P99 & Max Latency Bars (`12,017 / 12,024` batches, `< 500 us` budget)
+    bx0, by0, bx1, by1 = 296.0, 12.0, 508.0, 114.0
+    lat = dev8["c99_kernel_latency"]
+    lmin, lmax = math.log10(0.8), math.log10(14000.0)
+    for us_v, lbl_u in ((1.0, "1 {mu}s"), (10.0, "10 {mu}s"), (100.0, "100 {mu}s"), (500.0, "500 {mu}s"), (5000.0, "5 ms")):
         y = by1 - (math.log10(us_v) - lmin) / (lmax - lmin) * (by1 - by0)
         is_b = us_v == 500.0
         c.line(bx0, y, bx1, y, stroke=("#dc2626" if is_b else "#e5e7eb"), width=(1.05 if is_b else 0.6), dash=((3.5, 2.2) if is_b else None))
@@ -573,35 +555,30 @@ def _build_fig3_pareto_and_c99(s75: dict, out_dir: Path) -> Path:
     c.line(bx0, by1, bx1, by1, stroke="#374151", width=0.9)
 
     y500 = by1 - (math.log10(500.0) - lmin) / (lmax - lmin) * (by1 - by0)
-    c.text(bx0 + 4.0, y500 - 3.8, "500 {mu}s Slot Budget (0 C99 Exceedances)", size=5.5, bold=True, color="#dc2626", anchor="start")
+    c.text(bx0 + 3.5, y500 - 3.5, "500 {mu}s Budget (0 C99 Exc.)", size=5.4, bold=True, color="#dc2626")
     c.rect(bx0 + 4.0, by0 + 1.5, 7.2, 5.0, fill="#1d4ed8")
     c.text(bx0 + 13.0, by0 + 6.0, "P99 ({mu}s)", size=5.5, bold=True, color="#1f2937")
     c.rect(bx0 + 48.0, by0 + 1.5, 7.2, 5.0, fill="#dbeafe", stroke="#1d4ed8", width=0.6)
     c.text(bx0 + 57.0, by0 + 6.0, "Max ({mu}s)", size=5.5, color="#374151")
-
-    c.text((bx0 + bx1) / 2, by1 + 21.5, "(b) Kernel-Only P99 & Max Latency (12,240 Batches)", size=6.8, bold=True, anchor="middle")
+    c.text((bx0 + bx1) / 2, by1 + 21.5, "(b) Kernel-Only P99 & Max Latency (>12,000 Batches)", size=6.6, bold=True, anchor="middle")
 
     lat_bars = [
-        ("MLP-225 C99\n(16 UE)", lat["16ue_nominal"]["OARCv5_225p_NativeC99_PureKernel"]["p99_us"], lat["16ue_nominal"]["OARCv5_225p_NativeC99_PureKernel"]["max_us"], "#1d4ed8", "#dbeafe"),
-        ("MLP-225 C99\n(32 UE)", lat["32ue_congested"]["OARCv5_225p_NativeC99_PureKernel"]["p99_us"], lat["32ue_congested"]["OARCv5_225p_NativeC99_PureKernel"]["max_us"], "#2563eb", "#dbeafe"),
-        ("MLP-909 C99\n(32 UE)", lat["32ue_congested"]["DeepMLP_909p_NativeC99_PureKernel"]["p99_us"], lat["32ue_congested"]["DeepMLP_909p_NativeC99_PureKernel"]["max_us"], "#7c3aed", "#ede9fe"),
-        ("MLP-225 Py\n(32 UE)", lat["32ue_congested"]["OARCv5_225p_Python_FastInference_SoftRT"]["p99_us"], lat["32ue_congested"]["OARCv5_225p_Python_FastInference_SoftRT"]["max_us"], "#475569", "#e2e8f0"),
-        ("MLP-909 Py\n(32 UE)", lat["32ue_congested"]["DeepMLP_909p_Python_Eager_SoftRT"]["p99_us"], lat["32ue_congested"]["DeepMLP_909p_Python_Eager_SoftRT"]["max_us"], "#6b7280", "#f3f4f6"),
+        ("PredVQ C99\n(16 UE)", lat["16ue_nominal"]["p99_us"], lat["16ue_nominal"]["max_us"], "#1d4ed8", "#dbeafe"),
+        ("PredVQ C99\n(32 UE)", lat["32ue_congested"]["p99_us"], lat["32ue_congested"]["max_us"], "#2563eb", "#dbeafe"),
+        ("PredVQ Py\n(16 UE)", lat["16ue_nominal"]["python_eager_p99_us"], lat["16ue_nominal"]["python_eager_max_us"], "#475569", "#e2e8f0"),
+        ("PredVQ Py\n(32 UE)", lat["32ue_congested"]["python_eager_p99_us"], lat["32ue_congested"]["python_eager_max_us"], "#6b7280", "#f3f4f6"),
     ]
     gw = (bx1 - bx0) / float(len(lat_bars))
     for i, (bl, p99_u, max_u, col, tint) in enumerate(lat_bars):
         xc = bx0 + (i + 0.5) * gw
         sbw = gw * 0.34
-        yt = by1 - (math.log10(max(0.6, p99_u)) - lmin) / (lmax - lmin) * (by1 - by0)
-        ym = by1 - (math.log10(max(0.6, min(5200.0, max_u))) - lmin) / (lmax - lmin) * (by1 - by0)
+        yt = by1 - (math.log10(max(0.9, p99_u)) - lmin) / (lmax - lmin) * (by1 - by0)
+        ym = by1 - (math.log10(max(0.9, min(11500.0, max_u))) - lmin) / (lmax - lmin) * (by1 - by0)
         c.rect(xc - sbw - 0.8, yt, sbw, max(1.5, by1 - yt), fill=col)
         c.rect(xc + 0.8, ym, sbw, max(1.5, by1 - ym), fill=tint, stroke=col, width=0.6)
-        p_lbl = f"{p99_u:.1f}" if p99_u < 100.0 else f"{p99_u:.0f}"
-        m_lbl = f"{max_u:.0f}" if max_u < 1000.0 else f"{max_u/1000.0:.1f}k"
-        px_c = xc - sbw * 0.5 - 0.8
-        if 300.0 < p99_u < 600.0:
-            c.rect(px_c - 7.0, yt - 7.2, 14.0, 5.6, fill="#ffffff")
-        c.text(px_c, yt - 2.5, p_lbl, size=5.3, bold=True, color=col, anchor="middle")
+        p_lbl = f"{p99_u:.1f}" if p99_u < 100.0 else (f"{p99_u:.0f}" if p99_u < 1000.0 else f"{p99_u/1000.0:.2f}k")
+        m_lbl = f"{max_u:.1f}" if max_u < 100.0 else f"{max_u/1000.0:.1f}k"
+        c.text(xc - sbw * 0.5 - 0.8, yt - 2.5, p_lbl, size=5.3, bold=True, color=col, anchor="middle")
         c.text(xc + sbw * 0.5 + 0.8, ym - 2.5, m_lbl, size=5.1, color="#4b5563", anchor="middle")
         parts_lbl = bl.split("\n")
         c.text(xc, by1 + 8.5, parts_lbl[0], size=5.4, color="#374151", anchor="middle")
@@ -612,16 +589,18 @@ def _build_fig3_pareto_and_c99(s75: dict, out_dir: Path) -> Path:
 
 
 def generate_paper_pdf_figures(
-    sum_path: Path = V75_SUMMARY_PATH,
-    s76_path: Path = V76_SUMMARY_PATH,
+    v8_sum: Path = V8_SUMMARY_PATH,
+    v8_dev: Path = V8_DEV64_SUMMARY,
+    v75_sum: Path = V75_SUMMARY_PATH,
     out_dir: Path = PAPER_FIG_DIR,
 ) -> List[Path]:
-    s75 = json.loads(sum_path.read_text(encoding="utf-8"))
-    s76 = json.loads(s76_path.read_text(encoding="utf-8")) if s76_path.exists() else None
-    f1 = _build_fig1_timing_and_arch(out_dir)
-    f2 = _build_fig2_sensitivity_and_learning(s75, s76, out_dir)
-    f3 = _build_fig3_pareto_and_c99(s75, out_dir)
-    print(f"GENERATED VECTOR PDF FIGURES (s76_loaded={s76 is not None}): {f1.name}, {f2.name}, {f3.name}")
+    s8 = json.loads(v8_sum.read_text(encoding="utf-8"))
+    dev8 = json.loads(v8_dev.read_text(encoding="utf-8"))
+    s75 = json.loads(v75_sum.read_text(encoding="utf-8"))
+    f1 = _build_fig1_timing_and_arch(dev8, out_dir)
+    f2 = _build_fig2_contract_and_learning(s8, dev8, s75, out_dir)
+    f3 = _build_fig3_pareto_and_c99(s8, dev8, out_dir)
+    print(f"GENERATED V8 VECTOR PDF FIGURES: {f1.name}, {f2.name}, {f3.name}")
     return [f1, f2, f3]
 
 
