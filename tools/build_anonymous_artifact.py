@@ -58,6 +58,7 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
 - `r20_6g_tsn/artifacts/`:
   - `v9_1_predvq_cert19_final_20261208/`: Pre-registered blind confirmation protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), 16-episode cleanroom reference (`v9_1_cert19_cleanroom_16ep_ref.json`), receipts, and SHA-256 lock manifest.
+  - `v9_1_rep20_replication_20261208/`: Zero-edit independent replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$ including `Linear-46`), one-shot receipt, and SHA-256 lock manifest.
   - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed Stage-1/Stage-2 weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
   - `v9_1_redteam_fortification_20261208/`: Development-slice (`N = 64`, 10 seeds) `+-20%` 16-constant joint perturbation sensitivity (with same-slice comparators) and `2x2` VQ-scoring vs. VQ-LA attribution.
 - `paper/icc_globecom_maintrack/`:
@@ -78,8 +79,9 @@ pure-Python 16-episode blind reproduction (`max_abs_deviation = 0.0`) and print 
 # 1. Regenerate all three vector PDF figures directly from locked JSON summaries
 python3 tools/generate_icc_paper_figures_v9_1_pdf.py
 
-# 2. Verify CERT19 SHA-256 locks, pre-registration protocol hashes, dual-p Holm structure, and boundary ledgers
+# 2. Verify CERT19 and fresh independent replication SHA-256 locks, pre-registration protocol hashes, and Holm families
 python3 tools/audit_v9_1_cert19.py
+python3 tools/audit_v9_1_rep20.py
 
 # 3. Audit 150+ manuscript numbers, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
@@ -117,7 +119,26 @@ def _build_cleanroom_16ep_ref_bytes() -> Optional[bytes]:
         for r in details["ind_r_by"]["PredVQ_v9_1_Adapt"][seed0]
         if r.get("rg", r.get("regime")) == "nominal_inf" and 3000 <= int(r["ep"]) < 3016
     }
-    payload = {"seed": int(seed0), "slice": "cert[3000..3015]", "rows": rows}
+    import statistics as _st
+    all_seeds = [str(x) for x in json.loads(s2_path.read_text(encoding="utf-8"))["seeds"]]
+    s_sla, s_asy, s_st3, s_ti = [], [], [], []
+    for sd in all_seeds:
+        ir = details["ind_r_by"]["PredVQ_v9_1_Adapt"][sd]
+        s_sla.append(sum(r["met"] for r in ir) / len(ir) * 100.0)
+        s_asy.append(sum(r["async"] for r in ir) / len(ir) * 100.0)
+        sh = details["sh_r_by"]["PredVQ_v9_1_Adapt"][sd]
+        s_st3.append(sum(sum(r["met"] for r in sh[k]) / len(sh[k]) for k in ("imp_high_bler_20pct", "phy_olla_inspired_shock", "ns_bler_recover_28pct_10s")) / 3.0 * 100.0)
+        ti = sh["ood_sla_tighten_pure"]
+        s_ti.append(sum(r["met"] for r in ti) / len(ti) * 100.0)
+    cross_seed = {
+        "nom_sla_sd": round(_st.stdev(s_sla), 2),
+        "nom_async_sd": round(_st.stdev(s_asy), 2),
+        "stress3_sd": round(_st.stdev(s_st3), 2),
+        "tight_sd": round(_st.stdev(s_ti), 2),
+        "stress3_min": round(min(s_st3), 2),
+        "tight_min": round(min(s_ti), 2),
+    }
+    payload = {"seed": int(seed0), "slice": "cert[3000..3015]", "rows": rows, "cert19_10seed_stats": cross_seed}
     return (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
@@ -147,6 +168,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/generate_icc_paper_figures_v9_1_pdf.py",
         "tools/verify_cleanroom_v9_1_cert19.py",
         "tools/audit_v9_1_cert19.py",
+        "tools/audit_v9_1_rep20.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -162,6 +184,10 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/EXECUTION_RECEIPT_CERT19.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/CLEANROOM_V9_1_CERT19_REPRO_RECEIPT.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/V9_1_CERT19_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/PROTOCOL_REP20_LOCKED.md",
+        "r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json",
+        "r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/EXECUTION_RECEIPT_REP20.json",
+        "r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/V9_1_REP20_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/v9_1_stage1_4timing_10seeds_dev64.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/v9_1_stage2_10seeds.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/v9_1_dev64_gate_and_latency_summary.json",
@@ -212,6 +238,7 @@ def _self_test_extracted_zip(zip_path: Path) -> List[str]:
         cmds = [
             [sys.executable, "tools/generate_icc_paper_figures_v9_1_pdf.py"],
             [sys.executable, "tools/audit_v9_1_cert19.py"],
+            [sys.executable, "tools/audit_v9_1_rep20.py"],
             [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
             [sys.executable, "tools/verify_paper_numbers.py"],
             [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],

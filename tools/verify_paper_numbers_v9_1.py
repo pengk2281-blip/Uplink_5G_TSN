@@ -32,12 +32,19 @@ if str(ROOT) not in sys.path:
 
 from r20_6g_tsn.hetero_vq.config import sha256_file
 from tools.audit_v9_1_cert19 import run_audit_v91_cert19
+from tools.audit_v9_1_rep20 import run_audit_v91_rep20
 
 V91_CERT19_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_cert19_final_20261208" / "summary_v9_1_cert19.json"
 )
 V91_CERT19_FULL = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_cert19_final_20261208" / "v9_1_cert19_full_details.json"
+)
+V91_REP20_SUMMARY = (
+    ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_rep20_replication_20261208" / "summary_v9_1_rep20.json"
+)
+V91_REP20_LOCK = (
+    ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_rep20_replication_20261208" / "V9_1_REP20_SHA256_LOCK.json"
 )
 V91_DEV64_LAT_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "v9_1_dev64_gate_and_latency_summary.json"
@@ -58,6 +65,7 @@ FORBIDDEN_TOKENS = (
     "CERT17",
     "CERT18",
     "CERT19",
+    "REP20",
     "CONF_CLEAN64",
     "DEV_HELD64",
     "HELD_CONF64",
@@ -135,6 +143,7 @@ def _verify_standalone_v91_locks() -> int:
     """Verify every packaged v9.1 SHA-256 lock when running inside the lightweight anonymous review archive."""
     omitted_large_details = {
         "r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/v9_1_cert19_full_details.json",
+        "r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/v9_1_rep20_full_details.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/v9_1_dev104_full_details.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/PROTOCOL_V9_1_DEV104_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/EXECUTION_RECEIPT_V9_1_DEV104.json",
@@ -143,6 +152,7 @@ def _verify_standalone_v91_locks() -> int:
         ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "V9_1_DEV104_SHA256_LOCK.json",
         ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_cert19_final_20261208" / "V9_1_CERT19_SHA256_LOCK.json",
         V91_FORT_LOCK,
+        V91_REP20_LOCK,
     )
     checked = set()
     for mf in lock_manifests:
@@ -157,8 +167,8 @@ def _verify_standalone_v91_locks() -> int:
             if cur_h != exp_h:
                 raise AssertionError(f"SHA-256 mismatch on standalone v9.1 locked file {rel_p}: expected {exp_h}, got {cur_h}")
             checked.add(rel_p)
-    if len(checked) < 15:
-        raise AssertionError(f"Expected >=15 verified v9.1 locked files in standalone mode, got {len(checked)}!")
+    if len(checked) < 19:
+        raise AssertionError(f"Expected >=19 verified v9.1 locked files in standalone mode, got {len(checked)}!")
     return len(checked)
 
 
@@ -233,7 +243,7 @@ def _verify_table_bolding_integrity(tex_nc: str) -> None:
                 raise AssertionError(f"False Async bolding in Table II line {ln!r}: {v} < row max {max_a}!")
 
 
-def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict, fort64: dict, s8: dict) -> Set[str]:
+def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict) -> Set[str]:
     allowed: Set[str] = {"0.00", "100.0", "100.00"}
 
     def _walk(obj: object) -> None:
@@ -254,6 +264,14 @@ def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict, fort64: dict, s8
     _walk(dev19)
     _walk(fort64)
     _walk(s8)
+    _walk(r20)
+    for rmap in r20.get("panel_d_rep20_cpp17_7regimes", {}).values():
+        if isinstance(rmap, dict):
+            for mk in ("met", "async_timely"):
+                vals = [float(m[mk]) * 100.0 for m in rmap.values() if isinstance(m, dict) and mk in m]
+                for x in vals:
+                    for y in vals:
+                        allowed.update({f"{abs(x - y):.1f}", f"{abs(x - y):.2f}"})
 
     pa = s19["panel_a_cert19_16ue"]
     for a1 in pa.values():
@@ -321,6 +339,18 @@ def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict, fort64: dict, s8
         cpt_pkt = sum(float(r["plc"]) for r in b20_rows) / float(len(b20_rows)) * 100.0
         pvi_pkt = sum(float(r["vis"]) for r in b20_rows) / float(len(b20_rows)) * 100.0
         allowed.update({f"{cpt_pkt:.2f}", f"{pvi_pkt:.2f}", f"{cpt_pkt:.1f}", f"{pvi_pkt:.1f}"})
+        s_st3 = [
+            sum(sum(r["met"] for r in fd["sh_r_by"]["PredVQ_v9_1_Adapt"][sd][k]) / len(fd["sh_r_by"]["PredVQ_v9_1_Adapt"][sd][k]) for k in ("imp_high_bler_20pct", "phy_olla_inspired_shock", "ns_bler_recover_28pct_10s")) / 3.0 * 100.0
+            for sd in fd["sh_r_by"]["PredVQ_v9_1_Adapt"]
+        ]
+        s_ti = [
+            sum(r["met"] for r in fd["sh_r_by"]["PredVQ_v9_1_Adapt"][sd]["ood_sla_tighten_pure"]) / len(fd["sh_r_by"]["PredVQ_v9_1_Adapt"][sd]["ood_sla_tighten_pure"]) * 100.0
+            for sd in fd["sh_r_by"]["PredVQ_v9_1_Adapt"]
+        ]
+        allowed.update({f"{min(s_st3):.2f}", f"{min(s_ti):.2f}"})
+    ref16_p = V91_CERT19_SUMMARY.parent / "v9_1_cert19_cleanroom_16ep_ref.json"
+    if ref16_p.exists():
+        _walk(json.loads(ref16_p.read_text(encoding="utf-8")))
 
     e_star_pct = 100.0 * math.log(90.0 / 84.0) / (math.log(0.16 / 0.10) + math.log(90.0 / 84.0))
     allowed.add(f"{e_star_pct:.2f}")
@@ -340,10 +370,11 @@ def verify_paper_package_v9_1() -> dict:
     if full_repo:
         audit_res = run_audit_v91_cert19()
         fort_locks = _verify_fortification_locks()
-        tot_locks = int(audit_res["total_locks"]) + fort_locks
-        if tot_locks != 365:
-            raise AssertionError(f"Expected 365 total SHA-256 locks (363 prior + 2 fortification), got {tot_locks}!")
-        lock_tag = f"{tot_locks}/365"
+        rep20_res = run_audit_v91_rep20()
+        tot_locks = int(audit_res["total_locks"]) + fort_locks + int(rep20_res["rep20_locks"])
+        if tot_locks != 370:
+            raise AssertionError(f"Expected 370 total SHA-256 locks (363 prior + 2 fortification + 5 REP20), got {tot_locks}!")
+        lock_tag = f"{tot_locks}/370"
     else:
         tot_locks = _verify_standalone_v91_locks()
         lock_tag = f"{tot_locks} (standalone-v9.1)"
@@ -423,6 +454,11 @@ def verify_paper_package_v9_1() -> dict:
         (r"\+5\.57.*-0\.47", "Same-slice 64-ep dev +-20% comparator margins vs Linear-46 and Prior-Gen required"),
         (r"54\\%.*38\\%.*23\\%", "Operational stress/tight rollout failure reductions (54% vs Linear-46; 38%/23% vs Prior-Gen) required"),
         (r"4/4 and 3/4 dev-slice", "Explicit 4/4 and 3/4 dev-slice perturbation-robustness attribution in Abstract required"),
+        (r"post-hoc equal-pool PredVQ-equipped Linear-46", "Explicit post-hoc qualification for Linear-46 in Abstract required"),
+        (r"zero-edit independent replication slice.*5/5.*5\.00.*10\^\{-4\}.*\+13\.81.*\+3\.90/\+7\.63.*\+8\.17.*\+9\.02", "Zero-edit independent replication 5/5 Holm m=5 confirmation required in Abstract"),
+        (r"Fresh Independent Replication.*99\.97\\%.*1/6,?\{?,?\}?240.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96", "Full honest primary & secondary independent replication disclosure required in Section IV-B"),
+        (r"Shield-Free Bounded-Logit Preemption.*4\.82.*2\.42.*2\.97", "Proposition 2 finite-debt preemption theorem and frozen-weight thresholds required"),
+        (r"0\.77/0\.66/0\.67.*93\.27\\%.*90\.38\\%", "Explicit 10-seed cross-seed SD and min disclosure required"),
         (r"auxiliary.*near-zero", "Explicit disclosure of auxiliary eta_pred skip-drift addend near-zero role required"),
         (r"Neither non-learned VQ rules", "Explicit 3-way complementarity between VQ rules, VQ-free RL, and Linear-46 RL required"),
         (r"Linear-46.*PredVQ|PredVQ-equipped Linear-46", "Explicit disclosure that Linear-46 shares PredVQ and uses CEM-ES required"),
@@ -437,6 +473,7 @@ def verify_paper_package_v9_1() -> dict:
             raise AssertionError(f"Missing required semantic check: {msg}")
 
     s19 = json.loads(V91_CERT19_SUMMARY.read_text(encoding="utf-8"))
+    r20 = json.loads(V91_REP20_SUMMARY.read_text(encoding="utf-8"))
     dev19 = json.loads(V91_DEV64_LAT_SUMMARY.read_text(encoding="utf-8"))
     fort64 = json.loads(V91_FORT_SUMMARY.read_text(encoding="utf-8"))
     s8 = json.loads(V8_CERT18_SUMMARY.read_text(encoding="utf-8"))
@@ -509,6 +546,16 @@ def verify_paper_package_v9_1() -> dict:
         f"{lat['32ue_congested']['p99_us']:.2f}",
         f"{lat['16ue_nominal']['max_us']:.2f}",
         f"{lat['32ue_congested']['max_us']:.2f}",
+        f"{r20['panel_a_rep20_16ue']['PredVQ_v9_1_Adapt']['nom_sla']['mean']*100:.2f}",
+        f"{r20['panel_a_rep20_16ue']['PredVQ_v9_1_Adapt']['nom_async']['mean']*100:.2f}",
+        f"{r20['panel_a_rep20_16ue']['PredVQ_v9_1_Adapt']['stress3_sla']['mean']*100:.2f}",
+        f"{r20['panel_a_rep20_16ue']['PredVQ_v9_1_Adapt']['tighten_sla']['mean']*100:.2f}",
+        f"{r20['panel_eesm_rep20_python']['eesm_nom']['PredVQ_v9_1_Adapt']['async_timely']['mean']*100:.2f}",
+        f"{r20['primary_replication_family_holm_m5']['hypotheses']['R1_VQ_Stress3_vs_NoVQ6']['mean_diff']*100:+.2f}",
+        f"{r20['primary_replication_family_holm_m5']['hypotheses']['R2_Nonlinear_Async_vs_Linear46']['mean_diff']*100:+.2f}",
+        f"{r20['primary_replication_family_holm_m5']['hypotheses']['R3_Nonlinear_Stress3_vs_Linear46']['mean_diff']*100:+.2f}",
+        f"{r20['primary_replication_family_holm_m5']['hypotheses']['R4_Tight9995_vs_PriorGen']['mean_diff']*100:+.2f}",
+        f"{r20['primary_replication_family_holm_m5']['hypotheses']['R5_EESM_Nom_vs_PriorGen']['mean_diff']*100:+.2f}",
     ]
     for snip in expected_exact:
         if snip not in tex_nc:
@@ -559,7 +606,7 @@ def verify_paper_package_v9_1() -> dict:
                 f"Context-bound co-occurrence check failed: ({subj_pat!r}, {val_pat!r}) never appear in the same row/sentence!"
             )
 
-    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19, fort64, s8)
+    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19, fort64, s8, r20)
     found_pcts = re.findall(r"(?<!\d)(\d+\.\d+)\s*\\%", tex_nc)
     found_pps = re.findall(r"[+-](\d+\.\d+)\s*(?:\\text\{\s*pp\}|~pp)", tex_nc)
     unmatched = [num_s for num_s in (found_pcts + found_pps) if num_s not in allowed_set]
