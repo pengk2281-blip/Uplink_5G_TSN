@@ -3,19 +3,20 @@ r"""Double-Blind Anonymized Submission Artifact Builder, Deep PDF-Stream Leak Sc
 Packages a clean, standalone, zero-git-history double-blind review archive at:
   `dist/anonymous_predvq_rl_icc_globecom.zip`
 containing:
-  - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulator (`indep_nr_tsn_stack_sim_v9_1.cpp`);
-  - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_predvq_dev.py`);
-  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `DEV64` fortification, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
+  - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulators (`indep_nr_tsn_stack_sim_v9_1.cpp` and 6-arm `indep_nr_tsn_stack_sim_v9_1_ext.cpp`);
+  - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_*.py`);
+  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
   - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, cleanroom reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 4-step out-of-the-box reproduction instructions.
+  - Top-level English `README.md` with 5-step (`9`-command) out-of-the-box reproduction instructions.
 
 Enforces two mandatory verification gates on every build:
   1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
      files to assert zero leakage of usernames, hostnames, IP addresses, or Git repository URLs;
   2. **Out-of-the-Box Standalone Execution Self-Test**: Extracts the built `.zip` into an isolated empty temporary
-     directory and executes all `README.md` commands (`generate_icc_paper_figures_v9_1_pdf.py`,
-     `verify_paper_numbers_v9_1.py`, `test_v9_1_predvq_dev.py`, and `verify_cleanroom_v9_1_cert19.py` whenever `gcc`/`clang`
-     is available) to guarantee zero `ModuleNotFoundError` or missing-file failures for reviewers.
+     directory and executes all 9 `README.md` commands (`generate_icc_paper_figures_v9_1_pdf.py`,
+     `audit_v9_1_cert19.py`, `audit_v9_1_rep20.py`, `audit_v9_1_ext_lyap_cppo.py`, `verify_paper_numbers_v9_1.py`,
+     `test_v9_1_predvq_dev.py`, `test_v9_1_ext_lyap_cppo.py`, and `verify_cleanroom_v9_1_cert19.py`) to guarantee
+     zero `ModuleNotFoundError` or missing-file failures for reviewers.
 """
 from __future__ import annotations
 
@@ -53,14 +54,15 @@ This standalone anonymized repository accompanies the IEEE conference submission
 
 - `r20_6g_tsn/std_rl/c_kernel/`:
   - `predvq_native_kernel_v9.h`, `predvq_native_kernel_v9.c`: 2,160-byte static-RAM, zero-malloc ISO C99 inference kernel (`-std=c99 -O3 -fno-fast-math`).
-  - `indep_nr_tsn_stack_sim_v9_1.cpp`: Standalone C++17 6-subband LDPC BG2 EESM + 5-bit Short-BSR + 8-HARQ + IEEE 802.1Qbv simulator.
+  - `indep_nr_tsn_stack_sim_v9_1.cpp`, `indep_nr_tsn_stack_sim_v9_1_ext.cpp`: Standalone C++17 6-subband LDPC BG2 EESM + 5-bit Short-BSR + 8-HARQ + IEEE 802.1Qbv simulators (5-arm locked baseline + 6-arm extension adding `Lyap-CPPO-PID`, `0/288` snapshot parity).
 - `r20_6g_tsn/hetero_vq/`, `r20_6g_tsn/std_rl/`, & `r20_6g_tsn/research/`:
   - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
 - `r20_6g_tsn/artifacts/`:
   - `v9_1_predvq_cert19_final_20261208/`: Pre-registered blind confirmation protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), 16-episode cleanroom reference (`v9_1_cert19_cleanroom_16ep_ref.json`), receipts, and SHA-256 lock manifest.
-  - `v9_1_rep20_replication_20261208/`: Zero-edit independent replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$ including `Linear-46`), one-shot receipt, and SHA-256 lock manifest.
-  - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed Stage-1/Stage-2 weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
-  - `v9_1_redteam_fortification_20261208/`: Development-slice (`N = 64`, 10 seeds) `+-20%` 16-constant joint perturbation sensitivity (with same-slice comparators) and `2x2` VQ-scoring vs. VQ-LA attribution.
+  - `v9_1_rep20_replication_20261208/`: Post-primary zero-edit disjoint-episode replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$ including `Linear-46`), one-shot receipt, and SHA-256 lock manifest.
+  - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed multi-timing and main 16-UE weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
+  - `v9_1_redteam_fortification_20261208/`: Development-set (`N = 64`, 10 seeds) groupwise `+-20%` 16-constant (8 thresholds, 8 gains) perturbation sensitivity (with same-set comparators) and `2x2` VQ-scoring vs. VQ-LA attribution.
+  - `v9_1_ext_lyap_cppo_20261209/`: Supplementary peer-reviewed centralized constrained-RL baseline (`Lyap-CPPO-PID`, 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) pre-registered protocol (`PROTOCOL_EXT_LYAP_CPPO_LOCKED.md`), 10-seed weights, dev summary, read-only primary + replication blind summary (`summary_v9_1_ext_lyap_cppo_blind.json`, `0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
   - 6-page `IEEEtran` LaTeX source (`main.tex`), bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
 - `tools/`:
@@ -79,15 +81,17 @@ pure-Python 16-episode blind reproduction (`max_abs_deviation = 0.0`) and print 
 # 1. Regenerate all three vector PDF figures directly from locked JSON summaries
 python3 tools/generate_icc_paper_figures_v9_1_pdf.py
 
-# 2. Verify CERT19 and fresh independent replication SHA-256 locks, pre-registration protocol hashes, and Holm families
+# 2. Verify primary blind set, disjoint-episode replication, and centralized Lyap-CPPO-PID SHA-256 locks and protocols
 python3 tools/audit_v9_1_cert19.py
 python3 tools/audit_v9_1_rep20.py
+python3 tools/audit_v9_1_ext_lyap_cppo.py
 
-# 3. Audit 150+ manuscript numbers, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
+# 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
 
-# 4. Run unit & smoke tests (includes native C99 bit-identity & C++17 snapshot parity when gcc/g++ are on PATH)
+# 4. Run unit & smoke tests (includes native C99 bit-identity & 0/288 6-arm C++17 snapshot parity when gcc/g++ are on PATH)
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
+python3 r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 
 # 5. Run 16-episode blind reproduction (compiles & verifies C99 bit-identity if gcc/clang is on PATH, else pure-Python)
 python3 tools/verify_cleanroom_v9_1_cert19.py
@@ -159,7 +163,11 @@ def _collect_artifact_paths() -> List[Path]:
     for p in sorted((ROOT / "r20_6g_tsn/std_rl/c_kernel").iterdir()):
         if p.suffix in (".h", ".c", ".cpp"):
             rels.append(p.relative_to(ROOT))
-    for t_nm in ("r20_6g_tsn/tests/test_v9_1_predvq_dev.py", "r20_6g_tsn/tests/test_v8_predvq_closure.py"):
+    for t_nm in (
+        "r20_6g_tsn/tests/test_v9_1_predvq_dev.py",
+        "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py",
+        "r20_6g_tsn/tests/test_v8_predvq_closure.py",
+    ):
         if not (ROOT / t_nm).exists():
             raise FileNotFoundError(f"Missing required test file for anonymous archive: {t_nm}")
         rels.append(Path(t_nm))
@@ -169,6 +177,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/verify_cleanroom_v9_1_cert19.py",
         "tools/audit_v9_1_cert19.py",
         "tools/audit_v9_1_rep20.py",
+        "tools/audit_v9_1_ext_lyap_cppo.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -195,6 +204,12 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/V9_1_DEV104_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json",
         "r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/V9_1_FORTIFICATION_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/PROTOCOL_EXT_LYAP_CPPO_LOCKED.md",
+        "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/v9_1_ext_lyap_cppo_10seeds.json",
+        "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_dev64.json",
+        "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json",
+        "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/EXECUTION_RECEIPT_EXT_LYAP_CPPO.json",
+        "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/V9_1_EXT_LYAP_CPPO_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/summary_v8_cert18.json",
         "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/v8_stage1_4timing_10seeds_dev64.json",
         "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/v8_stage2_multiscale_pareto_10seeds.json",
@@ -239,9 +254,11 @@ def _self_test_extracted_zip(zip_path: Path) -> List[str]:
             [sys.executable, "tools/generate_icc_paper_figures_v9_1_pdf.py"],
             [sys.executable, "tools/audit_v9_1_cert19.py"],
             [sys.executable, "tools/audit_v9_1_rep20.py"],
+            [sys.executable, "tools/audit_v9_1_ext_lyap_cppo.py"],
             [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
             [sys.executable, "tools/verify_paper_numbers.py"],
             [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
+            [sys.executable, "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py"],
             [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
         ]
         for cmd in cmds:

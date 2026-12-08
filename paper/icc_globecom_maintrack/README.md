@@ -1,12 +1,17 @@
 # 6-Page IEEE ICC / GLOBECOM Main-Track Manuscript (`IEEEtran`)
 
-This directory contains the 6.00-page IEEE ICC / GLOBECOM conference manuscript for **`PredVQ-RL`** grounded in the frozen `v9.1` blind confirmation (`r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json`, `N = 104` episodes across 10 seeds) and held-out `DEV64` sensitivity / `2x2` VQ attribution (`r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json`), backed by **`365/365` SHA-256 locks** (`351` prior `v4..v9.1-dev` + `12` `CERT19` + `2` `DEV64` fortification locks).
+This directory contains the 6.00-page IEEE ICC / GLOBECOM conference manuscript for **`PredVQ-RL`** grounded in:
+- Primary pre-registered blind confirmation (`r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json`, `N = 104` episodes across 10 seeds, `6/6` Holm-Bonferroni $m = 6$);
+- Post-primary zero-edit disjoint-episode blind replication (`r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json`, `N = 104` fresh episodes across 10 seeds, `5/5` Holm-Bonferroni $m = 5$);
+- Supplementary peer-reviewed centralized constrained-RL external baseline **`Lyap-CPPO-PID`** (`r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json`, `293` active weights, `0.00%` runtime override, equal `VQ-LA`/TSCAI shell and `355.2k` 10-seed budget, read-only across both blind slices with `0/288` 6-arm C++17 snapshot parity); and
+- Held-out `DEV64` groupwise `±20%` 16-constant perturbation sensitivity and `2x2` VQ-scoring/VQ-LA attribution (`r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json`),
+backed by **`379/379` SHA-256 locks** (`351` prior `v4..v9.1-dev` + `12` `CERT19` + `2` `DEV64` + `5` `REP20` + `9` `Lyap-CPPO-PID`).
 
 ## Files
 
-- [`main.tex`](main.tex): 6.00-page `\documentclass[conference]{IEEEtran}` LaTeX source structured as **1 Core Algorithmic Contribution + 1 Supporting Systems Contribution** + an explicit Evaluation Protocol note (`THESIS_GOALS.md` §1). Presents the application-label-free (contract-only), `0.00%`-override risk-conditioned `PredVQ-RL` scheduler (`255` active learned weights + `1` reserved alignment slot in a `256`-float C99 vector) trained purely on 16 UEs with zero-retrain scaling to 20--32 UEs, `6/6` within-slice Global Holm-Bonferroni confirmation (plus `8/8` post-hoc secondary checks marked non-confirmatory), `100.00%` nominal SLA (`0/3,120` violations), `54%` stress rollout failure reduction over equal-pool `Linear-46` (`23%`/`38%` 3-Stress/Tight failure cuts over unconditioned-risk `Prior-Gen`), same-slice `DEV64` `±20%` 16-constant joint perturbation comparator margins and non-blind `2x2` VQ-scoring/VQ-LA attribution, 5-arm blind component ablations, 10-seed retrained settled-VQ $U_1$-shaping comparisons, 11-regime Python generalization (`54/55` under `>=95%` SLA; `0/55` losses under non-degraded SLA), 7-regime standalone C++17 reconciliation (`-7.98 pp` mechanics / `+5.19 pp` PRNG, `0/240` parity mismatches), and explicit applicability boundaries.
+- [`main.tex`](main.tex): 6.00-page `\documentclass[conference]{IEEEtran}` LaTeX source structured as **1 Core Algorithmic Contribution + 1 Supporting Systems Contribution** + an explicit Evaluation Protocol note. Presents the application-label-free (contract-only), `0.00%`-override risk-conditioned `PredVQ-RL` scheduler (`255` active learned weights + `1` reserved alignment slot in a `256`-float C99 vector) trained purely on 16 UEs with zero-retrain scaling to 20--32 UEs, Propositions 1--2, `6/6` primary + `5/5` disjoint-episode Holm-Bonferroni confirmation, head-to-head comparison against centralized `Lyap-CPPO-PID` (`+4.02/+4.53 pp` nominal Async, `67%/68%` 3-Stress and `63%/77%` Tight rollout failure reductions) and equal-pool `Linear-46` (`70 -> 1/6,240` combined nominal violations, `51%--54%` stress failure cuts), `DEV64` `±20%` 16-constant groupwise sensitivity and `2x2` VQ attribution, 5-arm blind component ablations, 11-regime Python generalization across 6 comparators (`64/66` non-losses at `>=95%` SLA; `0/66` strict Pareto losses at non-degraded SLA), 7-regime standalone C++17 reconciliation (`-7.98 pp` total mechanics / `+5.19 pp` PRNG, `0/288` 6-arm parity mismatches), and explicit applicability boundaries.
 - [`references.bib`](references.bib): 26 verified 3GPP/IEEE standards and peer-reviewed references (including Huang & Neely 2011, Page 1954 CUSUM, 3GPP TS 23.501, Schulman PPO/GAE, Achiam CPO, Stooke PID-Lagrangian, Bi LyDROO, Becker NOMS 2026, and Rashid QMIX).
-- [`figures/`](figures/): 3 pure-vector PDF 1.4 figures rendered in IEEE Times-Roman + Adobe `/Symbol` math fonts with zero label/marker collisions by [`../../tools/generate_icc_paper_figures_v9_1_pdf.py`](../../tools/generate_icc_paper_figures_v9_1_pdf.py):
+- [`figures/`](figures/): 3 pure-vector PDF 1.4 figures rendered in IEEE Times-Roman + Adobe `/Symbol` math fonts (`>=5.8 pt` rendered text, zero label/marker collisions) by [`../../tools/generate_icc_paper_figures_v9_1_pdf.py`](../../tools/generate_icc_paper_figures_v9_1_pdf.py):
   - `fig1_tdd_tsn_timing_and_arch.pdf`
   - `fig2_timing_contract_and_learning.pdf`
   - `fig3_pareto_and_c99_latency.pdf`
@@ -15,16 +20,21 @@ This directory contains the 6.00-page IEEE ICC / GLOBECOM conference manuscript 
 ## Rebuilding Figures & Auditing Numerical / Page-Limit Compliance
 
 ```powershell
-# 1) Regenerate vector PDF figures from locked v9.1 CERT19 + DEV64 + v7.5 JSON summaries
+# 1) Regenerate vector PDF figures from locked v9.1 CERT19 + DEV64 + Lyap-CPPO-PID + v7.5 JSON summaries
 python tools/generate_icc_paper_figures_v9_1_pdf.py
 
 # 2) Compile with Tectonic or pdflatex + bibtex
 tectonic -X compile paper/icc_globecom_maintrack/main.tex
 
-# 3) Run 7-gate context-aware provenance, bolding-integrity, Times-font embedding, anti-jargon, citation, and 6-page audit (365/365 SHA-256 locks)
+# 3) Run primary, replication, and centralized Lyap-CPPO-PID lock & protocol audits (379/379 SHA-256 locks)
+python tools/audit_v9_1_cert19.py
+python tools/audit_v9_1_rep20.py
+python tools/audit_v9_1_ext_lyap_cppo.py
+
+# 4) Run 7-gate context-aware provenance, bolding-integrity, Times-font embedding, anti-jargon, citation, and 6-page audit
 python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
 
-# 4) Build, deep-scan (incl. decompressed PDF streams), and empty-dir execution-verify the double-blind review archive
+# 5) Build, deep-scan (incl. decompressed PDF streams), and empty-dir 9-command execution-verify the double-blind review archive
 python tools/build_anonymous_artifact.py
 ```

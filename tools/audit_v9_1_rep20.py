@@ -25,9 +25,13 @@ from r20_6g_tsn.std_rl.v9_1_rep20_replication_study import (
 )
 
 
+from tools.audit_v9_1_cert19 import restore_v9_gzipped_details_if_missing
+
+
 def run_audit_v91_rep20() -> dict:
     full_repo = (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists()
     if full_repo:
+        restore_v9_gzipped_details_if_missing()
         prior = verify_all_365_prior_locks_untouched()
         assert prior["total_all_prior"] == 365
         n_prior = prior["total_all_prior"]
