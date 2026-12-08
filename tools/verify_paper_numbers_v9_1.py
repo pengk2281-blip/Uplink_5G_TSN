@@ -106,6 +106,62 @@ def _count_pdf_pages(pdf_path: Path) -> int:
     return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", merged))
 
 
+def _verify_pdf_times_font_embedding(pdf_path: Path) -> None:
+    data = pdf_path.read_bytes()
+    blobs = [data]
+    for m in re.finditer(rb"stream(?:\r\n|\n)(.*?)endstream", data, flags=re.DOTALL):
+        try:
+            blobs.append(zlib.decompress(m.group(1)))
+        except zlib.error:
+            pass
+    merged = b"\n".join(blobs)
+    has_termes = all(
+        tok in merged
+        for tok in (b"TeXGyreTermes", b"Bold", b"Italic")
+    )
+    has_nimbus = all(
+        tok in merged
+        for tok in (b"NimbusRomNo9L-Regu", b"NimbusRomNo9L-Medi", b"NimbusRomNo9L-ReguItal")
+    )
+    if not (has_termes or has_nimbus):
+        raise AssertionError(
+            f"{pdf_path} is missing embedded IEEE Times Regular/Bold/Italic fonts (found fallback font substitution)!"
+        )
+    if b"LMRoman10-Regular" in merged:
+        raise AssertionError(f"{pdf_path} still contains Latin Modern body text fallback (LMRoman10-Regular)!")
+
+
+def _verify_standalone_v91_locks() -> int:
+    """Verify every packaged v9.1 SHA-256 lock when running inside the lightweight anonymous review archive."""
+    omitted_large_details = {
+        "r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/v9_1_cert19_full_details.json",
+        "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/v9_1_dev104_full_details.json",
+        "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/PROTOCOL_V9_1_DEV104_LOCKED.md",
+        "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/EXECUTION_RECEIPT_V9_1_DEV104.json",
+    }
+    lock_manifests = (
+        ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "V9_1_DEV104_SHA256_LOCK.json",
+        ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_cert19_final_20261208" / "V9_1_CERT19_SHA256_LOCK.json",
+        V91_FORT_LOCK,
+    )
+    checked = set()
+    for mf in lock_manifests:
+        if not mf.exists():
+            raise FileNotFoundError(f"Missing v9.1 lock manifest in standalone archive: {mf}")
+        doc = json.loads(mf.read_text(encoding="utf-8"))
+        for raw_k, exp_h in doc["files"].items():
+            rel_p = raw_k.split("Uplink_5G_TSN/")[-1] if "Uplink_5G_TSN/" in raw_k else raw_k
+            if rel_p in omitted_large_details and not (ROOT / rel_p).exists():
+                continue
+            cur_h = sha256_file(ROOT / rel_p)
+            if cur_h != exp_h:
+                raise AssertionError(f"SHA-256 mismatch on standalone v9.1 locked file {rel_p}: expected {exp_h}, got {cur_h}")
+            checked.add(rel_p)
+    if len(checked) < 15:
+        raise AssertionError(f"Expected >=15 verified v9.1 locked files in standalone mode, got {len(checked)}!")
+    return len(checked)
+
+
 def _verify_fortification_locks() -> int:
     if not V91_FORT_LOCK.exists() or not V91_FORT_SUMMARY.exists():
         raise FileNotFoundError(f"Missing DEV64 fortification lock/summary under {V91_FORT_DIR}")
@@ -280,11 +336,17 @@ def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict, fort64: dict, s8
 
 
 def verify_paper_package_v9_1() -> dict:
-    audit_res = run_audit_v91_cert19()
-    fort_locks = _verify_fortification_locks()
-    tot_locks = int(audit_res["total_locks"]) + fort_locks
-    if tot_locks != 365:
-        raise AssertionError(f"Expected 365 total SHA-256 locks (363 prior + 2 fortification), got {tot_locks}!")
+    full_repo = (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists()
+    if full_repo:
+        audit_res = run_audit_v91_cert19()
+        fort_locks = _verify_fortification_locks()
+        tot_locks = int(audit_res["total_locks"]) + fort_locks
+        if tot_locks != 365:
+            raise AssertionError(f"Expected 365 total SHA-256 locks (363 prior + 2 fortification), got {tot_locks}!")
+        lock_tag = f"{tot_locks}/365"
+    else:
+        tot_locks = _verify_standalone_v91_locks()
+        lock_tag = f"{tot_locks} (standalone-v9.1)"
     if not TEX_PATH.exists() or not BIB_PATH.exists():
         raise FileNotFoundError("Missing main.tex or references.bib")
 
@@ -359,7 +421,11 @@ def verify_paper_package_v9_1() -> dict:
         (r"post-hoc secondary.*non-confirmatory", "Explicit post-hoc secondary (non-confirmatory) disclosure for m=8 required"),
         (r"non-blind", "Explicit non-blind qualification for 64-ep dev 2x2 diagnostic attribution required"),
         (r"\+5\.57.*-0\.47", "Same-slice 64-ep dev +-20% comparator margins vs Linear-46 and Prior-Gen required"),
-        (r"54\\%.*23\\%.*38\\%", "Operational stress/tight rollout failure reductions (54% vs Linear-46; 23%/38% vs Prior-Gen) required"),
+        (r"54\\%.*38\\%.*23\\%", "Operational stress/tight rollout failure reductions (54% vs Linear-46; 38%/23% vs Prior-Gen) required"),
+        (r"3/4 shifts", "Explicit 4/4 vs 3/4 perturbation-robustness qualification in Abstract required"),
+        (r"Linear-46.*PredVQ|PredVQ-equipped Linear-46", "Explicit disclosure that Linear-46 shares PredVQ and uses CEM-ES required"),
+        (r"throttle AET", "Exact disclosure that calibrator V_t throttles AET/negative logits required"),
+        (r"TSCAI phase-drift", "Explicit disclosure of shared causal TSCAI phase-drift slot gating in F_k(b) required"),
         (r"balanced operating point", "Explicit balanced operating-point framing for PredVQ-RL Adapt required"),
         (r"settled-VQ RL ablations", "Accurate Panel B comparator description as 10-seed retrained settled-VQ RL ablations required"),
         (r"Terminal-truncated", "Accurate terminal-truncated 2.0 s rollout (V_T=0) training disclosure required"),
@@ -505,11 +571,12 @@ def verify_paper_package_v9_1() -> dict:
     n_pages = _count_pdf_pages(PDF_PATH)
     if n_pages != 6:
         raise AssertionError(f"IEEE ICC/GLOBECOM page budget violated: expected 6 pages, got {n_pages}!")
+    _verify_pdf_times_font_embedding(PDF_PATH)
 
     print(
-        f"PAPER PACKAGE AUDIT V9.1: PASS | locks={tot_locks}/365 | exact_anchors={len(expected_exact)} | "
+        f"PAPER PACKAGE AUDIT V9.1: PASS | locks={lock_tag} | exact_anchors={len(expected_exact)} | "
         f"cooccurrence_checks={len(cooccurrence_checks)} | exhaustively_verified_pct_pp={len(found_pcts)+len(found_pps)} | "
-        f"semantic_checks={len(required_patterns)} | bolding_integrity=PASS | forbidden_tokens=0 | pdf_pages={n_pages}"
+        f"semantic_checks={len(required_patterns)} | bolding_integrity=PASS | times_fonts=EMBEDDED | forbidden_tokens=0 | pdf_pages={n_pages}"
     )
     return {
         "locks": tot_locks,

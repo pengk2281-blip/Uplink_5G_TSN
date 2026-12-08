@@ -3,7 +3,13 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+import shutil
+import sys
 import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from r20_6g_tsn.hetero_vq.config import SeedSplitConfig, make_v4_cell_config
 from r20_6g_tsn.hetero_vq.env import run_episode
@@ -28,8 +34,9 @@ from r20_6g_tsn.std_rl.v9_predvq_core import V9_NUM_PARAMS, backlog_tightness_we
 
 
 def test_prior_326_locks_untouched_and_disjoint_slice() -> None:
-    locks = verify_all_326_prior_locks_untouched()
-    assert locks["total"] == 326
+    if (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists():
+        locks = verify_all_326_prior_locks_untouched()
+        assert locks["total"] == 326
     assert V91_DEV104_EPISODES == tuple(range(1604, 1708))
     assert len(V91_DEV104_EPISODES) == 104
 
@@ -85,3 +92,16 @@ def test_v91_smoke_zero_fallback() -> None:
     tb, tf, meta = train_v91_policy_seed(11, arch=V91_FROZEN_ARCH, smoke=True)
     assert len(tb) == V9_NUM_PARAMS and len(tf) == V9_NUM_PARAMS
     assert meta["zero_fallback_verified"] is True
+
+
+if __name__ == "__main__":
+    has_c = any(shutil.which(cc) for cc in ("gcc", "clang"))
+    has_cxx = any(shutil.which(cx) for cx in ("g++", "clang++"))
+    test_prior_326_locks_untouched_and_disjoint_slice()
+    test_v91_lyapunov_split_contract_weight()
+    test_v91_smoke_zero_fallback()
+    if has_c:
+        test_v91_c99_bit_identity_and_static_ram()
+    if has_cxx:
+        test_v91_cpp17_zero_snapshot_mismatches()
+    print(f"V9.1 UNIT TESTS: PASS (c99_compiled={has_c}, cpp17_compiled={has_cxx})")

@@ -19,7 +19,8 @@ from tools.verify_paper_numbers_v9_1 import verify_paper_package_v9_1
 
 
 def verify_paper_package() -> dict:
-    run_audit_v8()
+    if (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists():
+        run_audit_v8()
     return verify_paper_package_v9_1()
 
 

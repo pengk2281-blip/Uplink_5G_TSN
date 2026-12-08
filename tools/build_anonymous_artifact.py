@@ -1,28 +1,39 @@
-r"""Double-Blind Anonymized Submission Artifact Builder & Leak Scanner (`tools/build_anonymous_artifact.py`).
+r"""Double-Blind Anonymized Submission Artifact Builder, Deep PDF-Stream Leak Scanner, & Standalone Execution Gate.
 
 Packages a clean, standalone, zero-git-history double-blind review archive at:
   `dist/anonymous_predvq_rl_icc_globecom.zip`
 containing:
   - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulator (`indep_nr_tsn_stack_sim_v9_1.cpp`);
-  - Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, `r20_6g_tsn/tests/test_v9_1_predvq_dev.py`);
-  - Frozen 10-seed weights, pre-registered protocols, and locked blind/dev JSON summaries (`v9.1 CERT19`, `DEV64` fortification, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
-  - Vector PDF figure generator, numerical provenance audit scripts, cleanroom reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 3-step reproduction instructions.
+  - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_predvq_dev.py`);
+  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `DEV64` fortification, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
+  - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, cleanroom reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
+  - Top-level English `README.md` with 4-step out-of-the-box reproduction instructions.
 
-Enforces an automated **Double-Blind Hygiene Scan** across every archived file (including binary/PDF strings) to assert
-zero leakage of local usernames, hostnames, IP addresses, or Git repository URLs.
+Enforces two mandatory verification gates on every build:
+  1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
+     files to assert zero leakage of usernames, hostnames, IP addresses, or Git repository URLs;
+  2. **Out-of-the-Box Standalone Execution Self-Test**: Extracts the built `.zip` into an isolated empty temporary
+     directory and executes all `README.md` commands (`generate_icc_paper_figures_v9_1_pdf.py`,
+     `verify_paper_numbers_v9_1.py`, `test_v9_1_predvq_dev.py`, and `verify_cleanroom_v9_1_cert19.py` whenever `gcc`/`clang`
+     is available) to guarantee zero `ModuleNotFoundError` or missing-file failures for reviewers.
 """
 from __future__ import annotations
 
+import gzip
+import json
 from pathlib import Path
+import re
+import shutil
+import subprocess
 import sys
-from typing import List
+import tempfile
+from typing import List, Optional
 import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_ZIP = ROOT / "dist" / "anonymous_predvq_rl_icc_globecom.zip"
 
-# Sensitive host/user/repo tokens that must NEVER appear inside the double-blind review zip
 SENSITIVE_TOKENS = (
     b"pengk2281",
     b"Users\\KPP",
@@ -35,7 +46,7 @@ SENSITIVE_TOKENS = (
 
 ANON_README = """# Double-Blind Review Artifact: PredVQ-RL for Mixed-Flow Uplink Scheduling
 
-This anonymized repository accompanies the IEEE conference submission:
+This standalone anonymized repository accompanies the IEEE conference submission:
 **"Toward 6G-TSN: Predictive Virtual-Queue Guided Constrained RL for Mixed-Flow Uplink Scheduling"**.
 
 ## Contents
@@ -43,32 +54,63 @@ This anonymized repository accompanies the IEEE conference submission:
 - `r20_6g_tsn/std_rl/c_kernel/`:
   - `predvq_native_kernel_v9.h`, `predvq_native_kernel_v9.c`: 2,160-byte static-RAM, zero-malloc ISO C99 inference kernel (`-std=c99 -O3 -fno-fast-math`).
   - `indep_nr_tsn_stack_sim_v9_1.cpp`: Standalone C++17 6-subband LDPC BG2 EESM + 5-bit Short-BSR + 8-HARQ + IEEE 802.1Qbv simulator.
-- `r20_6g_tsn/hetero_vq/` & `r20_6g_tsn/std_rl/`:
-  - Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
+- `r20_6g_tsn/hetero_vq/`, `r20_6g_tsn/std_rl/`, & `r20_6g_tsn/research/`:
+  - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
 - `r20_6g_tsn/artifacts/`:
-  - `v9_1_predvq_cert19_final_20261208/`: Pre-registered blind confirmation protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), execution/cleanroom receipts, and SHA-256 lock manifest.
-  - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed Stage-1/Stage-2 weight checkpoints and C99 kernel latency benchmark summary.
+  - `v9_1_predvq_cert19_final_20261208/`: Pre-registered blind confirmation protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), 16-episode cleanroom reference (`v9_1_cert19_cleanroom_16ep_ref.json`), receipts, and SHA-256 lock manifest.
+  - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed Stage-1/Stage-2 weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
   - `v9_1_redteam_fortification_20261208/`: Development-slice (`N = 64`, 10 seeds) `+-20%` 16-constant joint perturbation sensitivity (with same-slice comparators) and `2x2` VQ-scoring vs. VQ-LA attribution.
 - `paper/icc_globecom_maintrack/`:
   - 6-page `IEEEtran` LaTeX source (`main.tex`), bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
 - `tools/`:
+  - `generate_icc_paper_figures_v9_1_pdf.py`: Regenerates all three vector PDF figures directly from locked JSON summaries with automated bounding-box collision checks.
+  - `verify_paper_numbers_v9_1.py`: Verifies `v9.1` SHA-256 locks, numerical provenance, table-bolding integrity, embedded IEEE Times fonts, citations/DOIs, and exact 6-page PDF compliance.
   - `verify_cleanroom_v9_1_cert19.py`: Compiles the ISO C99 kernel in an isolated temporary directory and reproduces 16 blind episodes from frozen weights (`max_abs_deviation = 0.0`, C99 vs. Python bit-identical).
-  - `generate_icc_paper_figures_v9_1_pdf.py`: Regenerates all three vector PDF figures directly from the JSON summaries with automated bounding-box collision checks.
-  - `verify_paper_numbers_v9_1.py`: Context-aware numerical provenance, table-bolding integrity, citation, and 6-page PDF verifier.
 
-## Quick Verification Commands
+## Out-of-the-Box Verification Commands (Python 3.10+ Standard Library Only)
 
 ```bash
-# 1. Regenerate vector PDF figures directly from locked JSON summaries
+# 1. Regenerate all three vector PDF figures directly from locked JSON summaries
 python3 tools/generate_icc_paper_figures_v9_1_pdf.py
 
-# 2. Run isolated cleanroom C99 compilation + bit-exact episode reproduction (requires gcc & Python 3.10+)
-python3 tools/verify_cleanroom_v9_1_cert19.py
+# 2. Audit SHA-256 locks, 150+ manuscript numbers, table bolding, Times font embedding, and 6-page PDF budget
+python3 tools/verify_paper_numbers_v9_1.py
 
-# 3. Run unit tests for contract-only features, risk observer, and PredVQ dynamics
-pytest r20_6g_tsn/tests/test_v9_1_predvq_dev.py -v
+# 3. Run unit & smoke tests (automatically includes C99 bit-identity & C++17 snapshot parity if gcc/g++ are on PATH)
+python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
+
+# 4. Run isolated cleanroom C99 compilation + 16-episode blind reproduction (requires gcc or clang on PATH)
+python3 tools/verify_cleanroom_v9_1_cert19.py
 ```
 """
+
+
+def _build_cleanroom_16ep_ref_bytes() -> Optional[bytes]:
+    """Extract tiny 16-episode nominal seed-0 reference from `v9_1_cert19_full_details.json(.gz)` for standalone zip."""
+    det_json = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_cert19_final_20261208" / "v9_1_cert19_full_details.json"
+    det_gz = det_json.with_suffix(".json.gz")
+    s2_path = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "v9_1_stage2_10seeds.json"
+    existing_ref = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_cert19_final_20261208" / "v9_1_cert19_cleanroom_16ep_ref.json"
+    if not s2_path.exists():
+        return existing_ref.read_bytes() if existing_ref.exists() else None
+    seed0 = str(json.loads(s2_path.read_text(encoding="utf-8"))["seeds"][0])
+    details = None
+    if det_json.exists():
+        details = json.loads(det_json.read_text(encoding="utf-8"))
+    elif det_gz.exists():
+        with gzip.open(det_gz, "rt", encoding="utf-8") as gf:
+            details = json.load(gf)
+    elif existing_ref.exists():
+        return existing_ref.read_bytes()
+    if details is None:
+        return None
+    rows = {
+        str(int(r["ep"])): {"ep": int(r["ep"]), "async": float(r["async"]), "met": float(r["met"])}
+        for r in details["ind_r_by"]["PredVQ_v9_1_Adapt"][seed0]
+        if r.get("rg", r.get("regime")) == "nominal_inf" and 3000 <= int(r["ep"]) < 3016
+    }
+    payload = {"seed": int(seed0), "slice": "cert[3000..3015]", "rows": rows}
+    return (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
 def _collect_artifact_paths() -> List[Path]:
@@ -76,24 +118,36 @@ def _collect_artifact_paths() -> List[Path]:
     for sub in ("r20_6g_tsn/hetero_vq", "r20_6g_tsn/std_rl"):
         for p in sorted((ROOT / sub).glob("*.py")):
             rels.append(p.relative_to(ROOT))
-    if (ROOT / "r20_6g_tsn/__init__.py").exists():
-        rels.append(Path("r20_6g_tsn/__init__.py"))
+    for req_res in (
+        "r20_6g_tsn/__init__.py",
+        "r20_6g_tsn/research/jf_r20_channel_aware_link_srs_ledger_v1.py",
+        "r20_6g_tsn/research/jf_r20_channel_aware_profile_compatibility_v1.py",
+        "r20_6g_tsn/research/standard_nr_kj1_bearer_v1.py",
+    ):
+        if not (ROOT / req_res).exists():
+            raise FileNotFoundError(f"Missing required dependency for anonymous archive: {req_res}")
+        rels.append(Path(req_res))
     for p in sorted((ROOT / "r20_6g_tsn/std_rl/c_kernel").iterdir()):
         if p.suffix in (".h", ".c", ".cpp"):
             rels.append(p.relative_to(ROOT))
     for t_nm in ("r20_6g_tsn/tests/test_v9_1_predvq_dev.py", "r20_6g_tsn/tests/test_v8_predvq_closure.py"):
-        if (ROOT / t_nm).exists():
-            rels.append(Path(t_nm))
+        if not (ROOT / t_nm).exists():
+            raise FileNotFoundError(f"Missing required test file for anonymous archive: {t_nm}")
+        rels.append(Path(t_nm))
     for tool_nm in (
         "tools/generate_icc_paper_figures_pdf.py",
         "tools/generate_icc_paper_figures_v9_1_pdf.py",
         "tools/verify_cleanroom_v9_1_cert19.py",
+        "tools/audit_v7_5_cert17.py",
+        "tools/audit_v7_6_fortification.py",
+        "tools/audit_v8_predvq_cert18.py",
         "tools/audit_v9_1_cert19.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
-        if (ROOT / tool_nm).exists():
-            rels.append(Path(tool_nm))
+        if not (ROOT / tool_nm).exists():
+            raise FileNotFoundError(f"Missing required tool script for anonymous archive: {tool_nm}")
+        rels.append(Path(tool_nm))
     for p in sorted((ROOT / "paper/icc_globecom_maintrack").rglob("*")):
         if p.is_file() and p.suffix in (".tex", ".bib", ".pdf", ".md"):
             rels.append(p.relative_to(ROOT))
@@ -125,29 +179,93 @@ def _collect_artifact_paths() -> List[Path]:
     return sorted(set(rels))
 
 
-def build_and_verify_anonymous_zip(out_zip: Path = OUT_ZIP) -> dict:
+def _scan_bytes_incl_pdf_streams(arc_name: str, raw: bytes) -> List[str]:
+    blobs = [raw]
+    if arc_name.lower().endswith(".pdf"):
+        for m in re.finditer(rb"stream(?:\r\n|\n)(.*?)endstream", raw, flags=re.DOTALL):
+            try:
+                blobs.append(zlib.decompress(m.group(1)))
+            except zlib.error:
+                pass
+    hits: List[str] = []
+    for blob in blobs:
+        low = blob.lower()
+        for tok in SENSITIVE_TOKENS:
+            if tok.lower() in low:
+                hits.append(f"{arc_name} contains {tok.decode('ascii', errors='ignore')!r}")
+    return sorted(set(hits))
+
+
+def _self_test_extracted_zip(zip_path: Path) -> List[str]:
+    """Unzip into an isolated empty directory and execute all README commands out-of-the-box."""
+    ran: List[str] = []
+    with tempfile.TemporaryDirectory(prefix="predvq_anon_selftest_") as td:
+        td_path = Path(td)
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            zf.extractall(td_path)
+        cmds = [
+            [sys.executable, "tools/generate_icc_paper_figures_v9_1_pdf.py"],
+            [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
+            [sys.executable, "tools/verify_paper_numbers.py"],
+            [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
+        ]
+        if any(shutil.which(cc) for cc in ("gcc", "clang")):
+            cmds.append([sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"])
+        for cmd in cmds:
+            proc = subprocess.run(cmd, cwd=td_path, capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise AssertionError(
+                    f"Standalone anonymous archive self-test FAILED on {' '.join(cmd)}:\n"
+                    f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+                )
+            ran.append(cmd[-1])
+    return ran
+
+
+def build_and_verify_anonymous_zip(out_zip: Path = OUT_ZIP, run_selftest: bool = True) -> dict:
     rels = _collect_artifact_paths()
+    ref16_bytes = _build_cleanroom_16ep_ref_bytes()
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     leaks: List[str] = []
+    n_written = 0
 
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         zf.writestr("README.md", ANON_README)
+        zf.writestr("r20_6g_tsn/research/__init__.py", b"")
+        zf.writestr("r20_6g_tsn/tests/__init__.py", b"")
+        zf.writestr("tools/__init__.py", b"")
+        n_written += 4
+        if ref16_bytes is not None:
+            ref_arc = "r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/v9_1_cert19_cleanroom_16ep_ref.json"
+            leaks.extend(_scan_bytes_incl_pdf_streams(ref_arc, ref16_bytes))
+            zf.writestr(ref_arc, ref16_bytes)
+            n_written += 1
         for rel_p in rels:
+            arc_name = rel_p.as_posix()
             raw = (ROOT / rel_p).read_bytes()
             if rel_p.name.endswith("LOCK.json"):
                 raw = raw.replace(b"/home/lab401/app3/pkp/projects/Uplink_5G_TSN/", b"")
-            for tok in SENSITIVE_TOKENS:
-                if tok.lower() in raw.lower():
-                    leaks.append(f"{rel_p.as_posix()} contains {tok.decode('ascii', errors='ignore')!r}")
-            zf.writestr(rel_p.as_posix(), raw)
+            leaks.extend(_scan_bytes_incl_pdf_streams(arc_name, raw))
+            zf.writestr(arc_name, raw)
+            n_written += 1
 
     if leaks:
         out_zip.unlink(missing_ok=True)
-        raise AssertionError(f"Double-blind hygiene check FAILED — sensitive tokens detected:\n  " + "\n  ".join(leaks))
+        raise AssertionError("Double-blind hygiene check FAILED — sensitive tokens detected:\n  " + "\n  ".join(leaks))
 
+    ran_cmds = _self_test_extracted_zip(out_zip) if run_selftest else []
     size_mb = round(out_zip.stat().st_size / (1024.0 * 1024.0), 2)
-    print(f"ANONYMOUS ARTIFACT PACKAGE VERIFIED: {out_zip.as_posix()} | files={len(rels)+1} | size={size_mb} MB | leaks=0")
-    return {"zip_path": out_zip.as_posix(), "n_files": len(rels) + 1, "size_mb": size_mb, "leaks": 0}
+    print(
+        f"ANONYMOUS ARTIFACT PACKAGE VERIFIED: {out_zip.as_posix()} | files={n_written} | "
+        f"size={size_mb} MB | leaks=0 | selftest_passed={len(ran_cmds)} ({', '.join(ran_cmds)})"
+    )
+    return {
+        "zip_path": out_zip.as_posix(),
+        "n_files": n_written,
+        "size_mb": size_mb,
+        "leaks": 0,
+        "selftest_commands": ran_cmds,
+    }
 
 
 if __name__ == "__main__":

@@ -25,13 +25,29 @@ from r20_6g_tsn.std_rl.v9_1_predvq_core import PredVQv91CausalPolicy
 from r20_6g_tsn.std_rl.v9_baselines_and_c99 import compile_v9_c99_kernel
 
 CERT19_CLEANROOM_PATH = CERT19_OUT_DIR / "CLEANROOM_V9_1_CERT19_REPRO_RECEIPT.json"
+CERT19_CLEANROOM_16EP_REF_PATH = CERT19_OUT_DIR / "v9_1_cert19_cleanroom_16ep_ref.json"
 
 
-def run_cleanroom_v91_cert19_check(n_sample_eps: int = 16) -> dict:
+def _load_nominal_seed0_reference(seed0: str) -> dict[int, dict]:
+    if CERT19_DETAILS_PATH.exists():
+        details = json.loads(CERT19_DETAILS_PATH.read_text(encoding="utf-8"))
+        return {
+            int(r["ep"]): r
+            for r in details["ind_r_by"]["PredVQ_v9_1_Adapt"][seed0]
+            if r.get("rg", r.get("regime")) == "nominal_inf"
+        }
+    if CERT19_CLEANROOM_16EP_REF_PATH.exists():
+        ref_doc = json.loads(CERT19_CLEANROOM_16EP_REF_PATH.read_text(encoding="utf-8"))
+        return {int(k): v for k, v in ref_doc["rows"].items()}
+    raise FileNotFoundError(
+        f"Neither {CERT19_DETAILS_PATH} nor standalone {CERT19_CLEANROOM_16EP_REF_PATH} exists!"
+    )
+
+
+def run_cleanroom_v91_cert19_check(n_sample_eps: int = 16, write_receipt: bool = False) -> dict:
     t0 = time.perf_counter()
     compile_v9_c99_kernel()
     s2 = json.loads(V91_STAGE2_BUNDLE.read_text(encoding="utf-8"))
-    details = json.loads(CERT19_DETAILS_PATH.read_text(encoding="utf-8"))
     summary = json.loads(CERT19_SUMMARY_PATH.read_text(encoding="utf-8"))
 
     seed0 = str(s2["seeds"][0])
@@ -40,11 +56,7 @@ def run_cleanroom_v91_cert19_check(n_sample_eps: int = 16) -> dict:
     pol_py = PredVQv91CausalPolicy(th0, name="cr_py_v91", mode="pred_vq", fixed_risk_s=None, arch=V91_FROZEN_ARCH)
 
     cfg = make_v4_cell_config()
-    rec_rows = {
-        int(r["ep"]): r
-        for r in details["ind_r_by"]["PredVQ_v9_1_Adapt"][seed0]
-        if r.get("rg", r.get("regime")) == "nominal_inf"
-    }
+    rec_rows = _load_nominal_seed0_reference(seed0)
 
     max_dev = 0.0
     sample_eps = CERT19_EPISODES[:n_sample_eps]
@@ -71,10 +83,11 @@ def run_cleanroom_v91_cert19_check(n_sample_eps: int = 16) -> dict:
         "max_abs_deviation": max_dev,
         "wall_seconds": round(time.perf_counter() - t0, 2),
     }
-    write_json(CERT19_CLEANROOM_PATH, doc)
+    if write_receipt or not CERT19_CLEANROOM_PATH.exists():
+        write_json(CERT19_CLEANROOM_PATH, doc)
     print(f"CLEANROOM V9.1 CERT19 REPRO: PASS | eps={len(sample_eps)} | max_dev={max_dev:.2e} | C99_bit_identical=True")
     return doc
 
 
 if __name__ == "__main__":
-    run_cleanroom_v91_cert19_check()
+    run_cleanroom_v91_cert19_check(write_receipt=("--write-receipt" in sys.argv))

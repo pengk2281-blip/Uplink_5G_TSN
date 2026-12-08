@@ -109,7 +109,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
     c.arrow(80.5, y_b + bh / 2, 88.0, y_b + bh / 2, color="#374151", width=0.9, head=3.2)
 
     c.rect(88.5, y_b, 79.0, bh, fill="#f5f3ff", stroke="#7c3aed", width=0.8)
-    c.text(128.0, y_b + 9.8, "2. PredVQ Actor (256)", size=6.1, bold=True, color="#5b21b6", anchor="middle")
+    c.text(128.0, y_b + 9.8, "2. PredVQ Actor (255w)", size=6.1, bold=True, color="#5b21b6", anchor="middle")
     c.text(128.0, y_b + 18.5, "Train=Deploy PredVQ", size=5.6, anchor="middle")
     c.text(128.0, y_b + 27.0, "Unified U_{1}/Skip Risk", size=5.6, bold=True, color="#6d28d9", anchor="middle")
     c.text(128.0, y_b + 35.5, "0.00% Rule Override", size=5.5, color="#4b5563", anchor="middle")

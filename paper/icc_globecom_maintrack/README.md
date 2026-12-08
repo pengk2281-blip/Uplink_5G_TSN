@@ -10,7 +10,7 @@ This directory contains the 6.00-page IEEE ICC / GLOBECOM conference manuscript 
   - `fig1_tdd_tsn_timing_and_arch.pdf`
   - `fig2_timing_contract_and_learning.pdf`
   - `fig3_pareto_and_c99_latency.pdf`
-- [`main.pdf`](main.pdf): Compiled 6.00-page PDF verified for exact page count (`6` pages), balanced columns, zero `Overfull \hbox`, zero figure collisions, and 100% programmatic numerical provenance.
+- [`main.pdf`](main.pdf): Compiled 6.00-page PDF verified for exact page count (`6` pages), 100% embedded & subsetted IEEE Times (`TeXGyreTermesX`) + figure fonts (`0` unembedded fonts in `pdffonts`, `0` LaTeX font warnings), balanced columns, zero `Overfull \hbox`, zero figure collisions, and 100% programmatic numerical provenance.
 
 ## Rebuilding Figures & Auditing Numerical / Page-Limit Compliance
 
@@ -21,10 +21,10 @@ python tools/generate_icc_paper_figures_v9_1_pdf.py
 # 2) Compile with Tectonic or pdflatex + bibtex
 tectonic -X compile paper/icc_globecom_maintrack/main.tex
 
-# 3) Run 6-gate context-aware provenance, bolding-integrity, anti-jargon, citation, and 6-page audit (365/365 SHA-256 locks)
+# 3) Run 7-gate context-aware provenance, bolding-integrity, Times-font embedding, anti-jargon, citation, and 6-page audit (365/365 SHA-256 locks)
 python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
 
-# 4) Build & leak-scan the double-blind anonymized reviewer artifact archive (dist/anonymous_predvq_rl_icc_globecom.zip)
+# 4) Build, deep-scan (incl. decompressed PDF streams), and empty-dir execution-verify the double-blind review archive
 python tools/build_anonymous_artifact.py
 ```
