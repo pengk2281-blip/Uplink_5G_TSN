@@ -1,4 +1,9 @@
-"""Read-Only Cryptographic, Pre-Registration, & Scientific Consistency Audit for `v9.1` `CERT19` (`351` Prior + `12` CERT19 Locks)."""
+"""Read-Only Cryptographic, Pre-Registration, & Scientific Consistency Audit for `v9.1` `CERT19` (`351` Prior + `12` CERT19 Locks).
+
+Runs the full `363/363` historical cascade in the complete repository, and automatically runs standalone `v9.1 CERT19`
+cryptographic + protocol + boundary verification (`11/11` packaged `CERT19` locks) when executed inside the lightweight
+double-blind review archive.
+"""
 from __future__ import annotations
 
 import json
@@ -19,21 +24,31 @@ from r20_6g_tsn.std_rl.v9_1_cert19_study import (
     detect_cert19_dual_boundaries,
     verify_all_351_prior_locks_untouched,
 )
-from tools.audit_v8_predvq_cert18 import run_audit_v8
 from tools.verify_cleanroom_v9_1_cert19 import CERT19_CLEANROOM_PATH
 
 
 def run_audit_v91_cert19() -> dict:
-    run_audit_v8()
-    prior = verify_all_351_prior_locks_untouched()
-    assert prior["total_all_prior"] == 351
+    full_repo = (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists()
+    if full_repo:
+        from tools.audit_v8_predvq_cert18 import run_audit_v8
+
+        run_audit_v8()
+        prior = verify_all_351_prior_locks_untouched()
+        assert prior["total_all_prior"] == 351
+        n_prior = prior["total_all_prior"]
+    else:
+        n_prior = 0
 
     lock_doc = json.loads(CERT19_LOCK_PATH.read_text(encoding="utf-8"))
     files = lock_doc["files"]
+    n_cert_checked = 0
     for rel_p, exp_h in files.items():
+        if not full_repo and rel_p.endswith("_full_details.json") and not (ROOT / rel_p).exists():
+            continue
         cur_h = sha256_file(ROOT / rel_p)
         if cur_h != exp_h:
             raise AssertionError(f"SHA-256 mismatch on locked CERT19 file {rel_p}: expected {exp_h}, got {cur_h}")
+        n_cert_checked += 1
 
     prot_txt = CERT19_PROTOCOL_PATH.read_text(encoding="utf-8")
     for p in _required_cert19_pre_lock_inputs():
@@ -66,14 +81,15 @@ def run_audit_v91_cert19() -> dict:
         assert cr["max_abs_deviation"] <= 1e-9 and cr["c99_vs_python_bit_identical"] is True
 
     pa = s["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]
-    tot = prior["total_all_prior"] + len(files)
+    tot = n_prior + n_cert_checked
+    prior_tag = f"{n_prior}/351" if full_repo else "standalone"
     print(
-        f"AUDIT V9.1 CERT19: PASS | prior_locks={prior['total_all_prior']}/351 | cert19_locks={len(files)} | "
+        f"AUDIT V9.1 CERT19: PASS | prior_locks={prior_tag} | cert19_locks={n_cert_checked} | "
         f"total_locks={tot} | Holm_m6={cm6['n_passed']}/6 (ALL={cm6['ALL_V9_1_CERT19_CONFIRMATORY_PASS']}) | "
         f"PredVQ_v9_1_Adapt={pa['nom_sla']['mean']*100:.2f}%/{pa['nom_async']['mean']*100:.2f}% "
         f"(3Str={pa['stress3_sla']['mean']*100:.2f}%, Tight={pa['tighten_sla']['mean']*100:.2f}%)"
     )
-    return {"status": "PASS", "prior_locks": prior["total_all_prior"], "cert19_locks": len(files), "total_locks": tot}
+    return {"status": "PASS", "prior_locks": n_prior, "cert19_locks": n_cert_checked, "total_locks": tot}
 
 
 if __name__ == "__main__":

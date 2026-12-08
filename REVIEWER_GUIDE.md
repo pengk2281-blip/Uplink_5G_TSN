@@ -37,7 +37,7 @@ pytest r20_6g_tsn/tests/test_v9_1_predvq_dev.py -v
 python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
 
-# 5) 一键构建并自动执行双盲脱敏泄漏扫描的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，断言 leaks=0）
+# 5) 一键构建、PDF 压缩流深度脱敏扫描并自动在临时空目录实跑全部 6 个验证脚本的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，纯 Python 无编译器环境与 Linux gcc/g++ 环境双端开箱通过）
 python tools/build_anonymous_artifact.py
 ```
 

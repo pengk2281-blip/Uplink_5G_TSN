@@ -14,12 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.audit_v8_predvq_cert18 import run_audit_v8
 from tools.verify_paper_numbers_v9_1 import verify_paper_package_v9_1
 
 
 def verify_paper_package() -> dict:
     if (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists():
+        from tools.audit_v8_predvq_cert18 import run_audit_v8
+
         run_audit_v8()
     return verify_paper_package_v9_1()
 

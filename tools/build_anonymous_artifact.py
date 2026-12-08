@@ -69,17 +69,25 @@ This standalone anonymized repository accompanies the IEEE conference submission
 
 ## Out-of-the-Box Verification Commands (Python 3.10+ Standard Library Only)
 
+All commands below run out-of-the-box with Python 3.10+ standard library only (zero third-party pip packages).
+When `gcc`/`g++` (or `clang`/`clang++`) is available on `PATH`, Commands 3 and 4 also compile and bit-verify the
+native ISO C99 kernel and standalone C++17 simulator; on machines without a C/C++ compiler, they verify the
+pure-Python 16-episode blind reproduction (`max_abs_deviation = 0.0`) and print a clear toolchain notice.
+
 ```bash
 # 1. Regenerate all three vector PDF figures directly from locked JSON summaries
 python3 tools/generate_icc_paper_figures_v9_1_pdf.py
 
-# 2. Audit SHA-256 locks, 150+ manuscript numbers, table bolding, Times font embedding, and 6-page PDF budget
+# 2. Verify CERT19 SHA-256 locks, pre-registration protocol hashes, dual-p Holm structure, and boundary ledgers
+python3 tools/audit_v9_1_cert19.py
+
+# 3. Audit 150+ manuscript numbers, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
 
-# 3. Run unit & smoke tests (automatically includes C99 bit-identity & C++17 snapshot parity if gcc/g++ are on PATH)
+# 4. Run unit & smoke tests (includes native C99 bit-identity & C++17 snapshot parity when gcc/g++ are on PATH)
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 
-# 4. Run isolated cleanroom C99 compilation + 16-episode blind reproduction (requires gcc or clang on PATH)
+# 5. Run 16-episode blind reproduction (compiles & verifies C99 bit-identity if gcc/clang is on PATH, else pure-Python)
 python3 tools/verify_cleanroom_v9_1_cert19.py
 ```
 """
@@ -138,9 +146,6 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/generate_icc_paper_figures_pdf.py",
         "tools/generate_icc_paper_figures_v9_1_pdf.py",
         "tools/verify_cleanroom_v9_1_cert19.py",
-        "tools/audit_v7_5_cert17.py",
-        "tools/audit_v7_6_fortification.py",
-        "tools/audit_v8_predvq_cert18.py",
         "tools/audit_v9_1_cert19.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
@@ -166,16 +171,17 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/V9_1_FORTIFICATION_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/summary_v8_cert18.json",
         "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/v8_stage1_4timing_10seeds_dev64.json",
-        "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/v8_stage2_multiscale_10seeds.json",
+        "r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/v8_stage2_multiscale_pareto_10seeds.json",
         "r20_6g_tsn/artifacts/v7_5_cert17_final_20261205/summary_v7_5_cert17.json",
         "r20_6g_tsn/artifacts/v7_4_rl_pareto_and_qmix_closure_20261205/v74_qmix_5s_stabilized_10seeds_curves.json",
-        "r20_6g_tsn/artifacts/v7_3_maintrack_surgical_closure_20261205/v73_becker_10seed_bundle.json",
-        "r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/v7_oarcv5_tuned_rules.json",
+        "r20_6g_tsn/artifacts/v7_3_maintrack_surgical_closure_20261205/v73_becker2025_hybrid_cg_10seeds.json",
+        "r20_6g_tsn/artifacts/v7_audit_closed_dev64_20261203/v7_oarc_v5_train160_tuned_rules_and_bnb_v2.json",
         "r20_6g_tsn/artifacts/v7_cert16_final_20261203/summary_v7_cert.json",
     )
     for rel_s in explicit_artifacts:
-        if (ROOT / rel_s).exists():
-            rels.append(Path(rel_s))
+        if not (ROOT / rel_s).exists():
+            raise FileNotFoundError(f"Missing required artifact for anonymous archive: {rel_s}")
+        rels.append(Path(rel_s))
     return sorted(set(rels))
 
 
@@ -205,12 +211,12 @@ def _self_test_extracted_zip(zip_path: Path) -> List[str]:
             zf.extractall(td_path)
         cmds = [
             [sys.executable, "tools/generate_icc_paper_figures_v9_1_pdf.py"],
+            [sys.executable, "tools/audit_v9_1_cert19.py"],
             [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
             [sys.executable, "tools/verify_paper_numbers.py"],
             [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
+            [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
         ]
-        if any(shutil.which(cc) for cc in ("gcc", "clang")):
-            cmds.append([sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"])
         for cmd in cmds:
             proc = subprocess.run(cmd, cwd=td_path, capture_output=True, text=True)
             if proc.returncode != 0:

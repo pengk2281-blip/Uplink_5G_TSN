@@ -28,7 +28,9 @@ from r20_6g_tsn.std_rl.v9_1_predvq_core import (
     PredVQv91CausalPolicy,
     train_v91_policy_seed,
 )
-from r20_6g_tsn.std_rl.v9_baselines_and_c99 import LIN_V9_DIM, compile_v9_c99_kernel, load_v9_c99_lib
+from tools.verify_cleanroom_v9_1_cert19 import ensure_v9_c99_compiled_if_available
+from r20_6g_tsn.std_rl.v7_3_surgical_core import IS_WINDOWS, MINGW_BIN_DIR
+from r20_6g_tsn.std_rl.v9_baselines_and_c99 import LIN_V9_DIM, load_v9_c99_lib
 from r20_6g_tsn.std_rl.v9_dev104_study import verify_all_326_prior_locks_untouched
 from r20_6g_tsn.std_rl.v9_predvq_core import V9_NUM_PARAMS, backlog_tightness_weight, contract_tightness_weight
 
@@ -50,7 +52,10 @@ def test_v91_lyapunov_split_contract_weight() -> None:
 
 
 def test_v91_c99_bit_identity_and_static_ram() -> None:
-    compile_v9_c99_kernel()
+    cc = ensure_v9_c99_compiled_if_available()
+    if cc is None:
+        print("SKIP C99 bit-identity test: no C compiler (gcc/clang) found on PATH.")
+        return
     lib = load_v9_c99_lib()
     assert 1500 <= int(lib.predvq_v9_sizeof_ctx()) <= 2500
     th = [0.07 * math.sin(i + 1) for i in range(V9_NUM_PARAMS)]
@@ -67,7 +72,16 @@ def test_v91_c99_bit_identity_and_static_ram() -> None:
         assert r_py.decision_trace_sha256 == r_c.decision_trace_sha256
 
 
+def _has_usable_cpp17_compiler() -> bool:
+    if IS_WINDOWS:
+        return (MINGW_BIN_DIR / "g++.exe").exists()
+    return any(shutil.which(cx) for cx in ("g++", "clang++"))
+
+
 def test_v91_cpp17_zero_snapshot_mismatches() -> None:
+    if not _has_usable_cpp17_compiler():
+        print("SKIP C++17 snapshot parity test: no usable C++17 toolchain found.")
+        return
     a = V91_FROZEN_ARCH
     hyp = v91_hyper_vector(a)
     th = [0.07 * math.sin(i + 1) for i in range(V9_NUM_PARAMS)]
@@ -95,13 +109,11 @@ def test_v91_smoke_zero_fallback() -> None:
 
 
 if __name__ == "__main__":
-    has_c = any(shutil.which(cc) for cc in ("gcc", "clang"))
-    has_cxx = any(shutil.which(cx) for cx in ("g++", "clang++"))
+    has_c = ensure_v9_c99_compiled_if_available() is not None
+    has_cxx = _has_usable_cpp17_compiler()
     test_prior_326_locks_untouched_and_disjoint_slice()
     test_v91_lyapunov_split_contract_weight()
     test_v91_smoke_zero_fallback()
-    if has_c:
-        test_v91_c99_bit_identity_and_static_ram()
-    if has_cxx:
-        test_v91_cpp17_zero_snapshot_mismatches()
+    test_v91_c99_bit_identity_and_static_ram()
+    test_v91_cpp17_zero_snapshot_mismatches()
     print(f"V9.1 UNIT TESTS: PASS (c99_compiled={has_c}, cpp17_compiled={has_cxx})")
