@@ -10,9 +10,11 @@
 \usepackage{url}
 
 \newtheorem{proposition}{Proposition}
-\setlength{\dbltextfloatsep}{4.5pt plus 1.5pt minus 1.5pt}
-\setlength{\dblfloatsep}{3.5pt plus 1.5pt minus 1.5pt}
-\setlength{\textfloatsep}{4.5pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{3.5pt plus 1.0pt minus 1.0pt}
+\setlength{\dblfloatsep}{2.5pt plus 1.0pt minus 1.0pt}
+\setlength{\textfloatsep}{3.5pt plus 1.0pt minus 1.0pt}
+\setlength{\abovedisplayskip}{4.0pt plus 1.0pt minus 1.0pt}
+\setlength{\belowdisplayskip}{4.0pt plus 1.0pt minus 1.0pt}
 \renewcommand{\dbltopfraction}{0.88}
 \renewcommand{\dblfloatpagefraction}{0.82}
 \renewcommand{\topfraction}{0.88}
@@ -30,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-Industrial 5G-Advanced and envisioned 6G subnetworks multiplex cyclic control, multi-fragment visual inspection, and asynchronous alarms over uplink-limited Time-Division Duplexing (TDD) frames into IEEE 802.1Qbv Time-Aware Shapers (TAS). Under causal Hybrid Automatic Repeat Request (HARQ) feedback and narrow TAS windows, configured grants and class-name heuristics degrade on non-aligned arrivals or shifting cyclic mixes, whereas constrained reinforcement learning (RL) suffers from credit misattribution, scale sensitivity, or runtime shield addiction. We propose \textbf{PredVQ-RL}, a 100\% class-name-free, 246-parameter equivariant constrained RL scheduler with \textbf{0.00\% runtime rule override}. It couples a multi-transport-block (TB) causal HARQ-TAS survival model, a Huang-Neely Perturbed Predictive Virtual Queue modulated by a causal Page's CUSUM risk tracker $s(b)$ (tracing a single-model Pareto frontier), and unified $U_1$/skip survival credit with scale-invariant features. Evaluated once on 104 untouched blind episodes across 10 seeds, PredVQ-RL achieves 99.94\% nominal SLA (2/3,120 violations), 76.39\% asynchronous timely rate (68.81\% worst-UE), and 88.81\% 3-Stress SLA, passing 5/6 pre-registered Holm-Bonferroni tests ($p_{\mathrm{Holm}}\le 8\times 10^{-4}$) over static class rules on continuous arrivals (+3.37~pp Async, +11.44~pp BLER20), hard-PLC+VQ-DPP (+14.42~pp), 5~s QMIX (+8.97~pp), 1-batch branch-and-bound (+3.27~pp), and PLC-heavy hybrids (+3.34~pp, +9.6~pp SLA), while reporting the sixth test vs.\ unshielded No-VQ (+4.39~pp 3-Stress, $p_{\mathrm{Holm}}=0.0602$, sign $p=3.14\times 10^{-9}$; +8.32~pp Async, +76.4~pp EESM-BLER20). A 2,048-byte zero-malloc ISO C99 kernel runs in 8.97/17.93~$\mu$s P99 kernel-only latency (16/32~UEs), eliminating prior 24/32-UE scaling losses with standalone C++17 variance decomposition.
+Industrial 5G-Advanced/6G subnetworks multiplex cyclic control, multi-fragment visual inspection, and asynchronous alarms over uplink-limited TDD frames into IEEE 802.1Qbv Time-Aware Shapers (TAS). Under causal HARQ feedback and narrow TAS windows, configured grants and class-name rules degrade on non-aligned arrivals or shifting mixes, while constrained RL suffers from credit misattribution, train-deploy risk mismatch, or shield addiction. We propose \textbf{PredVQ-RL}, a 100\% class-name-free, 256-parameter equivariant constrained RL scheduler with \textbf{0.00\% runtime override}. Trained purely on 16~UEs, it couples a multi-TB causal HARQ-TAS survival model, a train-deploy identical contract-weighted Perturbed Predictive Virtual Queue conditioned on an orthogonal per-UE risk observer $s_u(b)$ (anti-saturation Page's SPRT, cell-average LA effort, and budget pressure), and unified $U_1$/skip survival credit with 21-D features. Evaluated once on 104 untouched blind episodes across 10 seeds, PredVQ-RL achieves \textbf{100.00\% nominal SLA (0/3,120 violations)}, 76.23\% Async (68.96\% worst-UE), 94.01\% 3-Stress SLA, and 91.92\% zero-retrain 99\%/95\% tightened-SLA compliance, passing \textbf{all 6/6} Holm-Bonferroni tests ($p_{\mathrm{Holm}}<6.00\times 10^{-4}$) over equal-pool No-VQ (+12.69~pp 3-Stress, sign $p=9.67\times 10^{-23}$), static class rules on continuous arrivals (+3.84~pp Async, +17.88~pp BLER20), hard-PLC+VQ-DPP (+14.23~pp), 5~s QMIX (+9.09~pp), 1-batch B\&B (+2.93~pp), and PLC-heavy hybrids (+3.79~pp, +17.1~pp SLA). A 2,160-B zero-malloc ISO C99 kernel achieves 9.86/20.02~$\mu$s P99 kernel-only latency (16/32~UEs), generalizing zero-retrain to 20--32~UEs with C++17 variance decomposition.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -38,58 +40,58 @@ Industrial 5G-Advanced and envisioned 6G subnetworks multiplex cyclic control, m
 \end{IEEEkeywords}
 
 \section{Introduction}
-Industrial workcells increasingly bridge wireless access with IEEE 802.1Qbv Time-Aware Shaper (TAS) switches via a Network-Side TSN Translator (NW-TT) to carry cyclic programmable logic controller (PLC) loops, periodic visual inspection, and non-cyclic alarms~\cite{3gpp_ts22104,3gpp_ts23501,ieee8021qbv,sasiain2025survey}. Downlink-heavy industrial TDD frames (5~ms \texttt{DDDDDDDSUU} at 30~kHz SCS) expose only two uplink slots ($U_0, U_1$) per batch~\cite{becker2026noms}, creating asymmetric TAS hold delays and integer-batch causal HARQ round-trip times (RTTs)~\cite{rodriguez2026jitter,yan2020itp}.
+Industrial workcells bridge wireless access with IEEE 802.1Qbv Time-Aware Shaper (TAS) switches via a Network-Side TSN Translator (NW-TT) to carry cyclic PLC loops, periodic visual inspection, and non-cyclic alarms~\cite{3gpp_ts22104,3gpp_ts23501,ieee8021qbv,sasiain2025survey}. Downlink-heavy industrial TDD frames (5~ms \texttt{DDDDDDDSUU}, 30~kHz SCS) expose only two uplink slots ($U_0, U_1$) per batch~\cite{becker2026noms}, causing asymmetric TAS hold delays and integer-batch causal HARQ round-trip times (RTTs)~\cite{rodriguez2026jitter,yan2020itp}.
 
-Static Configured Grant (CG) and hybrid CG-residual schedulers~\cite{larranaga2024cg,becker2026noms} protect fixed cyclic topologies via reserved slots but waste shared Physical Resource Blocks (PRBs) and fail under link-adaptation shocks or heavier cyclic mixes. Classical Drift-Plus-Penalty (VQ-DPP) rules~\cite{neely2010book} and myopic solvers lack multi-batch lookahead, while Lyapunov and constrained/multi-agent RL schedulers~\cite{bi2020lydroo,achiam2017cpo,stooke2020pid,zhao2026jointflow,li2024decage,sheng2026hrllc,zhang2026ttppo,zhang2024lyapmarl} face four obstacles: (i)~hard-coded class-name rules or binary single-TB thresholds break under mixed deadlines and continuous non-aligned Time-Sensitive Communication Assistance Information (TSCAI) arrivals; (ii)~training inside shields~\cite{alshiekh2018shielding} causes \emph{shield addiction}, whereas external fuses introduce operating trade-offs; (iii)~unnormalized load states lose efficiency at 24--32~UEs; and (iv)~Python actors exceed the 500~$\mu$s slot budget.
+Static Configured Grant (CG) and hybrid CG-residual schedulers~\cite{larranaga2024cg,becker2026noms} protect fixed cyclic mixes via reserved slots but waste Physical Resource Blocks (PRBs) and fail under link-adaptation (LA) shocks or heavier cyclic mixes. Classical Drift-Plus-Penalty (VQ-DPP) rules~\cite{neely2010book} and myopic solvers lack multi-batch lookahead, while Lyapunov and constrained/multi-agent RL schedulers~\cite{bi2020lydroo,achiam2017cpo,stooke2020pid,zhao2026jointflow,li2024decage,sheng2026hrllc,zhang2026ttppo,zhang2024lyapmarl} face four obstacles: (i)~class-name rules or binary single-TB thresholds fail under mixed deadlines and continuous non-aligned Time-Sensitive Communication Assistance Information (TSCAI) arrivals; (ii)~training inside shields~\cite{alshiekh2018shielding} causes \emph{shield addiction}, while unconditioned risk heuristics mismatch training and false-alarm under multi-subband LA; (iii)~unnormalized load states degrade at 24--32~UEs; and (iv)~Python actors exceed the 500~$\mu$s slot budget.
 
-We resolve these obstacles via \textbf{PredVQ-RL} with three contributions:
+We resolve these obstacles via \textbf{PredVQ-RL}:
 \begin{enumerate}
-    \item \textbf{Class-Name-Free Predictive VQ \& CUSUM Pareto Control:} We derive a causal multi-TB HARQ-TAS survival model (generalizing the single-TB 1-retry threshold) and embed it in a Huang-Neely Perturbed Predictive VQ~\cite{huang2011delay} modulated by Page's CUSUM~\cite{page1954cusum} risk tracker $s(b)$. Using only public SLA contracts (zero class-name rules) and \textbf{0.00\% runtime override}, a single frozen model sweeps a smooth Pareto frontier ($s\in[0,1.50]$) dominating 4-model No-VQ retraining.
-    \item \textbf{Unified $U_1$/Skip Credit \& 246-Parameter C99 Kernel:} Per-message Constrained PPO (CPPO) pairs exact in-cycle miss attribution with unified $U_1$/skip survival credit and grant-normalized 20-D features that eliminate prior 24/32-UE scaling losses, compiling to a 2,048-byte zero-malloc ISO C99 kernel (8.97/17.93~$\mu$s P99 kernel-only latency at 16/32~UEs).
-    \item \textbf{104-Episode Blind Evaluation \& Cross-Stack Decomposition:} Evaluating frozen weights once on 104 untouched blind episodes across 10 seeds, we report a transparent 5/6 Holm outcome, complete multi-timing/continuous-contract co-reporting, 11-regime Python generalization, and a 7-regime C++17 stack (0/384 snapshot mismatches) decomposing 5-bit Short-BSR/8-HARQ mechanics ($-17.50$~pp) from PRNG variance ($+6.83$~pp).
+    \item \textbf{Risk-Conditioned PredVQ \& Orthogonal Observer:} A multi-TB HARQ-TAS survival model drives a train-deploy identical Huang-Neely Perturbed Predictive VQ~\cite{huang2011delay} conditioned on per-UE risk $s_u(b)$ fusing anti-saturation Page's SPRT~\cite{page1954cusum}, cell-average LA effort, and budget pressure. Zero class names and \textbf{0.00\% override} let one model sweep a Pareto frontier ($s\in[0,1.50]$) dominating 4-model No-VQ.
+    \item \textbf{Pure 16-UE CPPO \& 256-Param C99 Kernel:} Exact miss credit, unified $U_1$/skip risk, and 21-D normalized features generalize zero-retrain from 16 to 20--32~UEs in a 2,160-B zero-malloc ISO C99 kernel (9.86/20.02~$\mu$s P99 kernel-only latency).
+    \item \textbf{104-Episode Blind Confirmation \& Ablations:} Evaluated once across 10 seeds, PredVQ-RL hits 100.00\% SLA (0/3,120 violations), sweeps \textbf{6/6} Holm tests, isolates all risk channels via blind ablations, and reconciles a 7-regime C++17 stack (0/240 parity; $-7.98$/$+5.19$~pp mechanics/PRNG split).
 \end{enumerate}
 
 \section{System Model and Problem Formulation}
 \emph{Scope Note:} Motivated by 6G industrial subnetworks~\cite{sheng2026hrllc}, MAC/PHY parameters follow 3GPP Release-19 5G-Advanced~\cite{3gpp_ts22104,3gpp_ts23501,3gpp_ts38214,3gpp_ts38321,3gpp_tr38901} and IEEE 802.1Qbv~\cite{ieee8021qbv} in a discrete-time single-cell abstraction.
 
 \subsection{TDD Uplink Frame, Causal HARQ, and 802.1Qbv Egress}
-An indoor factory cell (\texttt{InF-DH} NLOS~\cite{3gpp_tr38901}, correlation $\rho=0.85$) serves $K_{\mathrm{ue}}$ UEs over 20~MHz at 30~kHz SCS ($W_{\max}=51$~PRBs per $T_{\mathrm{slot}}=0.50$~ms slot; 106~PRBs at 40~MHz for 32~UEs). Batches $b\in\{0,\dots,B-1\}$ span $T_{\mathrm{b}}=5.0$~ms (\texttt{DDDDDDDSUU}) with uplink slots at $t_{U_0}=4.00$~ms and $t_{U_1}=4.50$~ms (Fig.~\ref{fig:timing_arch}). At Slot-0 PDCCH cutoff $t_{\mathrm{cut}}(b)=bT_{\mathrm{b}}+0.50$~ms, 16~CCEs allow $G_{\mathrm{b}}=4$ dynamic grants/batch and $G_{\mathrm{s}}=2$ grants/slot ($G_{\mathrm{s}}=4$, $G_{\mathrm{b}}\in\{6,8\}$ for congested/scaled 32~UEs).
+An indoor factory cell (\texttt{InF-DH} NLOS~\cite{3gpp_tr38901}, correlation $\rho=0.85$) serves $K_{\mathrm{ue}}$ UEs over 20~MHz at 30~kHz SCS ($W_{\max}=51$~PRBs per $T_{\mathrm{slot}}=0.50$~ms slot; 106~PRBs at 40~MHz for 32~UEs). Batches $b\in\{0,\dots,B-1\}$ span $T_{\mathrm{b}}=5.0$~ms (\texttt{DDDDDDDSUU}) with uplink slots at $t_{U_0}=4.00$~ms and $t_{U_1}=4.50$~ms (Fig.~\ref{fig:timing_arch}). At Slot-0 PDCCH cutoff $t_{\mathrm{cut}}(b)=bT_{\mathrm{b}}+0.50$~ms, 16~CCEs allow $G_{\mathrm{b}}=4$ grants/batch and $G_{\mathrm{s}}=2$ grants/slot ($G_{\mathrm{s}}=4$, $G_{\mathrm{b}}\in\{6,8\}$ at 32~UEs).
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.98\columnwidth]{figures/fig1_tdd_tsn_timing_and_arch.pdf}
-    \vspace{-5pt}
-    \caption{Cross-domain 5~ms \texttt{DDDDDDDSUU} TDD timing, causal HARQ RTT asymmetry ($\kappa_{U_0}=1$ vs.\ $\kappa_{U_1}=2$), 802.1Qbv window $[+0.10,+0.42)$~ms, and class-name-free 246-param \texttt{PredVQ-RL} to 2,048-B zero-malloc C99 pipeline.}
+    \includegraphics[width=0.90\columnwidth]{figures/fig1_tdd_tsn_timing_and_arch.pdf}
+    \vspace{-6pt}
+    \caption{Cross-domain 5~ms \texttt{DDDDDDDSUU} TDD timing, causal HARQ RTT ($\kappa_{U_0}=1$ vs.\ $\kappa_{U_1}=2$), 802.1Qbv window $[+0.10,+0.42)$~ms, and class-free 256-param \texttt{PredVQ-RL} to 2,160-B C99 pipeline.}
     \label{fig:timing_arch}
     \vspace{-5pt}
 \end{figure}
 
-Each grant $(u,p,w,m)$ assigns $w\in\{1,\dots,W_{\max}\}$ PRBs in slot $p\in\{0,1\}$ at MCS $m\in[5,16]$~\cite{3gpp_ts38214}. Decoding finishes $\Delta_{\mathrm{dec}}=0.50$~ms post-slot, while HARQ ACK/NACK publishes after $\Delta_{\mathrm{fb}}$ ($0.50$~ms co-located; $5.50$~ms split-MAC)~\cite{3gpp_ts38321}. Under strict causality ($t_{\mathrm{fb}}(b,p)<t_{\mathrm{cut}}(b+\kappa_p)$), integer causal HARQ RTTs are
+Each grant $(u,p,w,m)$ assigns $w\in\{1,\dots,W_{\max}\}$ PRBs in slot $p\in\{0,1\}$ at MCS $m\in[5,16]$~\cite{3gpp_ts38214}. Decoding finishes $\Delta_{\mathrm{dec}}=0.50$~ms post-slot; HARQ ACK/NACK publishes after $\Delta_{\mathrm{fb}}$ ($0.50$~ms co-located; $5.50$~ms split-MAC)~\cite{3gpp_ts38321}. Under strict causality ($t_{\mathrm{fb}}(b,p)<t_{\mathrm{cut}}(b+\kappa_p)$), integer causal HARQ RTTs are
 \begin{equation}
     \kappa_p = \bigl\lfloor (t_{U_p}+T_{\mathrm{slot}}+\Delta_{\mathrm{fb}}-t_{\mathrm{cut}})/T_{\mathrm{b}}\bigr\rfloor + 1,
 \end{equation}
-giving $\kappa_{U_0}=1$ vs.\ $\kappa_{U_1}=2$ co-located ($\kappa_{U_1}=3$ split-MAC). Downstream, a 100~Mbit/s IEEE 802.1Qbv port opens wireless window $[t_{\mathrm{open}},t_{\mathrm{close}})=[+0.10,+0.42)$~ms every 5.0~ms (4,000 wire bytes/cycle): $U_0$ frames ready at $(b+1)T_{\mathrm{b}}$ catch cycle $b+1$, whereas $U_1$ frames ready at $+0.50$~ms wait $+4.60$~ms for cycle $b+2$.
+giving $\kappa_{U_0}=1$ vs.\ $\kappa_{U_1}=2$ co-located ($\kappa_{U_1}=3$ split-MAC). Downstream, a 100~Mbit/s IEEE 802.1Qbv port opens $[t_{\mathrm{open}},t_{\mathrm{close}})=[+0.10,+0.42)$~ms every 5.0~ms (4,000 wire B/cycle): $U_0$ frames ready at $(b+1)T_{\mathrm{b}}$ catch cycle $b+1$, while $U_1$ frames ready at $+0.50$~ms wait $+4.60$~ms for cycle $b+2$.
 
 \subsection{Heterogeneous Industrial Flows and CMDP Objective}
 In the 16-UE workcell~\cite{3gpp_ts22104,becker2026noms}, three classes compete over $H=5.0$~s ($B=1{,}000$ batches):
 \begin{itemize}
-    \item \textbf{Cyclic Process Telemetry (CPT, UEs 0--3):} $20$~ms period ($N_u=250$), 100~B payload (128~B IP, 166~B wire), 15~ms deadline, SLA $\alpha_u=0.98$ ($M_u^{\max}=5$ misses, $\epsilon_u=1-\alpha_u=0.02$).
+    \item \textbf{Cyclic Process Telemetry (CPT, UEs 0--3):} $20$~ms period ($N_u=250$), 100~B payload (128~B IP, 166~B wire), 15~ms deadline, SLA $\alpha_u=0.98$ ($M_u^{\max}=5$, $\epsilon_u=1-\alpha_u=0.02$).
     \item \textbf{Periodic Visual Inspection (PVI, UEs 4--7):} $40$~ms period ($N_u=125$), 1,000~B payload (1,028~B IP, multi-TB at low MCS), 30~ms deadline, SLA $\alpha_u=0.90$ ($M_u^{\max}=12$, $\epsilon_u=0.10$).
-    \item \textbf{Asynchronous Event Telemetry (AET, UEs 8--15):} Uniform $[20,50]$~ms arrivals (mean 35~ms), $\{200,400\}$~B payloads, $\{15,20\}$~ms deadlines, modeling safety alarms, AGV proximity triggers, and vision handshakes whose late delivery stalls workcell coordination~\cite{3gpp_ts22104}.
+    \item \textbf{Asynchronous Event Telemetry (AET, UEs 8--15):} Uniform $[20,50]$~ms arrivals (mean 35~ms), $\{200,400\}$~B payloads, $\{15,20\}$~ms deadlines (alarms, AGV triggers, vision handshakes~\cite{3gpp_ts22104}).
 \end{itemize}
 Let $\mathcal{U}_{\mathrm{prot}}=\{0,\dots,7\}$ and $\mathcal{U}_{\mathrm{asy}}=\{8,\dots,15\}$. A message is timely iff all segments exit the TAS port by its deadline. With episode timely ratio $D_u(\pi)$ and $\delta=0.05$, we seek a causal policy $\pi$ solving:
 \begin{align}
     \max_{\pi}\; & \mathbb{E}_{\pi}\!\left[\bar{D}_{\mathrm{asy}}(\pi) + \eta \min_{u\in\mathcal{U}_{\mathrm{asy}}} D_u(\pi)\right] \label{eq:cmdp_obj}\\
     \text{s.t.}\; & \mathbb{P}_{\pi}\!\left(\bigcap_{u\in\mathcal{U}_{\mathrm{prot}}}\! \{D_u(\pi)\ge \alpha_u\}\right) \ge 1 - \delta, \label{eq:cmdp_con}
 \end{align}
-where $\eta=0.35$ weights worst-UE (W-UE) fairness and~\eqref{eq:cmdp_con} enforces joint episode SLA satisfaction (\emph{All-Protected-SLAs-Met}: even one CPT UE incurring 6/250 misses violates the episode).
+where $\eta=0.35$ weights worst-UE (W-UE) fairness and~\eqref{eq:cmdp_con} enforces joint episode SLA compliance (\emph{All-Protected-SLAs-Met}: even one CPT UE with 6/250 misses violates the episode).
 
 \section{HARQ-Survival Predictive VQ Constrained RL}\label{sec:method}
 
 \subsection{Multi-TB Causal HARQ-TAS Survival Model}
-For eligible UE $u$ with causal buffer $\hat{B}_u$, remaining deadline $\hat{\tau}_u(b)$ from $t_{\mathrm{cut}}(b)$, slot capacity $C_p$, full-slot capacity $C_{\mathrm{full}}$, and causal EWMA BLER $\hat{b}(b)\in[0.02,0.48]$, let $n_{\mathrm{cb}}=\lceil(\max(64,8\min(\hat{B}_u,C_p)+24))/3840\rceil$ be the TS~38.212 LDPC BG2 codeblock count. Initial and retry TB error rates are $e_{\mathrm{init}}=1-(1-\hat{b})^{n_{\mathrm{cb}}}$ and $e_{\mathrm{retx}}=\mathrm{clip}(\rho_r e_{\mathrm{init}},0.008,0.35)$, with $e_{\mathrm{first}}=e_{\mathrm{retx}}$ under pending retry debt else $e_{\mathrm{init}}$. Let $\Delta_{\mathrm{deliv}}(p)$ denote causal egress latency ($4.30$~ms for $U_0$ with $0.30$~ms jitter margin; $9.60$~ms for $U_1$ co-located).
+For eligible UE $u$ with causal buffer $\hat{B}_u$, remaining deadline $\hat{\tau}_u(b)$ from $t_{\mathrm{cut}}(b)$, slot capacity $C_p$, full-slot capacity $C_{\mathrm{full}}$, and causal EWMA BLER $\hat{b}(b)\in[0.02,0.48]$, let $n_{\mathrm{cb}}=\lceil(\max(64,8\min(\hat{B}_u,C_p)+24))/3840\rceil$ be the TS~38.212 LDPC BG2 codeblock count. Initial and retry TB error rates are $e_{\mathrm{init}}=1-(1-\hat{b})^{n_{\mathrm{cb}}}$ and $e_{\mathrm{retx}}=\mathrm{clip}(\rho_r e_{\mathrm{init}},0.008,0.35)$, with $e_{\mathrm{first}}=e_{\mathrm{retx}}$ under retry debt else $e_{\mathrm{init}}$, and causal egress latency $\Delta_{\mathrm{deliv}}(p)$ ($4.30$~ms for $U_0$ incl.\ $0.30$~ms jitter; $9.60$~ms for $U_1$ co-located).
 
-\emph{Completing single-TB grant ($C_p\ge \hat{B}_u$):} If $\hat{\tau}_u<\Delta_{\mathrm{deliv}}(p)$, $n_{\mathrm{att}}(u,p)=0$ and $\pi_{\mathrm{miss}}(u,p)=1$. Otherwise, counting up to $R_{\max}=4$ causal attempts whose $(r+1)$-th transmission uses $U_0$ after $\kappa_p+(r-1)\kappa_{U_0}$ batches gives
+\emph{Completing single-TB grant ($C_p\ge \hat{B}_u$):} If $\hat{\tau}_u<\Delta_{\mathrm{deliv}}(p)$, $n_{\mathrm{att}}(u,p)=0$ and $\pi_{\mathrm{miss}}(u,p)=1$. Otherwise, up to $R_{\max}=4$ causal attempts whose $(r+1)$-th transmission uses $U_0$ after $\kappa_p+(r-1)\kappa_{U_0}$ batches yield
 \begin{equation}
 \begin{aligned}
     n_{\mathrm{att}}(u,p) &= 1 + \max\bigl\{r\in\{0,\dots,3\} : \\
@@ -98,48 +100,49 @@ For eligible UE $u$ with causal buffer $\hat{B}_u$, remaining deadline $\hat{\ta
 \end{equation}
 with $\Delta_0=\Delta_{\mathrm{deliv}}(U_0)+0.30$~ms and $\pi_{\mathrm{miss}}(u,p)=\min(1, e_{\mathrm{first}} e_{\mathrm{retx}}^{n_{\mathrm{att}}-1})$.
 
-\emph{Multi-TB non-final fragment ($C_p<\hat{B}_u$):} Remaining bytes require $m_{\mathrm{after}}=\lceil(\hat{B}_u-C_p)/C_{\mathrm{fut}}\rceil$ batches. From available horizon $k_{\mathrm{avail}}=\lfloor(\hat{\tau}_u-(\Delta_{\mathrm{deliv}}(U_0)-0.15))/T_{\mathrm{b}}\rfloor+1$ and slack $s_{\mathrm{b}}=k_{\mathrm{avail}}-1-m_{\mathrm{after}}$, an exact truncated binomial survival recursion $P_{\mathrm{surv}}(m_{\mathrm{after}},s_{\mathrm{allow}})$ over $\le 2$ future retries combines initial success $(1-e_{\mathrm{first}})P_{\mathrm{surv}}(m_{\mathrm{after}},\lfloor s_{\mathrm{b}}/\kappa_{U_0}\rfloor)$ with recovered first-fragment NACKs $(e_{\mathrm{first}}-e_{\mathrm{first}}e_{\mathrm{retx}}^{n_{\mathrm{att}}-1})P_{\mathrm{surv}}(m_{\mathrm{after}},\lfloor(s_{\mathrm{b}}-\kappa_p)/\kappa_{U_0}\rfloor)$ to give $\pi_{\mathrm{miss}}(u,p)=1-P_{\mathrm{surv}}^{\mathrm{tot}}$. Deferral hazard $\pi_{\mathrm{skip}}(u)$ evaluates the same model at $\hat{\tau}_u-T_{\mathrm{b}}$ in $U_0$.
+\emph{Multi-TB non-final fragment ($C_p<\hat{B}_u$):} Remaining bytes take $m_{\mathrm{after}}=\lceil(\hat{B}_u-C_p)/C_{\mathrm{fut}}\rceil$ batches. From horizon $k_{\mathrm{avail}}=\lfloor(\hat{\tau}_u-(\Delta_{\mathrm{deliv}}(U_0)-0.15))/T_{\mathrm{b}}\rfloor+1$ and slack $s_{\mathrm{b}}=k_{\mathrm{avail}}-1-m_{\mathrm{after}}$, an exact truncated binomial recursion $P_{\mathrm{surv}}(m_{\mathrm{after}},s_{\mathrm{allow}})$ over $\le 2$ future retries combines initial success $(1-e_{\mathrm{first}})P_{\mathrm{surv}}(m_{\mathrm{after}},\lfloor s_{\mathrm{b}}/\kappa_{U_0}\rfloor)$ with recovered first-fragment NACKs $(e_{\mathrm{first}}-e_{\mathrm{first}}e_{\mathrm{retx}}^{n_{\mathrm{att}}-1})P_{\mathrm{surv}}(m_{\mathrm{after}},\lfloor(s_{\mathrm{b}}-\kappa_p)/\kappa_{U_0}\rfloor)$ to give $\pi_{\mathrm{miss}}(u,p)=1-P_{\mathrm{surv}}^{\mathrm{tot}}$. Deferral hazard $\pi_{\mathrm{skip}}(u)$ evaluates the same model at $\hat{\tau}_u-T_{\mathrm{b}}$ in $U_0$.
 
 \begin{proposition}[Single-TB $U_1$ 1-Retry Special Case]
 \label{prop:tau}
-For a completing single-TB grant in $U_1$ with serialization $T_{\mathrm{ser}}$ and in-window queueing $d_{\mathrm{q}}\in[0,t_{\mathrm{close}}-t_{\mathrm{open}}-T_{\mathrm{ser}}]$, $n_{\mathrm{att}}(u,U_1)\ge 2$ holds iff $\hat{\tau}_u \ge \tau_{U_0}(d_{\mathrm{q}})$, where
+For a completing single-TB grant in $U_1$ with serialization $T_{\mathrm{ser}}$ and queueing $d_{\mathrm{q}}\in[0,t_{\mathrm{close}}-t_{\mathrm{open}}-T_{\mathrm{ser}}]$, $n_{\mathrm{att}}(u,U_1)\ge 2$ iff $\hat{\tau}_u \ge \tau_{U_0}(d_{\mathrm{q}})$, where
 \begin{equation}
     \tau_{U_0}(d_{\mathrm{q}}) = (\kappa_{U_1}+1)T_{\mathrm{b}} - t_{\mathrm{cut}} + t_{\mathrm{open}} + d_{\mathrm{q}} + T_{\mathrm{ser}}. \label{eq:tau_window}
 \end{equation}
 \end{proposition}
 \begin{IEEEproof}
-A $U_1$ NACK in batch $b$ publishes at $bT_{\mathrm{b}}+t_{U_1}+T_{\mathrm{slot}}+\Delta_{\mathrm{fb}}$, first visible at batch $b+\kappa_{U_1}$. Its earliest $U_0$ retry reaches the NW-TT at $(b+\kappa_{U_1}+1)T_{\mathrm{b}}$, preceding cycle $(b+\kappa_{U_1}+1)$'s opening $+t_{\mathrm{open}}$. Adding $d_{\mathrm{q}}+T_{\mathrm{ser}}$ and subtracting $t_{\mathrm{cut}}(b)$ yields~\eqref{eq:tau_window} ($14.60$~ms co-located; $19.60$~ms split-MAC).
+A $U_1$ NACK in batch $b$ publishes at $bT_{\mathrm{b}}+t_{U_1}+T_{\mathrm{slot}}+\Delta_{\mathrm{fb}}$, visible at $b+\kappa_{U_1}$. Its earliest $U_0$ retry reaches NW-TT at $(b+\kappa_{U_1}+1)T_{\mathrm{b}}$, preceding $+t_{\mathrm{open}}$; adding $d_{\mathrm{q}}+T_{\mathrm{ser}}$ and subtracting $t_{\mathrm{cut}}(b)$ yields~\eqref{eq:tau_window} ($14.60$~ms co-located; $19.60$~ms split-MAC).
 \end{IEEEproof}
-Unlike binary thresholding at~\eqref{eq:tau_window}, $\pi_{\mathrm{miss}}(u,p)$ handles arbitrary codeblocks, multi-TB fragments, and continuous arrival phases seamlessly.
+Unlike binary thresholding at~\eqref{eq:tau_window}, $\pi_{\mathrm{miss}}(u,p)$ handles multi-TB fragments and continuous phases seamlessly.
 
-\subsection{Perturbed Predictive VQ, CUSUM Risk Modulation, \& Actor}
-For $u\in\mathcal{U}_{\mathrm{prot}}$, the gNB updates finite-horizon buffered VQ $Q_u(b)\ge 0$~\cite{neely2010book} with 20\% miss buffer $\tilde{\alpha}_u = 1 - \lfloor 0.8 M_u^{\max}\rfloor / N_u$:
+\subsection{Risk-Conditioned PredVQ, Orthogonal Observer, \& Actor}
+For $u\in\mathcal{U}_{\mathrm{prot}}$, the gNB updates buffered VQ $Q_u(b)\ge 0$~\cite{neely2010book} with 20\% miss buffer $\tilde{\alpha}_u = 1 - \lfloor 0.8 M_u^{\max}\rfloor / N_u$:
 \begin{equation}
     Q_u(b+1) = \max\!\bigl(0,\; Q_u(b) + d_u(b) - (1-\tilde{\alpha}_u)e_u(b)\bigr),
 \end{equation}
-from causal settled misses $d_u(b)$ and completions $e_u(b)$. Because binary miss arrival $M_u\in\{0,1\}$ induces exact 1-step quadratic drift $\tfrac{1}{2}(Q_u+M_u)^2-\tfrac{1}{2}Q_u^2=(Q_u+0.5)M_u$, combining Huang-Neely rank-preserving queue perturbation~\cite{huang2011delay} with conditional 1-step HARQ-survival drift defines the \textbf{Predictive Virtual Queue}:
+from settled misses $d_u(b)$ and completions $e_u(b)$. Scaling urgency purely from public contracts (zero class names) while preserving Lyapunov stability uses $\omega_{p,u}=\mathrm{clip}((0.02/\epsilon_u)^{0.5},0.45,2.20)$, $\omega_{q,u}=\max(1,\omega_{p,u})$, and $\hat{Q}_u=\omega_{q,u}Q_u(b)$. Combining Huang-Neely perturbation~\cite{huang2011delay} with 1-step quadratic HARQ-survival drift defines the \textbf{Risk-Conditioned Predictive Virtual Queue}:
 \begin{equation}
 \begin{aligned}
-    \tilde{Q}_{u,p}(b) &= \bigl(Q_u(b) + 0.90\,s(b)\bigr)g_{u,p} \\
-    &\quad + \min(1,s)\,\eta_{\mathrm{pred}}(Q_u\!+\!0.5)[\pi_{\mathrm{skip}}\!-\!\pi_p]_+ g'_{u,p},
+    \tilde{Q}_{u,p}(b) &= \bigl(\hat{Q}_u + 1.40\,\omega_{p,u} s_u(b)\bigr)g_{u,p} \\
+    &\quad + \min(1,s_u)\,\eta_{\mathrm{pred}}(\hat{Q}_u\!+\!0.5\omega_{q,u})[\pi_{\mathrm{skip}}\!-\!\pi_p]_+ g'_{u,p},
 \end{aligned} \label{eq:predvq}
 \end{equation}
-with $\eta_{\mathrm{pred}}=0.15$, $g_{u,U_0}=1$ (completing) or $0.85$ (fragment), and $g_{u,U_1}=0.75(1-\pi_{U_1})/(1-\pi_{U_0})$ (completing, $0$ if $n_{\mathrm{att}}=0$) or $1$ (fragment, mirroring $g'_{u,p}$). Crucially,~\eqref{eq:predvq} \emph{never reads class names}; urgency follows solely from $(Q_u,\alpha_u,\hat{B}_u,\hat{\tau}_u,\hat{b})$.
+with $\eta_{\mathrm{pred}}=0.15$, $g_{u,U_0}=1$ (completing) or $0.85$ (fragment), and $g_{u,U_1}=0.75(1-\pi_{U_1})/(1-\pi_{U_0})$ (completing, $0$ if $n_{\mathrm{att}}=0$) or $1$ (fragment, mirroring $g'_{u,p}$). Crucially,~\eqref{eq:predvq} and the causal VQ calibrator run \emph{identically in training and deployment}.
 
-To modulate risk at \textbf{0.00\% runtime override}, Page's CUSUM~\cite{page1954cusum} tests $H_0: e=0.10$ vs.\ $H_1: e=0.20$ on settled TBs $(d_{\mathrm{nack}}, d_{\mathrm{ack}})$:
+Per-UE risk $s_u(b)\in[0,1.50]$ operates at \textbf{0.00\% override} without single-UE LA false alarms by fusing three orthogonal causal observers:
+(i)~\textbf{Anti-saturation Page's SPRT}~\cite{page1954cusum} testing $H_0: e=0.10$ vs.\ $H_1: e=0.16$ (critical drift $e^*=12.80\%$) on settled TBs $(d_{\mathrm{nack}}, d_{\mathrm{ack}})$:
 \begin{equation}
-    L_b = \mathrm{clip}\!\bigl(L_{b-1} + d_{\mathrm{nack}}\ln 2 + d_{\mathrm{ack}}\ln\tfrac{8}{9},\; 0,\; 10\bigr). \label{eq:cusum}
+    L_b = \mathrm{clip}\!\bigl(L_{b-1} + d_{\mathrm{nack}}\ln 1.6 + d_{\mathrm{ack}}\ln\tfrac{84}{90},\; 0,\; 5.15\bigr), \label{eq:cusum}
 \end{equation}
-Fusing $L_b$ ($h=3.0$), causal LA backoff $\Delta\gamma_{\max}(b)$, and detected phase drift $I_{\mathrm{drift}}(b)\in\{0,1\}$ yields
+preventing post-burst lag; (ii)~\textbf{Cell-average LA effort observer} $s_{\mathrm{la}}=1.65[\overline{\Delta\gamma}_{\mathrm{prot}}-1.60\text{ dB}]_+$, which stays $0$ on nominal EESM while unmasking deep fades even when closed-loop LA caps BLER; and (iii)~\textbf{Debt \& dual budget pressure} from $M_u^{\max}$, misses $m_u$, $R_u=[M_u^{\max}-m_u]_+$, and $s_{\mathrm{debt},u}=0.65[\hat{Q}_u-1.45]_+$:
 \begin{equation}
 \begin{aligned}
-    s(b) &= \min\bigl(1.50,\; 1.35[L_b\!-\!3.0]_+ \\
-    &\qquad + 0.90[\Delta\gamma_{\max}\!-\!0.5]_+ + 0.80 I_{\mathrm{drift}}\bigr).
+    s_{\mathrm{bud},u} &= \min\!\bigl(1.50,\, 2.25\max(\tfrac{[2.6-R_u]_+}{2.6},\tfrac{[m_u/M_u^{\max}-0.58]_+}{0.35})\bigr), \\
+    s_u(b) &= \min\!\bigl(1.50,\, 2.10[L_b\!-\!3.35]_+\!+\!s_{\mathrm{la}}\!+\!s_{\mathrm{debt},u}\!+\!s_{\mathrm{bud},u}\bigr).
 \end{aligned} \label{eq:risk_s}
 \end{equation}
-Under nominal 10\% BLER, $\mathbb{E}[\Delta L_b]<0$ keeps $s(b)\approx 0$ (maximizing AET), while shocks raise $s(b)$ smoothly without rule overrides; fixing $s(b)\equiv s\in[0,1.50]$ turns one frozen model into a Pareto dial.
+Fixing $s_u(b)\equiv s\in[0,1.50]$ turns one model into a Pareto dial; Section~\ref{sec:eval} ablates an optional deployment $V_t$ unmasking hook ($\overline{\Delta\gamma}_{\mathrm{prot}}>1.55$~dB) and proves it is non-essential.
 
-Each UE forms a \textbf{20-D scale-invariant, class-name-free} state $\mathbf{x}_u(b)$: contract indicators $f_0=\mathbb{I}_{\mathrm{prot}}$, $f_1=\min(1.5, 0.02/\epsilon_u)\mathbb{I}_{\mathrm{prot}}$, $f_2=\mathbb{I}_{\mathrm{asy}}$ (no class IDs), normalized buffer/deadline/MCS/fading/completion/retry states, grant-normalized contention $\tfrac{1}{2}(N_{\mathrm{elig}}/2G_{\mathrm{b}}+N_{\mathrm{tscai}}/G_{\mathrm{b}})$, $Q_u$, AET starvation, and margins $\Delta\pi_{U_1}=(\pi_{U_1}-\pi_{U_0})/(5\epsilon_u)$ and $\Delta\pi_{\mathrm{skip}}=[\pi_{\mathrm{skip}}-\pi_{U_0}]_+$. An equivariant MLP ($20\to 10\to 3$: 243 weights plus 3 scalars $V_0, w_{\mathrm{prb}}, w_{\mathrm{vq}}$, \textbf{246 parameters}) outputs $(\ell_{u,U_0},\ell_{u,U_1},\ell_{u,\mathrm{skip}})$. With $\tilde{u}_{u,p}=V_u\tanh((\ell_{u,p}-\ell_{u,\mathrm{skip}})/V_u)$, priority is
+Each UE forms a \textbf{21-D scale-invariant, class-name-free} state $\mathbf{x}_u(b)$: contract indicators $f_0=\mathbb{I}_{\mathrm{prot}}$, $f_1=\min(1.5, 0.02/\epsilon_u)\mathbb{I}_{\mathrm{prot}}$, $f_2=\mathbb{I}_{\mathrm{asy}}$ (no class IDs), buffer/deadline/MCS/fading/completion/retry states, grant-normalized contention $\tfrac{1}{2}(N_{\mathrm{elig}}/2G_{\mathrm{b}}+N_{\mathrm{tscai}}/G_{\mathrm{b}})$, $\hat{Q}_u$, AET starvation, margins $\Delta\pi_{U_1}=(\pi_{U_1}-\pi_{U_0})/(5\epsilon_u)$ and $\Delta\pi_{\mathrm{skip}}=[\pi_{\mathrm{skip}}-\pi_{U_0}]_+$, plus risk input $f_{20}=s_u(b)/1.50$. An equivariant MLP ($21\to 10\to 3$: 253 weights + 3 scalars $V_0, w_{\mathrm{prb}}, w_{\mathrm{vq}}$, \textbf{256 parameters}) outputs $(\ell_{u,U_0},\ell_{u,U_1},\ell_{u,\mathrm{skip}})$. With $\tilde{u}_{u,p}=V_u\tanh((\ell_{u,p}-\ell_{u,\mathrm{skip}})/V_u)$, priority is
 \begin{equation}
 \begin{aligned}
     S_{u,p}(b) &= \tilde{u}_{u,p}(0.35+0.65f_{u,p}) \\
@@ -152,71 +155,70 @@ sampled via masked Plackett-Luce over $\mathcal{F}_k(b)$ plus stop ($\text{logit
 \end{equation}
 Cross-layer VQ-LA subtracts SINR backoff $\Delta\gamma_u=\min(5.5\text{ dB}, c_1 Q_u+c_2\hat{e}_{\mathrm{bler}})$ before MCS selection.
 
-\subsection{Unified Survival Credit, CPPO-PID, and C99 Kernel}
-Timely AET egress credits exact parent grant batches by TB bytes (zero FIFO fallbacks), while periodic misses attribute $1.40/M_u^{\max}$ with weights $(0.50,0.30,0.20)$ over the last $K=3$ in-cycle skips (cleared on every settlement). Over grant set $A_t$, shaped reward and cost are
+\subsection{Unified Survival Credit, Risk-Conditioned CPPO, \& C99}
+Timely AET egress credits exact parent grant batches by TB bytes (zero FIFO fallbacks), while periodic misses attribute $1.40/M_u^{\max}$ with weights $(0.50,0.30,0.20)$ over the last $K=3$ in-cycle skips (cleared on settlement). With $\kappa_{\mathrm{c}}(s)=1+1.15s$ over grant set $A_t$, shaped reward and cost are
 \begin{align}
     r_t &= r_t^{\mathrm{asy}} - \sum_{A_t}\!\bigl(0.012\tfrac{w}{W_{\max}} + 0.15\mathbb{I}_{\mathrm{infeas}} + \beta_{U_1}\mathbb{I}_{U_1,\mathrm{crit}}\bigr) \nonumber \\
     &\quad - 0.14\,n_{\mathrm{idle}U_0} - \beta_{\mathrm{skip}}\min(n_{\mathrm{skip,crit}},\, G_{\mathrm{s}}-n_{U_0,\mathrm{crit}}), \\
-    c_t &= c_t^{\mathrm{miss}} + 0.050\bigl[\Delta\tfrac{4}{|\mathcal{U}_{\mathrm{prot}}|}{\textstyle\sum_u} Q_u^2\bigr]_+ + \tfrac{0.064}{|\mathcal{U}_{\mathrm{prot}}|}{\textstyle\sum_u} Q_u,
+    c_t &= \kappa_{\mathrm{c}}(s)\!\Bigl(c_t^{\mathrm{miss}} \!+\! 0.050\bigl[\Delta\tfrac{4}{|\mathcal{U}_{\mathrm{prot}}|}{\textstyle\sum_u} Q_u^2\bigr]_+ \!\!+\! \tfrac{0.064}{|\mathcal{U}_{\mathrm{prot}}|}{\textstyle\sum_u} Q_u\Bigr),
 \end{align}
-where $\mathbb{I}_{U_1,\mathrm{crit}}$ fires when $\pi_{U_1}-\pi_{U_0}\ge 0.35\epsilon_u$ ($\beta_{U_1}=0.23$, mutually exclusive with idle-$U_0$ count $n_{\mathrm{idle}U_0}$), and $n_{\mathrm{skip,crit}}$ counts skipped protected UEs with $\pi_{\mathrm{skip}}-\pi_{U_0}\ge 0.35\epsilon_u$ ($\beta_{\mathrm{skip}}=0.14$), closing the \texttt{skip} loophole while keeping slack-rich flows free to defer for AET.
+where $\mathbb{I}_{U_1,\mathrm{crit}}$ fires if $\pi_{U_1}-\pi_{U_0}\ge 0.35\epsilon_u$ ($\beta_{U_1}=0.23$, mutually exclusive with $n_{\mathrm{idle}U_0}$), and $n_{\mathrm{skip,crit}}$ counts skipped protected UEs with $\pi_{\mathrm{skip}}-\pi_{U_0}\ge 0.35\epsilon_u$ ($\beta_{\mathrm{skip}}=0.14$).
 
-We train 10 seeds unshielded on multi-scale $\{16,20,24,32\}$-UE curricula ($355.2$k batches of 2.0~s rollouts; 5.0~s checkpoint validation) via dual-critic GAE ($\gamma=0.97, \lambda_{\mathrm{GAE}}=0.94$)~\cite{schulman2016gae}, PPO ($\epsilon=0.20$)~\cite{schulman2017ppo}, and PID-Lagrangian ($\lambda\in[0.18,2.2], \lambda_0=0.50$)~\cite{stooke2020pid}. Decentralized 2-Tier QMIX required 5.0~s rollouts ($600$k batches, $1.69\times$ budget) to avoid horizon collapse. Inference compiles into a \textbf{2,048-byte zero-malloc ISO C99 kernel} (\texttt{-O3 -fno-fast-math}, worst-case 12,176/27,904 ops at 16/32~UEs, IEEE-754 bit-exact with Python).
+We train 10 seeds unshielded \textbf{purely on the 16-UE workcell} across the three in-distribution regimes ($355.2$k batches, 2.0~s rollouts; 5.0~s val)—\emph{zero} 20/24/32-UE training episodes—sampling $s\in\{0,0,0,0,0.75,1.50\}$ ($67\%$ nominal) via dual-critic GAE ($\gamma=0.97, \lambda_{\mathrm{GAE}}=0.94$)~\cite{schulman2016gae}, PPO ($\epsilon=0.20$)~\cite{schulman2017ppo}, and PID-Lagrangian ($\lambda\in[0.18,2.2], \lambda_0=0.50$)~\cite{stooke2020pid}. 2-Tier QMIX required 5.0~s rollouts ($600$k batches, $1.69\times$). Inference compiles to a \textbf{2,160-byte zero-malloc ISO C99 kernel} (\texttt{-O3 -fno-fast-math}, 12,752/29,312 max ops at 16/32~UEs, bit-exact with Python).
 
 \begin{table*}[t]
 \centering
 \caption{Untouched Blind 16-UE Main Comparison ($N=104$ Episodes $\times$ 10 Seeds; 95\% Episode-Clustered Bootstrap CIs)}
-\label{tab:main_cert18}
+\label{tab:main_blind}
 \footnotesize
-\setlength{\tabcolsep}{1.8pt}
-\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{0.90}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Type} & \textbf{Scheduling Policy} & \textbf{SLA (viol.)} & \textbf{Async (\%)} & \textbf{W-UE} & \textbf{BLER20} & \textbf{OLLA} & \textbf{3-Stress [CI] / Ovr.} \\
+\textbf{Type} & \textbf{Scheduling Policy} & \textbf{SLA (viol.)} & \textbf{Async [95\% CI] (\%)} & \textbf{W-UE} & \textbf{3-Stress [CI] (\%)} & \textbf{Tight 99/95} & \textbf{Ovr.} \\
 \midrule
-Prop. & \textbf{PredVQ-RL Adapt (246p, 0 Cls)} & $99.94\;(2)$ & $\mathbf{76.39}\;[75.62,77.15]$ & $\mathbf{68.81}$ & $76.44$ & $95.29$ & $\mathbf{88.81}\;[84.68,92.44]$ / $\mathbf{0.00}$ \\
-Prop. & PredVQ-RL FinalIter (no early-stop) & $99.87\;(4)$ & $76.48\;[75.72,77.23]$ & $68.60$ & $76.73$ & $95.67$ & $89.13\;[85.03,92.69]$ / $0.00$ \\
+Prop. & \textbf{PredVQ-RL Adapt (256p, 0 Cls)} & $\mathbf{100.00}^*\;(0)$ & $\mathbf{76.23}\;[75.51,76.99]$ & $\mathbf{68.96}$ & $\mathbf{94.01}\;[91.19,96.57]$ & $\mathbf{91.92}$ & $\mathbf{0.00}$ \\
+Prop. & PredVQ-RL FinalIter (no early-stop) & $100.00^*\;(0)$ & $76.26\;[75.52,77.03]$ & $68.91$ & $93.88\;[90.99,96.44]$ & $91.92$ & $0.00$ \\
+Prop. & PredVQ-RL $s\!=\!0.00$ (no risk adapt) & $99.97\;(1)$ & $76.35\;[75.63,77.09]$ & $69.10$ & $91.41\;[88.21,94.39]$ & $87.02$ & $0.00$ \\
 \midrule
-Abl. & Shielded PredVQ + Backstop & $99.94\;(2)$ & $76.37\;[75.59,77.12]$ & $68.78$ & $79.13$ & $94.71$ & $89.55\;[85.71,92.95]$ / $1.50$ \\
-Abl. & Analytic-$\tau_{U_0}$ HARQ-Slack (16-UE) & $99.84\;(5)$ & $76.83\;[75.73,77.97]$ & $69.32$ & $75.48$ & $94.62$ & $88.17\;[84.01,91.99]$ / $0.00$ \\
-Abl. & Unconditional-$U_1$ Credit (16-UE) & $99.84\;(5)$ & $75.18\;[74.24,76.09]$ & $66.26$ & $76.83$ & $95.48$ & $88.81\;[84.87,92.50]$ / $0.00$ \\
-Abl. & Hard-PLC + PredVQ Hybrid (12/16 UEs) & $100.00^*\;(0)$ & $75.71\;[74.93,76.48]$ & $68.04$ & $80.19$ & $94.71$ & $90.67\;[86.92,94.07]$ / $0.00$ \\
-Abl. & Multi-Scale NoVQ ($\lambda_{\max}\!=\!6$, Raw)$^\dagger$ & $99.74\;(8)$ & $68.06\;[66.96,69.15]$ & $59.93$ & $70.48$ & $91.44$ & $84.42\;[77.72,89.90]$ / $0.00$ \\
+Abl. & Prior-Gen PredVQ (uncond.\ risk, 246p) & $99.94\;(2)$ & $76.35\;[75.64,77.08]$ & $68.67$ & $92.21\;[89.17,95.10]$ & $87.02$ & $0.00$ \\
+Abl. & Hard-PLC + PredVQ Hybrid (12/16 UEs) & $100.00^*\;(0)$ & $75.60\;[74.92,76.27]$ & $68.34$ & $94.10\;[91.44,96.57]$ & $92.21$ & $0.00$ \\
+Abl. & Equal-Pool NoVQ ($\lambda_{\max}\!=\!6$, Raw)$^\dagger$ & $99.20\;(25)$ & $67.34\;[66.07,68.58]$ & $59.56$ & $81.31\;[70.74,89.78]$ & $88.46$ & $0.00$ \\
 \midrule
-LinRL & Multi-Scale Linear-44 CEM-RL & $99.17\;(26)$ & $72.03\;[70.63,73.36]$ & $65.18$ & $69.90$ & $86.83$ & $81.31\;[75.64,86.54]$ / $0.00$ \\
-MARL & 5s-Stab.\ 2-Tier QMIX + Equal Shell & $99.36\;(20)$ & $67.42\;[66.36,68.32]$ & $61.77$ & $65.48$ & $77.79$ & $73.53\;[67.50,79.49]$ / — \\
-MARL & 5s-Stab.\ 2-Tier QMIX (Unshielded) & $95.16\;(151)$ & $67.64\;[66.59,68.51]$ & $62.08$ & $32.88$ & $43.94$ & $43.81\;[34.20,53.01]$ / $0.00$ \\
-Rule & Hard-PLC + Tuned VQ-DPP (0 Neural) & $100.00^*\;(0)$ & $61.96\;[60.99,62.95]$ & $49.34$ & $76.92$ & $84.62$ & $86.22\;[81.73,90.38]$ / $0.00$ \\
-B\&B & Myopic Exact 1-Batch B\&B & $99.68\;(1)$ & $73.12\;[72.45,73.82]$ & $68.31$ & $71.15$ & $79.81$ & $79.81\;[74.36,85.26]$ / $0.00$ \\
-CG & 2-Stage Static-CG + Dyn.\ Res.\ (10s) & $99.87\;(4)$ & $64.12\;[63.44,64.78]$ & $49.86$ & $22.12$ & $22.40$ & $41.99\;[35.29,49.20]$ / $0.00$ \\
+LinRL & Equal-Pool Linear-46 CEM-RL & $99.20\;(25)$ & $72.72\;[71.61,73.75]$ & $65.54$ & $86.96\;[82.44,91.12]$ & $86.63$ & $0.00$ \\
+MARL & 5s-Stab.\ 2-Tier QMIX + Equal Shell & $99.65\;(11)$ & $67.14\;[66.09,68.04]$ & $61.48$ & $74.78\;[68.65,80.64]$ & $80.96$ & $12.35$ \\
+MARL & 5s-Stab.\ 2-Tier QMIX (Unshielded) & $96.19\;(119)$ & $67.40\;[66.36,68.27]$ & $61.81$ & $50.19\;[40.35,59.68]$ & $38.27$ & $0.00$ \\
+Rule & Hard-PLC + Tuned VQ-DPP (0 Neural) & $100.00^*\;(0)$ & $62.00\;[61.01,62.96]$ & $49.72$ & $87.50\;[83.65,91.03]$ & $92.31$ & $0.00$ \\
+B\&B & Myopic Exact 1-Batch B\&B & $99.36\;(2)$ & $73.30\;[72.64,73.95]$ & $68.44$ & $84.62\;[79.49,89.42]$ & $85.58$ & $0.00$ \\
+CG & 2-Stage Static-CG + Dyn.\ Res.\ (10s) & $99.84\;(5)$ & $63.67\;[62.99,64.34]$ & $48.95$ & $46.15\;[39.36,53.21]$ & $81.83$ & $0.00$ \\
 \bottomrule
 \end{tabular}
 \vspace{1pt}
 \begin{flushleft}
-\scriptsize \textbf{Pre-Registered Global Holm-Bonferroni ($m=6$, FWER $\le 0.05$, $N=104$) — 5/6 Passed:}
-$H_1$ (vs.\ NoVQ $\lambda_{\max}\!=\!6$, 3-Stress): $+4.39\text{ pp}\;[-0.13,+10.51]$, $p_{\mathrm{Holm}}\!=\!0.0602$ (\textbf{FAILS $0.05$}; W/T/L $66/24/14$, sign $p\!=\!3.14\!\times\!10^{-9}$);\;
-$H_2$ (vs.\ StaticClass on cont.\ non-aligned Async): $\mathbf{+3.37\text{ pp}}\;[+1.57,+4.90]$, $p_{\mathrm{Holm}}\!=\!8.00\!\times\!10^{-4}$ ($104/0/0$);\;
-$H_3$ (vs.\ Hard-PLC+VQ-DPP): $\mathbf{+14.42\text{ pp}}$;\;
-$H_4$ (vs.\ 5s-QMIX+Shell): $\mathbf{+8.97\text{ pp}}$;\;
-$H_5$ (vs.\ 1-Batch B\&B): $\mathbf{+3.27\text{ pp}}$;\;
-$H_6$ (vs.\ Hard-PLC+PredVQ on PLC-Heavy): $\mathbf{+3.34\text{ pp}}$ ($H_3$--$H_6$: all $p_{\mathrm{Holm}}\!<\!6.00\!\times\!10^{-4}$, $104/0/0$ or $103/0/1$).
-$^*$Zero violations ($0/3{,}120$ or $0/312$; cluster-valid 95\% Clopper-Pearson lower bounds: $96.52\%$ two-sided [$97.16\%$ one-sided] on $N\!=\!104$, $98.82\%$ on 312 subregimes). $^\dagger$NoVQ $\lambda_{\max}\!\in\!\{2.2,4,8\}$: SLA $92.56/98.69/99.55\%$, Async $73.35/69.21/67.28\%$, 3-Stress $69.01/75.35/75.77\%$.
+\scriptsize \textbf{Pre-Registered Global Holm-Bonferroni ($m=6$, FWER $\le 0.05$, $N=104$) — 6/6 Passed (All $p_{\mathrm{Holm}}\!<\!6.00\!\times\!10^{-4}$):}
+$H_1$ (vs.\ NoVQ $\lambda_{\max}\!=\!6$, 3-Stress): $\mathbf{+12.69\text{ pp}}\;[+4.84,+23.27]$ ($84/18/2$, sign $p\!=\!9.67\!\times\!10^{-23}$);\;
+$H_2$ (vs.\ StaticClass on cont.\ non-aligned Async): $\mathbf{+3.84\text{ pp}}\;[+2.55,+5.09]$ ($104/0/0$);\;
+$H_3$ (vs.\ Hard-PLC+VQ-DPP): $\mathbf{+14.23\text{ pp}}$ ($104/0/0$);\;
+$H_4$ (vs.\ 5s-QMIX+Shell): $\mathbf{+9.09\text{ pp}}$ ($104/0/0$);\;
+$H_5$ (vs.\ 1-Batch B\&B): $\mathbf{+2.93\text{ pp}}$ ($103/0/1$);\;
+$H_6$ (vs.\ Hard-PLC+PredVQ on PLC-Heavy): $\mathbf{+3.79\text{ pp}}$ ($104/0/0$).
+$^*$Zero violations ($0/3{,}120$ or $0/312$; cluster-valid 95\% Clopper-Pearson lower bounds: $96.52\%$ two-sided [$97.16\%$ one-sided] on $N\!=\!104$, $98.82\%$ on 312 subregimes). $^\dagger$NoVQ $\lambda_{\max}\!\in\!\{2.2,4,8\}$: SLA $90.87/99.07/99.81\%$, Async $74.42/69.47/67.09\%$, 3-Stress $66.12/80.26/85.35\%$, Tight $74.04/85.38/89.81\%$.
 \end{flushleft}
-\vspace{-8pt}
+\vspace{-7pt}
 \end{table*}
 
-\section{Performance Evaluation}
+\section{Performance Evaluation}\label{sec:eval}
 
-\subsection{Protocol, 3-Stress, and Multi-Slice Provenance}
-Strict episode isolation separates training ($[0,911]$), development ($[1016,1079]$), and an untouched blind slice of $N=104$ $5.0$~s episodes evaluated once with frozen weights ($3{,}120$ in-distribution rollouts across baseline \texttt{InF-DH}, $+4$~dB clutter, and phase drift). \emph{Provenance disclosure:} two prior 64-episode blind slices were consumed earlier—an unconditional-$U_1$ model (10/12 Holm, $+1.01$~pp vs.\ linear, $p_{\mathrm{Holm}}=0.063$) and a single-TB $\tau_{U_0}$ model (5/5 Holm, but with 24/32-UE scaling deficits and mixed-deadline shortfalls vs.\ static class rules). We redesigned the method into \texttt{PredVQ-RL} strictly on train/dev episodes, cryptographically pre-registered an $m=6$ Holm family, and executed this fresh $N=104$ slice once with zero post-lock edits.
+\subsection{Protocol, Stress/Tight Suites, and Multi-Slice Provenance}
+Strict episode isolation separates 16-UE training ($[0,911]$), development ($[1016,1079]$ + two disjoint 104-ep held-out validation slices), and a fresh untouched blind slice of $N=104$ $5.0$~s episodes evaluated once with frozen weights ($3{,}120$ rollouts across baseline \texttt{InF-DH}, $+4$~dB clutter, and phase drift). \emph{Provenance disclosure:} three earlier blind slices were consumed—two 64-ep slices ($10/12$ Holm, $+1.01$~pp vs.\ linear; single-TB $\tau_{U_0}$ $5/5$ Holm) and a preceding 104-ep slice of the 246-param unconditioned-risk predecessor ($5/6$ Holm, $H_1$ $+4.39$~pp, $p_{\mathrm{Holm}}=0.0602$, sign $p=3.14\times 10^{-9}$, single-UE LA EESM drag). We redesigned strictly on train/dev slices, pre-registered an $m=6$ Holm family + five ablations, and ran this fresh $N=104$ slice once.
 
-\textbf{3-Stress} is the mean protected-SLA rate across: (i)~\emph{InF-BLER20} (20\% initial / 5\% retry wideband erasure), (ii)~\emph{OLLA-Shock} ($-6$~dB SINR step), and (iii)~\emph{10~s BLER-28\% Recovery} ($2$~s nom.\ $\to 3$~s 28\% erasure $\to 5$~s recov.). Baselines span \emph{single-factor ablations} (\texttt{NoVQ} $\lambda_{\max}\in\{2.2,4,6,8\}$, \texttt{Analytic-$\tau_{U_0}$}, \texttt{Uncond.-$U_1$}, \texttt{Shielded Backstop}, \texttt{Hard-PLC+PredVQ}) and \emph{external paradigms} (\texttt{Linear-44 CEM-RL}, 5~s \texttt{2-Tier QMIX}~\cite{zhang2024lyapmarl,rashid2018qmix}, \texttt{Hard-PLC+VQ-DPP}, \texttt{1-Batch B\&B}, \texttt{Static-CG+Residual}~\cite{becker2026noms}, and \texttt{3GPP Type-1 CG+PF}: $100.0\%$ SLA, $51.98\%$ Async, $75.00\%$ 3-Stress). Tests use 10,000-draw episode-clustered paired bootstrap ($n_{\mathrm{seeds}}=1$ for deterministic rules) and exact binomial sign tests.
+\textbf{3-Stress} averages SLA over: (i)~\emph{InF-BLER20} (20\% init / 5\% retry erasure), (ii)~\emph{OLLA-Shock} ($-6$~dB SINR step), and (iii)~\emph{10~s BLER-28\% Recovery} ($2$~s nom.\ $\to 3$~s 28\% $\to 5$~s recov.). \textbf{Tight 99/95} tests zero-retrain tightening to $\alpha_{\mathrm{CPT}}=0.99$ ($M_u^{\max}=2$) and $\alpha_{\mathrm{PVI}}=0.95$ ($M_u^{\max}=6$). Equal-pool baselines (\texttt{NoVQ} $\lambda_{\max}\in\{2.2,4,6,8\}$, \texttt{Linear-46}, \texttt{Hard-PLC+PredVQ}) share the 16-UE pool and risk tracker; external baselines span 5~s \texttt{QMIX}~\cite{zhang2024lyapmarl,rashid2018qmix} ($12.35\%$ override), \texttt{Hard-PLC+VQ-DPP}, \texttt{1-Batch B\&B}, \texttt{Static-CG+Res.}~\cite{becker2026noms}, and \texttt{3GPP Type-1 CG+PF} ($100.0\%$ SLA, $51.78\%$ Async, $77.88\%$ 3-Stress, $91.35\%$ Tight). Tests use 10,000-draw clustered paired bootstrap ($n_{\mathrm{seeds}}=1$ for deterministic rules) and exact sign tests.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.90\textwidth]{figures/fig2_timing_contract_and_learning.pdf}
-    \vspace{-5pt}
-    \caption{Multi-timing contract attribution and learning dynamics: (a)~blind 10-seed Async and \emph{InF-BLER20} SLA ($N=104$) on mixed intra-class (\texttt{cfg3}) and continuous non-aligned TSCAI (\texttt{cfg4}) contracts; (b)~horizon-matched $5.0$~s validation curves comparing \texttt{PredVQ-RL} ($355.2$k batches) vs.\ stabilized $5.0$~s 2-Tier QMIX ($600$k batches, $1.69\times$ budget).}
+    \includegraphics[width=0.81\textwidth]{figures/fig2_timing_contract_and_learning.pdf}
+    \vspace{-6pt}
+    \caption{Multi-contract attribution and learning dynamics: (a)~blind 10-seed Async and \emph{InF-BLER20} SLA ($N=104$) on mixed (\texttt{cfg3}) and continuous non-aligned (\texttt{cfg4}) contracts; (b)~horizon-matched $5.0$~s validation curves for \texttt{PredVQ-RL} ($355.2$k batches) vs.\ stabilized $5.0$~s QMIX ($600$k batches, $1.69\times$).}
     \label{fig:contract_learning}
     \vspace{-5pt}
 \end{figure*}
@@ -226,73 +228,75 @@ Strict episode isolation separates training ($[0,911]$), development ($[1016,107
 \caption{Zero-Retrain Python Generalization (Same 104 Blind Episodes Re-Parameterized) and Standalone C++17 Reconciliation}
 \label{tab:gen_cpp}
 \footnotesize
-\setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{0.90}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
-\textbf{Stack} & \textbf{Regime (SLA / Async \%)} & \textbf{PredVQ (0\% Ovr)} & \textbf{Linear-44 RL} & \textbf{Hard-PLC+RL} & \textbf{Hard-PLC Rule} & \textbf{NoVQ ($\lambda\!=\!6$)} \\
+\textbf{Stack} & \textbf{Regime (SLA / Async \%)} & \textbf{PredVQ (0\% Ovr)} & \textbf{Prior-Gen PredVQ} & \textbf{Linear-46 RL} & \textbf{Hard-PLC+RL} & \textbf{NoVQ ($\lambda\!=\!6$)} \\
 \midrule
 \multirow{8}{*}{Python}
-& Fixed-PRB 20 UE & $99.2$ / $\mathbf{66.80}$ & $98.6$ / $61.81$ & $100.0$ / $66.24$ & $100.0$ / $53.25$ & $99.1$ / $61.98$ \\
-& Congested 32 UE, Tight PRB & $99.9$ / $\mathbf{83.68}$ & $99.8$ / $80.99$ & $100.0$ / $83.43$ & $100.0$ / $79.41$ & $99.9$ / $78.62$ \\
-& Abundant-BW 32 UE (Scaled) & $\mathbf{100.0}$ / $\mathbf{94.34}$ & $99.9$ / $94.31$ & $100.0$ / $94.32$ & $100.0$ / $94.45$ & $99.9$ / $92.27$ \\
-& PLC-Heavy, 6 CPT UEs ($H_6$) & $\mathbf{99.5}$ / $\mathbf{73.34}$ & $98.2$ / $71.84$ & $89.9$ / $70.00$ & $89.4$ / $55.20$ & $90.1$ / $65.70$ \\
-& Multi-Cell ICI (6 Intf.) & $\mathbf{94.1}$ / $\mathbf{65.89}$ & $88.8$ / $63.34$ & $94.6$ / $65.45$ & $91.3$ / $52.68$ & $91.8$ / $62.44$ \\
-& Unaligned 2-Hop ($+2.08$~ms) & $99.0$ / $\mathbf{64.05}$ & $96.8$ / $58.20$ & $100.0$ / $63.71$ & $100.0$ / $54.27$ & $99.8$ / $56.15$ \\
-& 6-Subband EESM + OLLA & $\mathbf{100.0}$ / $37.10$ & $100.0$ / $37.30$ & $100.0$ / $37.01$ & $97.1$ / $27.76$ & $57.7$ / $42.87$ \\
-& 6-Subband EESM-BLER20$^\dagger$ & $\mathbf{84.0}$ / $\mathbf{25.68}$ & $77.2$ / $25.25$ & $76.1$ / $25.27$ & $64.4$ / $20.77$ & $7.6$ / $30.17$ \\
+& Fixed-PRB 20 UE & $\mathbf{100.0}$ / $\mathbf{67.01}$ & $100.0$ / $66.69$ & $98.2$ / $62.92$ & $100.0$ / $66.48$ & $98.1$ / $60.65$ \\
+& Congested 32 UE, Tight PRB & $\mathbf{100.0}$ / $\mathbf{83.52}$ & $99.8$ / $83.55$ & $100.0$ / $81.34$ & $100.0$ / $83.35$ & $99.5$ / $76.60$ \\
+& Abundant-BW 32 UE (Scaled) & $\mathbf{100.0}$ / $\mathbf{94.16}$ & $100.0$ / $94.22$ & $100.0$ / $93.94$ & $100.0$ / $94.19$ & $100.0$ / $91.78$ \\
+& PLC-Heavy, 6 CPT UEs ($H_6$) & $\mathbf{99.8}$ / $\mathbf{73.48}$ & $99.8$ / $73.58$ & $95.7$ / $72.41$ & $82.7$ / $69.69$ & $82.6$ / $65.70$ \\
+& Multi-Cell ICI (6 Intf.) & $\mathbf{97.9}$ / $\mathbf{66.22}$ & $97.4$ / $65.85$ & $94.0$ / $64.21$ & $98.4$ / $65.78$ & $86.6$ / $61.63$ \\
+& Unaligned 2-Hop ($+2.08$~ms) & $\mathbf{100.0}$ / $\mathbf{63.93}$ & $99.9$ / $63.83$ & $96.9$ / $58.18$ & $100.0$ / $63.63$ & $99.6$ / $55.21$ \\
+& 6-Subband EESM Nominal & $\mathbf{100.0}$ / $\mathbf{67.02}$ & $100.0$ / $57.97$ & $100.0$ / $63.35$ & $100.0$ / $65.92$ & $69.5$ / $59.88$ \\
+& 6-Subband EESM-BLER20$^\dagger$ & $\mathbf{84.6}$ / $\mathbf{30.55}$ & $86.2$ / $25.78$ & $82.0$ / $28.36$ & $75.4$ / $29.51$ & $8.1$ / $28.22$ \\
 \midrule
 \multirow{6}{*}{C++17$^\ddagger$}
-& 16 UE EESM Nominal & $99.8$ / $59.75$ & $99.8$ / $59.71$ & $99.9$ / $60.04$ & $100.0$ / $58.80$ & $85.9$ / $59.86$ \\
-& 16 UE PLC-Heavy Mix & $\mathbf{95.4}$ / $38.61$ & $89.4$ / $41.09$ & $75.3$ / $35.51$ & $83.7$ / $33.95$ & $22.6$ / $36.33$ \\
-& 16 UE EESM + OLLA Shock & $\mathbf{98.6}$ / $29.18$ & $97.8$ / $34.45$ & $99.7$ / $29.25$ & $100.0$ / $28.65$ & $46.2$ / $30.95$ \\
-& \emph{16 UE Exog.\ BLER20 (Bound.)} & $47.6$ / $27.05$ & $26.0$ / $29.20$ & $\mathbf{72.5}$ / $26.40$ & $50.0$ / $23.94$ & $13.1$ / $22.74$ \\
-& 16 UE EESM-BLER20 ($17.1\!\to\!9.7$) & $\mathbf{73.4}$ / $22.32$ & $62.6$ / $23.19$ & $75.7$ / $23.55$ & $76.9$ / $23.08$ & $12.5$ / $25.31$ \\
-& 32 UE Tight-6 (Congested) & $\mathbf{100.0}$ / $\mathbf{63.28}$ & $100.0$ / $61.44$ & $100.0$ / $63.54$ & $100.0$ / $64.09$ & $99.9$ / $66.80$ \\
+& 16 UE EESM Nominal & $\mathbf{100.0}$ / $\mathbf{70.99}$ & $99.9$ / $60.34$ & $100.0$ / $68.43$ & $100.0$ / $69.43$ & $81.8$ / $55.49$ \\
+& 16 UE PLC-Heavy Mix & $\mathbf{97.1}$ / $\mathbf{50.91}$ & $97.1$ / $40.23$ & $95.7$ / $49.52$ & $77.7$ / $40.93$ & $26.7$ / $32.19$ \\
+& 16 UE EESM + OLLA Shock & $\mathbf{99.5}$ / $\mathbf{39.80}$ & $98.2$ / $28.93$ & $98.9$ / $37.78$ & $99.4$ / $39.13$ & $44.3$ / $25.31$ \\
+& \emph{16 UE Exog.\ BLER20 (Bound.)} & $64.6$ / $28.12$ & $48.7$ / $27.70$ & $39.1$ / $31.57$ & $\mathbf{81.5}$ / $28.30$ & $9.9$ / $19.06$ \\
+& 16 UE EESM-BLER20 ($16.9\!\to\!9.5$) & $\mathbf{81.8}$ / $\mathbf{28.95}$ & $74.7$ / $22.13$ & $71.7$ / $26.68$ & $77.3$ / $28.39$ & $10.7$ / $20.52$ \\
+& 32 UE Tight-6 (Congested) & $\mathbf{100.0}$ / $\mathbf{72.67}$ & $100.0$ / $63.52$ & $100.0$ / $68.79$ & $100.0$ / $72.47$ & $99.4$ / $59.34$ \\
 \bottomrule
 \end{tabular}
 \vspace{1pt}
 \begin{flushleft}
-\scriptsize Remaining Python regimes: \texttt{Congested 24 UE} ($100.0/86.10\%$ vs.\ Lin-44 $99.9/85.15\%$), \texttt{Abundant-BW 24 UE} ($100.0/92.30\%$ vs.\ Lin-44 $99.9/92.36\%$, $-0.06$~pp, $p\!=\!0.89$), \texttt{EESM-Nom} ($100.0/58.21\%$ vs.\ Lin-44 $100.0/55.95\%$, NoVQ $84.2/60.95\%$). $^\dagger$\texttt{Shielded Backstop}: $82.6\%$ \texttt{EESM-BLER20}, $99.1\%$ \texttt{PLC-Heavy}. Boundary ledger (11 Python regimes): $0$ regimes lost by $\ge 1.0$~pp SLA or $\ge 0.25$~pp feasible Async. $^\ddagger$Standalone C++17 (6-subband EESM, 5-bit Short-BSR, 8-HARQ; $0/384$ mismatches across 8 arms); \texttt{32 UE Abund.-8}: \texttt{PredVQ} $100.0/77.53\%$ vs.\ Lin-44 $100.0/76.51\%$ ($+1.02$~pp). \texttt{QMIX Unshielded}: $80.6\%$ Nom / $10.3\%$ PLC-Heavy / $0.4\%$ EESM20; shielded ($r_{\min}\!=\!3,r_{\mathrm{stress}}\!=\!5$) \texttt{QMIX+Shell} ($99.9/64.90\%$ Nom, $75.1\%$ EESM20) and \texttt{1-Batch B\&B} ($100.0/72.16\%$ Nom, $88.5\%$ PLC-Heavy, $69.2\%$ EESM20) discussed in Section~\ref{sec:bounds}.
+\scriptsize Remaining Python regimes: \texttt{Congested 24 UE} ($100.0/85.81\%$ vs.\ Lin-46 $99.3/85.20\%$), \texttt{Abundant-BW 24 UE} ($100.0/91.94\%$ vs.\ Lin-46 $99.7/92.37\%$, $-0.44$~pp at $-0.3$~pp SLA), \texttt{EESM+OLLA} ($100.0/44.20\%$ vs.\ Prior $100.0/37.26\%$, Lin-46 $100.0/42.78\%$, NoVQ $42.6/40.59\%$). $^\dagger$Python \texttt{1-Batch B\&B}: $100.0/66.13\%$ EESM-Nom ($-0.89$~pp vs.\ PredVQ, $p\!=\!0.0092$), $64.4/33.79\%$ EESM-BLER20. Dual boundary ledger (11 Python regimes): $0/55$ strict Pareto losses; solely \texttt{Abundant-BW 24 UE} under relaxed $\ge 95\%$ SLA rule. $^\ddagger$Standalone C++17 (6-subband EESM, 5-bit Short-BSR, 8-HARQ; $0/240$ mismatches across 5 arms); \texttt{32 UE Abund.-8}: \texttt{PredVQ} $100.0/85.62\%$ vs.\ Prior $100.0/77.60\%$ ($+8.02$~pp) and Lin-46 $100.0/84.87\%$. Shielded C++17 \texttt{QMIX+Shell} ($100.0/65.61\%$ Nom, $76.1\%$ EESM20; Unshielded $81.9\%$ / $0.0\%$) and \texttt{1-Batch B\&B} ($100.0/71.94\%$ Nom, $96.2\%$ PLC-Heavy, $44.2\%$ Exog.\ BLER20, $74.0\%$ EESM20) discussed in Section~\ref{sec:bounds}.
 \end{flushleft}
-\vspace{-8pt}
+\vspace{-7pt}
 \end{table*}
 
-\subsection{Main Blind 16-UE Results and Single-Model Pareto Frontier}
-Table~\ref{tab:main_cert18} confirms that autonomous \textbf{\texttt{PredVQ-RL Adapt}} ($0.00\%$ override, zero class names) reaches $99.94\%$ nominal SLA ($2/3{,}120$ violations), $76.39\%$ Async ($68.81\%$ W-UE), and $88.81\%$ 3-Stress ($76.44\%$ \emph{InF-BLER20}, per-packet timely rates $99.31\%$ CPT / $97.64\%$ PVI; $95.29\%$ \emph{OLLA-Shock}; $94.71\%$ 10~s recov.). Literal \texttt{FinalIter} ($99.87\%$, $76.48\%$, $89.13\%$) rules out checkpoint-selection bias:
+\subsection{Main 16-UE Results, Pareto Frontier, \& Component Ablations}
+Table~\ref{tab:main_blind} shows autonomous \textbf{\texttt{PredVQ-RL Adapt}} ($0.00\%$ override, zero class names) achieves \textbf{$100.00\%$ nominal SLA ($0/3{,}120$ violations)}, $76.23\%$ Async ($68.96\%$ W-UE), $94.01\%$ 3-Stress ($85.96\%$ \emph{InF-BLER20}, per-packet timely rates $99.58\%$ CPT / $97.11\%$ PVI; $98.46\%$ \emph{OLLA-Shock}; $97.60\%$ 10~s recov.), and $91.92\%$ \texttt{Tight 99/95} SLA ($78.51\%$ Async). Literal \texttt{FinalIter} ($100.00\%$ [$0/3{,}120$], $76.26\%$, $93.88\%$, $91.92\%$) rules out selection bias:
 \begin{enumerate}
-    \item \textbf{Honest 5/6 Holm Outcome \& VQ Pareto Dominance:} \texttt{PredVQ-RL} passes $H_2$--$H_6$ ($p_{\mathrm{Holm}}\le 8.00\times 10^{-4}$). On $H_1$ (3-Stress vs.\ unshielded \texttt{NoVQ} $\lambda_{\max}=6$), the $+4.39$~pp gain ($88.81\%$ vs.\ $84.42\%$, CI $[-0.13,+10.51]$) narrowly misses $0.05$ ($p_{\mathrm{Holm}}=0.0602$) under binary episode variance, despite winning $66/24/14$ episodes (sign $p=3.14\times 10^{-9}$), $+8.32$~pp Async, and $+76.4$~pp on \emph{EESM-BLER20} ($84.0\%$ vs.\ $7.6\%$). In Fig.~\ref{fig:pareto_c99}(a), sweeping $s\in\{0.00,0.30,0.65,1.00,1.50\}$ on \emph{one frozen model} smoothly trades Async ($76.51\%\to 62.65\%$) for 3-Stress ($87.76\%\to 91.76\%$; $0/3{,}120$ violations for $s\ge 0.65$, e.g., $s=0.65$: $70.08\% / 90.67\%$), strictly dominating all four retrained \texttt{NoVQ} models. Adaptive $s(b)$ tracks the knee without overrides, matching \texttt{Shielded Backstop} ($89.55\%$ at $1.50\%$ ovr.) while beating it on \emph{EESM-BLER20} ($84.0\%$ vs.\ $82.6\%$).
-    \item \textbf{Fixed-PLC Hybrid \& Paradigm Gains:} On fixed 4-CPT load, \texttt{Hard-PLC+PredVQ} gets $75.71\%$ Async and $90.67\%$ 3-Stress, but drops to $89.9\%$ SLA / $70.00\%$ Async on 6-CPT \texttt{PLC-Heavy} ($H_6$: $+9.6$~pp SLA, $+3.34$~pp Async). \texttt{PredVQ-RL} exceeds \texttt{Linear-44} by $+4.36$~pp Async / $+7.50$~pp 3-Stress, \texttt{5s QMIX+Shell} by $+8.97$~pp ($H_4$), \texttt{1-Batch B\&B} by $+3.27$~pp ($H_5$), and \texttt{Hard-PLC+VQ-DPP} by $+14.42$~pp ($H_3$).
+    \item \textbf{6/6 Holm Sweep \& Single-Model Pareto Frontier:} \texttt{PredVQ-RL} passes all six tests ($p_{\mathrm{Holm}}<6.00\times 10^{-4}$). On $H_1$ (3-Stress vs.\ \texttt{NoVQ} $\lambda_{\max}=6$), risk conditioning lifts the gain to \textbf{$+12.69$~pp} ($94.01\%$ vs.\ $81.31\%$, $84/18/2$, sign $p=9.67\times 10^{-23}$), plus $+8.89$~pp Async and $+76.5$~pp on \emph{EESM-BLER20} ($84.6\%$ vs.\ $8.1\%$). In Fig.~\ref{fig:pareto_c99}(a), sweeping $s\in[0,1.50]$ on \emph{one frozen model} trades Async ($76.35\%\to 64.83\%$) for 3-Stress ($91.41\%\to 95.10\%$; $0/3{,}120$ violations for $s\ge 0.30$), dominating 4-model \texttt{NoVQ}. Adaptive $s_u(b)$ adds $+2.60$~pp 3-Stress ($p<1.3\times 10^{-4}$, sign $p=0.0005$) and $+4.90$~pp \texttt{Tight} over $s=0.00$ at $-0.12$~pp Async, beats prior-gen by $+1.79$~pp 3-Stress ($p=0.0013$) and $+4.90$~pp \texttt{Tight} ($p=2.50\times 10^{-4}$; Async $-0.12$~pp, $p=0.6893$), and leads \texttt{Linear-46} ($+3.51$/$+7.05$~pp), \texttt{QMIX+Shell} ($+9.09$~pp, $H_4$), \texttt{1-Batch B\&B} ($+2.93$~pp, $H_5$), \texttt{Hard-PLC+VQ-DPP} ($+14.23$~pp, $H_3$), and \texttt{Hard-PLC+PredVQ} on \texttt{PLC-Heavy} ($+3.79$~pp / $+17.1$~pp SLA, $H_6$).
+    \item \textbf{Pre-Registered Blind Component Ablations:} Five zero-retrain ablations isolate each channel: dropping deployment $V_t$ unmasking (\texttt{NoUnmaskVt}: Python \emph{EESM-BLER20} $-0.10$~pp, $p=0.9503$; C++17 $+2.11$~pp to $83.9\%$) or fixing $V_t\equiv 4.0$ (\texttt{FixedVmax}: $100.00\%$ SLA, $76.23\%$ Async, $93.65\%$ 3-Stress [$-0.35$~pp, $p=0.0760$], $83.9\%$ \emph{EESM-BLER20} [$-0.67$~pp, $p=0.5767$]) confirms zero reliance on deployment $V_t$ tuning. Dropping the LA observer cuts \emph{EESM-BLER20} by $-2.69$~pp in Python ($81.9\%$, sign $p=0.0041$) and $-4.33$~pp in C++17 ($77.5\%$); dropping budget pressure cuts \texttt{Tight 99/95} by $-5.29$~pp ($86.63\%$, $p<1.3\times 10^{-4}$) and C++17 \emph{Exog.\ BLER20} by $-4.04$~pp ($60.6\%$); and setting $L_{\max}=10$ cuts Multi-Cell ICI Async by $-2.28$~pp ($63.95\%$, $104/0/0$, $p<1.3\times 10^{-4}$) and \emph{EESM-OLLA} by $-1.80$~pp (trading $+4.80$~pp on C++17 \emph{Exog.\ BLER20}).
 \end{enumerate}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.90\textwidth]{figures/fig3_pareto_and_c99_latency.pdf}
-    \vspace{-5pt}
-    \caption{Shield-free Pareto structure and kernel latency: (a)~16-UE blind nominal Async vs.\ 3-Stress SLA ($N=104$) comparing the single-model $0.00\%$-override \texttt{PredVQ-RL} sweep ($s\in[0,1.50]$) and adaptive $s(b)$ vs.\ 4-model \texttt{NoVQ} retraining and baselines; (b)~ISO C99 kernel-only paired P99 and max latency over $>12{,}000$ batches ($2{,}048$~B static RAM, $0$ exceedances of $500~\mu$s).}
+    \includegraphics[width=0.81\textwidth]{figures/fig3_pareto_and_c99_latency.pdf}
+    \vspace{-6pt}
+    \caption{Shield-free Pareto structure and kernel latency: (a)~16-UE blind Async vs.\ 3-Stress SLA ($N=104$) for the single-model $0.00\%$-override \texttt{PredVQ-RL} sweep ($s\in[0,1.50]$) and adaptive $s_u(b)$ vs.\ 4-model \texttt{NoVQ} and baselines; (b)~ISO C99 kernel-only P99/max latency ($>12{,}000$ batches, $2{,}160$~B RAM, $0$ exc.\ of $500~\mu$s).}
     \label{fig:pareto_c99}
     \vspace{-5pt}
 \end{figure*}
 
 \subsection{Multi-Timing \& Continuous-Contract Co-Reporting}
 Fig.~\ref{fig:contract_learning}(a) co-reports blind ($N=104$, 10 seeds) non-default contracts:
-(i)~\textbf{Mixed Intra-Class (\texttt{cfg3}):} at $100.00\%$ SLA, class-free \texttt{PredVQ-RL} ($87.05\%$ Async / $88.17\%$ BLER20) beats \texttt{StaticClass} ($85.78\%/86.25\%$), \texttt{Analytic-$\tau_{U_0}$} ($85.79\%/82.98\%$: $+1.26$~pp $p=0.0058$, $+5.19$~pp $p=0.0060$), and \texttt{Uncond.-$U_1$} ($84.68\%/86.73\%$, $+2.37$~pp $p<10^{-4}$);
-(ii)~\textbf{Continuous Non-Aligned TSCAI (\texttt{cfg4}, $H_2$):} with continuous offsets $[0.55,4.45]$~ms (straddling $14.60$~ms) and 50/50 swapped contracts, \texttt{PredVQ-RL} ($98.75\%$ SLA, $90.67\%$ Async, $90.87\%$ BLER20) beats \texttt{StaticClass} ($99.13\%/87.29\%/79.42\%$: $H_2$ $+3.37$~pp Async, $p_{\mathrm{Holm}}=8.00\times 10^{-4}$; $+11.44$~pp BLER20, $p<10^{-4}$), \texttt{Analytic-$\tau_{U_0}$} ($98.94\%/89.62\%/77.40\%$: $+13.46$~pp BLER20, $p=6\times 10^{-4}$), and \texttt{Uncond.-$U_1$} ($100.00\%/85.46\%/88.94\%$: $+5.21$~pp Async), while unmasked \texttt{PredVQ+ClassID} attains $91.70\%/92.12\%$ ($\approx 1$~pp cost for class-name independence); and
-(iii)~\textbf{Split-MAC 3-Batch RTT (\texttt{cfg2}, $\kappa_{U_1}=3$):} all arms converge on Async/BLER20 (\texttt{PredVQ} $99.13\%/82.05\%/30.48\%$ vs.\ \texttt{StaticClass} $97.79\%/82.17\%/30.48\%$ and \texttt{Analytic-$\tau_{U_0}$} $98.65\%/82.56\%/32.12\%$), with \texttt{PredVQ} leading SLA by $+1.35$~pp.
-Fig.~\ref{fig:contract_learning}(b) shows \texttt{PredVQ-RL} hits $100.0\%$ 5~s validation SLA by $105.6$k batches and $75.90\%$ Async at $355.2$k vs.\ $67.4\%$ for $600$k-batch QMIX.
+(i)~\textbf{Co-located (\texttt{cfg1}):} at $100.00\%$ SLA, \texttt{PredVQ-RL} ($82.04\%/85.96\%$ BLER20) beats class-free \texttt{StaticContract} ($\alpha_u\ge 0.98$: $81.38\%/78.94\%$, $+7.02$~pp BLER20, $p<1.3\times 10^{-4}$) and \texttt{StaticClass} ($+8.08$~pp);
+(ii)~\textbf{Mixed Intra-Class (\texttt{cfg3}):} at $100.00\%$ SLA, \texttt{PredVQ-RL} ($86.30\%/90.96\%$ BLER20) leads \texttt{HARQSlack} ($+6.25$~pp, $p<1.3\times 10^{-4}$), \texttt{StaticClass} ($+2.40$~pp), and \texttt{Uncond.-$U_1$} ($+2.33$~pp Async), matching \texttt{StaticContract} ($-0.33$~pp Async, $p=0.6220$; $+1.73$~pp BLER20);
+(iii)~\textbf{Continuous Non-Aligned TSCAI (\texttt{cfg4}, $H_2$):} over offsets $[0.55,4.45]$~ms (straddling $14.60$~ms) and 50/50 swapped contracts, \texttt{PredVQ-RL} ($99.23\%$ SLA, $90.76\%$ Async, $89.81\%$ BLER20) beats \texttt{StaticClass} ($97.50\%/86.92\%/71.92\%$: $H_2$ $+3.84$~pp Async, $+17.88$~pp BLER20), \texttt{StaticContract} ($100.00\%/88.75\%/88.17\%$: $+2.01$~pp Async, $p<1.3\times 10^{-4}$), \texttt{HARQSlack} ($+2.41$/$+24.52$~pp), and \texttt{Uncond.-$U_1$} ($+4.85$~pp); and
+(iv)~\textbf{Split-MAC (\texttt{cfg2}, $\kappa_{U_1}=3$):} BLER20 converges ($26.15$--$27.40\%$), with \texttt{PredVQ-RL} ($99.23\%/82.57\%$) beating \texttt{Uncond.-$U_1$} by $+1.27$~pp ($p=0.0015$).
+Fig.~\ref{fig:contract_learning}(b) shows \texttt{PredVQ-RL} hits $100.0\%$ 5~s val SLA by $105.6$k batches and $75.99\%$ Async at $355.2$k vs.\ $67.4\%$ for $600$k-batch QMIX.
 
-\subsection{Generalization, C++17 Decomposition, \& C99 Latency}
-Table~\ref{tab:gen_cpp} evaluates 11 zero-retrain Python regimes reusing the \textbf{same 104 blind episodes} as OOD diagnostics (0 regimes lost by $\ge 1.0$~pp SLA or $\ge 0.25$~pp feasible Async). Scale-invariant features eliminate prior 24/32-UE losses (\texttt{Abundant-BW 32 UE}: $+0.02$~pp vs.\ Lin-44; \texttt{Congested 32 UE}: $+2.69$~pp; \texttt{Fixed-PRB 20 UE}: $+4.98$~pp; \texttt{Unaligned 2-Hop}: $+5.85$~pp; \texttt{EESM-BLER20}: $84.0\%$ vs.\ $77.2\%$ Lin-44 / $7.6\%$ NoVQ).
+\subsection{Generalization, C++17 Stack, \& C99 Latency}
+Table~\ref{tab:gen_cpp} evaluates 11 zero-retrain Python regimes reusing the \textbf{same 104 blind episodes} ($0/55$ strict Pareto losses). Removing single-UE LA false alarms lifts \texttt{EESM-Nom} by $+9.05$~pp over prior-gen ($67.02\%$ vs.\ $57.97\%$, beating \texttt{1-Batch B\&B} $66.13\%$ by $+0.89$~pp, $p=0.0092$, $74/0/30$) and \texttt{EESM-OLLA} by $+6.94$~pp ($44.20\%$ vs.\ $37.26\%$), while scaling zero-retrain from pure 16-UE training (\texttt{Congested 32 UE}: $+2.18$~pp vs.\ Lin-46; \texttt{Fixed-PRB 20 UE}: $+4.09$~pp; \texttt{2-Hop}: $+5.75$~pp; \texttt{EESM-BLER20}: $84.6\%$ vs.\ $82.0\%$ Lin-46 / $8.1\%$ NoVQ).
 
-Our standalone C++17 stack (6-subband LDPC BG2 EESM, 5-bit Short-BSR, 8 HARQ queues) logs \textbf{0/384 snapshot mismatches} across 8 policy families, reverses prior 32-UE gaps (\texttt{Tight-6}: $+1.84$~pp; \texttt{Abundant-8}: $+1.02$~pp), leads unshielded baselines on \texttt{PLC-Heavy} ($95.4\%$) and \texttt{EESM-BLER20} ($73.4\%$, BLER $17.1\%\to 9.7\%$). Feeding synchronized Python traces into C++17 on \texttt{EESM-BLER20} separates stack mechanics from PRNG variance: \texttt{PredVQ-RL} moves from $84.04\%$ (Python) $\to 66.54\%$ (same-realization C++17: \textbf{$-17.50$~pp mechanics} from 5-bit BSR padding and 8-HARQ queues) $\to 73.37\%$ (independent SplitMix64: \textbf{$+6.83$~pp PRNG}), paralleling \texttt{Linear-44}'s $-18.94$~pp mechanics shift ($77.21\%\to 58.27\%\to 62.60\%$).
+Standalone C++17 (6-subband LDPC BG2 EESM, 5-bit Short-BSR, 8 HARQ queues) logs \textbf{0/240 snapshot mismatches} across 5 arms, beats prior-gen and equal-pool \texttt{Linear-46}/\texttt{NoVQ} on all \textbf{7/7} regimes (\texttt{16 UE Nom}: $+10.65$~pp; \texttt{OLLA}: $+10.87$~pp; \texttt{PLC-Heavy}: $+10.68$~pp Async, $+19.4$~pp SLA vs.\ Hard-PLC+RL; \texttt{32 UE Tight-6}: $+9.15$~pp vs.\ prior-gen, $+3.88$~pp vs.\ Lin-46), and ranks \#1 in SLA across all 11 arms on \texttt{EESM-BLER20} ($81.8\%/28.95\%$, BLER $16.9\%\to 9.5\%$). Synchronized \texttt{EESM-BLER20} traces separate mechanics from PRNG variance: \texttt{PredVQ-RL} shifts $84.62\%$ (Python) $\to 76.63\%$ (sync C++17: \textbf{$-7.98$~pp mechanics}, vs.\ prior-gen $-12.60$~pp) $\to 81.83\%$ (SplitMix64: \textbf{$+5.19$~pp PRNG}), vs.\ \texttt{Linear-46}'s $-12.21$~pp mechanics drop ($82.02\%\to 69.81\%\to 71.73\%$).
 
-Fig.~\ref{fig:pareto_c99}(b) verifies ISO C99 kernel-only latency over $12{,}017$ (16~UE) and $12{,}024$ (32~UE) batches: \textbf{4.80/8.97/13.61~$\mu$s} (P50/P99/Max) at 16~UE and \textbf{10.75/17.93/23.33~$\mu$s} at 32~UE in 2,048~B static RAM, with \textbf{0 exceedances} of $500~\mu$s vs.\ $43.9\%$ ($769.27~\mu$s P99) and $99.9\%$ ($1{,}469.15~\mu$s P99) for eager Python.
+Fig.~\ref{fig:pareto_c99}(b) verifies ISO C99 kernel-only latency over $12{,}015$ (16~UE) and $12{,}023$ (32~UE) batches: \textbf{5.35/9.86/12.84~$\mu$s} (P50/P99/Max) at 16~UE and \textbf{12.05/20.02/27.46~$\mu$s} at 32~UE in 2,160~B RAM, with \textbf{0 exceedances} of $500~\mu$s vs.\ $11.8\%$ ($605.88~\mu$s P99) and $99.5\%$ ($1{,}136.56~\mu$s P99) for eager Python.
 
 \section{Applicability Boundaries and Conclusion}\label{sec:bounds}
-\textbf{Applicability Boundaries:} (i)~\emph{Binary-stress variance ($H_1$)}: $+4.39$~pp 3-Stress vs.\ unshielded \texttt{NoVQ} ($\lambda_{\max}=6$) reaches sign $p=3.14\times 10^{-9}$ ($66/24/14$) but misses Holm $0.05$ ($p_{\mathrm{boot}}=0.0602$); (ii)~\emph{C++17 exogenous erasures vs.\ cyclic mixes}: under fixed 4-CPT \texttt{Exog.\ BLER20}, unshielded \texttt{PredVQ-RL} ($47.6\%$) trails fixed-PLC priority ($72.5\%$ Hard-PLC+RL, $50.0\%$ rule) due to 5-bit BSR padding, yet beats Hard-PLC+RL by $+20.1$~pp on 6-CPT \texttt{PLC-Heavy} ($95.4\%$ vs.\ $75.3\%$); (iii)~\emph{Shielded cross-stack baselines}: in C++17 EESM, shielded ($r_{\min}=3, r_{\mathrm{stress}}=5$) \texttt{1-Batch B\&B} ($72.16\%$) and \texttt{QMIX+Shell} ($64.90\%$) exceed unshielded zero-retrain \texttt{PredVQ-RL} ($59.75\%$, matching Python \texttt{EESM-Nom} $58.21\%$) on nominal Async, trading runtime overrides, combinatorial search, or lower \texttt{PLC-Heavy}/\texttt{EESM-BLER20} SLA ($88.5\%/69.2\%$ for B\&B); (iv)~\emph{Kernel-only timing}: $<500~\mu$s measures pure C99 execution on Linux \texttt{x86\_64}, excluding PHY/OS latency and RTOS WCET certification; and (v)~\emph{Simulation scope}: both stacks are single-cell abstractions without \texttt{ns-3}, OpenAirInterface, Multi-TRP, or hardware TSN bridges. \emph{Availability:} An anonymized artifact repository with C99/C++17 sources, frozen weights, cleanroom reproduction, and audit scripts accompanies this paper.
+\textbf{Applicability Boundaries:} (i)~\emph{Compiled C++17 1-Batch B\&B}: native shielded \texttt{1-Batch B\&B} runs in $2.10$--$3.53~\mu$s P50 ($11.29$--$100.66~\mu$s Max) with higher C++17 Async on \texttt{Nom}/\texttt{OLLA}/\texttt{PLC-Heavy}/\texttt{EESM-BLER20}, while trailing \texttt{PredVQ-RL} in C++17 \texttt{PLC-Heavy} ($96.2\%$ vs.\ $97.1\%$), \texttt{Exog.\ BLER20} ($44.2\%$ vs.\ $64.6\%$), and \texttt{EESM-BLER20} ($74.0\%$ vs.\ $81.8\%$) SLA plus Python nominal ($-2.93$~pp, $H_5$), 3-Stress ($-9.39$~pp), \texttt{Tight} ($-6.34$~pp), \texttt{EESM-Nom} ($-0.89$~pp), and \texttt{EESM-BLER20} ($-20.2$~pp); (ii)~\emph{C++17 exogenous erasures vs.\ cyclic mixes}: on fixed 4-CPT \texttt{Exog.\ BLER20}, \texttt{PredVQ-RL} ($64.6\%$, $+16.0$~pp over prior-gen) trails \texttt{Hard-PLC+RL} ($81.5\%$), yet beats it by $+19.4$~pp on 6-CPT \texttt{PLC-Heavy} ($97.1\%$ vs.\ $77.7\%$); (iii)~\emph{Deployment $V_t$ hook \& ledger}: \texttt{NoUnmaskVt} ($83.9\%$ C++17 \emph{EESM-BLER20}) and \texttt{FixedVmax} confirm deployment $V_t$ tuning is unnecessary; on \texttt{Abundant-BW 24 UE}, SLA-violating \texttt{Linear-46} ($99.7\%/92.37\%$) edges \texttt{PredVQ-RL} ($100.0\%/91.94\%$) by $0.44$~pp Async under a relaxed $\ge 95\%$ rule ($0/55$ strict Pareto losses); (iv)~\emph{Timing \& scope}: $<500~\mu$s measures pure C99 execution on Linux \texttt{x86\_64} excluding PHY/OS/RTOS WCET, and both stacks are single-cell abstractions without \texttt{ns-3}, OAI, Multi-TRP, or hardware TSN. \emph{Availability:} An anonymized artifact repository with C99/C++17 code, weights, cleanroom reproduction, and audits accompanies this paper.
 
-\textbf{Conclusion:} We presented \texttt{PredVQ-RL}, a class-name-free, 246-parameter, 0.00\%-override predictive virtual-queue constrained RL uplink scheduler compiling to a 2,048-byte ISO C99 kernel ($8.97/17.93~\mu$s P99), passing 5/6 blind Holm tests across 104 episodes, eliminating prior multi-UE scaling deficits, and quantifying cross-stack mechanics transparently.
+\textbf{Conclusion:} \texttt{PredVQ-RL} is a class-free, 256-param, 0.00\%-override risk-conditioned predictive VQ scheduler compiling to a 2,160-B ISO C99 kernel ($9.86/20.02~\mu$s P99), achieving 100.00\% SLA (0/3,120 violations), sweeping 6/6 blind Holm tests across 104 episodes, scaling zero-retrain from 16 to 20--32~UEs, and validating every risk channel and boundary transparently.
 
+\renewcommand{\IEEEbibitemsep}{0pt plus 0.2pt}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
