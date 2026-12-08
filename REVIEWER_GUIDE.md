@@ -1,10 +1,10 @@
-# 外部评审与主会核查指南（`v9.1 PredVQ-RL` `CERT19` 盲测 + 全链路 `363/363` SHA-256 锁）
+# 外部评审与主会核查指南（`v9.1 PredVQ-RL` `CERT19` 盲测 + `DEV64` 红队加固 + 全链路 `365/365` SHA-256 锁）
 
-本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`363` 个文件 SHA-256 锁定**（`351` 既有 `v4..v9.1-dev` 历史锁 + **`12` `v9.1 CERT19` 锁**）与端到端洁净室复现以及五门禁论文溯源审计的闭环证据链：
+本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`365` 个文件 SHA-256 锁定**（`351` 既有 `v4..v9.1-dev` 历史锁 + **`12` `v9.1 CERT19` 锁** + **`2` `DEV64` 红队敏感性/`2×2` 归因加固锁**）与端到端洁净室复现以及统一双脚本五门禁论文溯源审计的闭环证据链：
 
-1. **最新主方法 `PredVQ-RL`（`v9.1`，`256p`、100% 免类别名、`0.00%` 运行时改写、纯 16-UE 训练零重训外推）的独立盲测 `CERT19 [3000..3103]`（`N = 104` 回合 × `10` 种子，`12/12` 新锁）**：
-   - **预注册 `Global Holm-Bonferroni (m = 6, FWER <= 0.05)` `6/6` 全满贯通过（`ALL = True`）**：执行前加密锁定 `PROTOCOL_CERT19_LOCKED.md`（SHA-256 `2bb2bc3a0cf44897...`）并完成隔离 `--dry-run-smoke`，零锁后修改。主方法 `PredVQ_v9_1_Adapt`（`0.00%` override）达 **`100.00%` 标称 SLA（`0/3,120` 违约；末轮 `FinalIter` 亦 `0/3,120`） / `76.23% [75.51, 76.99]` Async / `68.96%` W-UE / `94.01% [91.19, 96.57]` `3-Stress` / `91.92%` 零样本 `99%/95%` 紧契约**：
-     - `H1`（vs 同池无屏障 `NoVQ λ=6` `3-Stress`）：**`+12.69 pp [+4.84, +23.27]`**，`p_Holm < 6.00e-4`（`84/18/2`, sign `p = 9.67e-23`）— **PASS**；
+1. **最新主方法 `PredVQ-RL`（`v9.1`，`256` 维浮点向量含 `255` 个活跃学习权重 + `1` 个保留槽位、零应用类别 ID、`0.00%` 运行时改写、纯 16-UE 训练零重训外推）的独立盲测 `CERT19 [3000..3103]`（`N = 104` 回合 × `10` 种子，`12/12` 新锁）与 `DEV64` 同切片红队加固（`2/2` 锁）**：
+   - **切片内预注册 `Global Holm-Bonferroni (m = 6, FWER <= 0.05)` `6/6` 通过（`ALL = True`；事后次要族 `m = 8` 非确认性 `8/8` 通过）**：执行前加密锁定 `PROTOCOL_CERT19_LOCKED.md`（SHA-256 `2bb2bc3a0cf44897...`）并完成隔离 `--dry-run-smoke`，零锁后修改。均衡自治运行点 `PredVQ_v9_1_Adapt`（`0.00%` override）达 **`100.00%` 标称 SLA（`0/3,120` 违约；末轮 `FinalIter` 亦 `0/3,120`） / `76.23% [75.51, 76.99]` Async / `68.96%` W-UE / `94.01% [91.19, 96.57]` `3-Stress`（较 `Linear-46` 失败回合削减 `54%`，较前代 `v8` 削减 `23%`） / `91.92%` 零样本 `99%/95%` 紧契约（较 `v8` 失败回合削减 `38%`）**：
+     - `H1`（vs 同池无屏障 `NoVQ λ=6` `3-Stress`）：**`+12.69 pp [+4.84, +23.27]`**，`p_Holm < 6.00e-4`（`84/18/2`, sign `p = 9.67e-23`；较前代切片 `+4.39 pp` 的 `+8.30 pp` 增幅 = **`+1.79 pp` 同切片 `v9.1 vs v8` 方法真增益** + `+3.40 pp` 切片漂移 + `-3.11 pp` `NoVQ` 漂移）— **PASS**；
      - `H2`（连续非对齐 `cfg4` vs `StaticClass_CPT_Only` Async）：**`+3.84 pp [+2.55, +5.09]`**，`p_Holm < 6.00e-4`（`104/0/0`，`BLER20 +17.88 pp`）— **PASS**；
      - `H3`（vs `Hard-PLC+VQ-DPP` Async）：**`+14.23 pp [+13.57, +14.90]`**，`p_Holm < 6.00e-4`（`104/0/0`）— **PASS**；
      - `H4`（vs `5s-QMIX+Shell`, `12.35%` 改写）：**`+9.09 pp [+8.08, +10.35]`**，`p_Holm < 6.00e-4`（`104/0/0`）— **PASS**；
@@ -33,8 +33,12 @@ python tools/verify_cleanroom_v9_1_cert19.py
 # 3) 运行 v9.1 核心单元测试
 pytest r20_6g_tsn/tests/test_v9_1_predvq_dev.py -v
 
-# 4) 核验 6 页 IEEEtran 正式投稿论文五门禁溯源（363/363 锁、59 锚点、32 组同现绑定、152/152 数值全集、0 禁词、严格 6 页 PDF）
+# 4) 核验 6 页 IEEEtran 正式投稿论文六门禁溯源（365/365 锁、列/行严格最优加粗核验、全量数值溯源、0 禁词、严格 6 页 PDF）
+python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
+
+# 5) 一键构建并自动执行双盲脱敏泄漏扫描的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，断言 leaks=0）
+python tools/build_anonymous_artifact.py
 ```
 
 - **6.00 页 IEEE ICC / GLOBECOM 正式投稿论文**：[`paper/icc_globecom_maintrack/main.tex`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/paper/icc_globecom_maintrack/main.tex) · [`paper/icc_globecom_maintrack/main.pdf`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/paper/icc_globecom_maintrack/main.pdf) · [`paper/icc_globecom_maintrack/README.md`](file:///c:/Users/KPP/Desktop/复现/Uplink_5G_TSN/paper/icc_globecom_maintrack/README.md)。

@@ -1,35 +1,36 @@
-r"""Context-Aware Full-Manuscript Provenance, Anti-Jargon, Completeness, & 6-Page Audit for `v9.1` `main.tex` / `main.pdf`.
+r"""Context-Aware Full-Manuscript Provenance, Bolding-Integrity, Anti-Jargon, Completeness, & 6-Page Audit for `v9.1` `main.tex` / `main.pdf`.
 
-Enforces five orthogonal verification gates across the entire `363/363` locked evidence chain:
-  1. Cryptographic Lock Integrity: Calls `run_audit_v9_1_cert19()` verifying all `351/351` prior (`v4..v9.1-dev`)
-     locks + `12/12` `CERT19` locks (`= 363/363` SHA-256 locks);
+Enforces six orthogonal verification gates across the entire `365/365` locked evidence chain:
+  1. Cryptographic Lock Integrity: Calls `run_audit_v91_cert19()` (`363/363` locks) + verifies `V9_1_FORTIFICATION_SHA256_LOCK.json`
+     (`2/2` `DEV64` sensitivity & `2x2` VQ-LA attribution locks = `365/365` SHA-256 locks);
   2. Strict Anti-Jargon & Misattribution Ban: Forbids internal slice/version/code tokens (`CERT16/17/18/19`,
      `DEV64`, `DEV104`, `OARC`, `v7.`, `v8.`, `v9.`, `v9_`, `SHA-256`, `assert_zero_fallback`, `Bkstp`, `fb=0`,
-     raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, and stale `{16,20,24,32}` training-pool text);
-  3. Foundational Citations & Mandatory Honest Disclosures: Verifies required citations (`huang2011delay`,
-     `page1954cusum`, `3gpp_ts23501`, `schulman2017ppo`, `schulman2016gae`, `achiam2017cpo`, `bi2020lydroo`,
-     `stooke2020pid`, `becker2026noms`, `rashid2018qmix`) and mandatory disclosures (6/6 Holm sweep, pure 16-UE
-     training pool, prior 10/12 + 5/5 + 5/6 blind slices, same 104 blind episodes note, `kernel-only` latency
-     qualifier, cluster-valid `96.52%`/`98.82%` Clopper-Pearson bounds, 5 blind component ablations, `-7.98/+5.19 pp`
-     C++17 variance decomposition, `0/240` parity, C++17 `1-Batch B&B` latency and `Exog. BLER20` / `24-UE` boundaries,
-     and Availability statement);
-  4. Exact JSON Anchors & Context-Bound `(subject, value)` Co-Occurrence Checks directly from
-     `summary_v9_1_cert19.json` and `v9_1_dev64_gate_and_latency_summary.json`;
-  5. Exhaustive Decimal `%` & Signed `pp` Provenance Scan + Exact 6-Page PDF Assertion.
+     raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, and over-broad `100% class-name-free`);
+  3. Foundational Citations, 2026 DOIs/arXiv IDs, & Mandatory Red-Team Disclosures: Verifies required citations,
+     all five 2026 DOIs/arXiv identifiers in `references.bib`, within-slice 6/6 + post-hoc 8/8 Holm disclosures,
+     3-part `H1` decomposition (`+1.79 / +3.40 / -3.11 pp`), uniform dual `(p_boot, W/T/L, sign p)` reporting,
+     `2x2` VQ-scoring vs. VQ-LA attribution, 16-constant `±20%` sensitivity bounds, `54/55` + `0/55` dual ledgers,
+     and explicit `1-Batch B&B` / `StaticContract` / `Hard-PLC+RL` / `EESM-BLER20` trade-offs;
+  4. Strict Table I & Table II Bolding-Integrity Gate: Asserts that NO `\mathbf{...}` number in Table I or Table II
+     is strictly smaller than another displayed value in the same Table I column or Table II row metric;
+  5. Exact JSON Anchors & Context-Bound `(subject, value)` Co-Occurrence Checks;
+  6. Exhaustive Decimal `%` & Signed `pp` Provenance Scan + Exact 6-Page PDF Assertion.
 """
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import re
 import sys
-from typing import Set
+from typing import List, Set, Tuple
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from r20_6g_tsn.hetero_vq.config import sha256_file
 from tools.audit_v9_1_cert19 import run_audit_v91_cert19
 
 V91_CERT19_SUMMARY = (
@@ -40,6 +41,12 @@ V91_CERT19_FULL = (
 )
 V91_DEV64_LAT_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "v9_1_dev64_gate_and_latency_summary.json"
+)
+V91_FORT_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_redteam_fortification_20261208"
+V91_FORT_SUMMARY = V91_FORT_DIR / "summary_v9_1_fortification_dev64.json"
+V91_FORT_LOCK = V91_FORT_DIR / "V9_1_FORTIFICATION_SHA256_LOCK.json"
+V8_CERT18_SUMMARY = (
+    ROOT / "r20_6g_tsn" / "artifacts" / "v8_predvq_cert18_final_20261206" / "summary_v8_cert18.json"
 )
 
 TEX_PATH = ROOT / "paper" / "icc_globecom_maintrack" / "main.tex"
@@ -79,6 +86,7 @@ FORBIDDEN_TOKENS = (
     "scale_24ue",
     "scale\\_24ue",
     "{16,20,24,32}",
+    "100\\% class-name-free",
 )
 
 
@@ -98,7 +106,78 @@ def _count_pdf_pages(pdf_path: Path) -> int:
     return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", merged))
 
 
-def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict) -> Set[str]:
+def _verify_fortification_locks() -> int:
+    if not V91_FORT_LOCK.exists() or not V91_FORT_SUMMARY.exists():
+        raise FileNotFoundError(f"Missing DEV64 fortification lock/summary under {V91_FORT_DIR}")
+    doc = json.loads(V91_FORT_LOCK.read_text(encoding="utf-8"))
+    files = doc["files"]
+    for rel_p, exp_h in files.items():
+        cur_h = sha256_file(ROOT / rel_p)
+        if cur_h != exp_h:
+            raise AssertionError(f"SHA-256 mismatch on fortification file {rel_p}: expected {exp_h}, got {cur_h}")
+    return len(files)
+
+
+def _verify_table_bolding_integrity(tex_nc: str) -> None:
+    # 1) Table I (`\label{tab:main_blind}`): columns 2..6 are SLA, Async, W-UE, 3-Stress, Tight
+    m1 = re.search(r"\\label\{tab:main_blind\}.*?\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", tex_nc, flags=re.DOTALL)
+    if not m1:
+        raise AssertionError("Could not locate Table I tabular block")
+    t1_rows: List[List[Tuple[float, bool]]] = []
+    for raw_ln in m1.group(1).splitlines():
+        ln = raw_ln.strip()
+        if "&" not in ln or ln.startswith("\\textbf{Type}"):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)&", ln.split("\\\\")[0])]
+        if len(cells) < 8:
+            continue
+        parsed_row: List[Tuple[float, bool]] = []
+        for c in cells[2:7]:
+            is_b = "\\mathbf{" in c
+            m_num = re.search(r"(\d+\.\d+)", c)
+            assert m_num is not None, f"Could not parse float from Table I cell {c!r}"
+            parsed_row.append((float(m_num.group(1)), is_b))
+        t1_rows.append(parsed_row)
+    assert len(t1_rows) >= 10
+    for col_idx in range(5):
+        col_max = max(r[col_idx][0] for r in t1_rows)
+        for r_idx, r in enumerate(t1_rows):
+            val, is_b = r[col_idx]
+            if is_b and val < col_max - 1e-9:
+                raise AssertionError(f"False bolding in Table I row {r_idx} col {col_idx}: {val} < column max {col_max}!")
+
+    # 2) Table II (`\label{tab:gen_cpp}`): columns 2..6 have `SLA / Async`
+    m2 = re.search(r"\\label\{tab:gen_cpp\}.*?\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", tex_nc, flags=re.DOTALL)
+    if not m2:
+        raise AssertionError("Could not locate Table II tabular block")
+    for raw_ln in m2.group(1).splitlines():
+        ln = raw_ln.strip()
+        if "&" not in ln or ln.startswith("\\textbf{Stack}"):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)&", ln.split("\\\\")[0])]
+        if len(cells) < 7:
+            continue
+        slas: List[Tuple[float, bool]] = []
+        asys: List[Tuple[float, bool]] = []
+        for c in cells[2:7]:
+            parts = c.split("/")
+            assert len(parts) == 2, f"Expected SLA / Async cell in Table II, got {c!r}"
+            ms = re.search(r"(\d+\.\d+)", parts[0])
+            ma = re.search(r"(\d+\.\d+)", parts[1])
+            assert ms and ma
+            slas.append((float(ms.group(1)), "\\mathbf{" in parts[0]))
+            asys.append((float(ma.group(1)), "\\mathbf{" in parts[1]))
+        max_s = max(v for v, _ in slas)
+        max_a = max(v for v, _ in asys)
+        for v, is_b in slas:
+            if is_b and v < max_s - 1e-9:
+                raise AssertionError(f"False SLA bolding in Table II line {ln!r}: {v} < row max {max_s}!")
+        for v, is_b in asys:
+            if is_b and v < max_a - 1e-9:
+                raise AssertionError(f"False Async bolding in Table II line {ln!r}: {v} < row max {max_a}!")
+
+
+def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict, fort64: dict, s8: dict) -> Set[str]:
     allowed: Set[str] = {"0.00", "100.0", "100.00"}
 
     def _walk(obj: object) -> None:
@@ -117,79 +196,69 @@ def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict) -> Set[str]:
 
     _walk(s19)
     _walk(dev19)
+    _walk(fort64)
+    _walk(s8)
 
-    # Panel A pairwise differences
     pa = s19["panel_a_cert19_16ue"]
     for a1 in pa.values():
         for a2 in pa.values():
             if isinstance(a1, dict) and isinstance(a2, dict):
-                for mk in (
-                    "nom_sla",
-                    "nom_async",
-                    "nom_wue",
-                    "bler20_sla",
-                    "olla_sla",
-                    "recov10s_sla",
-                    "stress3_sla",
-                    "tighten_sla",
-                    "tighten_async",
-                ):
+                for mk in ("nom_sla", "nom_async", "nom_wue", "bler20_sla", "olla_sla", "recov10s_sla", "stress3_sla", "tighten_sla", "tighten_async"):
                     if mk in a1 and mk in a2 and isinstance(a1[mk], dict) and isinstance(a2[mk], dict):
                         diff = abs(float(a1[mk]["mean"]) - float(a2[mk]["mean"])) * 100.0
-                        allowed.add(f"{diff:.1f}")
-                        allowed.add(f"{diff:.2f}")
+                        allowed.update({f"{diff:.1f}", f"{diff:.2f}"})
 
-    # Panel B multi-timing pairwise differences
+    # Programmatic cross-slice H1 decomposition (`CERT19` vs `CERT18`)
+    h1_c19 = float(s19["primary_confirmatory_family_holm_m6"]["hypotheses"]["H1_VQ_Stress_Gain_vs_NoVQ6"]["mean_diff"]) * 100.0
+    h1_c18 = float(s8["primary_confirmatory_family_holm_m6"]["hypotheses"]["H1_VQ_Stress_Gain_vs_NoVQ6"]["mean_diff"]) * 100.0
+    v8_c19 = float(pa["PredVQ_v8_Adapt"]["stress3_sla"]["mean"]) * 100.0
+    v8_c18 = float(s8["panel_a_cert18_16ue"]["PredVQ_RL_Adapt"]["stress3_met"]["mean"]) * 100.0
+    nv_c19 = float(pa["NoVQ_v9_1_lam6.0"]["stress3_sla"]["mean"]) * 100.0
+    nv_c18 = float(s8["panel_a_cert18_16ue"]["NoVQ_v8_lam6.0"]["stress3_met"]["mean"]) * 100.0
+    for dv in (abs(h1_c19 - h1_c18), abs(v8_c19 - v8_c18), abs(nv_c19 - nv_c18)):
+        allowed.update({f"{dv:.1f}", f"{dv:.2f}"})
+
+    # DEV64 fortification pairwise differences (including EESM-BLER20 2x2)
+    f_arms = fort64["arms"]
+    for a1 in f_arms.values():
+        for a2 in f_arms.values():
+            for mk in ("nom_sla", "nom_async", "stress3_sla", "tighten_sla", "eesm_nom_async", "eesm_bler20_sla"):
+                diff = abs(float(a1[mk]["mean"]) - float(a2[mk]["mean"])) * 100.0
+                allowed.update({f"{diff:.1f}", f"{diff:.2f}"})
+
     pb = s19["panel_b_cert19_multi_timing"]
     for cfg_d in pb.values():
         if isinstance(cfg_d, dict):
             for mk in ("nom_sla", "nom_async", "nom_wue", "bler20_sla", "bler20_async"):
-                vals = [
-                    float(ad[mk]["mean"]) * 100.0
-                    for ad in cfg_d.values()
-                    if isinstance(ad, dict) and mk in ad and isinstance(ad[mk], dict) and "mean" in ad[mk]
-                ]
+                vals = [float(ad[mk]["mean"]) * 100.0 for ad in cfg_d.values() if isinstance(ad, dict) and mk in ad and isinstance(ad[mk], dict) and "mean" in ad[mk]]
                 for x in vals:
                     for y in vals:
-                        allowed.add(f"{abs(x - y):.1f}")
-                        allowed.add(f"{abs(x - y):.2f}")
+                        allowed.update({f"{abs(x - y):.1f}", f"{abs(x - y):.2f}"})
 
-    # Panel C 11-regime generalization pairwise differences
     pc = s19["panel_c_cert19_generalization_11regimes"]
     for reg_arms in pc.values():
         if isinstance(reg_arms, dict):
             for mk in ("sla", "async_timely"):
-                vals = [
-                    float(ad[mk]["mean"]) * 100.0
-                    for ad in reg_arms.values()
-                    if isinstance(ad, dict) and mk in ad and isinstance(ad[mk], dict) and "mean" in ad[mk]
-                ]
+                vals = [float(ad[mk]["mean"]) * 100.0 for ad in reg_arms.values() if isinstance(ad, dict) and mk in ad and isinstance(ad[mk], dict) and "mean" in ad[mk]]
                 for x in vals:
                     for y in vals:
-                        allowed.add(f"{abs(x - y):.1f}")
-                        allowed.add(f"{abs(x - y):.2f}")
+                        allowed.update({f"{abs(x - y):.1f}", f"{abs(x - y):.2f}"})
 
-    # Panel D C++17 7-regime values & pairwise differences
     pd = s19["panel_d_cpp17_7regimes"]
     for rmap in pd.values():
         if isinstance(rmap, dict):
             for mk in ("met", "async_timely", "pre_la_init_bler", "emp_init_bler"):
                 vals = [float(m[mk]) * 100.0 for m in rmap.values() if isinstance(m, dict) and mk in m]
                 for x in vals:
-                    allowed.add(f"{abs(x):.1f}")
-                    allowed.add(f"{abs(x):.2f}")
+                    allowed.update({f"{abs(x):.1f}", f"{abs(x):.2f}"})
                     for y in vals:
-                        allowed.add(f"{abs(x - y):.1f}")
-                        allowed.add(f"{abs(x - y):.2f}")
+                        allowed.update({f"{abs(x - y):.1f}", f"{abs(x - y):.2f}"})
 
-    # Python eager >500us exceedance percentages derived directly from `c99_kernel_latency_v9_1`
     lat = dev19["c99_kernel_latency_v9_1"]
     for sk in ("16ue_nominal", "32ue_congested"):
         pct_exc = 100.0 * float(lat[sk]["python_exceed_500us_count"]) / float(lat[sk]["n_batches"])
-        allowed.add(f"{pct_exc:.1f}")
-        allowed.add(f"{pct_exc:.2f}")
+        allowed.update({f"{pct_exc:.1f}", f"{pct_exc:.2f}"})
 
-    # Exact BLER20 per-packet CPT / PVI timely rates directly from `v9_1_cert19_full_details.json`
     if V91_CERT19_FULL.exists():
         fd = json.loads(V91_CERT19_FULL.read_text(encoding="utf-8"))
         b20_rows = [ep for sd in fd["sh_r_by"]["PredVQ_v9_1_Adapt"].values() for ep in sd["imp_high_bler_20pct"]]
@@ -197,17 +266,12 @@ def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict) -> Set[str]:
         pvi_pkt = sum(float(r["vis"]) for r in b20_rows) / float(len(b20_rows)) * 100.0
         allowed.update({f"{cpt_pkt:.2f}", f"{pvi_pkt:.2f}", f"{cpt_pkt:.1f}", f"{pvi_pkt:.1f}"})
 
-    # Analytical critical drift rate `e* = ln(90/84) / ln((16/10)/(84/90)) = 12.80%`
-    import math as _m
-
-    e_star_pct = 100.0 * _m.log(90.0 / 84.0) / (_m.log(0.16 / 0.10) + _m.log(90.0 / 84.0))
+    e_star_pct = 100.0 * math.log(90.0 / 84.0) / (math.log(0.16 / 0.10) + math.log(90.0 / 84.0))
     allowed.add(f"{e_star_pct:.2f}")
 
-    # Historical disclosed prior blind slices (`v7`, `v7.5`, `v8`)
     for hist_p in (
         ROOT / "r20_6g_tsn" / "artifacts" / "v7_cert16_final_20261203" / "summary_v7_cert.json",
         ROOT / "r20_6g_tsn" / "artifacts" / "v7_5_cert17_final_20261205" / "summary_v7_5_cert17.json",
-        ROOT / "r20_6g_tsn" / "artifacts" / "v8_predvq_cert18_final_20261206" / "summary_v8_cert18.json",
     ):
         if hist_p.exists():
             _walk(json.loads(hist_p.read_text(encoding="utf-8")))
@@ -217,9 +281,10 @@ def _collect_allowed_pct_and_pp_strings(s19: dict, dev19: dict) -> Set[str]:
 
 def verify_paper_package_v9_1() -> dict:
     audit_res = run_audit_v91_cert19()
-    tot_locks = int(audit_res["total_locks"])
-    if tot_locks != 363:
-        raise AssertionError(f"Expected 363 total SHA-256 locks, got {tot_locks}!")
+    fort_locks = _verify_fortification_locks()
+    tot_locks = int(audit_res["total_locks"]) + fort_locks
+    if tot_locks != 365:
+        raise AssertionError(f"Expected 365 total SHA-256 locks (363 prior + 2 fortification), got {tot_locks}!")
     if not TEX_PATH.exists() or not BIB_PATH.exists():
         raise FileNotFoundError("Missing main.tex or references.bib")
 
@@ -229,9 +294,11 @@ def verify_paper_package_v9_1() -> dict:
 
     for bad in FORBIDDEN_TOKENS:
         if bad in tex_nc:
-            raise AssertionError(f"Forbidden token or misattributed number {bad!r} found in {TEX_PATH}!")
+            raise AssertionError(f"Forbidden token or overclaim {bad!r} found in {TEX_PATH}!")
     if re.search(r"Clopper-Pearson[^.\n]*99\.81\\%|lower bound[^.\n]*99\.81\\%", tex_nc, flags=re.IGNORECASE):
         raise AssertionError(f"Forbidden naive unclustered 99.81% Clopper-Pearson bound found in {TEX_PATH}!")
+
+    _verify_table_bolding_integrity(tex_nc)
 
     req_cites = (
         "schulman2017ppo",
@@ -249,24 +316,53 @@ def verify_paper_package_v9_1() -> dict:
         if req_cite not in bib or req_cite not in tex_nc:
             raise AssertionError(f"Missing required foundational citation {req_cite!r} in {TEX_PATH} / {BIB_PATH}!")
 
+    req_2026_ids = (
+        "arXiv:2511.23373",
+        "10.1109/TCCN.2025.3583193",
+        "10.1109/JIOT.2026.3673410",
+        "10.1109/TWC.2026.3681400",
+        "10.1109/JIOT.2026.3696316",
+    )
+    for doi_s in req_2026_ids:
+        if doi_s not in bib:
+            raise AssertionError(f"Missing verified 2026 DOI/arXiv identifier {doi_s!r} in {BIB_PATH}!")
+
     required_patterns = [
         (r"kernel-only", "Latency must be qualified as kernel-only"),
-        (r"6/6", "6/6 Global Holm-Bonferroni sweep must be reported"),
+        (r"6/6.*8/8", "Both pre-registered 6/6 and post-hoc 8/8 Holm checks must be reported"),
         (r"9\.67.*10\^\{-23\}", "H1 exact binomial sign test p=9.67e-23 must be reported"),
         (r"0/3,?\{?,?\}?120", "Zero nominal violations 0/3,120 must be reported"),
         (r"96\.52\\%", "Cluster-valid N=104 Clopper-Pearson two-sided bound 96.52% required"),
         (r"98\.82\\%", "Cluster-valid N=312 episode-subregime Clopper-Pearson bound 98.82% required"),
         (r"99\.58\\%.*97\.11\\%", "Exact JSON-verified InF-BLER20 per-packet timely rates 99.58% CPT / 97.11% PVI required"),
-        (r"10/12.*5/5.*5/6.*0\.0602", "Transparent disclosure of all three prior blind slices (10/12, 5/5, 5/6 with p=0.0602) required"),
+        (r"10/12.*5/5.*5/6.*0\.0602.*unrecovered", "Honest multi-slice provenance & unrecovered predecessor H1 disclosure required"),
+        (r"within.*slice", "Explicit disclosure that Holm controls FWER within-slice rather than across iterations required"),
+        (r"\+1\.79.*\+3\.40.*-3\.11", "Exact 3-part H1 cross-slice decomposition (+1.79 / +3.40 / -3.11 pp) required"),
+        (r"39/0/65.*0\.0138", "Uniform dual-p disclosure on nominal Async vs Prior-Gen (39/0/65, sign p=0.0138) required"),
+        (r"0\.0607.*0\.0041", "Uniform dual-p disclosure on NoLAObs ablation (p_boot=0.0607, sign p=0.0041) required"),
+        (r"\+9\.17.*\+2\.76.*\+11\.93.*\+14\.22.*\+26\.88.*\+72\.03", "2x2 VQ-scoring vs VQ-LA attribution required"),
+        (r"0\.34.*2\.24.*3\.12.*0\.74.*1\.56", "Joint +-20% perturbation bounds for all 16 fixed deployment constants required"),
+        (r"54/55.*0/55", "Side-by-side 54/55 (>=95% SLA) and 0/55 (non-degraded SLA) boundary ledgers required"),
+        (r"74\.68\\%", "Explicit disclosure of 1-Batch B&B 100.0%/74.68% on Python PLC-Heavy required"),
+        (r"-0\.77", "Explicit disclosure of -0.77 pp nominal SLA trade-off vs StaticContract on cfg4 required"),
+        (r"1\.54.*0\.3478", "Explicit disclosure of -1.54 pp Python EESM-BLER20 SLA vs Prior-Gen required"),
         (r"purely on the 16-UE", "Exact 16-UE training pool (zero 20/24/32-UE training episodes) must be stated"),
         (r"same 104 blind episodes", "Explicit note that 11 generalization regimes reuse the same 104 blind episodes required"),
-        (r"28\\%", "Explicit definition of 3-Stress (including 10 s 28% BLER recovery) required"),
         (r"NoUnmaskVt.*FixedVmax", "Pre-registered blind component ablations (NoUnmaskVt, FixedVmax) required"),
         (r"-7\.98.*5\.19", "Synchronized-realization C++17 variance decomposition (-7.98 pp / +5.19 pp) required"),
         (r"0/240", "Cross-language C++17 snapshot parity 0/240 mismatches required"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static RAM budget required"),
         (r"2\.10.*3\.53", "Native C++17 1-Batch B&B P50 latency boundary (2.10--3.53 us) required"),
         (r"Availability|anonymized", "Code & artifact availability statement required"),
+        (r"Core —.*Supporting —", "1-core + 1-supporting contribution structure required"),
+        (r"255 active", "Exact 255 active learned weights in 256-float C99 vector disclosure required"),
+        (r"post-hoc secondary.*non-confirmatory", "Explicit post-hoc secondary (non-confirmatory) disclosure for m=8 required"),
+        (r"non-blind", "Explicit non-blind qualification for 64-ep dev 2x2 diagnostic attribution required"),
+        (r"\+5\.57.*-0\.47", "Same-slice 64-ep dev +-20% comparator margins vs Linear-46 and Prior-Gen required"),
+        (r"54\\%.*23\\%.*38\\%", "Operational stress/tight rollout failure reductions (54% vs Linear-46; 23%/38% vs Prior-Gen) required"),
+        (r"balanced operating point", "Explicit balanced operating-point framing for PredVQ-RL Adapt required"),
+        (r"settled-VQ RL ablations", "Accurate Panel B comparator description as 10-seed retrained settled-VQ RL ablations required"),
+        (r"Terminal-truncated", "Accurate terminal-truncated 2.0 s rollout (V_T=0) training disclosure required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
@@ -274,6 +370,8 @@ def verify_paper_package_v9_1() -> dict:
 
     s19 = json.loads(V91_CERT19_SUMMARY.read_text(encoding="utf-8"))
     dev19 = json.loads(V91_DEV64_LAT_SUMMARY.read_text(encoding="utf-8"))
+    fort64 = json.loads(V91_FORT_SUMMARY.read_text(encoding="utf-8"))
+    s8 = json.loads(V8_CERT18_SUMMARY.read_text(encoding="utf-8"))
     pa = s19["panel_a_cert19_16ue"]
     hyps = s19["primary_confirmatory_family_holm_m6"]["hypotheses"]
     pb = s19["panel_b_cert19_multi_timing"]
@@ -330,6 +428,7 @@ def verify_paper_package_v9_1() -> dict:
         f"{pc['scale_32ue']['PredVQ_v9_1_Adapt']['async_timely']['mean']*100:.2f}",
         f"{pc['congested_32ue']['PredVQ_v9_1_Adapt']['async_timely']['mean']*100:.2f}",
         f"{pc['mix_plc_heavy']['PredVQ_v9_1_Adapt']['async_timely']['mean']*100:.2f}",
+        f"{pc['mix_plc_heavy']['CausalExact1Batch_BnB_v2']['async_timely']['mean']*100:.2f}",
         f"{pd['cpp_16ue_nom']['PredVQ_v9_1_Adapt']['async_timely']*100:.2f}",
         f"{pd['cpp_16ue_plc_heavy']['PredVQ_v9_1_Adapt']['met']*100:.1f}",
         f"{pd['cpp_16ue_bler20_imp']['PredVQ_v9_1_Adapt']['met']*100:.1f}",
@@ -347,14 +446,13 @@ def verify_paper_package_v9_1() -> dict:
         if snip not in tex_nc:
             raise AssertionError(f"Expected JSON-verified number {snip!r} missing from {TEX_PATH}!")
 
-    # Sentence/row-bounded `(subject, value)` co-occurrence checks
     units = [u.strip() for u in re.split(r"(?:\\\\|\\item|\n\s*\n|(?<=[.!?])\s+)", tex_nc) if u.strip()]
     cooccurrence_checks = [
         (r"PredVQ-RL Adapt", r"76\.23"),
         (r"PredVQ-RL Adapt", r"94\.01"),
         (r"PredVQ-RL Adapt", r"91\.92"),
         (r"FinalIter", r"76\.26"),
-        (r"s\\!=\\!0\.00|no risk adapt", r"91\.41"),
+        (r"s\\!=\\!0\.00|plain settled VQ", r"91\.41"),
         (r"Prior-Gen PredVQ", r"92\.21"),
         (r"Hard-PLC.*PredVQ", r"75\.60"),
         (r"NoVQ.*6", r"67\.34"),
@@ -393,8 +491,7 @@ def verify_paper_package_v9_1() -> dict:
                 f"Context-bound co-occurrence check failed: ({subj_pat!r}, {val_pat!r}) never appear in the same row/sentence!"
             )
 
-    # Exhaustive scan of every decimal `%` and signed `pp` in `main.tex`
-    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19)
+    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19, fort64, s8)
     found_pcts = re.findall(r"(?<!\d)(\d+\.\d+)\s*\\%", tex_nc)
     found_pps = re.findall(r"[+-](\d+\.\d+)\s*(?:\\text\{\s*pp\}|~pp)", tex_nc)
     unmatched = [num_s for num_s in (found_pcts + found_pps) if num_s not in allowed_set]
@@ -410,9 +507,9 @@ def verify_paper_package_v9_1() -> dict:
         raise AssertionError(f"IEEE ICC/GLOBECOM page budget violated: expected 6 pages, got {n_pages}!")
 
     print(
-        f"PAPER PACKAGE AUDIT V9.1: PASS | locks={tot_locks}/363 | exact_anchors={len(expected_exact)} | "
+        f"PAPER PACKAGE AUDIT V9.1: PASS | locks={tot_locks}/365 | exact_anchors={len(expected_exact)} | "
         f"cooccurrence_checks={len(cooccurrence_checks)} | exhaustively_verified_pct_pp={len(found_pcts)+len(found_pps)} | "
-        f"semantic_checks={len(required_patterns)} | forbidden_tokens=0 | pdf_pages={n_pages}"
+        f"semantic_checks={len(required_patterns)} | bolding_integrity=PASS | forbidden_tokens=0 | pdf_pages={n_pages}"
     )
     return {
         "locks": tot_locks,

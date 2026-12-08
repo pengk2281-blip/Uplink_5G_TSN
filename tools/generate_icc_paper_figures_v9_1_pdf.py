@@ -102,7 +102,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
     bh = 42.5
     c.rect(5.0, y_b, 75.0, bh, fill="#eff6ff", stroke="#2563eb", width=0.8)
     c.text(42.5, y_b + 9.8, "1. Contract & Risk", size=6.1, bold=True, color="#1e3a8a", anchor="middle")
-    c.text(42.5, y_b + 18.5, "0 Class Strings (21-d)", size=5.6, anchor="middle")
+    c.text(42.5, y_b + 18.5, "Contract-Only (21-d)", size=5.6, anchor="middle")
     c.text(42.5, y_b + 27.0, "SPRT + Avg-LA + Bud.", size=5.5, anchor="middle")
     c.text(42.5, y_b + 35.5, "Per-UE Risk s_{u}(b)", size=5.5, color="#4b5563", anchor="middle")
 
@@ -154,7 +154,7 @@ def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
     c.text((ax0 + ax1) / 2, ay1 + 21.0, "(a) Blind Multi-Contract Regimes (N=104, 10 Seeds)", size=6.7, bold=True, anchor="middle")
 
     arms_a = [
-        ("PredVQ_v9_1", "PredVQ (0 Cls)", "#1d4ed8"),
+        ("PredVQ_v9_1", "PredVQ (Contract)", "#1d4ed8"),
         ("StaticContract_Alpha98", "StaticContract", "#7c3aed"),
         ("StaticClass_CPT_Only", "StaticClass", "#d97706"),
         ("HARQSlack_AnalyticTau", "HARQSlack", "#059669"),
@@ -294,8 +294,9 @@ def _build_fig3_v91(s19: dict, dev19: dict, out_dir: Path) -> Path:
     for xp, yp in pvq_xy:
         c.circle(xp, yp, 2.2, fill="#2563eb", stroke="#ffffff", width=0.5)
     c.text(pvq_xy[4][0] - 2.0, pvq_xy[4][1] - 4.8, "Single-Model s=1.5", size=5.2, bold=True, color="#2563eb", anchor="start")
-    c.text(pvq_xy[2][0] - 3.5, pvq_xy[2][1] + 7.2, "s=0.65", size=5.0, color="#2563eb", anchor="end")
-    c.text(pvq_xy[0][0] + 5.5, pvq_xy[0][1] + 2.5, "s=0.0", size=5.0, color="#2563eb")
+    c.text(pvq_xy[2][0], pvq_xy[2][1] + 9.2, "s=0.65", size=5.0, color="#2563eb", anchor="middle")
+    c.line(pvq_xy[0][0] + 2.4, pvq_xy[0][1] + 0.8, pvq_xy[0][0] + 7.8, pvq_xy[0][1] + 3.2, stroke="#93c5fd", width=0.55)
+    c.text(pvq_xy[0][0] + 8.8, pvq_xy[0][1] + 4.4, "s=0.0 (Plain VQ)", size=5.0, color="#2563eb")
 
     # Retrained 4-Model NoVQ curve `lam = 2.2..8.0`
     novq_sweep = ["NoVQ_v9_1_lam2.2", "NoVQ_v9_1_lam4.0", "NoVQ_v9_1_lam6.0", "NoVQ_v9_1_lam8.0"]
@@ -307,11 +308,11 @@ def _build_fig3_v91(s19: dict, dev19: dict, out_dir: Path) -> Path:
     # Highlighted PredVQ Adapt s_u(b) (red diamond) + labeled comparator points
     ax_p, ay_p = _pt("PredVQ_v9_1_Adapt")
     c.diamond(ax_p, ay_p, 3.4, fill="#dc2626", stroke="#ffffff", width=0.6)
-    c.line(ax_p + 3.0, ay_p - 1.5, ax_p + 8.5, ay_p - 6.5, stroke="#dc2626", width=0.6)
-    c.text(ax_p + 9.2, ay_p - 5.2, "PredVQ Adapt (0% Ovr)", size=5.3, bold=True, color="#dc2626")
+    c.line(ax_p + 3.1, ay_p - 1.4, ax_p + 8.8, ay_p - 6.2, stroke="#dc2626", width=0.6)
+    c.text(ax_p + 9.8, ay_p - 5.2, "PredVQ Adapt (0% Ovr)", size=5.3, bold=True, color="#dc2626")
 
     pts_cfg = [
-        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.2, 13.0, 2.2, "start", True),
+        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.2, -6.5, -6.8, "end", True),
         ("NoVQ_v9_1_lam6.0", "NoVQ ({lambda}=6)", "#b45309", 2.1, -4.0, 1.8, "end", False),
         ("NoVQ_v9_1_lam2.2", "NoVQ ({lambda}=2.2)", "#d97706", 2.1, 4.5, 2.0, "start", False),
         ("LinearIdxV91_46p", "Linear-46 RL", "#059669", 2.2, 16.0, 2.5, "start", True),
