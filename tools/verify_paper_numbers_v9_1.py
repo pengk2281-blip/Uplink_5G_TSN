@@ -1,9 +1,9 @@
 r"""Context-Aware Full-Manuscript Provenance, Bolding-Integrity, Anti-Jargon, Completeness, & 6-Page Audit for `v9.1` `main.tex` / `main.pdf`.
 
-Enforces seven orthogonal verification gates across the entire `384/384` locked evidence chain:
+Enforces seven orthogonal verification gates across the entire `387/387` locked evidence chain:
   1. Cryptographic Lock Integrity: Calls `run_audit_v91_cert19()`, `_verify_fortification_locks()`,
-     `run_audit_v91_rep20()`, `run_audit_v91_ext_lyap_cppo()`, `run_audit_v91_dev64_diag()`, and
-     `run_audit_v91_dev64_rl_attrib()` (`384/384` SHA-256 locks);
+     `run_audit_v91_rep20()`, `run_audit_v91_ext_lyap_cppo()`, `run_audit_v91_dev64_diag()`,
+     `run_audit_v91_dev64_rl_attrib()`, and `run_audit_v91_dev64_indep_retrain()` (`387/387` SHA-256 locks);
   2. Strict Anti-Jargon & Misattribution Ban: Forbids internal slice/version/code tokens (`CERT16/17/18/19`, `REP20`,
      `DEV64`, `DEV104`, `OARC`, `v7.`, `v8.`, `v9.`, `v9_`, `SHA-256`, `assert_zero_fallback`, `Bkstp`, `fb=0`,
      raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, over-broad `100% class-name-free`, and stale physics/RAM claims);
@@ -33,6 +33,7 @@ if str(ROOT) not in sys.path:
 from r20_6g_tsn.hetero_vq.config import sha256_file
 from tools.audit_v9_1_cert19 import run_audit_v91_cert19
 from tools.audit_v9_1_dev64_diag import run_audit_v91_dev64_diag
+from tools.audit_v9_1_dev64_indep_retrain import run_audit_v91_dev64_indep_retrain
 from tools.audit_v9_1_dev64_rl_attrib import run_audit_v91_dev64_rl_attrib
 from tools.audit_v9_1_ext_lyap_cppo import run_audit_v91_ext_lyap_cppo
 from tools.audit_v9_1_rep20 import run_audit_v91_rep20
@@ -65,6 +66,9 @@ V91_DEV64_DIAG_LOCK = V91_DEV64_DIAG_DIR / "V9_1_DEV64_DIAG_SHA256_LOCK.json"
 V91_DEV64_ATTRIB_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_dev64_rl_attrib_joint_sens_20261209"
 V91_DEV64_ATTRIB_SUMMARY = V91_DEV64_ATTRIB_DIR / "summary_v9_1_dev64_rl_attrib_joint_sens.json"
 V91_DEV64_ATTRIB_LOCK = V91_DEV64_ATTRIB_DIR / "V9_1_DEV64_RL_ATTRIB_SHA256_LOCK.json"
+V91_DEV64_INDEP_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_dev64_indep_retrain_joint64_20261209"
+V91_DEV64_INDEP_SUMMARY = V91_DEV64_INDEP_DIR / "summary_v9_1_dev64_indep_retrain_joint64.json"
+V91_DEV64_INDEP_LOCK = V91_DEV64_INDEP_DIR / "V9_1_DEV64_INDEP_RETRAIN_SHA256_LOCK.json"
 V8_CERT18_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v8_predvq_cert18_final_20261206" / "summary_v8_cert18.json"
 )
@@ -264,6 +268,7 @@ def _verify_standalone_v91_locks() -> int:
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/PROTOCOL_V9_1_DEV104_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/EXECUTION_RECEIPT_V9_1_DEV104.json",
         "r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/v9_1_dev64_rl_attrib_10seeds.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_indep_retrain_joint64_20261209/v9_1_dev64_indep_retrain_10seeds.json",
     }
     lock_manifests = (
         ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "V9_1_DEV104_SHA256_LOCK.json",
@@ -273,6 +278,7 @@ def _verify_standalone_v91_locks() -> int:
         V91_EXT_LYAP_LOCK,
         V91_DEV64_DIAG_LOCK,
         V91_DEV64_ATTRIB_LOCK,
+        V91_DEV64_INDEP_LOCK,
     )
     checked = set()
     for mf in lock_manifests:
@@ -287,8 +293,8 @@ def _verify_standalone_v91_locks() -> int:
             if cur_h != exp_h:
                 raise AssertionError(f"SHA-256 mismatch on standalone v9.1 locked file {rel_p}: expected {exp_h}, got {cur_h}")
             checked.add(rel_p)
-    if len(checked) < 29:
-        raise AssertionError(f"Expected >=29 verified v9.1 locked files in standalone mode, got {len(checked)}!")
+    if len(checked) < 31:
+        raise AssertionError(f"Expected >=31 verified v9.1 locked files in standalone mode, got {len(checked)}!")
     return len(checked)
 
 
@@ -372,7 +378,7 @@ def _verify_table_bolding_integrity(tex_nc: str) -> None:
 
 
 def _collect_allowed_pct_and_pp_strings(
-    s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict, attrib64: dict
+    s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict, attrib64: dict, indep64: dict
 ) -> Set[str]:
     allowed: Set[str] = {"0.00", "0.10", "0.25", "100.0", "100.00"}
 
@@ -399,6 +405,7 @@ def _collect_allowed_pct_and_pp_strings(
     _walk(ext_dev)
     _walk(diag64)
     _walk(attrib64)
+    _walk(indep64)
     comb_sla = (
         float(s19["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]["nom_total_rollouts"] - s19["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]["nom_violations"])
         + float(r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"]["nom_total_rollouts"] - r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"]["nom_violations"])
@@ -477,7 +484,8 @@ def _collect_allowed_pct_and_pp_strings(
     lat = dev19["c99_kernel_latency_v9_1"]
     for sk in ("16ue_nominal", "32ue_congested"):
         pct_exc = 100.0 * float(lat[sk]["python_exceed_500us_count"]) / float(lat[sk]["n_batches"])
-        allowed.update({f"{pct_exc:.1f}", f"{pct_exc:.2f}"})
+        pct_bud = 100.0 * float(lat[sk]["p99_us"]) / 500.0
+        allowed.update({f"{pct_exc:.1f}", f"{pct_exc:.2f}", f"{pct_bud:.1f}", f"{pct_bud:.2f}"})
 
     if V91_CERT19_FULL.exists():
         fd = json.loads(V91_CERT19_FULL.read_text(encoding="utf-8"))
@@ -520,6 +528,7 @@ def verify_paper_package_v9_1() -> dict:
         ext_res = run_audit_v91_ext_lyap_cppo()
         diag_res = run_audit_v91_dev64_diag()
         attrib_res = run_audit_v91_dev64_rl_attrib()
+        indep_res = run_audit_v91_dev64_indep_retrain()
         tot_locks = (
             int(audit_res["total_locks"])
             + fort_locks
@@ -527,12 +536,13 @@ def verify_paper_package_v9_1() -> dict:
             + int(ext_res["ext_locks"])
             + int(diag_res["diag_locks"])
             + int(attrib_res["attrib_locks"])
+            + int(indep_res["indep_locks"])
         )
-        if tot_locks != 384:
+        if tot_locks != 387:
             raise AssertionError(
-                f"Expected 384 total SHA-256 locks (381 prior + 3 dev64_rl_attrib_joint_sens), got {tot_locks}!"
+                f"Expected 387 total SHA-256 locks (384 prior + 3 dev64_indep_retrain_joint64), got {tot_locks}!"
             )
-        lock_tag = f"{tot_locks}/384"
+        lock_tag = f"{tot_locks}/387"
     else:
         tot_locks = _verify_standalone_v91_locks()
         lock_tag = f"{tot_locks} (standalone-v9.1)"
@@ -620,7 +630,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"replication (?:\\texttt\{FinalIter\}|FinalIter) reaches \$100\.00\\%\$ \(0\)/\$68\.84\\%\$/\$86\.15\\%\$.*\$89\.42\\%\$", "Replication Lyap-CPPO-PID FinalIter checkpoint required in Table I footnote"),
         (r"read-only supplementary \[non-confirmatory\].*Lyap-CPPO-PID", "Explicit read-only supplementary [non-confirmatory] statistical status for Lyap-CPPO-PID required"),
         (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
-        (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*16 simultaneous 16-constant random.*0\.00/0\.13/0\.52/3\.12/0\.36/2\.50.*32/32.*16/16.*0/32.*0/16", "Exact OAT (32-arm) and simultaneous 16-constant random (16-draw) +-20% sensitivity with honest 32/32 & 16/16 vs 0/32 & 0/16 Predecessor metric breakdown required"),
+        (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/0\.13/0\.52/3\.12/0\.36/2\.50.*0\.00/0\.17/0\.57/2\.34/0\.38/1\.56.*0\.00/0\.21/0\.68/3\.12/0\.49/2\.50.*32/32.*64/64.*0/32.*0/64", "Exact OAT (32-arm) and Wilks-95% 64-draw (plus 16-draw) simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor metric breakdown required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
         (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
@@ -639,8 +649,9 @@ def verify_paper_package_v9_1() -> dict:
         (r"zhao2026jointflow.*li2024decage,sheng2026hrllc.*incompatible control planes.*zhang2026ttppo", "Explicit control-plane taxonomy distinguishing [13]-[15] from fixed-TAS [5],[8],[10],[12],[16],[17] required"),
         (r"Co-Design Attribution.*Queue Scaffold vs\.\\\s*Nonlinear RL", "Explicit queue-scaffold vs nonlinear-RL co-design attribution required"),
         (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*98\.24\\%.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, cluster-valid CP bound (98.24%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
-        (r"Shield-Free Bounded-Logit Preemption Property.*unconditionally.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*2\.97", "Unconditional (4.82) vs empirical Delta_ell>=0 (2.42, 99.21%) Bounded-Logit Preemption Property disclosure required"),
-        (r"\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Unconfounded CPPO Linear-46 and single-factor cross-batch credit DEV64 attribution with uniform dual-p (p_boot & sign p) and symmetric FinalIter disclosure required"),
+        (r"\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*unconditionally.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof for Unconditional (4.82) vs empirical Delta_ell>=0 (2.42, 99.21%) Bounded-Logit Preemption Property required"),
+        (r"91\.41\\%.*\+0\.31\$?~pp.*0\.9136.*\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*1\.72\$?~pp.*79\.69\\%.*77\.97\\%.*0\.3348.*0\.1796.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Complete unconfounded CPPO Linear-46 (incl. Tight +0.31 pp) and single-factor cross-batch credit DEV64 attribution (incl. EESM-BLER20 79.69% vs 77.97%, p_boot=0.3348) required"),
+        (r"10 fresh disjoint seeds from scratch.*permuted.*10/10.*99\.74\\%.*76\.18\\%.*92\.55\\%.*91\.25\\%.*67\.62\\%.*78\.59\\%.*-0\.57.*\+0\.62.*0\.2038.*71\.25\\%.*74\.69\\%.*75\.94\\%", "From-scratch 10-disjoint-seed permuted-order independent retraining disclosure across Python and C++17 required"),
         (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required prior to Eq. (12)"),
         (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Mathematically consistent intra-batch cutoff offset t_{cut,0}=0.50 ms in Sec. III-A required"),
         (r"unpublished 246-weight predecessor", "Explicit disclosure that the 246-weight predecessor is an unpublished internal prototype required"),
@@ -683,11 +694,16 @@ def verify_paper_package_v9_1() -> dict:
     ext_dev = json.loads(V91_EXT_LYAP_DEV_SUMMARY.read_text(encoding="utf-8"))
     diag64 = json.loads(V91_DEV64_DIAG_SUMMARY.read_text(encoding="utf-8"))
     attrib64 = json.loads(V91_DEV64_ATTRIB_SUMMARY.read_text(encoding="utf-8"))
+    indep64 = json.loads(V91_DEV64_INDEP_SUMMARY.read_text(encoding="utf-8"))
     ly19 = ext_lyap["cert19"]
     ly20 = ext_lyap["rep20"]
     om32 = diag64["oat_32arms_max_abs_deltas_pp"]
     td64 = diag64["cpp17_eesm_bler20_telescopic_root_cause_dev64"]
     jm16 = attrib64["joint_16const_random_20pct_perturbation"]["max_abs_deltas_pp"]
+    jm64 = indep64["joint_16const_random_20pct_perturbation_64draws"]["max_abs_deltas_pp"]
+    jp64 = indep64["joint_16const_random_20pct_perturbation_64draws"]["p95_abs_deltas_pp"]
+    iv64 = indep64["paired_indep_vs_orig_dev64"]["Adapt_Indep_vs_Orig"]
+    icpp64 = indep64["cpp17_cross_stack_dev64"]
     p_lin_cppo = attrib64["paired_vs_predvq_v9_1_adapt_dev64"]["Linear46_CPPO_BestVal"]
     p_imm_sh = attrib64["paired_vs_predvq_v9_1_adapt_dev64"]["MLP255_ImmShaped_BestVal"]
     p_imm_un = attrib64["paired_vs_predvq_v9_1_adapt_dev64"]["MLP255_ImmUnshaped_BestVal"]
@@ -820,6 +836,24 @@ def verify_paper_package_v9_1() -> dict:
         f"{pre64['dl_nonneg_overall_pct']:.2f}",
         f"{pre64['dl_nonneg_above_emp_thresh_pct']:.2f}",
         f"{pre64['empirical_aet_preemption_rate_pct']:.2f}",
+        f"{p_imm_sh['eesm_bler20_sla']['arm_mean_pct']:.2f}",
+        f"{jm64['max_abs_nom_async_delta_pp']:.2f}",
+        f"{jm64['max_abs_stress3_sla_delta_pp']:.2f}",
+        f"{jm64['max_abs_eesm_nom_async_delta_pp']:.2f}",
+        f"{jp64['p95_abs_nom_async_delta_pp']:.2f}",
+        f"{jp64['p95_abs_stress3_sla_delta_pp']:.2f}",
+        f"{jp64['p95_abs_tighten_sla_delta_pp']:.2f}",
+        f"{jp64['p95_abs_eesm_nom_async_delta_pp']:.2f}",
+        f"{jp64['p95_abs_eesm_bler20_sla_delta_pp']:.2f}",
+        f"{iv64['nom_sla']['indep_mean_pct']:.2f}",
+        f"{iv64['nom_async']['indep_mean_pct']:.2f}",
+        f"{iv64['stress3_sla']['indep_mean_pct']:.2f}",
+        f"{iv64['tighten_sla']['indep_mean_pct']:.2f}",
+        f"{iv64['eesm_nom_async']['indep_mean_pct']:.2f}",
+        f"{iv64['eesm_bler20_sla']['indep_mean_pct']:.2f}",
+        f"{icpp64['cpp_16ue_nom']['PredVQ_v9_1_IndepRetrain_Adapt']['async_pct']:.2f}",
+        f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_IndepRetrain_Adapt']['sla_pct']:.2f}",
+        f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_IndepRetrain_FinalIter']['sla_pct']:.2f}",
     ]
     for snip in expected_exact:
         if snip not in tex_nc:
@@ -872,7 +906,9 @@ def verify_paper_package_v9_1() -> dict:
                 f"Context-bound co-occurrence check failed: ({subj_pat!r}, {val_pat!r}) never appear in the same row/sentence!"
             )
 
-    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19, fort64, s8, r20, ext_lyap, ext_dev, diag64, attrib64)
+    allowed_set = _collect_allowed_pct_and_pp_strings(
+        s19, dev19, fort64, s8, r20, ext_lyap, ext_dev, diag64, attrib64, indep64
+    )
     found_pcts = re.findall(r"(?<!\d)(\d+\.\d+)\s*\\%", tex_nc)
     found_pps = re.findall(r"[+-](\d+\.\d+)\s*(?:\\text\{\s*pp\}|~pp)", tex_nc)
     unmatched = [num_s for num_s in (found_pcts + found_pps) if num_s not in allowed_set]

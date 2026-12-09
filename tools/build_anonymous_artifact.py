@@ -72,6 +72,7 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - `v9_1_redteam_fortification_20261208/`: Development-set (`N = 64`, 10 seeds) groupwise `+-20%` 16-constant perturbation sensitivity and `2x2` VQ-scoring vs. VQ-LA attribution.
   - `v9_1_dev64_oat_cpp_diag_20261209/`: Development-set (`N = 64`, 10 seeds) 32-arm individual One-At-a-Time (OAT) `+-20%` 16-constant sensitivity and 2-factor factorial root-cause decomposition of the Python-vs-C++17 `EESM-BLER20` stack-mechanics gap.
   - `v9_1_dev64_rl_attrib_joint_sens_20261209/`: Development-set (`N = 64`, 10 seeds) optimizer-matched `Linear-46 CPPO-PID` vs. `MLP-255 CPPO-PID` attribution, single-factor cross-batch credit ablation, 16-draw simultaneous 16-constant random `+-20%` perturbation, and empirical bounded-logit preemption verification.
+  - `v9_1_dev64_indep_retrain_joint64_20261209/`: Development-set (`N = 64`) 10-disjoint-seed (`101..1010`), permuted-order from-scratch independent retraining across Python/C99 and standalone C++17 stacks plus Wilks-95% (`64`-draw, `96.25%` coverage) simultaneous 16-constant random `+-20%` perturbation.
   - `v9_1_ext_lyap_cppo_20261209/`: Adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) protocol, 10-seed weights, dev summary, primary + replication blind summary (`0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
   - 6-page `IEEEtran` LaTeX source (`main.tex`), bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
@@ -97,6 +98,7 @@ python3 tools/audit_v9_1_rep20.py
 python3 tools/audit_v9_1_ext_lyap_cppo.py
 python3 tools/audit_v9_1_dev64_diag.py
 python3 tools/audit_v9_1_dev64_rl_attrib.py
+python3 tools/audit_v9_1_dev64_indep_retrain.py
 
 # 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
@@ -105,6 +107,7 @@ python3 tools/verify_paper_numbers_v9_1.py
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 python3 r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 python3 r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py
+python3 r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py
 
 # 5. Compile fresh C99 + C++17 binaries in cleanroom temp dir & reproduce 16 blind episodes (or pure-Python fallback)
 python3 tools/verify_cleanroom_v9_1_cert19.py
@@ -242,6 +245,7 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/tests/test_v9_1_predvq_dev.py",
         "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py",
         "r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py",
+        "r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py",
         "r20_6g_tsn/tests/test_v8_predvq_closure.py",
     ):
         if not (ROOT / t_nm).exists():
@@ -256,6 +260,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/audit_v9_1_ext_lyap_cppo.py",
         "tools/audit_v9_1_dev64_diag.py",
         "tools/audit_v9_1_dev64_rl_attrib.py",
+        "tools/audit_v9_1_dev64_indep_retrain.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -286,6 +291,8 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/V9_1_DEV64_DIAG_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/summary_v9_1_dev64_rl_attrib_joint_sens.json",
         "r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/V9_1_DEV64_RL_ATTRIB_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_indep_retrain_joint64_20261209/summary_v9_1_dev64_indep_retrain_joint64.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_indep_retrain_joint64_20261209/V9_1_DEV64_INDEP_RETRAIN_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/PROTOCOL_EXT_LYAP_CPPO_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/v9_1_ext_lyap_cppo_10seeds.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_dev64.json",
@@ -342,11 +349,13 @@ def _self_test_extracted_zip(zip_path: Path) -> dict:
                 [sys.executable, "tools/audit_v9_1_ext_lyap_cppo.py"],
                 [sys.executable, "tools/audit_v9_1_dev64_diag.py"],
                 [sys.executable, "tools/audit_v9_1_dev64_rl_attrib.py"],
+                [sys.executable, "tools/audit_v9_1_dev64_indep_retrain.py"],
                 [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
                 [sys.executable, "tools/verify_paper_numbers.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py"],
+                [sys.executable, "r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py"],
                 [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
                 [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py", "--no-compiler"],
             ]

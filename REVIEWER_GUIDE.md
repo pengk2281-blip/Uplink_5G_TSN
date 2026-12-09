@@ -1,6 +1,6 @@
-# 外部评审与主会核查指南（`v9.1 PredVQ-RL` `CERT19` 主盲测 + `REP20` 异回合复现 + 适配集中式 `Lyap-CPPO-PID` + 全链路 `384/384` SHA-256 锁）
+# 外部评审与主会核查指南（`v9.1 PredVQ-RL` `CERT19` 主盲测 + `REP20` 异回合复现 + 适配集中式 `Lyap-CPPO-PID` + 10 异种子从零独立重训 + 全链路 `387/387` SHA-256 锁）
 
-本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`384` 个文件 SHA-256 锁定**（`351` 既有 `v4..v9.1-dev` 历史锁 + **`12` `v9.1 CERT19` 锁** + **`2` `DEV64` 红队加固锁** + **`5` `REP20` 异回合复现锁** + **`9` `Lyap-CPPO-PID` 适配集中式约束 RL 锁** + **`2` `DEV64` 32 臂单因素 OAT 与 C++17 跨栈根因诊断锁** + **`3` `DEV64` 同优化器线性/跨批归因消融与 16 常数同时随机扰动锁**）与跨平台洁净室原生编译复现及七门禁论文全量溯源审计的闭环证据链：
+本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`387` 个文件 SHA-256 锁定**（`351` 既有 `v4..v9.1-dev` 历史锁 + **`12` `v9.1 CERT19` 锁** + **`2` `DEV64` 红队加固锁** + **`5` `REP20` 异回合复现锁** + **`9` `Lyap-CPPO-PID` 适配集中式约束 RL 锁** + **`2` `DEV64` 32 臂单因素 OAT 与 C++17 跨栈根因诊断锁** + **`3` `DEV64` 同优化器线性/跨批归因消融与 16 常数同时随机扰动锁** + **`3` `DEV64` 10 异种子乱序从零独立重训与 Wilks-95% 64 次联合随机扰动锁**）与跨平台洁净室原生编译复现及七门禁论文全量溯源审计的闭环证据链：
 
 1. **主方法 `PredVQ-RL`（`v9.1`，`256` 维浮点向量含 `255` 个活跃学习权重 + `1` 个保留槽位、零应用类别 ID、`0.00%` 运行时改写、纯 16-UE 训练零重训外推）的主盲测 `CERT19 [3000..3103]`（`N = 104` 回合 × `10` 种子，`12/12` 锁）与零改动异回合复现 `REP20 [4000..4103]`（`N = 104` 新回合 × `10` 种子，`5/5` 锁）**：
    - **主盲测集 `CERT19` 切片内预注册 `Global Holm-Bonferroni (m = 6, FWER <= 0.05)` `6/6` 通过（事后次要族 `m = 8` 标注非确认性 `8/8` 通过）**：`PredVQ_v9_1_Adapt`（`0.00%` override）达 **`100.00%` 标称 SLA（`0/3,120` 违约；末轮 `FinalIter` 亦 `0/3,120`） / `76.23% [75.51, 76.99]` Async / `68.96%` W-UE / `94.01% [91.19, 96.57]` `3-Stress`（较 `Linear-46` 失败回合削减 `54%`，较前代削减 `23%`） / `91.92%` 零样本 `99%/95%` 紧契约（较前代失败削减 `38%`）**；六项主检验 `H1..H6`（胜 `NoVQ λ=6` `+12.69 pp`、`cfg4` 胜 `StaticClass` `+3.84 pp`、胜 `Hard-PLC+VQ-DPP` `+14.23 pp`、胜 `5s-QMIX+Shell` `+9.09 pp`、胜 `1-Batch B&B` `+2.93 pp`、`PLC-Heavy` 胜 `Hard-PLC+PredVQ` `+3.79 pp`）全部 `p_Holm < 6.00e-4`。
@@ -21,26 +21,28 @@
 # 0) 可选（步骤 1 亦会自动执行）：无损还原 5 份 SHA-256 锁定明细 JSON
 python -c "import gzip, pathlib, shutil; [shutil.copyfileobj(gzip.open(p,'rb'), p.with_suffix('').open('wb')) for p in pathlib.Path('r20_6g_tsn/artifacts').glob('v9*/*_details.json.gz') if not p.with_suffix('').exists()]"
 
-# 1) 全链路 384/384 SHA-256 锁定审计（级联核验 v4..v9.1 全部 351 历史锁 + CERT19 12 锁 + DEV64 2 锁 + REP20 5 锁 + Lyap-CPPO-PID 9 锁 + DEV64 OAT/C++17 2 锁 + DEV64 RL 归因/16 常数同时扰动 3 锁）
+# 1) 全链路 387/387 SHA-256 锁定审计（级联核验 v4..v9.1 全部 351 历史锁 + CERT19 12 锁 + DEV64 2 锁 + REP20 5 锁 + Lyap-CPPO-PID 9 锁 + DEV64 OAT/C++17 2 锁 + DEV64 RL 归因 3 锁 + DEV64 10 异种子从零独立重训/Wilks-64 联合扰动 3 锁）
 python tools/audit_v9_1_cert19.py
 python tools/audit_v9_1_rep20.py
 python tools/audit_v9_1_ext_lyap_cppo.py
 python tools/audit_v9_1_dev64_diag.py
 python tools/audit_v9_1_dev64_rl_attrib.py
+python tools/audit_v9_1_dev64_indep_retrain.py
 
 # 2) 真·端到端洁净室复现（在隔离临时目录从源码鲜活编译 2,160 B ISO C99 核与独立 C++17 协议栈，重跑 16 盲测回合验证 max_dev=0.00e+00 与 C99 逐比特一致；亦支持 --no-compiler 纯 Python 回退）
 python tools/verify_cleanroom_v9_1_cert19.py
 
-# 3) 运行 v9.1、Lyap-CPPO-PID 与同优化器/跨批归因核心单元测试（含 C99 逐比特一致、PPO 解析梯度有限差分核验及 0/288 6 策略 C++17 快照一致校验）
+# 3) 运行 v9.1、Lyap-CPPO-PID、同优化器/跨批归因与从零独立重训核心单元测试（含 C99 逐比特一致、PPO 解析梯度有限差分核验及 0/288 6 策略 C++17 快照一致校验）
 python r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 python r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 python r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py
+python r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py
 
-# 4) 核验 6 页 IEEEtran 正式投稿论文七门禁溯源（384/384 锁、主表双分区加粗/下划线、全量数值溯源、PDF 1.4 字体全嵌入、0 禁词、严格 6 页 PDF）
+# 4) 核验 6 页 IEEEtran 正式投稿论文七门禁溯源（387/387 锁、主表双分区加粗/下划线、全量数值溯源、PDF 1.4 字体全嵌入、0 禁词、严格 6 页 PDF）
 python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
 
-# 5) 一键构建、PDF 压缩流深度脱敏扫描并在隔离临时空目录实跑全部 13 条验证命令（含 C99/C++17 原生编译与 --no-compiler 回退）的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，leaks=0）
+# 5) 一键构建、PDF 压缩流深度脱敏扫描并在隔离临时空目录实跑全部 15 条验证命令（含 C99/C++17 原生编译与 --no-compiler 回退）的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，leaks=0）
 python tools/build_anonymous_artifact.py
 ```
 

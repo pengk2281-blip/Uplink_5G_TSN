@@ -1,0 +1,2719 @@
+{
+  "version": "v9_1_dev64_indep_retrain_joint64_20261209",
+  "slice": "dev[1016..1079]",
+  "n_episodes": 64,
+  "orig_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88,
+    99,
+    110
+  ],
+  "indep_retrain_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "seeds_disjoint": true,
+  "per_seed_permuted_train_episode_order": true,
+  "allow_cert": false,
+  "prior_locks_verified": 384,
+  "wall_seconds": 14257.98,
+  "indep_retrain_convergence": {
+    "strict_100pct_val_seeds": "10/10",
+    "zero_fallback_seeds": "10/10",
+    "mean_best_val5s_met": 1.0,
+    "mean_best_val5s_async": 0.7549,
+    "mean_final_val5s_met": 1.0,
+    "mean_final_val5s_async": 0.754
+  },
+  "indep_retrain_arms_dev64": {
+    "PredVQ_v9_1_Orig_Adapt": {
+      "nom_sla": {
+        "mean": 0.999479,
+        "ci95": [
+          0.996875,
+          1.0
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_async": {
+        "mean": 0.767069,
+        "ci95": [
+          0.758696,
+          0.775696
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_wue": {
+        "mean": 0.694318,
+        "ci95": [
+          0.681273,
+          0.705996
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "stress3_sla": {
+        "mean": 0.93125,
+        "ci95": [
+          0.889063,
+          0.966146
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "tighten_sla": {
+        "mean": 0.917188,
+        "ci95": [
+          0.845313,
+          0.98125
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_nom_async": {
+        "mean": 0.680188,
+        "ci95": [
+          0.663262,
+          0.698255
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_sla": {
+        "mean": 0.779687,
+        "ci95": [
+          0.6875,
+          0.86875
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_async": {
+        "mean": 0.306315,
+        "ci95": [
+          0.282209,
+          0.330695
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      }
+    },
+    "PredVQ_v9_1_Orig_FinalIter": {
+      "nom_sla": {
+        "mean": 0.999479,
+        "ci95": [
+          0.996875,
+          1.0
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_async": {
+        "mean": 0.767251,
+        "ci95": [
+          0.758647,
+          0.776099
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_wue": {
+        "mean": 0.693499,
+        "ci95": [
+          0.680531,
+          0.705484
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "stress3_sla": {
+        "mean": 0.931771,
+        "ci95": [
+          0.888542,
+          0.966146
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "tighten_sla": {
+        "mean": 0.917188,
+        "ci95": [
+          0.845313,
+          0.98125
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_nom_async": {
+        "mean": 0.680275,
+        "ci95": [
+          0.663331,
+          0.698614
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_sla": {
+        "mean": 0.782813,
+        "ci95": [
+          0.6875,
+          0.871875
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_async": {
+        "mean": 0.30568,
+        "ci95": [
+          0.282034,
+          0.329707
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      }
+    },
+    "PredVQ_v9_1_IndepRetrain_Adapt": {
+      "nom_sla": {
+        "mean": 0.997396,
+        "ci95": [
+          0.989062,
+          1.0
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_async": {
+        "mean": 0.761848,
+        "ci95": [
+          0.750899,
+          0.77353
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_wue": {
+        "mean": 0.696023,
+        "ci95": [
+          0.680776,
+          0.711381
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "stress3_sla": {
+        "mean": 0.925521,
+        "ci95": [
+          0.880729,
+          0.961979
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "tighten_sla": {
+        "mean": 0.9125,
+        "ci95": [
+          0.840625,
+          0.975
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_nom_async": {
+        "mean": 0.67616,
+        "ci95": [
+          0.658465,
+          0.694168
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_sla": {
+        "mean": 0.785937,
+        "ci95": [
+          0.69375,
+          0.873437
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_async": {
+        "mean": 0.310322,
+        "ci95": [
+          0.287193,
+          0.33351
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      }
+    },
+    "PredVQ_v9_1_IndepRetrain_FinalIter": {
+      "nom_sla": {
+        "mean": 0.997396,
+        "ci95": [
+          0.989062,
+          1.0
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_async": {
+        "mean": 0.763369,
+        "ci95": [
+          0.753168,
+          0.774349
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "nom_wue": {
+        "mean": 0.697168,
+        "ci95": [
+          0.682396,
+          0.712047
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "stress3_sla": {
+        "mean": 0.927083,
+        "ci95": [
+          0.882813,
+          0.961979
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "tighten_sla": {
+        "mean": 0.914062,
+        "ci95": [
+          0.84375,
+          0.975
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_nom_async": {
+        "mean": 0.677648,
+        "ci95": [
+          0.660115,
+          0.695667
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_sla": {
+        "mean": 0.782813,
+        "ci95": [
+          0.689063,
+          0.870313
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      },
+      "eesm_bler20_async": {
+        "mean": 0.312051,
+        "ci95": [
+          0.289036,
+          0.335601
+        ],
+        "n_ep": 64,
+        "n_seeds": 10
+      }
+    }
+  },
+  "cross_seed_sd_pp": {
+    "PredVQ_v9_1_Orig_Adapt": {
+      "nom_sla": 0.16,
+      "nom_async": 0.78,
+      "nom_wue": 1.43,
+      "stress3_sla": 1.43,
+      "tighten_sla": 1.05,
+      "eesm_nom_async": 0.7,
+      "eesm_bler20_sla": 3.64
+    },
+    "PredVQ_v9_1_Orig_FinalIter": {
+      "nom_sla": 0.16,
+      "nom_async": 0.84,
+      "nom_wue": 1.42,
+      "stress3_sla": 1.5,
+      "tighten_sla": 1.05,
+      "eesm_nom_async": 0.69,
+      "eesm_bler20_sla": 3.64
+    },
+    "PredVQ_v9_1_IndepRetrain_Adapt": {
+      "nom_sla": 0.37,
+      "nom_async": 1.46,
+      "nom_wue": 2.16,
+      "stress3_sla": 1.18,
+      "tighten_sla": 1.09,
+      "eesm_nom_async": 1.18,
+      "eesm_bler20_sla": 2.45
+    },
+    "PredVQ_v9_1_IndepRetrain_FinalIter": {
+      "nom_sla": 0.37,
+      "nom_async": 1.32,
+      "nom_wue": 2.09,
+      "stress3_sla": 1.18,
+      "tighten_sla": 1.1,
+      "eesm_nom_async": 1.05,
+      "eesm_bler20_sla": 2.6
+    }
+  },
+  "paired_indep_vs_orig_dev64": {
+    "Adapt_Indep_vs_Orig": {
+      "nom_sla": {
+        "indep_mean_pct": 99.74,
+        "orig_mean_pct": 99.95,
+        "mean_diff_pp": -0.21,
+        "ci95_pp": [
+          -0.94,
+          0.0
+        ],
+        "p_boot": 0.741,
+        "w_t_l": [
+          0,
+          63,
+          1
+        ],
+        "sign_p": 1.0
+      },
+      "nom_async": {
+        "indep_mean_pct": 76.18,
+        "orig_mean_pct": 76.71,
+        "mean_diff_pp": -0.52,
+        "ci95_pp": [
+          -1.23,
+          0.33
+        ],
+        "p_boot": 0.2038,
+        "w_t_l": [
+          10,
+          0,
+          54
+        ],
+        "sign_p": 1.9964982237862146e-08
+      },
+      "nom_wue": {
+        "indep_mean_pct": 69.6,
+        "orig_mean_pct": 69.43,
+        "mean_diff_pp": 0.17,
+        "ci95_pp": [
+          -1.27,
+          1.68
+        ],
+        "p_boot": 0.833,
+        "w_t_l": [
+          32,
+          0,
+          32
+        ],
+        "sign_p": 1.0
+      },
+      "stress3_sla": {
+        "indep_mean_pct": 92.55,
+        "orig_mean_pct": 93.12,
+        "mean_diff_pp": -0.57,
+        "ci95_pp": [
+          -2.14,
+          0.89
+        ],
+        "p_boot": 0.4264,
+        "w_t_l": [
+          7,
+          47,
+          10
+        ],
+        "sign_p": 0.629058837890625
+      },
+      "tighten_sla": {
+        "indep_mean_pct": 91.25,
+        "orig_mean_pct": 91.72,
+        "mean_diff_pp": -0.47,
+        "ci95_pp": [
+          -2.03,
+          0.78
+        ],
+        "p_boot": 0.6264,
+        "w_t_l": [
+          0,
+          62,
+          2
+        ],
+        "sign_p": 0.5
+      },
+      "eesm_nom_async": {
+        "indep_mean_pct": 67.62,
+        "orig_mean_pct": 68.02,
+        "mean_diff_pp": -0.4,
+        "ci95_pp": [
+          -1.32,
+          0.58
+        ],
+        "p_boot": 0.4014,
+        "w_t_l": [
+          21,
+          0,
+          43
+        ],
+        "sign_p": 0.008146902228698568
+      },
+      "eesm_bler20_sla": {
+        "indep_mean_pct": 78.59,
+        "orig_mean_pct": 77.97,
+        "mean_diff_pp": 0.62,
+        "ci95_pp": [
+          -2.97,
+          4.22
+        ],
+        "p_boot": 0.754,
+        "w_t_l": [
+          6,
+          52,
+          6
+        ],
+        "sign_p": 1.0
+      }
+    },
+    "FinalIter_Indep_vs_Orig": {
+      "nom_sla": {
+        "indep_mean_pct": 99.74,
+        "orig_mean_pct": 99.95,
+        "mean_diff_pp": -0.21,
+        "ci95_pp": [
+          -0.94,
+          0.0
+        ],
+        "p_boot": 0.741,
+        "w_t_l": [
+          0,
+          63,
+          1
+        ],
+        "sign_p": 1.0
+      },
+      "nom_async": {
+        "indep_mean_pct": 76.34,
+        "orig_mean_pct": 76.73,
+        "mean_diff_pp": -0.39,
+        "ci95_pp": [
+          -1.04,
+          0.39
+        ],
+        "p_boot": 0.29,
+        "w_t_l": [
+          15,
+          0,
+          49
+        ],
+        "sign_p": 2.436457216293327e-05
+      },
+      "nom_wue": {
+        "indep_mean_pct": 69.72,
+        "orig_mean_pct": 69.35,
+        "mean_diff_pp": 0.37,
+        "ci95_pp": [
+          -1.14,
+          2.0
+        ],
+        "p_boot": 0.657,
+        "w_t_l": [
+          39,
+          0,
+          25
+        ],
+        "sign_p": 0.10342187831608089
+      },
+      "stress3_sla": {
+        "indep_mean_pct": 92.71,
+        "orig_mean_pct": 93.18,
+        "mean_diff_pp": -0.47,
+        "ci95_pp": [
+          -2.08,
+          1.09
+        ],
+        "p_boot": 0.5374,
+        "w_t_l": [
+          7,
+          46,
+          11
+        ],
+        "sign_p": 0.480682373046875
+      },
+      "tighten_sla": {
+        "indep_mean_pct": 91.41,
+        "orig_mean_pct": 91.72,
+        "mean_diff_pp": -0.31,
+        "ci95_pp": [
+          -1.88,
+          0.94
+        ],
+        "p_boot": 0.8156,
+        "w_t_l": [
+          1,
+          61,
+          2
+        ],
+        "sign_p": 1.0
+      },
+      "eesm_nom_async": {
+        "indep_mean_pct": 67.76,
+        "orig_mean_pct": 68.03,
+        "mean_diff_pp": -0.26,
+        "ci95_pp": [
+          -1.15,
+          0.64
+        ],
+        "p_boot": 0.5656,
+        "w_t_l": [
+          25,
+          0,
+          39
+        ],
+        "sign_p": 0.10342187831608089
+      },
+      "eesm_bler20_sla": {
+        "indep_mean_pct": 78.28,
+        "orig_mean_pct": 78.28,
+        "mean_diff_pp": 0.0,
+        "ci95_pp": [
+          -3.91,
+          4.22
+        ],
+        "p_boot": 1.0,
+        "w_t_l": [
+          6,
+          49,
+          9
+        ],
+        "sign_p": 0.60723876953125
+      }
+    }
+  },
+  "indep_retrain_margins_vs_baselines_pp": {
+    "vs_Linear46_CEM": {
+      "nom_sla": 1.3,
+      "nom_async": 2.96,
+      "stress3_sla": 7.24,
+      "tighten_sla": 5.16,
+      "eesm_nom_async": 3.77,
+      "eesm_bler20_sla": 5.94
+    },
+    "vs_Linear46_CPPO_BestVal": {
+      "nom_sla": 0.0,
+      "nom_async": 1.12,
+      "stress3_sla": 0.78,
+      "tighten_sla": -0.16,
+      "eesm_nom_async": 1.53,
+      "eesm_bler20_sla": 5.16
+    },
+    "vs_NoVQ_lam6_Raw": {
+      "nom_sla": 0.31,
+      "nom_async": 8.28,
+      "stress3_sla": 11.35,
+      "tighten_sla": 1.88,
+      "eesm_nom_async": 7.0,
+      "eesm_bler20_sla": 72.66
+    },
+    "vs_PredVQ_v8_Adapt": {
+      "nom_sla": -0.16,
+      "nom_async": -0.67,
+      "stress3_sla": 1.2,
+      "tighten_sla": 6.41,
+      "eesm_nom_async": 8.79,
+      "eesm_bler20_sla": -1.88
+    },
+    "vs_Lyap_CPPO_PID_BestVal": {
+      "nom_sla": 0.62,
+      "nom_async": 3.64,
+      "stress3_sla": 11.15,
+      "tighten_sla": 15.31,
+      "eesm_nom_async": 3.26,
+      "eesm_bler20_sla": 36.56
+    },
+    "vs_Lyap_CPPO_PID_FinalIter": {
+      "nom_sla": 0.16,
+      "nom_async": 6.6,
+      "stress3_sla": 4.58,
+      "tighten_sla": 5.0,
+      "eesm_nom_async": 4.35,
+      "eesm_bler20_sla": 32.5
+    }
+  },
+  "cpp17_cross_stack_dev64": {
+    "cpp_16ue_nom": {
+      "PredVQ_v9_1_Orig_Adapt": {
+        "sla_pct": 100.0,
+        "async_pct": 70.43,
+        "sla_sd_pp": 0.0,
+        "async_sd_pp": 1.3
+      },
+      "PredVQ_v9_1_IndepRetrain_Adapt": {
+        "sla_pct": 100.0,
+        "async_pct": 71.25,
+        "sla_sd_pp": 0.0,
+        "async_sd_pp": 1.88
+      },
+      "PredVQ_v9_1_IndepRetrain_FinalIter": {
+        "sla_pct": 100.0,
+        "async_pct": 71.33,
+        "sla_sd_pp": 0.0,
+        "async_sd_pp": 1.86
+      }
+    },
+    "cpp_16ue_plc_heavy": {
+      "PredVQ_v9_1_Orig_Adapt": {
+        "sla_pct": 97.66,
+        "async_pct": 50.11,
+        "sla_sd_pp": 2.36,
+        "async_sd_pp": 1.39
+      },
+      "PredVQ_v9_1_IndepRetrain_Adapt": {
+        "sla_pct": 98.28,
+        "async_pct": 50.98,
+        "sla_sd_pp": 1.37,
+        "async_sd_pp": 2.55
+      },
+      "PredVQ_v9_1_IndepRetrain_FinalIter": {
+        "sla_pct": 98.44,
+        "async_pct": 50.86,
+        "sla_sd_pp": 1.47,
+        "async_sd_pp": 2.62
+      }
+    },
+    "cpp_16ue_eesm_bler20": {
+      "PredVQ_v9_1_Orig_Adapt": {
+        "sla_pct": 76.41,
+        "async_pct": 27.26,
+        "sla_sd_pp": 5.13,
+        "async_sd_pp": 1.72
+      },
+      "PredVQ_v9_1_IndepRetrain_Adapt": {
+        "sla_pct": 74.69,
+        "async_pct": 28.14,
+        "sla_sd_pp": 4.93,
+        "async_sd_pp": 1.86
+      },
+      "PredVQ_v9_1_IndepRetrain_FinalIter": {
+        "sla_pct": 75.94,
+        "async_pct": 28.38,
+        "sla_sd_pp": 3.7,
+        "async_sd_pp": 1.69
+      }
+    }
+  },
+  "joint_16const_random_20pct_perturbation_64draws": {
+    "n_constants_simultaneously_perturbed": 16,
+    "n_random_draws": 64,
+    "rng_seed": 20261210,
+    "wilks_p95_coverage_prob": 0.9625,
+    "distribution": "Independent Uniform[0.80, 1.20]^16 across all 16 fixed deployment constants simultaneously",
+    "max_abs_deltas_pp": {
+      "max_abs_nom_sla_delta_pp": 0.0,
+      "max_abs_nom_async_delta_pp": 0.21,
+      "max_abs_stress3_sla_delta_pp": 0.68,
+      "max_abs_tighten_sla_delta_pp": 3.12,
+      "max_abs_eesm_nom_async_delta_pp": 0.49,
+      "max_abs_eesm_bler20_sla_delta_pp": 2.5
+    },
+    "p95_abs_deltas_pp": {
+      "p95_abs_nom_sla_delta_pp": 0.0,
+      "p95_abs_nom_async_delta_pp": 0.17,
+      "p95_abs_stress3_sla_delta_pp": 0.57,
+      "p95_abs_tighten_sla_delta_pp": 2.34,
+      "p95_abs_eesm_nom_async_delta_pp": 0.38,
+      "p95_abs_eesm_bler20_sla_delta_pp": 1.56
+    },
+    "mean_abs_deltas_pp": {
+      "mean_abs_nom_sla_delta_pp": 0.0,
+      "mean_abs_nom_async_delta_pp": 0.07,
+      "mean_abs_stress3_sla_delta_pp": 0.24,
+      "mean_abs_tighten_sla_delta_pp": 0.7,
+      "mean_abs_eesm_nom_async_delta_pp": 0.16,
+      "mean_abs_eesm_bler20_sla_delta_pp": 0.72
+    },
+    "min_pct_across_draws": {
+      "nom_sla": 99.95,
+      "nom_async": 76.5,
+      "stress3_sla": 92.45,
+      "tighten_sla": 88.59,
+      "eesm_nom_async": 67.53,
+      "eesm_bler20_sla": 76.72
+    },
+    "max_pct_across_draws": {
+      "nom_sla": 99.95,
+      "nom_async": 76.79,
+      "stress3_sla": 93.7,
+      "tighten_sla": 92.19,
+      "eesm_nom_async": 68.17,
+      "eesm_bler20_sla": 80.47
+    },
+    "same_slice_comparator_margins_pp": {
+      "vs_Linear46_CEM": {
+        "base_v91_minus_comp_pp": {
+          "nom_sla": 1.51,
+          "nom_async": 3.48,
+          "stress3_sla": 7.81,
+          "tighten_sla": 5.62,
+          "eesm_nom_async": 4.17,
+          "eesm_bler20_sla": 5.31
+        },
+        "worst_joint64_v91_minus_comp_pp": {
+          "nom_sla": 1.51,
+          "nom_async": 3.27,
+          "stress3_sla": 7.14,
+          "tighten_sla": 2.5,
+          "eesm_nom_async": 3.68,
+          "eesm_bler20_sla": 4.06
+        },
+        "n_joint64_positive_margins": {
+          "nom_sla": 64,
+          "nom_async": 64,
+          "stress3_sla": 64,
+          "tighten_sla": 64,
+          "eesm_nom_async": 64,
+          "eesm_bler20_sla": 64
+        }
+      },
+      "vs_Linear46_CPPO_BestVal": {
+        "base_v91_minus_comp_pp": {
+          "nom_sla": 0.21,
+          "nom_async": 1.65,
+          "stress3_sla": 1.35,
+          "tighten_sla": 0.31,
+          "eesm_nom_async": 1.93,
+          "eesm_bler20_sla": 4.53
+        },
+        "worst_joint64_v91_minus_comp_pp": {
+          "nom_sla": 0.21,
+          "nom_async": 1.44,
+          "stress3_sla": 0.68,
+          "tighten_sla": -2.81,
+          "eesm_nom_async": 1.44,
+          "eesm_bler20_sla": 3.28
+        },
+        "n_joint64_positive_margins": {
+          "nom_sla": 64,
+          "nom_async": 64,
+          "stress3_sla": 64,
+          "tighten_sla": 32,
+          "eesm_nom_async": 64,
+          "eesm_bler20_sla": 64
+        }
+      },
+      "vs_NoVQ_lam6_Raw": {
+        "base_v91_minus_comp_pp": {
+          "nom_sla": 0.52,
+          "nom_async": 8.8,
+          "stress3_sla": 11.93,
+          "tighten_sla": 2.34,
+          "eesm_nom_async": 7.4,
+          "eesm_bler20_sla": 72.03
+        },
+        "worst_joint64_v91_minus_comp_pp": {
+          "nom_sla": 0.52,
+          "nom_async": 8.59,
+          "stress3_sla": 11.25,
+          "tighten_sla": -0.78,
+          "eesm_nom_async": 6.91,
+          "eesm_bler20_sla": 70.78
+        },
+        "n_joint64_positive_margins": {
+          "nom_sla": 64,
+          "nom_async": 64,
+          "stress3_sla": 64,
+          "tighten_sla": 60,
+          "eesm_nom_async": 64,
+          "eesm_bler20_sla": 64
+        }
+      },
+      "vs_PredVQ_v8_Adapt": {
+        "base_v91_minus_comp_pp": {
+          "nom_sla": 0.05,
+          "nom_async": -0.14,
+          "stress3_sla": 1.77,
+          "tighten_sla": 6.88,
+          "eesm_nom_async": 9.2,
+          "eesm_bler20_sla": -2.5
+        },
+        "worst_joint64_v91_minus_comp_pp": {
+          "nom_sla": 0.05,
+          "nom_async": -0.35,
+          "stress3_sla": 1.09,
+          "tighten_sla": 3.75,
+          "eesm_nom_async": 8.7,
+          "eesm_bler20_sla": -3.75
+        },
+        "n_joint64_positive_margins": {
+          "nom_sla": 64,
+          "nom_async": 0,
+          "stress3_sla": 64,
+          "tighten_sla": 64,
+          "eesm_nom_async": 64,
+          "eesm_bler20_sla": 0
+        }
+      },
+      "vs_Lyap_CPPO_PID_BestVal": {
+        "base_v91_minus_comp_pp": {
+          "nom_sla": 0.83,
+          "nom_async": 4.17,
+          "stress3_sla": 11.72,
+          "tighten_sla": 15.78,
+          "eesm_nom_async": 3.66,
+          "eesm_bler20_sla": 35.94
+        },
+        "worst_joint64_v91_minus_comp_pp": {
+          "nom_sla": 0.83,
+          "nom_async": 3.96,
+          "stress3_sla": 11.04,
+          "tighten_sla": 12.66,
+          "eesm_nom_async": 3.17,
+          "eesm_bler20_sla": 34.69
+        },
+        "n_joint64_positive_margins": {
+          "nom_sla": 64,
+          "nom_async": 64,
+          "stress3_sla": 64,
+          "tighten_sla": 64,
+          "eesm_nom_async": 64,
+          "eesm_bler20_sla": 64
+        }
+      },
+      "vs_Lyap_CPPO_PID_FinalIter": {
+        "base_v91_minus_comp_pp": {
+          "nom_sla": 0.36,
+          "nom_async": 7.12,
+          "stress3_sla": 5.16,
+          "tighten_sla": 5.47,
+          "eesm_nom_async": 4.76,
+          "eesm_bler20_sla": 31.87
+        },
+        "worst_joint64_v91_minus_comp_pp": {
+          "nom_sla": 0.36,
+          "nom_async": 6.91,
+          "stress3_sla": 4.48,
+          "tighten_sla": 2.34,
+          "eesm_nom_async": 4.27,
+          "eesm_bler20_sla": 30.62
+        },
+        "n_joint64_positive_margins": {
+          "nom_sla": 64,
+          "nom_async": 64,
+          "stress3_sla": 64,
+          "tighten_sla": 64,
+          "eesm_nom_async": 64,
+          "eesm_bler20_sla": 64
+        }
+      }
+    },
+    "draws": {
+      "JointRand20_d00": {
+        "multipliers": {
+          "cusum_h": 1.1328,
+          "cusum_max": 0.9203,
+          "avg_la_thresh_db": 0.9882,
+          "vt_la_thresh_db": 1.0749,
+          "debt_risk_deadband": 0.9666,
+          "budget_r_safe": 0.914,
+          "budget_frac_start": 1.1205,
+          "budget_frac_span": 1.0171,
+          "contract_weight_exp": 0.852,
+          "pert_coef": 1.1779,
+          "eta_pred": 1.0873,
+          "cusum_slope": 0.8661,
+          "avg_la_gain": 1.0187,
+          "vt_la_gain": 1.0304,
+          "debt_risk_coef": 1.0014,
+          "budget_lin_gain": 1.1378
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.78,
+          "stress3_sla": 92.76,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 68.01,
+          "eesm_bler20_sla": 76.72
+        }
+      },
+      "JointRand20_d01": {
+        "multipliers": {
+          "cusum_h": 1.0619,
+          "cusum_max": 0.8981,
+          "avg_la_thresh_db": 0.9869,
+          "vt_la_thresh_db": 0.9347,
+          "debt_risk_deadband": 0.9905,
+          "budget_r_safe": 0.8025,
+          "budget_frac_start": 1.0271,
+          "budget_frac_span": 0.9289,
+          "contract_weight_exp": 0.911,
+          "pert_coef": 0.9292,
+          "eta_pred": 0.9613,
+          "cusum_slope": 0.814,
+          "avg_la_gain": 1.1175,
+          "vt_la_gain": 1.038,
+          "debt_risk_coef": 0.8895,
+          "budget_lin_gain": 0.8793
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.76,
+          "stress3_sla": 92.76,
+          "tighten_sla": 88.59,
+          "eesm_nom_async": 67.94,
+          "eesm_bler20_sla": 78.28
+        }
+      },
+      "JointRand20_d02": {
+        "multipliers": {
+          "cusum_h": 0.8469,
+          "cusum_max": 0.9071,
+          "avg_la_thresh_db": 0.9386,
+          "vt_la_thresh_db": 0.9062,
+          "debt_risk_deadband": 1.1506,
+          "budget_r_safe": 0.8064,
+          "budget_frac_start": 0.989,
+          "budget_frac_span": 0.9646,
+          "contract_weight_exp": 0.8782,
+          "pert_coef": 0.8074,
+          "eta_pred": 1.0947,
+          "cusum_slope": 0.9976,
+          "avg_la_gain": 0.8401,
+          "vt_la_gain": 0.846,
+          "debt_risk_coef": 0.9305,
+          "budget_lin_gain": 1.182
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.62,
+          "stress3_sla": 93.33,
+          "tighten_sla": 89.22,
+          "eesm_nom_async": 67.91,
+          "eesm_bler20_sla": 79.38
+        }
+      },
+      "JointRand20_d03": {
+        "multipliers": {
+          "cusum_h": 0.8224,
+          "cusum_max": 1.1754,
+          "avg_la_thresh_db": 1.0507,
+          "vt_la_thresh_db": 0.8832,
+          "debt_risk_deadband": 1.0224,
+          "budget_r_safe": 1.0948,
+          "budget_frac_start": 1.1603,
+          "budget_frac_span": 1.132,
+          "contract_weight_exp": 0.8976,
+          "pert_coef": 0.8927,
+          "eta_pred": 1.078,
+          "cusum_slope": 0.9988,
+          "avg_la_gain": 0.857,
+          "vt_la_gain": 1.0497,
+          "debt_risk_coef": 0.9832,
+          "budget_lin_gain": 1.0857
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.58,
+          "stress3_sla": 93.28,
+          "tighten_sla": 91.88,
+          "eesm_nom_async": 67.92,
+          "eesm_bler20_sla": 78.59
+        }
+      },
+      "JointRand20_d04": {
+        "multipliers": {
+          "cusum_h": 0.8785,
+          "cusum_max": 0.8918,
+          "avg_la_thresh_db": 1.0784,
+          "vt_la_thresh_db": 1.1757,
+          "debt_risk_deadband": 0.887,
+          "budget_r_safe": 0.9475,
+          "budget_frac_start": 0.9583,
+          "budget_frac_span": 0.9606,
+          "contract_weight_exp": 1.1984,
+          "pert_coef": 0.9214,
+          "eta_pred": 0.9407,
+          "cusum_slope": 1.0169,
+          "avg_la_gain": 0.8683,
+          "vt_la_gain": 0.865,
+          "debt_risk_coef": 0.8203,
+          "budget_lin_gain": 1.1662
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.64,
+          "stress3_sla": 93.49,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 68.06,
+          "eesm_bler20_sla": 77.5
+        }
+      },
+      "JointRand20_d05": {
+        "multipliers": {
+          "cusum_h": 1.1856,
+          "cusum_max": 1.1027,
+          "avg_la_thresh_db": 0.9571,
+          "vt_la_thresh_db": 1.1306,
+          "debt_risk_deadband": 0.9541,
+          "budget_r_safe": 0.9408,
+          "budget_frac_start": 1.039,
+          "budget_frac_span": 0.9129,
+          "contract_weight_exp": 0.925,
+          "pert_coef": 0.9022,
+          "eta_pred": 1.1007,
+          "cusum_slope": 1.1214,
+          "avg_la_gain": 0.8462,
+          "vt_la_gain": 0.9271,
+          "debt_risk_coef": 1.1058,
+          "budget_lin_gain": 0.8296
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.77,
+          "stress3_sla": 92.97,
+          "tighten_sla": 90.47,
+          "eesm_nom_async": 68.01,
+          "eesm_bler20_sla": 78.12
+        }
+      },
+      "JointRand20_d06": {
+        "multipliers": {
+          "cusum_h": 0.9785,
+          "cusum_max": 1.1272,
+          "avg_la_thresh_db": 0.9533,
+          "vt_la_thresh_db": 1.1775,
+          "debt_risk_deadband": 0.9606,
+          "budget_r_safe": 1.1043,
+          "budget_frac_start": 1.1347,
+          "budget_frac_span": 1.082,
+          "contract_weight_exp": 0.8292,
+          "pert_coef": 0.9909,
+          "eta_pred": 1.0287,
+          "cusum_slope": 0.9192,
+          "avg_la_gain": 0.8385,
+          "vt_la_gain": 0.8493,
+          "debt_risk_coef": 0.8586,
+          "budget_lin_gain": 0.91
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.68,
+          "stress3_sla": 93.33,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 68.04,
+          "eesm_bler20_sla": 77.19
+        }
+      },
+      "JointRand20_d07": {
+        "multipliers": {
+          "cusum_h": 0.9781,
+          "cusum_max": 0.9851,
+          "avg_la_thresh_db": 1.1155,
+          "vt_la_thresh_db": 0.806,
+          "debt_risk_deadband": 1.1405,
+          "budget_r_safe": 0.9178,
+          "budget_frac_start": 1.0852,
+          "budget_frac_span": 0.9974,
+          "contract_weight_exp": 0.8436,
+          "pert_coef": 0.8309,
+          "eta_pred": 1.034,
+          "cusum_slope": 1.1711,
+          "avg_la_gain": 0.8518,
+          "vt_la_gain": 1.0491,
+          "debt_risk_coef": 0.8172,
+          "budget_lin_gain": 1.071
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.7,
+          "stress3_sla": 93.18,
+          "tighten_sla": 90.47,
+          "eesm_nom_async": 67.9,
+          "eesm_bler20_sla": 78.75
+        }
+      },
+      "JointRand20_d08": {
+        "multipliers": {
+          "cusum_h": 1.0284,
+          "cusum_max": 1.1494,
+          "avg_la_thresh_db": 0.8616,
+          "vt_la_thresh_db": 1.1674,
+          "debt_risk_deadband": 1.1416,
+          "budget_r_safe": 1.1001,
+          "budget_frac_start": 1.0026,
+          "budget_frac_span": 0.9237,
+          "contract_weight_exp": 0.9992,
+          "pert_coef": 0.9099,
+          "eta_pred": 0.908,
+          "cusum_slope": 1.1739,
+          "avg_la_gain": 1.0678,
+          "vt_la_gain": 1.0673,
+          "debt_risk_coef": 1.1345,
+          "budget_lin_gain": 1.1752
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.7,
+          "stress3_sla": 93.07,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.89,
+          "eesm_bler20_sla": 79.22
+        }
+      },
+      "JointRand20_d09": {
+        "multipliers": {
+          "cusum_h": 1.0644,
+          "cusum_max": 0.9369,
+          "avg_la_thresh_db": 1.1631,
+          "vt_la_thresh_db": 0.9046,
+          "debt_risk_deadband": 0.8497,
+          "budget_r_safe": 0.8953,
+          "budget_frac_start": 1.1378,
+          "budget_frac_span": 1.196,
+          "contract_weight_exp": 0.8698,
+          "pert_coef": 1.1069,
+          "eta_pred": 1.084,
+          "cusum_slope": 0.8019,
+          "avg_la_gain": 1.117,
+          "vt_la_gain": 1.1354,
+          "debt_risk_coef": 0.9395,
+          "budget_lin_gain": 0.8544
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.74,
+          "stress3_sla": 93.02,
+          "tighten_sla": 90.16,
+          "eesm_nom_async": 67.84,
+          "eesm_bler20_sla": 78.28
+        }
+      },
+      "JointRand20_d10": {
+        "multipliers": {
+          "cusum_h": 0.8066,
+          "cusum_max": 0.8195,
+          "avg_la_thresh_db": 0.8173,
+          "vt_la_thresh_db": 0.9141,
+          "debt_risk_deadband": 1.0449,
+          "budget_r_safe": 1.1143,
+          "budget_frac_start": 1.019,
+          "budget_frac_span": 1.1469,
+          "contract_weight_exp": 1.019,
+          "pert_coef": 0.959,
+          "eta_pred": 1.1527,
+          "cusum_slope": 1.0594,
+          "avg_la_gain": 0.974,
+          "vt_la_gain": 0.9504,
+          "debt_risk_coef": 1.1651,
+          "budget_lin_gain": 1.0387
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.6,
+          "stress3_sla": 93.28,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.73,
+          "eesm_bler20_sla": 78.44
+        }
+      },
+      "JointRand20_d11": {
+        "multipliers": {
+          "cusum_h": 0.8297,
+          "cusum_max": 0.8701,
+          "avg_la_thresh_db": 0.9245,
+          "vt_la_thresh_db": 0.8559,
+          "debt_risk_deadband": 1.1794,
+          "budget_r_safe": 1.1407,
+          "budget_frac_start": 0.9784,
+          "budget_frac_span": 0.8291,
+          "contract_weight_exp": 1.0502,
+          "pert_coef": 0.8119,
+          "eta_pred": 1.0513,
+          "cusum_slope": 0.8722,
+          "avg_la_gain": 0.9135,
+          "vt_la_gain": 0.9074,
+          "debt_risk_coef": 1.1386,
+          "budget_lin_gain": 1.0305
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.64,
+          "stress3_sla": 93.12,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.73,
+          "eesm_bler20_sla": 78.59
+        }
+      },
+      "JointRand20_d12": {
+        "multipliers": {
+          "cusum_h": 1.0533,
+          "cusum_max": 0.8432,
+          "avg_la_thresh_db": 1.0194,
+          "vt_la_thresh_db": 0.8753,
+          "debt_risk_deadband": 0.9138,
+          "budget_r_safe": 0.8205,
+          "budget_frac_start": 1.1222,
+          "budget_frac_span": 0.8771,
+          "contract_weight_exp": 1.1526,
+          "pert_coef": 0.8029,
+          "eta_pred": 1.154,
+          "cusum_slope": 1.1048,
+          "avg_la_gain": 1.1753,
+          "vt_la_gain": 0.8506,
+          "debt_risk_coef": 1.1274,
+          "budget_lin_gain": 0.8493
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.77,
+          "stress3_sla": 92.6,
+          "tighten_sla": 89.53,
+          "eesm_nom_async": 68.01,
+          "eesm_bler20_sla": 78.12
+        }
+      },
+      "JointRand20_d13": {
+        "multipliers": {
+          "cusum_h": 0.9346,
+          "cusum_max": 0.9945,
+          "avg_la_thresh_db": 1.1139,
+          "vt_la_thresh_db": 1.0889,
+          "debt_risk_deadband": 0.8607,
+          "budget_r_safe": 0.9801,
+          "budget_frac_start": 1.1302,
+          "budget_frac_span": 1.0617,
+          "contract_weight_exp": 1.1036,
+          "pert_coef": 1.0117,
+          "eta_pred": 1.042,
+          "cusum_slope": 1.1333,
+          "avg_la_gain": 0.8059,
+          "vt_la_gain": 1.1917,
+          "debt_risk_coef": 1.1943,
+          "budget_lin_gain": 1.1351
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.65,
+          "stress3_sla": 93.49,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 68.11,
+          "eesm_bler20_sla": 78.28
+        }
+      },
+      "JointRand20_d14": {
+        "multipliers": {
+          "cusum_h": 0.8719,
+          "cusum_max": 0.8297,
+          "avg_la_thresh_db": 1.1694,
+          "vt_la_thresh_db": 0.8128,
+          "debt_risk_deadband": 0.9898,
+          "budget_r_safe": 1.1334,
+          "budget_frac_start": 0.8741,
+          "budget_frac_span": 0.8374,
+          "contract_weight_exp": 1.1838,
+          "pert_coef": 0.9331,
+          "eta_pred": 0.9513,
+          "cusum_slope": 1.1534,
+          "avg_la_gain": 0.8976,
+          "vt_la_gain": 0.9054,
+          "debt_risk_coef": 0.9783,
+          "budget_lin_gain": 0.8698
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.59,
+          "stress3_sla": 93.07,
+          "tighten_sla": 91.88,
+          "eesm_nom_async": 67.66,
+          "eesm_bler20_sla": 78.44
+        }
+      },
+      "JointRand20_d15": {
+        "multipliers": {
+          "cusum_h": 0.9915,
+          "cusum_max": 1.0721,
+          "avg_la_thresh_db": 0.9481,
+          "vt_la_thresh_db": 0.8086,
+          "debt_risk_deadband": 0.8396,
+          "budget_r_safe": 1.1722,
+          "budget_frac_start": 1.1678,
+          "budget_frac_span": 0.8534,
+          "contract_weight_exp": 0.818,
+          "pert_coef": 0.9679,
+          "eta_pred": 1.116,
+          "cusum_slope": 0.8089,
+          "avg_la_gain": 0.8236,
+          "vt_la_gain": 1.0087,
+          "debt_risk_coef": 1.0611,
+          "budget_lin_gain": 1.0284
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.7,
+          "stress3_sla": 93.23,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.73,
+          "eesm_bler20_sla": 80.47
+        }
+      },
+      "JointRand20_d16": {
+        "multipliers": {
+          "cusum_h": 0.9021,
+          "cusum_max": 1.0533,
+          "avg_la_thresh_db": 0.9452,
+          "vt_la_thresh_db": 1.0727,
+          "debt_risk_deadband": 1.0761,
+          "budget_r_safe": 0.9425,
+          "budget_frac_start": 0.8938,
+          "budget_frac_span": 1.1926,
+          "contract_weight_exp": 1.0896,
+          "pert_coef": 1.1553,
+          "eta_pred": 1.048,
+          "cusum_slope": 1.1032,
+          "avg_la_gain": 1.0944,
+          "vt_la_gain": 1.1017,
+          "debt_risk_coef": 1.1929,
+          "budget_lin_gain": 1.0394
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.58,
+          "stress3_sla": 93.7,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 67.82,
+          "eesm_bler20_sla": 78.44
+        }
+      },
+      "JointRand20_d17": {
+        "multipliers": {
+          "cusum_h": 0.8931,
+          "cusum_max": 0.9048,
+          "avg_la_thresh_db": 1.1522,
+          "vt_la_thresh_db": 0.8199,
+          "debt_risk_deadband": 1.0419,
+          "budget_r_safe": 0.9232,
+          "budget_frac_start": 1.1064,
+          "budget_frac_span": 1.1306,
+          "contract_weight_exp": 1.1768,
+          "pert_coef": 0.9683,
+          "eta_pred": 0.904,
+          "cusum_slope": 0.9345,
+          "avg_la_gain": 1.1416,
+          "vt_la_gain": 1.0024,
+          "debt_risk_coef": 0.9722,
+          "budget_lin_gain": 0.8615
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.66,
+          "stress3_sla": 93.44,
+          "tighten_sla": 90.78,
+          "eesm_nom_async": 67.82,
+          "eesm_bler20_sla": 78.12
+        }
+      },
+      "JointRand20_d18": {
+        "multipliers": {
+          "cusum_h": 0.949,
+          "cusum_max": 1.1279,
+          "avg_la_thresh_db": 1.0411,
+          "vt_la_thresh_db": 1.1923,
+          "debt_risk_deadband": 0.9317,
+          "budget_r_safe": 0.8736,
+          "budget_frac_start": 1.1783,
+          "budget_frac_span": 1.1251,
+          "contract_weight_exp": 0.8638,
+          "pert_coef": 1.1713,
+          "eta_pred": 0.9367,
+          "cusum_slope": 1.1534,
+          "avg_la_gain": 0.9366,
+          "vt_la_gain": 1.1937,
+          "debt_risk_coef": 1.0702,
+          "budget_lin_gain": 1.1811
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.64,
+          "stress3_sla": 93.39,
+          "tighten_sla": 90.62,
+          "eesm_nom_async": 68.07,
+          "eesm_bler20_sla": 78.91
+        }
+      },
+      "JointRand20_d19": {
+        "multipliers": {
+          "cusum_h": 0.9397,
+          "cusum_max": 0.9757,
+          "avg_la_thresh_db": 1.0287,
+          "vt_la_thresh_db": 0.8777,
+          "debt_risk_deadband": 0.8469,
+          "budget_r_safe": 1.1389,
+          "budget_frac_start": 1.1412,
+          "budget_frac_span": 0.9283,
+          "contract_weight_exp": 1.0746,
+          "pert_coef": 1.1154,
+          "eta_pred": 0.8113,
+          "cusum_slope": 1.0316,
+          "avg_la_gain": 1.1636,
+          "vt_la_gain": 0.9709,
+          "debt_risk_coef": 1.0294,
+          "budget_lin_gain": 0.8573
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.66,
+          "stress3_sla": 93.49,
+          "tighten_sla": 91.88,
+          "eesm_nom_async": 67.92,
+          "eesm_bler20_sla": 79.06
+        }
+      },
+      "JointRand20_d20": {
+        "multipliers": {
+          "cusum_h": 0.9418,
+          "cusum_max": 0.9355,
+          "avg_la_thresh_db": 0.8726,
+          "vt_la_thresh_db": 1.1497,
+          "debt_risk_deadband": 0.8006,
+          "budget_r_safe": 1.0697,
+          "budget_frac_start": 0.8671,
+          "budget_frac_span": 1.0017,
+          "contract_weight_exp": 0.8194,
+          "pert_coef": 1.1499,
+          "eta_pred": 0.946,
+          "cusum_slope": 0.9389,
+          "avg_la_gain": 1.0835,
+          "vt_la_gain": 1.1532,
+          "debt_risk_coef": 1.008,
+          "budget_lin_gain": 0.9074
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.54,
+          "stress3_sla": 93.39,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 67.66,
+          "eesm_bler20_sla": 77.81
+        }
+      },
+      "JointRand20_d21": {
+        "multipliers": {
+          "cusum_h": 0.9046,
+          "cusum_max": 0.8488,
+          "avg_la_thresh_db": 0.9669,
+          "vt_la_thresh_db": 0.8148,
+          "debt_risk_deadband": 1.121,
+          "budget_r_safe": 1.0213,
+          "budget_frac_start": 0.9722,
+          "budget_frac_span": 1.1246,
+          "contract_weight_exp": 0.9218,
+          "pert_coef": 0.9285,
+          "eta_pred": 0.8873,
+          "cusum_slope": 1.1891,
+          "avg_la_gain": 1.0081,
+          "vt_la_gain": 0.8255,
+          "debt_risk_coef": 1.1375,
+          "budget_lin_gain": 0.8089
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.65,
+          "stress3_sla": 93.28,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 67.75,
+          "eesm_bler20_sla": 79.69
+        }
+      },
+      "JointRand20_d22": {
+        "multipliers": {
+          "cusum_h": 0.8588,
+          "cusum_max": 0.9433,
+          "avg_la_thresh_db": 0.9184,
+          "vt_la_thresh_db": 1.1091,
+          "debt_risk_deadband": 0.9275,
+          "budget_r_safe": 0.8691,
+          "budget_frac_start": 0.9447,
+          "budget_frac_span": 0.908,
+          "contract_weight_exp": 0.97,
+          "pert_coef": 1.1492,
+          "eta_pred": 1.0893,
+          "cusum_slope": 1.1936,
+          "avg_la_gain": 1.1992,
+          "vt_la_gain": 0.9188,
+          "debt_risk_coef": 0.99,
+          "budget_lin_gain": 0.8681
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.56,
+          "stress3_sla": 93.59,
+          "tighten_sla": 90.16,
+          "eesm_nom_async": 67.9,
+          "eesm_bler20_sla": 78.59
+        }
+      },
+      "JointRand20_d23": {
+        "multipliers": {
+          "cusum_h": 0.8855,
+          "cusum_max": 1.0896,
+          "avg_la_thresh_db": 1.1127,
+          "vt_la_thresh_db": 0.9677,
+          "debt_risk_deadband": 0.9023,
+          "budget_r_safe": 0.804,
+          "budget_frac_start": 0.9181,
+          "budget_frac_span": 0.9694,
+          "contract_weight_exp": 0.8948,
+          "pert_coef": 1.1176,
+          "eta_pred": 0.8447,
+          "cusum_slope": 1.0973,
+          "avg_la_gain": 1.1179,
+          "vt_la_gain": 1.1071,
+          "debt_risk_coef": 1.0403,
+          "budget_lin_gain": 1.1264
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.55,
+          "stress3_sla": 93.54,
+          "tighten_sla": 89.38,
+          "eesm_nom_async": 67.85,
+          "eesm_bler20_sla": 79.06
+        }
+      },
+      "JointRand20_d24": {
+        "multipliers": {
+          "cusum_h": 0.8066,
+          "cusum_max": 0.9735,
+          "avg_la_thresh_db": 0.8458,
+          "vt_la_thresh_db": 0.9388,
+          "debt_risk_deadband": 0.9323,
+          "budget_r_safe": 1.0498,
+          "budget_frac_start": 0.8481,
+          "budget_frac_span": 0.9391,
+          "contract_weight_exp": 1.0146,
+          "pert_coef": 0.9413,
+          "eta_pred": 1.1213,
+          "cusum_slope": 1.0316,
+          "avg_la_gain": 0.9205,
+          "vt_la_gain": 0.8872,
+          "debt_risk_coef": 1.0745,
+          "budget_lin_gain": 1.0101
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.5,
+          "stress3_sla": 93.28,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 67.53,
+          "eesm_bler20_sla": 78.59
+        }
+      },
+      "JointRand20_d25": {
+        "multipliers": {
+          "cusum_h": 0.8471,
+          "cusum_max": 1.0081,
+          "avg_la_thresh_db": 0.9399,
+          "vt_la_thresh_db": 1.0105,
+          "debt_risk_deadband": 1.1355,
+          "budget_r_safe": 0.9959,
+          "budget_frac_start": 0.9136,
+          "budget_frac_span": 0.8549,
+          "contract_weight_exp": 0.8548,
+          "pert_coef": 1.0604,
+          "eta_pred": 0.8127,
+          "cusum_slope": 1.1012,
+          "avg_la_gain": 0.8619,
+          "vt_la_gain": 1.1933,
+          "debt_risk_coef": 0.892,
+          "budget_lin_gain": 1.0145
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.53,
+          "stress3_sla": 93.23,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 67.75,
+          "eesm_bler20_sla": 78.44
+        }
+      },
+      "JointRand20_d26": {
+        "multipliers": {
+          "cusum_h": 0.8662,
+          "cusum_max": 0.8035,
+          "avg_la_thresh_db": 0.9006,
+          "vt_la_thresh_db": 1.064,
+          "debt_risk_deadband": 0.9836,
+          "budget_r_safe": 0.9699,
+          "budget_frac_start": 0.824,
+          "budget_frac_span": 1.1677,
+          "contract_weight_exp": 1.1882,
+          "pert_coef": 1.0249,
+          "eta_pred": 0.876,
+          "cusum_slope": 1.0482,
+          "avg_la_gain": 0.9066,
+          "vt_la_gain": 0.8913,
+          "debt_risk_coef": 0.8754,
+          "budget_lin_gain": 1.1545
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.54,
+          "stress3_sla": 93.44,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 67.72,
+          "eesm_bler20_sla": 78.44
+        }
+      },
+      "JointRand20_d27": {
+        "multipliers": {
+          "cusum_h": 1.181,
+          "cusum_max": 1.1355,
+          "avg_la_thresh_db": 0.8307,
+          "vt_la_thresh_db": 1.0156,
+          "debt_risk_deadband": 1.1356,
+          "budget_r_safe": 1.0698,
+          "budget_frac_start": 0.9374,
+          "budget_frac_span": 0.8643,
+          "contract_weight_exp": 0.8288,
+          "pert_coef": 1.1826,
+          "eta_pred": 0.8567,
+          "cusum_slope": 1.0792,
+          "avg_la_gain": 0.8367,
+          "vt_la_gain": 0.9143,
+          "debt_risk_coef": 0.8475,
+          "budget_lin_gain": 0.839
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.73,
+          "stress3_sla": 93.23,
+          "tighten_sla": 91.88,
+          "eesm_nom_async": 67.68,
+          "eesm_bler20_sla": 78.75
+        }
+      },
+      "JointRand20_d28": {
+        "multipliers": {
+          "cusum_h": 1.1603,
+          "cusum_max": 0.8944,
+          "avg_la_thresh_db": 0.9535,
+          "vt_la_thresh_db": 0.9812,
+          "debt_risk_deadband": 1.1198,
+          "budget_r_safe": 1.1615,
+          "budget_frac_start": 1.039,
+          "budget_frac_span": 1.1529,
+          "contract_weight_exp": 1.0622,
+          "pert_coef": 0.9442,
+          "eta_pred": 0.8933,
+          "cusum_slope": 1.1054,
+          "avg_la_gain": 1.1827,
+          "vt_la_gain": 0.9312,
+          "debt_risk_coef": 1.0372,
+          "budget_lin_gain": 0.9891
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.79,
+          "stress3_sla": 92.45,
+          "tighten_sla": 92.19,
+          "eesm_nom_async": 67.87,
+          "eesm_bler20_sla": 79.06
+        }
+      },
+      "JointRand20_d29": {
+        "multipliers": {
+          "cusum_h": 1.1292,
+          "cusum_max": 0.9697,
+          "avg_la_thresh_db": 0.9504,
+          "vt_la_thresh_db": 1.0546,
+          "debt_risk_deadband": 0.8023,
+          "budget_r_safe": 0.9772,
+          "budget_frac_start": 0.8895,
+          "budget_frac_span": 1.0169,
+          "contract_weight_exp": 0.9994,
+          "pert_coef": 0.8443,
+          "eta_pred": 0.904,
+          "cusum_slope": 0.8441,
+          "avg_la_gain": 0.9538,
+          "vt_la_gain": 0.9886,
+          "debt_risk_coef": 0.96,
+          "budget_lin_gain": 0.8952
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.72,
+          "stress3_sla": 92.5,
+          "tighten_sla": 90.62,
+          "eesm_nom_async": 67.81,
+          "eesm_bler20_sla": 79.38
+        }
+      },
+      "JointRand20_d30": {
+        "multipliers": {
+          "cusum_h": 0.8692,
+          "cusum_max": 1.1332,
+          "avg_la_thresh_db": 0.9528,
+          "vt_la_thresh_db": 1.0584,
+          "debt_risk_deadband": 0.8619,
+          "budget_r_safe": 1.138,
+          "budget_frac_start": 1.0922,
+          "budget_frac_span": 1.1223,
+          "contract_weight_exp": 1.1166,
+          "pert_coef": 0.8778,
+          "eta_pred": 0.956,
+          "cusum_slope": 1.0231,
+          "avg_la_gain": 0.9865,
+          "vt_la_gain": 1.0685,
+          "debt_risk_coef": 0.8702,
+          "budget_lin_gain": 0.9436
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.63,
+          "stress3_sla": 93.44,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 67.99,
+          "eesm_bler20_sla": 78.59
+        }
+      },
+      "JointRand20_d31": {
+        "multipliers": {
+          "cusum_h": 0.8407,
+          "cusum_max": 0.875,
+          "avg_la_thresh_db": 0.8619,
+          "vt_la_thresh_db": 1.0801,
+          "debt_risk_deadband": 0.963,
+          "budget_r_safe": 0.8102,
+          "budget_frac_start": 0.8886,
+          "budget_frac_span": 0.806,
+          "contract_weight_exp": 0.8668,
+          "pert_coef": 1.1284,
+          "eta_pred": 0.9413,
+          "cusum_slope": 1.1554,
+          "avg_la_gain": 0.9648,
+          "vt_la_gain": 1.1502,
+          "debt_risk_coef": 0.8892,
+          "budget_lin_gain": 0.9891
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.52,
+          "stress3_sla": 93.54,
+          "tighten_sla": 89.38,
+          "eesm_nom_async": 67.66,
+          "eesm_bler20_sla": 77.34
+        }
+      },
+      "JointRand20_d32": {
+        "multipliers": {
+          "cusum_h": 0.9176,
+          "cusum_max": 1.1353,
+          "avg_la_thresh_db": 0.9656,
+          "vt_la_thresh_db": 0.8426,
+          "debt_risk_deadband": 0.8137,
+          "budget_r_safe": 1.0043,
+          "budget_frac_start": 0.955,
+          "budget_frac_span": 1.0409,
+          "contract_weight_exp": 0.8264,
+          "pert_coef": 1.0225,
+          "eta_pred": 1.0573,
+          "cusum_slope": 0.991,
+          "avg_la_gain": 0.9841,
+          "vt_la_gain": 0.9741,
+          "debt_risk_coef": 0.9551,
+          "budget_lin_gain": 0.9404
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.57,
+          "stress3_sla": 93.54,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 67.65,
+          "eesm_bler20_sla": 77.5
+        }
+      },
+      "JointRand20_d33": {
+        "multipliers": {
+          "cusum_h": 0.8347,
+          "cusum_max": 1.1767,
+          "avg_la_thresh_db": 0.8675,
+          "vt_la_thresh_db": 1.0567,
+          "debt_risk_deadband": 0.8726,
+          "budget_r_safe": 0.8203,
+          "budget_frac_start": 1.1803,
+          "budget_frac_span": 0.856,
+          "contract_weight_exp": 0.9406,
+          "pert_coef": 1.0842,
+          "eta_pred": 0.928,
+          "cusum_slope": 1.1128,
+          "avg_la_gain": 0.9859,
+          "vt_la_gain": 0.9068,
+          "debt_risk_coef": 0.9894,
+          "budget_lin_gain": 0.9657
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.57,
+          "stress3_sla": 93.59,
+          "tighten_sla": 89.53,
+          "eesm_nom_async": 67.94,
+          "eesm_bler20_sla": 78.28
+        }
+      },
+      "JointRand20_d34": {
+        "multipliers": {
+          "cusum_h": 0.9699,
+          "cusum_max": 1.144,
+          "avg_la_thresh_db": 0.9095,
+          "vt_la_thresh_db": 0.9681,
+          "debt_risk_deadband": 1.1738,
+          "budget_r_safe": 1.043,
+          "budget_frac_start": 0.9428,
+          "budget_frac_span": 1.0297,
+          "contract_weight_exp": 0.9326,
+          "pert_coef": 1.0686,
+          "eta_pred": 1.0367,
+          "cusum_slope": 0.9795,
+          "avg_la_gain": 1.0527,
+          "vt_la_gain": 1.1263,
+          "debt_risk_coef": 0.8992,
+          "budget_lin_gain": 0.8732
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.64,
+          "stress3_sla": 93.33,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 67.82,
+          "eesm_bler20_sla": 80.0
+        }
+      },
+      "JointRand20_d35": {
+        "multipliers": {
+          "cusum_h": 0.9794,
+          "cusum_max": 1.1845,
+          "avg_la_thresh_db": 0.8445,
+          "vt_la_thresh_db": 1.0465,
+          "debt_risk_deadband": 0.833,
+          "budget_r_safe": 1.1499,
+          "budget_frac_start": 0.8402,
+          "budget_frac_span": 1.1626,
+          "contract_weight_exp": 0.984,
+          "pert_coef": 0.898,
+          "eta_pred": 0.99,
+          "cusum_slope": 0.9873,
+          "avg_la_gain": 1.1889,
+          "vt_la_gain": 1.1007,
+          "debt_risk_coef": 0.9578,
+          "budget_lin_gain": 1.0406
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.6,
+          "stress3_sla": 93.12,
+          "tighten_sla": 91.88,
+          "eesm_nom_async": 67.72,
+          "eesm_bler20_sla": 78.75
+        }
+      },
+      "JointRand20_d36": {
+        "multipliers": {
+          "cusum_h": 1.1662,
+          "cusum_max": 1.1667,
+          "avg_la_thresh_db": 0.9613,
+          "vt_la_thresh_db": 0.9339,
+          "debt_risk_deadband": 0.8546,
+          "budget_r_safe": 1.1499,
+          "budget_frac_start": 1.0869,
+          "budget_frac_span": 0.9109,
+          "contract_weight_exp": 1.0514,
+          "pert_coef": 1.1653,
+          "eta_pred": 0.8507,
+          "cusum_slope": 0.8008,
+          "avg_la_gain": 0.9636,
+          "vt_la_gain": 1.1792,
+          "debt_risk_coef": 0.9889,
+          "budget_lin_gain": 0.92
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.76,
+          "stress3_sla": 93.18,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.95,
+          "eesm_bler20_sla": 79.22
+        }
+      },
+      "JointRand20_d37": {
+        "multipliers": {
+          "cusum_h": 1.0973,
+          "cusum_max": 0.9983,
+          "avg_la_thresh_db": 1.027,
+          "vt_la_thresh_db": 0.9131,
+          "debt_risk_deadband": 1.1677,
+          "budget_r_safe": 0.9909,
+          "budget_frac_start": 0.8348,
+          "budget_frac_span": 0.9843,
+          "contract_weight_exp": 0.9682,
+          "pert_coef": 0.9713,
+          "eta_pred": 0.846,
+          "cusum_slope": 1.142,
+          "avg_la_gain": 1.1229,
+          "vt_la_gain": 1.1863,
+          "debt_risk_coef": 0.8349,
+          "budget_lin_gain": 1.1322
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.65,
+          "stress3_sla": 93.18,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 67.64,
+          "eesm_bler20_sla": 79.53
+        }
+      },
+      "JointRand20_d38": {
+        "multipliers": {
+          "cusum_h": 1.0849,
+          "cusum_max": 1.1296,
+          "avg_la_thresh_db": 1.0289,
+          "vt_la_thresh_db": 0.8333,
+          "debt_risk_deadband": 1.0596,
+          "budget_r_safe": 1.0182,
+          "budget_frac_start": 0.8733,
+          "budget_frac_span": 0.8251,
+          "contract_weight_exp": 1.1794,
+          "pert_coef": 0.8806,
+          "eta_pred": 0.9393,
+          "cusum_slope": 1.1462,
+          "avg_la_gain": 0.8795,
+          "vt_la_gain": 1.0071,
+          "debt_risk_coef": 0.8962,
+          "budget_lin_gain": 0.8703
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.7,
+          "stress3_sla": 93.12,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 67.61,
+          "eesm_bler20_sla": 77.81
+        }
+      },
+      "JointRand20_d39": {
+        "multipliers": {
+          "cusum_h": 0.9809,
+          "cusum_max": 0.9455,
+          "avg_la_thresh_db": 0.9051,
+          "vt_la_thresh_db": 1.1163,
+          "debt_risk_deadband": 0.8835,
+          "budget_r_safe": 0.9949,
+          "budget_frac_start": 1.1281,
+          "budget_frac_span": 1.0437,
+          "contract_weight_exp": 1.0178,
+          "pert_coef": 0.9795,
+          "eta_pred": 0.9113,
+          "cusum_slope": 1.1644,
+          "avg_la_gain": 1.0395,
+          "vt_la_gain": 0.9769,
+          "debt_risk_coef": 1.0452,
+          "budget_lin_gain": 0.8595
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.69,
+          "stress3_sla": 93.23,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 68.06,
+          "eesm_bler20_sla": 77.66
+        }
+      },
+      "JointRand20_d40": {
+        "multipliers": {
+          "cusum_h": 1.081,
+          "cusum_max": 0.853,
+          "avg_la_thresh_db": 1.1346,
+          "vt_la_thresh_db": 0.9932,
+          "debt_risk_deadband": 1.1019,
+          "budget_r_safe": 1.0638,
+          "budget_frac_start": 1.1483,
+          "budget_frac_span": 0.9231,
+          "contract_weight_exp": 0.8036,
+          "pert_coef": 1.1297,
+          "eta_pred": 0.9173,
+          "cusum_slope": 1.0145,
+          "avg_la_gain": 1.0307,
+          "vt_la_gain": 1.1485,
+          "debt_risk_coef": 1.1554,
+          "budget_lin_gain": 1.0739
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.77,
+          "stress3_sla": 92.81,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 68.17,
+          "eesm_bler20_sla": 77.5
+        }
+      },
+      "JointRand20_d41": {
+        "multipliers": {
+          "cusum_h": 0.919,
+          "cusum_max": 1.1402,
+          "avg_la_thresh_db": 0.8094,
+          "vt_la_thresh_db": 1.0908,
+          "debt_risk_deadband": 0.9767,
+          "budget_r_safe": 0.9133,
+          "budget_frac_start": 1.1764,
+          "budget_frac_span": 0.8914,
+          "contract_weight_exp": 0.8642,
+          "pert_coef": 1.162,
+          "eta_pred": 0.892,
+          "cusum_slope": 1.1789,
+          "avg_la_gain": 0.9894,
+          "vt_la_gain": 1.1794,
+          "debt_risk_coef": 0.8828,
+          "budget_lin_gain": 0.92
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.64,
+          "stress3_sla": 93.7,
+          "tighten_sla": 91.09,
+          "eesm_nom_async": 67.78,
+          "eesm_bler20_sla": 78.28
+        }
+      },
+      "JointRand20_d42": {
+        "multipliers": {
+          "cusum_h": 0.9687,
+          "cusum_max": 0.8359,
+          "avg_la_thresh_db": 0.9812,
+          "vt_la_thresh_db": 1.1855,
+          "debt_risk_deadband": 0.9086,
+          "budget_r_safe": 0.874,
+          "budget_frac_start": 0.9757,
+          "budget_frac_span": 1.1726,
+          "contract_weight_exp": 0.9532,
+          "pert_coef": 0.8395,
+          "eta_pred": 1.0753,
+          "cusum_slope": 0.9999,
+          "avg_la_gain": 1.0743,
+          "vt_la_gain": 0.8168,
+          "debt_risk_coef": 0.8366,
+          "budget_lin_gain": 1.1657
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.71,
+          "stress3_sla": 92.92,
+          "tighten_sla": 90.31,
+          "eesm_nom_async": 68.01,
+          "eesm_bler20_sla": 78.75
+        }
+      },
+      "JointRand20_d43": {
+        "multipliers": {
+          "cusum_h": 1.046,
+          "cusum_max": 0.9592,
+          "avg_la_thresh_db": 1.0073,
+          "vt_la_thresh_db": 0.8037,
+          "debt_risk_deadband": 1.1872,
+          "budget_r_safe": 0.9357,
+          "budget_frac_start": 0.8184,
+          "budget_frac_span": 1.1954,
+          "contract_weight_exp": 1.0554,
+          "pert_coef": 1.1739,
+          "eta_pred": 0.8367,
+          "cusum_slope": 0.8149,
+          "avg_la_gain": 0.8176,
+          "vt_la_gain": 0.971,
+          "debt_risk_coef": 0.9455,
+          "budget_lin_gain": 1.0258
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.62,
+          "stress3_sla": 93.39,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 67.61,
+          "eesm_bler20_sla": 79.06
+        }
+      },
+      "JointRand20_d44": {
+        "multipliers": {
+          "cusum_h": 1.1072,
+          "cusum_max": 1.1566,
+          "avg_la_thresh_db": 1.0796,
+          "vt_la_thresh_db": 0.9663,
+          "debt_risk_deadband": 1.1979,
+          "budget_r_safe": 0.8634,
+          "budget_frac_start": 0.8671,
+          "budget_frac_span": 1.1974,
+          "contract_weight_exp": 1.0186,
+          "pert_coef": 0.9186,
+          "eta_pred": 0.9607,
+          "cusum_slope": 1.0187,
+          "avg_la_gain": 0.9699,
+          "vt_la_gain": 0.8456,
+          "debt_risk_coef": 0.9389,
+          "budget_lin_gain": 0.9304
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.72,
+          "stress3_sla": 92.97,
+          "tighten_sla": 90.31,
+          "eesm_nom_async": 68.09,
+          "eesm_bler20_sla": 77.34
+        }
+      },
+      "JointRand20_d45": {
+        "multipliers": {
+          "cusum_h": 1.1693,
+          "cusum_max": 0.9827,
+          "avg_la_thresh_db": 0.9014,
+          "vt_la_thresh_db": 0.999,
+          "debt_risk_deadband": 1.074,
+          "budget_r_safe": 0.8787,
+          "budget_frac_start": 1.0867,
+          "budget_frac_span": 1.0169,
+          "contract_weight_exp": 1.0162,
+          "pert_coef": 0.8924,
+          "eta_pred": 1.1827,
+          "cusum_slope": 0.8987,
+          "avg_la_gain": 0.8235,
+          "vt_la_gain": 0.9296,
+          "debt_risk_coef": 0.8332,
+          "budget_lin_gain": 1.0556
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.79,
+          "stress3_sla": 92.71,
+          "tighten_sla": 90.47,
+          "eesm_nom_async": 68.02,
+          "eesm_bler20_sla": 77.19
+        }
+      },
+      "JointRand20_d46": {
+        "multipliers": {
+          "cusum_h": 0.8789,
+          "cusum_max": 1.0463,
+          "avg_la_thresh_db": 0.8426,
+          "vt_la_thresh_db": 1.1497,
+          "debt_risk_deadband": 1.1392,
+          "budget_r_safe": 1.0775,
+          "budget_frac_start": 1.1238,
+          "budget_frac_span": 0.8809,
+          "contract_weight_exp": 1.157,
+          "pert_coef": 0.9811,
+          "eta_pred": 1.1413,
+          "cusum_slope": 1.009,
+          "avg_la_gain": 0.9572,
+          "vt_la_gain": 0.9472,
+          "debt_risk_coef": 1.1438,
+          "budget_lin_gain": 1.0165
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.65,
+          "stress3_sla": 93.44,
+          "tighten_sla": 92.19,
+          "eesm_nom_async": 67.86,
+          "eesm_bler20_sla": 78.91
+        }
+      },
+      "JointRand20_d47": {
+        "multipliers": {
+          "cusum_h": 1.1184,
+          "cusum_max": 1.0569,
+          "avg_la_thresh_db": 0.9306,
+          "vt_la_thresh_db": 0.8145,
+          "debt_risk_deadband": 0.8214,
+          "budget_r_safe": 1.1502,
+          "budget_frac_start": 0.9881,
+          "budget_frac_span": 1.1866,
+          "contract_weight_exp": 1.0778,
+          "pert_coef": 0.9985,
+          "eta_pred": 0.9173,
+          "cusum_slope": 0.8905,
+          "avg_la_gain": 1.0438,
+          "vt_la_gain": 0.9339,
+          "debt_risk_coef": 1.1855,
+          "budget_lin_gain": 1.1718
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.73,
+          "stress3_sla": 93.33,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.83,
+          "eesm_bler20_sla": 79.06
+        }
+      },
+      "JointRand20_d48": {
+        "multipliers": {
+          "cusum_h": 0.8714,
+          "cusum_max": 0.8689,
+          "avg_la_thresh_db": 1.0738,
+          "vt_la_thresh_db": 0.867,
+          "debt_risk_deadband": 1.0248,
+          "budget_r_safe": 0.8993,
+          "budget_frac_start": 1.0166,
+          "budget_frac_span": 0.8009,
+          "contract_weight_exp": 1.0858,
+          "pert_coef": 0.8304,
+          "eta_pred": 1.0193,
+          "cusum_slope": 1.1098,
+          "avg_la_gain": 1.0553,
+          "vt_la_gain": 1.1102,
+          "debt_risk_coef": 1.0851,
+          "budget_lin_gain": 0.9343
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.65,
+          "stress3_sla": 93.18,
+          "tighten_sla": 90.31,
+          "eesm_nom_async": 67.83,
+          "eesm_bler20_sla": 77.66
+        }
+      },
+      "JointRand20_d49": {
+        "multipliers": {
+          "cusum_h": 1.1109,
+          "cusum_max": 1.1704,
+          "avg_la_thresh_db": 1.0783,
+          "vt_la_thresh_db": 0.9209,
+          "debt_risk_deadband": 1.0792,
+          "budget_r_safe": 0.9591,
+          "budget_frac_start": 1.1036,
+          "budget_frac_span": 1.1394,
+          "contract_weight_exp": 0.856,
+          "pert_coef": 1.0049,
+          "eta_pred": 0.9393,
+          "cusum_slope": 1.1809,
+          "avg_la_gain": 0.9072,
+          "vt_la_gain": 1.0829,
+          "debt_risk_coef": 0.9668,
+          "budget_lin_gain": 0.8684
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.76,
+          "stress3_sla": 93.33,
+          "tighten_sla": 91.25,
+          "eesm_nom_async": 68.04,
+          "eesm_bler20_sla": 78.91
+        }
+      },
+      "JointRand20_d50": {
+        "multipliers": {
+          "cusum_h": 1.0574,
+          "cusum_max": 1.1277,
+          "avg_la_thresh_db": 1.0849,
+          "vt_la_thresh_db": 1.0354,
+          "debt_risk_deadband": 0.9779,
+          "budget_r_safe": 1.0441,
+          "budget_frac_start": 1.0893,
+          "budget_frac_span": 0.9434,
+          "contract_weight_exp": 1.0502,
+          "pert_coef": 1.1871,
+          "eta_pred": 0.8753,
+          "cusum_slope": 0.8961,
+          "avg_la_gain": 0.9688,
+          "vt_la_gain": 1.1292,
+          "debt_risk_coef": 1.1435,
+          "budget_lin_gain": 0.9857
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.73,
+          "stress3_sla": 93.18,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 67.99,
+          "eesm_bler20_sla": 77.97
+        }
+      },
+      "JointRand20_d51": {
+        "multipliers": {
+          "cusum_h": 1.1007,
+          "cusum_max": 1.0982,
+          "avg_la_thresh_db": 1.0567,
+          "vt_la_thresh_db": 0.8397,
+          "debt_risk_deadband": 1.0744,
+          "budget_r_safe": 0.973,
+          "budget_frac_start": 1.0378,
+          "budget_frac_span": 0.9911,
+          "contract_weight_exp": 1.057,
+          "pert_coef": 1.1904,
+          "eta_pred": 1.1093,
+          "cusum_slope": 0.9071,
+          "avg_la_gain": 1.1675,
+          "vt_la_gain": 1.1197,
+          "debt_risk_coef": 1.0137,
+          "budget_lin_gain": 0.9397
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.75,
+          "stress3_sla": 93.33,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 67.81,
+          "eesm_bler20_sla": 77.97
+        }
+      },
+      "JointRand20_d52": {
+        "multipliers": {
+          "cusum_h": 0.9561,
+          "cusum_max": 0.9339,
+          "avg_la_thresh_db": 1.1583,
+          "vt_la_thresh_db": 0.9606,
+          "debt_risk_deadband": 1.0877,
+          "budget_r_safe": 1.1307,
+          "budget_frac_start": 0.9179,
+          "budget_frac_span": 1.1551,
+          "contract_weight_exp": 0.9224,
+          "pert_coef": 1.1254,
+          "eta_pred": 0.966,
+          "cusum_slope": 1.0564,
+          "avg_la_gain": 0.8573,
+          "vt_la_gain": 0.9192,
+          "debt_risk_coef": 1.056,
+          "budget_lin_gain": 0.971
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.64,
+          "stress3_sla": 93.23,
+          "tighten_sla": 92.03,
+          "eesm_nom_async": 68.04,
+          "eesm_bler20_sla": 78.12
+        }
+      },
+      "JointRand20_d53": {
+        "multipliers": {
+          "cusum_h": 1.0043,
+          "cusum_max": 0.839,
+          "avg_la_thresh_db": 0.9963,
+          "vt_la_thresh_db": 0.8052,
+          "debt_risk_deadband": 0.8891,
+          "budget_r_safe": 0.8174,
+          "budget_frac_start": 1.0448,
+          "budget_frac_span": 1.0557,
+          "contract_weight_exp": 1.016,
+          "pert_coef": 0.9441,
+          "eta_pred": 0.92,
+          "cusum_slope": 1.116,
+          "avg_la_gain": 0.9198,
+          "vt_la_gain": 1.0377,
+          "debt_risk_coef": 1.1791,
+          "budget_lin_gain": 0.9908
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.74,
+          "stress3_sla": 92.92,
+          "tighten_sla": 89.69,
+          "eesm_nom_async": 67.81,
+          "eesm_bler20_sla": 78.28
+        }
+      },
+      "JointRand20_d54": {
+        "multipliers": {
+          "cusum_h": 1.1746,
+          "cusum_max": 1.0652,
+          "avg_la_thresh_db": 1.0221,
+          "vt_la_thresh_db": 0.9714,
+          "debt_risk_deadband": 0.8177,
+          "budget_r_safe": 1.0473,
+          "budget_frac_start": 1.0905,
+          "budget_frac_span": 0.8183,
+          "contract_weight_exp": 0.8832,
+          "pert_coef": 1.1268,
+          "eta_pred": 0.9673,
+          "cusum_slope": 0.8502,
+          "avg_la_gain": 1.1467,
+          "vt_la_gain": 0.8649,
+          "debt_risk_coef": 0.9543,
+          "budget_lin_gain": 0.8576
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.75,
+          "stress3_sla": 93.23,
+          "tighten_sla": 91.88,
+          "eesm_nom_async": 67.98,
+          "eesm_bler20_sla": 77.81
+        }
+      },
+      "JointRand20_d55": {
+        "multipliers": {
+          "cusum_h": 1.0547,
+          "cusum_max": 1.062,
+          "avg_la_thresh_db": 1.098,
+          "vt_la_thresh_db": 1.0904,
+          "debt_risk_deadband": 1.1085,
+          "budget_r_safe": 1.0147,
+          "budget_frac_start": 1.1791,
+          "budget_frac_span": 1.0429,
+          "contract_weight_exp": 0.8778,
+          "pert_coef": 0.9395,
+          "eta_pred": 0.8233,
+          "cusum_slope": 1.1602,
+          "avg_la_gain": 0.8584,
+          "vt_la_gain": 0.8557,
+          "debt_risk_coef": 1.1606,
+          "budget_lin_gain": 0.8043
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.74,
+          "stress3_sla": 93.23,
+          "tighten_sla": 91.25,
+          "eesm_nom_async": 68.13,
+          "eesm_bler20_sla": 77.97
+        }
+      },
+      "JointRand20_d56": {
+        "multipliers": {
+          "cusum_h": 1.1888,
+          "cusum_max": 1.1563,
+          "avg_la_thresh_db": 1.1481,
+          "vt_la_thresh_db": 0.8772,
+          "debt_risk_deadband": 1.0925,
+          "budget_r_safe": 1.074,
+          "budget_frac_start": 1.0579,
+          "budget_frac_span": 0.8874,
+          "contract_weight_exp": 1.1072,
+          "pert_coef": 1.1137,
+          "eta_pred": 1.0773,
+          "cusum_slope": 1.1717,
+          "avg_la_gain": 1.1789,
+          "vt_la_gain": 1.0117,
+          "debt_risk_coef": 0.9043,
+          "budget_lin_gain": 0.9632
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.78,
+          "stress3_sla": 93.23,
+          "tighten_sla": 92.19,
+          "eesm_nom_async": 67.89,
+          "eesm_bler20_sla": 78.75
+        }
+      },
+      "JointRand20_d57": {
+        "multipliers": {
+          "cusum_h": 0.8239,
+          "cusum_max": 0.8976,
+          "avg_la_thresh_db": 0.8027,
+          "vt_la_thresh_db": 1.0979,
+          "debt_risk_deadband": 1.1753,
+          "budget_r_safe": 0.8544,
+          "budget_frac_start": 0.8891,
+          "budget_frac_span": 1.1069,
+          "contract_weight_exp": 0.9978,
+          "pert_coef": 0.9776,
+          "eta_pred": 0.914,
+          "cusum_slope": 1.035,
+          "avg_la_gain": 1.0854,
+          "vt_la_gain": 0.8286,
+          "debt_risk_coef": 0.9591,
+          "budget_lin_gain": 0.8899
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.57,
+          "stress3_sla": 93.39,
+          "tighten_sla": 90.16,
+          "eesm_nom_async": 67.71,
+          "eesm_bler20_sla": 78.44
+        }
+      },
+      "JointRand20_d58": {
+        "multipliers": {
+          "cusum_h": 1.0737,
+          "cusum_max": 0.8312,
+          "avg_la_thresh_db": 1.0697,
+          "vt_la_thresh_db": 1.0079,
+          "debt_risk_deadband": 0.8917,
+          "budget_r_safe": 0.9744,
+          "budget_frac_start": 1.0366,
+          "budget_frac_span": 1.0803,
+          "contract_weight_exp": 1.0734,
+          "pert_coef": 1.0605,
+          "eta_pred": 1.1367,
+          "cusum_slope": 1.0636,
+          "avg_la_gain": 0.9713,
+          "vt_la_gain": 1.0728,
+          "debt_risk_coef": 1.1283,
+          "budget_lin_gain": 1.1108
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.77,
+          "stress3_sla": 92.86,
+          "tighten_sla": 91.72,
+          "eesm_nom_async": 68.02,
+          "eesm_bler20_sla": 79.06
+        }
+      },
+      "JointRand20_d59": {
+        "multipliers": {
+          "cusum_h": 0.9113,
+          "cusum_max": 0.8999,
+          "avg_la_thresh_db": 1.0294,
+          "vt_la_thresh_db": 0.926,
+          "debt_risk_deadband": 0.9162,
+          "budget_r_safe": 0.9247,
+          "budget_frac_start": 1.0629,
+          "budget_frac_span": 0.9049,
+          "contract_weight_exp": 0.8212,
+          "pert_coef": 0.8984,
+          "eta_pred": 1.128,
+          "cusum_slope": 1.0697,
+          "avg_la_gain": 1.0676,
+          "vt_la_gain": 0.8597,
+          "debt_risk_coef": 1.0442,
+          "budget_lin_gain": 1.022
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.65,
+          "stress3_sla": 93.18,
+          "tighten_sla": 90.47,
+          "eesm_nom_async": 67.94,
+          "eesm_bler20_sla": 79.38
+        }
+      },
+      "JointRand20_d60": {
+        "multipliers": {
+          "cusum_h": 0.8039,
+          "cusum_max": 0.8824,
+          "avg_la_thresh_db": 0.9709,
+          "vt_la_thresh_db": 1.1055,
+          "debt_risk_deadband": 1.1653,
+          "budget_r_safe": 0.9953,
+          "budget_frac_start": 1.1064,
+          "budget_frac_span": 0.9366,
+          "contract_weight_exp": 0.8174,
+          "pert_coef": 0.9403,
+          "eta_pred": 1.0107,
+          "cusum_slope": 1.1201,
+          "avg_la_gain": 0.911,
+          "vt_la_gain": 1.0897,
+          "debt_risk_coef": 1.0242,
+          "budget_lin_gain": 0.9136
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.59,
+          "stress3_sla": 93.39,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 68.01,
+          "eesm_bler20_sla": 78.75
+        }
+      },
+      "JointRand20_d61": {
+        "multipliers": {
+          "cusum_h": 1.0868,
+          "cusum_max": 1.0877,
+          "avg_la_thresh_db": 0.8484,
+          "vt_la_thresh_db": 1.1375,
+          "debt_risk_deadband": 0.8403,
+          "budget_r_safe": 0.9399,
+          "budget_frac_start": 1.0809,
+          "budget_frac_span": 0.9503,
+          "contract_weight_exp": 1.0102,
+          "pert_coef": 0.9347,
+          "eta_pred": 1.0533,
+          "cusum_slope": 1.0076,
+          "avg_la_gain": 1.0983,
+          "vt_la_gain": 1.1063,
+          "debt_risk_coef": 1.0555,
+          "budget_lin_gain": 1.1018
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.74,
+          "stress3_sla": 92.97,
+          "tighten_sla": 91.41,
+          "eesm_nom_async": 67.85,
+          "eesm_bler20_sla": 77.03
+        }
+      },
+      "JointRand20_d62": {
+        "multipliers": {
+          "cusum_h": 1.1508,
+          "cusum_max": 1.1023,
+          "avg_la_thresh_db": 1.1558,
+          "vt_la_thresh_db": 1.1914,
+          "debt_risk_deadband": 0.8819,
+          "budget_r_safe": 1.0131,
+          "budget_frac_start": 0.9029,
+          "budget_frac_span": 1.1154,
+          "contract_weight_exp": 0.919,
+          "pert_coef": 1.0375,
+          "eta_pred": 1.086,
+          "cusum_slope": 1.1873,
+          "avg_la_gain": 1.0341,
+          "vt_la_gain": 1.1992,
+          "debt_risk_coef": 0.9375,
+          "budget_lin_gain": 0.8043
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.73,
+          "stress3_sla": 92.86,
+          "tighten_sla": 91.25,
+          "eesm_nom_async": 68.0,
+          "eesm_bler20_sla": 78.59
+        }
+      },
+      "JointRand20_d63": {
+        "multipliers": {
+          "cusum_h": 0.8388,
+          "cusum_max": 1.0367,
+          "avg_la_thresh_db": 1.1009,
+          "vt_la_thresh_db": 1.069,
+          "debt_risk_deadband": 1.0679,
+          "budget_r_safe": 0.9699,
+          "budget_frac_start": 1.1579,
+          "budget_frac_span": 0.9069,
+          "contract_weight_exp": 1.0716,
+          "pert_coef": 0.9911,
+          "eta_pred": 1.1907,
+          "cusum_slope": 0.8525,
+          "avg_la_gain": 1.1378,
+          "vt_la_gain": 1.0031,
+          "debt_risk_coef": 1.1368,
+          "budget_lin_gain": 1.0296
+        },
+        "metrics_pct": {
+          "nom_sla": 99.95,
+          "nom_async": 76.61,
+          "stress3_sla": 93.54,
+          "tighten_sla": 91.56,
+          "eesm_nom_async": 68.06,
+          "eesm_bler20_sla": 77.03
+        }
+      }
+    }
+  }
+}

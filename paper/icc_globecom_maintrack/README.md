@@ -4,8 +4,8 @@ This directory contains the 6.00-page IEEE ICC / GLOBECOM conference manuscript 
 - Primary pre-registered blind confirmation (`r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json`, `N = 104` episodes across 10 seeds, `6/6` Holm-Bonferroni $m = 6$);
 - Post-primary zero-edit disjoint-episode blind replication (`r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json`, `N = 104` fresh episodes across 10 seeds, `5/5` Holm-Bonferroni $m = 5$);
 - Supplementary adapted centralized constrained-RL baseline **`Lyap-CPPO-PID`** (`r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json`, adapted from Bi et al. 2021 + Stooke et al. 2020 in our unified control plane; `293` active weights, `0.00%` runtime override, equal `VQ-LA`/TSCAI shell and `355.2k` 10-seed budget, read-only across both blind slices with `0/288` 6-arm C++17 snapshot parity, reporting both stress-stronger `FinalIter` and matched-val `BestVal`); and
-- Non-blind `DEV64` optimizer-matched `Linear-46 (CPPO-PID)` vs. `MLP-255 (CPPO-PID)` attribution, single-factor cross-batch credit ablation, empirical bounded-logit preemption verification (`99.21%/99.99%`), 32-arm individual One-At-a-Time (OAT) + 16-draw simultaneous 16-constant random `±20%` + 4-arm groupwise `±20%` perturbation sensitivity, `2x2` VQ-scoring/VQ-LA attribution, and 2-factor telescopic Python-vs-C++17 `EESM-BLER20` stack-mechanics root-cause decomposition (`r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json`, `r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json`, `r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/summary_v9_1_dev64_rl_attrib_joint_sens.json`),
-backed by **`384/384` SHA-256 locks** (`351` prior `v4..v9.1-dev` + `12` `CERT19` + `2` `DEV64` fortification + `5` `REP20` + `9` `Lyap-CPPO-PID` + `2` `DEV64` OAT/C++17 diagnostic + `3` `DEV64` RL-attribution & joint 16-constant perturbation).
+- Non-blind `DEV64` 10-disjoint-seed (`101..1010`), permuted-order from-scratch independent retraining across Python/C99 and standalone C++17 stacks, Wilks-95% (`64`-draw, `96.25%` coverage) + 16-draw simultaneous 16-constant random `±20%` + 32-arm individual One-At-a-Time (OAT) + 4-arm groupwise `±20%` perturbation sensitivity, optimizer-matched `Linear-46 (CPPO-PID)` vs. `MLP-255 (CPPO-PID)` attribution, single-factor cross-batch credit ablation (incl. `EESM-BLER20` `79.69% vs. 77.97%` non-sig trade-off), empirical bounded-logit preemption verification (`99.21%/99.99%`), `2x2` VQ-scoring/VQ-LA attribution, and 2-factor telescopic Python-vs-C++17 `EESM-BLER20` stack-mechanics root-cause decomposition (`r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json`, `r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json`, `r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/summary_v9_1_dev64_rl_attrib_joint_sens.json`, `r20_6g_tsn/artifacts/v9_1_dev64_indep_retrain_joint64_20261209/summary_v9_1_dev64_indep_retrain_joint64.json`),
+backed by **`387/387` SHA-256 locks** (`351` prior `v4..v9.1-dev` + `12` `CERT19` + `2` `DEV64` fortification + `5` `REP20` + `9` `Lyap-CPPO-PID` + `2` `DEV64` OAT/C++17 diagnostic + `3` `DEV64` RL-attribution & joint 16-constant perturbation + `3` `DEV64` 10-disjoint-seed independent retraining & Wilks-64 joint perturbation).
 
 ## Files
 
@@ -28,17 +28,18 @@ tectonic -X compile paper/icc_globecom_maintrack/main.tex
 gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/prepress -dColorConversionStrategy=/LeaveColorUnchanged -dAutoRotatePages=/None -dEmbedAllFonts=true -dSubsetFonts=true -sOutputFile=paper/icc_globecom_maintrack/main.emb.pdf paper/icc_globecom_maintrack/main.pdf
 Move-Item -Force paper/icc_globecom_maintrack/main.emb.pdf paper/icc_globecom_maintrack/main.pdf
 
-# 3) Run primary, replication, adapted centralized Lyap-CPPO-PID, and DEV64 diagnostic lock audits (384/384 SHA-256 locks)
+# 3) Run primary, replication, adapted centralized Lyap-CPPO-PID, and DEV64 diagnostic/retraining lock audits (387/387 SHA-256 locks)
 python tools/audit_v9_1_cert19.py
 python tools/audit_v9_1_rep20.py
 python tools/audit_v9_1_ext_lyap_cppo.py
 python tools/audit_v9_1_dev64_diag.py
 python tools/audit_v9_1_dev64_rl_attrib.py
+python tools/audit_v9_1_dev64_indep_retrain.py
 
 # 4) Run 7-gate context-aware provenance, bolding-integrity, Times-font embedding, anti-jargon, citation, and 6-page audit
 python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
 
-# 5) Build, deep-scan (incl. decompressed PDF streams), and empty-dir 13-command execution/native-compile-verify the double-blind review archive
+# 5) Build, deep-scan (incl. decompressed PDF streams), and empty-dir 15-command execution/native-compile-verify the double-blind review archive
 python tools/build_anonymous_artifact.py
 ```
