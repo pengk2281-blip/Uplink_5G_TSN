@@ -112,6 +112,10 @@ FORBIDDEN_TOKENS = (
     "$s_{\\mathrm{la}}$ cuts the backoff penalty by $+9.85$",
     "Static RAM",
     "static RAM",
+    "-t_{\\mathrm{cut}})",
+    "- t_{\\mathrm{cut}} ",
+    "\\end{flushleft}\n\\vspace{-7pt}\n\\end{table*}",
+    "faster deadband-free VQ-LA EWMA and post-ACK 8-HARQ debt retirement inflate PVI PRBs",
 )
 
 BARE_BASE14_FONTS = frozenset(
@@ -624,6 +628,8 @@ def verify_paper_package_v9_1() -> dict:
         (r"cuts this stack-backoff loss by \$\+9\.85\$~pp over the multi-factor \\texttt\{Predecessor\}.*NoLAObs.*\+4\.33\$~pp", "Accurate multi-factor (+9.85 pp) vs single-factor NoLAObs (+4.33 pp) C++17 backoff attribution required"),
         (r"CEM-trained.*Linear-46", "Explicit CEM-trained Linear-46 qualification required"),
         (r"2,160-B static-context", "Accurate 2,160-B static-context C99 qualification required"),
+        (r"t_\{\\mathrm\{cut\}\}\(b\)=bT_\{\\mathrm\{b\}\}\+t_\{\\mathrm\{cut\},0\}.*-t_\{\\mathrm\{cut\},0\}\)/T_\{\\mathrm\{b\}\}.*-\s*t_\{\\mathrm\{cut\},0\}\s*\+\s*t_\{\\mathrm\{open\}\}", "Consistent intra-batch cutoff offset symbol t_{cut,0} across Sec. II-A, Eq. (1), and Eq. (5) required"),
+        (r"non-MCS-table stack mechanics \(e\.g\.,\s*fast(?:er)? deadband-free VQ-LA EWMA and 8-HARQ ledger\)", "Accurate composite non-MCS-table stack mechanics qualification in Sec. IV-D required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
