@@ -261,6 +261,7 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
 
     pa = dict(s19["panel_a_cert19_16ue"])
     pa["Lyap_CPPO_PID"] = ext_lyap["cert19"]["panel_a_16ue"]["Lyap_CPPO_PID"]
+    pa["Lyap_CPPO_PID_FinalIter"] = ext_lyap["cert19"]["panel_a_16ue"]["Lyap_CPPO_PID_FinalIter"]
     ax0, ay0, ax1, ay1 = 29.0, 9.5, 226.0, 74.0
     xmin, xmax = 60.0, 85.0
     ymin, ymax = 62.5, 99.5
@@ -308,6 +309,10 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     for xp, yp in nv_xy:
         c.circle(xp, yp, 1.9, fill="#d97706", stroke="#ffffff", width=0.45)
 
+    # 2-Checkpoint Adapted Lyap-CPPO-PID segment (`BestVal` <-> `FinalIter`)
+    lyap_xy = [_pt("Lyap_CPPO_PID_FinalIter"), _pt("Lyap_CPPO_PID")]
+    c.polyline(lyap_xy, stroke="#be185d", width=1.15, dash=(2.6, 1.8))
+
     # Highlighted PredVQ Adapt s_u(b) (red diamond) + labeled comparator points
     ax_p, ay_p = _pt("PredVQ_v9_1_Adapt")
     c.diamond(ax_p, ay_p, 3.3, fill="#dc2626", stroke="#ffffff", width=0.6)
@@ -315,12 +320,13 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     c.text(ax_p + 9.5, ay_p - 4.2, "PredVQ Adapt (0%)", size=6.0, bold=True, color="#dc2626")
 
     pts_cfg = [
-        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.0, -3.5, 9.2, "end", True),
+        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.0, -4.0, -4.2, "end", True),
         ("NoVQ_v9_1_lam6.0", "NoVQ ({lambda}=6)", "#b45309", 2.0, -4.5, 2.2, "end", False),
         ("NoVQ_v9_1_lam2.2", "NoVQ ({lambda}=2.2)", "#d97706", 2.0, 4.5, 2.2, "start", False),
         ("LinearIdxV91_46p", "Linear-46 RL", "#059669", 2.1, 14.5, 4.8, "start", True),
         ("CausalExact1Batch_BnB_v2", "1-Batch B&B", "#0891b2", 2.1, 10.5, 11.0, "start", True),
-        ("Lyap_CPPO_PID", "Lyap-CPPO-PID", "#be185d", 2.2, 13.5, 15.0, "start", True),
+        ("Lyap_CPPO_PID", "Lyap-CPPO (Val)", "#be185d", 2.1, 13.5, 15.0, "start", True),
+        ("Lyap_CPPO_PID_FinalIter", "Lyap (Final)", "#be185d", 2.1, 4.0, -2.2, "start", True),
         ("FixedPLCPrio_PureVQDPP", "Hard-PLC+VQ-DPP", "#6b7280", 2.0, 3.8, -3.2, "start", False),
         ("QMIX_2Tier_5s_FullShell", "5s-QMIX+Shell", "#991b1b", 2.0, 4.2, 2.5, "start", False),
     ]

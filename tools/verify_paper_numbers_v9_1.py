@@ -107,6 +107,7 @@ FORBIDDEN_TOKENS = (
     "peer-reviewed centralized",
     "published fixed-TAS",
     "sole $0\\%$-ovr",
+    "strictly dominates on all four",
 )
 
 
@@ -490,6 +491,8 @@ def verify_paper_package_v9_1() -> dict:
         (r"Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}.*99\.58.*72\.20.*81\.60.*78\.08", "Main Table I adapted centralized Lyap-CPPO-PID row required"),
         (r"adapted.*Lyapunov CPPO-PID.*47\\%--48\\%.*67\\%--68\\%", "Balanced Abstract disclosure of 47%-48% vs FinalIter and 67%-68% vs matched-val over adapted Lyap-CPPO-PID required"),
         (r"Lyap-CPPO-PID FinalIter.*69\.23\\%.*88\.49\\%.*87\.21\\%.*replication.*68\.84\\%.*86\.15\\%.*89\.42\\%", "Both primary and replication Lyap-CPPO-PID FinalIter checkpoints required in Table I footnote"),
+        (r"read-only supplementary \[non-confirmatory\].*Lyap-CPPO-PID", "Explicit read-only supplementary [non-confirmatory] statistical status for Lyap-CPPO-PID required"),
+        (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
         (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*32/32", "Individual 32-arm OAT +-20% sensitivity across all 16 constants required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
         (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
