@@ -54,7 +54,7 @@ This standalone anonymized repository accompanies the IEEE conference submission
 ## Contents
 
 - `r20_6g_tsn/std_rl/c_kernel/`:
-  - `predvq_native_kernel_v9.h`, `predvq_native_kernel_v9.c`: 2,160-byte static-RAM, zero-malloc ISO C99 inference kernel (`-std=c99 -O3 -fno-fast-math`).
+  - `predvq_native_kernel_v9.h`, `predvq_native_kernel_v9.c`: 2,160-byte static-context, zero-malloc ISO C99 inference kernel (`-std=c99 -O3 -fno-fast-math`).
   - `indep_nr_tsn_stack_sim_v9_1.cpp`, `indep_nr_tsn_stack_sim_v9_1_ext.cpp`: Standalone C++17 6-subband LDPC BG2 EESM + 5-bit Short-BSR + 8-HARQ + IEEE 802.1Qbv simulators (5-arm locked baseline + 6-arm extension adding `Lyap-CPPO-PID`, `0/288` snapshot parity).
 - `r20_6g_tsn/hetero_vq/`, `r20_6g_tsn/std_rl/`, & `r20_6g_tsn/research/`:
   - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.

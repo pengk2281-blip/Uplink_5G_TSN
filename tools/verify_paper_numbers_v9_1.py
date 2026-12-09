@@ -22,6 +22,8 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 from typing import List, Set, Tuple
 import zlib
@@ -108,6 +110,28 @@ FORBIDDEN_TOKENS = (
     "published fixed-TAS",
     "sole $0\\%$-ovr",
     "strictly dominates on all four",
+    "20\\% miss buffer",
+    "tighter \\texttt{NR\\_MCS\\_TAB1}",
+    "$s_{\\mathrm{la}}$ cuts the backoff penalty by $+9.85$",
+)
+
+BARE_BASE14_FONTS = frozenset(
+    {
+        "Times-Roman",
+        "Times-Bold",
+        "Times-Italic",
+        "Times-BoldItalic",
+        "Helvetica",
+        "Helvetica-Bold",
+        "Helvetica-Oblique",
+        "Helvetica-BoldOblique",
+        "Courier",
+        "Courier-Bold",
+        "Courier-Oblique",
+        "Courier-BoldOblique",
+        "Symbol",
+        "ZapfDingbats",
+    }
 )
 
 
@@ -150,6 +174,44 @@ def _verify_pdf_times_font_embedding(pdf_path: Path) -> None:
         )
     if b"LMRoman10-Regular" in merged:
         raise AssertionError(f"{pdf_path} still contains Latin Modern body text fallback (LMRoman10-Regular)!")
+
+    # Zero-tolerance bare Base-14 & unembedded/unsubsetted font gate (pure-Python cross-platform)
+    basefonts = sorted(
+        set(x.decode("latin1", errors="ignore") for x in re.findall(rb"/BaseFont\s*/([^\s/<>\[\]()]+)", merged))
+    )
+    if not basefonts:
+        raise AssertionError(f"Could not extract any /BaseFont entries from {pdf_path}!")
+    bare_hits = [bf for bf in basefonts if bf in BARE_BASE14_FONTS or not re.match(r"^[A-Z]{6}\+.+$", bf)]
+    if bare_hits:
+        raise AssertionError(
+            f"Unembedded or unsubsetted bare font(s) detected in {pdf_path}: {bare_hits} "
+            "(run Ghostscript -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true)!"
+        )
+
+    # Native `pdffonts` full-table check whenever `pdffonts` is available on PATH
+    pdffonts_bin = shutil.which("pdffonts")
+    if pdffonts_bin:
+        pr = subprocess.run([pdffonts_bin, str(pdf_path)], capture_output=True, text=True, check=True)
+        font_rows = []
+        after_sep = False
+        for raw_ln in pr.stdout.splitlines():
+            ln = raw_ln.strip()
+            if not ln:
+                continue
+            if ln.startswith("---"):
+                after_sep = True
+                continue
+            if not after_sep:
+                continue
+            toks = ln.split()
+            if len(toks) < 6:
+                continue
+            emb_flag, sub_flag = toks[-5], toks[-4]
+            font_rows.append((toks[0], emb_flag, sub_flag))
+            if emb_flag != "yes" or sub_flag != "yes":
+                raise AssertionError(f"pdffonts reports unembedded/unsubsetted font in {pdf_path}: {ln!r}")
+        if not font_rows:
+            raise AssertionError(f"pdffonts returned zero font rows for {pdf_path}!")
 
 
 def _verify_standalone_v91_locks() -> int:
@@ -462,6 +524,10 @@ def verify_paper_package_v9_1() -> dict:
     for doi_s in req_2026_ids:
         if doi_s not in bib:
             raise AssertionError(f"Missing verified 2026 DOI/arXiv identifier {doi_s!r} in {BIB_PATH}!")
+    if not re.search(r'CTLdash_repeated_names\s*=\s*"no"', bib):
+        raise AssertionError(f"Missing CTLdash_repeated_names = \"no\" in {BIB_PATH}!")
+    if "IEEE Std 802.1Qbv-2015" in bib or not re.search(r"number\s*=\s*\{802\.1Qbv-2015\}", bib):
+        raise AssertionError(f"Duplicate 'IEEE Std' prefix or malformed ieee8021qbv number in {BIB_PATH}!")
 
     required_patterns = [
         (r"kernel-only", "Latency must be qualified as kernel-only"),
@@ -523,6 +589,15 @@ def verify_paper_package_v9_1() -> dict:
         (r"balanced operating point", "Explicit balanced operating-point framing for PredVQ-RL Adapt required"),
         (r"settled-VQ RL ablations", "Accurate Panel B comparator description as 10-seed retrained settled-VQ RL ablations required"),
         (r"Terminal-truncated", "Accurate terminal-truncated 2.0 s rollout (V_T=0) training disclosure required"),
+        (r"1\.28\\sigma_u.*0\.9985", "Exact 1.28*sigma_u finite-horizon standard-error buffer formula in Eq. (6) required"),
+        (r"\\\{0\\\}(?:\\!)?\\cup(?:\\!)?\\\{r\s*(?:\\!)?\\in\s*(?:\\!)?\\\{1\.\.3\\\}", "Non-empty max({0} U {r in {1..3}: ...}) in Eq. (4) required"),
+        (r"C_\{\\mathrm\{fut\}\}=\\max\(C_\{\\mathrm\{full\}\}", "Explicit definition of future-slot capacity C_fut required"),
+        (r"\\phi_\{u,p\}=\\min\(1,\s*C_p/\\hat\{B\}_u\)", "Explicit definition of completion ratio phi_{u,p}=min(1, C_p/B_hat_u) required"),
+        (r"\\hat\{Q\}_u\^2.*\\hat\{Q\}_u", "Contract-weighted hat{Q}_u in Eq. (14) training cost required"),
+        (r"lower-SINR \(less-conservative\) \\texttt\{NR\\_MCS\\_TAB1\} thresholds", "Accurate lower-SINR (less-conservative) NR_MCS_TAB1 threshold physics required"),
+        (r"cuts this stack-backoff loss by \$\+9\.85\$~pp over the multi-factor \\texttt\{Predecessor\}.*NoLAObs.*\+4\.33\$~pp", "Accurate multi-factor (+9.85 pp) vs single-factor NoLAObs (+4.33 pp) C++17 backoff attribution required"),
+        (r"CEM-trained.*Linear-46", "Explicit CEM-trained Linear-46 qualification required"),
+        (r"2,160-B static-context", "Accurate 2,160-B static-context C99 qualification required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):

@@ -67,24 +67,74 @@ def _pdf_escape_bytes(raw_latin1: str) -> str:
     return "".join(out)
 
 
-def _char_width_em(ch: str, is_symbol: bool = False) -> float:
+_AFM_TIMES_REGULAR = {
+    " ": 0.250, "!": 0.333, '"': 0.408, "#": 0.500, "$": 0.500, "%": 0.833, "&": 0.778, "'": 0.333,
+    "(": 0.333, ")": 0.333, "*": 0.500, "+": 0.564, ",": 0.250, "-": 0.333, ".": 0.250, "/": 0.278,
+    "0": 0.500, "1": 0.500, "2": 0.500, "3": 0.500, "4": 0.500, "5": 0.500, "6": 0.500, "7": 0.500,
+    "8": 0.500, "9": 0.500, ":": 0.278, ";": 0.278, "<": 0.564, "=": 0.564, ">": 0.564, "?": 0.444,
+    "@": 0.921, "A": 0.722, "B": 0.667, "C": 0.667, "D": 0.722, "E": 0.611, "F": 0.556, "G": 0.722,
+    "H": 0.722, "I": 0.333, "J": 0.389, "K": 0.722, "L": 0.611, "M": 0.889, "N": 0.722, "O": 0.722,
+    "P": 0.556, "Q": 0.722, "R": 0.667, "S": 0.556, "T": 0.611, "U": 0.722, "V": 0.722, "W": 0.944,
+    "X": 0.722, "Y": 0.722, "Z": 0.611, "[": 0.333, "\\": 0.278, "]": 0.333, "^": 0.469, "_": 0.500,
+    "`": 0.333, "a": 0.444, "b": 0.500, "c": 0.444, "d": 0.500, "e": 0.444, "f": 0.333, "g": 0.500,
+    "h": 0.500, "i": 0.278, "j": 0.278, "k": 0.500, "l": 0.278, "m": 0.778, "n": 0.500, "o": 0.500,
+    "p": 0.500, "q": 0.500, "r": 0.333, "s": 0.389, "t": 0.278, "u": 0.500, "v": 0.500, "w": 0.722,
+    "x": 0.500, "y": 0.500, "z": 0.444, "{": 0.480, "|": 0.200, "}": 0.480, "~": 0.541,
+}
+
+_AFM_TIMES_BOLD = {
+    " ": 0.250, "!": 0.333, '"': 0.555, "#": 0.500, "$": 0.500, "%": 1.000, "&": 0.833, "'": 0.333,
+    "(": 0.333, ")": 0.333, "*": 0.500, "+": 0.570, ",": 0.250, "-": 0.333, ".": 0.250, "/": 0.278,
+    "0": 0.500, "1": 0.500, "2": 0.500, "3": 0.500, "4": 0.500, "5": 0.500, "6": 0.500, "7": 0.500,
+    "8": 0.500, "9": 0.500, ":": 0.333, ";": 0.333, "<": 0.570, "=": 0.570, ">": 0.570, "?": 0.500,
+    "@": 0.930, "A": 0.722, "B": 0.667, "C": 0.722, "D": 0.722, "E": 0.667, "F": 0.611, "G": 0.778,
+    "H": 0.778, "I": 0.389, "J": 0.500, "K": 0.778, "L": 0.667, "M": 0.944, "N": 0.722, "O": 0.778,
+    "P": 0.611, "Q": 0.778, "R": 0.722, "S": 0.556, "T": 0.667, "U": 0.722, "V": 0.722, "W": 1.000,
+    "X": 0.722, "Y": 0.722, "Z": 0.667, "[": 0.333, "\\": 0.278, "]": 0.333, "^": 0.581, "_": 0.500,
+    "`": 0.333, "a": 0.500, "b": 0.556, "c": 0.444, "d": 0.556, "e": 0.444, "f": 0.333, "g": 0.500,
+    "h": 0.556, "i": 0.278, "j": 0.333, "k": 0.556, "l": 0.278, "m": 0.833, "n": 0.556, "o": 0.500,
+    "p": 0.556, "q": 0.556, "r": 0.444, "s": 0.389, "t": 0.333, "u": 0.556, "v": 0.500, "w": 0.722,
+    "x": 0.500, "y": 0.500, "z": 0.444, "{": 0.394, "|": 0.220, "}": 0.394, "~": 0.520,
+}
+
+_AFM_TIMES_ITALIC = {
+    " ": 0.250, "!": 0.333, '"': 0.420, "#": 0.500, "$": 0.500, "%": 0.833, "&": 0.778, "'": 0.333,
+    "(": 0.333, ")": 0.333, "*": 0.500, "+": 0.675, ",": 0.250, "-": 0.333, ".": 0.250, "/": 0.278,
+    "0": 0.500, "1": 0.500, "2": 0.500, "3": 0.500, "4": 0.500, "5": 0.500, "6": 0.500, "7": 0.500,
+    "8": 0.500, "9": 0.500, ":": 0.333, ";": 0.333, "<": 0.675, "=": 0.675, ">": 0.675, "?": 0.500,
+    "@": 0.920, "A": 0.611, "B": 0.611, "C": 0.667, "D": 0.722, "E": 0.611, "F": 0.611, "G": 0.722,
+    "H": 0.722, "I": 0.333, "J": 0.444, "K": 0.667, "L": 0.556, "M": 0.833, "N": 0.667, "O": 0.722,
+    "P": 0.611, "Q": 0.722, "R": 0.611, "S": 0.500, "T": 0.556, "U": 0.722, "V": 0.611, "W": 0.833,
+    "X": 0.611, "Y": 0.556, "Z": 0.556, "[": 0.389, "\\": 0.278, "]": 0.389, "^": 0.422, "_": 0.500,
+    "`": 0.333, "a": 0.500, "b": 0.500, "c": 0.444, "d": 0.500, "e": 0.444, "f": 0.278, "g": 0.500,
+    "h": 0.500, "i": 0.278, "j": 0.278, "k": 0.444, "l": 0.278, "m": 0.722, "n": 0.500, "o": 0.500,
+    "p": 0.500, "q": 0.500, "r": 0.389, "s": 0.389, "t": 0.278, "u": 0.500, "v": 0.444, "w": 0.667,
+    "x": 0.444, "y": 0.444, "z": 0.389, "{": 0.400, "|": 0.275, "}": 0.400, "~": 0.541,
+}
+
+_AFM_SYMBOL = {
+    "\x44": 0.612,  # Delta
+    "\x62": 0.549,  # beta
+    "\x68": 0.603,  # eta
+    "\x6b": 0.549,  # kappa
+    "\x6c": 0.549,  # lambda
+    "\x6d": 0.576,  # mu
+    "\x70": 0.549,  # pi
+    "\x74": 0.439,  # tau
+    "\x77": 0.686,  # omega
+    "\xa3": 0.549,  # le
+    "\xae": 0.987,  # to
+    "\xb3": 0.549,  # ge
+    "\xb4": 0.549,  # times
+    "\xce": 0.713,  # in
+}
+
+
+def _char_width_em(ch: str, is_symbol: bool = False, bold: bool = False, italic: bool = False) -> float:
     if is_symbol:
-        if ch == "\xae":
-            return 1.00
-        if ch in ("\xb4", "\xb3", "\xa3", "\xce"):
-            return 0.68
-        return 0.58
-    if ch in "il.,:;|!I' ":
-        return 0.27
-    if ch in "()[]{}ftjr-":
-        return 0.34
-    if ch in "mwMW%":
-        return 0.80
-    if ch.isupper():
-        return 0.66
-    if ch.isdigit():
-        return 0.50
-    return 0.48
+        return _AFM_SYMBOL.get(ch, 0.549)
+    tbl = _AFM_TIMES_BOLD if bold else (_AFM_TIMES_ITALIC if italic else _AFM_TIMES_REGULAR)
+    return tbl.get(ch, 0.500)
 
 
 def _parse_rich_runs(markup: str) -> List[Tuple[str, str, float, float]]:
@@ -107,13 +157,40 @@ def _parse_rich_runs(markup: str) -> List[Tuple[str, str, float, float]]:
     return runs
 
 
-def _measure_rich_width_pt(markup: str, size: float, bold: bool = False) -> float:
+def _measure_rich_width_pt(markup: str, size: float, bold: bool = False, italic: bool = False) -> float:
     w = 0.0
     for kind, txt, sc, _ in _parse_rich_runs(markup):
         is_sym = kind == "sym"
         for ch in txt:
-            w += _char_width_em(ch, is_symbol=is_sym) * size * sc * (1.05 if (bold and not is_sym) else 1.0)
+            w += _char_width_em(ch, is_symbol=is_sym, bold=bold, italic=italic) * size * sc
     return w
+
+
+def _seg_intersects_box(
+    sx0: float, sy0: float, sx1: float, sy1: float,
+    bx0: float, by0: float, bx1: float, by1: float,
+) -> bool:
+    """Exact Liang-Barsky segment-vs-AABB intersection check."""
+    dx = sx1 - sx0
+    dy = sy1 - sy0
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, sx0 - bx0), (dx, bx1 - sx0), (-dy, sy0 - by0), (dy, by1 - sy0)):
+        if abs(p) < 1e-12:
+            if q < 0.0:
+                return False
+        else:
+            r = q / p
+            if p < 0.0:
+                if r > t1:
+                    return False
+                if r > t0:
+                    t0 = r
+            else:
+                if r < t0:
+                    return False
+                if r < t1:
+                    t1 = r
+    return t0 <= t1
 
 
 class PureVectorPDFCanvas:
@@ -122,7 +199,9 @@ class PureVectorPDFCanvas:
         self.h = float(height_pt)
         self.cmds: List[str] = []
         self.text_boxes: List[Tuple[float, float, float, float, str]] = []
+        self.callout_boxes: List[Tuple[float, float, float, float, str]] = []
         self.markers: List[Tuple[float, float, float]] = []
+        self.polyline_segments: List[Tuple[float, float, float, float]] = []
         self.rect(0, 0, self.w, self.h, fill="#ffffff")
 
     def _y(self, y_top: float) -> float:
@@ -150,6 +229,10 @@ class PureVectorPDFCanvas:
         p0 = f"{pts[0][0]:.2f} {self._y(pts[0][1]):.2f} m"
         segs = " ".join(f"{x:.2f} {self._y(y):.2f} l" for x, y in pts[1:])
         self.cmds.append(f"q {d_cmd} 1 J 1 j {width:.2f} w {r:.3f} {g:.3f} {b:.3f} RG {p0} {segs} S Q")
+        for idx in range(len(pts) - 1):
+            self.polyline_segments.append(
+                (float(pts[idx][0]), float(pts[idx][1]), float(pts[idx + 1][0]), float(pts[idx + 1][1]))
+            )
 
     def rect(
         self, x: float, y: float, w: float, h: float,
@@ -223,7 +306,7 @@ class PureVectorPDFCanvas:
         self, x: float, y: float, markup: str, size: float = 6.8,
         color: str = "#1f2937", bold: bool = False, italic: bool = False, anchor: str = "start",
     ) -> None:
-        tw = _measure_rich_width_pt(markup, size, bold=bold)
+        tw = _measure_rich_width_pt(markup, size, bold=bold, italic=italic)
         if anchor == "middle":
             xp = x - 0.5 * tw
         elif anchor == "end":
@@ -248,11 +331,13 @@ class PureVectorPDFCanvas:
             )
             is_sym = kind == "sym"
             for ch in seg_txt:
-                cur_x += _char_width_em(ch, is_symbol=is_sym) * f_sz * (1.05 if (bold and not is_sym) else 1.0)
+                cur_x += _char_width_em(ch, is_symbol=is_sym, bold=bold, italic=italic) * f_sz
 
         self.text_boxes.append((xp, y - 0.74 * size, xp + tw, y + 0.22 * size, markup))
 
-    def assert_no_collisions(self, fig_name: str, check_markers: bool = False) -> None:
+    def assert_no_collisions(
+        self, fig_name: str, check_markers: bool = False, check_polylines: bool = False
+    ) -> None:
         for i in range(len(self.text_boxes)):
             x0a, y0a, x1a, y1a, ta = self.text_boxes[i]
             if x0a < 1.0 or x1a > self.w - 1.0 or y0a < 0.5 or y1a > self.h - 0.5:
@@ -268,6 +353,21 @@ class PureVectorPDFCanvas:
                 for cx, cy, rad in self.markers:
                     if (x0a - rad * 0.70 < cx < x1a + rad * 0.70) and (y0a - rad * 0.70 < cy < y1a + rad * 0.70):
                         raise AssertionError(f"{fig_name}: text {ta!r} collides with marker at ({cx:.1f},{cy:.1f})")
+            if check_polylines:
+                for sx0, sy0, sx1, sy1 in self.polyline_segments:
+                    if _seg_intersects_box(sx0, sy0, sx1, sy1, x0a - 0.4, y0a - 0.4, x1a + 0.4, y1a + 0.4):
+                        raise AssertionError(
+                            f"{fig_name}: text {ta!r} [{x0a:.1f}..{x1a:.1f}, {y0a:.1f}..{y1a:.1f}] "
+                            f"crosses polyline segment ({sx0:.1f},{sy0:.1f})->({sx1:.1f},{sy1:.1f})"
+                        )
+        if check_polylines:
+            for bx0, by0, bx1, by1, btag in self.callout_boxes:
+                for sx0, sy0, sx1, sy1 in self.polyline_segments:
+                    if _seg_intersects_box(sx0, sy0, sx1, sy1, bx0 - 0.6, by0 - 0.6, bx1 + 0.6, by1 + 0.6):
+                        raise AssertionError(
+                            f"{fig_name}: callout box {btag!r} [{bx0:.1f}..{bx1:.1f}, {by0:.1f}..{by1:.1f}] "
+                            f"crosses polyline segment ({sx0:.1f},{sy0:.1f})->({sx1:.1f},{sy1:.1f})"
+                        )
 
     def save(self, path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)

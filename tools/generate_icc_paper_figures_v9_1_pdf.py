@@ -84,7 +84,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
     c.text(
         134.0,
         66.2,
-        "U_{0} ({kappa}_{U0}=1): {pi}_{U0} multi-TB survival; U_{1} ({kappa}_{U1}=2): {tau}_{U0}=14.60 ms",
+        "U_{0} ({kappa}_{U0}=1): {pi}_{U0} multi-TB miss; U_{1} ({kappa}_{U1}=2): {tau}_{U0}=14.60 ms",
         size=5.9,
         color="#1e40af",
         anchor="middle",
@@ -121,7 +121,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
 
     c.rect(176.0, y_b, 73.0, bh, fill="#ecfdf5", stroke="#059669", width=0.8)
     c.text(212.5, y_b + 10.0, "3. ISO C99 Kernel", size=6.4, bold=True, color="#065f46", anchor="middle")
-    c.text(212.5, y_b + 18.8, f"{lat32['ctx_bytes']:,} B Static RAM", size=5.9, anchor="middle")
+    c.text(212.5, y_b + 18.8, f"{lat32['ctx_bytes']:,}-B Static Context", size=5.9, anchor="middle")
     c.text(212.5, y_b + 27.4, f"P99 {lat32['p99_us']:.2f} {{mu}}s (32 UE)", size=5.8, bold=True, color="#047857", anchor="middle")
     c.text(212.5, y_b + 36.0, f"Max {lat32['max_us']:.1f} {{mu}}s (0 Exc.)", size=5.8, color="#4b5563", anchor="middle")
 
@@ -248,9 +248,11 @@ def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
 
     note_str = f"PredVQ 10/10 100% SLA (75.99%) vs QMIX 1.69{{times}}"
     nw = _measure_rich_width_pt(note_str, 5.8) + 6.0
-    c.rect(bx0 + 3.0, by1 - 12.2, nw, 10.2, fill="#ffffff", stroke="#cbd5e1", width=0.5)
-    c.text(bx0 + 6.0, by1 - 4.8, note_str, size=5.8, color="#374151")
-    c.assert_no_collisions("fig2_v91", check_markers=False)
+    note_y = by0 + 19.6
+    c.rect(bx0 + 3.0, note_y, nw, 9.8, fill="#ffffff", stroke="#cbd5e1", width=0.5)
+    c.callout_boxes.append((bx0 + 3.0, note_y, bx0 + 3.0 + nw, note_y + 9.8, note_str))
+    c.text(bx0 + 6.0, note_y + 7.1, note_str, size=5.8, color="#374151")
+    c.assert_no_collisions("fig2_v91", check_markers=False, check_polylines=True)
     return c.save(out_dir / "fig2_timing_contract_and_learning.pdf")
 
 
@@ -320,15 +322,15 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     c.text(ax_p + 9.5, ay_p - 4.2, "PredVQ Adapt (0%)", size=6.0, bold=True, color="#dc2626")
 
     pts_cfg = [
-        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.0, -4.0, -4.2, "end", True),
+        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.0, -8.2, -5.2, "end", True),
         ("NoVQ_v9_1_lam6.0", "NoVQ ({lambda}=6)", "#b45309", 2.0, -4.5, 2.2, "end", False),
         ("NoVQ_v9_1_lam2.2", "NoVQ ({lambda}=2.2)", "#d97706", 2.0, 4.5, 2.2, "start", False),
         ("LinearIdxV91_46p", "Linear-46 RL", "#059669", 2.1, 14.5, 4.8, "start", True),
         ("CausalExact1Batch_BnB_v2", "1-Batch B&B", "#0891b2", 2.1, 10.5, 11.0, "start", True),
         ("Lyap_CPPO_PID", "Lyap-CPPO (Val)", "#be185d", 2.1, 13.5, 15.0, "start", True),
-        ("Lyap_CPPO_PID_FinalIter", "Lyap (Final)", "#be185d", 2.1, 4.0, -2.2, "start", True),
+        ("Lyap_CPPO_PID_FinalIter", "Lyap (Final)", "#be185d", 2.1, 4.2, -2.2, "start", False),
         ("FixedPLCPrio_PureVQDPP", "Hard-PLC+VQ-DPP", "#6b7280", 2.0, 3.8, -3.2, "start", False),
-        ("QMIX_2Tier_5s_FullShell", "5s-QMIX+Shell", "#991b1b", 2.0, 4.2, 2.5, "start", False),
+        ("QMIX_2Tier_5s_FullShell", "5s-QMIX+Shell", "#991b1b", 2.0, -3.8, 2.2, "end", False),
     ]
     for arm, lbl, col, rad, dx, dy, anc, use_ldr in pts_cfg:
         xp, yp = _pt(arm)
@@ -394,7 +396,7 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
         c.text(xc, ay1 + 8.4, parts_lbl[0], size=5.9, color="#374151", anchor="middle")
         c.text(xc, ay1 + 14.8, parts_lbl[1], size=5.8, color="#4b5563", anchor="middle")
 
-    c.assert_no_collisions("fig3_v91", check_markers=True)
+    c.assert_no_collisions("fig3_v91", check_markers=True, check_polylines=True)
     return c.save(out_dir / "fig3_pareto_and_c99_latency.pdf")
 
 
