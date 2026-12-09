@@ -32,6 +32,7 @@ if str(ROOT) not in sys.path:
 from r20_6g_tsn.hetero_vq.config import sha256_file
 from tools.audit_v9_1_cert19 import run_audit_v91_cert19
 from tools.audit_v9_1_dev64_diag import run_audit_v91_dev64_diag
+from tools.audit_v9_1_dev64_rl_attrib import run_audit_v91_dev64_rl_attrib
 from tools.audit_v9_1_ext_lyap_cppo import run_audit_v91_ext_lyap_cppo
 from tools.audit_v9_1_rep20 import run_audit_v91_rep20
 
@@ -60,6 +61,9 @@ V91_EXT_LYAP_LOCK = V91_EXT_LYAP_DIR / "V9_1_EXT_LYAP_CPPO_SHA256_LOCK.json"
 V91_DEV64_DIAG_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_dev64_oat_cpp_diag_20261209"
 V91_DEV64_DIAG_SUMMARY = V91_DEV64_DIAG_DIR / "summary_v9_1_dev64_oat_cpp_diag.json"
 V91_DEV64_DIAG_LOCK = V91_DEV64_DIAG_DIR / "V9_1_DEV64_DIAG_SHA256_LOCK.json"
+V91_DEV64_ATTRIB_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_dev64_rl_attrib_joint_sens_20261209"
+V91_DEV64_ATTRIB_SUMMARY = V91_DEV64_ATTRIB_DIR / "summary_v9_1_dev64_rl_attrib_joint_sens.json"
+V91_DEV64_ATTRIB_LOCK = V91_DEV64_ATTRIB_DIR / "V9_1_DEV64_RL_ATTRIB_SHA256_LOCK.json"
 V8_CERT18_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v8_predvq_cert18_final_20261206" / "summary_v8_cert18.json"
 )
@@ -257,6 +261,7 @@ def _verify_standalone_v91_locks() -> int:
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/v9_1_dev104_full_details.json",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/PROTOCOL_V9_1_DEV104_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/EXECUTION_RECEIPT_V9_1_DEV104.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/v9_1_dev64_rl_attrib_10seeds.json",
     }
     lock_manifests = (
         ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "V9_1_DEV104_SHA256_LOCK.json",
@@ -265,6 +270,7 @@ def _verify_standalone_v91_locks() -> int:
         V91_REP20_LOCK,
         V91_EXT_LYAP_LOCK,
         V91_DEV64_DIAG_LOCK,
+        V91_DEV64_ATTRIB_LOCK,
     )
     checked = set()
     for mf in lock_manifests:
@@ -301,28 +307,36 @@ def _verify_table_bolding_integrity(tex_nc: str) -> None:
     m1 = re.search(r"\\label\{tab:main_blind\}.*?\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", tex_nc, flags=re.DOTALL)
     if not m1:
         raise AssertionError("Could not locate Table I tabular block")
-    t1_rows: List[List[Tuple[float, bool]]] = []
+    t1_rows: List[List[Tuple[float, bool, bool, bool]]] = []
+    in_ablation_block = False
     for raw_ln in m1.group(1).splitlines():
         ln = raw_ln.strip()
+        if "Controlled Self-Ablations" in ln:
+            in_ablation_block = True
+            continue
         if "&" not in ln or ln.startswith("\\textbf{Type}"):
             continue
         cells = [c.strip() for c in re.split(r"(?<!\\)&", ln.split("\\\\")[0])]
         if len(cells) < 8:
             continue
-        parsed_row: List[Tuple[float, bool]] = []
+        parsed_row: List[Tuple[float, bool, bool, bool]] = []
         for c in cells[2:7]:
             is_b = "\\mathbf{" in c
+            is_u = "\\underline{" in c
             m_num = re.search(r"(\d+\.\d+)", c)
             assert m_num is not None, f"Could not parse float from Table I cell {c!r}"
-            parsed_row.append((float(m_num.group(1)), is_b))
+            parsed_row.append((float(m_num.group(1)), is_b, is_u, not in_ablation_block))
         t1_rows.append(parsed_row)
-    assert len(t1_rows) >= 10
+    assert len(t1_rows) >= 12
     for col_idx in range(5):
         col_max = max(r[col_idx][0] for r in t1_rows)
+        top_max = max(r[col_idx][0] for r in t1_rows if r[col_idx][3])
         for r_idx, r in enumerate(t1_rows):
-            val, is_b = r[col_idx]
+            val, is_b, is_u, is_top = r[col_idx]
             if is_b and val < col_max - 1e-9:
                 raise AssertionError(f"False bolding in Table I row {r_idx} col {col_idx}: {val} < column max {col_max}!")
+            if is_u and (not is_top or val < top_max - 1e-9):
+                raise AssertionError(f"False top-block underline in Table I row {r_idx} col {col_idx}: {val} < top max {top_max}!")
 
     # 2) Table II (`\label{tab:gen_cpp}`): columns 2..6 have `SLA / Async`
     m2 = re.search(r"\\label\{tab:gen_cpp\}.*?\\begin\{tabular\}\{[^}]+\}(.*?)\\end\{tabular\}", tex_nc, flags=re.DOTALL)
@@ -356,7 +370,7 @@ def _verify_table_bolding_integrity(tex_nc: str) -> None:
 
 
 def _collect_allowed_pct_and_pp_strings(
-    s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict
+    s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict, attrib64: dict
 ) -> Set[str]:
     allowed: Set[str] = {"0.00", "0.10", "0.25", "100.0", "100.00"}
 
@@ -382,6 +396,7 @@ def _collect_allowed_pct_and_pp_strings(
     _walk(ext_lyap)
     _walk(ext_dev)
     _walk(diag64)
+    _walk(attrib64)
     comb_sla = (
         float(s19["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]["nom_total_rollouts"] - s19["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]["nom_violations"])
         + float(r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"]["nom_total_rollouts"] - r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"]["nom_violations"])
@@ -502,18 +517,20 @@ def verify_paper_package_v9_1() -> dict:
         rep20_res = run_audit_v91_rep20()
         ext_res = run_audit_v91_ext_lyap_cppo()
         diag_res = run_audit_v91_dev64_diag()
+        attrib_res = run_audit_v91_dev64_rl_attrib()
         tot_locks = (
             int(audit_res["total_locks"])
             + fort_locks
             + int(rep20_res["rep20_locks"])
             + int(ext_res["ext_locks"])
             + int(diag_res["diag_locks"])
+            + int(attrib_res["attrib_locks"])
         )
-        if tot_locks != 381:
+        if tot_locks != 384:
             raise AssertionError(
-                f"Expected 381 total SHA-256 locks (363 prior + 2 fortification + 5 REP20 + 9 ext_lyap_cppo + 2 dev64_diag), got {tot_locks}!"
+                f"Expected 384 total SHA-256 locks (381 prior + 3 dev64_rl_attrib_joint_sens), got {tot_locks}!"
             )
-        lock_tag = f"{tot_locks}/381"
+        lock_tag = f"{tot_locks}/384"
     else:
         tot_locks = _verify_standalone_v91_locks()
         lock_tag = f"{tot_locks} (standalone-v9.1)"
@@ -585,23 +602,23 @@ def verify_paper_package_v9_1() -> dict:
         (r"mean nominal Async is indistinguishable.*39/0/65.*0\.0138", "Precise mean-indistinguishable vs per-episode 39/0/65 (sign p=0.0138) disclosure required"),
         (r"0\.0607.*0\.0041", "Uniform dual-p disclosure on NoLAObs ablation (p_boot=0.0607, sign p=0.0041) required"),
         (r"\+9\.17.*\+2\.76.*\+11\.93.*\+14\.22.*\+26\.88.*\+72\.03", "2x2 VQ-scoring vs VQ-LA attribution required"),
-        (r"all 16 constants \(8 thresholds,\s*8 gains.*0\.34.*2\.24.*3\.12.*0\.74.*1\.56", "Explicit 16-constant (8 thresholds + 8 gains) groupwise +-20% perturbation bounds required"),
-        (r"54/55\$?\s+non-losses.*0/55\$?\s+losses", "Side-by-side 54/55 non-losses (>=95% SLA) and 0/55 losses (non-degraded SLA) boundary ledgers required"),
+        (r"all 16 constants \[8 thresholds,\s*8 gains\].*0\.34.*2\.24.*3\.12.*0\.74.*1\.56", "Explicit 16-constant [8 thresholds, 8 gains] groupwise +-20% perturbation bounds required"),
+        (r"54/55\$.*non-losses.*0/55.*losses", "Side-by-side 54/55 non-losses (>=95% SLA) and 0/55 losses (non-degraded SLA) boundary ledgers required"),
         (r"5 non-predecessor/non-B\\&B comparators.*0\.25.*0\.10", "Explicit 5-comparator scope and +1/+0.25/-0.10 pp tolerances for boundary ledgers required"),
         (r"74\.68\\%", "Explicit disclosure of 1-Batch B&B 100.0%/74.68% on Python PLC-Heavy required"),
-        (r"-0\.77", "Explicit disclosure of -0.77 pp nominal SLA trade-off vs StaticContract on cfg4 required"),
+        (r"-0\.77", "Explicit disclosure of -0.77 pp nominal SLA trade-off vs StaticContract on continuous TSCAI required"),
         (r"1\.54.*0\.3478", "Explicit disclosure of -1.54 pp Python EESM-BLER20 SLA vs Prior-Gen required"),
         (r"purely on the 16-UE", "Exact 16-UE training pool (zero 20/24/32-UE training episodes) must be stated"),
         (r"same 104 blind episodes", "Explicit note that 11 generalization regimes reuse the same 104 blind episodes required"),
         (r"NoUnmaskVt.*FixedVmax", "Pre-registered blind component ablations (NoUnmaskVt, FixedVmax) required"),
         (r"-7\.98.*5\.19", "Synchronized-realization C++17 variance decomposition (-7.98 pp / +5.19 pp) required"),
         (r"0/288", "Cross-language C++17 snapshot parity 0/288 mismatches (6 arms) required"),
-        (r"Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}.*99\.58.*72\.20.*81\.60.*78\.08", "Main Table I adapted centralized Lyap-CPPO-PID row required"),
-        (r"adapted.*Lyapunov CPPO-PID.*47\\%--48\\%.*67\\%--68\\%", "Balanced Abstract disclosure of 47%-48% vs FinalIter and 67%-68% vs matched-val over adapted Lyap-CPPO-PID required"),
-        (r"Lyap-CPPO-PID FinalIter.*69\.23\\%.*88\.49\\%.*87\.21\\%.*replication.*68\.84\\%.*86\.15\\%.*89\.42\\%", "Both primary and replication Lyap-CPPO-PID FinalIter checkpoints required in Table I footnote"),
+        (r"Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}\s*\(FinalIter.*69\.23.*88\.49.*87\.21.*Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}\s*\(Val-Sel\..*99\.58.*72\.20.*81\.60.*78\.08", "Symmetric 2-checkpoint (FinalIter & Val-Sel.) adapted centralized Lyap-CPPO-PID rows in Table I required"),
+        (r"47\\%--48\\%.*adapted centralized Lyapunov CPPO-PID.*67\\%--68\\%", "Balanced Abstract disclosure of 47%-48% vs FinalIter and 67%-68% vs matched validation over adapted Lyap-CPPO-PID required"),
+        (r"replication \\texttt\{FinalIter\} reaches \$100\.00\\%\$ \(0\)/\$68\.84\\%\$/\$86\.15\\%\$.*\$89\.42\\%\$", "Replication Lyap-CPPO-PID FinalIter checkpoint required in Table I footnote"),
         (r"read-only supplementary \[non-confirmatory\].*Lyap-CPPO-PID", "Explicit read-only supplementary [non-confirmatory] statistical status for Lyap-CPPO-PID required"),
         (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
-        (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*32/32", "Individual 32-arm OAT +-20% sensitivity across all 16 constants required"),
+        (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*16 simultaneous 16-constant random.*0\.00/0\.13/0\.52/3\.12/0\.36/2\.50.*32/32.*16/16.*0/32.*0/16", "Exact OAT (32-arm) and simultaneous 16-constant random (16-draw) +-20% sensitivity with honest 32/32 & 16/16 vs 0/32 & 0/16 Predecessor metric breakdown required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
         (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
@@ -610,32 +627,34 @@ def verify_paper_package_v9_1() -> dict:
         (r"Core —.*Supporting —", "1-core + 1-supporting contribution structure required"),
         (r"255 active", "Exact 255 active learned weights in 256-float C99 vector disclosure required"),
         (r"post-hoc secondary.*non-confirmatory", "Explicit post-hoc secondary (non-confirmatory) disclosure for m=8 required"),
-        (r"non-blind", "Explicit non-blind qualification for 64-ep dev 2x2 diagnostic attribution required"),
+        (r"non-blind", "Explicit non-blind qualification for 64-ep dev diagnostic attributions required"),
         (r"\+5\.57.*-0\.47", "Same-slice 64-ep dev +-20% comparator margins vs Linear-46 and Prior-Gen required"),
-        (r"54\\%(?:/|\s+and\s+)51\\%", "Operational stress rollout failure reductions (54%/51% vs Linear-46) required"),
+        (r"51\\%--54\\%|54\\%(?:/|\s+and\s+)51\\%", "Operational stress rollout failure reductions (51%--54% vs Linear-46) required"),
         (r"4/4.*3/4", "Explicit 4/4 and 3/4 dev-slice perturbation-robustness attribution required"),
-        (r"246-weight predecessor.*Predecessor PredVQ \(246p,\s*multi-factor\)", "Honest multi-factor predecessor framing (replacing single-factor Uncond.-Risk Abl. mislabel) required"),
-        (r"100\.00\\% and 99\.97\\% nominal SLA.*1/6,?\{?,?\}?240", "Up-front side-by-side nominal SLA disclosure across both blind sets (100.00% and 99.97%, 1/6,240) required in Abstract"),
+        (r"Predecessor PredVQ \(246w,\s*Multi-Factor.*246-weight", "Honest multi-factor predecessor framing required"),
+        (r"100\.00\\% and 99\.97\\% nominal (?:joint )?SLA.*1/6,?\{?,?\}?240", "Up-front side-by-side nominal SLA disclosure across both blind sets (100.00% and 99.97%, 1/6,240) required in Abstract"),
         (r"\\lambda_\{\\max\}=8\$? on the primary set.*primary-set stress-best \$\\lambda_\{\\max\}=8\$.*85\.35\\%.*?\+8\.65\$?~pp.*?\+9\.13\$?~pp", "Primary-set-qualified comparison against stress-best NoVQ (lambda_max=8: +8.65 pp 3-Stress, +9.13 pp Async) required"),
-        (r"incompatible control planes.*zhao2026jointflow.*li2024decage,sheng2026hrllc.*zhang2026ttppo", "Explicit scope explanation for why [13]-[16] are not direct action-space comparators required"),
+        (r"zhao2026jointflow.*li2024decage,sheng2026hrllc.*incompatible control planes.*zhang2026ttppo", "Explicit control-plane taxonomy distinguishing [13]-[15] from fixed-TAS [5],[8],[10],[12],[16],[17] required"),
         (r"Co-Design Attribution.*Queue Scaffold vs\.\\\s*Nonlinear RL", "Explicit queue-scaffold vs nonlinear-RL co-design attribution required"),
         (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*98\.24\\%.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, cluster-valid CP bound (98.24%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
-        (r"Shield-Free Bounded-Logit Preemption Property.*MaxWeight.*4\.82.*2\.42.*2\.97", "Modestly framed Bounded-Logit Preemption Property and frozen-weight thresholds required"),
-        (r"aggregate stack-mechanics gap.*-15\.00.*-10\.58", "Honest aggregate stack-mechanics gap framing (avoiding unisolated BSR/HARQ causal overclaim) required"),
+        (r"Shield-Free Bounded-Logit Preemption Property.*unconditionally.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*2\.97", "Unconditional (4.82) vs empirical Delta_ell>=0 (2.42, 99.21%) Bounded-Logit Preemption Property disclosure required"),
+        (r"\+1\.65\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*-1\.24\$?~pp.*-1\.98\$?~pp.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Unconfounded CPPO Linear-46 (+1.65/+1.93/+4.53 pp), single-factor cross-batch credit (-1.24/-1.98/-5.52 pp), and empirical preemption (99.54%/99.99%) DEV64 attribution required"),
+        (r"\\Delta_0=4\.60\$~ms.*9\.60\$~ms.*0\.30\$~ms arrival-jitter rescue tolerance only on last-chance \$U_0\$.*4\.30\$~ms", "Consistent gate-open horizon (4.60/9.60 ms) vs U0 jitter-rescue admission (4.30 ms) explanation required"),
+        (r"aggregate stack-mechanics gap.*-15\.00.*-10\.58", "Honest aggregate stack-mechanics gap framing required"),
         (r"0\.77/0\.66/0\.67.*93\.27\\%.*90\.38\\%", "Explicit 10-seed cross-seed SD and min disclosure required"),
         (r"auxiliary.*near-zero", "Explicit disclosure of auxiliary eta_pred skip-drift addend near-zero role required"),
-        (r"Neither non-learned VQ rules", "Explicit 3-way complementarity between VQ rules, VQ-free RL, and Linear-46 RL required"),
-        (r"Linear-46.*PredVQ|PredVQ-equipped Linear-46", "Explicit disclosure that Linear-46 shares PredVQ and uses CEM-ES required"),
+        (r"Neither non-learned VQ rules", "Explicit complementarity between VQ rules, VQ-free RL, settled-VQ RL, and Linear-46 RL required"),
+        (r"Linear-46.*PredVQ|PredVQ.*Linear-46", "Explicit disclosure that Linear-46 shares PredVQ and uses CEM-ES required"),
         (r"throttle AET", "Exact disclosure that calibrator V_t throttles AET/negative logits required"),
         (r"TSCAI phase-drift", "Explicit disclosure of shared causal TSCAI phase-drift slot gating in F_k(b) required"),
         (r"balanced operating point", "Explicit balanced operating-point framing for PredVQ-RL Adapt required"),
         (r"settled-VQ RL ablations", "Accurate Panel B comparator description as 10-seed retrained settled-VQ RL ablations required"),
         (r"Terminal-truncated", "Accurate terminal-truncated 2.0 s rollout (V_T=0) training disclosure required"),
-        (r"1\.28\\sigma_u.*0\.9985", "Exact 1.28*sigma_u finite-horizon standard-error buffer formula in Eq. (6) required"),
+        (r"1\.28\\sigma_u.*0\.9985.*0\.9913", "Exact 1.28*sigma_u finite-horizon buffer formula and 0.9985/0.998 inactivity note required"),
         (r"\\\{0\\\}(?:\\!)?\\cup(?:\\!)?\\\{r\s*(?:\\!)?\\in\s*(?:\\!)?\\\{1\.\.3\\\}", "Non-empty max({0} U {r in {1..3}: ...}) in Eq. (4) required"),
         (r"C_\{\\mathrm\{fut\}\}=\\max\(C_\{\\mathrm\{full\}\}", "Explicit definition of future-slot capacity C_fut required"),
         (r"\\phi_\{u,p\}=\\min\(1,\s*C_p/\\hat\{B\}_u\)", "Explicit definition of completion ratio phi_{u,p}=min(1, C_p/B_hat_u) required"),
-        (r"\\hat\{Q\}_u\^2.*\\hat\{Q\}_u", "Contract-weighted hat{Q}_u in Eq. (14) training cost required"),
+        (r"\\hat\{Q\}_u\^2.*\\hat\{Q\}_u", "Contract-weighted hat{Q}_u in Eq. (12) training cost required"),
         (r"lower-SINR \(less-conservative\) \\texttt\{NR\\_MCS\\_TAB1\} thresholds", "Accurate lower-SINR (less-conservative) NR_MCS_TAB1 threshold physics required"),
         (r"cuts this stack-backoff loss by \$\+9\.85\$~pp over the multi-factor \\texttt\{Predecessor\}.*NoLAObs.*\+4\.33\$~pp", "Accurate multi-factor (+9.85 pp) vs single-factor NoLAObs (+4.33 pp) C++17 backoff attribution required"),
         (r"CEM-trained.*Linear-46", "Explicit CEM-trained Linear-46 qualification required"),
@@ -656,10 +675,16 @@ def verify_paper_package_v9_1() -> dict:
     ext_lyap = json.loads(V91_EXT_LYAP_BLIND_SUMMARY.read_text(encoding="utf-8"))
     ext_dev = json.loads(V91_EXT_LYAP_DEV_SUMMARY.read_text(encoding="utf-8"))
     diag64 = json.loads(V91_DEV64_DIAG_SUMMARY.read_text(encoding="utf-8"))
+    attrib64 = json.loads(V91_DEV64_ATTRIB_SUMMARY.read_text(encoding="utf-8"))
     ly19 = ext_lyap["cert19"]
     ly20 = ext_lyap["rep20"]
     om32 = diag64["oat_32arms_max_abs_deltas_pp"]
     td64 = diag64["cpp17_eesm_bler20_telescopic_root_cause_dev64"]
+    jm16 = attrib64["joint_16const_random_20pct_perturbation"]["max_abs_deltas_pp"]
+    p_lin_cppo = attrib64["paired_vs_predvq_v9_1_adapt_dev64"]["Linear46_CPPO_BestVal"]
+    p_imm_sh = attrib64["paired_vs_predvq_v9_1_adapt_dev64"]["MLP255_ImmShaped_BestVal"]
+    p_imm_un = attrib64["paired_vs_predvq_v9_1_adapt_dev64"]["MLP255_ImmUnshaped_BestVal"]
+    pre64 = attrib64["bounded_logit_preemption_empirical_audit_dev64"]
     pa = s19["panel_a_cert19_16ue"]
     hyps = s19["primary_confirmatory_family_holm_m6"]["hypotheses"]
     pb = s19["panel_b_cert19_multi_timing"]
@@ -774,6 +799,20 @@ def verify_paper_package_v9_1() -> dict:
         f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['mcs_thresh_16qam_eesm_delta_pp']:+.2f}",
         f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['total_sync_stack_mechanics_delta_pp']:+.2f}",
         f"{td64['v91_vs_v8_reversal_decomposition']['differential_mac_8harq_shift_pp']:+.2f}",
+        f"{jm16['max_abs_nom_async_delta_pp']:.2f}",
+        f"{jm16['max_abs_stress3_sla_delta_pp']:.2f}",
+        f"{jm16['max_abs_tighten_sla_delta_pp']:.2f}",
+        f"{jm16['max_abs_eesm_nom_async_delta_pp']:.2f}",
+        f"{jm16['max_abs_eesm_bler20_sla_delta_pp']:.2f}",
+        f"{p_lin_cppo['nom_async']['mean_diff_pp']:+.2f}",
+        f"{p_lin_cppo['eesm_nom_async']['mean_diff_pp']:+.2f}",
+        f"{p_lin_cppo['eesm_bler20_sla']['mean_diff_pp']:+.2f}",
+        f"{-p_imm_sh['nom_async']['mean_diff_pp']:+.2f}",
+        f"{-p_imm_sh['stress3_sla']['mean_diff_pp']:+.2f}",
+        f"{-p_imm_un['stress3_sla']['mean_diff_pp']:+.2f}",
+        f"{pre64['dl_nonneg_overall_pct']:.2f}",
+        f"{pre64['dl_nonneg_above_emp_thresh_pct']:.2f}",
+        f"{pre64['empirical_aet_preemption_rate_pct']:.2f}",
     ]
     for snip in expected_exact:
         if snip not in tex_nc:
@@ -802,10 +841,10 @@ def verify_paper_package_v9_1() -> dict:
         (r"Type-1 CG", r"51\.78"),
         (r"NoUnmaskVt", r"83\.9"),
         (r"FixedVmax", r"93\.65"),
-        (r"cfg3", r"90\.96"),
-        (r"cfg4", r"90\.76"),
-        (r"cfg4", r"89\.81"),
-        (r"cfg2", r"82\.57"),
+        (r"Mixed intra-class", r"90\.96"),
+        (r"Continuous non-aligned", r"90\.76"),
+        (r"Continuous non-aligned", r"89\.81"),
+        (r"Split-MAC", r"82\.57"),
         (r"EESM Nominal", r"67\.02"),
         (r"EESM-BLER20", r"84\.6"),
         (r"16 UE EESM Nominal", r"70\.99"),
@@ -826,7 +865,7 @@ def verify_paper_package_v9_1() -> dict:
                 f"Context-bound co-occurrence check failed: ({subj_pat!r}, {val_pat!r}) never appear in the same row/sentence!"
             )
 
-    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19, fort64, s8, r20, ext_lyap, ext_dev, diag64)
+    allowed_set = _collect_allowed_pct_and_pp_strings(s19, dev19, fort64, s8, r20, ext_lyap, ext_dev, diag64, attrib64)
     found_pcts = re.findall(r"(?<!\d)(\d+\.\d+)\s*\\%", tex_nc)
     found_pps = re.findall(r"[+-](\d+\.\d+)\s*(?:\\text\{\s*pp\}|~pp)", tex_nc)
     unmatched = [num_s for num_s in (found_pcts + found_pps) if num_s not in allowed_set]

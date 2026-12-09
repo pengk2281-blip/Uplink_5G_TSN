@@ -28,7 +28,10 @@ from r20_6g_tsn.std_rl.v9_1_predvq_core import (
     PredVQv91CausalPolicy,
     train_v91_policy_seed,
 )
-from tools.verify_cleanroom_v9_1_cert19 import ensure_v9_c99_compiled_if_available
+from tools.verify_cleanroom_v9_1_cert19 import (
+    ensure_v91_cpp17_compiled_if_available,
+    ensure_v9_c99_compiled_if_available,
+)
 from r20_6g_tsn.std_rl.v7_3_surgical_core import IS_WINDOWS, MINGW_BIN_DIR
 from r20_6g_tsn.std_rl.v9_baselines_and_c99 import LIN_V9_DIM, load_v9_c99_lib
 from r20_6g_tsn.std_rl.v9_dev104_study import verify_all_326_prior_locks_untouched
@@ -73,9 +76,7 @@ def test_v91_c99_bit_identity_and_static_ram() -> None:
 
 
 def _has_usable_cpp17_compiler() -> bool:
-    if IS_WINDOWS:
-        return (MINGW_BIN_DIR / "g++.exe").exists()
-    return any(shutil.which(cx) for cx in ("g++", "clang++"))
+    return ensure_v91_cpp17_compiled_if_available(include_ext=False) is not None
 
 
 def test_v91_cpp17_zero_snapshot_mismatches() -> None:

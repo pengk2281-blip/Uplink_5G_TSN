@@ -46,12 +46,11 @@ from r20_6g_tsn.std_rl.v9_1_predvq_core import PredVQv91CausalPolicy
 from r20_6g_tsn.std_rl.v9_baselines_and_c99 import LIN_V9_DIM
 from r20_6g_tsn.std_rl.v9_predvq_core import V9_NUM_PARAMS
 from tools.audit_v9_1_rep20 import run_audit_v91_rep20
+from tools.verify_cleanroom_v9_1_cert19 import ensure_v91_cpp17_compiled_if_available
 
 
 def _has_usable_cpp17_compiler() -> bool:
-    if IS_WINDOWS:
-        return (MINGW_BIN_DIR / "g++.exe").exists()
-    return any(shutil.which(cx) for cx in ("g++", "clang++"))
+    return ensure_v91_cpp17_compiled_if_available(include_ext=True) is not None
 
 
 def test_all_370_prior_locks_untouched_and_cpp_source_gen() -> None:

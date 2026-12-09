@@ -1,39 +1,45 @@
-r"""Double-Blind Anonymized Submission Artifact Builder, Deep PDF-Stream Leak Scanner, & Standalone Execution Gate.
+r"""Double-Blind Anonymized Submission Artifact Builder, Deep PDF-Stream Leak Scanner, & Cleanroom Native-Compile Gate.
 
 Packages a clean, standalone, zero-git-history double-blind review archive at:
   `dist/anonymous_predvq_rl_icc_globecom.zip`
 containing:
   - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulators (`indep_nr_tsn_stack_sim_v9_1.cpp` and 6-arm `indep_nr_tsn_stack_sim_v9_1_ext.cpp`);
   - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_*.py`);
-  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
-  - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, cleanroom reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 5-step (`10`-command) out-of-the-box reproduction instructions.
+  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `DEV64` OAT/C++17 diag, `DEV64` RL-attribution & joint 16-constant perturbation, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
+  - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, fresh cleanroom C99/C++17 build & reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
+  - Top-level English `README.md` with 5-step (`12`-command) out-of-the-box reproduction instructions.
 
-Enforces two mandatory verification gates on every build:
+Enforces three mandatory verification gates on every build:
   1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
      files to assert zero leakage of usernames, hostnames, IP addresses, or Git repository URLs;
-  2. **Out-of-the-Box Standalone Execution Self-Test**: Extracts the built `.zip` into an isolated empty temporary
-     directory and executes all 10 `README.md` commands (`generate_icc_paper_figures_v9_1_pdf.py`,
-     `audit_v9_1_cert19.py`, `audit_v9_1_rep20.py`, `audit_v9_1_ext_lyap_cppo.py`, `audit_v9_1_dev64_diag.py`,
-     `verify_paper_numbers_v9_1.py`, `verify_paper_numbers.py`, `test_v9_1_predvq_dev.py`,
-     `test_v9_1_ext_lyap_cppo.py`, and `verify_cleanroom_v9_1_cert19.py`) to guarantee
-     zero `ModuleNotFoundError` or missing-file failures for reviewers.
+  2. **Out-of-the-Box Standalone Execution & Fresh C99/C++17 Native Compilation Self-Test**: Extracts the built `.zip`
+     into an isolated empty temporary directory, executes all `README.md` commands, and asserts fresh source-to-binary
+     ISO C99 (`2,160 B`, bit-identical) and standalone C++17 (`0/288` parity) compilation whenever a C/C++ toolchain
+     is available on the build host;
+  3. **Zero-Compiler Pure-Python Fallback Verification**: Verifies `--no-compiler` pure-Python blind reproduction
+     (`max_abs_deviation = 0.0`) for reviewers inspecting without a local C/C++ toolchain.
 """
 from __future__ import annotations
 
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from typing import List, Optional
+from typing import Dict, List, Optional
 import zipfile
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from r20_6g_tsn.std_rl.v7_3_surgical_core import IS_WINDOWS, MINGW_BIN_DIR, MINGW_REL_LINK_PREFIXES
+
 OUT_ZIP = ROOT / "dist" / "anonymous_predvq_rl_icc_globecom.zip"
 
 SENSITIVE_TOKENS = (
@@ -59,47 +65,79 @@ This standalone anonymized repository accompanies the IEEE conference submission
 - `r20_6g_tsn/hetero_vq/`, `r20_6g_tsn/std_rl/`, & `r20_6g_tsn/research/`:
   - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
 - `r20_6g_tsn/artifacts/`:
-  - `v9_1_predvq_cert19_final_20261208/`: Pre-registered blind confirmation protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), 16-episode cleanroom reference (`v9_1_cert19_cleanroom_16ep_ref.json`), receipts, and SHA-256 lock manifest.
-  - `v9_1_rep20_replication_20261208/`: Post-primary zero-edit disjoint-episode replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$ including `Linear-46`), one-shot receipt, and SHA-256 lock manifest.
+  - `v9_1_predvq_cert19_final_20261208/`: Pre-registered primary blind protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), 16-episode cleanroom reference (`v9_1_cert19_cleanroom_16ep_ref.json`), receipts, and SHA-256 lock manifest.
+  - `v9_1_rep20_replication_20261208/`: Post-primary zero-edit disjoint-episode replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$), one-shot receipt, and SHA-256 lock manifest.
   - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed multi-timing and main 16-UE weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
-  - `v9_1_redteam_fortification_20261208/`: Development-set (`N = 64`, 10 seeds) groupwise `+-20%` 16-constant (8 thresholds, 8 gains) perturbation sensitivity (with same-set comparators) and `2x2` VQ-scoring vs. VQ-LA attribution.
-  - `v9_1_dev64_oat_cpp_diag_20261209/`: Development-set (`N = 64`, 10 seeds) 32-arm individual One-At-a-Time (OAT) `+-20%` 16-constant sensitivity and 2-factor telescopic factorial root-cause decomposition of the Python-vs-C++17 `EESM-BLER20` stack-mechanics gap and ranking reversal.
-  - `v9_1_ext_lyap_cppo_20261209/`: Supplementary adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) pre-registered protocol (`PROTOCOL_EXT_LYAP_CPPO_LOCKED.md`), 10-seed weights, dev summary, read-only primary + replication blind summary (`summary_v9_1_ext_lyap_cppo_blind.json`, `0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
+  - `v9_1_redteam_fortification_20261208/`: Development-set (`N = 64`, 10 seeds) groupwise `+-20%` 16-constant perturbation sensitivity and `2x2` VQ-scoring vs. VQ-LA attribution.
+  - `v9_1_dev64_oat_cpp_diag_20261209/`: Development-set (`N = 64`, 10 seeds) 32-arm individual One-At-a-Time (OAT) `+-20%` 16-constant sensitivity and 2-factor factorial root-cause decomposition of the Python-vs-C++17 `EESM-BLER20` stack-mechanics gap.
+  - `v9_1_dev64_rl_attrib_joint_sens_20261209/`: Development-set (`N = 64`, 10 seeds) optimizer-matched `Linear-46 CPPO-PID` vs. `MLP-255 CPPO-PID` attribution, single-factor cross-batch credit ablation, 16-draw simultaneous 16-constant random `+-20%` perturbation, and empirical bounded-logit preemption verification.
+  - `v9_1_ext_lyap_cppo_20261209/`: Adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) protocol, 10-seed weights, dev summary, primary + replication blind summary (`0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
   - 6-page `IEEEtran` LaTeX source (`main.tex`), bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
 - `tools/`:
   - `generate_icc_paper_figures_v9_1_pdf.py`: Regenerates all three vector PDF figures directly from locked JSON summaries with automated bounding-box collision checks.
-  - `verify_paper_numbers_v9_1.py`: Verifies `v9.1` SHA-256 locks, numerical provenance, table-bolding integrity, embedded IEEE Times fonts, citations/DOIs, and exact 6-page PDF compliance.
-  - `verify_cleanroom_v9_1_cert19.py`: Compiles the ISO C99 kernel in an isolated temporary directory and reproduces 16 blind episodes from frozen weights (`max_abs_deviation = 0.0`, C99 vs. Python bit-identical).
+  - `verify_paper_numbers_v9_1.py`: Verifies SHA-256 locks, numerical provenance, table-bolding integrity, embedded IEEE Times fonts, citations/DOIs, and exact 6-page PDF compliance.
+  - `verify_cleanroom_v9_1_cert19.py`: Compiles fresh ISO C99 (`2,160 B`) and standalone C++17 binaries from source in an isolated temporary directory and reproduces 16 blind episodes (`max_abs_deviation = 0.0`, C99 vs. Python bit-identical; supports `--no-compiler` pure-Python fallback).
 
 ## Out-of-the-Box Verification Commands (Python 3.10+ Standard Library Only)
 
 All commands below run out-of-the-box with Python 3.10+ standard library only (zero third-party pip packages).
-When `gcc`/`g++` (or `clang`/`clang++`) is available on `PATH`, Commands 3 and 4 also compile and bit-verify the
-native ISO C99 kernel and standalone C++17 simulator; on machines without a C/C++ compiler, they verify the
-pure-Python 16-episode blind reproduction (`max_abs_deviation = 0.0`) and print a clear toolchain notice.
+When `gcc`/`g++` (or `clang`/`clang++`) is on `PATH`, Commands 4 and 5 compile and bit-verify both the native ISO C99
+kernel (`-std=c99 -Wall -Wextra -Werror`) and standalone C++17 simulator (`-std=c++17 -Wall -Wextra -Werror`) from
+source; on machines without a C/C++ compiler, they execute pure-Python verification (`max_abs_deviation = 0.0`).
 
 ```bash
 # 1. Regenerate all three vector PDF figures directly from locked JSON summaries
 python3 tools/generate_icc_paper_figures_v9_1_pdf.py
 
-# 2. Verify primary blind set, disjoint-episode replication, adapted centralized Lyap-CPPO-PID, and DEV64 OAT/C++17 diagnostic SHA-256 locks
+# 2. Verify primary blind set, disjoint-episode replication, Lyap-CPPO-PID, and DEV64 diagnostic SHA-256 locks
 python3 tools/audit_v9_1_cert19.py
 python3 tools/audit_v9_1_rep20.py
 python3 tools/audit_v9_1_ext_lyap_cppo.py
 python3 tools/audit_v9_1_dev64_diag.py
+python3 tools/audit_v9_1_dev64_rl_attrib.py
 
 # 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
 
-# 4. Run unit & smoke tests (includes native C99 bit-identity & 0/288 6-arm C++17 snapshot parity when gcc/g++ are on PATH)
+# 4. Run unit & smoke tests (includes native C99 bit-identity, analytical PPO gradients, & 0/288 6-arm C++17 parity)
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 python3 r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
+python3 r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py
 
-# 5. Run 16-episode blind reproduction (compiles & verifies C99 bit-identity if gcc/clang is on PATH, else pure-Python)
+# 5. Compile fresh C99 + C++17 binaries in cleanroom temp dir & reproduce 16 blind episodes (or pure-Python fallback)
 python3 tools/verify_cleanroom_v9_1_cert19.py
 ```
 """
+
+
+def _win_short_ascii(p: Path) -> str:
+    s = str(p.resolve())
+    if not IS_WINDOWS or s.isascii():
+        return s
+    import ctypes as _ct
+    buf = _ct.create_unicode_buffer(1024)
+    n = _ct.windll.kernel32.GetShortPathNameW(s, buf, 1024)
+    if n > 0 and buf.value.isascii():
+        return buf.value
+    return s
+
+
+def _build_selftest_compiler_env() -> tuple[Dict[str, str], bool]:
+    """Provide system or host C/C++ compiler PATH to isolated cleanroom self-test without bundling compilers in zip."""
+    env = os.environ.copy()
+    has_sys_c = bool(env.get("CC") or shutil.which("gcc") or shutil.which("clang"))
+    has_sys_cxx = bool(env.get("CXX") or shutil.which("g++") or shutil.which("clang++"))
+    if has_sys_c and has_sys_cxx:
+        return env, True
+    if IS_WINDOWS and (ROOT / MINGW_BIN_DIR / "gcc.exe").exists() and (ROOT / MINGW_BIN_DIR / "g++.exe").exists():
+        m_bin = _win_short_ascii(ROOT / MINGW_BIN_DIR)
+        b_dirs = [_win_short_ascii(ROOT / pref) for pref in MINGW_REL_LINK_PREFIXES]
+        if m_bin.isascii() and all(bd.isascii() for bd in b_dirs):
+            env["PATH"] = m_bin + os.pathsep + env.get("PATH", "")
+            env["MINGW_B_DIRS"] = os.pathsep.join(b_dirs)
+            return env, True
+    return env, False
 
 
 def _build_cleanroom_16ep_ref_bytes() -> Optional[bytes]:
@@ -169,6 +207,7 @@ def _collect_artifact_paths() -> List[Path]:
     for t_nm in (
         "r20_6g_tsn/tests/test_v9_1_predvq_dev.py",
         "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py",
+        "r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py",
         "r20_6g_tsn/tests/test_v8_predvq_closure.py",
     ):
         if not (ROOT / t_nm).exists():
@@ -182,6 +221,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/audit_v9_1_rep20.py",
         "tools/audit_v9_1_ext_lyap_cppo.py",
         "tools/audit_v9_1_dev64_diag.py",
+        "tools/audit_v9_1_dev64_rl_attrib.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -210,6 +250,8 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/V9_1_FORTIFICATION_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json",
         "r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/V9_1_DEV64_DIAG_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/summary_v9_1_dev64_rl_attrib_joint_sens.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/V9_1_DEV64_RL_ATTRIB_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/PROTOCOL_EXT_LYAP_CPPO_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/v9_1_ext_lyap_cppo_10seeds.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_dev64.json",
@@ -249,9 +291,12 @@ def _scan_bytes_incl_pdf_streams(arc_name: str, raw: bytes) -> List[str]:
     return sorted(set(hits))
 
 
-def _self_test_extracted_zip(zip_path: Path) -> List[str]:
-    """Unzip into an isolated empty directory and execute all README commands out-of-the-box."""
+def _self_test_extracted_zip(zip_path: Path) -> dict:
+    """Unzip into an isolated empty directory and execute all README commands + fresh C99/C++17 compilation."""
     ran: List[str] = []
+    sub_env, expect_native_compile = _build_selftest_compiler_env()
+    c99_verified = False
+    cpp17_verified = False
     with tempfile.TemporaryDirectory(prefix="predvq_anon_selftest_") as td:
         td_path = Path(td)
         with zipfile.ZipFile(zip_path, "r") as zf:
@@ -262,21 +307,43 @@ def _self_test_extracted_zip(zip_path: Path) -> List[str]:
             [sys.executable, "tools/audit_v9_1_rep20.py"],
             [sys.executable, "tools/audit_v9_1_ext_lyap_cppo.py"],
             [sys.executable, "tools/audit_v9_1_dev64_diag.py"],
+            [sys.executable, "tools/audit_v9_1_dev64_rl_attrib.py"],
             [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
             [sys.executable, "tools/verify_paper_numbers.py"],
             [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
             [sys.executable, "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py"],
+            [sys.executable, "r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py"],
             [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
+            [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py", "--no-compiler"],
         ]
         for cmd in cmds:
-            proc = subprocess.run(cmd, cwd=td_path, capture_output=True, text=True)
+            proc = subprocess.run(cmd, cwd=td_path, env=sub_env, capture_output=True, text=True)
             if proc.returncode != 0:
                 raise AssertionError(
                     f"Standalone anonymous archive self-test FAILED on {' '.join(cmd)}:\n"
                     f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
                 )
-            ran.append(cmd[-1])
-    return ran
+            tag = " ".join(cmd[1:])
+            ran.append(tag)
+            if tag == "r20_6g_tsn/tests/test_v9_1_predvq_dev.py" and expect_native_compile:
+                if "c99_compiled=True, cpp17_compiled=True" not in proc.stdout:
+                    raise AssertionError(f"Expected native C99+C++17 compilation in cleanroom unit test, got: {proc.stdout!r}")
+            if tag == "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py" and expect_native_compile:
+                if "cpp17_compiled=True" not in proc.stdout:
+                    raise AssertionError(f"Expected native 6-arm C++17 compilation in cleanroom ext test, got: {proc.stdout!r}")
+            if tag == "tools/verify_cleanroom_v9_1_cert19.py" and expect_native_compile:
+                if "C99_fresh_compile=True (2160 B, bit_identical=True" not in proc.stdout or "CPP17_fresh_compile=True" not in proc.stdout:
+                    raise AssertionError(f"Expected fresh C99+C++17 compilation in cleanroom verifier, got: {proc.stdout!r}")
+                c99_verified = True
+                cpp17_verified = True
+            if tag == "tools/verify_cleanroom_v9_1_cert19.py --no-compiler":
+                if "PURE-PYTHON, NO C COMPILER ON PATH): PASS" not in proc.stdout:
+                    raise AssertionError(f"Expected pure-Python fallback verification pass, got: {proc.stdout!r}")
+    return {
+        "ran": ran,
+        "c99_cleanroom_compiled": c99_verified,
+        "cpp17_cleanroom_compiled": cpp17_verified,
+    }
 
 
 def build_and_verify_anonymous_zip(out_zip: Path = OUT_ZIP, run_selftest: bool = True) -> dict:
@@ -310,17 +377,21 @@ def build_and_verify_anonymous_zip(out_zip: Path = OUT_ZIP, run_selftest: bool =
         out_zip.unlink(missing_ok=True)
         raise AssertionError("Double-blind hygiene check FAILED — sensitive tokens detected:\n  " + "\n  ".join(leaks))
 
-    ran_cmds = _self_test_extracted_zip(out_zip) if run_selftest else []
+    st_res = _self_test_extracted_zip(out_zip) if run_selftest else {"ran": [], "c99_cleanroom_compiled": False, "cpp17_cleanroom_compiled": False}
+    ran_cmds = st_res["ran"]
     size_mb = round(out_zip.stat().st_size / (1024.0 * 1024.0), 2)
     print(
         f"ANONYMOUS ARTIFACT PACKAGE VERIFIED: {out_zip.as_posix()} | files={n_written} | "
-        f"size={size_mb} MB | leaks=0 | selftest_passed={len(ran_cmds)} ({', '.join(ran_cmds)})"
+        f"size={size_mb} MB | leaks=0 | c99_cleanroom_compiled={st_res['c99_cleanroom_compiled']} | "
+        f"cpp17_cleanroom_compiled={st_res['cpp17_cleanroom_compiled']} | selftest_passed={len(ran_cmds)}"
     )
     return {
         "zip_path": out_zip.as_posix(),
         "n_files": n_written,
         "size_mb": size_mb,
         "leaks": 0,
+        "c99_cleanroom_compiled": st_res["c99_cleanroom_compiled"],
+        "cpp17_cleanroom_compiled": st_res["cpp17_cleanroom_compiled"],
         "selftest_commands": ran_cmds,
     }
 
