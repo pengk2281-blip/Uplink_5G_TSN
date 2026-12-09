@@ -160,6 +160,10 @@ def _verify_pdf_times_font_embedding(
     check_letter_mediabox: bool = True,
 ) -> None:
     data = pdf_path.read_bytes()
+    if not data.startswith(b"%PDF-1.4"):
+        raise AssertionError(
+            f"{pdf_path} is not PDF 1.4 (header={data[:8]!r}; run Ghostscript with -dCompatibilityLevel=1.4)!"
+        )
     blobs = [data]
     for m in re.finditer(rb"stream(?:\r\n|\n)(.*?)endstream", data, flags=re.DOTALL):
         try:
@@ -525,6 +529,14 @@ def verify_paper_package_v9_1() -> dict:
             raise AssertionError(f"Forbidden token or overclaim {bad!r} found in {TEX_PATH}!")
     if re.search(r"Clopper-Pearson[^.\n]*99\.81\\%|lower bound[^.\n]*99\.81\\%", tex_nc, flags=re.IGNORECASE):
         raise AssertionError(f"Forbidden naive unclustered 99.81% Clopper-Pearson bound found in {TEX_PATH}!")
+    if re.search(r"t_\{\\mathrm\{cut\}\}(?!\s*\()", tex_nc):
+        raise AssertionError(
+            f"Overloaded bare scalar t_{{\\mathrm{{cut}}}} (without batch argument '(...)') found in {TEX_PATH}; use t_{{\\mathrm{{cut}},0}}!"
+        )
+    if re.search(r"\\vspace\{\s*-(?:[4-9]|\d{2,})(?:\.\d+)?\s*pt\s*\}\s*\\end\{table\*?\}", tex_nc):
+        raise AssertionError(
+            f"Overly tight table-bottom negative spacing (< -3pt) found in {TEX_PATH}; use \\vspace{{-3pt}}!"
+        )
 
     _verify_table_bolding_integrity(tex_nc)
 
@@ -629,6 +641,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"CEM-trained.*Linear-46", "Explicit CEM-trained Linear-46 qualification required"),
         (r"2,160-B static-context", "Accurate 2,160-B static-context C99 qualification required"),
         (r"t_\{\\mathrm\{cut\}\}\(b\)=bT_\{\\mathrm\{b\}\}\+t_\{\\mathrm\{cut\},0\}.*-t_\{\\mathrm\{cut\},0\}\)/T_\{\\mathrm\{b\}\}.*-\s*t_\{\\mathrm\{cut\},0\}\s*\+\s*t_\{\\mathrm\{open\}\}", "Consistent intra-batch cutoff offset symbol t_{cut,0} across Sec. II-A, Eq. (1), and Eq. (5) required"),
+        (r"\\label\{tab:main_blind\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}.*\\label\{tab:gen_cpp\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}", "Relaxed \\vspace{-3pt} bottom spacing required on both Table I and Table II"),
         (r"non-MCS-table stack mechanics \(e\.g\.,\s*fast(?:er)? deadband-free VQ-LA EWMA and 8-HARQ ledger\)", "Accurate composite non-MCS-table stack mechanics qualification in Sec. IV-D required"),
     ]
     for pat, msg in required_patterns:
@@ -828,16 +841,19 @@ def verify_paper_package_v9_1() -> dict:
     if n_pages != 6:
         raise AssertionError(f"IEEE ICC/GLOBECOM page budget violated: expected 6 pages, got {n_pages}!")
     _verify_pdf_times_font_embedding(PDF_PATH, require_tex_times=True, check_letter_mediabox=True)
-    if shutil.which("gs") or shutil.which("gswin64c") or shutil.which("gswin32c"):
-        fig_dir = PDF_PATH.parent / "figures"
-        for fig_nm in (
-            "fig1_tdd_tsn_timing_and_arch.pdf",
-            "fig2_timing_contract_and_learning.pdf",
-            "fig3_pareto_and_c99_latency.pdf",
-        ):
-            fp = fig_dir / fig_nm
-            if not fp.exists():
-                raise FileNotFoundError(f"Missing figure PDF: {fp}")
+    fig_dir = PDF_PATH.parent / "figures"
+    has_gs = bool(shutil.which("gs") or shutil.which("gswin32c") or shutil.which("gswin64c"))
+    for fig_nm in (
+        "fig1_tdd_tsn_timing_and_arch.pdf",
+        "fig2_timing_contract_and_learning.pdf",
+        "fig3_pareto_and_c99_latency.pdf",
+    ):
+        fp = fig_dir / fig_nm
+        if not fp.exists():
+            raise FileNotFoundError(f"Missing figure PDF: {fp}")
+        if not fp.read_bytes().startswith(b"%PDF-1.4"):
+            raise AssertionError(f"{fp} is not PDF 1.4 (expected %PDF-1.4 header)!")
+        if has_gs:
             _verify_pdf_times_font_embedding(fp, require_tex_times=False, check_letter_mediabox=False)
 
     print(
