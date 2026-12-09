@@ -3,9 +3,9 @@
 Reads locked `summary_v9_1_cert19.json`, `v9_1_dev64_gate_and_latency_summary.json`, and `summary_v7_5_cert17.json`
 (for locked `5s-QMIX` learning curve) directly and emits 3 crisp, print-legible (1:1 physical print scale, >=5.8 pt)
 PDF 1.4 vector figures in `paper/icc_globecom_maintrack/figures/` with automated bounding-box & marker collision checks:
-  - `fig1_tdd_tsn_timing_and_arch.pdf` (`252 x 138 pt`, rendered at `0.96\\columnwidth` -> >=5.6 pt physical print)
-  - `fig2_timing_contract_and_learning.pdf` (`464 x 108 pt`, rendered at `0.90\\textwidth` = 1:1 scale -> 5.8-7.4 pt print)
-  - `fig3_pareto_and_c99_latency.pdf` (`464 x 108 pt`, rendered at `0.90\\textwidth` = 1:1 scale -> 5.8-7.4 pt print)
+  - `fig1_tdd_tsn_timing_and_arch.pdf` (`252 x 138 pt`, rendered at `0.96\\columnwidth` -> >=5.5 pt physical print)
+  - `fig2_timing_contract_and_learning.pdf` (`450 x 100 pt`, rendered at `0.84\\textwidth` -> >=5.6 pt physical print)
+  - `fig3_pareto_and_c99_latency.pdf` (`450 x 100 pt`, rendered at `0.84\\textwidth` -> >=5.6 pt physical print)
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
     c.arrow(tx(4.25), y_tdd + 12.4, tx(5.18), y_tas, color="#1d4ed8", width=0.8, head=3.0)
     c.arrow(tx(4.75), y_tdd + 12.4, tx(10.10), y_tas, color="#b45309", width=0.8, head=3.0)
     c.text(
-        134.0,
+        W / 2,
         66.2,
         "U_{0} ({kappa}_{U0}=1): {pi}_{U0} multi-TB miss; U_{1} ({kappa}_{U1}=2): {tau}_{U0}=14.60 ms",
         size=5.9,
@@ -90,10 +90,10 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
         anchor="middle",
     )
     c.text(
-        134.0,
+        W / 2,
         74.2,
-        "Risk-Cond. PredVQ: (Q_{u}'+1.4w_{p}s_{u})g_{p} + s_{u}{eta}(Q_{u}'+0.5w_{q})[{pi}_{skip}-{pi}_{p}]",
-        size=5.8,
+        "Risk-Cond. PredVQ: ({omega}_{q}Q_{u}+1.4{omega}_{p}s_{u})g_{u,p} + min(1,s_{u}){eta}{omega}_{q}(Q_{u}+0.5)[{pi}_{skip}-{pi}_{p}]_{+}g'_{u,p}",
+        size=5.7,
         bold=True,
         color="#92400e",
         anchor="middle",
@@ -139,7 +139,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
 
 
 def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
-    """Double-column (`464 x 108 pt`, 1:1 at `0.90\\textwidth`) Blind Multi-Contract Gains & `5s` Learning Curves."""
+    """Double-column (`450 x 100 pt`, near-1:1 at `0.84\\textwidth`) Blind Multi-Contract Gains & `5s` Learning Curves."""
     W, H = 450.0, 100.0
     c = PureVectorPDFCanvas(W, H)
 
@@ -252,7 +252,7 @@ def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
     c.rect(bx0 + 3.0, note_y, nw, 9.8, fill="#ffffff", stroke="#cbd5e1", width=0.5)
     c.callout_boxes.append((bx0 + 3.0, note_y, bx0 + 3.0 + nw, note_y + 9.8, note_str))
     c.text(bx0 + 6.0, note_y + 7.1, note_str, size=5.8, color="#374151")
-    c.assert_no_collisions("fig2_v91", check_markers=False, check_polylines=True)
+    c.assert_no_collisions("fig2_v91", check_markers=True, check_polylines=True)
     return c.save(out_dir / "fig2_timing_contract_and_learning.pdf")
 
 
@@ -301,7 +301,17 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     for xp, yp in pvq_xy:
         c.circle(xp, yp, 2.0, fill="#2563eb", stroke="#ffffff", width=0.5)
     c.text(pvq_xy[4][0] - 2.0, pvq_xy[4][1] - 4.0, "1-Model s=1.5", size=5.8, bold=True, color="#2563eb", anchor="start")
-    c.line(pvq_xy[0][0] + 2.4, pvq_xy[0][1] + 0.8, pvq_xy[0][0] + 8.2, pvq_xy[0][1] + 4.8, stroke="#93c5fd", width=0.55)
+    c.leader_line(
+        pvq_xy[0][0] + 2.4,
+        pvq_xy[0][1] + 0.8,
+        pvq_xy[0][0] + 8.2,
+        pvq_xy[0][1] + 4.8,
+        pvq_xy[0][0],
+        pvq_xy[0][1],
+        "s=0.0 (Settled)",
+        stroke="#93c5fd",
+        width=0.55,
+    )
     c.text(pvq_xy[0][0] + 9.2, pvq_xy[0][1] + 6.4, "s=0.0 (Settled)", size=5.8, color="#2563eb")
 
     # Retrained 4-Model NoVQ curve `lam = 2.2..8.0`
@@ -318,14 +328,14 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     # Highlighted PredVQ Adapt s_u(b) (red diamond) + labeled comparator points
     ax_p, ay_p = _pt("PredVQ_v9_1_Adapt")
     c.diamond(ax_p, ay_p, 3.3, fill="#dc2626", stroke="#ffffff", width=0.6)
-    c.line(ax_p + 3.0, ay_p - 1.2, ax_p + 8.5, ay_p - 5.5, stroke="#dc2626", width=0.6)
+    c.leader_line(ax_p + 3.0, ay_p - 1.2, ax_p + 8.5, ay_p - 5.5, ax_p, ay_p, "PredVQ Adapt (0%)", stroke="#dc2626", width=0.6)
     c.text(ax_p + 9.5, ay_p - 4.2, "PredVQ Adapt (0%)", size=6.0, bold=True, color="#dc2626")
 
     pts_cfg = [
         ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.0, -8.2, -5.2, "end", True),
         ("NoVQ_v9_1_lam6.0", "NoVQ ({lambda}=6)", "#b45309", 2.0, -4.5, 2.2, "end", False),
         ("NoVQ_v9_1_lam2.2", "NoVQ ({lambda}=2.2)", "#d97706", 2.0, 4.5, 2.2, "start", False),
-        ("LinearIdxV91_46p", "Linear-46 RL", "#059669", 2.1, 14.5, 4.8, "start", True),
+        ("LinearIdxV91_46p", "Linear-46 RL", "#059669", 2.1, 15.0, 4.6, "start", True),
         ("CausalExact1Batch_BnB_v2", "1-Batch B&B", "#0891b2", 2.1, 10.5, 11.0, "start", True),
         ("Lyap_CPPO_PID", "Lyap-CPPO (Val)", "#be185d", 2.1, 13.5, 15.0, "start", True),
         ("Lyap_CPPO_PID_FinalIter", "Lyap (Final)", "#be185d", 2.1, 4.2, -2.2, "start", False),
@@ -335,11 +345,14 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     for arm, lbl, col, rad, dx, dy, anc, use_ldr in pts_cfg:
         xp, yp = _pt(arm)
         if use_ldr:
-            c.line(
+            c.leader_line(
                 xp + (2.4 if dx > 0 else -2.4),
                 yp,
                 xp + dx - (1.2 if dx > 0 else -1.2),
                 yp + dy - 1.5,
+                xp,
+                yp,
+                lbl,
                 stroke="#94a3b8",
                 width=0.55,
             )

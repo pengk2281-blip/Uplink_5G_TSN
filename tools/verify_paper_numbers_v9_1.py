@@ -1,20 +1,17 @@
 r"""Context-Aware Full-Manuscript Provenance, Bolding-Integrity, Anti-Jargon, Completeness, & 6-Page Audit for `v9.1` `main.tex` / `main.pdf`.
 
-Enforces six orthogonal verification gates across the entire `365/365` locked evidence chain:
-  1. Cryptographic Lock Integrity: Calls `run_audit_v91_cert19()` (`363/363` locks) + verifies `V9_1_FORTIFICATION_SHA256_LOCK.json`
-     (`2/2` `DEV64` sensitivity & `2x2` VQ-LA attribution locks = `365/365` SHA-256 locks);
-  2. Strict Anti-Jargon & Misattribution Ban: Forbids internal slice/version/code tokens (`CERT16/17/18/19`,
+Enforces seven orthogonal verification gates across the entire `381/381` locked evidence chain:
+  1. Cryptographic Lock Integrity: Calls `run_audit_v91_cert19()`, `_verify_fortification_locks()`,
+     `run_audit_v91_rep20()`, `run_audit_v91_ext_lyap_cppo()`, and `run_audit_v91_dev64_diag()` (`381/381` SHA-256 locks);
+  2. Strict Anti-Jargon & Misattribution Ban: Forbids internal slice/version/code tokens (`CERT16/17/18/19`, `REP20`,
      `DEV64`, `DEV104`, `OARC`, `v7.`, `v8.`, `v9.`, `v9_`, `SHA-256`, `assert_zero_fallback`, `Bkstp`, `fb=0`,
-     raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, and over-broad `100% class-name-free`);
-  3. Foundational Citations, 2026 DOIs/arXiv IDs, & Mandatory Red-Team Disclosures: Verifies required citations,
-     all five 2026 DOIs/arXiv identifiers in `references.bib`, within-slice 6/6 + post-hoc 8/8 Holm disclosures,
-     3-part `H1` decomposition (`+1.79 / +3.40 / -3.11 pp`), uniform dual `(p_boot, W/T/L, sign p)` reporting,
-     `2x2` VQ-scoring vs. VQ-LA attribution, 16-constant `±20%` sensitivity bounds, `54/55` + `0/55` dual ledgers,
-     and explicit `1-Batch B&B` / `StaticContract` / `Hard-PLC+RL` / `EESM-BLER20` trade-offs;
+     raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, over-broad `100% class-name-free`, and stale physics/RAM claims);
+  3. Foundational Citations, 2026 DOIs/arXiv IDs, BibTeX Style Controls, & Mandatory Red-Team Disclosures;
   4. Strict Table I & Table II Bolding-Integrity Gate: Asserts that NO `\mathbf{...}` number in Table I or Table II
      is strictly smaller than another displayed value in the same Table I column or Table II row metric;
   5. Exact JSON Anchors & Context-Bound `(subject, value)` Co-Occurrence Checks;
-  6. Exhaustive Decimal `%` & Signed `pp` Provenance Scan + Exact 6-Page PDF Assertion.
+  6. Exhaustive Decimal `%` & Signed `pp` Provenance Scan;
+  7. Exact 6-Page US Letter PDF + Zero-Tolerance Full Font-Embedding/Subsetting & Zero-Type-3 Preflight Gate.
 """
 from __future__ import annotations
 
@@ -113,6 +110,8 @@ FORBIDDEN_TOKENS = (
     "20\\% miss buffer",
     "tighter \\texttt{NR\\_MCS\\_TAB1}",
     "$s_{\\mathrm{la}}$ cuts the backoff penalty by $+9.85$",
+    "Static RAM",
+    "static RAM",
 )
 
 BARE_BASE14_FONTS = frozenset(
@@ -151,7 +150,11 @@ def _count_pdf_pages(pdf_path: Path) -> int:
     return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", merged))
 
 
-def _verify_pdf_times_font_embedding(pdf_path: Path) -> None:
+def _verify_pdf_times_font_embedding(
+    pdf_path: Path,
+    require_tex_times: bool = True,
+    check_letter_mediabox: bool = True,
+) -> None:
     data = pdf_path.read_bytes()
     blobs = [data]
     for m in re.finditer(rb"stream(?:\r\n|\n)(.*?)endstream", data, flags=re.DOTALL):
@@ -160,20 +163,38 @@ def _verify_pdf_times_font_embedding(pdf_path: Path) -> None:
         except zlib.error:
             pass
     merged = b"\n".join(blobs)
-    has_termes = all(
-        tok in merged
-        for tok in (b"TeXGyreTermes", b"Bold", b"Italic")
-    )
-    has_nimbus = all(
-        tok in merged
-        for tok in (b"NimbusRomNo9L-Regu", b"NimbusRomNo9L-Medi", b"NimbusRomNo9L-ReguItal")
-    )
-    if not (has_termes or has_nimbus):
-        raise AssertionError(
-            f"{pdf_path} is missing embedded IEEE Times Regular/Bold/Italic fonts (found fallback font substitution)!"
+    if require_tex_times:
+        has_termes = all(
+            tok in merged
+            for tok in (b"TeXGyreTermes", b"Bold", b"Italic")
         )
+        has_nimbus = all(
+            tok in merged
+            for tok in (b"NimbusRomNo9L-Regu", b"NimbusRomNo9L-Medi", b"NimbusRomNo9L-ReguItal")
+        )
+        if not (has_termes or has_nimbus):
+            raise AssertionError(
+                f"{pdf_path} is missing embedded IEEE Times Regular/Bold/Italic fonts (found fallback font substitution)!"
+            )
     if b"LMRoman10-Regular" in merged:
         raise AssertionError(f"{pdf_path} still contains Latin Modern body text fallback (LMRoman10-Regular)!")
+    if re.search(rb"/Subtype\s*/Type3\b", merged):
+        raise AssertionError(f"{pdf_path} contains prohibited Type 3 bitmap font(s) (/Subtype /Type3)!")
+
+    if check_letter_mediabox:
+        mboxes = re.findall(
+            rb"/MediaBox\s*\[\s*([-0-9.]+)\s+([-0-9.]+)\s+([-0-9.]+)\s+([-0-9.]+)\s*\]",
+            merged,
+        )
+        if not mboxes:
+            raise AssertionError(f"Could not locate any /MediaBox in {pdf_path}!")
+        for x0_b, y0_b, x1_b, y1_b in mboxes:
+            w_pt = float(x1_b) - float(x0_b)
+            h_pt = float(y1_b) - float(y0_b)
+            if abs(w_pt - 612.0) > 0.5 or abs(h_pt - 792.0) > 0.5:
+                raise AssertionError(
+                    f"Non-US-Letter /MediaBox detected in {pdf_path}: width={w_pt:.2f} pt, height={h_pt:.2f} pt (expected 612 x 792 pt)!"
+                )
 
     # Zero-tolerance bare Base-14 & unembedded/unsubsetted font gate (pure-Python cross-platform)
     basefonts = sorted(
@@ -185,8 +206,11 @@ def _verify_pdf_times_font_embedding(pdf_path: Path) -> None:
     if bare_hits:
         raise AssertionError(
             f"Unembedded or unsubsetted bare font(s) detected in {pdf_path}: {bare_hits} "
-            "(run Ghostscript -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true)!"
+            "(run Ghostscript -dCompatibilityLevel=1.4 -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true)!"
         )
+    font_descs = re.findall(rb"<<[^>]*?/Type\s*/FontDescriptor[^>]*?>>", merged, flags=re.DOTALL)
+    if not font_descs or any(b"/FontFile" not in fd for fd in font_descs):
+        raise AssertionError(f"Missing embedded /FontFile* stream in /FontDescriptor inside {pdf_path}!")
 
     # Native `pdffonts` full-table check whenever `pdffonts` is available on PATH
     pdffonts_bin = shutil.which("pdffonts")
@@ -203,11 +227,13 @@ def _verify_pdf_times_font_embedding(pdf_path: Path) -> None:
                 continue
             if not after_sep:
                 continue
-            toks = ln.split()
-            if len(toks) < 6:
-                continue
-            emb_flag, sub_flag = toks[-5], toks[-4]
-            font_rows.append((toks[0], emb_flag, sub_flag))
+            if "Type 3" in ln:
+                raise AssertionError(f"pdffonts reports prohibited Type 3 font in {pdf_path}: {ln!r}")
+            m_tail = re.search(r"\s+(yes|no)\s+(yes|no)\s+(yes|no)\s+(?:\d+\s+\d+|\[none\])\s*$", ln)
+            if not m_tail:
+                raise AssertionError(f"Could not parse pdffonts row for {pdf_path}: {ln!r}")
+            emb_flag, sub_flag = m_tail.group(1), m_tail.group(2)
+            font_rows.append((ln.split()[0], emb_flag, sub_flag))
             if emb_flag != "yes" or sub_flag != "yes":
                 raise AssertionError(f"pdffonts reports unembedded/unsubsetted font in {pdf_path}: {ln!r}")
         if not font_rows:
@@ -562,7 +588,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*32/32", "Individual 32-arm OAT +-20% sensitivity across all 16 constants required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
         (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
-        (r"2,160|2\{,\}160", "ISO C99 2,160-byte static RAM budget required"),
+        (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
         (r"2\.10.*3\.53", "Native C++17 1-Batch B&B P50 latency boundary (2.10--3.53 us) required"),
         (r"Availability|anonymized", "Code & artifact availability statement required"),
         (r"Core —.*Supporting —", "1-core + 1-supporting contribution structure required"),
@@ -795,7 +821,18 @@ def verify_paper_package_v9_1() -> dict:
     n_pages = _count_pdf_pages(PDF_PATH)
     if n_pages != 6:
         raise AssertionError(f"IEEE ICC/GLOBECOM page budget violated: expected 6 pages, got {n_pages}!")
-    _verify_pdf_times_font_embedding(PDF_PATH)
+    _verify_pdf_times_font_embedding(PDF_PATH, require_tex_times=True, check_letter_mediabox=True)
+    if shutil.which("gs") or shutil.which("gswin64c") or shutil.which("gswin32c"):
+        fig_dir = PDF_PATH.parent / "figures"
+        for fig_nm in (
+            "fig1_tdd_tsn_timing_and_arch.pdf",
+            "fig2_timing_contract_and_learning.pdf",
+            "fig3_pareto_and_c99_latency.pdf",
+        ):
+            fp = fig_dir / fig_nm
+            if not fp.exists():
+                raise FileNotFoundError(f"Missing figure PDF: {fp}")
+            _verify_pdf_times_font_embedding(fp, require_tex_times=False, check_letter_mediabox=False)
 
     print(
         f"PAPER PACKAGE AUDIT V9.1: PASS | locks={lock_tag} | exact_anchors={len(expected_exact)} | "

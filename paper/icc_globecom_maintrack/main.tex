@@ -160,7 +160,7 @@ Public SLA tightness $\epsilon_u=1-\alpha_u$ (no application IDs) defines $\omeg
 \begin{equation}
 \begin{aligned}
     \tilde{Q}_{u,p}(b) &= \bigl(\hat{Q}_u + 1.40\,\omega_{p,u} s_u(b)\bigr)g_{u,p} \\
-    &\quad + \min(1,s_u)\,\eta_{\mathrm{pred}}(\hat{Q}_u\!+\!0.5\omega_{q,u})[\pi_{\mathrm{skip}}\!-\!\pi_p]_+ g'_{u,p},
+    &\;+\min(1,s_u)\eta_{\mathrm{pred}}(\hat{Q}_u\!+\!0.5\omega_{q,u})[\pi_{\mathrm{skip}}\!-\!\pi_p]_+ g'_{u,p},
 \end{aligned} \label{eq:predvq}
 \end{equation}
 with $\eta_{\mathrm{pred}}=0.15$, $g_{u,U_0}=1$ ($0.85$ frag.), and survival gate $g_{u,U_1}=0.75(1-\pi_{U_1})/(1-\pi_{U_0})$ ($0$ if $n_{\mathrm{att}}=0$; $1$ frag., mirroring $g'_{u,p}$). Lookahead acts via $g_{u,p}$ gating $\hat{Q}_u+1.40\omega_{p,u}s_u(b)$; the auxiliary $\eta_{\mathrm{pred}}$ addend is kept in~\eqref{eq:predvq} for C99 fidelity with near-zero standalone effect (§\ref{sec:eval}-B), and~\eqref{eq:predvq} is train-deploy identical ($s_u\equiv 0\Rightarrow\hat{Q}_u g_{u,p}$).
@@ -177,7 +177,7 @@ Per-UE risk $s_u(b)\in[0,1.50]$ operates at \textbf{0.00\% override} via three c
     s_u(b) &= \min\!\bigl(1.50,\, 2.10[L_b\!-\!3.35]_+\!+\!s_{\mathrm{la}}\!+\!s_{\mathrm{debt},u}\!+\!s_{\mathrm{bud},u}\bigr).
 \end{aligned} \label{eq:risk_s}
 \end{equation}
-Fixing $s_u(b)\equiv s\in[0,1.50]$ sweeps a single-model Pareto dial; an optional $V_t$ hook ($\overline{\Delta\gamma}_{\mathrm{prot}}>1.55$~dB) is redundant (§\ref{sec:eval}).
+Fixing $s_u(b)\equiv s\in[0,1.50]$ sweeps a single-model Pareto dial; an optional $V_t$ hook at $\overline{\Delta\gamma}_{\mathrm{prot}}>1.55$~dB is redundant (§\ref{sec:eval}).
 
 Each UE forms a \textbf{21-D scale-invariant, label-free} state $\mathbf{x}_u(b)$ from public contracts ($f_0=\mathbb{I}_{\mathrm{prot}}$, $f_1=\min(1.5, 0.02/\epsilon_u)\mathbb{I}_{\mathrm{prot}}$, $f_2=\mathbb{I}_{\mathrm{asy}}$; no PLC/PVI IDs), buffer/deadline/MCS/fading/retry states, contention $\tfrac{1}{2}(N_{\mathrm{elig}}/2G_{\mathrm{b}}+N_{\mathrm{tscai}}/G_{\mathrm{b}})$, $\hat{Q}_u$, starvation, $\Delta\pi_{U_1}=(\pi_{U_1}-\pi_{U_0})/(5\epsilon_u)$, $\Delta\pi_{\mathrm{skip}}=[\pi_{\mathrm{skip}}-\pi_{U_0}]_+$, and $f_{20}=s_u(b)/1.50$. An equivariant MLP ($21\to 10\to 3$: 253 weights + 2 softplus scalars $w_{\mathrm{prb}}, w_{\mathrm{vq}}$ + 1 reserved = \textbf{256-float vector}, 255 active weights) outputs $(\ell_{u,U_0},\ell_{u,U_1},\ell_{u,\mathrm{skip}})$. With completion ratio $\phi_{u,p}=\min(1,C_p/\hat{B}_u)$ ($\hat{B}_u\ge 1$), $\tilde{u}_{u,p}=V_{\mathrm{eff}}\tanh(\Delta\ell_{u,p}/V_{\mathrm{eff}})$ ($\Delta\ell_{u,p}=\ell_{u,p}-\ell_{u,\mathrm{skip}}$), $V_{\mathrm{eff}}=4.0$ for protected $\Delta\ell_{u,p}\ge 0$, and calibrator $V_t\in[1.25,4.0]$ ($V_t\equiv 4.0$ in train) to throttle AET/negative logits, score
 \begin{equation}

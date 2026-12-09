@@ -13,6 +13,8 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 from typing import List, Optional, Sequence, Tuple
 import zlib
@@ -35,6 +37,7 @@ SYM_MAP = {
     "eta": "\x68",
     "beta": "\x62",
     "pi": "\x70",
+    "omega": "\x77",
     "ge": "\xb3",
     "le": "\xa3",
     "in": "\xce",
@@ -193,6 +196,32 @@ def _seg_intersects_box(
     return t0 <= t1
 
 
+def _segs_intersect(
+    ax0: float, ay0: float, ax1: float, ay1: float,
+    bx0: float, by0: float, bx1: float, by1: float,
+) -> bool:
+    """Proper 2D segment-segment intersection test (excluding shared endpoints within 1e-6)."""
+    def _ccw(px: float, py: float, qx: float, qy: float, rx: float, ry: float) -> float:
+        return (qx - px) * (ry - py) - (qy - py) * (rx - px)
+
+    d1 = _ccw(ax0, ay0, ax1, ay1, bx0, by0)
+    d2 = _ccw(ax0, ay0, ax1, ay1, bx1, by1)
+    d3 = _ccw(bx0, by0, bx1, by1, ax0, ay0)
+    d4 = _ccw(bx0, by0, bx1, by1, ax1, ay1)
+    return ((d1 > 1e-9 and d2 < -1e-9) or (d1 < -1e-9 and d2 > 1e-9)) and (
+        (d3 > 1e-9 and d4 < -1e-9) or (d3 < -1e-9 and d4 > 1e-9)
+    )
+
+
+def _pt_seg_dist(px: float, py: float, sx0: float, sy0: float, sx1: float, sy1: float) -> float:
+    dx, dy = sx1 - sx0, sy1 - sy0
+    l2 = dx * dx + dy * dy
+    if l2 < 1e-12:
+        return math.hypot(px - sx0, py - sy0)
+    t = max(0.0, min(1.0, ((px - sx0) * dx + (py - sy0) * dy) / l2))
+    return math.hypot(px - (sx0 + t * dx), py - (sy0 + t * dy))
+
+
 class PureVectorPDFCanvas:
     def __init__(self, width_pt: float, height_pt: float):
         self.w = float(width_pt)
@@ -202,6 +231,7 @@ class PureVectorPDFCanvas:
         self.callout_boxes: List[Tuple[float, float, float, float, str]] = []
         self.markers: List[Tuple[float, float, float]] = []
         self.polyline_segments: List[Tuple[float, float, float, float]] = []
+        self.leader_segments: List[Tuple[float, float, float, float, float, float, str]] = []
         self.rect(0, 0, self.w, self.h, fill="#ffffff")
 
     def _y(self, y_top: float) -> float:
@@ -217,6 +247,21 @@ class PureVectorPDFCanvas:
             f"q {d_cmd} {width:.2f} w {r:.3f} {g:.3f} {b:.3f} RG "
             f"{x1:.2f} {self._y(y1):.2f} m {x2:.2f} {self._y(y2):.2f} l S Q"
         )
+
+    def leader_line(
+        self,
+        x1: float,
+        y1: float,
+        x2: float,
+        y2: float,
+        owner_x: float,
+        owner_y: float,
+        tag: str,
+        stroke: str = "#94a3b8",
+        width: float = 0.55,
+    ) -> None:
+        self.line(x1, y1, x2, y2, stroke=stroke, width=width)
+        self.leader_segments.append((float(x1), float(y1), float(x2), float(y2), float(owner_x), float(owner_y), tag))
 
     def polyline(
         self, pts: Sequence[Tuple[float, float]], stroke: str = "#1d4ed8",
@@ -360,6 +405,11 @@ class PureVectorPDFCanvas:
                             f"{fig_name}: text {ta!r} [{x0a:.1f}..{x1a:.1f}, {y0a:.1f}..{y1a:.1f}] "
                             f"crosses polyline segment ({sx0:.1f},{sy0:.1f})->({sx1:.1f},{sy1:.1f})"
                         )
+        if check_markers:
+            for bx0, by0, bx1, by1, btag in self.callout_boxes:
+                for cx, cy, rad in self.markers:
+                    if (bx0 - rad < cx < bx1 + rad) and (by0 - rad < cy < by1 + rad):
+                        raise AssertionError(f"{fig_name}: callout box {btag!r} collides with marker at ({cx:.1f},{cy:.1f})")
         if check_polylines:
             for bx0, by0, bx1, by1, btag in self.callout_boxes:
                 for sx0, sy0, sx1, sy1 in self.polyline_segments:
@@ -368,6 +418,21 @@ class PureVectorPDFCanvas:
                             f"{fig_name}: callout box {btag!r} [{bx0:.1f}..{bx1:.1f}, {by0:.1f}..{by1:.1f}] "
                             f"crosses polyline segment ({sx0:.1f},{sy0:.1f})->({sx1:.1f},{sy1:.1f})"
                         )
+            for lx0, ly0, lx1, ly1, ox, oy, ltag in self.leader_segments:
+                for sx0, sy0, sx1, sy1 in self.polyline_segments:
+                    if _segs_intersect(lx0, ly0, lx1, ly1, sx0, sy0, sx1, sy1):
+                        raise AssertionError(
+                            f"{fig_name}: leader line for {ltag!r} ({lx0:.1f},{ly0:.1f})->({lx1:.1f},{ly1:.1f}) "
+                            f"crosses polyline segment ({sx0:.1f},{sy0:.1f})->({sx1:.1f},{sy1:.1f})"
+                        )
+                if check_markers:
+                    for cx, cy, rad in self.markers:
+                        if math.hypot(cx - ox, cy - oy) < 1e-3:
+                            continue
+                        if _pt_seg_dist(cx, cy, lx0, ly0, lx1, ly1) < rad + 0.8:
+                            raise AssertionError(
+                                f"{fig_name}: leader line for {ltag!r} skims/collides with non-owner marker at ({cx:.1f},{cy:.1f})"
+                            )
 
     def save(self, path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -400,6 +465,34 @@ class PureVectorPDFCanvas:
             out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
         out.extend(f"trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii"))
         path.write_bytes(bytes(out))
+
+        gs_bin = shutil.which("gs") or shutil.which("gswin64c") or shutil.which("gswin32c")
+        if gs_bin:
+            tmp_emb = path.with_suffix(".emb.pdf")
+            try:
+                subprocess.run(
+                    [
+                        gs_bin,
+                        "-q",
+                        "-dNOPAUSE",
+                        "-dBATCH",
+                        "-dSAFER",
+                        "-sDEVICE=pdfwrite",
+                        "-dCompatibilityLevel=1.4",
+                        "-dPDFSETTINGS=/prepress",
+                        "-dColorConversionStrategy=/LeaveColorUnchanged",
+                        "-dAutoRotatePages=/None",
+                        "-dEmbedAllFonts=true",
+                        "-dSubsetFonts=true",
+                        f"-sOutputFile={tmp_emb}",
+                        str(path),
+                    ],
+                    check=True,
+                    capture_output=True,
+                )
+                tmp_emb.replace(path)
+            finally:
+                tmp_emb.unlink(missing_ok=True)
         return path
 
 
