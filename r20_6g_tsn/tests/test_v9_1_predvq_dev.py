@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -107,6 +108,23 @@ def test_v91_smoke_zero_fallback() -> None:
     tb, tf, meta = train_v91_policy_seed(11, arch=V91_FROZEN_ARCH, smoke=True)
     assert len(tb) == V9_NUM_PARAMS and len(tf) == V9_NUM_PARAMS
     assert meta["zero_fallback_verified"] is True
+
+
+class TestV91PredVQDev(unittest.TestCase):
+    def test_prior_326_locks_untouched_and_disjoint_slice(self) -> None:
+        test_prior_326_locks_untouched_and_disjoint_slice()
+
+    def test_v91_lyapunov_split_contract_weight(self) -> None:
+        test_v91_lyapunov_split_contract_weight()
+
+    def test_v91_smoke_zero_fallback(self) -> None:
+        test_v91_smoke_zero_fallback()
+
+    def test_v91_c99_bit_identity_and_static_ram(self) -> None:
+        test_v91_c99_bit_identity_and_static_ram()
+
+    def test_v91_cpp17_zero_snapshot_mismatches(self) -> None:
+        test_v91_cpp17_zero_snapshot_mismatches()
 
 
 if __name__ == "__main__":

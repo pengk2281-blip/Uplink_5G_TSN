@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -195,6 +196,20 @@ def test_v91_ext_cpp17_6arm_288_snapshot_parity_and_regression() -> None:
         assert d_orig["results"][0]["ep_met"] == d_ext["results"][0]["ep_met"]
         assert d_orig["results"][0]["ep_aet"] == d_ext["results"][0]["ep_aet"]
         assert d_orig["results"][0]["agg"]["async"] == d_ext["results"][0]["agg"]["async"]
+
+
+class TestV91ExtLyapCPPO(unittest.TestCase):
+    def test_all_370_prior_locks_untouched_and_cpp_source_gen(self) -> None:
+        test_all_370_prior_locks_untouched_and_cpp_source_gen()
+
+    def test_lyap_cppo_analytical_ppo_gradient_finite_diff(self) -> None:
+        test_lyap_cppo_analytical_ppo_gradient_finite_diff()
+
+    def test_lyap_cppo_smoke_training_and_multi_scale_rollout(self) -> None:
+        test_lyap_cppo_smoke_training_and_multi_scale_rollout()
+
+    def test_v91_ext_cpp17_6arm_288_snapshot_parity_and_regression(self) -> None:
+        test_v91_ext_cpp17_6arm_288_snapshot_parity_and_regression()
 
 
 if __name__ == "__main__":

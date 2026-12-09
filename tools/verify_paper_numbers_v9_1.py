@@ -630,7 +630,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"replication (?:\\texttt\{FinalIter\}|FinalIter) reaches \$100\.00\\%\$ \(0\)/\$68\.84\\%\$/\$86\.15\\%\$.*\$89\.42\\%\$", "Replication Lyap-CPPO-PID FinalIter checkpoint required in Table I footnote"),
         (r"read-only supplementary \[non-confirmatory\].*Lyap-CPPO-PID", "Explicit read-only supplementary [non-confirmatory] statistical status for Lyap-CPPO-PID required"),
         (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
-        (r"32 individual one-at-a-time.*16 constants.*0\.00/0\.15/0\.47/2\.97/0\.28/2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/0\.13/0\.52/3\.12/0\.36/2\.50.*0\.00/0\.17/0\.57/2\.34/0\.38/1\.56.*0\.00/0\.21/0\.68/3\.12/0\.49/2\.50.*32/32.*64/64.*0/32.*0/64", "Exact OAT (32-arm) and Wilks-95% 64-draw (plus 16-draw) simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor metric breakdown required"),
+        (r"32 individual one-at-a-time.*16 constants.*0\.00/(?:\\allowbreak\s*)?0\.15/(?:\\allowbreak\s*)?0\.47/(?:\\allowbreak\s*)?2\.97/(?:\\allowbreak\s*)?0\.28/(?:\\allowbreak\s*)?2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/(?:\\allowbreak\s*)?0\.13/(?:\\allowbreak\s*)?0\.52/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.36/(?:\\allowbreak\s*)?2\.50.*0\.00/(?:\\allowbreak\s*)?0\.17/(?:\\allowbreak\s*)?0\.57/(?:\\allowbreak\s*)?2\.34/(?:\\allowbreak\s*)?0\.38/(?:\\allowbreak\s*)?1\.56.*0\.00/(?:\\allowbreak\s*)?0\.21/(?:\\allowbreak\s*)?0\.68/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.49/(?:\\allowbreak\s*)?2\.50.*32/32.*64/64.*0/32.*0/64", "Exact OAT (32-arm) and Wilks-95% 64-draw (plus 16-draw) simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor metric breakdown required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
         (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
@@ -680,6 +680,11 @@ def verify_paper_package_v9_1() -> dict:
         (r"t_\{\\mathrm\{cut\}\}\(b\)=bT_\{\\mathrm\{b\}\}\+t_\{\\mathrm\{cut\},0\}.*-t_\{\\mathrm\{cut\},0\}\)/T_\{\\mathrm\{b\}\}.*-\s*t_\{\\mathrm\{cut\},0\}\s*\+\s*t_\{\\mathrm\{open\}\}", "Consistent intra-batch cutoff offset symbol t_{cut,0} across Sec. II-A, Eq. (1), and Eq. (5) required"),
         (r"\\label\{tab:main_blind\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}.*\\label\{tab:gen_cpp\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}", "Relaxed \\vspace{-3pt} bottom spacing required on both Table I and Table II"),
         (r"non-MCS-table stack mechanics \(e\.g\.,\s*fast(?:er)? deadband-free VQ-LA EWMA and 8-HARQ ledger\)", "Accurate composite non-MCS-table stack mechanics qualification in Sec. IV-D required"),
+        (r"softplus\s+\$w_\{\\mathrm\{prb\}\},\s*w_\{\\mathrm\{vq\}\}>0\$.*\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*w_\{\\mathrm\{prb\}\},w_\{\\mathrm\{vq\}\}\\!>\\!0.*\\mathcal\{F\}_k\(b\).*online", "Explicit softplus positivity of w_prb, w_vq > 0, menu feasibility (u,U_0) in F_k(b), and online argmax qualification in Proposition 2 required"),
+        (r"Linear-46 \(CEM-RL,\s*w/ PredVQ\)\$\^\\S\$.*\$\^\\S\$CEM pre-locked;\s*CPPO Lin-46 \(\$91\.77\\%\$ dev Stress\)\s*\\&\s*10-seed retrain stay on dev \(blind lock", "Table I footnote ^\\S explicitly explaining why pre-locked CEM Linear-46 stays in Table I while CPPO Linear-46 (91.77%) & 10-seed retrain stay on non-blind dev required"),
+        (r"\+5\.57\$?\s+to\s+\$\+8\.18\$?~pp 3-Stress vs\.\\\s*CEM Lin-46 in \$4/4\$;\s*\$3/4\$ vs\.\\\s*Predecessor,\s*thresh\.\\\s*\$\+20\\%\$:\s*\$-0\.47\$~pp", "Explicit 3-Stress metric and thresh. +20% group attribution for +5.57..+8.18 pp and -0.47 pp groupwise perturbation margins required"),
+        (r"Async \$-0\.52\$~pp,\s*sign \$p=2\.0\\times 10\^\{-8\}\$.*74\.69\\%\$ \(\$75\.94\\%\$ FinalIter vs\.\\\s*\$76\.41\\%\$ frozen\) EESM-BLER20", "Explicit Async metric attribution for sign p=2.0e-8 and same-slice 76.41% frozen C++17 dev comparator next to 74.69%/75.94% required"),
+        (r"\\textbf\{CPT\} \(cyclic periodic.*\\textbf\{PVI\} \(periodic visual inspection.*\\textbf\{AET\} \(async event telemetry", "First-use acronym expansion for CPT, PVI, and AET in Sec. II-B required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
@@ -854,6 +859,8 @@ def verify_paper_package_v9_1() -> dict:
         f"{icpp64['cpp_16ue_nom']['PredVQ_v9_1_IndepRetrain_Adapt']['async_pct']:.2f}",
         f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_IndepRetrain_Adapt']['sla_pct']:.2f}",
         f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_IndepRetrain_FinalIter']['sla_pct']:.2f}",
+        f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_Orig_Adapt']['sla_pct']:.2f}",
+        f"{iv64['nom_async']['mean_diff_pp']:+.2f}",
     ]
     for snip in expected_exact:
         if snip not in tex_nc:

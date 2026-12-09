@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 import sys
+import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -127,6 +128,14 @@ def test_joint_16const_random_draws_and_smoke_trainers() -> None:
     r_aud = run_episode("train", 0, cfg, pol_aud, sc, allow_cert=False)
     assert r_ref.decision_trace_sha256 == r_aud.decision_trace_sha256
     assert pol_aud.total_comp_u0 > 0
+
+
+class TestV91Dev64RLAttrib(unittest.TestCase):
+    def test_linear46_analytical_ppo_gradient_finite_diff(self) -> None:
+        test_linear46_analytical_ppo_gradient_finite_diff()
+
+    def test_joint_16const_random_draws_and_smoke_trainers(self) -> None:
+        test_joint_16const_random_draws_and_smoke_trainers()
 
 
 if __name__ == "__main__":
