@@ -21,6 +21,7 @@ Enforces three mandatory verification gates on every build:
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import gzip
 import json
 import os
@@ -30,7 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from typing import Dict, List, Optional
+from typing import Dict, Iterator, List, Optional
 import zipfile
 import zlib
 
@@ -123,21 +124,54 @@ def _win_short_ascii(p: Path) -> str:
     return s
 
 
-def _build_selftest_compiler_env() -> tuple[Dict[str, str], bool]:
-    """Provide system or host C/C++ compiler PATH to isolated cleanroom self-test without bundling compilers in zip."""
+@contextmanager
+def _selftest_compiler_env_ctx() -> Iterator[tuple[Dict[str, str], bool]]:
+    """Provide system or host C/C++ compiler PATH to isolated cleanroom self-test without bundling compilers in zip.
+
+    On Windows hosts where the repository sits under a non-ASCII directory (e.g. CJK path) and NTFS 8.3 short names are
+    disabled, temporarily exposes `r20_6g_tsn/research_runtime` through a pure-ASCII `%TEMP%` directory junction (`mklink /J`)
+    and unlinks the junction reparse point via `rmdir` before temp cleanup.
+    """
     env = os.environ.copy()
     has_sys_c = bool(env.get("CC") or shutil.which("gcc") or shutil.which("clang"))
     has_sys_cxx = bool(env.get("CXX") or shutil.which("g++") or shutil.which("clang++"))
     if has_sys_c and has_sys_cxx:
-        return env, True
+        yield env, True
+        return
     if IS_WINDOWS and (ROOT / MINGW_BIN_DIR / "gcc.exe").exists() and (ROOT / MINGW_BIN_DIR / "g++.exe").exists():
         m_bin = _win_short_ascii(ROOT / MINGW_BIN_DIR)
-        b_dirs = [_win_short_ascii(ROOT / pref) for pref in MINGW_REL_LINK_PREFIXES]
+        b_dirs = [_win_short_ascii(ROOT / pref).replace("\\", "/").rstrip("/") + "/" for pref in MINGW_REL_LINK_PREFIXES]
         if m_bin.isascii() and all(bd.isascii() for bd in b_dirs):
             env["PATH"] = m_bin + os.pathsep + env.get("PATH", "")
             env["MINGW_B_DIRS"] = os.pathsep.join(b_dirs)
-            return env, True
-    return env, False
+            yield env, True
+            return
+        rt_src = (ROOT / "r20_6g_tsn" / "research_runtime").resolve()
+        with tempfile.TemporaryDirectory(prefix="predvq_tc_") as tc_td:
+            tc_td_p = Path(tc_td)
+            if str(tc_td_p).isascii() and rt_src.exists():
+                junc_rt = tc_td_p / "research_runtime"
+                mk = subprocess.run(
+                    ["cmd", "/c", "mklink", "/J", str(junc_rt), str(rt_src)],
+                    capture_output=True,
+                    text=True,
+                )
+                try:
+                    rel_rt = Path("r20_6g_tsn/research_runtime")
+                    j_bin = junc_rt / MINGW_BIN_DIR.relative_to(rel_rt)
+                    if mk.returncode == 0 and (j_bin / "gcc.exe").exists():
+                        jb_dirs = [
+                            (junc_rt / Path(pref).relative_to(rel_rt)).as_posix().rstrip("/") + "/"
+                            for pref in MINGW_REL_LINK_PREFIXES
+                        ]
+                        env["PATH"] = str(j_bin) + os.pathsep + env.get("PATH", "")
+                        env["MINGW_B_DIRS"] = os.pathsep.join(jb_dirs)
+                        yield env, True
+                        return
+                finally:
+                    if junc_rt.exists():
+                        subprocess.run(["cmd", "/c", "rmdir", str(junc_rt)], capture_output=True, text=True)
+    yield env, False
 
 
 def _build_cleanroom_16ep_ref_bytes() -> Optional[bytes]:
@@ -294,51 +328,51 @@ def _scan_bytes_incl_pdf_streams(arc_name: str, raw: bytes) -> List[str]:
 def _self_test_extracted_zip(zip_path: Path) -> dict:
     """Unzip into an isolated empty directory and execute all README commands + fresh C99/C++17 compilation."""
     ran: List[str] = []
-    sub_env, expect_native_compile = _build_selftest_compiler_env()
     c99_verified = False
     cpp17_verified = False
-    with tempfile.TemporaryDirectory(prefix="predvq_anon_selftest_") as td:
-        td_path = Path(td)
-        with zipfile.ZipFile(zip_path, "r") as zf:
-            zf.extractall(td_path)
-        cmds = [
-            [sys.executable, "tools/generate_icc_paper_figures_v9_1_pdf.py"],
-            [sys.executable, "tools/audit_v9_1_cert19.py"],
-            [sys.executable, "tools/audit_v9_1_rep20.py"],
-            [sys.executable, "tools/audit_v9_1_ext_lyap_cppo.py"],
-            [sys.executable, "tools/audit_v9_1_dev64_diag.py"],
-            [sys.executable, "tools/audit_v9_1_dev64_rl_attrib.py"],
-            [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
-            [sys.executable, "tools/verify_paper_numbers.py"],
-            [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
-            [sys.executable, "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py"],
-            [sys.executable, "r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py"],
-            [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
-            [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py", "--no-compiler"],
-        ]
-        for cmd in cmds:
-            proc = subprocess.run(cmd, cwd=td_path, env=sub_env, capture_output=True, text=True)
-            if proc.returncode != 0:
-                raise AssertionError(
-                    f"Standalone anonymous archive self-test FAILED on {' '.join(cmd)}:\n"
-                    f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
-                )
-            tag = " ".join(cmd[1:])
-            ran.append(tag)
-            if tag == "r20_6g_tsn/tests/test_v9_1_predvq_dev.py" and expect_native_compile:
-                if "c99_compiled=True, cpp17_compiled=True" not in proc.stdout:
-                    raise AssertionError(f"Expected native C99+C++17 compilation in cleanroom unit test, got: {proc.stdout!r}")
-            if tag == "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py" and expect_native_compile:
-                if "cpp17_compiled=True" not in proc.stdout:
-                    raise AssertionError(f"Expected native 6-arm C++17 compilation in cleanroom ext test, got: {proc.stdout!r}")
-            if tag == "tools/verify_cleanroom_v9_1_cert19.py" and expect_native_compile:
-                if "C99_fresh_compile=True (2160 B, bit_identical=True" not in proc.stdout or "CPP17_fresh_compile=True" not in proc.stdout:
-                    raise AssertionError(f"Expected fresh C99+C++17 compilation in cleanroom verifier, got: {proc.stdout!r}")
-                c99_verified = True
-                cpp17_verified = True
-            if tag == "tools/verify_cleanroom_v9_1_cert19.py --no-compiler":
-                if "PURE-PYTHON, NO C COMPILER ON PATH): PASS" not in proc.stdout:
-                    raise AssertionError(f"Expected pure-Python fallback verification pass, got: {proc.stdout!r}")
+    with _selftest_compiler_env_ctx() as (sub_env, expect_native_compile):
+        with tempfile.TemporaryDirectory(prefix="predvq_anon_selftest_") as td:
+            td_path = Path(td)
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                zf.extractall(td_path)
+            cmds = [
+                [sys.executable, "tools/generate_icc_paper_figures_v9_1_pdf.py"],
+                [sys.executable, "tools/audit_v9_1_cert19.py"],
+                [sys.executable, "tools/audit_v9_1_rep20.py"],
+                [sys.executable, "tools/audit_v9_1_ext_lyap_cppo.py"],
+                [sys.executable, "tools/audit_v9_1_dev64_diag.py"],
+                [sys.executable, "tools/audit_v9_1_dev64_rl_attrib.py"],
+                [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
+                [sys.executable, "tools/verify_paper_numbers.py"],
+                [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
+                [sys.executable, "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py"],
+                [sys.executable, "r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py"],
+                [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
+                [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py", "--no-compiler"],
+            ]
+            for cmd in cmds:
+                proc = subprocess.run(cmd, cwd=td_path, env=sub_env, capture_output=True, text=True)
+                if proc.returncode != 0:
+                    raise AssertionError(
+                        f"Standalone anonymous archive self-test FAILED on {' '.join(cmd)}:\n"
+                        f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+                    )
+                tag = " ".join(cmd[1:])
+                ran.append(tag)
+                if tag == "r20_6g_tsn/tests/test_v9_1_predvq_dev.py" and expect_native_compile:
+                    if "c99_compiled=True, cpp17_compiled=True" not in proc.stdout:
+                        raise AssertionError(f"Expected native C99+C++17 compilation in cleanroom unit test, got: {proc.stdout!r}")
+                if tag == "r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py" and expect_native_compile:
+                    if "cpp17_compiled=True" not in proc.stdout:
+                        raise AssertionError(f"Expected native 6-arm C++17 compilation in cleanroom ext test, got: {proc.stdout!r}")
+                if tag == "tools/verify_cleanroom_v9_1_cert19.py" and expect_native_compile:
+                    if "C99_fresh_compile=True (2160 B, bit_identical=True" not in proc.stdout or "CPP17_fresh_compile=True" not in proc.stdout:
+                        raise AssertionError(f"Expected fresh C99+C++17 compilation in cleanroom verifier, got: {proc.stdout!r}")
+                    c99_verified = True
+                    cpp17_verified = True
+                if tag == "tools/verify_cleanroom_v9_1_cert19.py --no-compiler":
+                    if "PURE-PYTHON, NO C COMPILER ON PATH): PASS" not in proc.stdout:
+                        raise AssertionError(f"Expected pure-Python fallback verification pass, got: {proc.stdout!r}")
     return {
         "ran": ran,
         "c99_cleanroom_compiled": c99_verified,

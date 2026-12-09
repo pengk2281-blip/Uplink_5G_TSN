@@ -55,13 +55,16 @@ CERT19_CLEANROOM_16EP_REF_PATH = CERT19_OUT_DIR / "v9_1_cert19_cleanroom_16ep_re
 
 
 def _to_win_ascii_safe_path(p: Path) -> str:
-    """Convert a Windows Path to a pure-ASCII path (relative to ROOT if inside ROOT, else 8.3 short path if needed)."""
+    """Convert a Windows Path to a pure-ASCII path (relative to ROOT if inside ROOT, else preserve ASCII junction or 8.3 short path)."""
+    raw_s = str(p)
     res = p.resolve()
     root_res = ROOT.resolve()
     if res.is_relative_to(root_res):
         return res.relative_to(root_res).as_posix()
+    if not IS_WINDOWS or raw_s.isascii():
+        return raw_s
     s = str(res)
-    if not IS_WINDOWS or s.isascii():
+    if s.isascii():
         return s
     import ctypes as _ct
     buf = _ct.create_unicode_buffer(1024)
@@ -79,7 +82,8 @@ def _win_extra_b_flags() -> List[str]:
     elif IS_WINDOWS and os.environ.get("MINGW_B_DIRS"):
         for b_dir in os.environ["MINGW_B_DIRS"].split(os.pathsep):
             if b_dir.strip():
-                flags.extend(["-B", _to_win_ascii_safe_path(Path(b_dir.strip()))])
+                b_norm = _to_win_ascii_safe_path(Path(b_dir.strip())).replace("\\", "/").rstrip("/") + "/"
+                flags.extend(["-B", b_norm, "-L", b_norm.rstrip("/")])
     return flags
 
 

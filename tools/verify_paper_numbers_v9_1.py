@@ -1,8 +1,9 @@
 r"""Context-Aware Full-Manuscript Provenance, Bolding-Integrity, Anti-Jargon, Completeness, & 6-Page Audit for `v9.1` `main.tex` / `main.pdf`.
 
-Enforces seven orthogonal verification gates across the entire `381/381` locked evidence chain:
+Enforces seven orthogonal verification gates across the entire `384/384` locked evidence chain:
   1. Cryptographic Lock Integrity: Calls `run_audit_v91_cert19()`, `_verify_fortification_locks()`,
-     `run_audit_v91_rep20()`, `run_audit_v91_ext_lyap_cppo()`, and `run_audit_v91_dev64_diag()` (`381/381` SHA-256 locks);
+     `run_audit_v91_rep20()`, `run_audit_v91_ext_lyap_cppo()`, `run_audit_v91_dev64_diag()`, and
+     `run_audit_v91_dev64_rl_attrib()` (`384/384` SHA-256 locks);
   2. Strict Anti-Jargon & Misattribution Ban: Forbids internal slice/version/code tokens (`CERT16/17/18/19`, `REP20`,
      `DEV64`, `DEV104`, `OARC`, `v7.`, `v8.`, `v9.`, `v9_`, `SHA-256`, `assert_zero_fallback`, `Bkstp`, `fb=0`,
      raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, over-broad `100% class-name-free`, and stale physics/RAM claims);
@@ -118,6 +119,7 @@ FORBIDDEN_TOKENS = (
     "static RAM",
     "-t_{\\mathrm{cut}})",
     "- t_{\\mathrm{cut}} ",
+    "t_{\\mathrm{cut}}(b)=0.50",
     "\\end{flushleft}\n\\vspace{-7pt}\n\\end{table*}",
     "faster deadband-free VQ-LA EWMA and post-ACK 8-HARQ debt retirement inflate PVI PRBs",
 )
@@ -638,7 +640,12 @@ def verify_paper_package_v9_1() -> dict:
         (r"Co-Design Attribution.*Queue Scaffold vs\.\\\s*Nonlinear RL", "Explicit queue-scaffold vs nonlinear-RL co-design attribution required"),
         (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*98\.24\\%.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, cluster-valid CP bound (98.24%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
         (r"Shield-Free Bounded-Logit Preemption Property.*unconditionally.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*2\.97", "Unconditional (4.82) vs empirical Delta_ell>=0 (2.42, 99.21%) Bounded-Logit Preemption Property disclosure required"),
-        (r"\+1\.65\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*-1\.24\$?~pp.*-1\.98\$?~pp.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Unconfounded CPPO Linear-46 (+1.65/+1.93/+4.53 pp), single-factor cross-batch credit (-1.24/-1.98/-5.52 pp), and empirical preemption (99.54%/99.99%) DEV64 attribution required"),
+        (r"\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Unconfounded CPPO Linear-46 and single-factor cross-batch credit DEV64 attribution with uniform dual-p (p_boot & sign p) and symmetric FinalIter disclosure required"),
+        (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required prior to Eq. (12)"),
+        (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Mathematically consistent intra-batch cutoff offset t_{cut,0}=0.50 ms in Sec. III-A required"),
+        (r"unpublished 246-weight predecessor", "Explicit disclosure that the 246-weight predecessor is an unpublished internal prototype required"),
+        (r"post-dev diagnostic", "Explicit disclosure that the >=ref-0.10 pp non-degraded SLA Pareto ledger is a post-dev diagnostic required"),
+        (r"100\.0\\% SLA across all 7 Python/C\+\+17 scaled regimes", "Explicit Abstract disclosure of 100.0% SLA across all 7 scaled 20-32 UE regimes required"),
         (r"\\Delta_0=4\.60\$~ms.*9\.60\$~ms.*0\.30\$~ms arrival-jitter rescue tolerance only on last-chance \$U_0\$.*4\.30\$~ms", "Consistent gate-open horizon (4.60/9.60 ms) vs U0 jitter-rescue admission (4.30 ms) explanation required"),
         (r"aggregate stack-mechanics gap.*-15\.00.*-10\.58", "Honest aggregate stack-mechanics gap framing required"),
         (r"0\.77/0\.66/0\.67.*93\.27\\%.*90\.38\\%", "Explicit 10-seed cross-seed SD and min disclosure required"),
