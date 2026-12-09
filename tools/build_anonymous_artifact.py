@@ -7,15 +7,16 @@ containing:
   - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_*.py`);
   - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
   - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, cleanroom reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 5-step (`9`-command) out-of-the-box reproduction instructions.
+  - Top-level English `README.md` with 5-step (`10`-command) out-of-the-box reproduction instructions.
 
 Enforces two mandatory verification gates on every build:
   1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
      files to assert zero leakage of usernames, hostnames, IP addresses, or Git repository URLs;
   2. **Out-of-the-Box Standalone Execution Self-Test**: Extracts the built `.zip` into an isolated empty temporary
-     directory and executes all 9 `README.md` commands (`generate_icc_paper_figures_v9_1_pdf.py`,
-     `audit_v9_1_cert19.py`, `audit_v9_1_rep20.py`, `audit_v9_1_ext_lyap_cppo.py`, `verify_paper_numbers_v9_1.py`,
-     `test_v9_1_predvq_dev.py`, `test_v9_1_ext_lyap_cppo.py`, and `verify_cleanroom_v9_1_cert19.py`) to guarantee
+     directory and executes all 10 `README.md` commands (`generate_icc_paper_figures_v9_1_pdf.py`,
+     `audit_v9_1_cert19.py`, `audit_v9_1_rep20.py`, `audit_v9_1_ext_lyap_cppo.py`, `audit_v9_1_dev64_diag.py`,
+     `verify_paper_numbers_v9_1.py`, `verify_paper_numbers.py`, `test_v9_1_predvq_dev.py`,
+     `test_v9_1_ext_lyap_cppo.py`, and `verify_cleanroom_v9_1_cert19.py`) to guarantee
      zero `ModuleNotFoundError` or missing-file failures for reviewers.
 """
 from __future__ import annotations
@@ -62,7 +63,8 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - `v9_1_rep20_replication_20261208/`: Post-primary zero-edit disjoint-episode replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$ including `Linear-46`), one-shot receipt, and SHA-256 lock manifest.
   - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed multi-timing and main 16-UE weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
   - `v9_1_redteam_fortification_20261208/`: Development-set (`N = 64`, 10 seeds) groupwise `+-20%` 16-constant (8 thresholds, 8 gains) perturbation sensitivity (with same-set comparators) and `2x2` VQ-scoring vs. VQ-LA attribution.
-  - `v9_1_ext_lyap_cppo_20261209/`: Supplementary peer-reviewed centralized constrained-RL baseline (`Lyap-CPPO-PID`, 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) pre-registered protocol (`PROTOCOL_EXT_LYAP_CPPO_LOCKED.md`), 10-seed weights, dev summary, read-only primary + replication blind summary (`summary_v9_1_ext_lyap_cppo_blind.json`, `0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
+  - `v9_1_dev64_oat_cpp_diag_20261209/`: Development-set (`N = 64`, 10 seeds) 32-arm individual One-At-a-Time (OAT) `+-20%` 16-constant sensitivity and 2-factor telescopic factorial root-cause decomposition of the Python-vs-C++17 `EESM-BLER20` stack-mechanics gap and ranking reversal.
+  - `v9_1_ext_lyap_cppo_20261209/`: Supplementary adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) pre-registered protocol (`PROTOCOL_EXT_LYAP_CPPO_LOCKED.md`), 10-seed weights, dev summary, read-only primary + replication blind summary (`summary_v9_1_ext_lyap_cppo_blind.json`, `0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
   - 6-page `IEEEtran` LaTeX source (`main.tex`), bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
 - `tools/`:
@@ -81,10 +83,11 @@ pure-Python 16-episode blind reproduction (`max_abs_deviation = 0.0`) and print 
 # 1. Regenerate all three vector PDF figures directly from locked JSON summaries
 python3 tools/generate_icc_paper_figures_v9_1_pdf.py
 
-# 2. Verify primary blind set, disjoint-episode replication, and centralized Lyap-CPPO-PID SHA-256 locks and protocols
+# 2. Verify primary blind set, disjoint-episode replication, adapted centralized Lyap-CPPO-PID, and DEV64 OAT/C++17 diagnostic SHA-256 locks
 python3 tools/audit_v9_1_cert19.py
 python3 tools/audit_v9_1_rep20.py
 python3 tools/audit_v9_1_ext_lyap_cppo.py
+python3 tools/audit_v9_1_dev64_diag.py
 
 # 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
@@ -178,6 +181,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/audit_v9_1_cert19.py",
         "tools/audit_v9_1_rep20.py",
         "tools/audit_v9_1_ext_lyap_cppo.py",
+        "tools/audit_v9_1_dev64_diag.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -204,6 +208,8 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_predvq_dev104_20261208/V9_1_DEV104_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json",
         "r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/V9_1_FORTIFICATION_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json",
+        "r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/V9_1_DEV64_DIAG_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/PROTOCOL_EXT_LYAP_CPPO_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/v9_1_ext_lyap_cppo_10seeds.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_dev64.json",
@@ -255,6 +261,7 @@ def _self_test_extracted_zip(zip_path: Path) -> List[str]:
             [sys.executable, "tools/audit_v9_1_cert19.py"],
             [sys.executable, "tools/audit_v9_1_rep20.py"],
             [sys.executable, "tools/audit_v9_1_ext_lyap_cppo.py"],
+            [sys.executable, "tools/audit_v9_1_dev64_diag.py"],
             [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
             [sys.executable, "tools/verify_paper_numbers.py"],
             [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],

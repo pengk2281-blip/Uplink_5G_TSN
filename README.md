@@ -2,12 +2,12 @@
 
 项目研究工业设备共用上行资源时，基站怎样利用已知的契约与服务历史分配授权，使周期保护流与异步事件流按期通过 IEEE 802.1Qbv TSN 出口到达接收端。
 
-## 评审与复现入口（`v9.1 PredVQ-RL` 双盲集 `CERT19` + `REP20` + 对等集中式 `Lyap-CPPO-PID` + 全链路 `379/379` SHA-256 锁）
+## 评审与复现入口（`v9.1 PredVQ-RL` 双盲集 `CERT19` + `REP20` + 适配集中式 `Lyap-CPPO-PID` + 全链路 `381/381` SHA-256 锁）
 
-- [外部评审指南](REVIEWER_GUIDE.md)：三分钟一键核查路径、无应用类别标签（`contract-only`）且 `0.00%` 运行时改写的主方法 `PredVQ-RL`（`255` 有效学习参数）在主盲测集 `CERT19 [3000..3103]`（`Global Holm m=6: 6/6`）、零改动异回合复现集 `REP20 [4000..4103]`（`Global Holm m=5: 5/5`）及对等已发表集中式约束强化学习外部基线 `Lyap-CPPO-PID`（`293` 有效参数，`0.00%` 改写，`0/288` 6 策略 C++17 零失配）上的完整核验与诚实边界总账。
-- [**6.00 页 IEEE ICC / GLOBECOM 正式投稿论文（`IEEEtran` `main.tex` + `main.pdf`）**](paper/icc_globecom_maintrack/README.md) · [`main.tex`](paper/icc_globecom_maintrack/main.tex) · [`main.pdf`](paper/icc_globecom_maintrack/main.pdf) · [数值溯源、字体嵌入与严格 6 页自动核验](tools/verify_paper_numbers.py) · [双盲零泄漏可运行复现包构建器](tools/build_anonymous_artifact.py)。
-- [**`v9.1` 双盲集与外部集中式 RL 对照锁定产物**](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/REPORT_V9_1_CERT19_FINAL.md) · [`CERT19` 汇总 JSON](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json) · [`REP20` 复现汇总 JSON](r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json) · [`Lyap-CPPO-PID` 双盲集汇总 JSON](r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json) · [`DEV64` 16 常数敏感性与 `2×2` VQ 归因 JSON](r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json)。
-- [论文状态](PAPER_STATUS.md)：核心程序、`379/379` SHA-256 锁定证据链、独立 C99/C++17 跨栈验证与 6.00 页 IEEE ICC / GLOBECOM `IEEEtran` 终稿均已完成闭环核验。
+- [外部评审指南](REVIEWER_GUIDE.md)：三分钟一键核查路径、无应用类别标签（`contract-only`）且 `0.00%` 运行时改写的主方法 `PredVQ-RL`（`255` 有效学习参数）在主盲测集 `CERT19 [3000..3103]`（`Global Holm m=6: 6/6`）、零改动异回合复现集 `REP20 [4000..4103]`（`Global Holm m=5: 5/5`）、同控制面适配集中式约束强化学习基线 `Lyap-CPPO-PID`（参照 Bi et al. 2021 + Stooke et al. 2020，`293` 有效参数，`0.00%` 改写，较其更强末轮检查点 `FinalIter` 削减压力失败 `47%–48%`［同规则选模口径 `67%–68%`］，`0/288` 6 策略 C++17 零失配）及 `DEV64` 16 常数逐个 `±20%` OAT 敏感性与跨栈机制归因上的完整核验总账。
+- [**6.00 页 IEEE ICC / GLOBECOM 正式投稿论文（`IEEEtran` `main.tex` + `main.pdf`）**](paper/icc_globecom_maintrack/README.md) · [`main.tex`](paper/icc_globecom_maintrack/main.tex) · [`main.pdf`](paper/icc_globecom_maintrack/main.pdf) · [数值溯源、字体嵌入与严格 6 页自动核验](tools/verify_paper_numbers.py) · [双盲零泄漏 10 命令可运行复现包构建器](tools/build_anonymous_artifact.py)。
+- [**`v9.1` 双盲集、集中式 RL 对照与 `DEV64` 归因锁定产物**](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/REPORT_V9_1_CERT19_FINAL.md) · [`CERT19` 汇总 JSON](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json) · [`REP20` 复现汇总 JSON](r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json) · [`Lyap-CPPO-PID` 双盲集汇总 JSON](r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json) · [`DEV64` 分组敏感性与 `2×2` VQ 归因 JSON](r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json) · [`DEV64` 32 臂单因素 OAT 与 C++17 跨栈机制拆解 JSON](r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json)。
+- [论文状态](PAPER_STATUS.md)：核心程序、`381/381` SHA-256 锁定证据链、独立 C99/C++17 跨栈机制定位与 6.00 页 IEEE ICC / GLOBECOM `IEEEtran` 终稿均已完成闭环核验。
 
 ## 从这里开始
 

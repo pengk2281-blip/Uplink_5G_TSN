@@ -1,14 +1,13 @@
-# 外部评审与主会核查指南（`v9.1 PredVQ-RL` `CERT19` 主盲测 + `REP20` 异回合复现 + `Lyap-CPPO-PID` 外部集中式 RL + 全链路 `379/379` SHA-256 锁）
+# 外部评审与主会核查指南（`v9.1 PredVQ-RL` `CERT19` 主盲测 + `REP20` 异回合复现 + 适配集中式 `Lyap-CPPO-PID` + 全链路 `381/381` SHA-256 锁）
 
-本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`379` 个文件 SHA-256 锁定**（`351` 既有 `v4..v9.1-dev` 历史锁 + **`12` `v9.1 CERT19` 锁** + **`2` `DEV64` 红队加固锁** + **`5` `REP20` 异回合复现锁** + **`9` `Lyap-CPPO-PID` 对等外部集中式 RL 锁**）与跨平台洁净室复现及七门禁论文全量溯源审计的闭环证据链：
+本文件为 IEEE ICC / GLOBECOM 审稿人与独立复现者提供最短核查路径。当前仓库包含严格物理隔离、总计 **`381` 个文件 SHA-256 锁定**（`351` 既有 `v4..v9.1-dev` 历史锁 + **`12` `v9.1 CERT19` 锁** + **`2` `DEV64` 红队加固锁** + **`5` `REP20` 异回合复现锁** + **`9` `Lyap-CPPO-PID` 适配集中式约束 RL 锁** + **`2` `DEV64` 32 臂单因素 OAT 与 C++17 跨栈根因诊断锁**）与跨平台洁净室复现及七门禁论文全量溯源审计的闭环证据链：
 
 1. **主方法 `PredVQ-RL`（`v9.1`，`256` 维浮点向量含 `255` 个活跃学习权重 + `1` 个保留槽位、零应用类别 ID、`0.00%` 运行时改写、纯 16-UE 训练零重训外推）的主盲测 `CERT19 [3000..3103]`（`N = 104` 回合 × `10` 种子，`12/12` 锁）与零改动异回合复现 `REP20 [4000..4103]`（`N = 104` 新回合 × `10` 种子，`5/5` 锁）**：
    - **主盲测集 `CERT19` 切片内预注册 `Global Holm-Bonferroni (m = 6, FWER <= 0.05)` `6/6` 通过（事后次要族 `m = 8` 标注非确认性 `8/8` 通过）**：`PredVQ_v9_1_Adapt`（`0.00%` override）达 **`100.00%` 标称 SLA（`0/3,120` 违约；末轮 `FinalIter` 亦 `0/3,120`） / `76.23% [75.51, 76.99]` Async / `68.96%` W-UE / `94.01% [91.19, 96.57]` `3-Stress`（较 `Linear-46` 失败回合削减 `54%`，较前代削减 `23%`） / `91.92%` 零样本 `99%/95%` 紧契约（较前代失败削减 `38%`）**；六项主检验 `H1..H6`（胜 `NoVQ λ=6` `+12.69 pp`、`cfg4` 胜 `StaticClass` `+3.84 pp`、胜 `Hard-PLC+VQ-DPP` `+14.23 pp`、胜 `5s-QMIX+Shell` `+9.09 pp`、胜 `1-Batch B&B` `+2.93 pp`、`PLC-Heavy` 胜 `Hard-PLC+PredVQ` `+3.79 pp`）全部 `p_Holm < 6.00e-4`。
    - **零改动异回合复现集 `REP20` 预注册 `Global Holm-Bonferroni (m = 5, FWER <= 0.05)` `5/5` 通过（全部 `p_Holm < 5.00e-4`）**：完全冻结 `v9.1` 代码与权重，达 **`99.97%` 标称 SLA（`1/3,120`；两盲集合并 208 独立回合共 `1/6,240 = 99.98%`，对比 `Linear-46` `70/6,240` 与 `Lyap-CPPO-PID` `29/6,240`） / `75.99%` Async / `92.60%` `3-Stress` / `93.94%` Tight / `65.97%` `EESM-Nom`**，全面复现对 `NoVQ`（`+13.81 pp`）、`Linear-46`（`+3.90/+7.63 pp`，压力失败削减 `51%`）及前代（`Tight +8.17 pp`、`EESM-Nom +9.02 pp`、`3-Stress +2.31 pp [p=0.0020]`）。
-2. **对等外壳已发表集中式约束强化学习外部基线 `Lyap-CPPO-PID`（Bi et al., *IEEE TWC* 2021 + Stooke et al., *ICML* 2020，`293` 有效参数，`0.00%` 改写，`9/9` 锁）**：
-   - 严格在 `TRAIN [0..911]` 以对等 `355.2k` 批预算、双槽 Plackett-Luce 菜单、`VQ-LA`/`CausalTSCAI` 外壳及结算 Freedman 虚拟队列训练（`10/10` 种子达 `100%` 5s 验证 SLA），在冻结 `CERT19` 与 `REP20` 上只读评测达 `99.58% (13)/72.20%/81.60%/78.08%` 与 `99.49% (16)/71.46%/77.08%/73.17%`。
-   - `PredVQ-RL Adapt`（`255` 参数）较其在两盲集一致提升 **`+4.02/+4.53 pp` 标称异步（`104/0/0`）**、**`+12.40/+15.51 pp` `3-Stress`（失败削减 `67%/68%`）**、**`+13.85/+20.77 pp` Tight（失败削减 `63%/77%`）**、`cfg4` **`+4.41/+19.71 pp`**、Python/C++17 `EESM-BLER20` **`+33.75..+39.90 pp` / `+36.92..+32.02 pp`**（均 $p_{\mathrm{boot}}<10^{-4}$；对比 `100.00%` SLA 的 `Lyap FinalIter` 仍领先 `+7.01/+5.51/+4.71 pp`）。
-   - **跨语言与硬实时闭环**：6 类策略×48 快照 C++17 **`0/288` 零失配**；11×6 扩展边界台账在非退化 SLA（$\ge\text{ref}-0.10$ pp）下 **`0/66` 严格帕累托未输**（$\ge 95\%$ SLA 口径为 `64/66`，如实披露 `EESM+OLLA` 上 `Lyap` 以 `98.2%` SLA 换 `+2.58 pp` Async 及 `scale_24ue` 上 `Linear-46` `-0.44 pp`）；`2,160 B` 零堆分配 ISO C99 核实测 `16/32 UE P99 = 9.86 / 20.02 µs`（`0` 超 `500 µs`）。
+2. **同控制面适配集中式约束强化学习基线 `Lyap-CPPO-PID`（参照 Bi et al., *IEEE TWC* 2021 + Stooke et al., *ICML* 2020，`293` 有效参数，`0.00%` 改写，`9/9` 锁）与 `DEV64` 32 臂单因素 OAT / 跨栈机制拆解（`2/2` 锁）**：
+   - 严格在 `TRAIN [0..911]` 以对等 `355.2k` 批预算、双槽 Plackett-Luce 菜单、`VQ-LA`/`CausalTSCAI` 外壳及结算 Freedman 虚拟队列训练（`10/10` 种子达 `100%` 5s 验证 SLA）。对称报告两种检查点：在基线压力表现更强的末轮检查点 **`Lyap FinalIter`**（双盲集 `100.00% (0)/69.23%/88.49%/87.21%` 与 `100.00% (0)/68.84%/86.15%/89.42%`）下，`PredVQ-RL Adapt`（自身两检查点差距 $\le 0.13$ pp）在 `CERT19` 与 `REP20` 上仍削减压力失败 **`48%/47%`（`+5.51/+6.44 pp`）**、紧契约失败 **`37%/43%`（`+4.71/+4.52 pp`）** 并提升标称异步 **`+7.00/+7.15 pp`**；在匹配验证集选模口径（`99.58%/72.20%/81.60%/78.08%` 与 `99.49%/71.46%/77.08%/73.17%`）下，提升 **`+4.02/+4.53 pp` Async（`104/0/0`）**、**`+12.40/+15.51 pp` `3-Stress`（`61/43/0` 与 `73/31/0` 均 `0` 负场，失败削减 `67%/68%`）**、**`+13.85/+20.77 pp` Tight（失败削减 `63%/77%`）**、`cfg4` **`+4.41/+19.71 pp`**、Python/C++17 `EESM-BLER20` **`+33.75..+39.90 pp` / `+36.92..+32.02 pp`**。
+   - **16 常数逐个单因素 `±20%` OAT 与跨栈根因闭合**：`DEV64` 上 32 臂单因素 OAT 扰动最大偏移仅 `0.00/0.15/0.47/2.97/0.28/2.50 pp`（3-Stress/Tight/EESM 对 `Linear-46`、`Lyap`、`Predecessor` 保持 `32/32` 全正增益）；6 类策略×48 快照 C++17 **`0/288` 零失配**，同步因子实验将 Python->C++17 `EESM-BLER20` 机制差（`PredVQ-RL -7.81 pp` vs. `Predecessor -13.75 pp`）拆解为无死区快响应 `VQ-LA` EWMA + ACK 后 8-HARQ 退债（`-22.50` vs. `-32.35 pp`）与更紧 `NR_MCS_TAB1` 16-QAM 门限（`+14.69` vs. `+18.60 pp`），小区 LA 观测器 $s_{\mathrm{la}}$ 收窄退避惩罚 **`+9.85 pp`**，解释排名反转；11×6 边界台账在非退化 SLA（$\ge\text{ref}-0.10$ pp）下 **`0/66` 严格帕累托未输**（$\ge 95\%$ SLA 口径为 `64/66`）；`2,160 B` 零堆分配 ISO C99 核实测 `16/32 UE P99 = 9.86 / 20.02 µs`（`0` 超 `500 µs`）。
 3. **历史三代完整存档（零修改、零覆盖，全部锁保持有效）**：
    - `v8 CERT18`（`13` 锁，前代 246p `5/6` Holm `H1 p=0.0602`）、`v7.5 CERT17` + `v7.6`（`12` 锁，`5/5` Holm）、`v7 CERT16` / `v7.1..v7.4`（`301` 锁，`10/12` Holm）。
 
@@ -16,16 +15,17 @@
 
 ## 1. 三分钟一键只读审计、洁净室复现与论文溯源核验
 
-> **首次从 GitHub 克隆说明**：五份大型明细 JSON（`21–104 MB`）在仓库中以逐比特无损 `.json.gz` 存档；各审计脚本已内置**自动无损还原**逻辑，首次运行步骤 1 即可自动还原并通过全部 `379/379` SHA-256 锁逐比特校验（亦可手动执行第 0 步）。
+> **首次从 GitHub 克隆说明**：五份大型明细 JSON（`21–104 MB`）在仓库中以逐比特无损 `.json.gz` 存档；各审计脚本已内置**自动无损还原**逻辑，首次运行步骤 1 即可自动还原并通过全部 `381/381` SHA-256 锁逐比特校验（亦可手动执行第 0 步）。
 
 ```powershell
 # 0) 可选（步骤 1 亦会自动执行）：无损还原 5 份 SHA-256 锁定明细 JSON
 python -c "import gzip, pathlib, shutil; [shutil.copyfileobj(gzip.open(p,'rb'), p.with_suffix('').open('wb')) for p in pathlib.Path('r20_6g_tsn/artifacts').glob('v9*/*_details.json.gz') if not p.with_suffix('').exists()]"
 
-# 1) 全链路 379/379 SHA-256 锁定审计（级联核验 v4..v9.1 全部 351 历史锁 + CERT19 12 锁 + DEV64 2 锁 + REP20 5 锁 + Lyap-CPPO-PID 9 锁）
+# 1) 全链路 381/381 SHA-256 锁定审计（级联核验 v4..v9.1 全部 351 历史锁 + CERT19 12 锁 + DEV64 2 锁 + REP20 5 锁 + Lyap-CPPO-PID 9 锁 + DEV64 OAT/C++17 根因诊断 2 锁）
 python tools/audit_v9_1_cert19.py
 python tools/audit_v9_1_rep20.py
 python tools/audit_v9_1_ext_lyap_cppo.py
+python tools/audit_v9_1_dev64_diag.py
 
 # 2) 真·端到端洁净室复现（编译 v9.1 ISO C99 核，重跑 16 盲测回合验证 max_dev=0.00e+00 与 C99 逐比特一致）
 python tools/verify_cleanroom_v9_1_cert19.py
@@ -34,11 +34,11 @@ python tools/verify_cleanroom_v9_1_cert19.py
 python r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 python r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 
-# 4) 核验 6 页 IEEEtran 正式投稿论文七门禁溯源（379/379 锁、严格最优加粗、全量数值溯源、Times 字体全嵌入、0 禁词、严格 6 页 PDF）
+# 4) 核验 6 页 IEEEtran 正式投稿论文七门禁溯源（381/381 锁、严格最优加粗、全量数值溯源、Times 字体全嵌入、0 禁词、严格 6 页 PDF）
 python tools/verify_paper_numbers.py
 python tools/verify_paper_numbers_v9_1.py
 
-# 5) 一键构建、PDF 压缩流深度脱敏扫描并在隔离临时空目录实跑全部 9 条验证命令的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，leaks=0）
+# 5) 一键构建、PDF 压缩流深度脱敏扫描并在隔离临时空目录实跑全部 10 条验证命令的匿名评审代码包（输出 dist/anonymous_predvq_rl_icc_globecom.zip，leaks=0）
 python tools/build_anonymous_artifact.py
 ```
 
@@ -53,7 +53,7 @@ python tools/build_anonymous_artifact.py
 |---|---|---|---|
 | **`V91-BLIND`** | **`v9.1 CERT19 [3000..3103]` (`N = 104`) 主盲测** | `PredVQ_v9_1_Adapt` (`0.00%` ovr): `100.00%` SLA (`0/3,120`), `76.23%` Async, `94.01%` 3-Stress, `91.92%` Tight `99/95`; `Holm m=6`: **`6/6` PASS** (`H1..H6 < 6.0e-4`) | [`summary_v9_1_cert19.json`](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json) |
 | **`V91-REP20`** | **`v9.1 REP20 [4000..4103]` (`N = 104`) 零改动异回合复现** | 冻结权重零修改：`99.97%` SLA (`1/3,120`; 合并 `1/6,240`), `75.99%` Async, `92.60%` 3-Stress, `93.94%` Tight, `65.97%` `EESM-Nom`; `Holm m=5`: **`5/5` PASS** (`< 5.0e-4`) | [`summary_v9_1_rep20.json`](r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json) |
-| **`V91-EXT-RL`** | **对等集中式约束 RL 外部基线 `Lyap-CPPO-PID` (`293p`)** | `0.00%` ovr，`10/10` 种子 `100%` 5s 验证收敛：`CERT19/REP20` `PredVQ-RL` 领先 `+4.02/+4.53 pp` Async、`+12.40/+15.51 pp` 3-Stress（失败减 `67%/68%`）、`+13.85/+20.77 pp` Tight（失败减 `63%/77%`）；`0/288` C++17 零失配 | [`summary_v9_1_ext_lyap_cppo_blind.json`](r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json) |
+| **`V91-EXT-RL`** | **同控制面适配集中式约束 RL 基线 `Lyap-CPPO-PID` (`293p`)** | `0.00%` ovr，`10/10` 种子 `100%` 5s 验证收敛：较其更强末轮 `FinalIter`，`PredVQ-RL` 在双盲集削减压力失败 `48%/47%`（`+5.51/+6.44 pp`）、提升异步 `+7.00/+7.15 pp`；同规则选模口径削减压力失败 `67%/68%`（`+12.40/+15.51 pp`，`61/43/0` 与 `73/31/0` 零负场）、提升异步 `+4.02/+4.53 pp`；`0/288` C++17 零失配 | [`summary_v9_1_ext_lyap_cppo_blind.json`](r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json) |
 | **`V91-BOUNDS`** | **C++17 `1-Batch B&B`、外生擦除与 6 基线 `64/66`（`0/66`）边界台账** | C++17 屏蔽 `1-Batch B&B` 耗时 `2.10–3.53 µs` P50 但多工况 SLA 落后；C++17 `Exog. BLER20` `64.6% vs Hard-PLC+RL 81.5%`（`PLC-Heavy` 反胜 `97.1% vs 77.7%`）；Python 11×6 严格非退化 SLA 帕累托 `0/66` 失地，放松 `>=95%` 口径 `64/66`（披露 `scale_24ue` 对 `Linear-46` `-0.44 pp` 与 `EESM+OLLA` 对 `98.2%` SLA `Lyap` `-2.58 pp`） | [`summary_v9_1_cert19.json`](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json) |
-| **`V91-DECOMP`** | **跨栈 `EESM-BLER20` 同步同实现方差分解** | `PredVQ_v9_1`: Python `84.62%` -> C++17 同实现 `76.63%` (**`-7.98 pp` 5-bit Short-BSR + 8-HARQ 总体机制差**，较 `v8 -12.60 pp` 收窄超 1/3) -> C++17 独立 SplitMix64 `81.83%` (**`+5.19 pp` PRNG**) | [`summary_v9_1_cert19.json`](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json) |
+| **`V91-DECOMP`** | **跨栈 `EESM-BLER20` 双因子机制定位与 16 常数 32 臂 OAT 敏感性** | 盲测同步轨迹机制差 `-7.98 pp`（PRNG `+5.19 pp`）；`DEV64` 同步因子实验拆解为快响应 `VQ-LA` EWMA + ACK 后 8-HARQ 退债（`-22.50` vs. 前代 `-32.35 pp`）与更紧 `NR_MCS_TAB1` 16-QAM 门限（`+14.69` vs. `+18.60 pp`），$s_{\mathrm{la}}$ 收窄退避惩罚 `+9.85 pp` 解释排名反转；32 臂单因素 `±20%` OAT 最大偏移 `0.00/0.15/0.47/2.97/0.28/2.50 pp` | [`summary_v9_1_dev64_oat_cpp_diag.json`](r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json) |
 | **`PRIOR-SLICES`** | **历史 `v8 CERT18` (`5/6`)、`v7.5 CERT17` (`5/5`) 与 `v7 CERT16` (`10/12`)** | 分别归属前代方法，在论文 Section IV-A 全量透明披露，351 个既有锁逐比特保留 | [`summary_v8_cert18.json`](r20_6g_tsn/artifacts/v8_predvq_cert18_final_20261206/summary_v8_cert18.json) |

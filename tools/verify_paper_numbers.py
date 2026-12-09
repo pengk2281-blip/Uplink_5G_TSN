@@ -1,10 +1,10 @@
 r"""Canonical Manuscript Provenance, Cryptographic Lock, Bolding-Integrity, & 6-Page Audit Entrypoint (`tools/verify_paper_numbers.py`).
 
 Verifies historical `v4..v8` `326/326` locks via `run_audit_v8()` and delegates active manuscript verification of
-`paper/icc_globecom_maintrack/main.tex` + `main.pdf` across all `379/379` SHA-256 locks (`v4..v9.1-cert19`, `DEV64`
-fortification, `REP20` disjoint-episode replication, and `Lyap-CPPO-PID` centralized external baseline) to
-`verify_paper_package_v9_1()`, ensuring both `tools/verify_paper_numbers.py` and
-`tools/verify_paper_numbers_v9_1.py` stay unified and machine-verified.
+`paper/icc_globecom_maintrack/main.tex` + `main.pdf` across all `381/381` SHA-256 locks (`v4..v9.1-cert19`, `DEV64`
+fortification, `REP20` disjoint-episode replication, `Lyap-CPPO-PID` adapted centralized baseline, and `DEV64` 32-arm
+OAT + C++17 stack-mechanics root-cause diagnostic) to `verify_paper_package_v9_1()`, ensuring both
+`tools/verify_paper_numbers.py` and `tools/verify_paper_numbers_v9_1.py` stay unified and machine-verified.
 """
 from __future__ import annotations
 
