@@ -591,10 +591,17 @@ def verify_paper_package_v9_1() -> dict:
         "10.1109/JIOT.2026.3673410",
         "10.1109/TWC.2026.3681400",
         "10.1109/JIOT.2026.3696316",
+        "10.1109/COMST.2024.3422613",
+        "10.1016/j.comcom.2024.107930",
+        "10.1109/TNSE.2023.3301879",
+        "10.1109/TWC.2021.3085319",
+        "10.1109/TAC.2010.2067371",
     )
     for doi_s in req_2026_ids:
         if doi_s not in bib:
-            raise AssertionError(f"Missing verified 2026 DOI/arXiv identifier {doi_s!r} in {BIB_PATH}!")
+            raise AssertionError(f"Missing verified DOI/arXiv identifier {doi_s!r} in {BIB_PATH}!")
+    if "Zhang, C." not in bib or "Zhang, Y. and others" in bib:
+        raise AssertionError(f"Incorrect first-author initial for zhang2024lyapmarl (arXiv:2411.01766) in {BIB_PATH}!")
     if not re.search(r'CTLdash_repeated_names\s*=\s*"no"', bib):
         raise AssertionError(f"Missing CTLdash_repeated_names = \"no\" in {BIB_PATH}!")
     if "IEEE Std 802.1Qbv-2015" in bib or not re.search(r"number\s*=\s*\{802\.1Qbv-2015\}", bib):
@@ -624,10 +631,10 @@ def verify_paper_package_v9_1() -> dict:
         (r"same 104 blind episodes", "Explicit note that 11 generalization regimes reuse the same 104 blind episodes required"),
         (r"NoUnmaskVt.*FixedVmax", "Pre-registered blind component ablations (NoUnmaskVt, FixedVmax) required"),
         (r"-7\.98.*5\.19", "Synchronized-realization C++17 variance decomposition (-7.98 pp / +5.19 pp) required"),
-        (r"0/288", "Cross-language C++17 snapshot parity 0/288 mismatches (6 arms) required"),
+        (r"0/288.*QMIX\+Shell \(\$100\.0/65\.61\\%\$ Nom,\s*\$76\.1\\%\$ EESM20 SLA;\s*Unshielded Nom/EESM20 SLA:\s*\$81\.9\\%/0\.0\\%\$\),\s*1-Batch B\\&B \(\$100\.0/71\.94\\%\$ Nom,\s*\$96\.2/55\.10\\%\$ PLC-Heavy,\s*\$44\.2\\%\$ \\emph\{Exog\.\}\\\s*SLA,\s*\$74\.0\\%\$ EESM20 SLA\)", "Cross-language C++17 snapshot parity 0/288 mismatches (6 arms) and explicit SLA tags in Table II footnote required"),
         (r"Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}\s*\(FinalIter.*69\.23.*88\.49.*87\.21.*Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}\s*\(Val-Sel\..*99\.58.*72\.20.*81\.60.*78\.08", "Symmetric 2-checkpoint (FinalIter & Val-Sel.) adapted centralized Lyap-CPPO-PID rows in Table I required"),
         (r"47\\%--48\\%.*adapted centralized Lyapunov CPPO-PID.*67\\%--68\\%", "Balanced Abstract disclosure of 47%-48% vs FinalIter and 67%-68% vs matched validation over adapted Lyap-CPPO-PID required"),
-        (r"replication (?:\\texttt\{FinalIter\}|FinalIter) reaches \$100\.00\\%\$ \(0\)/\$68\.84\\%\$/\$86\.15\\%\$.*\$89\.42\\%\$", "Replication Lyap-CPPO-PID FinalIter checkpoint required in Table I footnote"),
+        (r"replication (?:\\texttt\{FinalIter\}|FinalIter) reaches \$100\.00\\%\$ \(0\)/\$68\.84\\%\$/\$86\.15\\%\$.*\$89\.42\\%\$.*\(SLA/Async/Stress/Tight\);\s*5s-QMIX \(Unshielded,\s*\$0\\%\$ ovr\.,\s*SLA/Async/W-UE/Stress/Tight\):", "Replication Lyap-CPPO-PID FinalIter 4-tuple schema and 5s-QMIX Unshielded 5-tuple schema required in Table I footnote"),
         (r"read-only supplementary \[non-confirmatory\].*Lyap-CPPO-PID", "Explicit read-only supplementary [non-confirmatory] statistical status for Lyap-CPPO-PID required"),
         (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
         (r"32 individual one-at-a-time.*16 constants.*0\.00/(?:\\allowbreak\s*)?0\.15/(?:\\allowbreak\s*)?0\.47/(?:\\allowbreak\s*)?2\.97/(?:\\allowbreak\s*)?0\.28/(?:\\allowbreak\s*)?2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/(?:\\allowbreak\s*)?0\.13/(?:\\allowbreak\s*)?0\.52/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.36/(?:\\allowbreak\s*)?2\.50.*0\.00/(?:\\allowbreak\s*)?0\.17/(?:\\allowbreak\s*)?0\.57/(?:\\allowbreak\s*)?2\.34/(?:\\allowbreak\s*)?0\.38/(?:\\allowbreak\s*)?1\.56.*0\.00/(?:\\allowbreak\s*)?0\.21/(?:\\allowbreak\s*)?0\.68/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.49/(?:\\allowbreak\s*)?2\.50.*32/32.*64/64.*0/32.*0/64", "Exact OAT (32-arm) and Wilks-95% 64-draw (plus 16-draw) simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor metric breakdown required"),
@@ -651,7 +658,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*98\.24\\%.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, cluster-valid CP bound (98.24%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
         (r"\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*unconditionally.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof for Unconditional (4.82) vs empirical Delta_ell>=0 (2.42, 99.21%) Bounded-Logit Preemption Property required"),
         (r"91\.41\\%.*\+0\.31\$?~pp.*0\.9136.*\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*1\.72\$?~pp.*79\.69\\%.*77\.97\\%.*0\.3348.*0\.1796.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Complete unconfounded CPPO Linear-46 (incl. Tight +0.31 pp) and single-factor cross-batch credit DEV64 attribution (incl. EESM-BLER20 79.69% vs 77.97%, p_boot=0.3348) required"),
-        (r"10 fresh disjoint seeds from scratch.*permuted.*10/10.*99\.74\\%.*76\.18\\%.*92\.55\\%.*91\.25\\%.*67\.62\\%.*78\.59\\%.*-0\.57.*\+0\.62.*0\.2038.*71\.25\\%.*74\.69\\%.*75\.94\\%", "From-scratch 10-disjoint-seed permuted-order independent retraining disclosure across Python and C++17 required"),
+        (r"10 fresh disjoint seeds from scratch.*permuted.*10/10.*99\.74\\%.*76\.18\\%.*92\.55\\%.*91\.25\\%.*67\.62\\%.*78\.59\\%\$?\s*\(SLA/(?:\\allowbreak\s*)?Async/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom/(?:\\allowbreak\s*)?BLER20;.*-0\.57.*\+0\.62.*0\.2038.*71\.25\\%.*74\.69\\%.*75\.94\\%", "From-scratch 10-disjoint-seed permuted-order independent retraining disclosure with explicit 6-tuple schema across Python and C++17 required"),
         (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required prior to Eq. (12)"),
         (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Mathematically consistent intra-batch cutoff offset t_{cut,0}=0.50 ms in Sec. III-A required"),
         (r"unpublished 246-weight predecessor", "Explicit disclosure that the 246-weight predecessor is an unpublished internal prototype required"),

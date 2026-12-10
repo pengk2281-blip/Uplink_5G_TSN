@@ -61,20 +61,20 @@ Configured Grant (CG) rules~\cite{larranaga2024cg,becker2026noms} waste PRBs and
 \label{tab:main_blind}
 \footnotesize
 \setlength{\tabcolsep}{1.6pt}
-\renewcommand{\arraystretch}{0.94}
+\renewcommand{\arraystretch}{0.90}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \textbf{Type} & \textbf{Scheduling Policy} & \textbf{SLA (viol.)} & \textbf{Async [95\% CI] (\%)} & \textbf{W-UE} & \textbf{3-Stress [CI] (\%)} & \textbf{Tight 99/95} & \textbf{Ovr.} \\
 \midrule
 \multicolumn{8}{@{}l}{\textit{Proposed Contract-Only Scheduler and Same-Control-Plane Baselines (SLA = Feasibility Gate)}} \\
-Prop. & \textbf{PredVQ-RL Adapt (Val-Sel., Balanced)} & $\mathbf{\underline{100.00}}^*\;(0)$ & $76.23\;[75.51,76.99]$ & $\underline{68.96}$ & $\underline{94.01}\;[91.19,96.57]$ & $91.92$ & $0.00$ \\
-Prop. & PredVQ-RL FinalIter (Last-Iter., No Early-Stop) & $\mathbf{\underline{100.00}}^*\;(0)$ & $\underline{76.26}\;[75.52,77.03]$ & $68.91$ & $93.88\;[90.99,96.44]$ & $91.92$ & $0.00$ \\
-CRLP & Adapted Central.\ Lyap-CPPO-PID~\cite{bi2020lydroo,stooke2020pid} (FinalIter, 293w)$^\ddagger$ & $\mathbf{\underline{100.00}}^*\;(0)$ & $69.23\;[67.94,70.71]$ & $58.54$ & $88.49\;[84.65,92.05]$ & $87.21$ & $0.00$ \\
+Prop. & \textbf{PredVQ-RL Adapt (Val-Sel., Balanced)} & $\mathbf{\underline{100.00}}^*\;(0)$ & $76.23\;[75.51,76.99]$ & $\underline{68.96}$ & $\underline{94.01}\;[91.19,96.57]$ & $91.92$ & $0.00$ \\[1.6pt]
+Prop. & PredVQ-RL FinalIter (Last-Iter., No Early-Stop) & $\mathbf{\underline{100.00}}^*\;(0)$ & $\underline{76.26}\;[75.52,77.03]$ & $68.91$ & $93.88\;[90.99,96.44]$ & $91.92$ & $0.00$ \\[1.6pt]
+CRLP & Adapted Central.\ Lyap-CPPO-PID~\cite{bi2020lydroo,stooke2020pid} (FinalIter, 293w)$^\ddagger$ & $\mathbf{\underline{100.00}}^*\;(0)$ & $69.23\;[67.94,70.71]$ & $58.54$ & $88.49\;[84.65,92.05]$ & $87.21$ & $0.00$ \\[1.6pt]
 CRLP & Adapted Central.\ Lyap-CPPO-PID~\cite{bi2020lydroo,stooke2020pid} (Val-Sel., 293w)$^\ddagger$ & $99.58\;(13)$ & $72.20\;[70.92,73.61]$ & $61.53$ & $81.60\;[75.48,87.21]$ & $78.08$ & $0.00$ \\
 NoVQ & Equal-Pool NoVQ ($\lambda_{\max}\!=\!6$, VQ-Free CPPO, cf.~\cite{zhang2026ttppo})$^\dagger$ & $99.20\;(25)$ & $67.34\;[66.07,68.58]$ & $59.56$ & $81.31\;[70.74,89.78]$ & $88.46$ & $0.00$ \\
 LinRL & Equal-Pool Linear-46 (CEM-RL, w/ PredVQ)$^\S$ & $99.20\;(25)$ & $72.72\;[71.61,73.75]$ & $65.54$ & $86.96\;[82.44,91.12]$ & $86.63$ & $0.00$ \\
 MARL & Adapted 5s 2-Tier QMIX~\cite{zhang2024lyapmarl} + Equal Shell & $99.65\;(11)$ & $67.14\;[66.09,68.04]$ & $61.48$ & $74.78\;[68.65,80.64]$ & $80.96$ & $12.35$ \\
-Rule & Class-ID Hard-PLC + Tuned VQ-DPP (0 Neural) & $\mathbf{\underline{100.00}}^*\;(0)$ & $62.00\;[61.01,62.96]$ & $49.72$ & $87.50\;[83.65,91.03]$ & $\mathbf{\underline{92.31}}$ & $0.00$ \\
+Rule & Class-ID Hard-PLC + Tuned VQ-DPP (0 Neural) & $\mathbf{\underline{100.00}}^*\;(0)$ & $62.00\;[61.01,62.96]$ & $49.72$ & $87.50\;[83.65,91.03]$ & $\mathbf{\underline{92.31}}$ & $0.00$ \\[1.6pt]
 B\&B & Myopic Exact 1-Batch B\&B & $99.36\;(2)$ & $73.30\;[72.64,73.95]$ & $68.44$ & $84.62\;[79.49,89.42]$ & $85.58$ & $0.00$ \\
 CG & Adapted 2-Stage Static-CG + Dyn.\ Res.~\cite{becker2026noms} & $99.84\;(5)$ & $63.67\;[62.99,64.34]$ & $48.95$ & $46.15\;[39.36,53.21]$ & $81.83$ & $0.00$ \\
 \midrule
@@ -171,7 +171,7 @@ For UE $u$ with buffer $\hat{B}_u$, deadline $\hat{\tau}_u(b)$ from $t_{\mathrm{
 
 \emph{Single-TB ($C_p\ge \hat{B}_u$):} If $\hat{\tau}_u<\Delta_{\mathrm{deliv}}(p)$, $n_{\mathrm{att}}(u,p)=0$ and $\pi_{\mathrm{miss}}=1$; else up to $R_{\max}=4$ attempts ($U_0$ retries at $\kappa_p+(r-1)\kappa_{U_0}$) give $\pi_{\mathrm{miss}}(u,p)=\min(1, e_{\mathrm{first}} e_{\mathrm{retx}}^{n_{\mathrm{att}}-1})$ with
 \begin{equation}
-    n_{\mathrm{att}}(u,p) \!=\! 1 \!+\! \max\bigl(\{0\}\!\cup\!\{r\!\in\!\{1,2,3\}\!:\!\hat{\tau}_u\!\ge\!(\kappa_p\!+\!(r\!-\!1)\!\kappa_{U_0})\!T_{\mathrm{b}}\!+\!\Delta_0\}\bigr).
+    \medmuskip=0mu\thickmuskip=0mu\thinmuskip=0.3mu n_{\mathrm{att}}(u,p) = 1 + \max(\{0\}\cup\{r\in\{1..3\}:\hat{\tau}_u\ge(\kappa_p+(r-1)\kappa_{U_0})T_{\mathrm{b}}+\Delta_0\}).
 \end{equation}
 
 \emph{Multi-TB ($C_p<\hat{B}_u$):} With $C_{\mathrm{fut}}=\max(C_{\mathrm{full}},\lfloor(C_{\mathrm{full}}+\bar{C}_{\mathrm{full}})/2\rfloor)$ ($\bar{C}_{\mathrm{full}}$ at mean MCS $\bar{m}_u$), residual bytes need $m_{\mathrm{after}}=\lceil(\hat{B}_u-C_p)/C_{\mathrm{fut}}\rceil$ batches. With $k_{\mathrm{avail}}=\lfloor(\hat{\tau}_u-(\Delta_{\mathrm{deliv}}(U_0)-0.15))/T_{\mathrm{b}}\rfloor+1$ and slack $s_{\mathrm{b}}=k_{\mathrm{avail}}-1-m_{\mathrm{after}}$, recursion $P_{\mathrm{surv}}(m_{\mathrm{after}},s_{\mathrm{allow}})$ ($\le 2$ retries) sums $(1-e_{\mathrm{first}})P_{\mathrm{surv}}(m_{\mathrm{after}},\lfloor s_{\mathrm{b}}/\kappa_{U_0}\rfloor)$ and $(e_{\mathrm{first}}-e_{\mathrm{first}}e_{\mathrm{retx}}^{n_{\mathrm{att}}-1})P_{\mathrm{surv}}(m_{\mathrm{after}},\lfloor(s_{\mathrm{b}}-\kappa_p)/\kappa_{U_0}\rfloor)$ for $\pi_{\mathrm{miss}}(u,p)=1-P_{\mathrm{surv}}^{\mathrm{tot}}$; $\pi_{\mathrm{skip}}(u)$ evaluates $\hat{\tau}_u-T_{\mathrm{b}}$ in $U_0$.
