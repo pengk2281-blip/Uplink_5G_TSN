@@ -130,6 +130,11 @@ FORBIDDEN_TOKENS = (
     "t_{\\mathrm{cut}}(b)=0.50",
     "\\end{flushleft}\n\\vspace{-7pt}\n\\end{table*}",
     "faster deadband-free VQ-LA EWMA and post-ACK 8-HARQ debt retirement inflate PVI PRBs",
+    "\\textbf{0 exc.}",
+    "Author-built sims",
+    "($0\\%$ ovr.)",
+    "strict Pareto",
+    "strictly Pareto",
 )
 
 BARE_BASE14_FONTS = frozenset(
@@ -612,8 +617,10 @@ def verify_paper_package_v9_1() -> dict:
         raise AssertionError(f"Duplicate 'IEEE Std' prefix or malformed ieee8021qbv number in {BIB_PATH}!")
     if re.search(r"\band\s+others\b", bib, flags=re.IGNORECASE):
         raise AssertionError(f"Incomplete 'and others' author list forbidden in {BIB_PATH}; use full verified author metadata!")
-    if "802.1Q-2022" not in bib:
-        raise AssertionError(f"Missing IEEE 802.1Q-2022 consolidation note in {BIB_PATH}!")
+    if "incorporated into IEEE Std 802.1Q-2022" not in bib or "(in 802.1Q-2022)" in bib:
+        raise AssertionError(
+            f"Missing clean 'incorporated into IEEE Std 802.1Q-2022' consolidation note (or stale '(in 802.1Q-2022)') in {BIB_PATH}!"
+        )
     if re.search(r"\$[^$]*\\ge[^$]*\\le[^$]*\$", tex_nc, flags=re.DOTALL):
         raise AssertionError("Non-standard chained inequality '$... \\ge ... \\le ...$' forbidden in math mode!")
     if re.search(r"\b(?:or|and)\s+\$\s*(?:\\ge|\\le|\\geq|\\leq)\b", tex_nc, flags=re.IGNORECASE):
@@ -658,7 +665,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
         (r"\(SLA/(?:\\allowbreak\s*)?Async/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom/(?:\\allowbreak\s*)?EESM-BLER20\),\s*32 individual one-at-a-time.*16 constants.*0\.00/(?:\\allowbreak\s*)?0\.15/(?:\\allowbreak\s*)?0\.47/(?:\\allowbreak\s*)?2\.97/(?:\\allowbreak\s*)?0\.28/(?:\\allowbreak\s*)?2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/(?:\\allowbreak\s*)?0\.17/(?:\\allowbreak\s*)?0\.57/(?:\\allowbreak\s*)?2\.34/(?:\\allowbreak\s*)?0\.38/(?:\\allowbreak\s*)?1\.56.*0\.00/(?:\\allowbreak\s*)?0\.21/(?:\\allowbreak\s*)?0\.68/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.49/(?:\\allowbreak\s*)?2\.50.*32/32.*64/64.*SLA/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom.*0/32.*0/64", "Explicit 6-metric schema up-front before OAT (32-arm) and Wilks-95% 64-draw simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor breakdown required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
-        (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
+        (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 post-dev diagnostic losses disclosure required"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
         (r"2\.10.*3\.53", "Native C++17 1-Batch B&B P50 latency boundary (2.10--3.53 us) required"),
         (r"Availability|anonymized", "Code & artifact availability statement required"),
@@ -681,7 +688,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required prior to Eq. (12)"),
         (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Mathematically consistent intra-batch cutoff offset t_{cut,0}=0.50 ms in Sec. III-A required"),
         (r"unpublished 246-weight predecessor", "Explicit disclosure that the 246-weight predecessor is an unpublished internal prototype required"),
-        (r"post-dev diagnostic", "Explicit disclosure that the >=ref-0.10 pp non-degraded SLA Pareto ledger is a post-dev diagnostic required"),
+        (r"post-dev diagnostic", "Explicit disclosure that the >=ref-0.10 pp non-degraded SLA ledger is a post-dev diagnostic required"),
         (r"100\.0\\% SLA across all 7 UE-scaled 20--32-UE regimes \(5 Python,\s*2 finer-granularity C\+\+17", "Explicit Abstract disclosure of 100.0% SLA across all 7 UE-scaled 20-32 UE regimes (5 Python, 2 C++17) required"),
         (r"\\Delta_0=4\.60\$~ms.*9\.60\$~ms.*0\.30\$~ms arrival-jitter rescue tolerance only on last-chance \$U_0\$.*4\.30\$~ms", "Consistent gate-open horizon (4.60/9.60 ms) vs U0 jitter-rescue admission (4.30 ms) explanation required"),
         (r"aggregate stack-mechanics gap.*-15\.00.*-10\.58", "Honest aggregate stack-mechanics gap framing required"),
@@ -721,6 +728,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"16-constant recalibration/retrain", "Explicit >2-UL TDD single-frame boundary (16-constant recalibration/retrain) required in Sec. V"),
         (r"factorized MARL,\s*not general MARL", "Explicit scope boundary that QMIX comparison does not generalize to all MARL required"),
         (r"\\newif\\ifdoubleblind.*\\ifdoubleblind\s*\\author.*\\ifdoubleblind anonymized code archive included\.\\else reproduction code archive available\.\\fi", "Atomic \\ifdoubleblind switch governing both \\author and Section V code-availability phrasing for single-blind EDAS vs double-blind archive required"),
+        (r"\\textbf\{0 exceedances\}.*Author-built simulators.*\\textbf\{Conclusion:\}.*?0\.00\\%\$\s*override", "Expanded Page 6 prose ('0 exceedances', 'Author-built simulators', '0.00% override' in Conclusion) required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
