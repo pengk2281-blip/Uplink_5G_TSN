@@ -67,7 +67,7 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
 - `r20_6g_tsn/artifacts/`:
   - `v9_1_predvq_cert19_final_20261208/`: Pre-registered primary blind protocol (`PROTOCOL_CERT19_LOCKED.md`), 104-episode 10-seed summary (`summary_v9_1_cert19.json`), 16-episode cleanroom reference (`v9_1_cert19_cleanroom_16ep_ref.json`), receipts, and SHA-256 lock manifest.
-  - `v9_1_rep20_replication_20261208/`: Post-primary zero-edit disjoint-episode replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$), one-shot receipt, and SHA-256 lock manifest.
+  - `v9_1_rep20_replication_20261208/`: Post-primary zero-edit disjoint-episode mechanism replication protocol (`PROTOCOL_REP20_LOCKED.md`), disjoint 104-episode 10-seed summary (`summary_v9_1_rep20.json`, 5/5 pre-registered Holm $m=5$ retaining $H_1$ + 4 core Linear-46/Predecessor checks), one-shot receipt, and SHA-256 lock manifest.
   - `v9_1_predvq_dev104_20261208/`: Frozen 10-seed multi-timing and main 16-UE weight checkpoints, locked dev protocol/summary, and C99 kernel latency benchmark summary.
   - `v9_1_redteam_fortification_20261208/`: Development-set (`N = 64`, 10 seeds) groupwise `+-20%` 16-constant perturbation sensitivity and `2x2` VQ-scoring vs. VQ-LA attribution.
   - `v9_1_dev64_oat_cpp_diag_20261209/`: Development-set (`N = 64`, 10 seeds) 32-arm individual One-At-a-Time (OAT) `+-20%` 16-constant sensitivity and 2-factor factorial root-cause decomposition of the Python-vs-C++17 `EESM-BLER20` stack-mechanics gap.
@@ -75,7 +75,7 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - `v9_1_dev64_indep_retrain_joint64_20261209/`: Development-set (`N = 64`) 10-disjoint-seed (`101..1010`), permuted-order from-scratch independent retraining across Python/C99 and standalone C++17 stacks plus Wilks-95% (`64`-draw, `96.25%` coverage) simultaneous 16-constant random `+-20%` perturbation.
   - `v9_1_ext_lyap_cppo_20261209/`: Adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) protocol, 10-seed weights, dev summary, primary + replication blind summary (`0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
-  - 6-page `IEEEtran` LaTeX source (`main.tex`), bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
+  - 6-page `IEEEtran` LaTeX source (`main.tex`, with `\ifdoubleblind` toggle for single-blind EDAS vs. zero-PII archive), full-author bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
 - `tools/`:
   - `generate_icc_paper_figures_v9_1_pdf.py`: Regenerates all three vector PDF figures directly from locked JSON summaries with automated bounding-box collision checks.
   - `verify_paper_numbers_v9_1.py`: Verifies SHA-256 locks, numerical provenance, table-bolding integrity, embedded IEEE Times fonts, citations/DOIs, and exact 6-page PDF compliance.

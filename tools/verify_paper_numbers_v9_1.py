@@ -616,6 +616,15 @@ def verify_paper_package_v9_1() -> dict:
         raise AssertionError(f"Missing IEEE 802.1Q-2022 consolidation note in {BIB_PATH}!")
     if re.search(r"\$[^$]*\\ge[^$]*\\le[^$]*\$", tex_nc, flags=re.DOTALL):
         raise AssertionError("Non-standard chained inequality '$... \\ge ... \\le ...$' forbidden in math mode!")
+    if re.search(r"\b(?:or|and)\s+\$\s*(?:\\ge|\\le|\\geq|\\leq)\b", tex_nc, flags=re.IGNORECASE):
+        raise AssertionError("Dangling conjunction binary inequality 'or/and $\\ge ...$' without LHS forbidden in math mode!")
+    if re.search(r"0/288\s+C\+\+17(?!\s+mismatches)", tex_nc):
+        raise AssertionError("Ambiguous bare '0/288 C++17' without 'mismatches' forbidden!")
+    m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex_nc, flags=re.DOTALL)
+    if not m_abs:
+        raise AssertionError(f"Missing abstract environment in {TEX_PATH}!")
+    if re.search(r"\b104-ep\b|\[5\s+Py\b", m_abs.group(1)):
+        raise AssertionError("Telegraphic shorthand ('104-ep', '[5 Py') forbidden in Abstract!")
 
     required_patterns = [
         (r"kernel-only", "Latency must be qualified as kernel-only"),
@@ -647,7 +656,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"replication (?:\\texttt\{FinalIter\}|FinalIter) reaches \$100\.00\\%\$ \(0\)/\$68\.84\\%\$/\$86\.15\\%\$.*\$89\.42\\%\$.*\(SLA/Async/Stress/Tight\);\s*5s-QMIX \(Unshielded,\s*\$0\\%\$ ovr\.,\s*SLA/Async/W-UE/Stress/Tight\):", "Replication Lyap-CPPO-PID FinalIter 4-tuple schema and 5s-QMIX Unshielded 5-tuple schema required in Table I footnote"),
         (r"read-only supplementary \[non-confirmatory\].*Lyap-CPPO-PID", "Explicit read-only supplementary [non-confirmatory] statistical status for Lyap-CPPO-PID required"),
         (r"ties \$?100\.00\\%\$? nominal SLA.*-0\.03\$?~pp nominal SLA.*1/3,?\{?,?\}?120\$? vs\.\\\s*\$?0/3,?\{?,?\}?120", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
-        (r"32 individual one-at-a-time.*16 constants.*0\.00/(?:\\allowbreak\s*)?0\.15/(?:\\allowbreak\s*)?0\.47/(?:\\allowbreak\s*)?2\.97/(?:\\allowbreak\s*)?0\.28/(?:\\allowbreak\s*)?2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/(?:\\allowbreak\s*)?0\.13/(?:\\allowbreak\s*)?0\.52/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.36/(?:\\allowbreak\s*)?2\.50.*0\.00/(?:\\allowbreak\s*)?0\.17/(?:\\allowbreak\s*)?0\.57/(?:\\allowbreak\s*)?2\.34/(?:\\allowbreak\s*)?0\.38/(?:\\allowbreak\s*)?1\.56.*0\.00/(?:\\allowbreak\s*)?0\.21/(?:\\allowbreak\s*)?0\.68/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.49/(?:\\allowbreak\s*)?2\.50.*32/32.*64/64.*0/32.*0/64", "Exact OAT (32-arm) and Wilks-95% 64-draw (plus 16-draw) simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor metric breakdown required"),
+        (r"\(SLA/(?:\\allowbreak\s*)?Async/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom/(?:\\allowbreak\s*)?EESM-BLER20\),\s*32 individual one-at-a-time.*16 constants.*0\.00/(?:\\allowbreak\s*)?0\.15/(?:\\allowbreak\s*)?0\.47/(?:\\allowbreak\s*)?2\.97/(?:\\allowbreak\s*)?0\.28/(?:\\allowbreak\s*)?2\.50.*64 simultaneous 16-constant random.*96\.25\\%.*0\.00/(?:\\allowbreak\s*)?0\.17/(?:\\allowbreak\s*)?0\.57/(?:\\allowbreak\s*)?2\.34/(?:\\allowbreak\s*)?0\.38/(?:\\allowbreak\s*)?1\.56.*0\.00/(?:\\allowbreak\s*)?0\.21/(?:\\allowbreak\s*)?0\.68/(?:\\allowbreak\s*)?3\.12/(?:\\allowbreak\s*)?0\.49/(?:\\allowbreak\s*)?2\.50.*32/32.*64/64.*SLA/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom.*0/32.*0/64", "Explicit 6-metric schema up-front before OAT (32-arm) and Wilks-95% 64-draw simultaneous 16-constant random +-20% sensitivity with honest 32/32 & 64/64 vs 0/32 & 0/64 Predecessor breakdown required"),
         (r"-7\.81.*-13\.75.*-22\.50.*-32\.35.*\+14\.69.*\+18\.60.*\+9\.85", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential) required"),
         (r"64/66.*0/66", "Extended 6-comparator 64/66 non-losses and 0/66 strict Pareto losses disclosure required"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
@@ -666,14 +675,14 @@ def verify_paper_package_v9_1() -> dict:
         (r"zhao2026jointflow.*li2024decage,sheng2026hrllc.*incompatible control planes.*zhang2026ttppo", "Explicit control-plane taxonomy distinguishing [13]-[15] from fixed-TAS [5],[8],[10],[12],[16],[17] required"),
         (r"Co-Design Attribution.*Queue Scaffold vs\.\\\s*Nonlinear RL", "Explicit queue-scaffold vs nonlinear-RL co-design attribution required"),
         (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*98\.24\\%.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, cluster-valid CP bound (98.24%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
-        (r"\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*unconditionally.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof for Unconditional (4.82) vs empirical Delta_ell>=0 (2.42, 99.21%) Bounded-Logit Preemption Property required"),
-        (r"91\.41\\%.*\+0\.31\$?~pp.*0\.9136.*\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*1\.72\$?~pp.*79\.69\\%.*77\.97\\%.*0\.3348.*0\.1796.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.99\\%", "Complete unconfounded CPPO Linear-46 (incl. Tight +0.31 pp) and single-factor cross-batch credit DEV64 attribution (incl. EESM-BLER20 79.69% vs 77.97%, p_boot=0.3348) required"),
+        (r"\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*unconditionally.*\\Delta\\ell_\{u,U_0\}\\!\\in\\!\\mathbb\{R\}.*conditionally under \$\\Delta\\ell_\{u,U_0\}\\!\\ge\\!\s*0\$.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*\[2\.06,2\.88\].*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof cleanly separating unconditional (4.82) from conditional Delta_ell>=0 (2.42, [2.06,2.88] < 2.97) Bounded-Logit Preemption Property required"),
+        (r"91\.41\\%.*\+0\.31\$?~pp.*0\.9136.*\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*1\.72\$?~pp.*79\.69\\%.*77\.97\\%.*0\.3348.*0\.1796.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.21\\%.*S_\{a,p\}\\ll V_t.*99\.99\\%.*315\{,\}020", "Complete unconfounded CPPO Linear-46, single-factor cross-batch credit DEV64 attribution, and S_{a,p}<<V_t explanation of 99.99% over 315,020 checks required"),
         (r"10 fresh disjoint seeds from scratch.*permuted.*10/10.*99\.74\\%.*76\.18\\%.*92\.55\\%.*91\.25\\%.*67\.62\\%.*78\.59\\%\$?\s*\(SLA/(?:\\allowbreak\s*)?Async/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom/(?:\\allowbreak\s*)?BLER20;.*-0\.57.*\+0\.62.*0\.2038.*71\.25\\%.*74\.69\\%.*75\.94\\%", "From-scratch 10-disjoint-seed permuted-order independent retraining disclosure with explicit 6-tuple schema across Python and C++17 required"),
         (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required prior to Eq. (12)"),
         (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Mathematically consistent intra-batch cutoff offset t_{cut,0}=0.50 ms in Sec. III-A required"),
         (r"unpublished 246-weight predecessor", "Explicit disclosure that the 246-weight predecessor is an unpublished internal prototype required"),
         (r"post-dev diagnostic", "Explicit disclosure that the >=ref-0.10 pp non-degraded SLA Pareto ledger is a post-dev diagnostic required"),
-        (r"100\.0\\% SLA across all 7 Python/C\+\+17 scaled regimes", "Explicit Abstract disclosure of 100.0% SLA across all 7 scaled 20-32 UE regimes required"),
+        (r"100\.0\\% SLA across all 7 UE-scaled 20--32-UE regimes \(5 Python,\s*2 finer-granularity C\+\+17", "Explicit Abstract disclosure of 100.0% SLA across all 7 UE-scaled 20-32 UE regimes (5 Python, 2 C++17) required"),
         (r"\\Delta_0=4\.60\$~ms.*9\.60\$~ms.*0\.30\$~ms arrival-jitter rescue tolerance only on last-chance \$U_0\$.*4\.30\$~ms", "Consistent gate-open horizon (4.60/9.60 ms) vs U0 jitter-rescue admission (4.30 ms) explanation required"),
         (r"aggregate stack-mechanics gap.*-15\.00.*-10\.58", "Honest aggregate stack-mechanics gap framing required"),
         (r"0\.77/0\.66/0\.67.*93\.27\\%.*90\.38\\%", "Explicit 10-seed cross-seed SD and min disclosure required"),
@@ -703,13 +712,15 @@ def verify_paper_package_v9_1() -> dict:
         (r"Async \$-0\.52\$~pp,\s*sign \$p=2\.0\\times 10\^\{-8\}\$.*74\.69\\%\$ \(\$75\.94\\%\$ FinalIter vs\.\\\s*\$76\.41\\%\$ frozen\) EESM-BLER20", "Explicit Async metric attribution for sign p=2.0e-8 and same-slice 76.41% frozen C++17 dev comparator next to 74.69%/75.94% required"),
         (r"\\textbf\{CPT\} \(cyclic periodic.*\\textbf\{PVI\} \(periodic visual inspection.*\\textbf\{AET\} \(async event telemetry", "First-use acronym expansion for CPT, PVI, and AET in Sec. II-B required"),
         (r"\\begin\{abstract\}.*?supplementary post-hoc.*?\\end\{abstract\}", "Abstract must explicitly qualify Lyap-CPPO-PID as a supplementary post-hoc baseline"),
-        (r"\\begin\{abstract\}.*?5-check replication set.*?\[5 Py,\s*2 C\+\+17\].*?\\end\{abstract\}", "Abstract must explicitly state 5-check replication scope and [5 Py, 2 C++17] 7-scaled-regime breakdown"),
+        (r"\\begin\{abstract\}.*?104-episode primary blind set.*?104-episode 5-check mechanism replication set.*?\\end\{abstract\}", "Abstract must explicitly state 104-episode primary and 104-episode 5-check mechanism replication scope without '104-ep' shorthand"),
         (r"802\.1Q-2022", "Modernized IEEE 802.1Qbv (802.1Q-2022) standard citation required in main.tex"),
         (r"not an industrial guarantee", "Explicit scope qualification that CMDP feasibility gate is not an industrial reliability guarantee required"),
-        (r"10-seed per-seed mean.*max \$2\.88\$.*2\.97>2\.88\\ge 2\.42.*for all seeds", "Explicit 10-seed per-seed mean and max 2.88 < 2.97 all-seed Tight-99% preemption proof required in Proposition 2"),
-        (r"omitting \$H_2,H_4,H_5,H_6\$", "Explicit disclosure of which primary hypotheses (H2, H4, H5, H6) are omitted in the m=5 replication family required"),
-        (r"5 Py \+ 2 C\+\+17 = 7 scaled", "Explicit 5 Py + 2 C++17 = 7 scaled regimes definition required in Table II / Sec. IV-D"),
+        (r"10-seed ratio mean.*\\mathbb\{E\}\[1/w_\{\\mathrm\{vq\}\}\]>1/\\mathbb\{E\}\[w_\{\\mathrm\{vq\}\}\].*\[2\.06,2\.88\]\$?,\s*max \$2\.88\$.*2\.97>2\.88\\ge 2\.42.*for all seeds", "Explicit 10-seed per-seed ratio mean (Jensen E[1/w_vq]>1/E[w_vq]) and [2.06,2.88] < 2.97 all-seed Tight-99% preemption proof required in Proposition 2"),
+        (r"retaining \$H_1\$ \+ 4 Linear-46/Predecessor checks,\s*omitting \$H_2\$--\$H_6\$", "Factually accurate disclosure that m=5 replication retains H1 + 4 core mechanism checks and omits H2--H6 from the confirmatory family required"),
+        (r"5 Python \[20,\s*\$24\\!\\times\\!2\$,\s*\$32\\!\\times\\!2\$ UE\] \+ 2 C\+\+17 \[32 UE Tight-6,\s*Abund\.-8\] = 7 UE-scaled regimes", "Explicit enumeration of all 7 UE-scaled 20-32 UE regimes (distinguished from 16-UE mix/erasure rows) required in Table II"),
         (r"16-constant recalibration/retrain", "Explicit >2-UL TDD single-frame boundary (16-constant recalibration/retrain) required in Sec. V"),
+        (r"factorized MARL,\s*not general MARL", "Explicit scope boundary that QMIX comparison does not generalize to all MARL required"),
+        (r"\\newif\\ifdoubleblind.*\\ifdoubleblind\s*\\author.*\\ifdoubleblind anonymized code archive included\.\\else reproduction code archive available\.\\fi", "Atomic \\ifdoubleblind switch governing both \\author and Section V code-availability phrasing for single-blind EDAS vs double-blind archive required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
@@ -865,11 +876,6 @@ def verify_paper_package_v9_1() -> dict:
         f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['mcs_thresh_16qam_eesm_delta_pp']:+.2f}",
         f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['total_sync_stack_mechanics_delta_pp']:+.2f}",
         f"{td64['v91_vs_v8_reversal_decomposition']['differential_mac_8harq_shift_pp']:+.2f}",
-        f"{jm16['max_abs_nom_async_delta_pp']:.2f}",
-        f"{jm16['max_abs_stress3_sla_delta_pp']:.2f}",
-        f"{jm16['max_abs_tighten_sla_delta_pp']:.2f}",
-        f"{jm16['max_abs_eesm_nom_async_delta_pp']:.2f}",
-        f"{jm16['max_abs_eesm_bler20_sla_delta_pp']:.2f}",
         f"{p_lin_cppo['nom_async']['mean_diff_pp']:+.2f}",
         f"{p_lin_cppo['eesm_nom_async']['mean_diff_pp']:+.2f}",
         f"{p_lin_cppo['eesm_bler20_sla']['mean_diff_pp']:+.2f}",
@@ -879,6 +885,7 @@ def verify_paper_package_v9_1() -> dict:
         f"{pre64['dl_nonneg_overall_pct']:.2f}",
         f"{pre64['dl_nonneg_above_emp_thresh_pct']:.2f}",
         f"{pre64['empirical_aet_preemption_rate_pct']:.2f}",
+        f"{int(pre64['above_emp_thresh_with_competing_aet_evals']) // 1000}{{,}}{int(pre64['above_emp_thresh_with_competing_aet_evals']) % 1000:03d}",
         f"{p_imm_sh['eesm_bler20_sla']['arm_mean_pct']:.2f}",
         f"{jm64['max_abs_nom_async_delta_pp']:.2f}",
         f"{jm64['max_abs_stress3_sla_delta_pp']:.2f}",
@@ -903,6 +910,7 @@ def verify_paper_package_v9_1() -> dict:
         f"{sum(qth_40_seeds)/len(qth_40_seeds):.2f}",
         f"{sum(qth_125_seeds)/len(qth_125_seeds):.2f}",
         f"{sum(qthp_40_seeds)/len(qthp_40_seeds):.2f}",
+        f"[{min(qthp_40_seeds):.2f},{max(qthp_40_seeds):.2f}]",
         f"{max(qthp_40_seeds):.2f}",
         f"{sum(w_vq_seeds)/len(w_vq_seeds):.2f}",
         f"[{min(w_vq_seeds):.2f},{max(w_vq_seeds):.2f}]",
