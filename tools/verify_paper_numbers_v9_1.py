@@ -386,6 +386,21 @@ def _verify_table_bolding_integrity(tex_nc: str) -> None:
                 raise AssertionError(f"False Async bolding in Table II line {ln!r}: {v} < row max {max_a}!")
 
 
+def _clopper_pearson_lower_pct(k_success: int, n_trials: int, alpha_tail: float) -> float:
+    """Exact binomial Clopper-Pearson lower bound in percent (pure stdlib bisection)."""
+    if k_success <= 0:
+        return 0.0
+    lo, hi = 0.0, 1.0
+    for _ in range(120):
+        mid = 0.5 * (lo + hi)
+        tail = sum(math.comb(n_trials, i) * (mid ** i) * ((1.0 - mid) ** (n_trials - i)) for i in range(k_success, n_trials + 1))
+        if tail < alpha_tail:
+            lo = mid
+        else:
+            hi = mid
+    return 50.0 * (lo + hi)
+
+
 def _collect_allowed_pct_and_pp_strings(
     s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict, attrib64: dict, indep64: dict
 ) -> Set[str]:
@@ -423,6 +438,13 @@ def _collect_allowed_pct_and_pp_strings(
         + r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"]["nom_total_rollouts"]
     ) * 100.0
     allowed.update({f"{comb_sla:.1f}", f"{comb_sla:.2f}"})
+    n_ep_comb = int(s19["n_episodes"]) + int(r20["n_episodes"])
+    k_viol_comb = int(s19["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]["nom_violations"]) + int(
+        r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"]["nom_violations"]
+    )
+    for alpha_tail in (0.025, 0.05):
+        cp_lb = _clopper_pearson_lower_pct(n_ep_comb - k_viol_comb, n_ep_comb, alpha_tail)
+        allowed.update({f"{cp_lb:.1f}", f"{cp_lb:.2f}"})
     for rmap in r20.get("panel_d_rep20_cpp17_7regimes", {}).values():
         if isinstance(rmap, dict):
             for mk in ("met", "async_timely"):
@@ -671,6 +693,10 @@ def verify_paper_package_v9_1() -> dict:
         raise AssertionError(f"Missing abstract environment in {TEX_PATH}!")
     if re.search(r"\b104-ep\b|\[5\s+Py\b", m_abs.group(1)):
         raise AssertionError("Telegraphic shorthand ('104-ep', '[5 Py') forbidden in Abstract!")
+    if re.search(r"98\.24\\%", tex_nc):
+        raise AssertionError("Stale zero-failure 0/208 Clopper-Pearson bound '98.24%' forbidden alongside 1/6,240 violations; use exact 207/208 bound 97.35%!")
+    if re.search(r"\bfails\b", tex_nc):
+        raise AssertionError("Informal noun 'fails' forbidden in manuscript prose; use formal 'failures'!")
 
     required_patterns = [
         (r"kernel-only", "Latency must be qualified as kernel-only"),
@@ -716,11 +742,11 @@ def verify_paper_package_v9_1() -> dict:
         (r"51\\%--54\\%|54\\%(?:/|\s+and\s+)51\\%", "Operational stress rollout failure reductions (51%--54% vs Linear-46) required"),
         (r"4/4.*3/4", "Explicit 4/4 and 3/4 dev-slice perturbation-robustness attribution required"),
         (r"Predecessor PredVQ \(246w,\s*Multi-Factor.*246-weight", "Honest multi-factor predecessor framing required"),
-        (r"100\.00\\% and 99\.97\\% nominal (?:joint )?SLA.*1/6,?\{?,?\}?240", "Up-front side-by-side nominal SLA disclosure across both blind sets (100.00% and 99.97%, 1/6,240) required in Abstract"),
+        (r"Time-Aware Shapers \(TAS\).*100\.00\\% and 99\.97\\% nominal (?:joint )?SLA.*1/6,?\{?,?\}?240.*97\.35\\%", "Up-front (TAS) expansion and side-by-side nominal SLA disclosure with exact 207/208 95% cluster CP bound (97.35%) required in Abstract"),
         (r"\\lambda_\{\\max\}=8\$? on the primary set.*primary-set stress-best \$\\lambda_\{\\max\}=8\$.*85\.35\\%.*?\+8\.65\$?~pp.*?\+9\.13\$?~pp", "Primary-set-qualified comparison against stress-best NoVQ (lambda_max=8: +8.65 pp 3-Stress, +9.13 pp Async) required"),
         (r"zhao2026jointflow.*li2024decage,sheng2026hrllc.*incompatible control planes.*zhang2026ttppo", "Explicit control-plane taxonomy distinguishing [13]-[15] from fixed-TAS [5],[8],[10],[12],[16],[17] required"),
         (r"Co-Design Attribution.*Queue Scaffold vs\.\\\s*Nonlinear RL", "Explicit queue-scaffold vs nonlinear-RL co-design attribution required"),
-        (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*98\.24\\%.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, cluster-valid CP bound (98.24%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
+        (r"Disjoint-Episode Replication.*99\.97\\%.*99\.98\\%.*97\.35\\%.*207/208.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*\+2\.31.*\+0\.01.*-2\.02.*\+5\.96.*6/7.*-0\.38", "Full honest disjoint-episode primary, secondary, exact 207/208 cluster-valid CP bound (97.35%), and 6/7 C++17 (-0.38 pp OLLA) replication disclosure required in Section IV-B"),
         (r"\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*unconditionally.*\\Delta\\ell_\{u,U_0\}\\!\\in\\!\\mathbb\{R\}.*conditionally under \$\\Delta\\ell_\{u,U_0\}\\!\\ge\\!\s*0\$.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*\[2\.06,2\.88\].*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof cleanly separating unconditional (4.82) from conditional Delta_ell>=0 (2.42, [2.06,2.88] < 2.97) Bounded-Logit Preemption Property required"),
         (r"91\.41\\%.*\+0\.31\$?~pp.*0\.9136.*\+1\.65\$?~pp.*\+1\.78\$?~pp.*\+1\.93\$?~pp.*\+4\.53\$?~pp.*0\.0528.*4\.0.*\+1\.35\$?~pp.*0\.2290.*2\.2.*-1\.24\$?~pp.*-1\.60\$?~pp.*-1\.98\$?~pp.*0\.0728.*0\.0414.*-0\.42.*1\.72\$?~pp.*79\.69\\%.*77\.97\\%.*0\.3348.*0\.1796.*98\.75\\%.*-5\.52\$?~pp.*99\.54\\%.*99\.21\\%.*S_\{a,p\}\\ll V_t.*99\.99\\%.*315\{,\}020", "Complete unconfounded CPPO Linear-46, single-factor cross-batch credit DEV64 attribution, and S_{a,p}<<V_t explanation of 99.99% over 315,020 checks required"),
         (r"10 fresh disjoint seeds from scratch.*permuted.*10/10.*99\.74\\%.*76\.18\\%.*92\.55\\%.*91\.25\\%.*67\.62\\%.*78\.59\\%\$?\s*\(SLA/(?:\\allowbreak\s*)?Async/(?:\\allowbreak\s*)?3-Stress/(?:\\allowbreak\s*)?Tight/(?:\\allowbreak\s*)?EESM-Nom/(?:\\allowbreak\s*)?BLER20;.*-0\.57.*\+0\.62.*0\.2038.*71\.25\\%.*74\.69\\%.*75\.94\\%", "From-scratch 10-disjoint-seed permuted-order independent retraining disclosure with explicit 6-tuple schema across Python and C++17 required"),
