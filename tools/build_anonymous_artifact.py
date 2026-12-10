@@ -7,7 +7,7 @@ containing:
   - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_*.py`);
   - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `DEV64` OAT/C++17 diag, `DEV64` RL-attribution & joint 16-constant perturbation, `DEV64` 10-disjoint-seed independent retraining & Wilks-64 joint perturbation, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
   - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, fresh cleanroom C99/C++17 build & reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 5-step (`13`-command; `15`-command cleanroom self-test) out-of-the-box reproduction instructions.
+  - Top-level English `README.md` with 5-step (`15`-command, matching the `15`-command cleanroom self-test) out-of-the-box reproduction instructions.
 
 Enforces three mandatory verification gates on every build:
   1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
@@ -53,7 +53,7 @@ SENSITIVE_TOKENS = (
     b"github.com/pengk",
 )
 
-ANON_README = """# Double-Blind Review Artifact: PredVQ-RL for Mixed-Flow Uplink Scheduling
+ANON_README = r"""# Double-Blind Review Artifact: PredVQ-RL for Mixed-Flow Uplink Scheduling
 
 This standalone anonymized repository accompanies the IEEE conference submission:
 **"Toward 6G-TSN: Predictive Virtual-Queue Guided Constrained RL for Mixed-Flow Uplink Scheduling"**.
@@ -102,6 +102,7 @@ python3 tools/audit_v9_1_dev64_indep_retrain.py
 
 # 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
+python3 tools/verify_paper_numbers.py
 
 # 4. Run unit & smoke tests (includes native C99 bit-identity, analytical PPO gradients, & 0/288 6-arm C++17 parity)
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
@@ -109,8 +110,9 @@ python3 r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 python3 r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py
 python3 r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py
 
-# 5. Compile fresh C99 + C++17 binaries in cleanroom temp dir & reproduce 16 blind episodes (or pure-Python fallback)
+# 5. Compile fresh C99 + C++17 binaries in cleanroom temp dir & reproduce 16 blind episodes (plus pure-Python fallback check)
 python3 tools/verify_cleanroom_v9_1_cert19.py
+python3 tools/verify_cleanroom_v9_1_cert19.py --no-compiler
 ```
 """
 

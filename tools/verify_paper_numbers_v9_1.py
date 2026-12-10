@@ -567,11 +567,11 @@ def verify_paper_package_v9_1() -> dict:
             raise AssertionError(f"Forbidden token or overclaim {bad!r} found in {TEX_PATH}!")
     md_audit_paths = [TEX_PATH.parent / "README.md"]
     if full_repo:
-        md_audit_paths.extend(
-            ROOT / nm
-            for nm in ("README.md", "ACTIVE_RESEARCH_STATE.md", "REVIEWER_GUIDE.md", "PAPER_STATUS.md", "CURRENT_DELIVERY.md")
-            if (ROOT / nm).exists()
-        )
+        for nm in ("README.md", "ACTIVE_RESEARCH_STATE.md", "REVIEWER_GUIDE.md", "PAPER_STATUS.md", "CURRENT_DELIVERY.md"):
+            req_md_p = ROOT / nm
+            if not req_md_p.exists():
+                raise FileNotFoundError(f"Missing required root Markdown ledger file in full_repo: {req_md_p}")
+            md_audit_paths.append(req_md_p)
     for md_p in md_audit_paths:
         if not md_p.exists():
             continue
@@ -579,13 +579,29 @@ def verify_paper_package_v9_1() -> dict:
         for bad_md in ("严格帕累托", "严格非退化 SLA 帕累托", "严格 `(SLA, Async)` 帕累托", "strict Pareto", "strictly Pareto"):
             if bad_md in md_txt:
                 raise AssertionError(f"Forbidden Pareto overclaim {bad_md!r} found in {md_p}!")
-        if re.search(r"0\s*/\s*(?:55|66)(?:[`*]|（[^）]{0,12}）|\s){0,6}未输", md_txt):
-            raise AssertionError(f"Inverted ledger polarity ('0/55 未输' or '0/66 未输') found in {md_p}!")
+        if re.search(
+            r"0\s*/\s*(?:55|66)(?:[`*\]］)）]|（[^）]{0,16}）|［[^］]{0,16}］|\[[^\]]{0,16}\]|\([^)]{0,16}\)|\s){0,6}未输",
+            md_txt,
+        ) or re.search(r"0\s*/\s*(?:55|66)\b[^.\n]{0,25}\bnon-losses\b", md_txt, flags=re.IGNORECASE):
+            raise AssertionError(
+                f"Inverted ledger polarity ('0/55 未输', '0/66 未输', or '0/55|0/66 non-losses') found in {md_p}!"
+            )
         if full_repo and md_p == ROOT / "README.md":
             for stale_tok in ("384/384", "13 命令"):
                 if stale_tok in md_txt:
                     raise AssertionError(f"Stale token {stale_tok!r} found in root {md_p}!")
-            for req_readme_tok in ("387/387", "15 命令", "开发后诊断台账", "0/66"):
+            for req_readme_tok in (
+                "387/387",
+                "15 命令",
+                "+1 pp",
+                "+0.25 pp",
+                "64/66",
+                "54/55",
+                "开发后诊断台账",
+                "0/66",
+                "0/55",
+                "诊断性失利",
+            ):
                 if req_readme_tok not in md_txt:
                     raise AssertionError(f"Missing required synchronized summary token {req_readme_tok!r} in root {md_p}!")
     if re.search(r"Clopper-Pearson[^.\n]*99\.81\\%|lower bound[^.\n]*99\.81\\%", tex_nc, flags=re.IGNORECASE):
@@ -750,7 +766,10 @@ def verify_paper_package_v9_1() -> dict:
         (r"5 Python \[20,\s*\$24\\!\\times\\!2\$,\s*\$32\\!\\times\\!2\$ UE\] \+ 2 C\+\+17 \[32 UE Tight-6,\s*Abund\.-8\] = 7 UE-scaled regimes", "Explicit enumeration of all 7 UE-scaled 20-32 UE regimes (distinguished from 16-UE mix/erasure rows) required in Table II"),
         (r"16-constant recalibration/retrain", "Explicit >2-UL TDD single-frame boundary (16-constant recalibration/retrain) required in Sec. V"),
         (r"factorized MARL,\s*not general MARL", "Explicit scope boundary that QMIX comparison does not generalize to all MARL required"),
-        (r"\\newif\\ifdoubleblind.*\\ifdoubleblind\s*\\author.*?\\else\s*\\author\{\s*\\IEEEauthorblockN\{[^}]+\}\s*\\IEEEauthorblockA\{(?:\\\}|[^}])*\\\\(?:\\\}|[^}])*\\\\(?:\\\}|[^}])*\}\s*\}\s*\\fi.*\\ifdoubleblind anonymized code archive included\.\\else reproduction code archive available\.\\fi", "Atomic \\ifdoubleblind switch with 4-line IEEE single-blind \\author block and Section V code-availability phrasing required"),
+        (
+            r"\\newif\\ifdoubleblind.*\\ifdoubleblind\s*\\author.*?\\else\s*\\author\{\s*\\IEEEauthorblockN\{(?:\\[{}]|\{[^{}]*\}|[^{}])+\}\s*\\IEEEauthorblockA\{(?:\\[{}]|\{[^{}]*\}|(?!\\\\)[^{}])+\\\\(?:\\[{}]|\{[^{}]*\}|(?!\\\\)[^{}])+\\\\(?:\\[{}]|\{[^{}]*\}|[^{}])+\}(?:\s*\\and\s*\\IEEEauthorblockN\{(?:\\[{}]|\{[^{}]*\}|[^{}])+\}\s*\\IEEEauthorblockA\{(?:\\[{}]|\{[^{}]*\}|[^{}])+\})*(?:\s*\\thanks\{(?:\\[{}]|\{[^{}]*\}|[^{}])*\})*\s*\}\s*\\fi.*\\ifdoubleblind anonymized code archive included\.\\else reproduction code archive available\.\\fi",
+            "Atomic \\ifdoubleblind switch with >=4-line IEEE single-blind \\author block (supporting \\IEEEauthorrefmark, \\and, and \\thanks) and Section V code-availability phrasing required",
+        ),
         (r"\\textbf\{0 exceedances\}.*Author-built simulators.*\\textbf\{Conclusion:\}.*?0\.00\\%\$\s*override", "Expanded Page 6 prose ('0 exceedances', 'Author-built simulators', '0.00% override' in Conclusion) required"),
     ]
     for pat, msg in required_patterns:
