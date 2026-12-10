@@ -31,6 +31,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from r20_6g_tsn.hetero_vq.config import sha256_file
+from r20_6g_tsn.hetero_vq.sci_extensions_v4 import _softplus
 from tools.audit_v9_1_cert19 import run_audit_v91_cert19
 from tools.audit_v9_1_dev64_diag import run_audit_v91_dev64_diag
 from tools.audit_v9_1_dev64_indep_retrain import run_audit_v91_dev64_indep_retrain
@@ -52,6 +53,9 @@ V91_REP20_LOCK = (
 )
 V91_DEV64_LAT_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "v9_1_dev64_gate_and_latency_summary.json"
+)
+V91_STAGE2_WEIGHTS = (
+    ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_predvq_dev104_20261208" / "v9_1_stage2_10seeds.json"
 )
 V91_FORT_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_redteam_fortification_20261208"
 V91_FORT_SUMMARY = V91_FORT_DIR / "summary_v9_1_fortification_dev64.json"
@@ -606,6 +610,12 @@ def verify_paper_package_v9_1() -> dict:
         raise AssertionError(f"Missing CTLdash_repeated_names = \"no\" in {BIB_PATH}!")
     if "IEEE Std 802.1Qbv-2015" in bib or not re.search(r"number\s*=\s*\{802\.1Qbv-2015\}", bib):
         raise AssertionError(f"Duplicate 'IEEE Std' prefix or malformed ieee8021qbv number in {BIB_PATH}!")
+    if re.search(r"\band\s+others\b", bib, flags=re.IGNORECASE):
+        raise AssertionError(f"Incomplete 'and others' author list forbidden in {BIB_PATH}; use full verified author metadata!")
+    if "802.1Q-2022" not in bib:
+        raise AssertionError(f"Missing IEEE 802.1Q-2022 consolidation note in {BIB_PATH}!")
+    if re.search(r"\$[^$]*\\ge[^$]*\\le[^$]*\$", tex_nc, flags=re.DOTALL):
+        raise AssertionError("Non-standard chained inequality '$... \\ge ... \\le ...$' forbidden in math mode!")
 
     required_patterns = [
         (r"kernel-only", "Latency must be qualified as kernel-only"),
@@ -692,6 +702,14 @@ def verify_paper_package_v9_1() -> dict:
         (r"\+5\.57\$?\s+to\s+\$\+8\.18\$?~pp 3-Stress vs\.\\\s*CEM Lin-46 in \$4/4\$;\s*\$3/4\$ vs\.\\\s*Predecessor,\s*thresh\.\\\s*\$\+20\\%\$:\s*\$-0\.47\$~pp", "Explicit 3-Stress metric and thresh. +20% group attribution for +5.57..+8.18 pp and -0.47 pp groupwise perturbation margins required"),
         (r"Async \$-0\.52\$~pp,\s*sign \$p=2\.0\\times 10\^\{-8\}\$.*74\.69\\%\$ \(\$75\.94\\%\$ FinalIter vs\.\\\s*\$76\.41\\%\$ frozen\) EESM-BLER20", "Explicit Async metric attribution for sign p=2.0e-8 and same-slice 76.41% frozen C++17 dev comparator next to 74.69%/75.94% required"),
         (r"\\textbf\{CPT\} \(cyclic periodic.*\\textbf\{PVI\} \(periodic visual inspection.*\\textbf\{AET\} \(async event telemetry", "First-use acronym expansion for CPT, PVI, and AET in Sec. II-B required"),
+        (r"\\begin\{abstract\}.*?supplementary post-hoc.*?\\end\{abstract\}", "Abstract must explicitly qualify Lyap-CPPO-PID as a supplementary post-hoc baseline"),
+        (r"\\begin\{abstract\}.*?5-check replication set.*?\[5 Py,\s*2 C\+\+17\].*?\\end\{abstract\}", "Abstract must explicitly state 5-check replication scope and [5 Py, 2 C++17] 7-scaled-regime breakdown"),
+        (r"802\.1Q-2022", "Modernized IEEE 802.1Qbv (802.1Q-2022) standard citation required in main.tex"),
+        (r"not an industrial guarantee", "Explicit scope qualification that CMDP feasibility gate is not an industrial reliability guarantee required"),
+        (r"10-seed per-seed mean.*max \$2\.88\$.*2\.97>2\.88\\ge 2\.42.*for all seeds", "Explicit 10-seed per-seed mean and max 2.88 < 2.97 all-seed Tight-99% preemption proof required in Proposition 2"),
+        (r"omitting \$H_2,H_4,H_5,H_6\$", "Explicit disclosure of which primary hypotheses (H2, H4, H5, H6) are omitted in the m=5 replication family required"),
+        (r"5 Py \+ 2 C\+\+17 = 7 scaled", "Explicit 5 Py + 2 C++17 = 7 scaled regimes definition required in Table II / Sec. IV-D"),
+        (r"16-constant recalibration/retrain", "Explicit >2-UL TDD single-frame boundary (16-constant recalibration/retrain) required in Sec. V"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
@@ -727,6 +745,19 @@ def verify_paper_package_v9_1() -> dict:
     pd = s19["panel_d_cpp17_7regimes"]
     vd = s19["panel_d_eesm_bler20_variance_decomposition"]
     lat = dev19["c99_kernel_latency_v9_1"]
+    s2_ckpts = json.loads(V91_STAGE2_WEIGHTS.read_text(encoding="utf-8"))["checkpoints_best_val"]["predvq_v9_1"]
+    if len(s2_ckpts) != 10:
+        raise AssertionError(f"Expected 10 frozen seed vectors in {V91_STAGE2_WEIGHTS}, got {len(s2_ckpts)}!")
+    w_prb_seeds = [0.08 * _softplus(float(vec[254])) for vec in s2_ckpts.values()]
+    w_vq_seeds = [_softplus(float(vec[255])) for vec in s2_ckpts.values()]
+    qth_40_seeds = [(2.0 * 4.0 + wp) / wq for wp, wq in zip(w_prb_seeds, w_vq_seeds)]
+    qth_125_seeds = [(2.0 * 1.25 + wp) / wq for wp, wq in zip(w_prb_seeds, w_vq_seeds)]
+    qthp_40_seeds = [(4.0 + wp) / wq for wp, wq in zip(w_prb_seeds, w_vq_seeds)]
+    tight99_offset = 1.40 * math.sqrt(2.0) * 1.50
+    if not (max(qthp_40_seeds) < tight99_offset):
+        raise AssertionError(
+            f"Proposition 2 all-seed Tight-99% zero-debt preemption violated: max Q_th^+(4.0)={max(qthp_40_seeds):.4f} >= {tight99_offset:.4f}!"
+        )
 
     expected_exact = [
         f"{pa['PredVQ_v9_1_Adapt']['nom_sla']['mean']*100:.2f}",
@@ -868,6 +899,14 @@ def verify_paper_package_v9_1() -> dict:
         f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_IndepRetrain_FinalIter']['sla_pct']:.2f}",
         f"{icpp64['cpp_16ue_eesm_bler20']['PredVQ_v9_1_Orig_Adapt']['sla_pct']:.2f}",
         f"{iv64['nom_async']['mean_diff_pp']:+.2f}",
+        f"{r20['panel_a_rep20_16ue']['PredVQ_v9_1_Adapt']['bler20_sla']['mean']*100:.2f}",
+        f"{sum(qth_40_seeds)/len(qth_40_seeds):.2f}",
+        f"{sum(qth_125_seeds)/len(qth_125_seeds):.2f}",
+        f"{sum(qthp_40_seeds)/len(qthp_40_seeds):.2f}",
+        f"{max(qthp_40_seeds):.2f}",
+        f"{sum(w_vq_seeds)/len(w_vq_seeds):.2f}",
+        f"[{min(w_vq_seeds):.2f},{max(w_vq_seeds):.2f}]",
+        f"{sum(w_prb_seeds)/len(w_prb_seeds):.3f}",
     ]
     for snip in expected_exact:
         if snip not in tex_nc:
