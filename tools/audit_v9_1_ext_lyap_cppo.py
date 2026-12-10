@@ -28,9 +28,9 @@ from tools.audit_v9_1_rep20 import run_audit_v91_rep20
 
 
 def run_audit_v91_ext_lyap_cppo() -> dict:
+    restore_v9_gzipped_details_if_missing()
     full_repo = (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists()
     if full_repo:
-        restore_v9_gzipped_details_if_missing()
         prior = verify_all_370_prior_locks_untouched()
         assert prior["total_all_prior"] == 370
         n_prior = prior["total_all_prior"]

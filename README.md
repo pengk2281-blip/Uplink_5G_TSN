@@ -9,14 +9,14 @@
 - [**`v9.1` 双盲集、集中式 RL/必要性对照与 `DEV64` 归因锁定产物**](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/REPORT_V9_1_CERT19_FINAL.md) · [`CERT19` 汇总 JSON](r20_6g_tsn/artifacts/v9_1_predvq_cert19_final_20261208/summary_v9_1_cert19.json) · [`REP20` 复现汇总 JSON](r20_6g_tsn/artifacts/v9_1_rep20_replication_20261208/summary_v9_1_rep20.json) · [`Lyap-CPPO-PID` 双盲集汇总 JSON](r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_blind.json) · [双盲集 10 异种子独立重训只读汇总 JSON](r20_6g_tsn/artifacts/v9_1_blind_indep_retrain_20261210/summary_v9_1_blind_indep_retrain.json) · [双盲集 RL 必要性只读补充对照汇总 JSON](r20_6g_tsn/artifacts/v9_1_blind_supp_controls_20261210/summary_v9_1_blind_supp_controls.json) · [`DEV64` 分组敏感性与 `2×2` VQ 归因 JSON](r20_6g_tsn/artifacts/v9_1_redteam_fortification_20261208/summary_v9_1_fortification_dev64.json) · [`DEV64` 32 臂单因素 OAT 与 C++17 跨栈机制拆解 JSON](r20_6g_tsn/artifacts/v9_1_dev64_oat_cpp_diag_20261209/summary_v9_1_dev64_oat_cpp_diag.json) · [`DEV64` 同优化器 RL/跨批归因与 16 常数联合扰动 JSON](r20_6g_tsn/artifacts/v9_1_dev64_rl_attrib_joint_sens_20261209/summary_v9_1_dev64_rl_attrib_joint_sens.json) · [`DEV64` 10 异种子从零独立重训与 Wilks-64 联合扰动 JSON](r20_6g_tsn/artifacts/v9_1_dev64_indep_retrain_joint64_20261209/summary_v9_1_dev64_indep_retrain_joint64.json)。
 - [论文状态](PAPER_STATUS.md)：核心程序、`397/397` SHA-256 锁定证据链、独立 C99/C++17 跨栈机制定位与单/双盲双模式严格 6.00 页 IEEE ICC / GLOBECOM `IEEEtran` 终稿均已完成闭环核验。
 
-## 从这里开始
+## 项目导航与长期目标
 
-1. [论文目标](THESIS_GOALS.md)规定自主 VQ-RL 的研究职责、评价方式和证据边界。
-2. [当前研究状态](ACTIVE_RESEARCH_STATE.md)汇总当前问题、可用基准、已收住的路线和下一项待决事项。
-3. [多工位基准恢复说明](archive/reorganization/20261123_multistation_reference/README.md)提供对应版本的源码、作业输入、两条无线轨迹，以及在新目录核对结果的命令。
+1. [当前研究状态](ACTIVE_RESEARCH_STATE.md)：单屏汇总当前 `v9.1` 冻结主线、证据认识论分层与现行红线（`v4..v9.1` 完整历史日志已归档至 [`docs/archive/ACTIVE_RESEARCH_STATE_HISTORY_20261210.md`](docs/archive/ACTIVE_RESEARCH_STATE_HISTORY_20261210.md)）。
+2. [论文目标](THESIS_GOALS.md)：规定硕士论文长期研究职责、评价方式和证据边界。
+3. [历史交付索引](CURRENT_DELIVERY.md)：按版本查阅历代实验（`v4..v9.1`、多工位基准、K-J1 与原 5G-TSN 复现）的原始协议与报告。
 
-## 按需查阅
+## 历史路线与按需查阅（已由 `v9.1` 主线演进取代，功能完整保留）
 
-- 多工位基准的[连续作业结果](r20_6g_tsn/artifacts/vibration_pending_feedback_v1/REPORT.md)、[授权执行入口](tools/replay_vibration_pending_feedback.py)和[逐消息核对入口](tools/audit_vibration_pending_feedback.py)。
-- [原论文复现](reproduction/)、[K-J1 无线代码地图](r20_6g_tsn/README.md)与[历史交付索引](CURRENT_DELIVERY.md)。根目录的 `run.py` 保留早期复现及迁移命令。
-- [项目文献集](docs/literature/README.md)和[历史整理记录](archive/reorganization/20261103_project_cleanup/README.md)。各项实验的协议、原始凭证和结果保存在 `r20_6g_tsn/artifacts/` 的原路径。
+- 多工位连续作业基准：[多工位恢复说明](archive/reorganization/20261123_multistation_reference/README.md) · [连续作业结果](r20_6g_tsn/artifacts/vibration_pending_feedback_v1/REPORT.md) · [授权执行入口](tools/replay_vibration_pending_feedback.py) · [逐消息核对入口](tools/audit_vibration_pending_feedback.py)。
+- 早期 5G-TSN 复现与 K-J1 无线研究：[原论文复现](reproduction/) · [K-J1 无线代码地图](r20_6g_tsn/README.md)（根目录 `run.py` 与 `requirements.txt` 完整保留早期 5G-TSN 复现与 PyTorch 迁移命令；当前 `v9.1` 主栈仅需 Python 3.10+ 标准库，无需 pip 安装）。
+- [项目文献集](docs/literature/README.md) · [历史整理记录](archive/reorganization/20261103_project_cleanup/README.md)。各项实验的协议、原始凭证和结果均保存在 `r20_6g_tsn/artifacts/` 原路径。

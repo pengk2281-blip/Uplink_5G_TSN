@@ -42,9 +42,9 @@ def restore_v9_gzipped_details_if_missing() -> None:
 
 
 def run_audit_v91_cert19() -> dict:
+    restore_v9_gzipped_details_if_missing()
     full_repo = (ROOT / "r20_6g_tsn" / "artifacts" / "hetero_vq_v4_stage_e3_3_20261125").exists()
     if full_repo:
-        restore_v9_gzipped_details_if_missing()
         from tools.audit_v8_predvq_cert18 import run_audit_v8
 
         run_audit_v8()

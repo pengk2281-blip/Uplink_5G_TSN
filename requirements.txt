@@ -1,3 +1,8 @@
+# NOTE (2026-12-10): The active `v9.1 PredVQ-RL` IEEE ICC/GLOBECOM submission stack
+# (`tools/audit_v9_1_*.py`, `tools/verify_cleanroom_v9_1_cert19.py`, `tools/verify_paper_numbers*.py`,
+# and `dist/anonymous_predvq_rl_icc_globecom.zip`) uses Python 3.10+ stdlib ONLY (zero pip installs).
+# The packages below are ONLY required if you run legacy 5G-TSN `run.py` reproduction or early PyTorch scripts.
+#
 # Uplink_5G_TSN -- locked runtime (docs/TCCN_positive_contribution_standard.md G9)
 # Verified on Windows, Python 3.11.14 (Anaconda/miniconda). Recommended 3.11.x;
 # 3.12 works; do NOT use 3.14 (no torch cu124 wheel). Min 3.10 (PEP 604 syntax).

@@ -15,10 +15,10 @@
 
 ## 1. 三分钟一键只读审计、洁净室复现与论文溯源核验
 
-> **首次从 GitHub 克隆说明**：六份大型明细 JSON（`21–104 MB`）在仓库中以逐比特无损 `.json.gz` 存档；各审计脚本已内置**自动无损还原**逻辑，首次运行步骤 1 即可自动还原并通过全部 `397/397` SHA-256 锁逐比特校验（亦可手动执行第 0 步）。
+> **首次从 GitHub 克隆说明**：七份大型 `v9/v9.1` 明细 JSON（`21–104 MB`）在仓库中以逐比特无损 `.json.gz` 存档；`tools/audit_v9_1_*.py` 已内置**自动无损还原**逻辑。从 GitHub 全新克隆后运行步骤 1 会自动还原全部 7 份明细并校验 `v9.1` 独立锁定链（完整 `397/397` 历史级联需在包含本地 `v4..v5.2` 早期产物的完整工作区中运行；外部评审亦可直接使用步骤 5 生成的匿名洁净室包 `dist/anonymous_predvq_rl_icc_globecom.zip` 完成全部 `19` 条命令复现）。
 
 ```powershell
-# 0) 可选（步骤 1 亦会自动执行）：无损还原 6 份 SHA-256 锁定明细 JSON
+# 0) 可选（步骤 1 亦会自动执行）：无损还原 7 份 SHA-256 锁定明细 JSON
 python -c "import gzip, pathlib, shutil; [shutil.copyfileobj(gzip.open(p,'rb'), p.with_suffix('').open('wb')) for p in pathlib.Path('r20_6g_tsn/artifacts').glob('v9*/*_details.json.gz') if not p.with_suffix('').exists()]"
 
 # 1) 全链路 397/397 SHA-256 锁定审计（级联核验 v4..v9.1 全部 392 既有锁 + 双盲集 RL 必要性只读补充对照 5 锁）

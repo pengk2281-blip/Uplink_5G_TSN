@@ -1,5 +1,7 @@
 # v5.3 CERT15 复现与审计说明
 
+> **历史存档说明**：本文件仅适用于已永久冻结的历史基线 `v5.3 CERT15`（下文第 8 节“无洁净室/无正式论文稿”等表述仅对应当时 2026-12-01 快照）。当前正式投稿主线为 `v9.1 PredVQ-RL`（`397/397` 锁、6.00 页 IEEE ICC/GLOBECOM 终稿与 19 命令洁净室包），请改查 [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) 与 [`ACTIVE_RESEARCH_STATE.md`](ACTIVE_RESEARCH_STATE.md)。
+
 ## 1. 先看边界
 
 `CERT15 [2704..2767]` 是**单次、零缓存、已冻结**的最终盲测。它已经完成并封板，**不要在同一个 CERT15 切片上重跑、改阈值或改协议**。

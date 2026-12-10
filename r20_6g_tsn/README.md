@@ -1,5 +1,7 @@
 # K-J1 无线模块与历史实验入口
 
+> **历史存档说明**：本页仅用于查阅 2026-11-03 阶段 K-J1 模块；当前正式论文与核心实现位于 [`std_rl/`](std_rl/) 与 [`hetero_vq/`](hetero_vq/)（`v9.1 PredVQ-RL`），活跃总览见 [`../ACTIVE_RESEARCH_STATE.md`](../ACTIVE_RESEARCH_STATE.md) 与 [`../REVIEWER_GUIDE.md`](../REVIEWER_GUIDE.md)。
+
 本页记录 2026-11-03 时的 K-J1 无线模型。该版本已有显式应用/组包时序、协议驱动新传/重传、共同因果接口、完整端到端结算和有限PPO诊断。这是在明确理想条件下的研究模型，不是完整3GPP协议栈或工业校准模型。
 
 任务状态只从[根状态页](../ACTIVE_RESEARCH_STATE.md)进入；目标见[THESIS_GOALS.md](../THESIS_GOALS.md)，交付见[CURRENT_DELIVERY.md](../CURRENT_DELIVERY.md)。
