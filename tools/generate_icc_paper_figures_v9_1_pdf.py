@@ -35,6 +35,12 @@ V91_DEV64_LAT_SUMMARY = (
 V91_EXT_LYAP_BLIND_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_ext_lyap_cppo_20261209" / "summary_v9_1_ext_lyap_cppo_blind.json"
 )
+V91_EXT_LYAP_WEIGHTS = (
+    ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_ext_lyap_cppo_20261209" / "v9_1_ext_lyap_cppo_10seeds.json"
+)
+V91_BLIND_SUPP_SUMMARY = (
+    ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_blind_supp_controls_20261210" / "summary_v9_1_blind_supp_controls.json"
+)
 
 
 def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
@@ -138,7 +144,7 @@ def _build_fig1_v91(dev19: dict, out_dir: Path) -> Path:
     return c.save(out_dir / "fig1_tdd_tsn_timing_and_arch.pdf")
 
 
-def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
+def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, lyap_w: dict, out_dir: Path) -> Path:
     """Double-column (`450 x 100 pt`, near-1:1 at `0.84\\textwidth`) Blind Multi-Contract Gains & `5s` Learning Curves."""
     W, H = 450.0, 100.0
     c = PureVectorPDFCanvas(W, H)
@@ -197,8 +203,9 @@ def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
             anchor="middle",
         )
 
-    # Panel (b): 5s Validation Learning Curves (`355.2k` `PredVQ-RL` vs `600k` `5s-QMIX`)
+    # Panel (b): 5s Validation Learning Curves (`355.2k` `PredVQ-RL` & `Lyap-CPPO-PID` vs `600k` `5s-QMIX`)
     pvq_c = dev19["mean_predvq_v9_1_learning_curve"]
+    ly_c = lyap_w["learning_curve_cfg1_mean"]
     qm_c = s75["qmix_5s_learning_curve_characterization"]["mean_qmix_5s_learning_curve"]
     bx0, by0, bx1, by1 = 248.0, 19.5, 442.0, 74.0
     xmin_b, xmax_b = 45000.0, 615000.0
@@ -227,10 +234,12 @@ def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
     c.text((bx0 + bx1) / 2, by1 + 22.8, "(b) Training Batches ({times}1000) {to} 5 s Validation (10 Seeds)", size=7.1, bold=True, anchor="middle")
 
     b_series = [
-        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in pvq_c], "#059669", "PredVQ SLA (355k)", None),
-        ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in pvq_c], "#1d4ed8", "PredVQ Async (355k)", None),
-        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in qm_c], "#10b981", "5s-QMIX SLA (600k)", (3.2, 2.2)),
-        ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in qm_c], "#dc2626", "5s-QMIX Async (600k)", None),
+        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in pvq_c], "#059669", "PredVQ SLA", None),
+        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in ly_c], "#db2777", "Lyap SLA", (1.6, 1.4)),
+        ([(float(p["train_batches"]), p["val5s_met_mean"] * 100) for p in qm_c], "#10b981", "QMIX SLA", (3.2, 2.2)),
+        ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in pvq_c], "#1d4ed8", "PredVQ Async", None),
+        ([(float(p["train_batches"]), p["val5s_async_mean"] * 100) for p in ly_c], "#be185d", "Lyap Async", None),
+        ([(float(p["train_batches"]), p["val5s_async_timely_mean"] * 100) for p in qm_c], "#dc2626", "QMIX Async", None),
     ]
     for si, (xy_l, col, nm, dash) in enumerate(b_series):
         pts = []
@@ -238,25 +247,26 @@ def _build_fig2_v91(s19: dict, dev19: dict, s75: dict, out_dir: Path) -> Path:
             xp = bx0 + (max(xmin_b, min(xmax_b, xv)) - xmin_b) / (xmax_b - xmin_b) * (bx1 - bx0)
             yp = by1 - (max(ymin_b, min(ymax_b, yv)) - ymin_b) / (ymax_b - ymin_b) * (by1 - by0)
             pts.append((xp, yp))
-        c.polyline(pts, stroke=col, width=1.35, dash=dash)
+        c.polyline(pts, stroke=col, width=1.30, dash=dash)
         for xp, yp in pts:
-            c.circle(xp, yp, 1.7, fill=col, stroke="#ffffff", width=0.45)
-        lx = bx0 - 4.0 + (si % 2) * 104.0
-        ly = 5.4 + (si // 2) * 8.6
-        c.line(lx, ly, lx + 8.5, ly, stroke=col, width=1.5, dash=dash)
-        c.text(lx + 10.8, ly + 2.1, nm, size=6.1, color="#1f2937")
+            c.circle(xp, yp, 1.55, fill=col, stroke="#ffffff", width=0.40)
+        lx = bx0 - 4.0 + (si % 3) * 67.5
+        ly = 5.4 + (si // 3) * 8.6
+        c.line(lx, ly, lx + 7.2, ly, stroke=col, width=1.45, dash=dash)
+        c.text(lx + 9.2, ly + 2.1, nm, size=5.75, color="#1f2937")
 
-    note_str = f"PredVQ 10/10 100% SLA (75.99%) vs QMIX 1.69{{times}}"
-    nw = _measure_rich_width_pt(note_str, 5.8) + 6.0
-    note_y = by0 + 19.6
-    c.rect(bx0 + 3.0, note_y, nw, 9.8, fill="#ffffff", stroke="#cbd5e1", width=0.5)
-    c.callout_boxes.append((bx0 + 3.0, note_y, bx0 + 3.0 + nw, note_y + 9.8, note_str))
-    c.text(bx0 + 6.0, note_y + 7.1, note_str, size=5.8, color="#374151")
+    note_str = "PredVQ 75.99% vs Lyap 68.69% (355k)"
+    nw = _measure_rich_width_pt(note_str, 5.5) + 4.5
+    note_x = bx1 - nw - 2.5
+    note_y = by1 - 10.6
+    c.rect(note_x, note_y, nw, 8.8, fill="#ffffff", stroke="#cbd5e1", width=0.5)
+    c.callout_boxes.append((note_x, note_y, note_x + nw, note_y + 8.8, note_str))
+    c.text(note_x + 2.2, note_y + 6.4, note_str, size=5.5, color="#374151")
     c.assert_no_collisions("fig2_v91", check_markers=True, check_polylines=True)
     return c.save(out_dir / "fig2_timing_contract_and_learning.pdf")
 
 
-def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Path:
+def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, blind_supp: dict, out_dir: Path) -> Path:
     """Double-column (`450 x 100 pt`, near-1:1 at `0.84\\textwidth`) `0.00%`-Override Pareto Frontier & C99 Latency."""
     W, H = 450.0, 100.0
     c = PureVectorPDFCanvas(W, H)
@@ -264,6 +274,9 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     pa = dict(s19["panel_a_cert19_16ue"])
     pa["Lyap_CPPO_PID"] = ext_lyap["cert19"]["panel_a_16ue"]["Lyap_CPPO_PID"]
     pa["Lyap_CPPO_PID_FinalIter"] = ext_lyap["cert19"]["panel_a_16ue"]["Lyap_CPPO_PID_FinalIter"]
+    pa["Linear46_CPPO_BestVal"] = blind_supp["cert19"]["panel_a_16ue"]["Linear46_CPPO_BestVal"]
+    pa["PredVQ_1Batch_BnB"] = blind_supp["cert19"]["panel_a_16ue"]["PredVQ_1Batch_BnB"]
+    oracle_asy = blind_supp["cert19"]["non_causal_oracle_in_dist"]["nom_async"]["mean"] * 100.0
     ax0, ay0, ax1, ay1 = 29.0, 9.5, 226.0, 74.0
     xmin, xmax = 60.0, 85.0
     ymin, ymax = 62.5, 99.5
@@ -279,6 +292,13 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     c.line(ax0, ay0, ax0, ay1, stroke="#374151", width=0.9)
     c.line(ax0, ay1, ax1, ay1, stroke="#374151", width=0.9)
     c.text((ax0 + ax1) / 2, ay1 + 22.8, "(a) Blind Nominal Async (%) vs. 3-Stress SLA (%) [N=104]", size=7.0, bold=True, anchor="middle")
+
+    # Bottom-right non-causal oracle indicator (off-scale at 90.54% Async, 100% SLA)
+    or_lbl = f"Oracle {oracle_asy:.1f}% {{to}}"
+    or_w = _measure_rich_width_pt(or_lbl, 5.5) + 4.5
+    c.rect(ax1 - or_w - 1.5, ay1 - 10.5, or_w, 8.6, fill="#f8fafc", stroke="#94a3b8", width=0.5)
+    c.callout_boxes.append((ax1 - or_w - 1.5, ay1 - 10.5, ax1 - 1.5, ay1 - 1.9, or_lbl))
+    c.text(ax1 - 3.5, ay1 - 4.3, or_lbl, size=5.5, italic=True, color="#475569", anchor="end")
 
     def _pt(arm_nm: str) -> Tuple[float, float]:
         xv = pa[arm_nm]["nom_async"]["mean"] * 100.0
@@ -300,19 +320,19 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     c.polyline(pvq_xy, stroke="#2563eb", width=1.5)
     for xp, yp in pvq_xy:
         c.circle(xp, yp, 2.0, fill="#2563eb", stroke="#ffffff", width=0.5)
-    c.text(pvq_xy[4][0] - 2.0, pvq_xy[4][1] - 4.0, "1-Model s=1.5", size=5.8, bold=True, color="#2563eb", anchor="start")
+    c.text(pvq_xy[4][0] - 8.5, pvq_xy[4][1] - 4.0, "1-Model s=1.5", size=5.7, bold=True, color="#2563eb", anchor="start")
     c.leader_line(
         pvq_xy[0][0] + 2.4,
         pvq_xy[0][1] + 0.8,
-        pvq_xy[0][0] + 8.2,
-        pvq_xy[0][1] + 4.8,
+        pvq_xy[0][0] + 8.0,
+        pvq_xy[0][1] + 4.4,
         pvq_xy[0][0],
         pvq_xy[0][1],
-        "s=0.0 (Settled)",
+        "s=0.0",
         stroke="#93c5fd",
         width=0.55,
     )
-    c.text(pvq_xy[0][0] + 9.2, pvq_xy[0][1] + 6.4, "s=0.0 (Settled)", size=5.8, color="#2563eb")
+    c.text(pvq_xy[0][0] + 9.0, pvq_xy[0][1] + 6.0, "s=0.0 (Settled)", size=5.6, color="#2563eb")
 
     # Retrained 4-Model NoVQ curve `lam = 2.2..8.0`
     novq_sweep = ["NoVQ_v9_1_lam2.2", "NoVQ_v9_1_lam4.0", "NoVQ_v9_1_lam6.0", "NoVQ_v9_1_lam8.0"]
@@ -328,18 +348,18 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, out_dir: Path) -> Pa
     # Highlighted PredVQ Adapt s_u(b) (red diamond) + labeled comparator points
     ax_p, ay_p = _pt("PredVQ_v9_1_Adapt")
     c.diamond(ax_p, ay_p, 3.3, fill="#dc2626", stroke="#ffffff", width=0.6)
-    c.leader_line(ax_p + 3.0, ay_p - 1.2, ax_p + 8.5, ay_p - 5.5, ax_p, ay_p, "PredVQ Adapt (0%)", stroke="#dc2626", width=0.6)
-    c.text(ax_p + 9.5, ay_p - 4.2, "PredVQ Adapt (0%)", size=6.0, bold=True, color="#dc2626")
+    c.leader_line(ax_p + 3.0, ay_p - 0.5, ax_p + 8.5, ay_p - 2.6, ax_p, ay_p, "PredVQ Adapt (0%)", stroke="#dc2626", width=0.6)
+    c.text(ax_p + 9.4, ay_p - 1.2, "PredVQ Adapt (0%)", size=5.9, bold=True, color="#dc2626")
 
     pts_cfg = [
-        ("HardPLC_PredVQ_v9_1", "Hard-PLC+RL", "#7c3aed", 2.0, -8.2, -5.2, "end", True),
+        ("Linear46_CPPO_BestVal", "CPPO Lin-46", "#047857", 2.1, -4.5, 6.2, "end", True),
         ("NoVQ_v9_1_lam6.0", "NoVQ ({lambda}=6)", "#b45309", 2.0, -4.5, 2.2, "end", False),
         ("NoVQ_v9_1_lam2.2", "NoVQ ({lambda}=2.2)", "#d97706", 2.0, 4.5, 2.2, "start", False),
-        ("LinearIdxV91_46p", "Linear-46 RL", "#059669", 2.1, 15.0, 4.6, "start", True),
-        ("CausalExact1Batch_BnB_v2", "1-Batch B&B", "#0891b2", 2.1, 10.5, 11.0, "start", True),
-        ("Lyap_CPPO_PID", "Lyap-CPPO (Val)", "#be185d", 2.1, 13.5, 15.0, "start", True),
-        ("Lyap_CPPO_PID_FinalIter", "Lyap (Final)", "#be185d", 2.1, 4.2, -2.2, "start", False),
-        ("FixedPLCPrio_PureVQDPP", "Hard-PLC+VQ-DPP", "#6b7280", 2.0, 3.8, -3.2, "start", False),
+        ("LinearIdxV91_46p", "CEM Lin-46", "#059669", 2.0, 14.0, 5.2, "start", True),
+        ("PredVQ_1Batch_BnB", "PredVQ+1B B&B", "#0891b2", 2.1, 10.5, 11.5, "start", True),
+        ("Lyap_CPPO_PID", "Lyap-CPPO (Val)", "#be185d", 2.0, 12.5, 16.0, "start", True),
+        ("Lyap_CPPO_PID_FinalIter", "Lyap (Final)", "#be185d", 2.0, -3.5, -1.6, "end", False),
+        ("FixedPLCPrio_PureVQDPP", "VQ-DPP", "#6b7280", 2.0, -13.0, -5.8, "start", True),
         ("QMIX_2Tier_5s_FullShell", "5s-QMIX+Shell", "#991b1b", 2.0, -3.8, 2.2, "end", False),
     ]
     for arm, lbl, col, rad, dx, dy, anc, use_ldr in pts_cfg:
@@ -418,15 +438,19 @@ def generate_v91_paper_pdf_figures(
     dev19_path: Path = V91_DEV64_LAT_SUMMARY,
     s75_path: Path = V75_SUMMARY_PATH,
     ext_lyap_path: Path = V91_EXT_LYAP_BLIND_SUMMARY,
+    lyap_w_path: Path = V91_EXT_LYAP_WEIGHTS,
+    blind_supp_path: Path = V91_BLIND_SUPP_SUMMARY,
     out_dir: Path = PAPER_FIG_DIR,
 ) -> List[Path]:
     s19 = json.loads(s19_path.read_text(encoding="utf-8"))
     dev19 = json.loads(dev19_path.read_text(encoding="utf-8"))
     s75 = json.loads(s75_path.read_text(encoding="utf-8"))
     ext_lyap = json.loads(ext_lyap_path.read_text(encoding="utf-8"))
+    lyap_w = json.loads(lyap_w_path.read_text(encoding="utf-8"))
+    blind_supp = json.loads(blind_supp_path.read_text(encoding="utf-8"))
     f1 = _build_fig1_v91(dev19, out_dir)
-    f2 = _build_fig2_v91(s19, dev19, s75, out_dir)
-    f3 = _build_fig3_v91(s19, dev19, ext_lyap, out_dir)
+    f2 = _build_fig2_v91(s19, dev19, s75, lyap_w, out_dir)
+    f3 = _build_fig3_v91(s19, dev19, ext_lyap, blind_supp, out_dir)
     print(f"GENERATED V9.1 VECTOR PDF FIGURES: {f1.name}, {f2.name}, {f3.name}")
     return [f1, f2, f3]
 
