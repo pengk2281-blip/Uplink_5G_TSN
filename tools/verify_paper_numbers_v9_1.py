@@ -565,6 +565,22 @@ def verify_paper_package_v9_1() -> dict:
     for bad in FORBIDDEN_TOKENS:
         if bad in tex_nc:
             raise AssertionError(f"Forbidden token or overclaim {bad!r} found in {TEX_PATH}!")
+    md_audit_paths = [TEX_PATH.parent / "README.md"]
+    if full_repo:
+        md_audit_paths.extend(
+            ROOT / nm
+            for nm in ("ACTIVE_RESEARCH_STATE.md", "REVIEWER_GUIDE.md", "PAPER_STATUS.md", "CURRENT_DELIVERY.md")
+            if (ROOT / nm).exists()
+        )
+    for md_p in md_audit_paths:
+        if not md_p.exists():
+            continue
+        md_txt = md_p.read_text(encoding="utf-8")
+        for bad_md in ("严格帕累托", "严格非退化 SLA 帕累托", "严格 `(SLA, Async)` 帕累托", "strict Pareto", "strictly Pareto"):
+            if bad_md in md_txt:
+                raise AssertionError(f"Forbidden Pareto overclaim {bad_md!r} found in {md_p}!")
+        if re.search(r"0\s*/\s*(?:55|66)(?:[`*]|（[^）]{0,12}）|\s){0,6}未输", md_txt):
+            raise AssertionError(f"Inverted ledger polarity ('0/55 未输' or '0/66 未输') found in {md_p}!")
     if re.search(r"Clopper-Pearson[^.\n]*99\.81\\%|lower bound[^.\n]*99\.81\\%", tex_nc, flags=re.IGNORECASE):
         raise AssertionError(f"Forbidden naive unclustered 99.81% Clopper-Pearson bound found in {TEX_PATH}!")
     if re.search(r"t_\{\\mathrm\{cut\}\}(?!\s*\()", tex_nc):
