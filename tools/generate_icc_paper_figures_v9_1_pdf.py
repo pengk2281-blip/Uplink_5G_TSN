@@ -293,8 +293,8 @@ def _build_fig3_v91(s19: dict, dev19: dict, ext_lyap: dict, blind_supp: dict, ou
     c.line(ax0, ay1, ax1, ay1, stroke="#374151", width=0.9)
     c.text((ax0 + ax1) / 2, ay1 + 22.8, "(a) Blind Nominal Async (%) vs. 3-Stress SLA (%) [N=104]", size=7.0, bold=True, anchor="middle")
 
-    # Bottom-right non-causal oracle indicator (off-scale at 90.54% Async, 100% SLA)
-    or_lbl = f"Oracle {oracle_asy:.1f}% {{to}}"
+    # Bottom-right 1-batch non-causal reference indicator (off-scale at 90.54% Async, 100% SLA; myopic, not physical upper bound)
+    or_lbl = f"1B-Ref {oracle_asy:.1f}% {{to}}"
     or_w = _measure_rich_width_pt(or_lbl, 5.5) + 4.5
     c.rect(ax1 - or_w - 1.5, ay1 - 10.5, or_w, 8.6, fill="#f8fafc", stroke="#94a3b8", width=0.5)
     c.callout_boxes.append((ax1 - or_w - 1.5, ay1 - 10.5, ax1 - 1.5, ay1 - 1.9, or_lbl))

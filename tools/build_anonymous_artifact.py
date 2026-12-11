@@ -3,11 +3,11 @@ r"""Double-Blind Anonymized Submission Artifact Builder, Deep PDF-Stream Leak Sc
 Packages a clean, standalone, zero-git-history double-blind review archive at:
   `dist/anonymous_predvq_rl_icc_globecom.zip`
 containing:
-  - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulators (`indep_nr_tsn_stack_sim_v9_1.cpp` and 6-arm `indep_nr_tsn_stack_sim_v9_1_ext.cpp`);
-  - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_1_*.py`);
-  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `DEV64` OAT/C++17 diag, `DEV64` RL-attribution & joint 16-constant perturbation, `DEV64` 10-disjoint-seed independent retraining & Wilks-64 joint perturbation, blind 10-disjoint-seed retraining, blind RL-necessity supplementary controls, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
+  - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulators (`indep_nr_tsn_stack_sim_v9_1.cpp`, `indep_nr_tsn_stack_sim_v9_1_ext.cpp`, and byte-conserving `indep_nr_tsn_stack_sim_v9_2_harqfix.cpp`);
+  - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_*.py`);
+  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `DEV64` OAT/C++17 diag, `DEV64` RL-attribution & joint 16-constant perturbation, `DEV64` 10-disjoint-seed independent retraining & Wilks-64 joint perturbation, blind 10-disjoint-seed retraining, blind RL-attribution supplementary controls, byte-conserving C++17 `v9_2_harqfix` & 20k two-pool bootstrap audit, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
   - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, fresh cleanroom C99/C++17 build & reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 5-step (`19`-command, matching the `19`-command cleanroom self-test) out-of-the-box reproduction instructions.
+  - Top-level English `README.md` with 5-step (`21`-command, matching the `21`-command cleanroom self-test) out-of-the-box reproduction instructions.
 
 Enforces three mandatory verification gates on every build:
   1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
@@ -62,7 +62,7 @@ This standalone anonymized repository accompanies the IEEE conference submission
 
 - `r20_6g_tsn/std_rl/c_kernel/`:
   - `predvq_native_kernel_v9.h`, `predvq_native_kernel_v9.c`: 2,160-byte static-context, zero-malloc ISO C99 inference kernel (`-std=c99 -O3 -fno-fast-math`).
-  - `indep_nr_tsn_stack_sim_v9_1.cpp`, `indep_nr_tsn_stack_sim_v9_1_ext.cpp`: Standalone C++17 6-subband LDPC BG2 EESM + 5-bit Short-BSR + 8-HARQ + IEEE 802.1Qbv simulators (5-arm locked baseline + 6-arm extension adding `Lyap-CPPO-PID`, `0/288` snapshot parity).
+  - `indep_nr_tsn_stack_sim_v9_1.cpp`, `indep_nr_tsn_stack_sim_v9_1_ext.cpp`, `indep_nr_tsn_stack_sim_v9_2_harqfix.cpp`: Standalone C++17 6-subband LDPC BG2 EESM + 5-bit Short-BSR + 8-HARQ + IEEE 802.1Qbv simulators (including the byte-conserving `v9_2_harqfix` successor verifying `0 B` lost, `0` byte imbalance across 100% of episodes, and `0/384` 8-arm snapshot parity).
 - `r20_6g_tsn/hetero_vq/`, `r20_6g_tsn/std_rl/`, & `r20_6g_tsn/research/`:
   - Complete Python discrete-time 5G-Advanced TDD / IEEE 802.1Qbv environment, multi-TB causal HARQ-TAS survival model, risk-conditioned `PredVQ-RL` CPPO-PID trainer, baselines, and evaluation suites.
 - `r20_6g_tsn/artifacts/`:
@@ -74,7 +74,8 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - `v9_1_dev64_rl_attrib_joint_sens_20261209/`: Development-set (`N = 64`, 10 seeds) optimizer-matched `Linear-46 CPPO-PID` vs. `MLP-255 CPPO-PID` attribution, single-factor cross-batch credit ablation, 16-draw simultaneous 16-constant random `+-20%` perturbation, and empirical bounded-logit preemption verification.
   - `v9_1_dev64_indep_retrain_joint64_20261209/`: Development-set (`N = 64`) 10-disjoint-seed (`101..1010`), permuted-order from-scratch independent retraining across Python/C99 and standalone C++17 stacks plus Wilks-95% (`64`-draw, `96.25%` coverage) simultaneous 16-constant random `+-20%` perturbation.
   - `v9_1_blind_indep_retrain_20261210/`: One-shot read-only supplementary evaluation of the locked 10-disjoint-seed (`101..1010`) retrained checkpoints across BOTH frozen 104-episode blind slices (`CERT19` + `REP20`, Python/C99 + 7-regime C++17, `0/96` parity), protocol, receipt, and SHA-256 lock manifest.
-  - `v9_1_blind_supp_controls_20261210/`: One-shot read-only blind RL-necessity supplementary controls across BOTH frozen 104-episode blind slices (`CERT19` + `REP20`: Non-Causal SLA-Feasible Oracle, zero-RL `PredVQ+1B B&B`, zero-RL `PredVQ+2B [4-slot] B&B`, independent `3-Batch RHC-LP`, and optimizer-matched `CPPO Linear-46`), protocol, receipt, summary, and SHA-256 lock manifest.
+  - `v9_1_blind_supp_controls_20261210/`: One-shot read-only blind RL-attribution supplementary controls across BOTH frozen 104-episode blind slices (`CERT19` + `REP20`: 1-Batch Non-Causal Reference [myopic 2-slot, not physical bound], zero-RL `PredVQ+1B B&B`, zero-RL `PredVQ+2B [4-slot] B&B`, independent `3-Batch RHC-LP`, and optimizer-matched `CPPO Linear-46`), protocol, receipt, summary, and SHA-256 lock manifest.
+  - `v9_1_harqfix_and_stats_audit_20261211/`: Additive byte-conserving C++17 HARQ-fix (`v9_2_harqfix`) audit across BOTH blind slices (`0 B` lost, `0` imbalance, `0/384` parity, `-2.31 pp` synchronized Python-to-C++17 delta) and 20,000-draw two-pool independent-seed bootstrap summary + SHA-256 lock manifest.
   - `v9_1_ext_lyap_cppo_20261209/`: Adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) protocol, 10-seed weights, dev summary, primary + replication blind summary (`0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
   - 6-page `IEEEtran` LaTeX source (`main.tex`, with `\ifdoubleblind` toggle for single-blind EDAS vs. zero-PII archive), full-author bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
@@ -103,18 +104,20 @@ python3 tools/audit_v9_1_dev64_rl_attrib.py
 python3 tools/audit_v9_1_dev64_indep_retrain.py
 python3 tools/audit_v9_1_blind_indep_retrain.py
 python3 tools/audit_v9_1_blind_supp_controls.py
+python3 tools/audit_v9_1_harqfix_stats.py
 
 # 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
 python3 tools/verify_paper_numbers.py
 
-# 4. Run unit & smoke tests (includes native C99 bit-identity, analytical PPO gradients, & 0/288 6-arm C++17 parity)
+# 4. Run unit & smoke tests (includes native C99 bit-identity, analytical PPO gradients, HARQ byte conservation, & C++17 parity)
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 python3 r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 python3 r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py
 python3 r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py
 python3 r20_6g_tsn/tests/test_v9_1_blind_indep_retrain.py
 python3 r20_6g_tsn/tests/test_v9_1_blind_supp_controls.py
+python3 r20_6g_tsn/tests/test_v9_2_harq_byte_conservation.py
 
 # 5. Compile fresh C99 + C++17 binaries in cleanroom temp dir & reproduce 16 blind episodes (plus pure-Python fallback check)
 python3 tools/verify_cleanroom_v9_1_cert19.py
@@ -256,6 +259,7 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py",
         "r20_6g_tsn/tests/test_v9_1_blind_indep_retrain.py",
         "r20_6g_tsn/tests/test_v9_1_blind_supp_controls.py",
+        "r20_6g_tsn/tests/test_v9_2_harq_byte_conservation.py",
         "r20_6g_tsn/tests/test_v8_predvq_closure.py",
     ):
         if not (ROOT / t_nm).exists():
@@ -273,6 +277,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/audit_v9_1_dev64_indep_retrain.py",
         "tools/audit_v9_1_blind_indep_retrain.py",
         "tools/audit_v9_1_blind_supp_controls.py",
+        "tools/audit_v9_1_harqfix_stats.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -313,6 +318,8 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_1_blind_supp_controls_20261210/summary_v9_1_blind_supp_controls.json",
         "r20_6g_tsn/artifacts/v9_1_blind_supp_controls_20261210/EXECUTION_RECEIPT_BLIND_SUPP_CONTROLS.json",
         "r20_6g_tsn/artifacts/v9_1_blind_supp_controls_20261210/V9_1_BLIND_SUPP_CONTROLS_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_1_harqfix_and_stats_audit_20261211/summary_v9_1_harqfix_and_stats.json",
+        "r20_6g_tsn/artifacts/v9_1_harqfix_and_stats_audit_20261211/V9_1_HARQFIX_STATS_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/PROTOCOL_EXT_LYAP_CPPO_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/v9_1_ext_lyap_cppo_10seeds.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_dev64.json",
@@ -372,6 +379,7 @@ def _self_test_extracted_zip(zip_path: Path) -> dict:
                 [sys.executable, "tools/audit_v9_1_dev64_indep_retrain.py"],
                 [sys.executable, "tools/audit_v9_1_blind_indep_retrain.py"],
                 [sys.executable, "tools/audit_v9_1_blind_supp_controls.py"],
+                [sys.executable, "tools/audit_v9_1_harqfix_stats.py"],
                 [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
                 [sys.executable, "tools/verify_paper_numbers.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
@@ -380,6 +388,7 @@ def _self_test_extracted_zip(zip_path: Path) -> dict:
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_dev64_indep_retrain.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_blind_indep_retrain.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_blind_supp_controls.py"],
+                [sys.executable, "r20_6g_tsn/tests/test_v9_2_harq_byte_conservation.py"],
                 [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
                 [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py", "--no-compiler"],
             ]

@@ -1,10 +1,11 @@
 r"""Context-Aware Full-Manuscript Provenance, Bolding-Integrity, Anti-Jargon, Completeness, & 6-Page Audit for `v9.1` `main.tex` / `main.pdf`.
 
-Enforces seven orthogonal verification gates across the entire `397/397` locked evidence chain:
+Enforces seven orthogonal verification gates across the entire `400/400` locked evidence chain:
   1. Cryptographic Lock Integrity: Calls `run_audit_v91_cert19()`, `_verify_fortification_locks()`,
      `run_audit_v91_rep20()`, `run_audit_v91_ext_lyap_cppo()`, `run_audit_v91_dev64_diag()`,
      `run_audit_v91_dev64_rl_attrib()`, `run_audit_v91_dev64_indep_retrain()`,
-     `run_audit_v91_blind_indep_retrain()`, and `run_audit_v91_blind_supp_controls()` (`397/397` SHA-256 locks);
+     `run_audit_v91_blind_indep_retrain()`, `run_audit_v91_blind_supp_controls()`, and
+     `run_audit_v91_harqfix_stats()` (`400/400` SHA-256 locks);
   2. Strict Anti-Jargon & Misattribution Ban: Forbids internal slice/version/code tokens (`CERT16/17/18/19`, `REP20`,
      `DEV64`, `DEV104`, `OARC`, `v7.`, `v8.`, `v9.`, `v9_`, `SHA-256`, `assert_zero_fallback`, `Bkstp`, `fb=0`,
      raw snake_case regime IDs, naive `99.81%` Clopper-Pearson, over-broad `100% class-name-free`, and stale physics/RAM claims);
@@ -40,6 +41,7 @@ from tools.audit_v9_1_dev64_diag import run_audit_v91_dev64_diag
 from tools.audit_v9_1_dev64_indep_retrain import run_audit_v91_dev64_indep_retrain
 from tools.audit_v9_1_dev64_rl_attrib import run_audit_v91_dev64_rl_attrib
 from tools.audit_v9_1_ext_lyap_cppo import run_audit_v91_ext_lyap_cppo
+from tools.audit_v9_1_harqfix_stats import run_audit_v91_harqfix_stats
 from tools.audit_v9_1_rep20 import run_audit_v91_rep20
 
 V91_CERT19_SUMMARY = (
@@ -82,6 +84,9 @@ V91_BLIND_INDEP_LOCK = V91_BLIND_INDEP_DIR / "V9_1_BLIND_INDEP_RETRAIN_SHA256_LO
 V91_BLIND_SUPP_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_blind_supp_controls_20261210"
 V91_BLIND_SUPP_SUMMARY = V91_BLIND_SUPP_DIR / "summary_v9_1_blind_supp_controls.json"
 V91_BLIND_SUPP_LOCK = V91_BLIND_SUPP_DIR / "V9_1_BLIND_SUPP_CONTROLS_SHA256_LOCK.json"
+V91_HARQFIX_DIR = ROOT / "r20_6g_tsn" / "artifacts" / "v9_1_harqfix_and_stats_audit_20261211"
+V91_HARQFIX_SUMMARY = V91_HARQFIX_DIR / "summary_v9_1_harqfix_and_stats.json"
+V91_HARQFIX_LOCK = V91_HARQFIX_DIR / "V9_1_HARQFIX_STATS_SHA256_LOCK.json"
 V8_CERT18_SUMMARY = (
     ROOT / "r20_6g_tsn" / "artifacts" / "v8_predvq_cert18_final_20261206" / "summary_v8_cert18.json"
 )
@@ -144,6 +149,14 @@ FORBIDDEN_TOKENS = (
     "($0\\%$ ovr.)",
     "strict Pareto",
     "strictly Pareto",
+    "physically infeasible",
+    "84\\% of",
+    "84.2\\% of",
+    "83.8\\% of",
+    "Non-Causal SLA-Feasible Oracle",
+    "violates $\\delta\\!=\\!0.05$",
+    "feasible cluster bound",
+    "oracle ceiling",
 )
 
 BARE_BASE14_FONTS = frozenset(
@@ -301,6 +314,7 @@ def _verify_standalone_v91_locks() -> int:
         V91_DEV64_INDEP_LOCK,
         V91_BLIND_INDEP_LOCK,
         V91_BLIND_SUPP_LOCK,
+        V91_HARQFIX_LOCK,
     )
     checked = set()
     for mf in lock_manifests:
@@ -346,9 +360,9 @@ def _verify_table_bolding_integrity(tex_nc: str) -> None:
             continue
         if "&" not in ln or ln.startswith("\\textbf{Type}"):
             continue
-        if "Non-Causal SLA-Feasible Oracle" in ln:
+        if "1-Batch Non-Causal Ref." in ln:
             if "\\mathbf{" in ln or "\\underline{" in ln:
-                raise AssertionError(f"Non-deployable Oracle reference row in Table I must not be bolded/underlined: {ln!r}")
+                raise AssertionError(f"Non-deployable 1-Batch Non-Causal Ref. row in Table I must not be bolded/underlined: {ln!r}")
             continue
         cells = [c.strip() for c in re.split(r"(?<!\\)&", ln.split("\\\\")[0])]
         if len(cells) < 8:
@@ -419,7 +433,7 @@ def _clopper_pearson_lower_pct(k_success: int, n_trials: int, alpha_tail: float)
 
 
 def _collect_allowed_pct_and_pp_strings(
-    s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict, attrib64: dict, indep64: dict, blind_indep: dict, blind_supp: dict
+    s19: dict, dev19: dict, fort64: dict, s8: dict, r20: dict, ext_lyap: dict, ext_dev: dict, diag64: dict, attrib64: dict, indep64: dict, blind_indep: dict, blind_supp: dict, harqfix: dict
 ) -> Set[str]:
     allowed: Set[str] = {"0.00", "0.10", "0.25", "100.0", "100.00"}
 
@@ -449,6 +463,24 @@ def _collect_allowed_pct_and_pp_strings(
     _walk(indep64)
     _walk(blind_indep)
     _walk(blind_supp)
+    _walk(harqfix)
+    for tbl_k in ("cert19_cpp17_fixed", "rep20_cpp17_fixed", "cert19_cpp17_prefix", "rep20_cpp17_prefix"):
+        for rmap in harqfix.get(tbl_k, {}).values():
+            for mk in ("sla_pct", "async_pct"):
+                vals = [float(m[mk]) for m in rmap.values() if isinstance(m, dict) and mk in m]
+                for x in vals:
+                    allowed.update({f"{abs(x):.1f}", f"{abs(x):.2f}"})
+                    for y in vals:
+                        allowed.update({f"{abs(x - y):.1f}", f"{abs(x - y):.2f}"})
+    # Clean-cluster fraction 203/208 = 97.60%
+    allowed.update({"97.6", "97.60"})
+    # IndepRetrain_FinalIter vs PredVQ_1Batch_BnB deltas
+    for sl_key in ("cert19", "rep20"):
+        fi_a = blind_indep[sl_key]["panel_a_16ue"]["IndepRetrain_FinalIter"]
+        b1_a = blind_supp[sl_key]["panel_a_16ue"]["PredVQ_1Batch_BnB"]
+        for mk in ("nom_async", "stress3_sla"):
+            dv = abs(float(fi_a[mk]["mean"]) - float(b1_a[mk]["mean"])) * 100.0
+            allowed.update({f"{dv:.1f}", f"{dv:.2f}"})
     for sl_key, base_arm in (("cert19", s19["panel_a_cert19_16ue"]["PredVQ_v9_1_Adapt"]), ("rep20", r20["panel_a_rep20_16ue"]["PredVQ_v9_1_Adapt"])):
         orc_a = float(blind_supp[sl_key]["non_causal_oracle_in_dist"]["nom_async"]["mean"]) * 100.0
         adp_a = float(base_arm["nom_async"]["mean"]) * 100.0
@@ -600,6 +632,7 @@ def verify_paper_package_v9_1() -> dict:
         indep_res = run_audit_v91_dev64_indep_retrain()
         blind_indep_res = run_audit_v91_blind_indep_retrain()
         blind_supp_res = run_audit_v91_blind_supp_controls()
+        harqfix_res = run_audit_v91_harqfix_stats()
         tot_locks = (
             int(audit_res["total_locks"])
             + fort_locks
@@ -610,12 +643,13 @@ def verify_paper_package_v9_1() -> dict:
             + int(indep_res["indep_locks"])
             + int(blind_indep_res["blind_indep_locks"])
             + int(blind_supp_res["supp_locks"])
+            + int(harqfix_res["harqfix_locks"])
         )
-        if tot_locks != 397:
+        if tot_locks != 400:
             raise AssertionError(
-                f"Expected 397 total SHA-256 locks (392 prior + 5 blind_supp_controls), got {tot_locks}!"
+                f"Expected 400 total SHA-256 locks (397 prior + 3 harqfix_stats), got {tot_locks}!"
             )
-        lock_tag = f"{tot_locks}/397"
+        lock_tag = f"{tot_locks}/400"
     else:
         tot_locks = _verify_standalone_v91_locks()
         lock_tag = f"{tot_locks} (standalone-v9.1)"
@@ -651,15 +685,15 @@ def verify_paper_package_v9_1() -> dict:
                 f"Inverted ledger polarity ('0/55 未输', '0/66 未输', or '0/55|0/66 non-losses') found in {md_p}!"
             )
         if full_repo and md_p == ROOT / "README.md":
-            for stale_tok in ("384/384", "387/387", "392/392", "13 命令", "15 命令", "17 命令"):
+            for stale_tok in ("384/384", "387/387", "392/392", "397/397", "13 命令", "15 命令", "17 命令", "19 命令"):
                 if stale_tok in md_txt:
                     raise AssertionError(f"Stale token {stale_tok!r} found in root {md_p}!")
             for req_readme_tok in (
-                "397/397",
-                "19 命令",
+                "400/400",
+                "21 命令",
                 "PredVQ_1Batch_BnB",
                 "Linear46_CPPO",
-                "NonCausal",
+                "v9_2_harqfix",
             ):
                 if req_readme_tok not in md_txt:
                     raise AssertionError(f"Missing required synchronized summary token {req_readme_tok!r} in root {md_p}!")
@@ -719,6 +753,8 @@ def verify_paper_package_v9_1() -> dict:
         raise AssertionError(
             f"Missing clean 'incorporated into IEEE Std 802.1Q-2022' consolidation note (or stale '(in 802.1Q-2022)') in {BIB_PATH}!"
         )
+    if not re.search(r"38\.321 V19\.4\.0\}\s*,\s*year\s*=\s*\{2026\}", bib):
+        raise AssertionError(f"3GPP TS 38.321 V19.4.0 must cite publication year 2026 in {BIB_PATH}!")
     if re.search(r"\$[^$]*\\ge[^$]*\\le[^$]*\$", tex_nc, flags=re.DOTALL):
         raise AssertionError("Non-standard chained inequality '$... \\ge ... \\le ...$' forbidden in math mode!")
     if re.search(r"\b(?:or|and)\s+\$\s*(?:\\ge|\\le|\\geq|\\leq)\b", tex_nc, flags=re.IGNORECASE):
@@ -748,14 +784,14 @@ def verify_paper_package_v9_1() -> dict:
         (r"within-set", "Explicit disclosure that Holm controls FWER within-set rather than across iterations required"),
         (r"0\.0607.*0\.0041", "Uniform dual-p disclosure on NoLAObs ablation (p_boot=0.0607, sign p=0.0041) required"),
         (r"\+9\.17.*\+ 2\.76.*\+11\.93.*\+14\.22.*\+26\.88", "2x2 VQ-scoring vs VQ-LA attribution required"),
-        (r"74\.68\\%", "Explicit disclosure of 1-Batch B&B 74.68% on Python PLC-Heavy required"),
+        (r"74\.68", "Explicit disclosure of 1-Batch B&B 74.68% on Python PLC-Heavy required"),
         (r"-0\.77", "Explicit disclosure of -0.77 pp nominal SLA trade-off vs StaticContract on continuous TSCAI required"),
         (r"1\.54.*0\.3478", "Explicit disclosure of -1.54 pp Python EESM-BLER20 SLA vs Prior required"),
         (r"purely on the 16-UE", "Exact 16-UE training pool (zero 20/24/32-UE training episodes) must be stated"),
         (r"same 104 blind episodes", "Explicit note that 11 generalization regimes reuse the same 104 blind episodes required"),
         (r"NoUnmaskVt.*FixedVmax", "Pre-registered blind component ablations (NoUnmaskVt, FixedVmax) required"),
-        (r"-7\.98.*5\.19", "Synchronized-realization C++17 variance decomposition (-7.98 pp / +5.19 pp) required"),
-        (r"0/288 mismatches = 6 arms \$\\times\$ 48 snapshots", "Explicit 0/288 = 6 arms x 48 snapshots parity denominator required in Table II"),
+        (r"-2\.31.*8\.17.*6\.92", "Fixed byte-conserving C++17 synchronized cross-stack delta (-2.31 pp on both slices, +8.17/+6.92 pp PRNG) required"),
+        (r"0/384 mismatches = 8 arms \$\\times\$ 48 snapshots", "Explicit 0/384 = 8 arms x 48 snapshots parity denominator required in Table II"),
         (r"0/96 C\+\+17 mismatches = 2 ckpts \$\\times\$ 48 snapshots", "Explicit 0/96 = 2 ckpts x 48 snapshots parity denominator required for blind retrain"),
         (r"Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}\s*\(FinalIter.*69\.23.*88\.49.*87\.21.*Adapted Central\.\\\s*Lyap-CPPO-PID~\\cite\{bi2020lydroo,stooke2020pid\}\s*\(Val-Sel\..*99\.58.*72\.20.*81\.60.*78\.08", "Symmetric 2-checkpoint (FinalIter & Val-Sel.) adapted centralized Lyap-CPPO-PID rows in Table I required"),
         (r"47\\%--48\\% final-ckpt / 67\\%--68\\% val-sel\.\\\s*failure cuts", "Balanced Abstract disclosure of 47%-48% vs final-ckpt and 67%-68% vs val-sel. over adapted Lyap-CPPO-PID required"),
@@ -763,70 +799,68 @@ def verify_paper_package_v9_1() -> dict:
         (r"Zero-RL PredVQ \+ Exact 1-Batch B\\&B.*73\.48.*83\.01.*90\.38", "Zero-RL PredVQ 1-Batch B&B row in Table I required"),
         (r"Zero-RL PredVQ \+ 2-Batch Lookahead B\\&B.*74\.09.*78\.53.*89\.42", "Zero-RL PredVQ 2-Batch Lookahead B&B row in Table I required"),
         (r"Independent 3-Batch RHC-LP.*53\.92.*85\.26.*92\.31", "Independent 3-Batch RHC-LP row in Table I required"),
-        (r"Non-Causal SLA-Feasible Oracle \(Not Deployable\).*90\.54.*86\.98", "Non-Causal SLA-Feasible Oracle reference row in Table I required"),
-        (r"all read-only blind supplementary runs \(\\textbf\{Lyap-CPPO-PID, blind 10-seed retraining, CPPO Lin-46, zero-RL PredVQ 1B/2B B\\&B, 3-Batch RHC-LP, Oracle\}\).*\\textbf\{non-confirmatory\}", "Complete epistemic tiering list explicitly tagging ALL read-only blind supplementary evaluations (incl. blind 10-seed retraining) as non-confirmatory required in Sec. IV-A"),
-        (r"100\.00\\% tie;\s*\$-0\.03\$~pp repl\.\\\s*\[1/3,120 vs\.\\\s*0/3,120\]", "Transparent 4-metric Lyap FinalIter disclosure (primary 100.00% SLA tie and replication -0.03 pp [1/3,120 vs 0/3,120]) required"),
-        (r"32 OAT.*0\.00, 0\.15, 0\.47, 2\.97, 0\.28, 2\.50.*64 simultaneous random.*96\.25\\% Wilks P95.*0\.00, 0\.17, 0\.57, 2\.34, 0\.38, 1\.56.*0\.00, 0\.21, 0\.68, 3\.12, 0\.49, 2\.50", "Explicit 6-metric schema up-front before OAT (32-arm) and Wilks-95% 64-draw simultaneous 16-constant random +-20% sensitivity required"),
-        (r"-7\.81\$?\s+vs\.\\\s*\$-13\.75\$~pp:.*-22\.50\$?\s+vs\.\\\s*\$-32\.35\$~pp.*\+14\.69\s+vs\.\\\s*\+18\.60~pp.*\+9\.85~pp.*\+4\.33~pp", "Pinpointed 2-factor C++17 stack-mechanics decomposition (-22.50/+14.69=-7.81 vs -32.35/+18.60=-13.75, +9.85 pp differential, +4.33 pp from s_la) required"),
+        (r"1-Batch Non-Causal Ref\.\\\s*\(Myopic, Not Bound\).*90\.54.*86\.98", "Accurately named 1-Batch Non-Causal Ref. (Myopic, Not Bound) row in Table I required"),
+        (r"all read-only blind supplementary runs \(\\textbf\{Lyap-CPPO-PID, blind retraining, CPPO Lin-46, PredVQ 1B/2B B\\&B, RHC-LP, 1-Batch Ref\., fixed-HARQ C\+\+17\}\).*\\textbf\{non-confirmatory\}", "Complete epistemic tiering list tagging ALL read-only blind supplementary runs (incl. blind retraining and fixed-HARQ C++17) as non-confirmatory required"),
+        (r"100\.00\\% tie;\s*\$-0\.03\$~pp repl\.\\\s*\[1/3,120 vs\.\\\s*0/3,120\]", "Transparent 4-metric Lyap FinalIter disclosure required"),
+        (r"32 OAT.*0\.00, 0\.15, 0\.47, 2\.97, 0\.28, 2\.50.*64 simultaneous random.*96\.25\\% Wilks P95.*0\.00, 0\.17, 0\.57, 2\.34, 0\.38, 1\.56.*0\.00, 0\.21, 0\.68, 3\.12, 0\.49, 2\.50", "Explicit 6-metric schema before OAT (32-arm) and Wilks-95% 64-draw simultaneous random +-20% sensitivity required"),
+        (r"83\{,\}018.*32\.5.*0.*B lost.*0.*imbalance.*93\.2\\%.*90\.5\\%.*-2\.31", "Full pre-fix vs post-fix C++17 HARQ byte-conservation audit required in Sec. IV-D"),
         (r"2,160|2\{,\}160", "ISO C99 2,160-byte static-context budget required"),
-        (r"2\.10--3\.53", "Native C++17 1-Batch B&B P50 latency boundary (2.10--3.53 us) required"),
+        (r"2\.10--3\.53", "Native C++17 1-Batch B&B P50 latency boundary required"),
         (r"Anonymized code archive included|Reproduction code archive available", "Code & artifact availability statement required"),
         (r"Core —.*Supporting —", "1-core + 1-supporting contribution structure required"),
-        (r"255 active", "Exact 255 active learned weights in 256-float C99 vector disclosure required"),
+        (r"255 active", "Exact 255 active learned weights disclosure required"),
         (r"non-blind", "Explicit non-blind qualification for 64-ep dev diagnostic attributions required"),
-        (r"41\\%--46\\% vs\.\\\s*51\\%--54\\% frozen failure cuts", "Balanced Abstract disclosure of BOTH disjoint-seed retrained (41%-46%) and frozen (51%-54%) failure cuts required"),
-        (r"99\.94\\% SLA \(95\.84\\% bound\) and 91\.2\\%--93\.0\\% 3-Stress", "Balanced Abstract disclosure of disjoint 10-seed retrain SLA (99.94%, 95.84% CP LB) and 3-Stress (91.2%-93.0%) required"),
-        (r"Time-Aware Shapers \(TAS\).*100\.00\\%/99\.97\\% nominal SLA \(97\.35\\% cluster bound\)", "Up-front (TAS) expansion and side-by-side nominal SLA disclosure with exact 207/208 95% cluster CP bound (97.35%) required in Abstract"),
-        (r"\\lambda_\{\\max\}=8\$\) by \$\+8\.65\$~pp Stress and \$\+9\.13\$~pp Async", "Primary-set-qualified comparison against stress-best NoVQ (lambda_max=8: +8.65 pp Stress, +9.13 pp Async) required"),
-        (r"zhao2026jointflow.*li2024decage,sheng2026hrllc.*incompatible control planes.*zhang2026ttppo", "Explicit control-plane taxonomy distinguishing wired-GCL co-schedulers from fixed-TAS baselines required"),
-        (r"RL Necessity vs\.\\\s*Zero-RL PredVQ.*Linear vs\.\\\s*Nonlinear RL.*External CRL \(Lyap-CPPO-PID\)", "Explicit 3-item separation of Zero-RL PredVQ, Linear vs Nonlinear CPPO Lin-46, and External CRL in Sec. IV-B required"),
-        (r"CPPO Lin-46 BestVal violates \$\\delta\\!=\\!0\.05\$.*93\.23\\%/91\.80\\%.*94\.48\\%.*203/208.*2\.31/2\.05.*2\.26/2\.58.*84\.62\\%.*0\.77/0\.66.*0\.73/0\.86.*91\.35\\%", "Explicit CPPO Lin-46 BestVal CP feasibility violation (93.23%/91.80%, 94.48% < 95%) and 3x higher seed SD (2.31/2.05 vs 0.77/0.66 pp) disclosure required"),
-        (r"retrained Async \(\+1\.23/\+1\.30~pp, \$p_\{\\mathrm\{boot\}\}=0\.0868\$, \$0\.0744\$; 104/0/0\), Stress \(\+0\.74/\+1\.03~pp, \$p_\{\\mathrm\{boot\}\}\\ge 0\.27\$, sign \$p\\le 0\.0135\$\), and Tight \(\$-0\.38\$/0\.00~pp\) are non-significant", "Symmetric S2-1 disclosure that retrained Async, Stress, and Tight vs CPPO Lin-46 lose bootstrap significance required"),
-        (r"1-seed \(312-rollout\) non-causal oracle.*combined causal-CQI/CRC \+ scheduling headroom", "Explicit 1-seed (312-rollout) and combined causal-CQI/CRC + scheduling headroom qualification for Oracle required"),
-        (r"2 scalars on 16 train ep\..*Negative-control deterministic lookahead", "Explicit 16-train-ep calibration disclosure for PredVQ+1B B&B and negative-control framing for PredVQ+2B B&B required"),
-        (r"Disjoint Replication \\& Blind 10-Seed Retraining.*99\.97\\%.*99\.98\\%.*97\.35\\%.*207/208.*75\.99\\%.*92\.60\\%.*93\.94\\%.*65\.97\\%.*5/5 Holm.*99\.94\\%.*95\.84\\%.*205/208.*75\.75\\%/75\.40\\%.*92\.98\\%/91\.15\\%.*-1\.03.*-1\.44.*0\.0284.*-0\.77.*-1\.19.*57\.50\\%/57\.40\\%.*\\emph\{Exog\.\}", "Complete disjoint-episode replication and one-shot read-only blind 10-seed retrain disclosure (including honest -1.03/-1.44 pp seed variance, 95.84% CP [205/208], and C++17 Exog. 57.50%/57.40%) required"),
-        (r"\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*unconditionally.*\\Delta\\ell_\{u,U_0\}\\!\\in\\!\\mathbb\{R\}.*conditionally under \$\\Delta\\ell_\{u,U_0\}\\!\\ge\\!\s*0\$.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*\[2\.06,2\.88\].*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof cleanly separating unconditional (4.82) from conditional Delta_ell>=0 (2.42, [2.06,2.88] < 2.97) Bounded-Logit Preemption Property required"),
-        (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required prior to Eq. (10)"),
-        (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Mathematically consistent intra-batch cutoff offset t_{cut,0}=0.50 ms in Sec. III-A required"),
-        (r"2-retry truncated analytical survival approximation", "Accurate qualification of multi-TB P_surv as 2-retry truncated analytical survival approximation required"),
-        (r"zero-queueing/serialization gate-open edge \$14\.60\$/\$19\.60\$~ms.*gate close \$\+0\.32\$~ms", "Code-exact Proposition 1 gate-open edge (14.60/19.60 ms) and gate-close (+0.32 ms) qualification required"),
-        (r"2\.70\\min\(2,Q_u\)\+32\.4\\hat\{e\}_\{\\mathrm\{bler\}\}\+27\.0\[\\hat\{e\}_\{u,\\mathrm\{nack\}\}-0\.10\]_\+.*m_\{\\min\}=3", "Code-exact VQ-LA backoff formula (2.70*min(2,Q_u) + 32.4*e_bler + 27.0*[e_nack-0.10]_+, m_min=3) required in Decision Scope"),
-        (r"s\\in\(0,0,0,0,0\.75,1\.50\).*deterministically", "Code-exact deterministic 6-cycle training risk schedule (0,0,0,0,0.75,1.50) required"),
-        (r"single-TB \$\\tilde\{p\}=p\$,\s*\$g'_\{u,U_0\}=1,\s*g'_\{u,U_1\}=0\.75\$,\s*and multi-TB \$\\tilde\{p\}=U_1", "Code-exact single-TB vs multi-TB tilde{p} and g'_{u,p} definitions required after Eq. (7)"),
-        (r"100\.0\\% SLA across 7 evaluated 20--32-UE regimes \(5 Python,\s*2 C\+\+17\)", "Neutralized Abstract disclosure of 100.0% SLA across 7 evaluated 20-32 UE regimes (5 Python, 2 C++17) required"),
-        (r"\\Delta_0=4\.60\$~ms.*9\.60\$~ms.*0\.30\$~ms arrival-jitter rescue tolerance only on last-chance \$U_0\$.*4\.30\$~ms", "Consistent gate-open horizon (4.60/9.60 ms) vs U0 jitter-rescue admission (4.30 ms) explanation required"),
-        (r"aggregate stack-mechanics gap.*-15\.00.*-10\.58", "Honest aggregate stack-mechanics gap framing required"),
+        (r"43\\%--47\\% vs\.\\\s*51\\%--54\\% frozen failure cuts", "Balanced Abstract disclosure of BOTH validation-free retrained (43%-47%) and frozen (51%-54%) failure cuts required"),
+        (r"99\.94\\% SLA \(95\.84\\% bound\) and 91\.4--93\.1\\% 3-Stress", "Balanced Abstract disclosure of validation-free disjoint retrain SLA (99.94%, 95.84% CP LB) and 3-Stress (91.4-93.1%) required"),
+        (r"Time-Aware Shapers \(TAS\).*100\.00\\%/99\.97\\% nominal SLA \(97\.35\\% cluster bound\)", "Up-front (TAS) expansion and side-by-side nominal SLA disclosure with exact 207/208 95% cluster CP bound required in Abstract"),
+        (r"\\lambda_\{\\max\}=8\$\) by \$\+8\.65\$~pp Stress and \$\+9\.13\$~pp Async", "Comparison against stress-best NoVQ (lambda_max=8: +8.65 pp Stress, +9.13 pp Async) required"),
+        (r"zhao2026jointflow.*li2024decage,sheng2026hrllc.*incompatible control planes.*zhang2026ttppo", "Explicit control-plane taxonomy required"),
+        (r"RL Attribution vs\.\\\s*Zero-RL PredVQ.*Linear vs\.\\\s*Nonlinear RL.*External CRL", "Explicit 3-item separation of Zero-RL PredVQ, Linear vs Nonlinear CPPO Lin-46, and External CRL required"),
+        (r"203/208=97\.60\\%.*94\.48\\%.*95\.01\\%\\ge 95\\%.*FinalIter.*97\.35\\%.*207/208.*2\.31\\slash 2\.05.*2\.26\\slash 2\.58.*84\.62\\%.*1\.65\\slash 2\.23.*84\.94\\%", "Accurate non-overclaimed CPPO Lin-46 CP bounds (94.48% 2-sided, 95.01% 1-sided >=95%, FinalIter 97.35%) and 3x stress seed SD disclosure required"),
+        (r"shuffled \$\[0,911\]\$, overlapping val\.\\\s*\$\[900,911\]\$.*validation-free FinalIter.*95\.84\\% \[205/208\].*93\.11\\slash 91\.38\\%.*0\.0577, 0\.0428.*two-pool bootstrap.*0\.0713.*0\.1700.*0\.0019.*0\.0247", "Full disclosure of retrain [0,911]/val overlap, validation-free FinalIter anchor, and 20k two-pool independent-seed bootstrap p-values required"),
+        (r"1-seed \(312-rollout\) \\textbf\{1-batch non-causal reference\}.*not a physical upper bound", "Explicit qualification of 1-batch non-causal reference (not a physical upper bound) required"),
+        (r"2 scalars on 16 train ep\..*Negative-control", "Explicit 16-train-ep calibration disclosure for PredVQ+1B B&B and negative-control framing for PredVQ+2B B&B required"),
+        (r"\\begin\{proposition\}\[Single-TB \$U_1\$ 1-Retry Timing Thresholds\].*\\tau_\{U_0\}\^\{\\mathrm\{open\}\}.*\\tau_\{U_0\}\^\{\\mathrm\{egress\}\}.*14\.60/19\.60.*13\.28.*\[14\.613,14\.92\]", "Mathematically reconciled Proposition 1 separating gate-open arrival (14.60/19.60 ms) from wire-egress completion (14.613-14.92 ms, T_ser=13.28 us) required"),
+        (r"\\begin\{proposition\}\[1-Step Bounded-Logit Preemption Property\].*not multi-step stability.*unconditionally.*\\Delta\\ell_\{u,U_0\}\\!\\in\\!\\mathbb\{R\}.*conditionally under \$\\Delta\\ell_\{u,U_0\}\\!\\ge\\!\s*0\$.*\\begin\{IEEEproof\}.*4\.82.*empirical operating property.*99\.21\\%.*2\.42.*\[2\.06,2\.88\].*2\.97.*\\end\{IEEEproof\}", "Formal Proposition 2 + IEEEproof cleanly bounding scope to 1-step dominance and separating unconditional (4.82) from conditional (2.42) required"),
+        (r"V_\{\\mathrm\{eff\}\}=V_\{\\max\}=4\.0.*V_\{\\mathrm\{eff\}\}=V_t\\in\[1\.25,V_\{\\max\}\]", "Explicit definition of V_max=4.0 and both branches of V_eff required"),
+        (r"cutoff offset \$t_\{\\mathrm\{cut\},0\}=0\.50\$~ms", "Consistent intra-batch cutoff offset t_{cut,0}=0.50 ms required"),
+        (r"uncalibrated 2-retry truncated analytical survival proxy", "Accurate qualification of multi-TB P_surv as uncalibrated survival proxy required"),
+        (r"2\.70\\min\(2,Q_u\)\+32\.4\\hat\{e\}_\{\\mathrm\{bler\}\}\+27\.0\[\\hat\{e\}_\{u,\\mathrm\{nack\}\}-0\.10\]_\+.*m_\{\\min\}=3", "Code-exact VQ-LA backoff formula required"),
+        (r"s\\in\(0,0,0,0,0\.75,1\.50\).*deterministically", "Code-exact deterministic 6-cycle training risk schedule required"),
+        (r"single-TB \$\\tilde\{p\}=p\$,\s*\$g'_\{u,U_0\}=1,\s*g'_\{u,U_1\}=0\.75\$,\s*and multi-TB \$\\tilde\{p\}=U_1", "Code-exact single-TB vs multi-TB tilde{p} and g'_{u,p} definitions required"),
+        (r"100\.0\\% SLA across 7 evaluated 20--32-UE regimes \(5 Python,\s*2 byte-conserving C\+\+17\)", "Neutralized Abstract disclosure of 100.0% SLA across 7 evaluated 20-32 UE regimes required"),
+        (r"\\Delta_0=4\.60\$~ms.*9\.60\$~ms.*0\.30\$~ms arrival-jitter rescue tolerance only on last-chance \$U_0\$.*4\.30\$~ms", "Consistent gate-open horizon vs U0 jitter-rescue admission explanation required"),
         (r"0\.77/0\.66/0\.67", "Explicit 10-seed cross-seed SD disclosure required"),
-        (r"auxiliary.*near-zero", "Explicit disclosure of auxiliary eta_pred skip-drift addend near-zero role required"),
+        (r"auxiliary.*near-zero", "Explicit disclosure of auxiliary eta_pred near-zero role required"),
         (r"throttle AET", "Exact disclosure that calibrator V_t throttles AET/negative logits required"),
         (r"TSCAI phase-drift", "Explicit disclosure of shared causal TSCAI phase-drift slot masking required"),
         (r"balanced operating point", "Explicit balanced operating-point framing for PredVQ-RL Adapt required"),
-        (r"settled-VQ RL ablations", "Accurate Panel B comparator description as settled-VQ RL ablations required"),
-        (r"Terminal-truncated", "Accurate terminal-truncated 2.0 s rollout (V_T=0) training disclosure required"),
-        (r"1\.28\\sigma_u.*0\.9985.*0\.9913", "Exact 1.28*sigma_u finite-horizon buffer formula and 0.9985/0.998 inactivity note required"),
-        (r"\\\{0\\\}\\cup\\\{r\\in\\\{1,2,3\\\}:\\hat\{\\tau\}_u\\ge \\tau_\{p,r\}\\\}", "Non-empty max({0} U {r in {1,2,3}: tau_u >= tau_{p,r}}) in Eq. (4) required"),
+        (r"per-regime trained.*settled-VQ RL ablations.*not zero-retrain transfer", "Accurate Panel B disclosure (per-regime trained, not zero-retrain transfer across timing regimes) required"),
+        (r"Terminal-truncated", "Accurate terminal-truncated 2.0 s rollout training disclosure required"),
+        (r"1\.28\\sigma_u.*0\.9985.*0\.9913", "Exact 1.28*sigma_u finite-horizon buffer formula required"),
+        (r"\\\{0\\\}\\cup\\\{r\\in\\\{1,2,3\\\}:\\hat\{\\tau\}_u\\ge \\tau_\{p,r\}\\\}", "Non-empty max in Eq. (4) required"),
         (r"C_\{\\mathrm\{fut\}\}=\\max\(C_\{\\mathrm\{full\}\}", "Explicit definition of future-slot capacity C_fut required"),
-        (r"\\phi_\{u,p\}=\\min\(1,C_p/\\hat\{B\}_u\)", "Explicit definition of completion ratio phi_{u,p}=min(1, C_p/B_hat_u) required"),
+        (r"\\phi_\{u,p\}=\\min\(1,C_p/\\hat\{B\}_u\)", "Explicit definition of completion ratio phi_{u,p} required"),
         (r"\\hat\{Q\}_u\^2.*\\hat\{Q\}_u", "Contract-weighted hat{Q}_u in training cost required"),
-        (r"lower-SINR \(less-conservative\) \\texttt\{NR\\_MCS\\_TAB1\} thresholds", "Accurate lower-SINR (less-conservative) NR_MCS_TAB1 threshold physics required"),
-        (r"2,160-B static-context", "Accurate 2,160-B static-context C99 qualification required"),
-        (r"t_\{\\mathrm\{cut\}\}\(b\)=bT_\{\\mathrm\{b\}\}\+t_\{\\mathrm\{cut\},0\}.*-t_\{\\mathrm\{cut\},0\}\)/T_\{\\mathrm\{b\}\}.*-\s*t_\{\\mathrm\{cut\},0\}\s*\+\s*t_\{\\mathrm\{open\}\}", "Consistent intra-batch cutoff offset symbol t_{cut,0} across Sec. II-A, Eq. (1), and Eq. (5) required"),
-        (r"\\label\{tab:main_blind\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}.*\\label\{tab:gen_cpp\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}", "Relaxed \\vspace{-3pt} bottom spacing required on both Table I and Table II"),
-        (r"softplus \$w_\{\\mathrm\{prb\}\},\s*w_\{\\mathrm\{vq\}\}>0\$.*\\begin\{proposition\}\[Shield-Free Bounded-Logit Preemption Property\].*w_\{\\mathrm\{prb\}\},w_\{\\mathrm\{vq\}\}\\!>\\!0.*\\mathcal\{F\}_k\(b\).*online", "Explicit softplus positivity of w_prb, w_vq > 0, menu feasibility (u,U_0) in F_k(b), and online argmax qualification in Proposition 2 required"),
-        (r"\\textbf\{CPT\} \(cyclic periodic.*\\textbf\{PVI\} \(periodic visual inspection.*\\textbf\{AET\} \(async event telemetry", "First-use acronym expansion for CPT, PVI, and AET in Sec. II-B required"),
-        (r"\\begin\{abstract\}.*?two disjoint 104-episode blind sets \(6/6 primary, 5/5 replication Holm.*?\\end\{abstract\}", "Abstract must explicitly state two disjoint 104-episode blind sets (6/6 primary, 5/5 replication Holm) without '104-ep' shorthand"),
-        (r"802\.1Q-2022", "Modernized IEEE 802.1Qbv (802.1Q-2022) standard citation required in main.tex"),
-        (r"not an industrial reliability guarantee", "Explicit scope qualification that CMDP feasibility gate is not an industrial reliability guarantee required"),
-        (r"10-seed ratio mean.*\\mathbb\{E\}\[1/w_\{\\mathrm\{vq\}\}\]>1/\\mathbb\{E\}\[w_\{\\mathrm\{vq\}\}\].*\[2\.06,2\.88\].*2\.97>2\.88\\ge 2\.42.*for all seeds", "Explicit 10-seed per-seed ratio mean (Jensen E[1/w_vq]>1/E[w_vq]) and [2.06,2.88] < 2.97 all-seed Tight-99% preemption proof required in Proposition 2"),
-        (r"retaining \$H_1\$ \+ four Lin-46/prior checks,\s*omitting \$H_2\$--\$H_6\$", "Factually accurate disclosure that m=5 replication retains H1 + four core mechanism checks and omits H2--H6 from the confirmatory family required"),
-        (r"7 UE-scaled at \$100\.0\\%\$ SLA = 5 Py \[20,\s*\$24\\!\\times\\!2\$,\s*\$32\\!\\times\\!2\$ UE\] \+ 2 C\+\+17 \[32 UE Tight-6,\s*Abund\.-8\]", "Explicit enumeration of all 7 UE-scaled 20-32 UE regimes (distinguished from 16-UE mix/erasure rows) required in Table II"),
-        (r"structural invariance.*timing algebra rather than stack physics.*deployment boundaries", "Explicit structural invariance vs deployment boundary argument addressing simulator scope required in Sec. V"),
-        (r"factorized MARL,\s*not general MARL", "Explicit scope boundary that QMIX comparison does not generalize to all MARL required"),
+        (r"2,160-B static-context.*fixed stack arrays.*O\(G_\{\\mathrm\{b\}\}K_\{\\mathrm\{ue\}\}\)", "Accurate 2,160-B static-context, fixed stack arrays, and O(G_b K_ue) complexity required"),
+        (r"t_\{\\mathrm\{cut\}\}\(b\)=bT_\{\\mathrm\{b\}\}\+t_\{\\mathrm\{cut\},0\}.*-t_\{\\mathrm\{cut\},0\}\)/T_\{\\mathrm\{b\}\}.*-\s*t_\{\\mathrm\{cut\},0\}\s*\+\s*t_\{\\mathrm\{open\}\}", "Consistent intra-batch cutoff offset symbol t_{cut,0} required"),
+        (r"\\label\{tab:main_blind\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}.*\\label\{tab:gen_cpp\}.*?\\end\{flushleft\}\s*\\vspace\{-3pt\}\s*\\end\{table\*\}", "Relaxed \\vspace{-3pt} bottom spacing required on both tables"),
+        (r"softplus \$w_\{\\mathrm\{prb\}\},\s*w_\{\\mathrm\{vq\}\}>0\$.*\\begin\{proposition\}\[1-Step Bounded-Logit Preemption Property\].*w_\{\\mathrm\{prb\}\},w_\{\\mathrm\{vq\}\}\\!>\\!0.*\\mathcal\{F\}_k\(b\).*online", "Explicit softplus positivity, menu feasibility, and online argmax qualification in Proposition 2 required"),
+        (r"\\textbf\{CPT\} \(cyclic periodic.*\\textbf\{PVI\} \(periodic visual inspection.*\\textbf\{AET\} \(async event telemetry", "First-use acronym expansion for CPT, PVI, and AET required"),
+        (r"\\begin\{abstract\}.*?two disjoint 104-episode blind sets \(6/6 primary, 5/5 replication Holm.*?\\end\{abstract\}", "Abstract must state two disjoint 104-episode blind sets (6/6 primary, 5/5 replication Holm)"),
+        (r"802\.1Q-2022", "Modernized IEEE 802.1Qbv (802.1Q-2022) standard citation required"),
+        (r"not an industrial reliability guarantee", "Explicit CMDP feasibility gate scope qualification required"),
+        (r"10-seed ratio mean.*\\mathbb\{E\}\[1/w_\{\\mathrm\{vq\}\}\]>1/\\mathbb\{E\}\[w_\{\\mathrm\{vq\}\}\].*\[2\.06,2\.88\].*2\.97>2\.88\\ge 2\.42.*for all seeds", "Explicit 10-seed ratio mean and Tight-99% all-seed preemption proof required"),
+        (r"retaining \$H_1\$ \+ four Lin-46/prior checks,\s*omitting \$H_2\$--\$H_6\$", "Factually accurate m=5 replication family disclosure required"),
+        (r"7 UE-scaled at \$100\.0\\%\$ SLA = 5 Py \[20,\s*\$24\\!\\times\\!2\$,\s*\$32\\!\\times\\!2\$ UE\] \+ 2 C\+\+17 \[32 UE Tight-6,\s*Abund\.-8\]", "Explicit enumeration of all 7 UE-scaled 20-32 UE regimes required in Table II"),
+        (r"remote-NW-TT callback delay.*timing algebra rather than stack physics.*deployment boundaries", "Explicit NW-TT callback delay/loss and structural invariance vs deployment boundaries required in Sec. V"),
+        (r"Abund\.-BW 32~UE, Hard-PLC\+RL edges Async.*32-UE Tight-6, Lyap Val-Sel\.\\\s*edges Async", "Honest counterexample disclosure for Abund.-BW 32 UE and fixed C++17 32-UE Tight-6 required in Sec. V"),
+        (r"factorized MARL,\s*not general MARL", "Explicit QMIX MARL scope boundary required"),
         (
             r"\\newif\\ifdoubleblind.*\\ifdoubleblind\s*\\author.*?\\else\s*\\author\{\s*\\IEEEauthorblockN\{(?:\\[{}]|\{[^{}]*\}|[^{}])+\}\s*\\IEEEauthorblockA\{(?:\\[{}]|\{[^{}]*\}|(?!\\\\)[^{}])+\\\\(?:\\[{}]|\{[^{}]*\}|(?!\\\\)[^{}])+\\\\(?:\\[{}]|\{[^{}]*\}|[^{}])+\}(?:\s*\\and\s*\\IEEEauthorblockN\{(?:\\[{}]|\{[^{}]*\}|[^{}])+\}\s*\\IEEEauthorblockA\{(?:\\[{}]|\{[^{}]*\}|[^{}])+\})*(?:\s*\\thanks\{(?:\\[{}]|\{[^{}]*\}|[^{}])*\})*\s*\}\s*\\fi.*\\ifdoubleblind Anonymized code archive included\.\\else Reproduction code archive available\.\\fi",
             "Atomic \\ifdoubleblind switch with >=4-line IEEE single-blind \\author block and Section V code-availability phrasing required",
         ),
-        (r"\\textbf\{0 exceedances\}.*Author-built Python/C\+\+17 stacks.*\\textbf\{Conclusion:\}.*?0\.00\\% override", "Expanded Page 6 prose ('0 exceedances', 'Author-built Python/C++17 stacks', '0.00% override' in Conclusion) required"),
+        (r"\\textbf\{0 exceedances\}.*Author-built Python/C\+\+17 stacks.*\\textbf\{Conclusion:\}.*?0\.00\\% post-hoc override", "Expanded Page 6 prose ('0 exceedances', 'Author-built Python/C++17 stacks', '0.00% post-hoc override' in Conclusion) required"),
     ]
     for pat, msg in required_patterns:
         if not re.search(pat, tex_nc, flags=re.IGNORECASE | re.DOTALL):
@@ -844,6 +878,13 @@ def verify_paper_package_v9_1() -> dict:
     indep64 = json.loads(V91_DEV64_INDEP_SUMMARY.read_text(encoding="utf-8"))
     blind_indep = json.loads(V91_BLIND_INDEP_SUMMARY.read_text(encoding="utf-8"))
     blind_supp = json.loads(V91_BLIND_SUPP_SUMMARY.read_text(encoding="utf-8"))
+    harqfix = json.loads(V91_HARQFIX_SUMMARY.read_text(encoding="utf-8"))
+    hf_c19 = harqfix["cert19_cpp17_fixed"]
+    hf_r20 = harqfix["rep20_cpp17_fixed"]
+    hf_sd19 = harqfix["cert19_fixed_cross_stack_decomposition"]["PredVQ_v9_1_Adapt"]
+    hf_sd20 = harqfix["rep20_fixed_cross_stack_decomposition"]["PredVQ_v9_1_Adapt"]
+    tp19 = harqfix["two_pool_independent_seed_bootstrap_20k"]["cert19"]
+    tp20 = harqfix["two_pool_independent_seed_bootstrap_20k"]["rep20"]
     bs19 = blind_supp["cert19"]
     bs20 = blind_supp["rep20"]
     bi19 = blind_indep["cert19"]
@@ -944,10 +985,6 @@ def verify_paper_package_v9_1() -> dict:
         f"{bs20['paired_h2h']['adapt_vs_Linear46_CPPO_BestVal_eesm_nom_async']['mean_diff']*100:+.2f}",
         f"{bs19['paired_h2h']['adapt_vs_Linear46_CPPO_BestVal_eesm_bler20_sla']['mean_diff']*100:+.2f}",
         f"{bs20['paired_h2h']['adapt_vs_Linear46_CPPO_BestVal_eesm_bler20_sla']['mean_diff']*100:+.2f}",
-        f"{bs19['paired_h2h']['indep_adapt_vs_PredVQ_1Batch_BnB_nom_async']['mean_diff']*100:+.2f}",
-        f"{bs20['paired_h2h']['indep_adapt_vs_PredVQ_1Batch_BnB_nom_async']['mean_diff']*100:+.2f}",
-        f"{bs19['paired_h2h']['indep_adapt_vs_PredVQ_1Batch_BnB_stress3_sla']['mean_diff']*100:+.2f}",
-        f"{bs20['paired_h2h']['indep_adapt_vs_PredVQ_1Batch_BnB_stress3_sla']['mean_diff']*100:+.2f}",
         f"{bs19['extra_gen_paired_h2h']['congested_32ue_adapt_vs_Linear46_CPPO_BestVal_async']['mean_diff']*100:+.2f}",
         f"{bs19['extra_gen_paired_h2h']['unaligned_2hop_tsn_adapt_vs_Linear46_CPPO_BestVal_async']['mean_diff']*100:+.2f}",
         f"{bs19['extra_gen_paired_h2h']['congested_32ue_adapt_vs_PredVQ_1Batch_BnB_async']['mean_diff']*100:+.2f}",
@@ -955,15 +992,26 @@ def verify_paper_package_v9_1() -> dict:
         f"{bs19['linear46_cppo_clopper_pearson']['Linear46_CPPO_BestVal']['two_sided_95_cp_lb_pct']:.2f}",
         f"{bs20['linear46_cppo_clopper_pearson']['Linear46_CPPO_BestVal']['two_sided_95_cp_lb_pct']:.2f}",
         f"{blind_supp['combined_cert19_rep20_clopper_pearson_linear46_cppo']['Linear46_CPPO_BestVal']['two_sided_95_cp_lb_pct']:.2f}",
+        f"{blind_supp['combined_cert19_rep20_clopper_pearson_linear46_cppo']['Linear46_CPPO_BestVal']['one_sided_95_cp_lb_pct']:.2f}",
         f"{bs19['linear46_cppo_seed_dispersion']['Linear46_CPPO_BestVal']['nom_async']['sd_pp']:.2f}",
         f"{bs19['linear46_cppo_seed_dispersion']['Linear46_CPPO_BestVal']['stress3_sla']['sd_pp']:.2f}",
         f"{bs20['linear46_cppo_seed_dispersion']['Linear46_CPPO_BestVal']['nom_async']['sd_pp']:.2f}",
         f"{bs20['linear46_cppo_seed_dispersion']['Linear46_CPPO_BestVal']['stress3_sla']['sd_pp']:.2f}",
         f"{bs20['linear46_cppo_seed_dispersion']['Linear46_CPPO_BestVal']['stress3_sla']['min_pct']:.2f}",
-        f"{bs19['paired_h2h']['indep_adapt_vs_Linear46_CPPO_BestVal_nom_async']['mean_diff']*100:+.2f}",
-        f"{bs20['paired_h2h']['indep_adapt_vs_Linear46_CPPO_BestVal_nom_async']['mean_diff']*100:+.2f}",
-        f"{bs19['paired_h2h']['indep_adapt_vs_Linear46_CPPO_BestVal_stress3_sla']['mean_diff']*100:+.2f}",
-        f"{bs20['paired_h2h']['indep_adapt_vs_Linear46_CPPO_BestVal_stress3_sla']['mean_diff']*100:+.2f}",
+        f"{bs20['linear46_cppo_seed_dispersion']['Linear46_CPPO_FinalIter']['stress3_sla']['min_pct']:.2f}",
+        # Exact 20,000-draw two-pool independent-seed bootstrap anchors (`summary_v9_1_harqfix_and_stats.json`)
+        f"{tp19['IndepRetrain_FinalIter_vs_PredVQ_v9_1_Adapt']['stress3_sla']['mean_diff_pp']:+.2f}",
+        f"{tp20['IndepRetrain_FinalIter_vs_PredVQ_v9_1_Adapt']['stress3_sla']['mean_diff_pp']:+.2f}",
+        f"{tp19['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['nom_async']['mean_diff_pp']:+.2f}",
+        f"{tp20['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['nom_async']['mean_diff_pp']:+.2f}",
+        f"{tp19['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['stress3_sla']['mean_diff_pp']:+.2f}",
+        f"{tp20['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['stress3_sla']['mean_diff_pp']:+.2f}",
+        f"{tp19['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['eesm_nom_async']['mean_diff_pp']:+.2f}",
+        f"{tp20['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['eesm_nom_async']['mean_diff_pp']:+.2f}",
+        f"{tp19['IndepRetrain_FinalIter_vs_Linear46_CPPO_FinalIter']['eesm_nom_async']['mean_diff_pp']:+.2f}",
+        f"{tp20['IndepRetrain_FinalIter_vs_Linear46_CPPO_FinalIter']['eesm_nom_async']['mean_diff_pp']:+.2f}",
+        f"{tp19['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['eesm_bler20_sla']['mean_diff_pp']:+.2f}",
+        f"{tp20['IndepRetrain_FinalIter_vs_Linear46_CPPO_BestVal']['eesm_bler20_sla']['mean_diff_pp']:+.2f}",
         # Primary Holm m=6
         f"{hyps['H1_VQ_Stress_Gain_vs_NoVQ6']['mean_diff']*100:+.2f}",
         f"{hyps['H2_Contract_vs_StaticClass_Cfg4']['mean_diff']*100:+.2f}",
@@ -983,14 +1031,17 @@ def verify_paper_package_v9_1() -> dict:
         f"{pc['congested_32ue']['PredVQ_v9_1_Adapt']['async_timely']['mean']*100:.2f}",
         f"{pc['mix_plc_heavy']['PredVQ_v9_1_Adapt']['async_timely']['mean']*100:.2f}",
         f"{pc['mix_plc_heavy']['CausalExact1Batch_BnB_v2']['async_timely']['mean']*100:.2f}",
-        f"{pd['cpp_16ue_nom']['PredVQ_v9_1_Adapt']['async_timely']*100:.2f}",
-        f"{pd['cpp_16ue_plc_heavy']['PredVQ_v9_1_Adapt']['met']*100:.1f}",
-        f"{pd['cpp_16ue_bler20_imp']['PredVQ_v9_1_Adapt']['met']*100:.1f}",
-        f"{pd['cpp_16ue_eesm_bler20']['PredVQ_v9_1_Adapt']['met']*100:.1f}",
-        f"{pd['cpp_32ue_tight6']['PredVQ_v9_1_Adapt']['async_timely']*100:.2f}",
-        f"{pd['cpp_32ue_abundant8']['PredVQ_v9_1_Adapt']['async_timely']*100:.2f}",
-        f"{vd['PredVQ_v9_1_Adapt']['stack_mechanics_delta_pp']:.2f}",
-        f"{vd['PredVQ_v9_1_Adapt']['prng_realization_delta_pp']:+.2f}",
+        f"{hf_c19['cpp_16ue_nom']['PredVQ_v9_1_Adapt']['async_pct']:.2f}",
+        f"{hf_c19['cpp_16ue_plc_heavy']['PredVQ_v9_1_Adapt']['sla_pct']:.1f}",
+        f"{hf_c19['cpp_16ue_bler20_imp']['PredVQ_v9_1_Adapt']['sla_pct']:.1f}",
+        f"{hf_c19['cpp_16ue_eesm_bler20']['PredVQ_v9_1_Adapt']['sla_pct']:.1f}",
+        f"{hf_c19['cpp_32ue_tight6']['PredVQ_v9_1_Adapt']['async_pct']:.2f}",
+        f"{hf_c19['cpp_32ue_tight6']['Lyap_CPPO_PID']['async_pct']:.2f}",
+        f"{hf_c19['cpp_32ue_abundant8']['PredVQ_v9_1_Adapt']['async_pct']:.2f}",
+        f"{hf_c19['cpp_32ue_abundant8']['HardPLC_PredVQ_v9_1']['async_pct']:.2f}",
+        f"{hf_sd19['fixed_stack_mechanics_delta_pp']:.2f}",
+        f"{hf_sd19['fixed_prng_delta_pp']:+.2f}",
+        f"{hf_sd20['fixed_prng_delta_pp']:+.2f}",
         f"{lat['16ue_nominal']['p99_us']:.2f}",
         f"{lat['32ue_congested']['p99_us']:.2f}",
         f"{lat['16ue_nominal']['max_us']:.2f}",
@@ -1023,13 +1074,6 @@ def verify_paper_package_v9_1() -> dict:
         f"{om32['max_abs_tighten_sla_delta_pp']:.2f}",
         f"{om32['max_abs_eesm_nom_async_delta_pp']:.2f}",
         f"{om32['max_abs_eesm_bler20_sla_delta_pp']:.2f}",
-        f"{td64['telescopic_by_arm']['PredVQ_v9_1_Adapt']['mac_8harq_ledger_delta_pp']:+.2f}",
-        f"{td64['telescopic_by_arm']['PredVQ_v9_1_Adapt']['mcs_thresh_16qam_eesm_delta_pp']:+.2f}",
-        f"{td64['telescopic_by_arm']['PredVQ_v9_1_Adapt']['total_sync_stack_mechanics_delta_pp']:+.2f}",
-        f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['mac_8harq_ledger_delta_pp']:+.2f}",
-        f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['mcs_thresh_16qam_eesm_delta_pp']:+.2f}",
-        f"{td64['telescopic_by_arm']['PredVQ_v8_Adapt']['total_sync_stack_mechanics_delta_pp']:+.2f}",
-        f"{td64['v91_vs_v8_reversal_decomposition']['differential_mac_8harq_shift_pp']:+.2f}",
         f"{-p_imm_sh['nom_async']['mean_diff_pp']:+.2f}",
         f"{-p_imm_sh['stress3_sla']['mean_diff_pp']:+.2f}",
         f"{-p_imm_un['stress3_sla']['mean_diff_pp']:+.2f}",
@@ -1046,24 +1090,24 @@ def verify_paper_package_v9_1() -> dict:
         f"{jp64['p95_abs_tighten_sla_delta_pp']:.2f}",
         f"{jp64['p95_abs_eesm_nom_async_delta_pp']:.2f}",
         f"{jp64['p95_abs_eesm_bler20_sla_delta_pp']:.2f}",
-        f"{bi19['panel_a_16ue']['IndepRetrain_Adapt']['nom_sla']['mean']*100:.2f}",
+        f"{bi19['panel_a_16ue']['IndepRetrain_FinalIter']['nom_sla']['mean']*100:.2f}",
         f"{bicb['two_sided_95_cp_lb_pct']:.2f}",
-        f"{bi19['panel_a_16ue']['IndepRetrain_Adapt']['nom_async']['mean']*100:.2f}",
-        f"{bi20['panel_a_16ue']['IndepRetrain_Adapt']['nom_async']['mean']*100:.2f}",
+        f"{bi19['panel_a_16ue']['IndepRetrain_FinalIter']['nom_async']['mean']*100:.2f}",
+        f"{bi20['panel_a_16ue']['IndepRetrain_FinalIter']['nom_async']['mean']*100:.2f}",
+        f"{bi19['panel_a_16ue']['IndepRetrain_FinalIter']['stress3_sla']['mean']*100:.2f}",
+        f"{bi20['panel_a_16ue']['IndepRetrain_FinalIter']['stress3_sla']['mean']*100:.2f}",
         f"{bi19['panel_a_16ue']['IndepRetrain_Adapt']['stress3_sla']['mean']*100:.2f}",
         f"{bi20['panel_a_16ue']['IndepRetrain_Adapt']['stress3_sla']['mean']*100:.2f}",
-        f"{bi19['paired_h2h']['indep_adapt_vs_orig_adapt_stress3_sla']['mean_diff']*100:+.2f}",
-        f"{bi20['paired_h2h']['indep_adapt_vs_orig_adapt_stress3_sla']['mean_diff']*100:+.2f}",
-        f"{bi19['panel_a_16ue']['IndepRetrain_Adapt']['tighten_sla']['mean']*100:.2f}",
-        f"{bi20['panel_a_16ue']['IndepRetrain_Adapt']['tighten_sla']['mean']*100:.2f}",
-        f"{bi19['panel_eesm_python']['eesm_nom']['IndepRetrain_Adapt']['async_timely']['mean']*100:.2f}",
-        f"{bi20['panel_eesm_python']['eesm_nom']['IndepRetrain_Adapt']['async_timely']['mean']*100:.2f}",
-        f"{bi19['panel_eesm_python']['eesm_bler20']['IndepRetrain_Adapt']['sla']['mean']*100:.2f}",
-        f"{bi20['panel_eesm_python']['eesm_bler20']['IndepRetrain_Adapt']['sla']['mean']*100:.2f}",
-        f"{bi19['panel_d_cpp17_7regimes']['cpp_16ue_eesm_bler20']['IndepRetrain_Adapt']['met']*100:.2f}",
-        f"{bi20['panel_d_cpp17_7regimes']['cpp_16ue_eesm_bler20']['IndepRetrain_Adapt']['met']*100:.2f}",
-        f"{bi19['panel_d_cpp17_7regimes']['cpp_16ue_bler20_imp']['IndepRetrain_Adapt']['met']*100:.2f}",
-        f"{bi20['panel_d_cpp17_7regimes']['cpp_16ue_bler20_imp']['IndepRetrain_Adapt']['met']*100:.2f}",
+        f"{bi19['panel_a_16ue']['IndepRetrain_FinalIter']['tighten_sla']['mean']*100:.2f}",
+        f"{bi20['panel_a_16ue']['IndepRetrain_FinalIter']['tighten_sla']['mean']*100:.2f}",
+        f"{bi19['panel_eesm_python']['eesm_nom']['IndepRetrain_FinalIter']['async_timely']['mean']*100:.2f}",
+        f"{bi20['panel_eesm_python']['eesm_nom']['IndepRetrain_FinalIter']['async_timely']['mean']*100:.2f}",
+        f"{bi19['panel_eesm_python']['eesm_bler20']['IndepRetrain_FinalIter']['sla']['mean']*100:.2f}",
+        f"{bi20['panel_eesm_python']['eesm_bler20']['IndepRetrain_FinalIter']['sla']['mean']*100:.2f}",
+        f"{hf_c19['cpp_16ue_eesm_bler20']['IndepRetrain_FinalIter']['sla_pct']:.2f}",
+        f"{hf_r20['cpp_16ue_eesm_bler20']['IndepRetrain_FinalIter']['sla_pct']:.2f}",
+        f"{hf_c19['cpp_16ue_bler20_imp']['IndepRetrain_FinalIter']['sla_pct']:.2f}",
+        f"{hf_r20['cpp_16ue_bler20_imp']['IndepRetrain_FinalIter']['sla_pct']:.2f}",
         f"{r20['panel_a_rep20_16ue']['PredVQ_v9_1_Adapt']['bler20_sla']['mean']*100:.2f}",
         f"{sum(qth_40_seeds)/len(qth_40_seeds):.2f}",
         f"{sum(qth_125_seeds)/len(qth_125_seeds):.2f}",
@@ -1096,7 +1140,7 @@ def verify_paper_package_v9_1() -> dict:
         (r"Zero-RL PredVQ \+ Exact 1-Batch B\\&B", r"83\.01"),
         (r"Zero-RL PredVQ \+ 2-Batch Lookahead B\\&B", r"78\.53"),
         (r"Independent 3-Batch RHC-LP", r"53\.92"),
-        (r"Non-Causal SLA-Feasible Oracle", r"90\.54"),
+        (r"1-Batch Non-Causal Ref\.", r"90\.54"),
         (r"QMIX.*Equal Shell|QMIX\+Shell", r"67\.14"),
         (r"QMIX.*Equal Shell|QMIX\+Shell", r"12\.35"),
         (r"Unsh\..*QMIX", r"96\.19"),
@@ -1116,13 +1160,14 @@ def verify_paper_package_v9_1() -> dict:
         (r"Split-MAC", r"82\.57"),
         (r"EESM Nominal", r"67\.02"),
         (r"EESM-BLER20", r"84\.6"),
-        (r"16 UE EESM Nominal", r"70\.99"),
-        (r"16 UE EESM-BLER20", r"81\.8"),
-        (r"Exog\..*BLER20", r"64\.6"),
-        (r"32 UE Tight-6", r"72\.67"),
+        (r"16 UE EESM Nominal", r"74\.41"),
+        (r"16 UE EESM-BLER20", r"90\.5"),
+        (r"Exog\..*BLER20", r"93\.2"),
+        (r"32 UE Tight-6", r"73\.26"),
+        (r"32 UE Tight-6", r"74\.28"),
         (r"99\.58\\%", r"97\.11\\%"),
         (r"96\.52\\%", r"98\.82\\%"),
-        (r"-7\.98", r"\+5\.19"),
+        (r"-2\.31", r"\+8\.17"),
     ]
     for subj_pat, val_pat in cooccurrence_checks:
         if not any(
@@ -1135,7 +1180,7 @@ def verify_paper_package_v9_1() -> dict:
             )
 
     allowed_set = _collect_allowed_pct_and_pp_strings(
-        s19, dev19, fort64, s8, r20, ext_lyap, ext_dev, diag64, attrib64, indep64, blind_indep, blind_supp
+        s19, dev19, fort64, s8, r20, ext_lyap, ext_dev, diag64, attrib64, indep64, blind_indep, blind_supp, harqfix
     )
     found_pcts = re.findall(r"(?<!\d)(\d+\.\d+)\s*\\%", tex_nc)
     found_pps = re.findall(r"[+-](\d+\.\d+)\s*(?:\\text\{\s*pp\}|~pp)", tex_nc)
