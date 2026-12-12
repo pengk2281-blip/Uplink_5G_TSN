@@ -1,0 +1,1802 @@
+{
+  "version": "v9_3_ldf_and_ff16_params",
+  "smoke_mode": false,
+  "allow_cert": false,
+  "train_split": "train[0..887] (zero overlap with VAL_PAIRS_12[900..911])",
+  "risk_margin_weight": 0.12,
+  "ldf6": {
+    "param_names": [
+      "w_vq",
+      "base_prot",
+      "prot_risk_gain",
+      "prot_skip_gain",
+      "async_base",
+      "async_risk_throttle"
+    ],
+    "default_vec": [
+      24.0,
+      4.5,
+      1.0,
+      3.0,
+      4.5,
+      1.0
+    ],
+    "best_restart_seed": 303,
+    "best_val_tier": "Strict_100pct_train_val",
+    "best_vec": [
+      12.666642,
+      6.229841,
+      0.95664,
+      3.401894,
+      4.844898,
+      0.362872
+    ],
+    "best_params": {
+      "w_vq": 12.666642,
+      "base_prot": 6.229841,
+      "prot_risk_gain": 0.95664,
+      "prot_skip_gain": 3.401894,
+      "async_base": 4.844898,
+      "async_risk_throttle": 0.362872
+    },
+    "restarts": [
+      {
+        "seed": 101,
+        "candidates_eval": 720,
+        "train_batches": 1728000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 4,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.695653,
+        "val5s_wue": 0.656839,
+        "val5s_obj": 0.925547,
+        "best_val_vec": [
+          17.923086,
+          6.799975,
+          0.858837,
+          5.476923,
+          3.189562,
+          1.289024
+        ],
+        "final_iter_vec": [
+          17.460661,
+          5.840352,
+          0.703469,
+          5.610074,
+          3.082036,
+          1.512908
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 288000,
+            "candidates_eval": 120,
+            "val5s_met": 1.0,
+            "val5s_async": 0.68937,
+            "val5s_obj": 0.91493
+          },
+          {
+            "gen": 9,
+            "train_batches": 576000,
+            "candidates_eval": 240,
+            "val5s_met": 1.0,
+            "val5s_async": 0.68894,
+            "val5s_obj": 0.91523
+          },
+          {
+            "gen": 14,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.69465,
+            "val5s_obj": 0.92177
+          },
+          {
+            "gen": 19,
+            "train_batches": 1152000,
+            "candidates_eval": 480,
+            "val5s_met": 1.0,
+            "val5s_async": 0.69077,
+            "val5s_obj": 0.91708
+          },
+          {
+            "gen": 24,
+            "train_batches": 1440000,
+            "candidates_eval": 600,
+            "val5s_met": 1.0,
+            "val5s_async": 0.68882,
+            "val5s_obj": 0.91311
+          },
+          {
+            "gen": 29,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.68715,
+            "val5s_obj": 0.91101
+          }
+        ]
+      },
+      {
+        "seed": 202,
+        "candidates_eval": 720,
+        "train_batches": 1728000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 24,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.715701,
+        "val5s_wue": 0.669963,
+        "val5s_obj": 0.950188,
+        "best_val_vec": [
+          12.171584,
+          6.511097,
+          0.436362,
+          2.295038,
+          4.209,
+          0.531989
+        ],
+        "final_iter_vec": [
+          11.681222,
+          6.534287,
+          0.473601,
+          2.367155,
+          4.151213,
+          0.494785
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 288000,
+            "candidates_eval": 120,
+            "val5s_met": 1.0,
+            "val5s_async": 0.71232,
+            "val5s_obj": 0.94585
+          },
+          {
+            "gen": 9,
+            "train_batches": 576000,
+            "candidates_eval": 240,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7043,
+            "val5s_obj": 0.93494
+          },
+          {
+            "gen": 14,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.70708,
+            "val5s_obj": 0.94009
+          },
+          {
+            "gen": 19,
+            "train_batches": 1152000,
+            "candidates_eval": 480,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.7118,
+            "val5s_obj": 0.94568
+          },
+          {
+            "gen": 24,
+            "train_batches": 1440000,
+            "candidates_eval": 600,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7157,
+            "val5s_obj": 0.95019
+          },
+          {
+            "gen": 29,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.70853,
+            "val5s_obj": 0.94175
+          }
+        ]
+      },
+      {
+        "seed": 303,
+        "candidates_eval": 720,
+        "train_batches": 1728000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 9,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.715953,
+        "val5s_wue": 0.672324,
+        "val5s_obj": 0.951266,
+        "best_val_vec": [
+          12.666642,
+          6.229841,
+          0.95664,
+          3.401894,
+          4.844898,
+          0.362872
+        ],
+        "final_iter_vec": [
+          13.658197,
+          6.311031,
+          0.841328,
+          3.327104,
+          4.524639,
+          0.141005
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 288000,
+            "candidates_eval": 120,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.70786,
+            "val5s_obj": 0.94148
+          },
+          {
+            "gen": 9,
+            "train_batches": 576000,
+            "candidates_eval": 240,
+            "val5s_met": 1.0,
+            "val5s_async": 0.71595,
+            "val5s_obj": 0.95127
+          },
+          {
+            "gen": 14,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.70799,
+            "val5s_obj": 0.94199
+          },
+          {
+            "gen": 19,
+            "train_batches": 1152000,
+            "candidates_eval": 480,
+            "val5s_met": 1.0,
+            "val5s_async": 0.71175,
+            "val5s_obj": 0.94611
+          },
+          {
+            "gen": 24,
+            "train_batches": 1440000,
+            "candidates_eval": 600,
+            "val5s_met": 1.0,
+            "val5s_async": 0.70013,
+            "val5s_obj": 0.92893
+          },
+          {
+            "gen": 29,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.71249,
+            "val5s_obj": 0.94567
+          }
+        ]
+      }
+    ]
+  },
+  "ff16": {
+    "param_names": [
+      "w_vq",
+      "base_prot",
+      "prot_risk_gain",
+      "prot_urg_gain",
+      "prot_retx_bonus",
+      "prot_skip_gain",
+      "prot_u1_drop_pen",
+      "prot_u1_base",
+      "prot_frag_floor",
+      "async_base",
+      "async_risk_throttle",
+      "async_fair_gain",
+      "async_ch_gain",
+      "async_u0_need",
+      "async_u1_mult",
+      "prb_pen"
+    ],
+    "default_vec_16": [
+      24.0,
+      4.0,
+      0.0,
+      0.25,
+      0.45,
+      2.5,
+      2.5,
+      0.85,
+      0.35,
+      4.5,
+      0.0,
+      1.1,
+      0.08,
+      0.75,
+      0.96,
+      0.15
+    ],
+    "candidates_per_seed": 2160,
+    "batches_per_seed": 5184000,
+    "total_batches_10seeds": 51840000,
+    "best_of_10_val_seed": 88,
+    "best_of_10_val_tier": "Strict_100pct_train_val",
+    "best_of_10_val_params": {
+      "w_vq": 7.024174,
+      "base_prot": 5.940233,
+      "prot_risk_gain": 0.305442,
+      "prot_urg_gain": 0.580982,
+      "prot_retx_bonus": 0.464797,
+      "prot_skip_gain": 0.791861,
+      "prot_u1_drop_pen": 1.747744,
+      "prot_u1_base": 1.103589,
+      "prot_frag_floor": 0.270005,
+      "async_base": 4.985145,
+      "async_risk_throttle": 0.056419,
+      "async_fair_gain": 0.957143,
+      "async_ch_gain": 0.142632,
+      "async_u0_need": 0.906885,
+      "async_u1_mult": 1.057228,
+      "prb_pen": 0.12948
+    },
+    "seeds": [
+      {
+        "seed": 11,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 54,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.75575,
+        "val5s_wue": 0.707766,
+        "val5s_obj": 1.003468,
+        "best_val_vec": [
+          22.175148,
+          6.063542,
+          0.438581,
+          0.338418,
+          0.733494,
+          3.853703,
+          0.938634,
+          1.096452,
+          0.380662,
+          5.989064,
+          0.04308,
+          0.717193,
+          0.045766,
+          0.795578,
+          0.906033,
+          0.215644
+        ],
+        "final_iter_vec": [
+          22.010244,
+          6.058945,
+          0.462175,
+          0.348314,
+          0.726167,
+          3.851793,
+          0.890578,
+          1.098799,
+          0.371956,
+          5.976414,
+          0.027964,
+          0.724279,
+          0.045219,
+          0.765753,
+          0.904614,
+          0.212073
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.74122,
+            "val5s_obj": 0.98422
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75139,
+            "val5s_obj": 0.99614
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75054,
+            "val5s_obj": 0.99635
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.7483,
+            "val5s_obj": 0.99157
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75244,
+            "val5s_obj": 0.99748
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 0.83333,
+            "val5s_async": 0.75955,
+            "val5s_obj": 1.00605
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75461,
+            "val5s_obj": 1.00118
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75665,
+            "val5s_obj": 1.00309
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75366,
+            "val5s_obj": 0.99767
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75792,
+            "val5s_obj": 1.00637
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75575,
+            "val5s_obj": 1.00347
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75062,
+            "val5s_obj": 0.99783
+          }
+        ]
+      },
+      {
+        "seed": 22,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 49,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.771383,
+        "val5s_wue": 0.715205,
+        "val5s_obj": 1.021704,
+        "best_val_vec": [
+          14.231641,
+          5.817544,
+          0.774136,
+          0.23884,
+          0.468333,
+          1.119365,
+          1.908331,
+          1.149101,
+          0.265172,
+          4.579966,
+          0.041828,
+          0.839031,
+          0.072138,
+          0.426795,
+          0.977009,
+          0.129771
+        ],
+        "final_iter_vec": [
+          14.415814,
+          5.902504,
+          0.749392,
+          0.238378,
+          0.458346,
+          1.031683,
+          1.82154,
+          1.147672,
+          0.253632,
+          4.566086,
+          0.041858,
+          0.843945,
+          0.068089,
+          0.395574,
+          0.977744,
+          0.130851
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75333,
+            "val5s_obj": 1.00022
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75456,
+            "val5s_obj": 0.99799
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76161,
+            "val5s_obj": 1.00803
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75938,
+            "val5s_obj": 1.00902
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76569,
+            "val5s_obj": 1.01609
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75414,
+            "val5s_obj": 0.99904
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76181,
+            "val5s_obj": 1.0088
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76282,
+            "val5s_obj": 1.01275
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76434,
+            "val5s_obj": 1.01256
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77138,
+            "val5s_obj": 1.0217
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76297,
+            "val5s_obj": 1.01167
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75965,
+            "val5s_obj": 1.00999
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 4,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.768687,
+        "val5s_wue": 0.723476,
+        "val5s_obj": 1.021903,
+        "best_val_vec": [
+          18.505117,
+          6.474211,
+          0.316131,
+          0.329432,
+          0.702991,
+          3.426323,
+          2.468659,
+          0.969058,
+          0.204382,
+          7.865061,
+          0.105859,
+          0.958473,
+          0.046983,
+          0.556766,
+          1.078817,
+          0.254183
+        ],
+        "final_iter_vec": [
+          21.060332,
+          7.071354,
+          0.468002,
+          0.478638,
+          0.587297,
+          1.716017,
+          1.752147,
+          0.913427,
+          0.197437,
+          6.418437,
+          0.049533,
+          0.90003,
+          0.052982,
+          0.617537,
+          1.068711,
+          0.217072
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75164,
+            "val5s_obj": 0.99741
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75185,
+            "val5s_obj": 1.00056
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75857,
+            "val5s_obj": 1.00626
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76865,
+            "val5s_obj": 1.01872
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76046,
+            "val5s_obj": 1.01052
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7519,
+            "val5s_obj": 0.99754
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75567,
+            "val5s_obj": 1.00305
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75719,
+            "val5s_obj": 1.00376
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75066,
+            "val5s_obj": 0.99577
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75196,
+            "val5s_obj": 0.99912
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.7466,
+            "val5s_obj": 0.9892
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75298,
+            "val5s_obj": 0.99822
+          }
+        ]
+      },
+      {
+        "seed": 44,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 44,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.762846,
+        "val5s_wue": 0.71286,
+        "val5s_obj": 1.012347,
+        "best_val_vec": [
+          18.800956,
+          5.093757,
+          0.196597,
+          0.400203,
+          0.457506,
+          2.142668,
+          1.47627,
+          1.083294,
+          0.251387,
+          4.867897,
+          0.025338,
+          1.008694,
+          0.087245,
+          0.551199,
+          0.899917,
+          0.065536
+        ],
+        "final_iter_vec": [
+          18.35463,
+          5.083683,
+          0.256932,
+          0.392827,
+          0.469837,
+          2.309035,
+          1.481928,
+          1.098378,
+          0.238301,
+          4.900617,
+          0.024912,
+          0.972462,
+          0.088284,
+          0.536833,
+          0.913054,
+          0.0631
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7583,
+            "val5s_obj": 1.00615
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.74809,
+            "val5s_obj": 0.99338
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7507,
+            "val5s_obj": 0.99741
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75332,
+            "val5s_obj": 1.00066
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76035,
+            "val5s_obj": 1.00917
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75559,
+            "val5s_obj": 1.0038
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75705,
+            "val5s_obj": 1.00386
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75255,
+            "val5s_obj": 0.99776
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75693,
+            "val5s_obj": 1.00362
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75324,
+            "val5s_obj": 0.99908
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76227,
+            "val5s_obj": 1.01088
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75672,
+            "val5s_obj": 1.00305
+          }
+        ]
+      },
+      {
+        "seed": 55,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 24,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.761748,
+        "val5s_wue": 0.713936,
+        "val5s_obj": 1.011626,
+        "best_val_vec": [
+          12.550309,
+          4.593739,
+          0.109048,
+          0.302542,
+          0.362936,
+          2.9723,
+          1.892711,
+          0.958112,
+          0.234643,
+          4.996648,
+          0.142938,
+          1.079183,
+          0.10973,
+          0.344828,
+          0.890045,
+          0.14929
+        ],
+        "final_iter_vec": [
+          10.821323,
+          5.123667,
+          0.032587,
+          0.314504,
+          0.404961,
+          2.983944,
+          1.80499,
+          0.946063,
+          0.217889,
+          4.633969,
+          0.056098,
+          0.95951,
+          0.111883,
+          0.178363,
+          0.926131,
+          0.167096
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.73582,
+            "val5s_obj": 0.97632
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.74227,
+            "val5s_obj": 0.98605
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75745,
+            "val5s_obj": 1.00404
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75461,
+            "val5s_obj": 1.00187
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.74754,
+            "val5s_obj": 0.99167
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75333,
+            "val5s_obj": 0.99816
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75582,
+            "val5s_obj": 1.00119
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75166,
+            "val5s_obj": 0.99672
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75361,
+            "val5s_obj": 0.99977
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.74831,
+            "val5s_obj": 0.99252
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 1.0,
+            "val5s_async": 0.74876,
+            "val5s_obj": 0.99157
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75622,
+            "val5s_obj": 1.00403
+          }
+        ]
+      },
+      {
+        "seed": 66,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 54,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.790447,
+        "val5s_wue": 0.742908,
+        "val5s_obj": 1.050465,
+        "best_val_vec": [
+          6.473514,
+          5.447102,
+          0.1412,
+          0.64308,
+          0.374836,
+          1.732578,
+          0.911482,
+          0.986969,
+          0.249815,
+          3.461214,
+          0.018381,
+          0.867981,
+          0.045367,
+          0.761998,
+          0.710133,
+          0.078047
+        ],
+        "final_iter_vec": [
+          5.610472,
+          5.286943,
+          0.190507,
+          0.680768,
+          0.371263,
+          1.818406,
+          0.941711,
+          0.983834,
+          0.237006,
+          3.519417,
+          0.067194,
+          0.802928,
+          0.04395,
+          0.756075,
+          0.689805,
+          0.075143
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 1.0,
+            "val5s_async": 0.74747,
+            "val5s_obj": 0.99382
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75599,
+            "val5s_obj": 1.00451
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77116,
+            "val5s_obj": 1.02514
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.769,
+            "val5s_obj": 1.02526
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77982,
+            "val5s_obj": 1.03708
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77673,
+            "val5s_obj": 1.03228
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77795,
+            "val5s_obj": 1.03656
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 1.0,
+            "val5s_async": 0.78652,
+            "val5s_obj": 1.04441
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77636,
+            "val5s_obj": 1.03464
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.78693,
+            "val5s_obj": 1.04482
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.79563,
+            "val5s_obj": 1.05799
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.78276,
+            "val5s_obj": 1.04075
+          }
+        ]
+      },
+      {
+        "seed": 77,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 54,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.777781,
+        "val5s_wue": 0.720284,
+        "val5s_obj": 1.029881,
+        "best_val_vec": [
+          10.879586,
+          6.061882,
+          0.111283,
+          0.561896,
+          0.378066,
+          1.981239,
+          2.053207,
+          1.206369,
+          0.165322,
+          4.725105,
+          0.114644,
+          0.759791,
+          0.102818,
+          0.777267,
+          0.954502,
+          0.030197
+        ],
+        "final_iter_vec": [
+          9.143854,
+          6.274573,
+          0.088397,
+          0.532738,
+          0.381084,
+          1.843287,
+          1.947178,
+          1.208135,
+          0.162209,
+          4.692702,
+          0.03474,
+          0.806858,
+          0.100778,
+          0.740909,
+          0.951376,
+          0.020172
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76875,
+            "val5s_obj": 1.01887
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76326,
+            "val5s_obj": 1.01108
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76377,
+            "val5s_obj": 1.01359
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76159,
+            "val5s_obj": 1.00873
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76332,
+            "val5s_obj": 1.011
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76485,
+            "val5s_obj": 1.01639
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76774,
+            "val5s_obj": 1.01698
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.77292,
+            "val5s_obj": 1.02656
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77392,
+            "val5s_obj": 1.02817
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76913,
+            "val5s_obj": 1.02087
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76878,
+            "val5s_obj": 1.0214
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 0.83333,
+            "val5s_async": 0.77538,
+            "val5s_obj": 1.0269
+          }
+        ]
+      },
+      {
+        "seed": 88,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 49,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.795796,
+        "val5s_wue": 0.743203,
+        "val5s_obj": 1.055917,
+        "best_val_vec": [
+          7.024174,
+          5.940233,
+          0.305442,
+          0.580982,
+          0.464797,
+          0.791861,
+          1.747744,
+          1.103589,
+          0.270005,
+          4.985145,
+          0.056419,
+          0.957143,
+          0.142632,
+          0.906885,
+          1.057228,
+          0.12948
+        ],
+        "final_iter_vec": [
+          7.225098,
+          5.878639,
+          0.307265,
+          0.58045,
+          0.479624,
+          1.13629,
+          1.818729,
+          1.090077,
+          0.277086,
+          4.896079,
+          0.031488,
+          0.932694,
+          0.139326,
+          0.922017,
+          1.041979,
+          0.150283
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 0.83333,
+            "val5s_async": 0.76216,
+            "val5s_obj": 1.01058
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76101,
+            "val5s_obj": 1.00956
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 0.83333,
+            "val5s_async": 0.76948,
+            "val5s_obj": 1.01876
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 0.83333,
+            "val5s_async": 0.77916,
+            "val5s_obj": 1.0359
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77285,
+            "val5s_obj": 1.02688
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.78387,
+            "val5s_obj": 1.0382
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 0.83333,
+            "val5s_async": 0.77961,
+            "val5s_obj": 1.03208
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.77668,
+            "val5s_obj": 1.03054
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.77361,
+            "val5s_obj": 1.02514
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.78547,
+            "val5s_obj": 1.0395
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.78597,
+            "val5s_obj": 1.03962
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.78486,
+            "val5s_obj": 1.03817
+          }
+        ]
+      },
+      {
+        "seed": 99,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 54,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.767023,
+        "val5s_wue": 0.713706,
+        "val5s_obj": 1.01682,
+        "best_val_vec": [
+          12.134235,
+          4.948567,
+          0.362375,
+          0.361671,
+          0.686051,
+          3.091987,
+          1.759457,
+          0.960174,
+          0.535077,
+          4.838099,
+          0.238706,
+          0.905416,
+          0.108475,
+          0.726093,
+          0.955534,
+          0.115155
+        ],
+        "final_iter_vec": [
+          12.373059,
+          4.978819,
+          0.40147,
+          0.364318,
+          0.707372,
+          2.946186,
+          1.814663,
+          0.961014,
+          0.541073,
+          4.975187,
+          0.298469,
+          0.914245,
+          0.107952,
+          0.729264,
+          0.965293,
+          0.111248
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 1.0,
+            "val5s_async": 0.73165,
+            "val5s_obj": 0.97041
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.72972,
+            "val5s_obj": 0.96831
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75403,
+            "val5s_obj": 1.00065
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75352,
+            "val5s_obj": 1.00005
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75652,
+            "val5s_obj": 1.00297
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75664,
+            "val5s_obj": 1.00458
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76231,
+            "val5s_obj": 1.00918
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75735,
+            "val5s_obj": 1.00188
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76072,
+            "val5s_obj": 1.00771
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.75433,
+            "val5s_obj": 1.00143
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75569,
+            "val5s_obj": 0.99875
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.76143,
+            "val5s_obj": 1.00969
+          }
+        ]
+      },
+      {
+        "seed": 110,
+        "candidates_eval": 2160,
+        "train_batches": 5184000,
+        "selected_tier": "Strict_100pct_train_val",
+        "selected_gen": 49,
+        "val5s_met": 1.0,
+        "val5s_sf": 0.0,
+        "val5s_async": 0.779364,
+        "val5s_wue": 0.731944,
+        "val5s_obj": 1.035544,
+        "best_val_vec": [
+          8.356981,
+          5.695572,
+          0.372156,
+          0.748186,
+          0.754434,
+          1.704686,
+          1.427773,
+          0.861063,
+          0.321199,
+          5.728029,
+          0.112733,
+          0.6687,
+          0.026543,
+          0.661414,
+          0.988946,
+          0.088009
+        ],
+        "final_iter_vec": [
+          7.855662,
+          5.55868,
+          0.358192,
+          0.751114,
+          0.764421,
+          1.751836,
+          1.518509,
+          0.844888,
+          0.33724,
+          5.701419,
+          0.132379,
+          0.701275,
+          0.030698,
+          0.633903,
+          0.984428,
+          0.094926
+        ],
+        "curve": [
+          {
+            "gen": 4,
+            "train_batches": 432000,
+            "candidates_eval": 180,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.75901,
+            "val5s_obj": 1.00795
+          },
+          {
+            "gen": 9,
+            "train_batches": 864000,
+            "candidates_eval": 360,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76474,
+            "val5s_obj": 1.01326
+          },
+          {
+            "gen": 14,
+            "train_batches": 1296000,
+            "candidates_eval": 540,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7702,
+            "val5s_obj": 1.02257
+          },
+          {
+            "gen": 19,
+            "train_batches": 1728000,
+            "candidates_eval": 720,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76162,
+            "val5s_obj": 1.01122
+          },
+          {
+            "gen": 24,
+            "train_batches": 2160000,
+            "candidates_eval": 900,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76425,
+            "val5s_obj": 1.01174
+          },
+          {
+            "gen": 29,
+            "train_batches": 2592000,
+            "candidates_eval": 1080,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76967,
+            "val5s_obj": 1.0222
+          },
+          {
+            "gen": 34,
+            "train_batches": 3024000,
+            "candidates_eval": 1260,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77119,
+            "val5s_obj": 1.0232
+          },
+          {
+            "gen": 39,
+            "train_batches": 3456000,
+            "candidates_eval": 1440,
+            "val5s_met": 0.91667,
+            "val5s_async": 0.77472,
+            "val5s_obj": 1.02815
+          },
+          {
+            "gen": 44,
+            "train_batches": 3888000,
+            "candidates_eval": 1620,
+            "val5s_met": 1.0,
+            "val5s_async": 0.76737,
+            "val5s_obj": 1.0194
+          },
+          {
+            "gen": 49,
+            "train_batches": 4320000,
+            "candidates_eval": 1800,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77393,
+            "val5s_obj": 1.02577
+          },
+          {
+            "gen": 54,
+            "train_batches": 4752000,
+            "candidates_eval": 1980,
+            "val5s_met": 1.0,
+            "val5s_async": 0.7709,
+            "val5s_obj": 1.02123
+          },
+          {
+            "gen": 59,
+            "train_batches": 5184000,
+            "candidates_eval": 2160,
+            "val5s_met": 1.0,
+            "val5s_async": 0.77034,
+            "val5s_obj": 1.02311
+          }
+        ]
+      }
+    ]
+  }
+}

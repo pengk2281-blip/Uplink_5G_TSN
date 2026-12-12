@@ -5,9 +5,9 @@ Packages a clean, standalone, zero-git-history double-blind review archive at:
 containing:
   - ISO C99 inference kernel (`predvq_native_kernel_v9.{h,c}`) & standalone C++17 3GPP/802.1Qbv simulators (`indep_nr_tsn_stack_sim_v9_1.cpp`, `indep_nr_tsn_stack_sim_v9_1_ext.cpp`, and byte-conserving `indep_nr_tsn_stack_sim_v9_2_harqfix.cpp`);
   - Complete transitive Python simulation/RL modules (`r20_6g_tsn/hetero_vq/*.py`, `r20_6g_tsn/std_rl/*.py`, required `r20_6g_tsn/research/*.py` helpers, and `r20_6g_tsn/tests/test_v9_*.py`);
-  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `DEV64` OAT/C++17 diag, `DEV64` RL-attribution & joint 16-constant perturbation, `DEV64` 10-disjoint-seed independent retraining & Wilks-64 joint perturbation, blind 10-disjoint-seed retraining, blind RL-attribution supplementary controls, byte-conserving C++17 `v9_2_harqfix` & 20k two-pool bootstrap audit, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
-  - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, fresh cleanroom C99/C++17 build & reproduction script, and 6-page `IEEEtran` manuscript (`paper/icc_globecom_maintrack/`);
-  - Top-level English `README.md` with 5-step (`23`-command, matching the `23`-command cleanroom self-test) out-of-the-box reproduction instructions.
+  - Frozen 10-seed weights, pre-registered protocols, 16-episode cleanroom reference extract, and locked blind/dev JSON summaries (`v9.1 CERT19`, `REP20`, `Lyap-CPPO-PID`, `DEV64` fortification, `DEV64` OAT/C++17 diag, `DEV64` RL-attribution & joint 16-constant perturbation, `DEV64` 10-disjoint-seed independent retraining & Wilks-64 joint perturbation, blind 10-disjoint-seed retraining, blind RL-attribution supplementary controls, byte-conserving C++17 `v9_2_harqfix` & 20k two-pool bootstrap audit, `v9.2` equal-budget 16-param zero-RL & 5 mechanism diagnostics, `v9.3` Hou-Borkar-Kumar LDF / HARQ-LDF & 10x-candidate feasibility-first zero-RL B&B, `v9.1 DEV104`, `v8`, `v7.5`, `v7.4`, `v7.3`, `v7`);
+  - Vector PDF figure generator, numerical provenance & font-embedding audit scripts, fresh cleanroom C99/C++17 build & reproduction script, and 6-page `IEEEtran` manuscript + companion forensics appendix (`paper/icc_globecom_maintrack/`);
+  - Top-level English `README.md` with 5-step (`25`-command, matching the `25`-command cleanroom self-test) out-of-the-box reproduction instructions.
 
 Enforces three mandatory verification gates on every build:
   1. **Deep Double-Blind Hygiene Scan**: Scans every archived file AND every decompressed `zlib` stream inside `.pdf`
@@ -77,9 +77,10 @@ This standalone anonymized repository accompanies the IEEE conference submission
   - `v9_1_blind_supp_controls_20261210/`: One-shot read-only blind RL-attribution supplementary controls across BOTH frozen 104-episode blind slices (`CERT19` + `REP20`: 1-Batch Non-Causal Reference [myopic 2-slot, not physical bound], zero-RL `PredVQ+1B B&B`, zero-RL `PredVQ+2B [4-slot] B&B`, independent `3-Batch RHC-LP`, and optimizer-matched `CPPO Linear-46`), protocol, receipt, summary, and SHA-256 lock manifest.
   - `v9_1_harqfix_and_stats_audit_20261211/`: Additive byte-conserving C++17 HARQ-fix (`v9_2_harqfix`) audit across BOTH blind slices (`0 B` lost, `0` imbalance, `0/384` parity, `-2.31 pp` synchronized Python-to-C++17 delta) and 20,000-draw two-pool independent-seed bootstrap summary + SHA-256 lock manifest.
   - `v9_2_mechanism_and_zerorl_audit_20261211/`: Equal-budget (`355.2k` batches/seed x 10 CEM seeds on `TRAIN[0..887]`) 16-parameter zero-RL `PredVQ+1B B&B` comparator (`summary_v9_2_zerorl_tuned16.json`, `v9_2_zerorl_tuned16_10seeds.json`), five zero-retrain read-only mechanism diagnostics (`summary_v9_2_mechanism_diag.json`: NW-TT feedback delay/loss/jitter, online `s_u(b)` & shell attribution, `P_surv` 10-bin ECE/Brier calibration, worst-UE & consecutive-miss run lengths, Prop. 1 boundary count), and SHA-256 lock manifest.
+  - `v9_3_ldf_and_highbudget_zerorl_20261212/`: Hou-Borkar-Kumar `Standard_LDF` (0 tuned), `HARQ_LDF_Strict` (0 tuned), 6-parameter greedy `HARQ_LDF_Tuned`, and 10x-candidate (`2,160` cands/seed, `5.184M` batches/seed = `51.84M` total across 10 seeds on zero-val-overlap `TRAIN[0..887]`) feasibility-first zero-RL `PredVQ_1Batch_BnB_FF16` (`BestVal`, `FinalIter`, `Best1`) evaluated read-only across BOTH blind sets with 20,000-draw two-pool bootstrap (`v9_3_ldf_and_ff16_params.json`, `summary_v9_3_ldf_and_highbudget_zerorl.json`, `V9_3_LDF_HIGHBUDGET_SHA256_LOCK.json`).
   - `v9_1_ext_lyap_cppo_20261209/`: Adapted centralized constrained-RL baseline (`Lyap-CPPO-PID`, adapted from Bi et al. 2021 + Stooke et al. 2020; 293 active weights, `0.00%` override, equal VQ-LA/TSCAI shell and `355.2k` 10-seed budget) protocol, 10-seed weights, dev summary, primary + replication blind summary (`0/288` 6-arm C++17 parity), receipt, and SHA-256 lock manifest.
 - `paper/icc_globecom_maintrack/`:
-  - 6-page `IEEEtran` LaTeX source (`main.tex`, with `\ifdoubleblind` toggle for single-blind EDAS vs. zero-PII archive), full-author bibliography (`references.bib`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
+  - 6-page `IEEEtran` LaTeX source (`main.tex`, with `\ifdoubleblind` toggle for single-blind EDAS vs. zero-PII archive), full-author bibliography (`references.bib`, 29 verified entries incl. Hou-Borkar-Kumar LDF), companion forensic appendix (`COMPANION_FORENSICS.md`), pure-vector figures (`figures/*.pdf`), and compiled `main.pdf`.
 - `tools/`:
   - `generate_icc_paper_figures_v9_1_pdf.py`: Regenerates all three vector PDF figures directly from locked JSON summaries with automated bounding-box collision checks.
   - `verify_paper_numbers_v9_1.py`: Verifies SHA-256 locks, numerical provenance, table-bolding integrity, embedded IEEE Times fonts, citations/DOIs, and exact 6-page PDF compliance.
@@ -107,12 +108,13 @@ python3 tools/audit_v9_1_blind_indep_retrain.py
 python3 tools/audit_v9_1_blind_supp_controls.py
 python3 tools/audit_v9_1_harqfix_stats.py
 python3 tools/audit_v9_2_mechanism_zerorl.py
+python3 tools/audit_v9_3_ldf_highbudget.py
 
 # 3. Audit all manuscript percentages/pp, JSON anchors, table bolding, Times font embedding, citations/DOIs, and 6-page PDF budget
 python3 tools/verify_paper_numbers_v9_1.py
 python3 tools/verify_paper_numbers.py
 
-# 4. Run unit & smoke tests (includes native C99 bit-identity, analytical PPO gradients, HARQ byte conservation, & C++17 parity)
+# 4. Run unit & smoke tests (includes native C99 bit-identity, analytical PPO gradients, HARQ byte conservation, LDF/10x FF16, & C++17 parity)
 python3 r20_6g_tsn/tests/test_v9_1_predvq_dev.py
 python3 r20_6g_tsn/tests/test_v9_1_ext_lyap_cppo.py
 python3 r20_6g_tsn/tests/test_v9_1_dev64_rl_attrib.py
@@ -121,6 +123,7 @@ python3 r20_6g_tsn/tests/test_v9_1_blind_indep_retrain.py
 python3 r20_6g_tsn/tests/test_v9_1_blind_supp_controls.py
 python3 r20_6g_tsn/tests/test_v9_2_harq_byte_conservation.py
 python3 r20_6g_tsn/tests/test_v9_2_mechanism_and_zerorl.py
+python3 r20_6g_tsn/tests/test_v9_3_ldf_and_highbudget_zerorl.py
 
 # 5. Compile fresh C99 + C++17 binaries in cleanroom temp dir & reproduce 16 blind episodes (plus pure-Python fallback check)
 python3 tools/verify_cleanroom_v9_1_cert19.py
@@ -264,6 +267,7 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/tests/test_v9_1_blind_supp_controls.py",
         "r20_6g_tsn/tests/test_v9_2_harq_byte_conservation.py",
         "r20_6g_tsn/tests/test_v9_2_mechanism_and_zerorl.py",
+        "r20_6g_tsn/tests/test_v9_3_ldf_and_highbudget_zerorl.py",
         "r20_6g_tsn/tests/test_v8_predvq_closure.py",
     ):
         if not (ROOT / t_nm).exists():
@@ -283,6 +287,7 @@ def _collect_artifact_paths() -> List[Path]:
         "tools/audit_v9_1_blind_supp_controls.py",
         "tools/audit_v9_1_harqfix_stats.py",
         "tools/audit_v9_2_mechanism_zerorl.py",
+        "tools/audit_v9_3_ldf_highbudget.py",
         "tools/verify_paper_numbers_v9_1.py",
         "tools/verify_paper_numbers.py",
     ):
@@ -329,6 +334,9 @@ def _collect_artifact_paths() -> List[Path]:
         "r20_6g_tsn/artifacts/v9_2_mechanism_and_zerorl_audit_20261211/summary_v9_2_zerorl_tuned16.json",
         "r20_6g_tsn/artifacts/v9_2_mechanism_and_zerorl_audit_20261211/summary_v9_2_mechanism_diag.json",
         "r20_6g_tsn/artifacts/v9_2_mechanism_and_zerorl_audit_20261211/V9_2_MECHANISM_ZERORL_SHA256_LOCK.json",
+        "r20_6g_tsn/artifacts/v9_3_ldf_and_highbudget_zerorl_20261212/v9_3_ldf_and_ff16_params.json",
+        "r20_6g_tsn/artifacts/v9_3_ldf_and_highbudget_zerorl_20261212/summary_v9_3_ldf_and_highbudget_zerorl.json",
+        "r20_6g_tsn/artifacts/v9_3_ldf_and_highbudget_zerorl_20261212/V9_3_LDF_HIGHBUDGET_SHA256_LOCK.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/PROTOCOL_EXT_LYAP_CPPO_LOCKED.md",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/v9_1_ext_lyap_cppo_10seeds.json",
         "r20_6g_tsn/artifacts/v9_1_ext_lyap_cppo_20261209/summary_v9_1_ext_lyap_cppo_dev64.json",
@@ -390,6 +398,7 @@ def _self_test_extracted_zip(zip_path: Path) -> dict:
                 [sys.executable, "tools/audit_v9_1_blind_supp_controls.py"],
                 [sys.executable, "tools/audit_v9_1_harqfix_stats.py"],
                 [sys.executable, "tools/audit_v9_2_mechanism_zerorl.py"],
+                [sys.executable, "tools/audit_v9_3_ldf_highbudget.py"],
                 [sys.executable, "tools/verify_paper_numbers_v9_1.py"],
                 [sys.executable, "tools/verify_paper_numbers.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_predvq_dev.py"],
@@ -400,6 +409,7 @@ def _self_test_extracted_zip(zip_path: Path) -> dict:
                 [sys.executable, "r20_6g_tsn/tests/test_v9_1_blind_supp_controls.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_2_harq_byte_conservation.py"],
                 [sys.executable, "r20_6g_tsn/tests/test_v9_2_mechanism_and_zerorl.py"],
+                [sys.executable, "r20_6g_tsn/tests/test_v9_3_ldf_and_highbudget_zerorl.py"],
                 [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py"],
                 [sys.executable, "tools/verify_cleanroom_v9_1_cert19.py", "--no-compiler"],
             ]
